@@ -36,7 +36,7 @@ from flightcostapp.store import Fact, Store               # noqa: E402
 
 CYR = re.compile(r"[А-Яа-яЁё]")
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
-WITHDRAWN_DEMAND_RELEASES = tuple(f"demand-series-{number:02d}-2026-11" for number in range(2, 5))
+WITHDRAWN_DEMAND_RELEASES = tuple(f"demand-series-{number:02d}-2026-11" for number in range(3, 5))
 
 
 def fact(key, value=None, text=None, src="aircraft_openap", note=None, source_note=None):
@@ -337,12 +337,13 @@ class SeoHttp(unittest.TestCase):
         """The published series has public pages, unique covers and unlisted placeholders."""
         intro = "demand-series-intro-2026-11"
         first = "demand-series-01-2026-11"
+        second = "demand-series-02-2026-11"
         planned = [f"demand-series-{number:02d}-2026-11" for number in range(5, 19)]
         planned.append("demand-series-results-2026-11")
         for path in ("/ru/research", "/research/feed.xml", "/sitemap.xml"):
             status, body, _ = self.get(path)
             self.assertEqual(status, 200)
-            for slug in (intro, first):
+            for slug in (intro, first, second):
                 self.assertIn(f"/ru/research/{slug}", body)
             for slug in planned:
                 self.assertNotIn(f"/ru/research/{slug}", body)
@@ -363,6 +364,22 @@ class SeoHttp(unittest.TestCase):
                 self.assertEqual(response.status, 200)
                 self.assertEqual(response.getheader("Content-Type"), "image/jpeg")
                 self.assertTrue(response.read().startswith(b"\xff\xd8\xff"))
+
+        for lang, title in (("ru", "От демографии к спросу"), ("en", "From demography to demand"),
+                            ("de", "Von der Demografie zur Nachfrage")):
+            with self.subTest(lang=lang):
+                path = f"/{lang}/research/{second}"
+                status, body, _ = self.get(path)
+                self.assertEqual(status, 200)
+                self.assertIn(f'<h1>{title}</h1>', body)
+                self.assertIn(f'<link rel="canonical" href="{seo.site()}{path}">', body)
+                self.assertEqual(body.count('class="sh"'), 1)
+                self.assertNotIn('name="robots" content="noindex', body)
+                self.assertIn(f'href="/{lang}/research/{first}"', body)
+                status, previous, _ = self.get(f"/{lang}/research/{first}")
+                self.assertEqual(status, 200)
+                teaser = previous.split('<p class="next-tease">', 1)[1].split('</p>', 1)[0]
+                self.assertIn(f'href="{path}"', teaser)
 
         status, body, _ = self.get(f"/research/assets/{first}/historical-2010-2024.csv")
         self.assertEqual(status, 200)
