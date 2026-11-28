@@ -1190,10 +1190,9 @@ const kMoney = eur => `${kNum(eur)} ${kUnit(eur)}`;
 const acShort = icao => String(icao || "").replace(/^USER:/, "");
 const cu = t => String(t).replace(/\bEUR\b/g, CUR.code);       // «EUR с пассажира» → «USD с пассажира»
 const mu = (v, unit) => v == null ? "—" : f0(/^EUR\b/.test(unit || "") ? M(v) : v);
-// Подсказки порога приходят из ядра прозой с суммами в евро («выручка
-// рейса 13 205 EUR», «борт ≈ 23,1 млн EUR»): суммы пересчитываются по
-// месту, остальной текст не трогается.
-const cuText = t => CUR.code === "EUR" ? t : String(t).replace(
+// Суммы в подсказках порога приходят в EUR. Форматируем их по локали
+// и валюте до перевода шаблона с обозначением «млн».
+const cuText = t => CUR.code === "EUR" && LANG === "ru" ? t : String(t).replace(
   /(\d[\d ]*(?:[.,]\d+)?)\s*(млн\s+)?EUR\b/g, (_, n, mln) => {
     const v = parseFloat(n.replace(/ /g, "").replace(",", ".")) * CUR.rate;
     return (mln ? v.toLocaleString(LOCALE, {maximumFractionDigits: 1}) + " " + mln : f0(v) + " ") + CUR.code; });
@@ -2517,13 +2516,13 @@ const ROUTE_STEP_LABELS = [
   [/^Налёт \((.+)\)$/, _t("Налёт ({1})")],
 ];
 
-function routeStepLabel(label) {
-  if (LANG === "ru" || !label) return label;
-  for (const [pattern, translation] of ROUTE_STEP_LABELS) {
-    const match = pattern.exec(label);
-    if (match) return translation.replace(/\{([12])\}/g, (_, i) => _t(match[i], false));
+function resultText(text, patterns) {
+  if (LANG === "ru" || !text) return text;
+  for (const [pattern, translation] of patterns) {
+    const match = pattern.exec(text);
+    if (match) return translation.replace(/\{(\d+)\}/g, (_, i) => _t(match[i], false));
   }
-  return _t(label, false);
+  return _t(text, false);
 }
 
 function tabTrace(r){
@@ -2541,7 +2540,7 @@ function tabTrace(r){
     h += `<div class="step" data-node="${escA(s.node)}" data-src="${escA(s.src)}" data-prov="${escA(s.prov || "")}"
         data-ref="${escA(s.ref || "")}" data-links="${escA(JSON.stringify(s.links || []))}" data-label="${escA(s.label)}"
         data-formula="${escA(s.formula||"")}" data-subst="${escA(s.subst||"")}">
-      <span class="n">${s.n}</span><div>${esc(routeStepLabel(s.label))}</div>
+      <span class="n">${s.n}</span><div>${esc(resultText(s.label, ROUTE_STEP_LABELS))}</div>
       <span class="val">${s.value==null?"—":f0(s.value)} <span
         style="color:var(--faint);font-size:11px">${esc(_t(s.unit, false))}</span></span>
     </div>`;
@@ -2579,14 +2578,28 @@ async function loadSolve(my){
   } finally { SOLVE_BUSY = null; }
 }
 
+// Шаблоны подсказок из solve.margins. cuText применяет курс до перевода.
+const THRESHOLD_HINTS = [
+  [/^выручка рейса (.+)$/, _t("выручка рейса {1}")],
+  [/^([\d ]+) из ([\d ]+) кресел$/, _t("{1} из {2} кресел")],
+  [/^([\d ]+) таких рейсов в месяц · ([\d.]+) ч в сутки$/, _t("{1} таких рейсов в месяц · {2} ч в сутки")],
+  [/^борт ≈ (.+) млн ([A-Z]{3})$/, _t("борт ≈ {1} млн {2}")],
+  [/^(.+ [A-Z]{3}) за рейс$/, _t("{1} за рейс")],
+];
+const RATE_SPLIT = [
+  [/^\(почасовая (.+) EUR\/ч · (.+) ч \+ поцикловая (.+) EUR\/рейс\) \/ (.+) ч$/,
+    _t("(почасовая {1} EUR/ч · {2} ч + поцикловая {3} EUR/рейс) / {4} ч")],
+];
+const thresholdHint = hint => resultText(cuText(hint), THRESHOLD_HINTS);
+
 async function drawSolve(r){
   const box = $("#solvebox");
   if (!box) return;
   const my = ++SOLVE_SEQ;
   const s = await loadSolve(my);
   if (!s || my !== SOLVE_SEQ || !$("#solvebox")) return;   // устарело или вкладку сменили
-  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(s.error)}</div>`; return; }
-  if (!s.rows.length) { box.innerHTML = `<div class="note"><b>${_t("Порогов нет.")}</b> ${esc(s.why || "")}</div>`; return; }
+  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(_t(s.error, false))}</div>`; return; }
+  if (!s.rows.length) { box.innerHTML = `<div class="note"><b>${_t("Порогов нет.")}</b> ${esc(_t(s.why || "", false))}</div>`; return; }
   const a = r.answer, fare = +$("#fare").value || 0;
   const deficit = M(a.breakeven_fare_eur) - fare > 0.5;
   const STATUS = {
@@ -2602,6 +2615,7 @@ async function drawSolve(r){
     <div class="mhead"><span>${_t("параметр")}</span><span>${_t("сейчас")}</span><span>${_t("порог")}</span><span>${_t("запас")}</span></div>`;
   for (const m of s.rows) {
     const unr = m.status === "unreachable", bad = m.status === "failed";
+    const unit = cu(_t(m.unit, false));
     // Порог показывается ТОЛЬКО у `ok`. У недостижимого на его месте
     // «нет», а граница области и недобор на ней — в строке осязаемого:
     // это другая величина, и ставить её в колонку порога значило бы
@@ -2611,21 +2625,22 @@ async function drawSolve(r){
     const margin = m.status === "ok"
       ? `${m.margin_pct > 0 ? "+" : ""}${f0(m.margin_pct)}%` : "—";
     let tail = "", tailBad = false;
-    if (m.status === "ok") tail = m.hint_edge ? `${_t("на пороге")}: ${esc(cuText(m.hint_edge))}` : "";
-    else if (unr && m.inert) tail = esc(m.note);
+    if (m.status === "ok") tail = m.hint_edge ? `${_t("на пороге")}: ${esc(thresholdHint(m.hint_edge))}` : "";
+    else if (unr && m.inert) tail = esc(_t(m.note, false));
     else if (unr) {
       tailBad = true;
       // Граница — осязаемым, если оно есть: «170 из 170 кресел» читается,
       // «1 доля» — нет.
-      tail = `${_t("даже на границе")} — ${esc(m.limit_about)}${m.hint_limit ? `, ${esc(cuText(m.hint_limit))}`
-          : m.limit != null ? `, ${mu(m.limit, m.unit)} ${esc(cu(m.unit))}` : ""} — ${
+      tail = `${_t("даже на границе")} — ${esc(_t(m.limit_about, false))}${m.hint_limit ? `, ${esc(thresholdHint(m.hint_limit))}`
+          : m.limit != null ? `, ${mu(m.limit, m.unit)} ${esc(unit)}` : ""} — ${
           m.gap_at_limit == null ? _t("недобор не посчитан")
           : (m.gap_at_limit < 0 ? (_t("не хватает") + " ") : (_t("остаётся") + " ")) + m0(Math.abs(m.gap_at_limit)) + (" " + cu(_t("EUR за рейс")))}`;
-    } else { tailBad = true; tail = esc(m.note || _t("расчёт не сошёлся")); }
-    h += `<div class="mrow" title="${esc([m.about, m.split].filter(Boolean).join(" · "))}">
-      <div class="ml"><b>${esc(m.label)}</b><span>${esc(cu(m.unit))} · ${STATUS[m.status]}</span></div>
+    } else { tailBad = true; tail = esc(m.note ? _t(m.note, false) : _t("расчёт не сошёлся")); }
+    const help = [_t(m.about, false), resultText(m.split, RATE_SPLIT)].filter(Boolean).join(" · ");
+    h += `<div class="mrow" title="${escA(help)}">
+      <div class="ml"><b>${esc(_t(m.label, false))}</b><span>${esc(unit)} · ${STATUS[m.status]}</span></div>
       <div class="mv">${mu(m.now, m.unit)}${m.hint_now
-        ? `<span class="cap">${esc(cuText(m.hint_now))}</span>` : ""}</div>
+        ? `<span class="cap">${esc(thresholdHint(m.hint_now))}</span>` : ""}</div>
       <div class="mv"${bad ? ' style="color:var(--warn)"' : ""}>${edge}</div>
       <div class="mv">${margin}</div>
       ${tail ? `<div class="mt${tailBad ? " bad" : ""}">${tail}</div>` : ""}</div>`;
@@ -3116,7 +3131,7 @@ async function drawType(r){
 
 function tabData(r){
   let h = `<p class="lede">${_t("Что стоит на документе, а что на параметрике — по этому маршруту.")}</p><table><tbody>` + r.cost.map(c =>
-    `<tr><td>${esc(c.label||c.item)}</td>
+    `<tr><td>${esc(_t(c.label || c.item, false))}</td>
      <td style="color:var(--faint);font-size:11.5px">${RU[c.prov]||c.prov}</td>
      <td class="v">${m0(c.eur)} ${CUR.code}</td></tr>`).join("") + `</tbody></table>`;
   for (const [ap, d] of Object.entries(r.charge_gaps || {})) {
@@ -3636,7 +3651,7 @@ async function side(d){
   const ref = (d.ref || "").trim();
   const cut = ref.indexOf("/");
   const [domain, key] = cut > 0 ? [ref.slice(0, cut), ref.slice(cut + 1)] : ["", ""];
-  let h = `<span class="close" onclick="closeSheet()">×</span><h3 style="margin-top:0">${esc(routeStepLabel(d.label))}</h3>`;
+  let h = `<span class="close" onclick="closeSheet()">×</span><h3 style="margin-top:0">${esc(resultText(d.label, ROUTE_STEP_LABELS))}</h3>`;
   if (!domain || !key) {
     const links = (typeof d.links === "string" ? JSON.parse(d.links || "[]") : d.links || [])
       .filter(link => /^https?:\/\//i.test(link.url || ""));
@@ -3669,27 +3684,27 @@ async function side(d){
       nodebox.innerHTML = nd.found
         ? `<h3>${_t("Откуда берутся входы")}</h3>` + (nd.inputs.length
             ? `<table class="wrap"><tbody>` + nd.inputs.map(i => `<tr>
-                 <td>${esc(i.label)}<div style="color:var(--faint);font-size:11px">${
-                   esc(i.take)}</div>${(i.sources || []).map(s => `
-                   <div style="font-size:11.5px;margin-top:3px">${esc(s.title || s.id)}${
+                 <td>${esc(_t(i.label, false))}<div style="color:var(--faint);font-size:11px">${
+                   esc(_t(i.take, false))}</div>${(i.sources || []).map(s => `
+                   <div style="font-size:11.5px;margin-top:3px">${esc(_t(s.title || s.id, false))}${
                      s.url ? s.templated
                        ? ` · <span style="color:var(--faint)">${_t("шаблон адреса")}: ${esc(s.url)}</span>`
                        : ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${_t("источник")}</a>`
                      : ""}</div>`).join("")}${(i.unsourced || []).map(u => `
-                   <div style="font-size:11.5px;margin-top:3px;color:var(--guess)">${esc(u)} — ${
+                   <div style="font-size:11.5px;margin-top:3px;color:var(--guess)">${esc(_t(u, false))} — ${
                      _t("в справочнике пусто, работает параметрическая заготовка")}</div>`).join("")}</td>
-                 <td style="color:var(--dim);font-size:12px">${esc(i.unit)}</td>
+                 <td style="color:var(--dim);font-size:12px">${esc(_t(i.unit, false))}</td>
                  <td><span class="chip">${esc(ROLE_RU()[i.role] || i.role)}</span></td></tr>`).join("")
               + `</tbody></table>`
             : `<div class="note quiet"><b>${_t("Входов на карте нет.")}</b> ${_t("Узел")}
                 <span class="num">${esc(d.node)}</span> — ${_t("начало цепочки: вход пользователя или внешний источник.")}</div>`)
-          + (nd.note ? `<p class="lede" style="margin-top:10px">${esc(nd.note)}</p>` : "")
+          + (nd.note ? `<p class="lede" style="margin-top:10px">${esc(_t(nd.note, false))}</p>` : "")
           // Источники стоят у входов (выше), общей кучей их больше нет: у
           // ТОиР в ней был OurAirports — достижимый через блок-время, но
           // читавшийся как источник ставки. Здесь — только то, что стоит
           // рядом для сверки и в расчёт не входит.
           + ((nd.refs || []).length ? `<h3>${_t("Для сверки")} <span style="font-weight:400;color:var(--faint)">· ${_t("в расчёт не входит")}</span></h3><dl class="kv">` +
-              nd.refs.map(s => `<dt></dt><dd style="font-family:inherit">${esc(s.title || s.id)}${
+              nd.refs.map(s => `<dt></dt><dd style="font-family:inherit">${esc(_t(s.title || s.id, false))}${
                 s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ""}${
                 s.license ? `<div style="color:var(--faint);font-size:11.5px">${_t("лицензия")} ${esc(s.license)}</div>` : ""}</dd>`).join("")
               + `</dl><p class="lede">fca bench</p>` : "")
