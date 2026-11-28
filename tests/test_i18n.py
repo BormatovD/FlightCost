@@ -23,7 +23,7 @@ import yaml
 
 WEB = pathlib.Path(__file__).resolve().parents[1] / "flightcostapp" / "web"
 CYR = re.compile(r"[А-Яа-яЁё]")
-T_CALL = re.compile(r'(?<![\w$.])_t\("((?:[^"\\]|\\.)*)"\)')
+T_CALL = re.compile(r'(?<![\w$.])(?:_t|noticePattern)\("((?:[^"\\]|\\.)*)"\)')
 
 
 def norm(s: str) -> str:
@@ -147,8 +147,11 @@ class I18n(unittest.TestCase):
             self.assertEqual(sorted(self.detail_keys - self.cat[lang].keys()), [], f"пояснение без перевода на {lang}")
 
     def test_calculator_templates_keep_all_parameters(self):
-        for key in (norm(json.loads('"' + raw + '"')) for raw in T_CALL.findall(self.script)):
+        for call in T_CALL.finditer(self.script):
+            key = norm(json.loads('"' + call[1] + '"'))
             params = re.findall(r"\{\d+\}", key)
+            if call[0].startswith("noticePattern("):
+                self.assertEqual(params, [f"{{{i}}}" for i in range(1, len(params) + 1)], key)
             if params:
                 for lang in ("en", "de"):
                     self.assertCountEqual(re.findall(r"\{\d+\}", self.cat[lang][key]), params, f"{lang}: {key}")
