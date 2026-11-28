@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import tarfile
 import tempfile
 import unittest
@@ -40,6 +41,29 @@ class ForecastEditionTest(unittest.TestCase):
         self.assertEqual(published_outputs(RELEASES / BASE), RELEASES / EDITION)
         for path in (RELEASES / EDITION, RELEASES / ("a" * 64), Path("/tmp/review")):
             self.assertEqual(published_outputs(path), path)
+
+    def test_shipped_comparison_uses_one_cohort_on_web_and_offline(self):
+        archive = Path(__file__).resolve().parents[1] / "deploy/forecast/edition.tar.gz"
+        with tarfile.open(archive) as bundle:
+            paths = []
+            for name in (WEB, REPORT):
+                page = bundle.extractfile(name).read()
+                index = json.loads(re.search(rb"window\.unifiedRelease=(\{[^\r\n]+\});", page)[1])
+                paths.append(index["assets"]["world"]["2031"].removeprefix("/outputs/"))
+                self.assertIn(b"ForecastModernizationCoverage.comparisons(coverage,lang)", page)
+            self.assertEqual(paths[0], paths[1])
+            data = json.loads(gzip.decompress(bundle.extractfile(paths[0]).read()))
+
+        market = data["fixedPairCoverage"]
+        self.assertEqual((market["scope"], market["year"], market["loadPercentage"]), ("world", 2031, 90))
+        self.assertEqual((market["minSeats"], market["maxSeats"]), (200, 300))
+        self.assertEqual(market["pairs"], 675)
+        self.assertAlmostEqual(market["referenceSegments"], 91_706_479.52142857)
+        self.assertEqual(set(market["variants"]), {"b752_base", "b752_mod", "t214_base", "t214_mod", "xlr_base"})
+        for row in market["variants"].values():
+            for metric in (row["range"], row["economics"]):
+                self.assertLessEqual(metric["pairs"], market["pairs"])
+                self.assertLessEqual(metric["referenceSegments"], market["referenceSegments"])
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
