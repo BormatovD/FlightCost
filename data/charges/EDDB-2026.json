@@ -2,9 +2,9 @@
  "icao": "EDDB",
  "valid_from": "2026-04-01",
  "source": "Flughafen Berlin Brandenburg GmbH, Entgeltordnung BER, gültig ab 01.04.2025, genehmigt 17.01.2025; ставки столбца ab/from 01.04.2026",
- "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber.pdf",
+ "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf",
  "publisher": "Flughafen Berlin Brandenburg GmbH (FBB), утверждается MIL Brandenburg по §19b LuftVG",
- "checked_at": "2026-10-29",
+ "checked_at": "2026-11-29",
  "rules": [
   {
    "code": "landing",
@@ -1272,6 +1272,14 @@
    "rate": 0.54,
    "currency": "EUR",
    "source_note": "§1.4 Schallschutzentgelt, variabler Anteil je Passagier an Bord bei Landung und Start, ab 01.04.2026; грузовая часть 0,54/100 кг не заведена"
+  },
+  {
+   "code": "prm",
+   "base": "per_departing_pax",
+   "rate": 0.89,
+   "currency": "EUR",
+   "events": "takeoff",
+   "source_note": "§4.1, с. 46: 0,89 EUR без НДС один раз за каждого вылетающего пассажира коммерческого пассажирского рейса. §2.3: GAT освобождён. Строка добавлена в действующую расчётную редакцию с 01.04.2026."
   }
  ],
  "scales": {
@@ -1283,6 +1291,6 @@
   "security": "Сбор за авиабезопасность в Германии — федеральная Luftsicherheitsgebühr, в Entgeltordnung FBB её нет",
   "emission": "§1.1.3 1,61 EUR за кг NOx-эквивалента за цикл LTO — требует данных двигателя, по шагу 4 не заводится",
   "waiting_area": "§1.3.2 Warteraumentgelt за вылет по пирсу (Main 192,82 / South 160,68 / North 85,70 EUR) — от типа не зависит, не заведено",
-  "gh_infra": "§3 (центральная инфраструктура) и §4.1 PRM: извлечённый текст PDF обрывается на §1.5.2, ставок не видно — пропуск, не ноль"
+  "gh_infra": "§3 (центральная инфраструктура): услуги зависят от использования, в расчётную сетку не включены"
  }
 }
