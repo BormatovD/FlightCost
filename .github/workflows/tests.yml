@@ -86,9 +86,18 @@ jobs:
           tests.test_tariff_metadata tests.test_service_charges -v
 
   owner-ops-systemd:
+    name: ${{ matrix.name }}
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: owner-ops-systemd
+            args: ''
+          - name: owner-ops-systemd (legacy)
+            args: '--legacy'
     permissions:
       contents: read
     steps:
@@ -102,7 +111,7 @@ jobs:
       - name: Установка, переключение и откат в systemd
         run: |
           sudo --preserve-env=GITHUB_ACTIONS,GITHUB_EVENT_NAME,RUNNER_ENVIRONMENT \
-            /usr/bin/python3 -m tests.owner_ops_rehearsal
+            /usr/bin/python3 -m tests.owner_ops_rehearsal ${{ matrix.args }}
 
   # Выкладка на сервер — только после зелёных тестов, только из main.
   #

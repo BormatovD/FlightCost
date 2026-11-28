@@ -187,8 +187,8 @@ def select(name, version):
     temporary.replace(path)
 
 
-def wait_idle():
-    deadline = time.monotonic() + 40
+def wait_idle(timeout=40):
+    deadline = time.monotonic() + timeout
     while True:
         states = subprocess.check_output(['systemctl', 'show', '-p', 'ActiveState', '--value', *ONESHOTS], text=True)
         if not {'active', 'activating', 'deactivating', 'reloading'} & set(states.split()):

@@ -1,17 +1,21 @@
 """Exercise real FlightCost units on a disposable GitHub-hosted Ubuntu VM."""
 
+import argparse
 from contextlib import closing, contextmanager
 import gzip
 import hashlib
 import hmac
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import sqlite3
 import subprocess
 from tempfile import TemporaryDirectory
+from threading import Thread
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -26,6 +30,10 @@ OBSERVER = Path("research/demand-2026-11/fare-observer")
 SERVICE_DIR = Path("/etc/systemd/system")
 FCA = Path("/srv/fca")
 OPS = Path("/opt/fca-owner-ops")
+LEGACY = Path("/opt/fca-fixture-legacy")
+SITE = FCA / "app"
+PUBLISH = "fca-owner-ops-publish"
+OPTIONAL_TIMER = "fca-fo-discovery.timer"
 SPOOL = Path("/var/spool/fca-fare-observer")
 QUEUE = Path("/var/lib/fca-fo-tickets/queue.sqlite3")
 STAGING = Path("/var/lib/fca-fo-ingest/staging.sqlite3")
@@ -52,9 +60,9 @@ ORDINARY = "JFK-LHR"
 UNSUPPORTED = "JFK-OPP"
 
 
-def command(*args, capture=False, check=True):
+def command(*args, capture=False, check=True, timeout=75):
     return subprocess.run(
-        args, check=check, text=True, stdout=subprocess.PIPE if capture else None, timeout=75,
+        args, check=check, text=True, stdout=subprocess.PIPE if capture else None, timeout=timeout,
     ).stdout
 
 
@@ -84,9 +92,9 @@ def guard():
         raise SystemExit("The rehearsal requires a VM with systemd as PID 1")
     units = (BOT, ADMIN, SNAPSHOT, DISPATCH, "fca-agent@.service", "fca-fo@.service",
              TICKETS, INGEST, CHARGES, DISCOVERY, *TRIGGERS,
-             "fca-fo-charges.timer", "fca-fo-discovery.timer")
+             "fca-fo-charges.timer", OPTIONAL_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
     paths = (
-        FCA, OPS, Path("/opt/fca-fare-observer"), SPOOL, QUEUE.parent, STAGING.parent,
+        FCA, OPS, LEGACY, Path("/opt/fca-fare-observer"), SPOOL, QUEUE.parent, STAGING.parent,
         Path("/var/lib/fca-admin-snapshot"), Path("/var/lib/fca-fo-charges"),
         Path("/var/lib/fca-fo-discovery"), Path("/etc/fca"), Path("/etc/fca-fare-observer"),
         *(SERVICE_DIR / unit for unit in units),
@@ -123,6 +131,113 @@ ExecStart=/usr/bin/touch /srv/fca/agent/dispatch-%i
     for unit in (BOT, "fca-fo@.service"):
         write(SERVICE_DIR / f"{unit}.d/99-ci-offline.conf",
               "[Service]\nPrivateNetwork=yes\nIPAddressDeny=any\n")
+
+
+def install_legacy(release_id):
+    release_module = runpy.run_path(str(RELEASE))
+    release_module["provision_state"]()
+    launcher = ROOT / "deploy/owner-ops/run.sh"
+    lines = launcher.read_text(encoding="utf-8")
+    original = 'release=$(readlink -f "$base/current")'
+    assert lines.count(original) == 1
+    write(LEGACY / "run.sh", lines.replace(original, f'release="$base/releases/{release_id}"'), 0o555)
+    configs = release_module["configs"]()
+    configs[SERVICE_DIR / f"{BOT}.d/99-editorial-queue.conf"] = configs.pop(
+        SERVICE_DIR / f"{BOT}.d/95-owner-ops.conf"
+    )
+    for path, data in configs.items():
+        write(path, data.decode().replace("/opt/fca-owner-ops/run.sh", str(LEGACY / "run.sh")))
+    # Preserve an explicitly active optional timer without a collection racing the comparison.
+    write(SERVICE_DIR / f"{OPTIONAL_TIMER}.d/99-fixture-clock.conf",
+          "[Timer]\nOnCalendar=\nOnCalendar=2050-01-01 00:00:00 UTC\n")
+    systemctl("daemon-reload")
+    systemctl("enable", "--now", BOT, ADMIN, *TRIGGERS, OPTIONAL_TIMER)
+    legacy_paths = set(configs) | {
+        SERVICE_DIR / f"{unit}.d/99-ci-offline.conf" for unit in (BOT, "fca-fo@.service")
+    }
+    legacy_paths.add(SERVICE_DIR / f"{OPTIONAL_TIMER}.d/99-fixture-clock.conf")
+    return {path: path.read_bytes() for path in legacy_paths}
+
+
+def as_deploy(*args, capture=False):
+    return command("runuser", "-u", "deploy", "--", *args, capture=capture)
+
+
+def prepare_publication():
+    command("useradd", "--system", "--user-group", "--no-create-home", "deploy")
+    command("chown", "deploy:deploy", FCA)
+    command("install", "-d", "-o", "deploy", "-g", "deploy", "-m0755", SITE)
+    as_deploy("git", "-C", SITE, "init", "--quiet")
+
+    def commit_site(label):
+        as_deploy("sh", "-c", 'printf "%s\\n" "$1" > "$2"', "fixture",
+                  label, SITE / "fixture.txt")
+        as_deploy("git", "-C", SITE, "add", "fixture.txt")
+        as_deploy("git", "-C", SITE, "-c", "user.name=Owner Ops Fixture",
+                  "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", label)
+        return as_deploy("git", "-C", SITE, "rev-parse", "HEAD", "HEAD^{tree}", capture=True).splitlines()
+
+    old_commit, _ = commit_site("legacy site")
+    commit, tree = commit_site("reviewed site")
+    as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", old_commit)
+    prepared = OPS / "prepared" / tree
+    for directory in (Path("deploy/owner-ops"), OBSERVER / "units"):
+        shutil.copytree(ROOT / directory, prepared / directory,
+                        ignore=shutil.ignore_patterns("__pycache__"))
+    for relative in (Path("deploy/fca-bot.service"), Path("flightcostapp/probe.py")):
+        target = prepared / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, target)
+    return prepared / "deploy/owner-ops", old_commit, commit, tree
+
+
+@contextmanager
+def health(revision):
+    class FixtureHealth(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != probe_url("/healthz"):
+                self.send_error(404)
+                return
+            payload = json.dumps({"version": revision[0][:7]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+    with HTTPServer(("127.0.0.1", 8000), FixtureHealth) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def publish(prepared, old_commit, commit, tree, version):
+    def signal(revision):
+        as_deploy("sh", "-c", 'printf "%s\\n" "$1" > "$2"', "fixture",
+                  revision, FCA / "owner-ops.ready")
+
+    result = OPS / "publish-result"
+    displayed_revision = [old_commit]
+    with health(displayed_revision):
+        command("/usr/bin/python3", "-B", prepared / "publish.py", "arm", tree, version)
+        assert service_property(f"{PUBLISH}.path", "ActiveState") == "active"
+        signal(old_commit)
+        eventually(lambda: f"Finished {PUBLISH}.service" in journal(f"{PUBLISH}.service"))
+        assert not result.exists() and not (OPS / "current").is_symlink()
+
+        as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", commit)
+        displayed_revision[0] = commit
+        signal(commit)
+        eventually(result.is_file, timeout=90)
+        assert result.read_text(encoding="ascii") == f"{tree} {commit} {version} applied\n"
+        eventually(lambda: service_property(f"{PUBLISH}.service", "ActiveState") == "inactive")
+        command("/usr/bin/python3", "-B", prepared / "publish.py", "disarm", tree, version)
+        assert not (OPS / "publish-tree").exists()
+        assert not any((SERVICE_DIR / f"{PUBLISH}.{suffix}").exists() for suffix in ("service", "path"))
 
 
 def replace_once(path, old, new):
@@ -220,8 +335,8 @@ def request(path, *, owner=None, body=None, status=200):
     return data
 
 
-def eventually(action):
-    deadline = time.monotonic() + 20
+def eventually(action, *, timeout=20):
+    deadline = time.monotonic() + timeout
     while True:
         try:
             if action():
@@ -260,8 +375,12 @@ def oneshot(unit, release_id):
         eventually(lambda: journal(unit).count(boundary) > before.count(boundary))
 
 
-def check_active(release_id, name, previous=None):
-    assert (OPS / "current").resolve() == OPS / "releases" / release_id
+def check_active(release_id, name, previous=None, *, legacy=False):
+    current = OPS / "current"
+    if legacy:
+        assert not current.exists() and not current.is_symlink()
+    else:
+        assert current.resolve() == OPS / "releases" / release_id
     invocations = {}
     for service, role in ((ADMIN, "admin"), (BOT, "bot")):
         assert systemctl("is-active", service, capture=True).strip() == "active"
@@ -321,15 +440,20 @@ def pause_timers():
                            for unit in (SNAPSHOT, TICKETS, INGEST)))
 
 
-def run(work):
+def run(work, *, legacy):
     queue_seed(work / "queue.json.gz")
     first, second = stage(work, "A", 111), stage(work, "B", 222)
     assert first != second
     provision()
+    if legacy:
+        publication = prepare_publication()
     with proxy(work):
         print("Installing fixture release A", flush=True)
-        release("install", first)
-        invocations = check_active(first, "A")
+        if legacy:
+            legacy_files = install_legacy(first)
+        else:
+            release("install", first)
+        invocations = check_active(first, "A", legacy=legacy)
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(CHARGES, first)
@@ -362,7 +486,14 @@ def run(work):
         systemctl("start", SNAPSHOT_TIMER, *DATA_TIMERS)
 
         print("Switching to fixture release B", flush=True)
-        release("activate", second)
+        if legacy:
+            publish(*publication, second)
+            assert service_property(OPTIONAL_TIMER, "ActiveState") == "active"
+            assert service_property("fca-fo-charges.timer", "ActiveState") == "inactive"
+            assert len(list(SERVICE_DIR.glob("*.service.d/zz-owner-ops.conf"))) == 7
+            assert all(path.read_bytes() == data for path, data in legacy_files.items())
+        else:
+            release("activate", second)
         invocations = check_active(second, "B", invocations)
         pause_timers()
         assert ticket_state() == expected_queue
@@ -383,8 +514,15 @@ def run(work):
         systemctl("start", SNAPSHOT_TIMER, *DATA_TIMERS)
 
         print("Rolling back to fixture release A", flush=True)
-        release("rollback")
-        check_active(first, "A", invocations)
+        if legacy:
+            command("/usr/bin/python3", "-B", publication[0] / "migrate.py", "rollback", second, timeout=120)
+            assert all(path.read_bytes() == data for path, data in legacy_files.items())
+            assert not list(SERVICE_DIR.glob("*.service.d/zz-owner-ops.conf"))
+            assert service_property(OPTIONAL_TIMER, "ActiveState") == "active"
+            assert service_property("fca-fo-charges.timer", "ActiveState") == "inactive"
+        else:
+            release("rollback")
+        check_active(first, "A", invocations, legacy=legacy)
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(INGEST, first)
@@ -397,11 +535,14 @@ def run(work):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy", action="store_true")
+    args = parser.parse_args()
     guard()
     try:
         with TemporaryDirectory(prefix="fca-owner-ops-") as temp:
-            run(Path(temp))
+            run(Path(temp), legacy=args.legacy)
     except Exception:
-        for unit in (ADMIN, BOT, SNAPSHOT, DISPATCH, TICKETS, INGEST, CHARGES, DISCOVERY):
+        for unit in (ADMIN, BOT, SNAPSHOT, DISPATCH, TICKETS, INGEST, CHARGES, DISCOVERY, f"{PUBLISH}.service"):
             command("journalctl", "--boot", "--no-pager", "-n", "35", "-u", unit, check=False)
         raise
