@@ -14,7 +14,6 @@ from forecast_edition import PAGES, manifest, unpack
 from flightcostapp.forecast_release import BASE
 
 
-ROOT = Path(__file__).resolve().parents[1]
 WEB = "forecast-web/forecast.html"
 OFFLINE = "forecast-final/report.html"
 WEB_MANIFEST = "forecast-web/manifest.json"
@@ -99,10 +98,40 @@ def coverage(report, index, market, engineering):
             "economics": {"pairs": len(passing), "referenceSegments": economic["reference_segments_on_passing_pairs"],
                           "ownSegments": economic["own_modeled_segments"]},
         }
+    aircraft = {}
+    for code, baseline, concept in (("B752", "b752_base", "b752_mod"), ("T214", "t214_base", "t214_mod")):
+        candidates = [(row["variants"][baseline], row["variants"][concept], row["variants"]["xlr_base"])
+                      for row in rows]
+        aircraft[code] = {
+            "before": variants[baseline]["economics"]["pairs"], "after": variants[concept]["economics"]["pairs"],
+            "added": sum(after["passed"] and not before["passed"] for before, after, _ in candidates),
+            "lost": sum(before["passed"] and not after["passed"] for before, after, _ in candidates),
+            "beats_profitable_xlr": sum(after["passed"] and xlr["passed"]
+                                        and after["programme"]["annual_usd"] > xlr["programme"]["annual_usd"]
+                                        for _, after, xlr in candidates),
+            "positive_without_positive_xlr": sum(after["passed"] and not xlr["passed"] for _, after, xlr in candidates),
+            "lists": {},
+        }
+    comparison = {"B752": "b752_mod", "T214": "t214_mod", "A321XLR": "xlr_base"}
+    leaders = dict.fromkeys(comparison, 0)
+    for row in rows:
+        offers = [(row["variants"][key]["programme"]["annual_usd"], code)
+                  for code, key in comparison.items() if row["variants"][key]["passed"]]
+        require(offers, "Each pair in the comparison needs a positive programme")
+        top = max(amount for amount, _ in offers)
+        winners = [code for amount, code in offers if amount == top]
+        if len(winners) == 1:
+            leaders[winners[0]] += 1
+    leaders["ties"] = len(rows) - sum(leaders.values())
     return {"scope": "world", "year": 2031, "loadPercentage": load, "minSeats": minimum, "maxSeats": maximum,
             "minDistanceKm": near, "maxDistanceKm": far, "pairs": len(rows), "referenceSegments": reference,
             "localJourneys": local_journeys, "monthlyLeaseUsd": lease,
             "variants": variants,
+            "rangePoints": sorted([designs[key][1], value["range"]["referenceSegments"]]
+                                  for key, value in variants.items()),
+            "routes": {"city_pairs": len(rows), "unique_profitable_three": len(rows), "aircraft": aircraft,
+                       "xlr_positive": variants["xlr_base"]["economics"]["pairs"], "leaders": leaders,
+                       "monthlyLease": lease},
             "evidence": {"study": assumptions["edition"], "ledgerSha256": summary["sources"]["ledger"]["sha256"],
                          "pairAuditSha256": summary["pair_audit"]["sha256"]}}
 
@@ -114,39 +143,81 @@ def replace_once(body, old, new):
     return body.replace(old, new, 1)
 
 
-def update_page(page, current_path, next_path, script, style):
+FIXED_COPY = """  function fixedCoverageCopy(data) {
+    const lang = document.documentElement.dataset.siteLang || document.documentElement.lang;
+    const amount = new Intl.NumberFormat(lang, {maximumFractionDigits:1});
+    const pct = new Intl.NumberFormat(lang, {style:'percent', maximumFractionDigits:1});
+    const total = amount.format(data.referenceSegments / 1e6);
+    const pairs = amount.format(data.pairs);
+    const copy = {
+      ru: {
+        range: `На отметках показаны годовые пассажирские сегменты на линиях в пределах дальности с полным салоном. Сравнение охватывает ${pairs} пар с одними и теми же аэропортами и ${total} млн сегментов по выбранным расписаниям.`,
+        pairsLabel: 'Пар в выборке', million: 'млн',
+        economics: `Охват по экономике показывает долю из ${total} млн сегментов на линиях с положительным вкладом. Для двух проектов приведены значения до и после модернизации.`,
+      },
+      en: {
+        range: `The labels show annual passenger segments on routes within full-cabin range. The comparison covers ${pairs} pairs with the same airports and ${total} million segments on the selected schedules.`,
+        pairsLabel: 'Pairs in the sample', million: 'million',
+        economics: `Economic coverage is the share of ${total} million segments on routes with positive contribution. Both projects show the baseline and the upgraded configuration.`,
+      },
+      de: {
+        range: `Die Markierungen zeigen jährliche Passagiersegmente auf Strecken innerhalb der Reichweite bei voller Kabine. Der Vergleich umfasst ${pairs} Paare mit denselben Flughäfen und ${total} Mio. Segmente in den gewählten Flugplänen.`,
+        pairsLabel: 'Paare in der Stichprobe', million: 'Mio.',
+        economics: `Die wirtschaftliche Abdeckung ist der Anteil von ${total} Mio. Segmenten auf Strecken mit positivem Deckungsbeitrag. Beide Projekte zeigen die Ausgangsversion und den Entwurf.`,
+      },
+    };
+    const labels = copy[lang] || copy.ru;
+    const covered = key => {
+      const segments = data.variants[key].economics.referenceSegments;
+      return `${amount.format(segments / 1e6)} ${labels.million} (${pct.format(segments / data.referenceSegments)})`;
+    };
+    const tu = lang === 'ru' ? 'Ту-214' : 'Tu-214';
+    return {...labels, economics: labels.economics +
+      ` Boeing 757-200 · ${covered('b752_base')} → ${covered('b752_mod')}. ` +
+      `${tu} · ${covered('t214_base')} → ${covered('t214_mod')}. A321XLR · ${covered('xlr_base')}.`};
+  }
+"""
+
+
+def update_page(page, current_path, next_path):
     marker, = INDEX.finditer(page)
     index = json.loads(marker[0])
     require(index["assets"]["world"]["2031"] == current_path, "Web and offline market indices disagree")
     index["assets"]["world"]["2031"] = next_path
     page = page[:marker.start()] + script_data(index) + page[marker.end():]
     for old, new in (
-        ("</head>", b"<style>\n" + style + b"\n</style>\n</head>"),
-        ("window.UnifiedForecast =", script + b"\nwindow.UnifiedForecast ="),
-        ("let mrScope=params.get('mr_scope') || scope;",
-         "let mrScope=params.get('mr_scope') || (['country','route_scope','region'].some(key=>params.has(key)) ? scope : 'world');"),
+        ("  function tenTonneRoutes(yearData, code) {",
+         FIXED_COPY + "  function tenTonneRoutes(yearData, code, economicsNote) {"),
+        ("summary,'Прибыльные городские пары по типам');",
+         "summary,'Прибыльные городские пары по типам')+(economicsNote?'<p class=\"mr-note\" translate=\"no\">'+esc(economicsNote)+'</p>':'');"),
         ("const tenData=tenTonne && loadPercent===defaultLoad ? tenScope : null;",
          """const coverage = study==='ten_116' && d.scope==='world' && Number(d.year)===2031 &&
         loadPercent===d.fixedPairCoverage?.loadPercentage ? d.fixedPairCoverage : null;
-      const lang = document.documentElement.dataset.siteLang || document.documentElement.lang;
-      const tenData=tenTonne && loadPercent===defaultLoad && !coverage ? tenScope : null;"""),
-        ("(s?'<div class=\"mr-kpis\">", "(coverage ? ForecastModernizationCoverage.overview(coverage,lang) : s?'<div class=\"mr-kpis\">"),
-        ("scopeLabel:scopeLabel(mrScope)},type=>", "scopeLabel:scopeLabel(mrScope),segmentCoverage:Boolean(coverage)},type=>"),
-        ("if(d.traffic?.length)chart.after(demandNote);",
-         """if(coverage) chart.querySelector('.mr-modernization').insertAdjacentHTML('afterend',
-        ForecastModernizationCoverage.comparisons(coverage,lang));
-      else if(d.traffic?.length)chart.after(demandNote);"""),
+      const fixedCopy = coverage ? fixedCoverageCopy(coverage) : null;
+      const tenData=coverage ? coverage.routes : (tenTonne && loadPercent===defaultLoad ? tenScope : null);"""),
+        ("['Городских пар в диапазоне',s.city_pairs]", "[fixedCopy?.pairsLabel || 'Городских пар в диапазоне',s.city_pairs]"),
+        ("'<p class=\"mr-note\">Внутренних городских пар — '", "(coverage?'':'<p class=\"mr-note\">Внутренних городских пар — '"),
+        ("fmt(s.lost)+'.</p>':", "fmt(s.lost)+'.</p>'):"),
+        ("[mrScope]:d.traffic || []", "[mrScope]:coverage?.rangePoints || d.traffic || []"),
+        ("scopeLabel:scopeLabel(mrScope)},type=>", "scopeLabel:scopeLabel(mrScope),fixedRangeNote:fixedCopy?.range},type=>"),
+        ("if(d.traffic?.length)chart.after(demandNote);", "if(!coverage && d.traffic?.length)chart.after(demandNote);"),
+        ("tenTonneRoutes(tenData,aircraft)", "tenTonneRoutes(tenData,aircraft,fixedCopy?.economics)"),
         ("if(before && after)design.insertAdjacentHTML", "if(!coverage && before && after)design.insertAdjacentHTML"),
         ("scopeLabel, floorKm:data.traffic.minimumKm};",
-         "scopeLabel, floorKm:data.traffic.minimumKm, segmentCoverage:selection.segmentCoverage};"),
-        ("      const heading=document.createElement('h3');\n      heading.className='mp-traffic-heading';",
-         "      if (this.selection.segmentCoverage) return;\n      const heading=document.createElement('h3');\n      heading.className='mp-traffic-heading';"),
+         "scopeLabel, floorKm:data.traffic.minimumKm, fixedRangeNote:selection.fixedRangeNote};"),
         ("const {base, after, rows, study, year}=this.selection;",
-         "const {base, after, rows, study, year, segmentCoverage}=this.selection;"),
-        ("const notes=['Над каждой отметкой указан годовой поток на маршрутах от 4 000 км до этой дальности.'];",
-         "const notes=segmentCoverage ? [] : ['Над каждой отметкой указан годовой поток на маршрутах от 4 000 км до этой дальности.'];"),
+         "const {base, after, rows, study, year, fixedRangeNote}=this.selection;"),
+        ("this.querySelector('[data-mp=\"capacity-note\"]').textContent=notes.join(' ');",
+         """const note = this.querySelector('[data-mp="capacity-note"]');
+      if (fixedRangeNote) {
+        note.setAttribute('translate','no');
+        note.textContent=[fixedRangeNote,...notes.slice(1).map(value=>window.ForecastLanguage?.text(value) || value)].join(' ');
+      } else {
+        note.removeAttribute('translate');
+        note.textContent=notes.join(' ');
+      }"""),
         ("'<p>Для каждой городской пары берём кратчайшее из допустимых плеч",
-         "(segmentCoverage ? '' : '<p>Для каждой городской пары берём кратчайшее из допустимых плеч"),
+         "(fixedRangeNote ? '' : '<p>Для каждой городской пары берём кратчайшее из допустимых плеч"),
         ("зависит также от тарифа, частоты и предложения конкурентов.</p>'+",
          "зависит также от тарифа, частоты и предложения конкурентов.</p>')+"),
     ):
@@ -177,14 +248,9 @@ def build(report, prior, base_manifest, output):
     world["fixedPairCoverage"] = coverage(report, index, world, web_asset(index["engineering"]))
     resource = gzip.compress(compact(world), mtime=0)
     resource_name = f"forecast-web/{sha(resource)}.json.gz"
-    source = ROOT / "flightcostapp/web/forecast-modernization-coverage"
-    script = source.with_suffix(".js").read_bytes().strip()
-    style = source.with_suffix(".css").read_bytes().strip()
-    require(b"</script" not in script.lower() and b"</style" not in style.lower(), "Unsafe inline coverage assets")
-
     new = json.loads(entries[WEB_MANIFEST])
     for name in (WEB, OFFLINE):
-        entries[name] = update_page(entries[name], world_url, "/outputs/" + resource_name, script, style)
+        entries[name] = update_page(entries[name], world_url, "/outputs/" + resource_name)
     entries[resource_name] = resource
     new["base"][OFFLINE] = sha(entries[OFFLINE])
     new["assets"][WEB] = sha(entries[WEB])

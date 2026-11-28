@@ -42,7 +42,7 @@ class ForecastEditionTest(unittest.TestCase):
         for path in (RELEASES / EDITION, RELEASES / ("a" * 64), Path("/tmp/review")):
             self.assertEqual(published_outputs(path), path)
 
-    def test_shipped_comparison_uses_one_cohort_on_web_and_offline(self):
+    def test_shipped_range_chart_uses_one_cohort_on_web_and_offline(self):
         archive = Path(__file__).resolve().parents[1] / "deploy/forecast/edition.tar.gz"
         with tarfile.open(archive) as bundle:
             paths = []
@@ -50,7 +50,10 @@ class ForecastEditionTest(unittest.TestCase):
                 page = bundle.extractfile(name).read()
                 index = json.loads(re.search(rb"window\.unifiedRelease=(\{[^\r\n]+\});", page)[1])
                 paths.append(index["assets"]["world"]["2031"].removeprefix("/outputs/"))
-                self.assertIn(b"ForecastModernizationCoverage.comparisons(coverage,lang)", page)
+                self.assertIn(b"coverage?.rangePoints || d.traffic || []", page)
+                self.assertIn(b"group('mp-range-row',base)", page)
+                self.assertIn(b"'mp-rail common'", page)
+                self.assertNotIn(b'class="mfc"', page)
             self.assertEqual(paths[0], paths[1])
             data = json.loads(gzip.decompress(bundle.extractfile(paths[0]).read()))
 
@@ -60,6 +63,10 @@ class ForecastEditionTest(unittest.TestCase):
         self.assertEqual(market["pairs"], 675)
         self.assertAlmostEqual(market["referenceSegments"], 91_706_479.52142857)
         self.assertEqual(set(market["variants"]), {"b752_base", "b752_mod", "t214_base", "t214_mod", "xlr_base"})
+        distances = {"b752_base": 5287, "b752_mod": 7994, "t214_base": 4114, "t214_mod": 7572, "xlr_base": 8036}
+        self.assertEqual(market["rangePoints"], sorted([distances[key], row["range"]["referenceSegments"]]
+                                                      for key, row in market["variants"].items()))
+        self.assertEqual(market["routes"]["xlr_positive"], 525)
         for row in market["variants"].values():
             for metric in (row["range"], row["economics"]):
                 self.assertLessEqual(metric["pairs"], market["pairs"])
