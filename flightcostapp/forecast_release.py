@@ -2,8 +2,8 @@
 from pathlib import Path
 
 BASE = "fdbb33d8682c1ea399b96ac1309e9d5e64f015a186aeb4c387265c721e3db270"
-EDITION = "13fcb01474010903fad957fd24871aec87e6930cc3a6160b95bb312608edf96c"
-ARCHIVE_SHA256 = "1845d18066ac74ae2a73d5bc7a57ab163db7e8ad152b2f9f7fb638ca55ac8605"
+EDITION = "34de50d562c4562c629c661af9b34d8c6dc8cefbedb415fae80cb2cb2a425f8f"
+ARCHIVE_SHA256 = "bdc0f804df640da0e6f72d81ce3b4af0b8d1e7afb52256c7abefb67d84f90f76"
 RELEASES = Path("/srv/fca/site/forecast-releases")
 
 

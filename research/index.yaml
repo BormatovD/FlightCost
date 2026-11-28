@@ -37,6 +37,34 @@ items:
     assets:
     - cover.jpg
     - historical-2010-2024.csv
+  - slug: demand-series-02-2026-11
+    date: '2026-11-28'
+    report: demand-series-2026-11/02/report.html
+    calc: planned
+    calc_note: *id001
+    lang: ru
+    title:
+      ru: От демографии к спросу
+      en: From demography to demand
+      de: Von der Demografie zur Nachfrage
+    lede:
+      ru: Если население растёт, будет ли больше пассажиров на конкретной линии? Сначала считаем на примере
+        Хитроу — Схипхол, затем проверяем этот способ прогноза на истории.
+      en: If the population grows, will a particular route carry more passengers? We start with Heathrow–Schiphol,
+        then test the forecasting method on historical data.
+      de: Wächst mit der Bevölkerung auch der Verkehr auf einer bestimmten Strecke? Wir rechnen das für
+        Heathrow–Schiphol durch und prüfen die Methode anschließend an historischen Daten.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    site_chrome: true
   - slug: demand-series-intro-2026-11
     date: '2026-11-17'
     report: demand-series-2026-11/intro/report.html
@@ -70,84 +98,6 @@ items:
     - macro-backtest.csv
     - route-entry-by-history.csv
     - verification.csv
-  - slug: demand-series-02-2026-11
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №2 · От демографии к спросу
-      en: No. 2 · From demography to demand
-      de: Nr. 2 · Von der Demografie zur Nachfrage
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
-  - slug: demand-series-03-2026-11
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №3 · Исторические изменения
-      en: No. 3 · Historical changes
-      de: Nr. 3 · Historische Veränderungen
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
-  - slug: demand-series-04-2026-11
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №4 · Покрытие по аэропортам вылета
-      en: No. 4 · Coverage by departure airport
-      de: Nr. 4 · Abdeckung nach Abflughafen
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-05-2026-11
     date: '2026-11-17'
     report: demand-series-2026-11/planned.html

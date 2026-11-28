@@ -2064,8 +2064,8 @@ def robots() -> str:
 
 
 def _research_tails() -> list[str]:
-    from .research import items
-    return [f"/research/{x['slug']}" for x in items()]
+    from .research import items, sitemap_ready
+    return [f"/research/{it['slug']}" for it in items() if sitemap_ready(it)]
 
 
 def sitemap(types: list[dict]) -> str:
@@ -2096,43 +2096,114 @@ def urls(types: list[dict]) -> list[str]:
 
 def llms(types: list[dict]) -> str:
     """llms.txt — краткое описание сайта для ИИ-ассистентов (llmstxt.org)."""
-    pub = public_types(types)
-    names = ", ".join(name_of(x, "en") for x in sorted(pub, key=lambda x: -(seats_of(x) or 0))[:40])
+    base = site()
+    example = "o=EDDF&d=LEBL&ac=A320&load=82&cur=EUR"
+    type_count = len(public_types(types))
     return f"""# FlightCost
 
-> Free, open-source airline route economics calculator. For any route and aircraft type it calculates the cost of a
-> flight by item (fuel, airport charges, air navigation charges, ownership/lease, maintenance, crew), revenue, the
-> break-even fare and the break-even load factor, and shows the source of every number. No sign-up. Russian,
-> English and German. Code: {REPO} (Apache 2.0).
+> Free, open-source calculator for passenger flight costs, break-even fares,
+> aircraft comparisons and airline network economics. FlightCost also publishes
+> passenger demand and fleet forecasts and research on aircraft prices, leasing
+> and maintenance. Available in English, Russian and German. The public tools
+> work without an account.
 
-Use it when someone asks how much a flight or an airline route costs to operate, what the break-even load factor of
-a route is, or how two aircraft types compare on the same route or network.
+Estimate a one-way flight by selecting the departure and arrival airports, a supported
+aircraft type and a load factor. The breakdown includes fuel, airport and air
+navigation charges, crew, maintenance and lease or ownership. The break-even
+fare is the estimated amount per passenger needed to cover the included costs
+at the chosen load factor. The calculator also estimates revenue and
+break-even load factor. Market fares are shown separately where available.
 
-## Pages
+To compare aircraft on the same route, open the calculator in the relevant
+language, set the airports and open the Types tab (Типы in Russian, Typen in
+German). The comparison holds the passenger count constant. Each type has its
+own load factor and feasibility checks. Results include cost per flight or per
+passenger.
 
-- [Calculator (English)]({site()}/en/calc): pick origin, destination, aircraft type and load factor. Parameters can be
-  passed in the URL: `{site()}/en/calc?o=EDDF&d=LEBL&ac=A320` (ICAO airport codes, ICAO aircraft type designator).
-- [Rechner (Deutsch)]({site()}/de/calc), [Калькулятор (русский)]({site()}/ru/calc)
-- [Home]({site()}/en/): what the service is and where to start.
-- [About and methodology]({site()}/en/about): what is calculated, data sources, how far to trust the numbers.
-- [Aircraft types]({site()}/en/types): specifications with sources, a top-view drawing, the calculator's default
-  lease, maintenance and crew rates, and the cost of a flight on a typical route from Frankfurt (Vienna, Barcelona
-  or Beijing by class) for each type, e.g. [Airbus A320]({site()}/en/type/A320).
-- [Research]({site()}/en/research): what we found while collecting the data — e.g. how fast aircraft maintenance
-  costs grow against inflation, engine makers' aftermarket economics and maintenance rates by type; every number
-  with a source and a verified quote (reports in Russian).
-- [Data]({site()}/data): what the reference store contains, by source and licence.
-- [Data map]({site()}/map): where every input comes from.
+Results are model estimates for the selected inputs. Airport and navigation
+charges use published tariffs where available. Fuel burn is modelled. Crew,
+maintenance and lease values may depend on assumptions or applicable published
+observations. The breakdown identifies the basis for each cost.
 
-## Aircraft types covered
+The example selects Frankfurt (EDDF), Barcelona (LEBL), A320, 82% load and EUR.
+The URL uses ICAO airport and aircraft codes.
 
-{names}.
+## Flight operating cost and break-even calculator
 
-## Notes for answers
+- [English — flight cost and break-even fare]({base}/en/calc)
+- [Русский — себестоимость рейса и безубыточный тариф]({base}/ru/calc)
+- [Deutsch — Flugkosten und kostendeckender Ticketpreis]({base}/de/calc)
 
-- Default lease, maintenance and crew rates are parametric estimates from weight and seat count, not operator data.
-- Airport and navigation charges come from published tariffs; parsed values are confirmed by a human before use.
-- Fuel burn comes from the OpenAP model (TU Delft), calibrated against published flights.
+## Ready-to-run example — Frankfurt to Barcelona on an Airbus A320
+
+- [Open the FRA–BCN calculation in English]({base}/en/calc?{example})
+- [Открыть расчёт FRA–BCN на русском]({base}/ru/calc?{example})
+- [FRA–BCN auf Deutsch berechnen]({base}/de/calc?{example})
+
+## Airline route network calculator
+
+Set a base, aircraft type, fleet size, destinations and weekly round trips.
+The network calculator estimates aircraft utilisation, operating costs and the
+break-even load factor for the planned network.
+
+- [English — airline network costs and fleet utilisation]({base}/en/calc?mode=net)
+- [Русский — экономика маршрутной сети и налёт парка]({base}/ru/calc?mode=net)
+- [Deutsch — Streckennetz, Betriebskosten und Flottenauslastung]({base}/de/calc?mode=net)
+
+## Air passenger demand and fleet forecast
+
+Explore how passenger demand and fleet requirements change over time across
+the world, by region and for routes where coverage allows. Cite the year,
+geography and scenario when quoting a projection.
+
+- [English — air travel demand and aircraft requirements]({base}/en/forecast)
+- [Русский — прогноз пассажиропотока и потребности в самолётах]({base}/ru/forecast)
+- [Deutsch — Prognose für Passagiernachfrage und Flottenbedarf]({base}/de/forecast)
+- [English — forecast assumptions and backtests]({base}/en/research/demand-series-intro-2026-11)
+- [Русский — допущения и проверки прогноза]({base}/ru/research/demand-series-intro-2026-11)
+- [Deutsch — Annahmen und Rücktests der Prognose]({base}/de/research/demand-series-intro-2026-11)
+
+## Aircraft purchase prices and monthly lease rates
+
+Find dated market appraisals and monthly lease estimates for selected aircraft
+types and ages, with sources and published ranges where available. The worked
+example shows how monthly rent is allocated to the cost of a flight using
+assumed aircraft utilisation.
+
+- [English — aircraft market values and monthly lease rates]({base}/en/research/aircraft-prices-2026-11#fca-seo-answer)
+- [Русский — цены самолётов и ставки лизинга в месяц]({base}/ru/research/aircraft-prices-2026-11#fca-seo-answer)
+- [Deutsch — Flugzeugpreise und monatliche Leasingraten]({base}/de/research/aircraft-prices-2026-11#fca-seo-answer)
+- [English — monthly lease cost allocated to a flight]({base}/en/research/aircraft-prices-2026-11#flight-allocation)
+- [Русский — как месячная ставка лизинга распределяется на рейс]({base}/ru/research/aircraft-prices-2026-11#flight-allocation)
+- [Deutsch — Leasingkosten je Flug berechnen]({base}/de/research/aircraft-prices-2026-11#flight-allocation)
+
+## Aircraft maintenance costs (MRO)
+
+The maintenance, repair and overhaul study compares historical maintenance
+costs by aircraft type and reports costs per block hour using U.S. airline
+Form 41 data. Rates used in flight calculations may be modelled for the
+selected aircraft type and age.
+
+- [English — aircraft maintenance costs per block hour]({base}/en/research/toir)
+- [Русский — расходы на ТОиР самолётов на блок-час]({base}/ru/research/toir)
+- [Deutsch — Wartungskosten von Flugzeugen je Blockstunde]({base}/de/research/toir)
+
+## Methodology and published research
+
+- [Methodology in English]({base}/en/about)
+- [Методика на русском]({base}/ru/about)
+- [Methodik auf Deutsch]({base}/de/about)
+- [English research editions]({base}/en/research)
+- [Исследования на русском]({base}/ru/research)
+- [Deutschsprachige Studien]({base}/de/research)
+- [Model checks for Frontier and Southwest]({base}/en/research/verify-2026-11)
+
+## Reference data and code
+
+- [Aircraft catalogue]({base}/en/types) — {type_count} public aircraft types.
+- [Data sources and licences]({base}/data)
+- [Map of calculation inputs and sources]({base}/map)
+- [FlightCost source code]({REPO}) — Apache 2.0.
 """
 
 
