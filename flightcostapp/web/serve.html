@@ -1190,10 +1190,9 @@ const kMoney = eur => `${kNum(eur)} ${kUnit(eur)}`;
 const acShort = icao => String(icao || "").replace(/^USER:/, "");
 const cu = t => String(t).replace(/\bEUR\b/g, CUR.code);       // «EUR с пассажира» → «USD с пассажира»
 const mu = (v, unit) => v == null ? "—" : f0(/^EUR\b/.test(unit || "") ? M(v) : v);
-// Подсказки порога приходят из ядра прозой с суммами в евро («выручка
-// рейса 13 205 EUR», «борт ≈ 23,1 млн EUR»): суммы пересчитываются по
-// месту, остальной текст не трогается.
-const cuText = t => CUR.code === "EUR" ? t : String(t).replace(
+// Суммы в подсказках порога приходят в EUR. Форматируем их по локали
+// и валюте до перевода шаблона с обозначением «млн».
+const cuText = t => CUR.code === "EUR" && LANG === "ru" ? t : String(t).replace(
   /(\d[\d ]*(?:[.,]\d+)?)\s*(млн\s+)?EUR\b/g, (_, n, mln) => {
     const v = parseFloat(n.replace(/ /g, "").replace(",", ".")) * CUR.rate;
     return (mln ? v.toLocaleString(LOCALE, {maximumFractionDigits: 1}) + " " + mln : f0(v) + " ") + CUR.code; });
@@ -1337,7 +1336,7 @@ function leaseObservationNotice(metadata = null, network = false, error = ""){
     else if (!m.year && m.publisher) text += `<br>${esc(m.publisher)}`;
   } else if (!error) text = _t("Проверяем выбранное наблюдение…");
   if (manual) text += `<br><b>${m && m.automatic ? _t("Применяется ручная ставка.") : _t("Применяется ручная ставка; выбор публикации сохранён.")}</b>`;
-  if (error) text += (text ? "<br>" : "") + esc(error);
+  if (error) text += (text ? "<br>" : "") + esc(noticeText(error));
   content.innerHTML = text + (id ? `<br><button type="button" class="chipb">${_t("Убрать выбор публикации")}</button>` : "");
   if (id) box.querySelector("button").onclick = () => {
     setLeaseObservation(null); draw();
@@ -2333,7 +2332,7 @@ function draw(){
       routeSchedule(null);
       if (!NET.on) {
         leaseObservationNotice(null, false, r.error);
-        $("#main").innerHTML = `<div class="note"><b>${_t("Отказ расчёта.")}</b> ${esc(r.error)}</div>`;
+        $("#main").innerHTML = `<div class="note"><b>${_t("Отказ расчёта.")}</b> ${esc(noticeText(r.error))}</div>`;
       }
       return;
     }
@@ -2351,7 +2350,7 @@ let LAST = null;
 // показывала общее «рейс невыполним».
 function whyNot(a){
   const lim = (a.feasibility && a.feasibility.limits) || [];
-  return lim.map(l => l.text).filter(Boolean).join("; ") || _t("рейс невыполним");
+  return lim.map(reasonText).filter(Boolean).join("; ") || _t("рейс невыполним");
 }
 
 function render(r){
@@ -2401,18 +2400,192 @@ const FLAG_RU = [
 ];
 const human = w => FLAG_RU.reduce((s, [re, to]) => s.replace(re, to), w);
 
+// Ключи повторяют сообщения ядра, а числа и коды подставляются при показе.
+function noticePattern(template) {
+  const literals = template.split(/\{\d+\}/g).map(part => part.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&"));
+  return [new RegExp("^" + literals.join("(.+?)") + "$", "s"), _t(template)];
+}
+
+const NOTICE_MESSAGES = [
+  noticePattern("частота 0 — пары выключены: {1}"),
+  noticePattern("частоты без заданных — на остаток часов парка: {1} рейсов в неделю туда-обратно на {2} парах — часов не осталось, эти пары не летаются"),
+  noticePattern("частоты без заданных — на остаток часов парка: {1} рейсов в неделю туда-обратно на {2} парах"),
+  noticePattern("частоты не заданы — разложено поровну: {1} рейсов в неделю туда-обратно на каждой паре, сколько вывозит парк"),
+  noticePattern("налёт {1} ч/мес на борт выше принятого {2}: расписание с такими частотами {3} бортами не выполнить — либо больше бортов, либо меньше рейсов"),
+  noticePattern("цена по формуле, а не по наблюдениям, на {1} плечах ({2}): рынок по ним не собран — точность см. в подписи цены плеча"),
+  noticePattern("средний чек к минимуму — {1} (подобрано по билетам США, переход от минимума агрегатора — по {2} парам); своё число — в поле «Средний чек к минимальному»"),
+  noticePattern("медиана дневных минимумов принята за средний чек (--fare-conv 1): минимум ниже среднего, выручка занижена на неизвестную величину"),
+  noticePattern("S-кривая — отраслевое допущение, не измерение: показатель {1} условный, конкуренты сложены в одного (это занижает нашу долю при показателе больше {2})"),
+  noticePattern("поток на паре — оценка по наблюдённым рейсам; спрос, который создаёт новый перевозчик, не учтён — доля считается от нынешнего потока"),
+  noticePattern("третья и четвёртая свободы считаются доступными: двусторонние соглашения о воздушном сообщении не проверяются"),
+  noticePattern("расписание проверено суммой часов и окном базы {1} ч ({2}); время прилётов в другие аэропорты и ночёвки не проверяются"),
+  noticePattern("расписание проверено суммой часов и окном базы {1} ч; время прилётов в другие аэропорты и ночёвки не проверяются"),
+  noticePattern("ночные ограничения в аэропортах сети — проверьте, что рейсы ложатся в дневные часы: {1}"),
+  noticePattern("смены экипажей (EASA, начало {1}): {2}"),
+  noticePattern("обход закрытого неба — кратчайший по границам зон с зазором {1} км, без структуры трасс и высотных ограничений; границы вне Европы — данные сообщества VATSIM, не официальные"),
+  noticePattern("закрытие {1} записано без сверки с документом — подтвердить: {2}"),
+  noticePattern("месяц вылета не задан (--month): сезонные ставки аэропортов не сработают, будут названы в разборе"),
+  noticePattern("запасной аэродром не задан (--alternate-nm): в запасе нет ухода, предельная коммерческая нагрузка завышена"),
+  noticePattern("цена топлива — спот Мексиканского залива × {1} ({2}, уверенность {3}): в кризис региональный спот расходится до 20 %; своя цена — ключом --fuel"),
+  noticePattern("нет актуальной цены топлива — взято {1} EUR/kg (нет: {2})"),
+  noticePattern("цена топлива в {1} — за вычетом демпфера за {2} и возврата акциза ({3} руб/т): без них {4} EUR/кг"),
+  noticePattern("для внутренней цены IOCL недостаточно данных на дату расчёта"),
+  noticePattern("VAT штата для {1} не указан, в расчёте принято {2} %"),
+  noticePattern("границы зон на {1}% пути — данные сообщества VATSIM, не официальные: сбор там оценка"),
+  noticePattern("границы зон недоступны — сбор посчитан по вылету и прилёту пополам, транзитные государства пропущены"),
+  noticePattern("ставка зоны {1} из истёкшего документа ({2} дн.)"),
+  noticePattern("нет курса {1} для ставки зоны {2} — маршрутный сбор по зоне не начислен"),
+  noticePattern("{1} nm маршрута вне известных зон — сбор за этот участок не начислен"),
+  noticePattern("нет ставок для зон {1} — взята средняя по маршруту {2} EUR/SU"),
+  noticePattern("условия начисления для {1} не применены: такого конца у маршрута {2} нет ({3})"),
+  noticePattern("кресел задано {1} при сертифицированном максимуме {2} для {3}"),
+  noticePattern("полоса аэродрома {1} {2}: {3} м при ориентировочно потребных {4} м для {5} (оценка по массе, не расчёт характеристик)"),
+  noticePattern("полоса аэродрома {1} {2}: {3} м — на этом плече хватает (нужно около {4} м при {5} т), на полной взлётной массе {6} т — нет (около {7} м); превышение и жара не учтены"),
+  noticePattern("нет тарифа для {1} — сборы оценкой по региону «{2}» (×{3} к прежней параметрике; тарифов в выборке региона — {4}; ярус 3, внутри региона аэропорты расходятся в разы)"),
+  noticePattern("{1}: сборы — неофициальные данные сообщества (реестр сообщества), а не документ аэропорта"),
+  noticePattern("{1}: факт не стал правилом — {2}"),
+  noticePattern("{1}: категория {2} для {3} не определена — {4}"),
+  noticePattern("{1}: узел карты пуст у всех фактов — источник не объявил `node`, а документ не задал `map_node`; строки сборов останутся несверенными"),
+  noticePattern("{1}: терминальный сбор не начислен — зона {2} известна, ставки в справочнике нет"),
+  noticePattern("{1}: терминальный сбор не начислен — аэродром не отнесён ни к зоне TCZ, ни к справочнику терминальных ставок (config/tcz.yaml, источник fas_ans_rates)"),
+  noticePattern("нет курса {1} для терминальной ставки {2} — сбор в {3} не начислен"),
+  noticePattern("для опубликованной ставки лизинга нет курса валюты; используется заготовка"),
+  noticePattern("экипаж — заготовка × {1} (уровень оплаты США по Form 41); своя ставка — ключом --set"),
+  noticePattern("ставки владения, ТОиР и экипажа — параметрическая заготовка, а не данные: подставь свои через --set"),
+  noticePattern("часть ставок флота — параметрическая заготовка: {1}"),
+  noticePattern("{1}→{2}: стоимость рейса нелинейна по пассажирам ({3} против {4} по прямой) — ступень тарифа; сеть считает по прямой"),
+  noticePattern("ключ {1} задан, но в расчёте не используется — проверь написание"),
+  noticePattern("задано вручную {1}: {2} → {3}"),
+  noticePattern("выбрано из публикации {1}: {2} → {3}"),
+  noticePattern("протухшие источники: {1}"),
+  noticePattern("не подключены (ни разу не собирались): {1} — им нужны свои ключи или файлы; что даёт каждый, покажет fca status"),
+  noticePattern("РЕЙС НЕВЫПОЛНИМ: {1}"),
+  noticePattern("аэропорта {1} ({2}) нет в последней выгрузке справочника — взята прежняя запись «{3}», снятая {4}"),
+  noticePattern("типа {1} нет в справочнике. Доступны: {2}. Обновить: fca refresh --only aircraft_openap"),
+  noticePattern("{1} — только карточка каталога: не опубликованы {2}. Расчёт по типу появится, когда издатель их назовёт, или задайте свои числа своим типом"),
+  noticePattern("бортов меньше одного"),
+  noticePattern("ставка ТОиР плеч неизвестна — состав сложен старой версией; пересчитайте сеть"),
+  noticePattern("в сети не осталось ни одной пары с ценой и правом летать"),
+  noticePattern("ни одна пара не летается: заданные частоты нулевые или заняли все часы парка — добавьте борты или уменьшите частоты"),
+  noticePattern("{1} бортов при налёте {2} ч/мес не хватает даже на рейс в неделю на каждой из {3} пар — задайте частоты вручную (--freq) или увеличьте парк"),
+  noticePattern("нет плеч — налёт не из чего считать"),
+  noticePattern("рабочее место недоступно"),
+  noticePattern("нужны хотя бы два аэропорта"),
+  noticePattern("максимум 1000 направлений от базы"),
+  noticePattern("не выбрано ни одного типа"),
+  noticePattern("типов {1}, предел {2} за одно сравнение"),
+  noticePattern("слишком часто: расчёт состава сети — не чаще {1} в минуту с адреса"),
+  noticePattern("слишком часто: сравнение сети — не чаще {1} в минуту с адреса"),
+  noticePattern("слишком часто: тяжёлые расчёты — не чаще {1} в минуту с адреса"),
+  noticePattern("выбранное наблюдение лизинга не найдено в принятом справочнике"),
+  noticePattern("выбранное наблюдение не является ставкой лизинга для {1}"),
+  noticePattern("для выбранного наблюдения лизинга нет курса {1}/EUR на {2}"),
+  noticePattern("кресел задано {1}: меньше одного нельзя"),
+  noticePattern("месяц вылета вне 1-12: {1}"),
+  noticePattern("аэропорт {1} отсутствует в справочнике — запусти `fca refresh --only ourairports`"),
+  noticePattern("{1}→{2}: поднимет {3} из {4} кресел — меньше половины"),
+  noticePattern("{1}→{2}: не больше {3} пассажиров из {4}"),
+  noticePattern("нет цены: {1} — задайте --fare"),
+  noticePattern("обход {1}: +{2} км (+{3}%) через {4} т."),
+  noticePattern("планер {1}: {2} — расчёт выполнимости опирается не на справочник"),
+  noticePattern("расход {1}: {2}"),
+  noticePattern("{1}: {2} правил задвоены — вероятно, старые ключи остались с открытым интервалом; статьи начислятся дважды: {3}. Предупреждение до установки retire_missing; после неё близнецы могут означать только дефект, и расчёт будет отказывать (решения 45 и 80)"),
+  noticePattern("в разборе ядра нет шагов d_fleet / v_util — сеть не может прочесть ставку и налёт"),
+  noticePattern("{1}: для расчёта от аналога нужен планер из хранилища (mtow_t, oew_t, fuel_capacity_t)"),
+  noticePattern("нет файла границ data/geo/zones_world.json — fca refresh --only fir_world"),
+];
+const NOTICE_DETAILS = [
+  noticePattern("по потоку пары: {1} тыс. пасс./мес × {2}, {3} тыс. × {4}, {5} тыс. × {6}, {7} тыс. × {8}"),
+  noticePattern("{1}: плечо {2} ч не помещается в одну смену EASA — нужен усиленный экипаж"),
+  noticePattern("{1}: борт делает {2} рейсов за день, смена экипажа — {3}: в день {4} смены"),
+  noticePattern("{1}: {2} {3} местного — окно базы {4} ч вместо {5}"),
+  noticePattern("{1}: ночная надбавка {2} местного"),
+  noticePattern("{1}: {2} {3} местного"),
+  noticePattern("{1} — запрет {2}"),
+  noticePattern("{1} — квота {2}"),
+  noticePattern("запрет"),
+  noticePattern("квота"),
+  noticePattern("ночная надбавка"),
+  noticePattern("Европа"),
+  noticePattern("низкая"),
+  noticePattern("средняя"),
+  noticePattern("высокая"),
+  noticePattern("котировка"),
+  noticePattern("плотность"),
+  noticePattern("курс USD"),
+  noticePattern("вылета"),
+  noticePattern("прилёта"),
+  noticePattern("не было"),
+  noticePattern("{1} и ещё {2}"),
+  noticePattern("перегруз {1} т на параметрике расхода: поднимет {2} пассажиров вместо {3}"),
+  noticePattern("перегруз {1} т: взлётная {2} т при пределе {3} т. На это плечо поднимет {4} пассажиров вместо {5}"),
+  noticePattern("топливо не влезает: нужно {1} т, ёмкость баков {2} т"),
+  noticePattern("топливо не влезает: нужно {1} т, ёмкость {2} т"),
+  noticePattern("полоса {1} {2} м при ориентировочно потребных {3} м (взлётная {4} т)"),
+  noticePattern("расход {1} не привязан: назван аналог {2}, но нет якоря — опубликованного крейсерского расхода кг/ч при названной массе. Без якоря тип отвечает «нельзя» (решение 106)"),
+  noticePattern("Северная Америка"),
+  noticePattern("Ближний Восток"),
+  noticePattern("Азия и Океания"),
+  noticePattern("Африка"),
+  noticePattern("Латинская Америка"),
+  noticePattern("Казахстан и СНГ"),
+  noticePattern("Индия"),
+  noticePattern("Россия — Центр"),
+  noticePattern("Россия — Сибирь"),
+  noticePattern("Россия — Дальний Восток"),
+  noticePattern("Мир (вне регионов)"),
+  noticePattern("Россия и СНГ"),
+  noticePattern("Азия и Ближний Восток"),
+  noticePattern("США (по отчётам перевозчиков)"),
+  noticePattern("без региональной оценки"),
+  noticePattern("без региональной поправки"),
+  noticePattern("заглушка"),
+  noticePattern("monthly_hours"),
+  noticePattern("lease_eur_month"),
+  noticePattern("crew_eur_per_fh"),
+  noticePattern("crew_eur_per_fc"),
+  noticePattern("maint_eur_per_fh"),
+  noticePattern("maint_eur_per_fc"),
+];
+
+function noticeArgument(value) {
+  const suffix = value.endsWith(" …") ? " …" : "";
+  const text = suffix ? value.slice(0, -suffix.length) : value;
+  if (text.includes("; ")) return text.split("; ").map(noticeArgument).join("; ") + suffix;
+  const translated = resultText(text, NOTICE_DETAILS, noticeArgument);
+  if (translated !== text) return translated + suffix;
+  if (text.includes(", ")) return text.split(", ").map(noticeArgument).join(", ") + suffix;
+  if (LANG === "en" && /^[+-]?\d+,\d{2}$/.test(text)) return text.replace(",", ".") + suffix;
+  if (LANG === "de" && /^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text))
+    return text.replace(/[,.]/g, c => c === "." ? "," : ".") + suffix;
+  return value;
+}
+
+function noticeText(message) {
+  if (!message) return "";
+  if (LANG === "ru") return human(message);
+  const wrapper = /^(?:ValueError|KeyError|RuntimeError): (.+)$/s.exec(message);
+  const text = (wrapper?.[1] || message).replace(/^(['"])(.+)\1$/s, "$2");
+  const translated = resultText(text, NOTICE_MESSAGES, noticeArgument);
+  if (translated !== text) return translated;
+  const detail = resultText(text, NOTICE_DETAILS, noticeArgument);
+  return detail === text ? human(message) : detail;
+}
+
+const reasonText = reason => noticeText(reason.text);
+
 // Оговорки — заголовком, а не абзацем: видно ЧТО не так (оно меняет
 // вывод и не прячется), а ПОЧЕМУ и что делать — по нажатию. Ядро пишет
-// оговорку как «что: почему», по первому двоеточию она и делится.
+// оговорку как «что: почему», по двоеточию вне скобок она и делится.
 function warnBlock(title, list, open = false){
   const items = list.map(w => {
-    const t = human(w), i = t.indexOf(": ");
+    const t = noticeText(w);
+    const i = [...t.matchAll(/: /g)].find(({index}) => {
+      // Не делим после короткого кода аэропорта или внутри скобок.
+      const head = t.slice(0, index);
+      return index >= 14 && (head.match(/\(/g) || []).length === (head.match(/\)/g) || []).length;
+    })?.index ?? -1;
     let head = i > 0 ? t.slice(0, i) : t, body = i > 0 ? t.slice(i + 2) : "";
-    // Двоеточие годится в разделитель, только если до него — фраза, а не
-    // код («EDDF: …») и не середина скобки («(нет данных: …»). Иначе —
-    // первые слова заголовком, весь текст — по нажатию.
-    const open = (head.match(/\(/g) || []).length !== (head.match(/\)/g) || []).length;
-    if (i > 0 && (head.length < 14 || open)) { head = t; body = ""; }
     if (!body && t.length > 90) {
       const cut = t.lastIndexOf(" ", 80);
       head = t.slice(0, cut > 40 ? cut : 80) + "…"; body = t;
@@ -2517,13 +2690,14 @@ const ROUTE_STEP_LABELS = [
   [/^Налёт \((.+)\)$/, _t("Налёт ({1})")],
 ];
 
-function routeStepLabel(label) {
-  if (LANG === "ru" || !label) return label;
-  for (const [pattern, translation] of ROUTE_STEP_LABELS) {
-    const match = pattern.exec(label);
-    if (match) return translation.replace(/\{([12])\}/g, (_, i) => _t(match[i], false));
+function resultText(text, patterns, translateArgument) {
+  if (LANG === "ru" || !text) return text;
+  const translate = translateArgument || (value => _t(value, false));
+  for (const [pattern, translation] of patterns) {
+    const match = pattern.exec(text);
+    if (match) return translation.replace(/\{(\d+)\}/g, (_, i) => translate(match[i]));
   }
-  return _t(label, false);
+  return _t(text, false);
 }
 
 function tabTrace(r){
@@ -2534,14 +2708,14 @@ function tabTrace(r){
   if (CUR.code !== "EUR")
     h += `<div class="note quiet">${_t("Разбор — в валюте расчёта, EUR: формулы и подстановки ядра пересчёту по частям не подлежат.")}</div>`;
   if (LANG !== "ru")
-    h += `<div class="note quiet">${_t("Формулы, пояснения и предупреждения ядра показаны в оригинале.")}</div>`;
+    h += `<div class="note quiet">${_t("Формулы и технические пояснения ядра показаны в оригинале.")}</div>`;
   let grp = "";
   for (const s of r.trace) {
     if (s.group !== grp) { grp = s.group; h += `<div class="grp">${esc(_t(grp, false))}</div>`; }
     h += `<div class="step" data-node="${escA(s.node)}" data-src="${escA(s.src)}" data-prov="${escA(s.prov || "")}"
         data-ref="${escA(s.ref || "")}" data-links="${escA(JSON.stringify(s.links || []))}" data-label="${escA(s.label)}"
         data-formula="${escA(s.formula||"")}" data-subst="${escA(s.subst||"")}">
-      <span class="n">${s.n}</span><div>${esc(routeStepLabel(s.label))}</div>
+      <span class="n">${s.n}</span><div>${esc(resultText(s.label, ROUTE_STEP_LABELS))}</div>
       <span class="val">${s.value==null?"—":f0(s.value)} <span
         style="color:var(--faint);font-size:11px">${esc(_t(s.unit, false))}</span></span>
     </div>`;
@@ -2579,14 +2753,28 @@ async function loadSolve(my){
   } finally { SOLVE_BUSY = null; }
 }
 
+// Шаблоны подсказок из solve.margins. cuText применяет курс до перевода.
+const THRESHOLD_HINTS = [
+  [/^выручка рейса (.+)$/, _t("выручка рейса {1}")],
+  [/^([\d ]+) из ([\d ]+) кресел$/, _t("{1} из {2} кресел")],
+  [/^([\d ]+) таких рейсов в месяц · ([\d.]+) ч в сутки$/, _t("{1} таких рейсов в месяц · {2} ч в сутки")],
+  [/^борт ≈ (.+) млн ([A-Z]{3})$/, _t("борт ≈ {1} млн {2}")],
+  [/^(.+ [A-Z]{3}) за рейс$/, _t("{1} за рейс")],
+];
+const RATE_SPLIT = [
+  [/^\(почасовая (.+) EUR\/ч · (.+) ч \+ поцикловая (.+) EUR\/рейс\) \/ (.+) ч$/,
+    _t("(почасовая {1} EUR/ч · {2} ч + поцикловая {3} EUR/рейс) / {4} ч")],
+];
+const thresholdHint = hint => resultText(cuText(hint), THRESHOLD_HINTS);
+
 async function drawSolve(r){
   const box = $("#solvebox");
   if (!box) return;
   const my = ++SOLVE_SEQ;
   const s = await loadSolve(my);
   if (!s || my !== SOLVE_SEQ || !$("#solvebox")) return;   // устарело или вкладку сменили
-  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(s.error)}</div>`; return; }
-  if (!s.rows.length) { box.innerHTML = `<div class="note"><b>${_t("Порогов нет.")}</b> ${esc(s.why || "")}</div>`; return; }
+  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(noticeText(s.error))}</div>`; return; }
+  if (!s.rows.length) { box.innerHTML = `<div class="note"><b>${_t("Порогов нет.")}</b> ${esc(_t(s.why || "", false))}</div>`; return; }
   const a = r.answer, fare = +$("#fare").value || 0;
   const deficit = M(a.breakeven_fare_eur) - fare > 0.5;
   const STATUS = {
@@ -2602,6 +2790,7 @@ async function drawSolve(r){
     <div class="mhead"><span>${_t("параметр")}</span><span>${_t("сейчас")}</span><span>${_t("порог")}</span><span>${_t("запас")}</span></div>`;
   for (const m of s.rows) {
     const unr = m.status === "unreachable", bad = m.status === "failed";
+    const unit = cu(_t(m.unit, false));
     // Порог показывается ТОЛЬКО у `ok`. У недостижимого на его месте
     // «нет», а граница области и недобор на ней — в строке осязаемого:
     // это другая величина, и ставить её в колонку порога значило бы
@@ -2611,21 +2800,22 @@ async function drawSolve(r){
     const margin = m.status === "ok"
       ? `${m.margin_pct > 0 ? "+" : ""}${f0(m.margin_pct)}%` : "—";
     let tail = "", tailBad = false;
-    if (m.status === "ok") tail = m.hint_edge ? `${_t("на пороге")}: ${esc(cuText(m.hint_edge))}` : "";
-    else if (unr && m.inert) tail = esc(m.note);
+    if (m.status === "ok") tail = m.hint_edge ? `${_t("на пороге")}: ${esc(thresholdHint(m.hint_edge))}` : "";
+    else if (unr && m.inert) tail = esc(_t(m.note, false));
     else if (unr) {
       tailBad = true;
       // Граница — осязаемым, если оно есть: «170 из 170 кресел» читается,
       // «1 доля» — нет.
-      tail = `${_t("даже на границе")} — ${esc(m.limit_about)}${m.hint_limit ? `, ${esc(cuText(m.hint_limit))}`
-          : m.limit != null ? `, ${mu(m.limit, m.unit)} ${esc(cu(m.unit))}` : ""} — ${
+      tail = `${_t("даже на границе")} — ${esc(_t(m.limit_about, false))}${m.hint_limit ? `, ${esc(thresholdHint(m.hint_limit))}`
+          : m.limit != null ? `, ${mu(m.limit, m.unit)} ${esc(unit)}` : ""} — ${
           m.gap_at_limit == null ? _t("недобор не посчитан")
           : (m.gap_at_limit < 0 ? (_t("не хватает") + " ") : (_t("остаётся") + " ")) + m0(Math.abs(m.gap_at_limit)) + (" " + cu(_t("EUR за рейс")))}`;
-    } else { tailBad = true; tail = esc(m.note || _t("расчёт не сошёлся")); }
-    h += `<div class="mrow" title="${esc([m.about, m.split].filter(Boolean).join(" · "))}">
-      <div class="ml"><b>${esc(m.label)}</b><span>${esc(cu(m.unit))} · ${STATUS[m.status]}</span></div>
+    } else { tailBad = true; tail = esc(m.note ? _t(m.note, false) : _t("расчёт не сошёлся")); }
+    const help = [_t(m.about, false), resultText(m.split, RATE_SPLIT)].filter(Boolean).join(" · ");
+    h += `<div class="mrow" title="${escA(help)}">
+      <div class="ml"><b>${esc(_t(m.label, false))}</b><span>${esc(unit)} · ${STATUS[m.status]}</span></div>
       <div class="mv">${mu(m.now, m.unit)}${m.hint_now
-        ? `<span class="cap">${esc(cuText(m.hint_now))}</span>` : ""}</div>
+        ? `<span class="cap">${esc(thresholdHint(m.hint_now))}</span>` : ""}</div>
       <div class="mv"${bad ? ' style="color:var(--warn)"' : ""}>${edge}</div>
       <div class="mv">${margin}</div>
       ${tail ? `<div class="mt${tailBad ? " bad" : ""}">${tail}</div>` : ""}</div>`;
@@ -2752,7 +2942,7 @@ async function drawTypes(r){
   const my = ++TYPES_SEQ;
   const s = await loadTypes(my);
   if (!s || my !== TYPES_SEQ || !$("#typesbox")) return;
-  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(s.error)}</div>`; return; }
+  if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(noticeText(s.error))}</div>`; return; }
   const STATUS = {ok: "", infeasible: _t("нельзя"), too_small: _t("мало кресел"), failed: _t("сбой")};
   const TIER = {0: _t("параметрика"), 1: _t("физика"), 2: _t("точки"), 3: "CO₂", 4: _t("аналог")};
   const geo = icao => (ACS.find(x => x.icao === icao) || {}).geom;
@@ -2797,7 +2987,7 @@ async function drawTypes(r){
       <div class="mv">${ok ? m0(t.cost_total) : "—"}</div>
       <div class="mv">${ok ? m0(t.cost_per_pax) : "—"}</div>
       <div class="mv">${ok ? m0(t.breakeven_fare_eur) : "—"}</div>
-      ${bad ? `<div class="mt bad">${esc(t.why || "")}</div>`
+      ${bad ? `<div class="mt bad">${esc(noticeText(t.why))}</div>`
             : `<div class="mt">CASK ${caskFmt(t.cask)} · ${_t("топливо")} ${f0(t.fuel_per_pax)} ${_t("кг/пасс · блок")} ${
                 f2(t.block_h)} ${_t("ч · на заготовке")} ${Math.round(t.default_share * 100)}%${
                 t.headroom != null ? ` · ${_t("запас")} ${f0(Math.max(0, t.headroom))} ${_t("пасс.")}` : ""}${
@@ -2878,10 +3068,10 @@ function cmpDraw(){
   cmpLoad().then(d => { if (d) $("#cmptab").innerHTML = cmpTable(d); });
 }
 function cmpTable(s){
-  if (s.error) return `<div class="note"><b>${_t("Отказ.")}</b> ${esc(s.error)}</div>`;
+  if (s.error) return `<div class="note"><b>${_t("Отказ.")}</b> ${esc(noticeText(s.error))}</div>`;
   const rows = s.rows || [];
   const base = rows.find(t => t.icao === CHOSEN.ac);
-  if (!base || base.status !== "ok" || !base.items) return `<div class="note">${esc((base && base.why) || _t("тип из расчёта не посчитался"))}</div>`;
+  if (!base || base.status !== "ok" || !base.items) return `<div class="note">${esc(noticeText(base?.why) || _t("тип из расчёта не посчитался"))}</div>`;
   const cols = [base, ...CMP.types.map(t => rows.find(r => r.icao === t)).filter(Boolean)];
   const pax = t => (t.cost_total && t.cost_per_pax) ? t.cost_total / t.cost_per_pax : 1;
   const val = (t, k) => { const x = (t.items || []).find(i => i.item === k); return x ? (CMP.per === "pax" ? x.eur / pax(t) : x.eur) : null; };
@@ -2894,7 +3084,7 @@ function cmpTable(s){
   const nRows = keys.length + 1;
   const cell = (t, k) => {
     if (t.status !== "ok") return k === keys[0]
-      ? `<td class="nacol" rowspan="${nRows}">${esc(t.why || _t("нельзя"))}</td>` : "";
+      ? `<td class="nacol" rowspan="${nRows}">${esc(noticeText(t.why) || _t("нельзя"))}</td>` : "";
     const v = val(t, k);
     if (v == null) return `<td class="v">—</td>`;
     const hatch = ["default", "fleet", "estimated"].includes(prov(t, k));
@@ -3116,7 +3306,7 @@ async function drawType(r){
 
 function tabData(r){
   let h = `<p class="lede">${_t("Что стоит на документе, а что на параметрике — по этому маршруту.")}</p><table><tbody>` + r.cost.map(c =>
-    `<tr><td>${esc(c.label||c.item)}</td>
+    `<tr><td>${esc(_t(c.label || c.item, false))}</td>
      <td style="color:var(--faint);font-size:11.5px">${RU[c.prov]||c.prov}</td>
      <td class="v">${m0(c.eur)} ${CUR.code}</td></tr>`).join("") + `</tbody></table>`;
   for (const [ap, d] of Object.entries(r.charge_gaps || {})) {
@@ -3636,7 +3826,7 @@ async function side(d){
   const ref = (d.ref || "").trim();
   const cut = ref.indexOf("/");
   const [domain, key] = cut > 0 ? [ref.slice(0, cut), ref.slice(cut + 1)] : ["", ""];
-  let h = `<span class="close" onclick="closeSheet()">×</span><h3 style="margin-top:0">${esc(routeStepLabel(d.label))}</h3>`;
+  let h = `<span class="close" onclick="closeSheet()">×</span><h3 style="margin-top:0">${esc(resultText(d.label, ROUTE_STEP_LABELS))}</h3>`;
   if (!domain || !key) {
     const links = (typeof d.links === "string" ? JSON.parse(d.links || "[]") : d.links || [])
       .filter(link => /^https?:\/\//i.test(link.url || ""));
@@ -3669,27 +3859,27 @@ async function side(d){
       nodebox.innerHTML = nd.found
         ? `<h3>${_t("Откуда берутся входы")}</h3>` + (nd.inputs.length
             ? `<table class="wrap"><tbody>` + nd.inputs.map(i => `<tr>
-                 <td>${esc(i.label)}<div style="color:var(--faint);font-size:11px">${
-                   esc(i.take)}</div>${(i.sources || []).map(s => `
-                   <div style="font-size:11.5px;margin-top:3px">${esc(s.title || s.id)}${
+                 <td>${esc(_t(i.label, false))}<div style="color:var(--faint);font-size:11px">${
+                   esc(_t(i.take, false))}</div>${(i.sources || []).map(s => `
+                   <div style="font-size:11.5px;margin-top:3px">${esc(_t(s.title || s.id, false))}${
                      s.url ? s.templated
                        ? ` · <span style="color:var(--faint)">${_t("шаблон адреса")}: ${esc(s.url)}</span>`
                        : ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${_t("источник")}</a>`
                      : ""}</div>`).join("")}${(i.unsourced || []).map(u => `
-                   <div style="font-size:11.5px;margin-top:3px;color:var(--guess)">${esc(u)} — ${
+                   <div style="font-size:11.5px;margin-top:3px;color:var(--guess)">${esc(_t(u, false))} — ${
                      _t("в справочнике пусто, работает параметрическая заготовка")}</div>`).join("")}</td>
-                 <td style="color:var(--dim);font-size:12px">${esc(i.unit)}</td>
+                 <td style="color:var(--dim);font-size:12px">${esc(_t(i.unit, false))}</td>
                  <td><span class="chip">${esc(ROLE_RU()[i.role] || i.role)}</span></td></tr>`).join("")
               + `</tbody></table>`
             : `<div class="note quiet"><b>${_t("Входов на карте нет.")}</b> ${_t("Узел")}
                 <span class="num">${esc(d.node)}</span> — ${_t("начало цепочки: вход пользователя или внешний источник.")}</div>`)
-          + (nd.note ? `<p class="lede" style="margin-top:10px">${esc(nd.note)}</p>` : "")
+          + (nd.note ? `<p class="lede" style="margin-top:10px">${esc(_t(nd.note, false))}</p>` : "")
           // Источники стоят у входов (выше), общей кучей их больше нет: у
           // ТОиР в ней был OurAirports — достижимый через блок-время, но
           // читавшийся как источник ставки. Здесь — только то, что стоит
           // рядом для сверки и в расчёт не входит.
           + ((nd.refs || []).length ? `<h3>${_t("Для сверки")} <span style="font-weight:400;color:var(--faint)">· ${_t("в расчёт не входит")}</span></h3><dl class="kv">` +
-              nd.refs.map(s => `<dt></dt><dd style="font-family:inherit">${esc(s.title || s.id)}${
+              nd.refs.map(s => `<dt></dt><dd style="font-family:inherit">${esc(_t(s.title || s.id, false))}${
                 s.url ? `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ""}${
                 s.license ? `<div style="color:var(--faint);font-size:11.5px">${_t("лицензия")} ${esc(s.license)}</div>` : ""}</dd>`).join("")
               + `</dl><p class="lede">fca bench</p>` : "")
@@ -4114,7 +4304,7 @@ async function netRun(){
     }
     NET.res = r; NET.dirty = false;
   }
-  NET.msg = r && r.error ? r.error : "";
+  NET.msg = noticeText(r?.error);
   NET.ms = Math.round(performance.now() - t0);
   netChips(); netRender(); netFit();
 }
@@ -4323,7 +4513,7 @@ async function netCmpRun() {
   loaderHide();
   NET.cmp.busy = false; NET.cmp.progress = null;
   if (r && r.rows) { NET.cmp.res = r; NET.cmp.key = netCmpParams(false).toString(); }
-  NET.cmp.msg = r && r.error ? r.error : "";
+  NET.cmp.msg = noticeText(r?.error);
   NET.cmp.ms = Math.round(performance.now() - t0);
   netRender();
 }
@@ -4380,7 +4570,7 @@ function tabNetTypes() {
       <span>${x.fleet ? x.fleet + " × " : ""}${x.seats_per_ac ? x.seats_per_ac + " " + _t("кресел") : ""}</span></div>`;
     if (x.status !== "ok") {
       h += `<div class="mrow" style="grid-template-columns:${cols}">${head}<div class="mt bad">${
-        x.status === "pending" ? _t("считается…") : esc(x.why || _t("сбой"))}</div></div>`;
+        x.status === "pending" ? _t("считается…") : esc(noticeText(x.why) || _t("сбой"))}</div></div>`;
       continue;
     }
     const cutTxt = Object.entries(x.cut || {}).map(([k, v]) => `${({rights: _t("права"), airspace: _t("небо"), range: _t("дальность"), error: _t("ошибка")})[k] || k} ${v}`).join(", ");
@@ -4510,7 +4700,7 @@ function linesHtml(){
     const mset = NET.market[key] != null && NET.market[key] !== "";
     tf += w.freq; ts += w.seats; tc += w.contrib || 0;
     const reason = p.status === "draft" ? _t("нет расчёта") : p.status !== "ok"
-      ? p.reasons.map(reason => reason.text).join(". ") : fset && +NET.freqs[key] === 0
+      ? p.reasons.map(reasonText).join(". ") : fset && +NET.freqs[key] === 0
       ? _t("выключена") : !p.legs.every(l => l.fare_eur) ? _t("нет цены") : _t("не летается");
     h += `<tr data-pair="${esc(key)}" class="${NET.sel === key ? "sel" : ""}${x ? "" : " off"}">
       <td>${esc(key)}${x ? "" : `<small>${esc(reason)}</small>`}</td>
@@ -4694,14 +4884,14 @@ function tabNet(){
     const TAG = {rights: _t("права"), airspace: _t("небо"), range: _t("дальность"), error: _t("ошибка"), ok: _t("нет цены")};
     h += `<h3>${_t("Не в сети")} <span style="color:var(--faint);font-weight:400">${out.length}</span></h3>` + out.map(p =>
       `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag${p.status === "airspace" ? " warn" : ""}">${TAG[p.status] || p.status}</span>
-       <span class="why">${esc(p.reasons.map(x => x.text).join("; ") || "—")}</span></div>`).join("");
+       <span class="why">${esc(p.reasons.map(reasonText).join("; ") || "—")}</span></div>`).join("");
   }
   const det = r.pairs.filter(p => p.status === "ok" && p.via && p.via.length);
   if (det.length) h += `<h3>${_t("С обходом закрытого неба")}</h3>` + det.map(p =>
-    `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag warn">${_t("обход")}</span><span class="why">${esc(p.reasons.filter(x => x.kind === "detour").map(x => x.text).join("; "))}</span></div>`).join("");
+    `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag warn">${_t("обход")}</span><span class="why">${esc(p.reasons.filter(x => x.kind === "detour").map(reasonText).join("; "))}</span></div>`).join("");
   const part = r.pairs.filter(p => p.status === "ok" && p.reasons.some(x => x.kind === "range_partial"));
   if (part.length) h += `<h3>${_t("Ограничено дальностью")}</h3>` + part.map(p =>
-    `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag">${_t("дальность")}</span><span class="why">${esc(p.reasons.filter(x => x.kind === "range_partial").map(x => x.text).join("; "))}</span></div>`).join("");
+    `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag">${_t("дальность")}</span><span class="why">${esc(p.reasons.filter(x => x.kind === "range_partial").map(reasonText).join("; "))}</span></div>`).join("");
   if (n) {
     h += `<h3>${_t("Парк")}</h3><dl class="kv">
       <dt>${_t("налёт на борт")}</dt><dd>${f0(n.hours_used / n.fleet)} ${_t("ч/мес из")} ${f0(n.util_h_month)} <span class="chip ${n.util_prov === "input" ? "user" : "guess"}">${n.util_prov === "input" ? _t("задано") : _t("заготовка")}</span></dd>
@@ -4787,7 +4977,6 @@ function tabNetWarn(){
   if (!n) return `<p class="lede">${_t("Сначала посчитайте сеть.")}</p>`;
   let h = warnBlock(_t("Оговорки сети"), n.warnings, true);
   if (n.core_warnings.length) h += warnBlock(_t("Оговорки ядра по плечам"), n.core_warnings);
-  if (LANG !== "ru") h += `<div class="note quiet">${_t("Шаги разбора и предупреждения пока на русском: их порождает расчётное ядро, перевод — следующий этап.")}</div>`;
   return h;
 }
 
@@ -4807,7 +4996,7 @@ function drawNetGlobe(){
       : !live ? "nofare" : (p.via && p.via.length ? "detour" : "");
     routes.push({a: [a.lat, a.lon], b: [b.lat, b.lon], via: p.via || [], id: key,
                  cls: cls + (NET.sel === key ? " sel" : ""),
-                 title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : _t("нет цены")) : p.reasons.map(x => x.text).join("; ")}`});
+                 title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : _t("нет цены")) : p.reasons.map(reasonText).join("; ")}`});
   }
   G.draw({highlight: {}, routes, selected: NET.airports.map(netIcao).filter(Boolean)});
   $("#gnote").textContent = `${_t("щелчок по точке — добавить в сеть · по дуге — выбрать пару")} · ${

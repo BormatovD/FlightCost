@@ -23,7 +23,7 @@ import yaml
 
 WEB = pathlib.Path(__file__).resolve().parents[1] / "flightcostapp" / "web"
 CYR = re.compile(r"[А-Яа-яЁё]")
-T_CALL = re.compile(r'(?<![\w$.])_t\("((?:[^"\\]|\\.)*)"\)')
+T_CALL = re.compile(r'(?<![\w$.])(?:_t|noticePattern)\("((?:[^"\\]|\\.)*)"\)')
 
 
 def norm(s: str) -> str:
@@ -58,6 +58,44 @@ def route_catalogue_keys() -> set[str]:
     return {norm(key) for key in keys if isinstance(key, str) and CYR.search(key)}
 
 
+def detail_catalogue_keys() -> set[str]:
+    """Подписи и пояснения из API порогов и узла выполнимости."""
+    solver = ast.parse((WEB.parent / "solve.py").read_text(encoding="utf-8"))
+    constants = {target.id: node.value for node in solver.body if isinstance(node, ast.Assign)
+                 for target in node.targets if isinstance(target, ast.Name)}
+    keys = {text for row in ast.literal_eval(constants["MARGIN_PARAMS"]) for text in row[1:]}
+    keys.update(ast.literal_eval(constants["LIMIT_ABOUT"]).values())
+    margins = next(node for node in solver.body if isinstance(node, ast.FunctionDef) and node.name == "margins")
+    for node in ast.walk(margins):
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) and any(
+                isinstance(target, ast.Subscript) and getattr(target.slice, "value", None) == "note"
+                for target in node.targets):
+            keys.add(node.value.value)
+        if isinstance(node, ast.keyword) and node.arg == "note" and isinstance(node.value, ast.Constant):
+            keys.add(node.value.value)
+
+    server = ast.parse((WEB.parent / "serve.py").read_text(encoding="utf-8"))
+    context = next(node for node in server.body if isinstance(node, ast.ClassDef) and node.name == "Context")
+    endpoint = next(node for node in context.body if isinstance(node, ast.FunctionDef) and node.name == "solve")
+    for node in ast.walk(endpoint):
+        if isinstance(node, ast.Dict):
+            keys.update(value.value for key, value in zip(node.keys, node.values)
+                        if getattr(key, "value", None) == "why" and isinstance(value, ast.Constant))
+
+    graph = ast.parse((WEB.parent / "graph.py").read_text(encoding="utf-8"))
+    graph_nodes = {node.args[0].value: node for node in ast.walk(graph) if isinstance(node, ast.Call)
+                   and isinstance(node.func, ast.Name) and node.func.id == "n"
+                   and node.args and isinstance(node.args[0], ast.Constant)}
+    feasibility = graph_nodes["v_feas"]
+    fields = {kw.arg: ast.literal_eval(kw.value) for kw in feasibility.keywords if kw.arg in {"note", "inputs"}}
+    keys.add(fields["note"])
+    keys.update(text for _, *texts in fields["inputs"] for text in texts)
+    keys.add(ast.literal_eval(graph_nodes["v_seats"].args[2]))
+    sources = yaml.safe_load((WEB.parent / "registry.yaml").read_text(encoding="utf-8"))["sources"]
+    keys.update(sources[source]["title"] for source in ("fleet_reference", "ourairports"))
+    return {norm(key) for key in keys if isinstance(key, str) and CYR.search(key)}
+
+
 class I18n(unittest.TestCase):
 
     # Страницы с переводом из одного каталога. Отчёт по парку (Ф5)
@@ -87,6 +125,7 @@ class I18n(unittest.TestCase):
         cls.map_keys |= {norm(m) for m in re.findall(r"data-t>([^<]+)<", map_src)}
         cls.doc_keys = {norm(k) for k in cls.DOC_T.findall(cls.DOC.read_text(encoding="utf-8"))}
         cls.route_keys = route_catalogue_keys()
+        cls.detail_keys = detail_catalogue_keys()
 
     def test_report_phrases_are_translated(self):
         for lang in ("en", "de"):
@@ -102,10 +141,20 @@ class I18n(unittest.TestCase):
     def test_calculator_breakdown_has_dynamic_translations(self):
         for lang in ("en", "de"):
             self.assertEqual(sorted(self.route_keys - self.cat[lang].keys()), [], f"разбор без перевода на {lang}")
-            for key in T_CALL.findall(self.script):
-                params = re.findall(r"\{[12]\}", key)
-                if params:
-                    self.assertCountEqual(re.findall(r"\{[12]\}", self.cat[lang][key]), params, f"{lang}: {key}")
+
+    def test_calculator_details_have_dynamic_translations(self):
+        for lang in ("en", "de"):
+            self.assertEqual(sorted(self.detail_keys - self.cat[lang].keys()), [], f"пояснение без перевода на {lang}")
+
+    def test_calculator_templates_keep_all_parameters(self):
+        for call in T_CALL.finditer(self.script):
+            key = norm(json.loads('"' + call[1] + '"'))
+            params = re.findall(r"\{\d+\}", key)
+            if call[0].startswith("noticePattern("):
+                self.assertEqual(params, [f"{{{i}}}" for i in range(1, len(params) + 1)], key)
+            if params:
+                for lang in ("en", "de"):
+                    self.assertCountEqual(re.findall(r"\{\d+\}", self.cat[lang][key]), params, f"{lang}: {key}")
 
     def test_static_markup_is_translated(self):
         texts = set()
@@ -155,7 +204,7 @@ class I18n(unittest.TestCase):
             t = re.search(r"<title>([^<]+)</title>", markup)
             if t:
                 keys.add(norm(t.group(1)))
-        keys |= self.doc_keys | self.map_keys | self.route_keys
+        keys |= self.doc_keys | self.map_keys | self.route_keys | self.detail_keys
         orphans = sorted(set(self.cat["en"]) - keys)
         self.assertEqual(orphans, [], f"в каталоге фразы, которых нет на странице: {orphans[:10]}")
 
