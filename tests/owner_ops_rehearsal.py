@@ -278,7 +278,7 @@ def check_active(release_id, name, previous=None):
     request("", status=308)
     request("/api/status", status=403)
     request("/api/status", owner=OWNER + 1, status=403)
-    eventually(lambda: rows(FCA / "bot/bot.db", "SELECT value FROM kv WHERE k = ?", (f"admin_menu:{OWNER}",))
+    eventually(lambda: rows(FCA / "bot/bot.db", "SELECT v FROM kv WHERE k = ?", (f"admin_menu:{OWNER}",))
                == [("https://fixture.invalid/bot-admin/",)])
     return invocations
 
@@ -393,6 +393,7 @@ def run(work):
         assert ticket_state() == expected_queue and staging_state() == expected_rows
         assert outbox_files() == expected_files and OVERRIDES.read_bytes() == expected_overrides
         systemctl("start", SNAPSHOT_TIMER, *DATA_TIMERS)
+        print("Rehearsal passed: A -> B -> A; queue, handoff, outboxes and overrides preserved", flush=True)
 
 
 if __name__ == "__main__":
