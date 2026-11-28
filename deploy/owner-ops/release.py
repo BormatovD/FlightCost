@@ -286,7 +286,11 @@ def main():
     try:
         directory(BASE, 0o755)
         directory(RELEASES, 0o755)
-        with (BASE / '.lock').open('a') as lock:
+        descriptor = os.open(BASE / '.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(descriptor, 'r+') as lock:
+            info = os.fstat(lock.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+                raise ValueError('Unexpected owner-ops lock permissions')
             fcntl.flock(lock, fcntl.LOCK_EX)
             if args.command == 'stage':
                 print(stage(args.source, args.seed))
