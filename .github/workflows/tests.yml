@@ -26,8 +26,6 @@ jobs:
           set -e
           for t in \
               tests/test_invariants.py \
-              tests/test_editorial_review.py \
-              tests/test_forecast_site.py \
               tests/test_easa_noise.py \
               tests/test_i18n.py \
               tests/test_legal.py \
@@ -69,6 +67,12 @@ jobs:
             echo "== $t"
             python3 "$t"
           done
+      - name: Панель владельца, очереди и прогноз
+        run: >-
+          python3 -m unittest
+          tests.test_admin_app tests.test_admin_status tests.test_airport_queue
+          tests.test_ticket_admin tests.test_fare_observer tests.test_editorial_review
+          tests.test_forecast_site -v
       - name: Проверка обмена с конструктором (без npm и внешней сети)
         run: node --test tests/test_aircraft_designer_bridge.cjs
       - name: Агент OpenAI и совместимость черновиков (без сети и ключа)
@@ -80,6 +84,34 @@ jobs:
           tests.test_mass_charges tests.test_mass_econ tests.test_charges_skill_contract
           tests.test_us_landing_charges tests.test_us_service_reference
           tests.test_tariff_metadata tests.test_service_charges -v
+
+  owner-ops-systemd:
+    name: ${{ matrix.name }}
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: owner-ops-systemd
+            args: ''
+          - name: owner-ops-systemd (legacy)
+            args: '--legacy'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Установка Caddy и PyYAML
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends caddy python3-yaml
+      - name: Установка, переключение и откат в systemd
+        run: |
+          sudo --preserve-env=GITHUB_ACTIONS,GITHUB_EVENT_NAME,RUNNER_ENVIRONMENT \
+            /usr/bin/python3 -m tests.owner_ops_rehearsal ${{ matrix.args }}
 
   # Выкладка на сервер — только после зелёных тестов, только из main.
   #
