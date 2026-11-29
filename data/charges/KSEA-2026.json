@@ -1,0 +1,578 @@
+{
+  "icao": "KSEA",
+  "valid_from": "2026-01-01",
+  "source": "Port of Seattle, SEA-TAC International Airport, Airport Tariff No. 1, редакция effective September 1, 2026; расчётные ставки стр. 4–4B effective January 1, 2026",
+  "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf",
+  "publisher": "Port of Seattle",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "rate": 5.21,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "revenue_landing": true,
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4, SCHEDULE OF LANDING FEES – SIGNATORY AIRCRAFT; стр. 4B, сноска 6. Certificated maximum gross landed weight (MLW), не MTOW; за посадку, payable upon departure. Только revenue landing. Специальные освобождения см. doubts; округление массы не задано. Область расчёта — коммерческие перевозчики. Посадка исключительно для пограничного оформления без коммерческой операции освобождена отдельно."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "rate": 6.51,
+      "minimum": 15,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4, SCHEDULE OF LANDING FEES – NON-SIGNATORY AIRCRAFT; стр. 4B, сноски 5–6. За посадку по certificated maximum gross landed weight (MLW), включая non-revenue landings. Минимум сбора USD 15; минимум счёта USD 25 не является минимумом каждой посадки. Annual to Actual Settlement и специальные освобождения см. doubts. Область расчёта — коммерческие перевозчики. Посадка исключительно для пограничного оформления без коммерческой операции освобождена отдельно."
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "revenue_landing": false,
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4, EXCEPTIONS TO THE LANDING FEE TARIFF REQUIREMENT, п. 3; стр. 4B, сноска 6. Явное освобождение Signatory Airlines от landing fee на non-revenue landings. Область расчёта — коммерческие перевозчики. Посадка исключительно для пограничного оформления без коммерческой операции освобождена отдельно."
+    },
+    {
+      "code": "gate",
+      "base": "per_gate_turn",
+      "rate": 1379.23,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 1,
+        "gate_turn_billable": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Per-Turn Fee on Common Gates, Class 1 (Widebody, Dual-Aisle Aircraft), Signatory Rate; стр. 4B, сноска 2. ac_class=1 — локальный класс SEA. Только подтверждённое оплачиваемое использование common gate; ставка за полный turn, каждое активное движение учитывает половину."
+    },
+    {
+      "code": "gate",
+      "base": "per_gate_turn",
+      "rate": 689.61,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 2,
+        "gate_turn_billable": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Per-Turn Fee on Common Gates, Class 2 (Narrowbody, Single-Aisle, Over 100 Seats), Signatory Rate; стр. 4B, сноска 2. ac_class=2 — локальный класс SEA. Только оплачиваемое использование common gate; ставка за полный turn."
+    },
+    {
+      "code": "gate",
+      "base": "per_gate_turn",
+      "rate": 862.02,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "non_signatory",
+        "ac_class": 2,
+        "gate_turn_billable": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Per-Turn Fee on Common Gates, Class 2 (Narrowbody, Single-Aisle, Over 100 Seats), Non-Signatory Rate; стр. 4B, сноски 2 и 5. ac_class=2 — локальный класс SEA; только оплачиваемое использование common gate. Годовой перерасчёт не смоделирован."
+    },
+    {
+      "code": "gate",
+      "base": "per_gate_turn",
+      "rate": 344.81,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 3,
+        "gate_turn_billable": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Per-Turn Fee on Common Gates, Class 3 (Regional and Commuter, 100 or Fewer Seats), Signatory Rate; стр. 4B, сноска 2. ac_class=3 — локальный класс SEA; только оплачиваемое использование common gate."
+    },
+    {
+      "code": "gate",
+      "base": "per_gate_turn",
+      "rate": 431.01,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "non_signatory",
+        "ac_class": 3,
+        "gate_turn_billable": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Per-Turn Fee on Common Gates, Class 3 (Regional and Commuter, 100 or Fewer Seats), Non-Signatory Rate; стр. 4B, сноски 2 и 5. ac_class=3 — локальный класс SEA; только оплачиваемое использование common gate. Годовой перерасчёт не смоделирован."
+    },
+    {
+      "code": "bridge",
+      "base": "per_gate_turn",
+      "rate": 48.65,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "signatory",
+        "separate_bridge": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4B, Passenger Loading Bridge Fee (for Port-Owned PLBs), Per Turn on Port-Owned PLBs. Только фактически отдельно оплачиваемый port-owned PLB, не preferential-use rental. separate_bridge должен подтверждать этот режим, не выводится из stand."
+    },
+    {
+      "code": "bridge",
+      "base": "per_gate_turn",
+      "rate": 60.81,
+      "currency": "USD",
+      "events": "movement",
+      "when": {
+        "fee_status": "non_signatory",
+        "separate_bridge": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4B, Passenger Loading Bridge Fee (for Port-Owned PLBs), Per Turn on Port-Owned PLBs, Non-Signatory Rate; сноска 5. Только фактически отдельно оплачиваемый port-owned PLB. Годовой перерасчёт не смоделирован."
+    },
+    {
+      "code": "fis",
+      "base": "per_arriving_pax",
+      "rate": 16.18,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4B, FIS Fee Per Deplaned International Passenger, сноска 4. За каждого высадившегося международного пассажира, фактически использующего помещения инспекции; включает продолжающих путь внутренним рейсом. Не начислять по одному направлению без fis_use."
+    },
+    {
+      "code": "fis",
+      "base": "per_arriving_pax",
+      "rate": 20.22,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4B, FIS Fee Per Deplaned International Passenger, сноски 4–5. За высадившихся международных пассажиров, фактически использующих помещения инспекции, включая пересаживающихся на внутренний рейс. Годовой перерасчёт не смоделирован."
+    },
+    {
+      "code": "ramp_tower",
+      "base": "per_movement",
+      "rate": 11.34,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Ramp Tower Fee Per Landing. Начисление за посадку. Для non-signatory действует Annual to Actual Settlement (стр. 4B, сноска 5)."
+    },
+    {
+      "code": "ramp_tower",
+      "base": "per_movement",
+      "rate": 14.17,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Печатная стр. 4A, Ramp Tower Fee Per Landing. Начисление за посадку. Для non-signatory действует Annual to Actual Settlement (стр. 4B, сноска 5)."
+    },
+    {
+      "code": "baggage_claim",
+      "base": "per_arriving_pax",
+      "rate": 1.26,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "fee_status": "non_signatory",
+        "arrival_type": "domestic",
+        "fis_use": false,
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "common_use_baggage_claim": true
+      },
+      "source": "Port of Seattle, Airport Tariff No. 1, printed pp. 4A–4B",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf",
+      "source_note": "Стр. 4A, Corr. 693, с 01.01.2026, Baggage Claim Fee Per Domestic Deplaned Passenger. Счёт аэропорта перевозчику за каждого внутреннего высадившегося пассажира при подтверждённом пользовании системой выдачи и коммерческом прибытии. У non-signatory отдельный Baggage Claim Charge Per Carrier в тарифе помечен N/A. Стр. 4B, Corr. 694, прим. 3 исключает операции с International Facilities Charge и некоммерческие ВС. Прим. 5 предусматривает Annual to Actual Settlement. Правило ограничено внутренним маршрутом с явно указанными видом прибытия и отсутствием FIS."
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "revenue_landing": true,
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "$5.21 per 1,000 pounds of maximum gross landed weight",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4, SIGNATORY AIRCRAFT",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "revenue_landing": true,
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Landing fees will be levied upon a Signatory Airline based upon the aggregate certificated maximum gross landed weight of all aircraft operated by the Signatory Airline at Sea-Tac Airport.",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "$6.51 per 1,000 pounds of maximum gross landed weight,",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4, NON-SIGNATORY AIRCRAFT",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "with a minimum fee of $15.00 and a minimum invoice amount of $25.00.",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Non-signatory carriers are charged for non-revenue landings.",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, сноска 6",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "revenue_landing": false,
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Signatory Airlines are exempt from payment of landing fees on non-revenue landings.",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4, исключение 3",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 1,
+        "gate_turn_billable": true
+      },
+      "quote": "Class 1 (Widebody, Dual-Aisle Aircraft)",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Per-Turn Fee on Common Gates",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 1,
+        "gate_turn_billable": true
+      },
+      "quote": "1,379.23",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Class 1, Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 2,
+        "gate_turn_billable": true
+      },
+      "quote": "Class 2 (Narrowbody, Single-Aisle, Over 100 Seats)",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Per-Turn Fee on Common Gates",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 2,
+        "gate_turn_billable": true
+      },
+      "quote": "689.61",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Class 2, Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "non_signatory",
+        "ac_class": 2,
+        "gate_turn_billable": true
+      },
+      "quote": "862.02",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Class 2 (Narrowbody, Single-Aisle, Over 100 Seats), Non-Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 3,
+        "gate_turn_billable": true
+      },
+      "quote": "Class 3 (Regional and Commuter, 100 or Fewer Seats)",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Per-Turn Fee on Common Gates",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "signatory",
+        "ac_class": 3,
+        "gate_turn_billable": true
+      },
+      "quote": "344.81",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Class 3, Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "non_signatory",
+        "ac_class": 3,
+        "gate_turn_billable": true
+      },
+      "quote": "431.01",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4A, Class 3 (Regional and Commuter, 100 or Fewer Seats), Non-Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "bridge",
+      "when": {
+        "fee_status": "signatory",
+        "separate_bridge": true
+      },
+      "quote": "48.65",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, Passenger Loading Bridge Fee (for Port-Owned PLBs), Per Turn on Port-Owned PLBs, Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "bridge",
+      "when": {
+        "fee_status": "non_signatory",
+        "separate_bridge": true
+      },
+      "quote": "60.81",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, Passenger Loading Bridge Fee (for Port-Owned PLBs), Per Turn on Port-Owned PLBs, Non-Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "fis",
+      "when": {
+        "fee_status": "signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "quote": "16.18",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, FIS Fee Per Deplaned International Passenger, Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "fis",
+      "when": {
+        "fee_status": "non_signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "quote": "20.22",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, FIS Fee Per Deplaned International Passenger, Non-Signatory Rate",
+      "confidence": "exact"
+    },
+    {
+      "code": "fis",
+      "when": {
+        "fee_status": "signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "quote": "This charge is for each passenger disembarking from an aircraft and using space made available for the inspection and examination of aircraft passengers and property",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, сноска 4",
+      "confidence": "exact"
+    },
+    {
+      "code": "fis",
+      "when": {
+        "fee_status": "non_signatory",
+        "arrival_type": "international",
+        "fis_use": true
+      },
+      "quote": "This charge is for each passenger disembarking from an aircraft and using space made available for the inspection and examination of aircraft passengers and property",
+      "where": "SEA Tariff No 1 (effective 09012026).pdf, печатная стр. 4B, сноска 4",
+      "confidence": "exact"
+    },
+    {
+      "code": "ramp_tower",
+      "when": {
+        "fee_status": "signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "11.34",
+      "where": "Печатная стр. 4A, Ramp Tower Fee Per Landing",
+      "confidence": "exact"
+    },
+    {
+      "code": "ramp_tower",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "14.17",
+      "where": "Печатная стр. 4A, Ramp Tower Fee Per Landing",
+      "confidence": "exact"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "gate",
+      "when": {
+        "fee_status": "non_signatory",
+        "ac_class": 1,
+        "gate_turn_billable": true
+      },
+      "reason": "Стр. 4A, Class 1, Non-Signatory Rate: прочитано «$ 1.724.04». Неоднозначная пунктуация; предполагаемое 1724.04 не превращено в правило без подтверждения.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатная стр. 4A",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "passenger_apron",
+      "when": {},
+      "reason": "Стр. 4A: «Passenger Airline Apron Fee Per 1,000 Pounds (if applicable)», USD 0.84 signatory / 1.04 non-signatory. Не установлены основание массы и точное if applicable; MLW посадочного сбора не перенесена на перрон.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатная стр. 4A",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "baggage_claim",
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "fee_status": "signatory"
+      },
+      "reason": "Стр. 4A–4B, сноска 3. У signatory есть 1,01 USD за domestic deplaned и отдельная фиксированная статья 272 019 USD на перевозчика. Связь фиксированной части с договорным режимом конкретного рейса требует подтверждения, фиксированная сумма на рейс не выделяется.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатные стр. 4A–4B",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "reason": "Стр. 4C–4D: RON после granted period of use; первые два 12-часовых периода USD 200 каждый, последующие USD 5000 за период или часть. Начало платного периода зависит от разрешённого использования и отдельной операции arrival/departure/turn; park_h не заменяет это время.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатные стр. 4C–4D",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "gate_delay",
+      "when": {},
+      "reason": "Стр. 4D: дискреционные штрафы USD 250/500/1000 за последовательные 15 минут или часть; границы 90 и 240 минут после разрешённого периода, зависящего от числа мест и операции. Схема не описывает решение о начислении и нужное время просрочки.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатная стр. 4D",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "ga_parking",
+      "when": {},
+      "reason": "Стр. 6B: General Aviation, wingspan 0–20.00 m и 20.01 m and over; первые 12 ч USD 15/100, каждые следующие 12 ч USD 6/500. В схеме нет размаха крыла и подтверждённого признака General Aviation; нельзя заменить их массой или cargo=false.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатная стр. 6B",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "terminal_rental",
+      "when": {},
+      "reason": "Стр. 4A–4B: годовая аренда площадей, preferential-use gate/PLB и фиксированные суммы на перевозчика не распределены на рейс без подтверждённых площадей, договорного режима и способа распределения.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатные стр. 4A–4B",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    },
+    {
+      "code": "baggage_claim",
+      "when": {
+        "arrival_type": "precleared",
+        "carrier_type": "passenger",
+        "fis_use": false
+      },
+      "reason": "Тариф не уточняет, получает ли международный precleared рейс внутреннюю ставку выдачи багажа.",
+      "source": "Port of Seattle, Airport Tariff No. 1, печатные стр. 4A–4B",
+      "source_url": "https://www.portseattle.org/sites/default/files/2026-08/SEA%20Tariff%20No%201%20%28effective%2009012026%29.pdf"
+    }
+  ],
+  "doubts": [
+    "Расчёт охватывает опубликованные статьи для коммерческих перевозчиков. Государственные борта на официальном задании и посадки только для пограничного оформления без коммерческой операции освобождены от посадочного сбора по стр. 4. Для второго случая требуется отдельная сверка.",
+    "Для non-signatory перевозчиков действует Annual to Actual Settlement (стр. 4B, сноска 5). Минимум счёта 25 USD применяется отдельно от минимума посадочного сбора 15 USD.",
+    "Для common gate нужен класс ВС по шкале аэропорта и подтверждённое оплачиваемое использование. Отдельная оплата телетрапа относится к телетрапу Port of Seattle. Для FIS нужен фактический проход через инспекцию. В смешанном случае требуется число пассажиров, прошедших инспекцию.",
+    "Аренда, стоянка и другие статьи с неподтверждённой применимостью сохранены в перечне пробелов. Будущие индексации учитываются по следующим публикациям."
+  ]
+}
