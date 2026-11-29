@@ -505,35 +505,48 @@ class SeoHttp(unittest.TestCase):
                             self.assertNotIn(robots, self.head_of(body))
                             self.assertIn(f"<main>{passage}</main>", body)
 
-    def test_aircraft_prices_research_head_has_one_canonical_and_keeps_structured_data(self):
-        class CanonicalLinks(HTMLParser):
+    def test_aircraft_prices_research_head_has_unique_metadata_and_keeps_structured_data(self):
+        class ArticleMetadata(HTMLParser):
             def __init__(self):
                 super().__init__()
-                self.hrefs = []
+                self.canonicals = []
+                self.alternates = []
+                self.descriptions = []
 
             def handle_starttag(self, tag, attrs):
                 attrs = dict(attrs)
-                if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
-                    self.hrefs.append(attrs.get("href"))
+                if tag == "link":
+                    rel = (attrs.get("rel") or "").lower().split()
+                    if "canonical" in rel:
+                        self.canonicals.append(attrs.get("href"))
+                    if "alternate" in rel and "hreflang" in attrs:
+                        self.alternates.append((attrs["hreflang"], attrs.get("href")))
+                if tag == "meta" and (attrs.get("name") or "").lower() == "description":
+                    self.descriptions.append(attrs.get("content"))
 
         slug = "aircraft-prices-2026-11"
-        with mock.patch.dict(os.environ, {"FCA_SITE_URL": "https://flightcost.app"}):
+        site = "https://flightcost.app"
+        expected_alternates = [(lang, f"{site}/{lang}/research/{slug}") for lang in ("ru", "en", "de")]
+        expected_alternates.append(("x-default", f"{site}/en/research/{slug}"))
+        with mock.patch.dict(os.environ, {"FCA_SITE_URL": site}):
             for lang in ("ru", "en", "de"):
                 with self.subTest(lang=lang):
                     path = f"/{lang}/research/{slug}"
                     status, body, _ = self.get(path)
                     self.assertEqual(status, 200)
                     head = self.head_of(body)
-                    canonical = CanonicalLinks()
-                    canonical.feed(head)
-                    url = f"https://flightcost.app{path}"
-                    self.assertEqual(canonical.hrefs, [url])
+                    metadata = ArticleMetadata()
+                    metadata.feed(head)
+                    url = f"{site}{path}"
+                    self.assertEqual(metadata.canonicals, [url])
+                    self.assertCountEqual(metadata.alternates, expected_alternates)
                     schema = [json.loads(raw) for raw in re.findall(
                         r'<script type="application/ld\+json">(.*?)</script>', head, re.S)]
                     articles = [node for node in schema if node.get("@type") == "Article"]
                     self.assertEqual(len(articles), 1)
                     self.assertEqual(articles[0]["inLanguage"], lang)
                     self.assertEqual(articles[0]["mainEntityOfPage"]["@id"], url)
+                    self.assertEqual(metadata.descriptions, [articles[0]["description"]])
                     breadcrumbs = [node for node in schema if node.get("@type") == "BreadcrumbList"]
                     self.assertEqual(len(breadcrumbs), 1)
                     self.assertEqual(breadcrumbs[0]["itemListElement"][-1]["item"], url)
@@ -727,6 +740,58 @@ class TypeEconomics(unittest.TestCase):
         self.assertAlmostEqual(e["cask_ct"], 15000 / (170 * 590 * 1.852) * 100)
         self.assertAlmostEqual(e["per_bh"], 7500)
         self.assertFalse(e["no_model"])
+
+    def test_a321neo_cost_summary_on_each_language_card(self):
+        from flightcostapp import prices
+
+        value_url = "https://example.test/appraisal"
+        lease_url = "https://example.test/lease"
+        observations = [
+            {"kind": "value", "value": 47.6, "scale": "m", "currency": "USD",
+             "month": "2020-10", "age": "new", "source": value_url, "publisher": "Aviation Strategy (данные AVAC)"},
+            {"kind": "lease", "value_low": 456000, "value_high": 488000, "currency": "USD",
+             "month": "2026-Q1", "age": "new", "source": lease_url, "variant": "A321-200NX", "publisher": "IBA / ICLG"},
+            {"kind": "value", "value": 66, "scale": "m", "currency": "USD",
+             "month": "2026-05", "age": 5, "source": "https://example.test/used-aircraft"},
+            {"kind": "list", "value": 130, "scale": "m", "currency": "USD",
+             "month": "2026-06", "age": "new", "source": "https://example.test/list-price"},
+        ]
+        series = {2024: [876, 1244, 7, 1059891], 2025: [825, 1190, 7, 1347771]}
+        aircraft = {"icao": "A21N", "name": "Airbus A321neo", "seats_typical": 220, "usable": True}
+        expected = {
+            "ru": ("47,6 млн USD", "456–488 тыс. USD в месяц", "1-й квартал 2026", "825 USD за блок-час"),
+            "en": ("47.6 million USD", "456–488 thousand USD per month", "Q1 2026", "825 USD per block hour"),
+            "de": ("47,6 Mio. USD", "456–488 Tsd. USD pro Monat", "1. Quartal 2026", "825 USD je Blockstunde"),
+        }
+        with mock.patch.object(prices, "of", return_value=observations), mock.patch.object(seo, "toir_series", return_value=series):
+            for lang, values in expected.items():
+                with self.subTest(lang=lang):
+                    page = seo.type_page(lang, {}, aircraft, [aircraft])
+                    head, _, body = page.partition("</head>")
+                    title = seo.T[lang]["a21n_title"].format(name="Airbus A321neo", icao="A21N")
+                    self.assertIn(f"<title>{seo.esc(title)}</title>", head)
+                    self.assertIn(f'rel="canonical" href="{seo.site()}/{lang}/type/A21N"', head)
+                    section = re.search(r'<section id="aircraft-cost"[^>]*>(.*?)</section>', body, re.S)
+                    self.assertIsNotNone(section)
+                    summary = section.group(1)
+                    for label in (*values, "2020-10", "2025", "A321-200NX", "Aviation Strategy", "IBA / ICLG"):
+                        self.assertIn(label, summary)
+                    for url in (value_url, lease_url, f"/{lang}/research/toir"):
+                        self.assertIn(f'href="{url}"', summary)
+                    self.assertNotIn("/used-aircraft", summary)
+                    self.assertNotIn("/list-price", summary)
+                    self.assertIn(f'href="/{lang}/calc?o=EDDF&amp;d=LEBL&amp;ac=A21N"', body)
+
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value=series):
+            page = seo.type_page("en", {}, aircraft, [aircraft])
+            self.assertIn('id="aircraft-cost"', page)
+            self.assertIn("825 USD per block hour", page)
+            self.assertIn("specs, lease rate and operating cost", page.partition("</head>")[0])
+
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
+            page = seo.type_page("en", {}, aircraft, [aircraft])
+            self.assertNotIn('id="aircraft-cost"', page)
+            self.assertIn("specs, lease rate and operating cost", page.partition("</head>")[0])
 
     def test_block_translated_and_compared(self):
         e = seo.econ_summary(self.J)

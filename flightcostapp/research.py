@@ -123,7 +123,8 @@ class _ReportHead(HTMLParser):
         self.language = ""
         self.noindex = False
         self.end = None
-        self.canonicals = []
+        self.has_description = False
+        self.replaced_tags = []
         # HTMLParser даёт строку и столбец. Смещения нужны для удаления только самого тега.
         self.line_starts = [0]
         consumed = 0
@@ -141,6 +142,10 @@ class _ReportHead(HTMLParser):
         line, column = self.getpos()
         return self.line_starts[line - 1] + column
 
+    def _replace_tag(self):
+        start = self._offset()
+        self.replaced_tags.append((start, start + len(self.get_starttag_text())))
+
     def handle_starttag(self, tag, attrs):
         if self.end is not None:
             return
@@ -148,12 +153,20 @@ class _ReportHead(HTMLParser):
             self.end = self._offset()
         elif tag == "html":
             self.language = (dict(attrs).get("lang") or "").strip().lower().split("-", 1)[0]
-        elif tag == "link" and "canonical" in (dict(attrs).get("rel") or "").lower().split():
-            start = self._offset()
-            self.canonicals.append((start, start + len(self.get_starttag_text())))
+        elif tag == "link":
+            attr = dict(attrs)
+            rel = (attr.get("rel") or "").lower().split()
+            if "canonical" in rel or ("alternate" in rel and "hreflang" in attr):
+                self._replace_tag()
         elif tag == "meta":
             attr = dict(attrs)
-            if (attr.get("name") or "").strip().lower() in {"robots", "googlebot", "bingbot"}:
+            name = (attr.get("name") or "").strip().lower()
+            if name == "description":
+                if self.has_description or not (attr.get("content") or "").strip():
+                    self._replace_tag()
+                else:
+                    self.has_description = True
+            elif name in {"robots", "googlebot", "bingbot"}:
                 directives = re.split(r"[\s,]+", (attr.get("content") or "").lower())
                 if "noindex" in directives or "none" in directives:
                     self.noindex = True
@@ -278,7 +291,6 @@ def report_page(lang: str, it: dict, *, lease_markets=()) -> str:
     canon = f"{site()}/{lang}/research/{it['slug']}"
     image = urljoin(site() + "/", it.get("og_image") or "/og.png")
     meta = (f'<link rel="canonical" href="{esc(canon)}">'
-            f'<meta name="description" content="{esc(desc[:300])}">'
             + "".join(f'<link rel="alternate" hreflang="{h}" href="{esc(u)}">'
                       for h, u in seo.alternates(f"/research/{it['slug']}"))
             + f'<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}">'
@@ -295,8 +307,10 @@ def report_page(lang: str, it: dict, *, lease_markets=()) -> str:
     head = _ReportHead(page[i:i + HEAD_CHUNK] for i in range(0, len(page), HEAD_CHUNK))
     if head.end is not None:
         original = page[:head.end]
-        for start, end in reversed(head.canonicals):
+        for start, end in reversed(head.replaced_tags):
             original = original[:start] + original[end:]
+        if not head.has_description:
+            meta += f'<meta name="description" content="{esc(desc[:300])}">'
         page = original + meta + page[head.end:]
     # Шапка сайта — та же, что на остальных страницах (её стили — в ui.css,
     # который отчёт вшивает целиком); крошки — над заголовком отчёта.
