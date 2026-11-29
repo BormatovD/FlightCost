@@ -52,6 +52,7 @@ CHARGES = "fca-fo@charges.service"
 DISCOVERY = "fca-fo@discovery.service"
 DATA_TIMERS = ("fca-fo-tickets.timer", "fca-fo-ingest.timer")
 SNAPSHOT_TIMER = "fca-admin-snapshot.timer"
+AGENT_TIMER = "fca-agent-charges.timer"
 TRIGGERS = (SNAPSHOT_TIMER, "fca-admin-run.path", *DATA_TIMERS)
 BOUNDARIES = {TICKETS: "tickets", INGEST: "ingest", CHARGES: "charges", DISCOVERY: "discovery"}
 PRIORITY = "CDG-FCO"
@@ -74,6 +75,11 @@ def release(*args, capture=False):
     return command("/usr/bin/python3", RELEASE, *args, capture=capture)
 
 
+def rejected(*args, reason):
+    result = subprocess.run(args, check=False, text=True, capture_output=True, timeout=75)
+    assert result.returncode != 0 and reason in result.stderr, result
+
+
 def write(path, content, mode=0o644):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -92,7 +98,7 @@ def guard():
         raise SystemExit("The rehearsal requires a VM with systemd as PID 1")
     units = (BOT, ADMIN, SNAPSHOT, DISPATCH, "fca-agent@.service", "fca-fo@.service",
              TICKETS, INGEST, CHARGES, DISCOVERY, *TRIGGERS,
-             "fca-fo-charges.timer", OPTIONAL_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
+             "fca-fo-charges.timer", OPTIONAL_TIMER, AGENT_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
     paths = (
         FCA, OPS, LEGACY, Path("/opt/fca-fare-observer"), SPOOL, QUEUE.parent, STAGING.parent,
         Path("/var/lib/fca-admin-snapshot"), Path("/var/lib/fca-fo-charges"),
@@ -127,6 +133,10 @@ Type=oneshot
 User=agent
 PrivateNetwork=yes
 ExecStart=/usr/bin/touch /srv/fca/agent/dispatch-%i
+""")
+    write(SERVICE_DIR / AGENT_TIMER, """[Timer]
+OnCalendar=2050-01-01 07:40:00 UTC
+Unit=fca-agent@charges.service
 """)
     for unit in (BOT, "fca-fo@.service"):
         write(SERVICE_DIR / f"{unit}.d/99-ci-offline.conf",
@@ -177,18 +187,19 @@ def prepare_publication():
                   "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", label)
         return as_deploy("git", "-C", SITE, "rev-parse", "HEAD", "HEAD^{tree}", capture=True).splitlines()
 
-    old_commit, _ = commit_site("legacy site")
+    old_commit, old_tree = commit_site("previous site")
     commit, tree = commit_site("reviewed site")
     as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", old_commit)
-    prepared = OPS / "prepared" / tree
-    for directory in (Path("deploy/owner-ops"), OBSERVER / "units"):
-        shutil.copytree(ROOT / directory, prepared / directory,
-                        ignore=shutil.ignore_patterns("__pycache__"))
-    for relative in (Path("deploy/fca-bot.service"), Path("flightcostapp/probe.py")):
-        target = prepared / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / relative, target)
-    return prepared / "deploy/owner-ops", old_commit, commit, tree
+    for revision in (old_tree, tree):
+        prepared = OPS / "prepared" / revision
+        for directory in (Path("deploy/owner-ops"), OBSERVER / "units"):
+            shutil.copytree(ROOT / directory, prepared / directory,
+                            ignore=shutil.ignore_patterns("__pycache__"))
+        for relative in (Path("deploy/fca-bot.service"), Path("flightcostapp/probe.py")):
+            target = prepared / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative, target)
+    return OPS / "prepared" / tree / "deploy/owner-ops", old_commit, commit, tree, old_tree
 
 
 @contextmanager
@@ -215,29 +226,53 @@ def health(revision):
             worker.join()
 
 
-def publish(prepared, old_commit, commit, tree, version):
+def publish(prepared, old_commit, commit, tree, old_tree, version, *, expected_current=None):
     def signal(revision):
         as_deploy("sh", "-c", 'printf "%s\\n" "$1" > "$2"', "fixture",
                   revision, FCA / "owner-ops.ready")
 
     result = OPS / "publish-result"
+    receipts = OPS / "publish-receipts"
+    launcher = ("/usr/bin/python3", "-B", prepared / "publish.py")
+    mismatch = "The active owner-ops release differs from the expected release"
+    spent = "The reviewed Git tree already has an owner-ops publication receipt"
+    previous_receipt = None
+    expected = ()
+    if expected_current is not None:
+        previous_receipt = f"{old_tree} {old_commit} {expected_current} applied\n"
+        write(result, previous_receipt)
+        rejected(*launcher, "arm", tree, version, "--expected-current", version, reason=mismatch)
+        rejected("/usr/bin/python3", RELEASE, "activate", version, "--expected-current", version, reason=mismatch)
+        expected = ("--expected-current", expected_current)
     displayed_revision = [old_commit]
     with health(displayed_revision):
-        command("/usr/bin/python3", "-B", prepared / "publish.py", "arm", tree, version)
+        command(*launcher, "arm", tree, version, *expected)
         assert service_property(f"{PUBLISH}.path", "ActiveState") == "active"
         signal(old_commit)
         eventually(lambda: f"Finished {PUBLISH}.service" in journal(f"{PUBLISH}.service"))
-        assert not result.exists() and not (OPS / "current").is_symlink()
+        assert not (receipts / tree).exists()
+        if expected_current is None:
+            assert not result.exists() and not (OPS / "current").is_symlink()
+        else:
+            assert (OPS / "current").resolve() == OPS / "releases" / expected_current
+            assert result.read_text(encoding="ascii") == previous_receipt
 
         as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", commit)
         displayed_revision[0] = commit
         signal(commit)
-        eventually(result.is_file, timeout=90)
-        assert result.read_text(encoding="ascii") == f"{tree} {commit} {version} applied\n"
+        applied = f"{tree} {commit} {version} applied\n"
+        eventually(lambda: result.is_file() and result.read_text(encoding="ascii") == applied, timeout=90)
+        assert (receipts / tree).read_text(encoding="ascii") == applied
         eventually(lambda: service_property(f"{PUBLISH}.service", "ActiveState") == "inactive")
-        command("/usr/bin/python3", "-B", prepared / "publish.py", "disarm", tree, version)
+        command(*launcher, "disarm", tree, version, *expected)
         assert not (OPS / "publish-tree").exists()
         assert not any((SERVICE_DIR / f"{PUBLISH}.{suffix}").exists() for suffix in ("service", "path"))
+        rejected(*launcher, "arm", tree, version, "--expected-current", version, reason=spent)
+        if expected_current is not None:
+            assert (receipts / old_tree).read_text(encoding="ascii") == previous_receipt
+            old_launcher = OPS / "prepared" / old_tree / "deploy/owner-ops/publish.py"
+            rejected("/usr/bin/python3", "-B", old_launcher, "arm", old_tree, expected_current,
+                     "--expected-current", version, reason=spent)
 
 
 def replace_once(path, old, new):
@@ -421,9 +456,28 @@ def staging_state():
     return set(rows(STAGING, "SELECT * FROM handoff"))
 
 
-def snapshot(release_id):
+def seed_agent_metrics(release_id):
+    systemctl("start", AGENT_TIMER)
+    python = ("runuser", "-u", "agent", "--", "env", f"PYTHONPATH={OPS / 'releases' / release_id}",
+              "FCA_AGENT_HOME=/srv/fca/agent", "FCA_SPOOL=/srv/fca/spool", "/usr/bin/python3", "-B", "-P", "-m")
+    charge_state = FCA / "agent/charges_state.json"
+    write(charge_state, '{"EDDF":{"status":"not_found"}}\n')
+    command("chown", "agent:fcaq", charge_state)
+    command(*python, "flightcostapp.agent_budget", "reconcile", "--home", FCA / "agent",
+            "--accounted", "20", "--platform", "18")
+    command(*python, "flightcostapp.agent_run", "charges", "--only", "EDDF")
+
+
+def snapshot(release_id, *, expected_outcome="queue_empty"):
     oneshot(SNAPSHOT, release_id)
-    tickets = json.loads(request("/api/status", owner=OWNER))["tickets"]
+    status = json.loads(request("/api/status", owner=OWNER))
+    budget, agent = status["budget"], status["agent"]
+    assert (budget["spent"], budget["reserved"], budget["available"], budget["limit"]) == (20, 0, 60, 80)
+    assert budget["reconciliation"]["platform_usd"] == 18
+    assert (agent["outcome"] or {}).get("reason") == expected_outcome, agent
+    assert agent["timer_state"] == "scheduled"
+    assert agent["next"] == "2050-01-01T07:40:00+00:00"
+    tickets = status["tickets"]
     assert tickets["total"] == 4 and tickets["unsupported"] == 1
     assert UNSUPPORTED not in {item["route"] for item in tickets["planned"]}
     assert rows(QUEUE, "SELECT due, status FROM targets WHERE target = ?", (UNSUPPORTED,)) == [
@@ -445,8 +499,7 @@ def run(work, *, legacy):
     first, second = stage(work, "A", 111), stage(work, "B", 222)
     assert first != second
     provision()
-    if legacy:
-        publication = prepare_publication()
+    publication = prepare_publication()
     with proxy(work):
         print("Installing fixture release A", flush=True)
         if legacy:
@@ -454,6 +507,7 @@ def run(work, *, legacy):
         else:
             release("install", first)
         invocations = check_active(first, "A", legacy=legacy)
+        seed_agent_metrics(first)
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(CHARGES, first)
@@ -493,7 +547,7 @@ def run(work, *, legacy):
             assert len(list(SERVICE_DIR.glob("*.service.d/zz-owner-ops.conf"))) == 7
             assert all(path.read_bytes() == data for path, data in legacy_files.items())
         else:
-            release("activate", second)
+            publish(*publication, second, expected_current=first)
         invocations = check_active(second, "B", invocations)
         pause_timers()
         assert ticket_state() == expected_queue
@@ -507,7 +561,7 @@ def run(work, *, legacy):
         assert len(added) == 1
         target, payload = added[0]
         assert target == ORDINARY and json.loads(payload)["items"][0]["price_usd"] == 222
-        assert snapshot(second)["deferred"] == [DEFERRED]
+        assert snapshot(second, expected_outcome=None)["deferred"] == [DEFERRED]
         expected_files = outbox_files()
         expected_rows = staging_state()
         expected_queue = ticket_state()
@@ -526,7 +580,7 @@ def run(work, *, legacy):
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(INGEST, first)
-        tickets = snapshot(first)
+        tickets = snapshot(first, expected_outcome=None)
         assert tickets["prioritized"] == [PRIORITY] and tickets["deferred"] == [DEFERRED]
         assert ticket_state() == expected_queue and staging_state() == expected_rows
         assert outbox_files() == expected_files and OVERRIDES.read_bytes() == expected_overrides

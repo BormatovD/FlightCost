@@ -19,7 +19,7 @@
 проверяет программа, принимает человек.
 
 Деньги: каждый запуск пишет costUsd из ответа OpenClaw в журнал
-ledger.jsonl. Месячный потолок FCA_AGENT_MONTH_USD — дальше задания не
+ledger.jsonl. Общий месячный потолок — дальше задания не
 запускаются, владелец получает сообщение. Жёсткий потолок всё равно
 настраивается отдельно в проекте OpenAI API: уведомление о расходах само
 по себе не останавливает запросы. Программа узнаёт стоимость после запуска;
@@ -46,12 +46,12 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from . import notify, price_news, price_news_review
+from .agent_budget import Budget, BudgetError, MONTH_USD
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("FCA_AGENT_HOME", "/srv/fca/agent"))
 OPENCLAW = os.environ.get("FCA_OPENCLAW", "/srv/fca/openclaw/node_modules/.bin/openclaw")
 CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", str(ROOT / "deploy" / "agent" / "openclaw.json5"))
-MONTH_USD = float(os.environ.get("FCA_AGENT_MONTH_USD", "20"))
 RUN_USD = float(os.environ.get("FCA_AGENT_RUN_USD", "2"))
 KEEP_DAYS = 30
 UA = "FlightCostApp/1.0 (+https://flightcost.app)"
@@ -530,18 +530,8 @@ def _reported_cost(result: dict) -> float | None:
     return float(cost) if math.isfinite(cost) and cost >= 0 else None
 
 
-def month_spent(ledger: Path, now: datetime | None = None) -> float:
-    ym = (now or _now()).strftime("%Y-%m")
-    total = 0.0
-    if ledger.exists():
-        for line in ledger.read_text("utf-8").splitlines():
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if str(r.get("ts", "")).startswith(ym):
-                total += float(r.get("cost_usd") or 0)
-    return total
+def month_spent(ledger: Path, now: datetime | None = None) -> float | None:
+    return Budget(ledger.parent).read(now or _now()).spent
 
 
 def _norm(s: str) -> str:
@@ -741,6 +731,10 @@ def validate_charges_draft(path: Path, icao: str) -> int:
     return len(facts)
 
 
+class BudgetBlocked(RuntimeError):
+    """Admission failed before launching the model."""
+
+
 class Runner:
     def __init__(self, home: Path = HOME, *, openclaw: str = OPENCLAW, config: str = CONFIG,
                  month_usd: float = MONTH_USD, run_usd: float = RUN_USD, spool: Path | None = None):
@@ -750,22 +744,43 @@ class Runner:
         self.month_usd, self.run_usd = month_usd, run_usd
         self.spool = spool
         self.ledger = home / "ledger.jsonl"
+        self.budget = Budget(home, limit=month_usd)
         self.out = home / "out"
         self.stop = False
+        self.stop_reason = None
 
     def say(self, text, level="info", attach=None):
         notify.post(text, level=level, attach=attach, spool=self.spool)
 
     def budget_ok(self, job: str) -> bool:
-        spent = month_spent(self.ledger)
-        if spent < self.month_usd:
+        try:
+            self.home.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            self._budget_stop(job, None)
+            return False
+        state = self.budget.read(_now())
+        if state.can_reserve(self.run_usd):
             return True
-        mark = self.home / f".budget-{_now():%Y-%m-%d}"
-        if not mark.exists():
-            mark.touch()
-            self.say(f"Агент остановлен: за месяц потрачено {spent:.2f} USD при потолке "
-                     f"{self.month_usd:.0f} (FCA_AGENT_MONTH_USD). Задание «{job}» не запущено.", "warn")
+        self._budget_stop(job, state)
         return False
+
+    def _budget_stop(self, job, state):
+        self.stop = True
+        unavailable = state is None or state.available is None
+        self.stop_reason = "budget_unavailable" if unavailable else "budget"
+        prefix = ".budget-unavailable" if unavailable else ".budget"
+        mark = self.home / f"{prefix}-{_now():%Y-%m-%d}"
+        try:
+            mark.touch(exist_ok=False)
+        except FileExistsError:
+            return
+        except OSError:
+            pass
+        note = ("Учёт расходов недоступен" if unavailable else
+                f"За месяц потрачено {state.spent:.2f} USD, ещё {state.reserved:.2f} USD в резерве. "
+                f"Доступно {state.available:.2f} USD из {state.limit:.2f} USD, на следующий запуск "
+                f"нужно {self.run_usd:.2f} USD")
+        self.say(f"Агент «{job}» остановлен. {note}.", "warn")
 
     def charges_state(self) -> dict:
         """Состояние агента «тарифы» между прогонами: черновики, ждущие
@@ -816,6 +831,7 @@ class Runner:
         task_path.write_text(_task_text(job, task), "utf-8")
         key = _api_key()
         if not key:
+            self.stop_reason = "auth"
             raise RuntimeError("нет ключа OpenAI: задайте OPENAI_API_KEY в /etc/fca/agent.env; "
                                "локально — OPENAI_API_KEY или FCA_OPENAI_KEY_FILE")
         spec = JOBS[job]
@@ -825,13 +841,21 @@ class Runner:
         cmd = [self.openclaw, "agent", "exec", "--config", self.config, "--cwd", str(ws),
                "--model", selected_model, "--json", "--timeout", str(spec["timeout"]),
                "--message-file", str(task_path)]
+        now = _now()
+        base_row = {"job": job, "run": run, "model": selected_model, "provider": "openai"}
+        try:
+            reserved = self.budget.reserve(
+                {**base_row, "ts": now.isoformat(), "status": "running",
+                 "cost_usd": self.run_usd, "estimated": True},
+                now=now,
+            )
+        except BudgetError as error:
+            self._budget_stop(job, None)
+            raise BudgetBlocked("учёт расходов агента недоступен") from error
+        if not reserved:
+            self._budget_stop(job, self.budget.read(now))
+            raise BudgetBlocked("остатка месячного бюджета агента недостаточно для резерва")
         t0 = time.time()
-        # Строка журнала пишется ДО прогона, с пессимистичной оценкой
-        # (порог прогона), и уточняется после. Прогон, упавший по времени
-        # или с ошибкой, иначе не попадал бы в журнал и в месячный потолок.
-        self._ledger_put(run, {"ts": _now().isoformat(timespec="seconds"), "job": job, "run": run,
-                                   "model": selected_model, "status": "running",
-                                   "cost_usd": self.run_usd, "estimated": True})
         # Журнал находится рядом с рабочей папкой, вне доступа файловых инструментов модели.
         trace = tempfile.TemporaryDirectory(prefix="price-trace-", dir=ws.parent.resolve()) \
             if job == "prices" else nullcontext()
@@ -845,6 +869,10 @@ class Runner:
             except subprocess.TimeoutExpired as e:
                 stderr = (e.stderr.decode("utf-8", "replace") if isinstance(e.stderr, bytes) else (e.stderr or ""))
                 stdout = '{"ok": false, "status": "timeout", "error": {"message": "прогон снят по времени"}}'
+            except OSError:
+                self._settle_budget({**base_row, "ts": _now().isoformat(), "status": "error",
+                                     "cost_usd": 0.0, "estimated": False})
+                raise
             stdout, stderr = stdout.replace(key, "[REDACTED]"), stderr.replace(key, "[REDACTED]")
             (ws / log_name).write_text(stderr[-200_000:], "utf-8")
             try:
@@ -853,6 +881,8 @@ class Runner:
                 env_out = {"ok": False, "status": "error", "error": {"message": stdout[-500:] or stderr[-500:]}}
             if not isinstance(env_out, dict):
                 env_out = {"ok": False, "status": "error", "error": {"message": "ответ агента не объект"}}
+            elif not isinstance(env_out.get("status"), str) or env_out["status"] in {"", "running"}:
+                env_out["status"] = "error"
             if state_dir:
                 env_out["article_fetches"] = price_news.read_article_fetches(
                     Path(state_dir), env_out.get("sessionId"))
@@ -877,18 +907,19 @@ class Runner:
                      "в /etc/fca/agent.env на сервере (deploy/README.md, «Бот и агент»).",
                      "alert")
             self.stop = True
+            self.stop_reason = "auth"
         if env_out.get("status") != "ok" and any(m in err for m in QUOTA_ERRORS):
             self.say("Агент: OpenAI API остановил запросы из-за баланса или лимита проекта. "
                      "Проверьте Billing / Limits проекта flightcost-agent.", "alert")
             self.stop = True
-        self._ledger_put(run, {"ts": _now().isoformat(timespec="seconds"), "job": job, "run": run,
-                                   "model": env_out.get("model") or selected_model,
-                                   "provider": "openai",
-                                   "status": env_out.get("status"),
-                                   "cost_usd": cost if cost is not None else reserve,
-                                   "reported_cost_usd": reported_cost,
-                                   "estimated": cost is None, "usage": env_out.get("usage"),
-                                   "sec": round(time.time() - t0)})
+            self.stop_reason = self.stop_reason or "quota"
+        self._settle_budget({**base_row, "ts": _now().isoformat(),
+                             "model": env_out.get("model") or selected_model,
+                             "status": env_out.get("status"),
+                             "cost_usd": cost if cost is not None else reserve,
+                             "reported_cost_usd": reported_cost,
+                             "estimated": cost is None, "usage": env_out.get("usage"),
+                             "sec": round(time.time() - t0)})
         if cost is None:
             # Неизвестная стоимость — не предупреждение, а остановка: дальше
             # бюджет считать нечем. Записан порог прогона как оценка.
@@ -898,18 +929,17 @@ class Runner:
                      f"В журнал записано {reserve:.2f} USD как оценка; прогоны этого запуска "
                      "остановлены — сверьте с Usage проекта OpenAI API.", "warn")
             self.stop = True
+            self.stop_reason = self.stop_reason or "missing_cost"
         elif cost > self.run_usd:
             self.say(f"Агент «{job}»: прогон стоил {cost:.2f} USD (порог {self.run_usd:.2f}).", "warn")
         return env_out
 
-    def _ledger_put(self, run: str, row: dict) -> None:
-        """Одна строка на прогон: повторная запись заменяет прежнюю."""
-        lines = self.ledger.read_text("utf-8").splitlines() if self.ledger.exists() else []
-        keep = [ln for ln in lines if f'"run": "{run}"' not in ln]
-        keep.append(json.dumps(row, ensure_ascii=False))
-        tmp = self.ledger.with_suffix(".tmp")
-        tmp.write_text("\n".join(keep) + "\n", "utf-8")
-        tmp.replace(self.ledger)
+    def _settle_budget(self, row: dict) -> None:
+        try:
+            self.budget.settle(row)
+        except BudgetError:
+            self._budget_stop(row["job"], None)
+            raise
 
     # ── задание: присланное боту ────────────────────────────────────────
     def submissions(self, queue: Path, model: str | None = None) -> int:
@@ -935,6 +965,8 @@ class Runner:
                     continue
                 self._prepare(item, ws, corpus)
                 res = self.exec("submissions", ws, SUBMISSION_TASK, model)
+            except BudgetBlocked:
+                break
             except Exception as e:                                 # noqa: BLE001
                 # Отправка, на которой подготовка или прогон падают, уходит в
                 # failed/: иначе она стояла бы первой в очереди вечно, держала
@@ -958,10 +990,13 @@ class Runner:
             if self.stop or not self.budget_ok("smoke"):
                 return False
             ws = self.workspace("smoke", selected.split("/", 1)[1])
-            res = self.exec("smoke", ws,
-                            'Проверка API. Не обращайся в интернет и не читай документы. '
-                            'Инструментом write запиши out/probe.json с содержимым '
-                            '{"provider":"openai","ok":true}. После записи ответь «готово».', selected)
+            try:
+                res = self.exec("smoke", ws,
+                                'Проверка API. Не обращайся в интернет и не читай документы. '
+                                'Инструментом write запиши out/probe.json с содержимым '
+                                '{"provider":"openai","ok":true}. После записи ответь «готово».', selected)
+            except BudgetBlocked:
+                return False
             try:
                 probe = json.loads((ws / "out" / "probe.json").read_text("utf-8"))
             except (OSError, ValueError):
@@ -1281,6 +1316,9 @@ class Runner:
                 task = PRICES_REVIEW_TASK.format(icao=code, manifest=manifest_path, output=f"out/{attempt}")
                 try:
                     followup = self.exec("prices", ws, task, model, attempt=attempt)
+                except BudgetBlocked:
+                    second_status = "budget"
+                    break
                 except Exception as exc:                         # noqa: BLE001
                     second_status = "error"
                     result["issues"].append(f"Второй проход ({code}) не запущен: {str(exc)[:200]}")
@@ -1383,7 +1421,10 @@ class Runner:
         if review["complete"] is not True or review["unreviewed"] != 0:
             raise ValueError("второй проход по новостям ещё не завершён")
         run_names = {run, *(f"{run}-news-{stage}-{code.lower()}" for stage in ("review", "retry") for code in want)}
-        entries = (json.loads(line) for line in self.ledger.read_text("utf-8").splitlines() if line)
+        try:
+            entries = self.budget.read_rows()
+        except BudgetError as error:
+            raise ValueError("не удалось прочитать учёт завершённого прогона") from error
         stages = [entry for entry in entries if entry.get("run") in run_names]
         if (not stages or len(stages) != review["second_pass_calls"] + 1 or stages[0]["run"] != run
                 or any(entry.get("status") != "ok" for entry in stages)):
@@ -1711,15 +1752,54 @@ class Runner:
                  "info" if good else "warn", attach=str(dst))
         return len(good)
 
+    def save_charges_outcome(self, started_at: datetime, reason: str, drafts: int = 0) -> None:
+        outcome = {"started_at": started_at.isoformat(), "finished_at": _now().isoformat(),
+                   "reason": reason, "drafts": drafts}
+        self.home.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.home,
+                                         prefix=".charges-outcome-", delete=False) as stream:
+            temporary = Path(stream.name)
+            try:
+                json.dump(outcome, stream)
+                stream.close()
+                temporary.replace(self.home / "charges_outcome.json")
+            finally:
+                temporary.unlink(missing_ok=True)
+
+    def _charges_execution_reason(self, result: dict) -> str | None:
+        if self.stop_reason and self.stop_reason != "missing_cost":
+            return self.stop_reason
+        if result.get("status") == "timeout":
+            return "run_timeout"
+        if self.stop_reason:
+            return self.stop_reason
+        return None if result.get("status") == "ok" else "run_error"
+
     def charges(self, model: str | None = None, only: str | None = None, per_run: int | None = None) -> int:
         """До `per_run` аэропортов за прогон; останавливается, когда кандидаты
         кончились, кончился бюджет или ключ не принят."""
+        started_at = _now()
         made = 0
-        for _ in range(max(1, per_run or CHARGES_PER_RUN)):
-            r = self.charges_one(model, only)
-            if r is None or self.stop:
-                break
-            made += r
+        attempted = False
+        reason = None
+        try:
+            for _ in range(max(1, per_run or CHARGES_PER_RUN)):
+                result = self.charges_one(model, only)
+                if result is not None or self.charges_reason is not None:
+                    reason = self.charges_reason
+                if result is not None:
+                    made += result
+                    attempted = True
+                if result is None or self.stop or self.stop_reason:
+                    break
+        except Exception:
+            self.save_charges_outcome(started_at, "run_error", made)
+            raise
+        if reason is None:
+            reason = "queue_empty"
+            if attempted:
+                reason = "completed" if made else "no_valid_drafts"
+        self.save_charges_outcome(started_at, reason, made)
         return made
 
     def charges_one(self, model: str | None = None, only: str | None = None) -> int | None:
@@ -1727,6 +1807,7 @@ class Runner:
         import yaml
         from .airport_queue import consume_airport, queue_airports, request_identity
 
+        self.charges_reason = None
         doc = yaml.safe_load((ROOT / "data" / "charges" / "_todo.yaml").read_text("utf-8"))
         have = {p.name.split("-")[0] for p in (ROOT / "data" / "charges").glob("*-*.json")}
         want = [s.strip().upper() for s in (only or os.environ.get("FCA_AGENT_CHARGES_ONLY", "")).split(",") if s.strip()]
@@ -1757,6 +1838,7 @@ class Runner:
             self.say("Агент «тарифы»: во всех регионах _todo.yaml хватает тарифов, а кандидаты с адресом кончились.")
             return None
         if not self.budget_ok("charges"):
+            self.charges_reason = self.stop_reason or "budget"
             return None
         icao, a, rid = pick
         rname = ((doc.get("regions") or {}).get(rid) or {}).get("name", rid or "—")
@@ -1794,8 +1876,10 @@ class Runner:
         try:
             res = self.exec("charges", ws, task, model)
         except Exception as e:                                     # noqa: BLE001
+            self.charges_reason = self.stop_reason or "failed_start"
             self.say(f"Агент «тарифы» {icao}: не запущен: {e}", "alert")
             return None
+        self.charges_reason = self._charges_execution_reason(res)
         outs = sorted((ws / "out").glob(f"{icao}-*.json"))
         if not outs:
             rec = state.setdefault(icao, {})
@@ -1843,14 +1927,17 @@ class Runner:
                           "порядка rules. Не создавай rules: [] как готовый тариф.")
             try:
                 res = self.exec("charges", ws, correction, model, attempt="correction")
+                self.charges_reason = self._charges_execution_reason(res)
                 costs.append(res.get("costUsd"))
                 more_url_note = fill_source_url(draft, a.get("url"), res, ws)
                 url_note = "\n".join(filter(None, (url_note, more_url_note)))
             except Exception as e:                                 # noqa: BLE001
+                self.charges_reason = self.stop_reason or "failed_start"
                 repair_note = f"Исправление не выполнено: {e}"
                 costs.append(None)
             valid, verdict = preflight()
         elif not valid:
+            self.charges_reason = self._charges_execution_reason(res) or ("run_error" if self.stop else "budget")
             repair_note = "Исправление не запущено: остановка агента или исчерпан бюджет."
         (ws / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), "utf-8")
         if valid:
@@ -1981,17 +2068,30 @@ def main(argv=None) -> int:
         print(f"API:      OpenAI Responses (ключ проекта, не вход в ChatGPT)")
         print(f"модели:   {', '.join(sorted({s['model'] for s in JOBS.values()}))}")
         print(f"ключ OpenAI: {'есть' if _api_key() else 'НЕТ'}")
-        print(f"бюджет:   {month_spent(r.ledger):.2f} из {r.month_usd:.0f} USD за месяц")
+        budget = r.budget.read(_now())
+        if budget.spent is None:
+            print("бюджет:   учёт расходов недоступен")
+        else:
+            print(f"бюджет:   {budget.spent:.2f} учтено, {budget.reserved:.2f} зарезервировано, "
+                  f"{budget.available:.2f} доступно из {budget.limit:.2f} USD за месяц")
         return 0 if ok and valid_config and _api_key() else 2
+    started_at = _now()
     HOME.mkdir(parents=True, exist_ok=True)
     lock = open(HOME / ".lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         lock.close()
+        if a.job == "charges":
+            r.save_charges_outcome(started_at, "busy")
         print("другой прогон агента ещё идёт")
         return 2 if a.job == "smoke" else 0
-    r.prune()
+    try:
+        r.prune()
+    except Exception:
+        if a.job == "charges":
+            r.save_charges_outcome(started_at, "failed_start")
+        raise
     if a.job == "smoke":
         return 0 if r.smoke(a.model) else 2
     if a.job == "submissions":

@@ -114,17 +114,57 @@ function renderCharges(updates) {
   renderRows("recent-updates", common, rowValues, "");
 }
 
+const chargesOutcomes = new Map([
+  ["auth", ["Остановился", "Ключ OpenAI отсутствует, отклонён или не имеет доступа"]],
+  ["budget", ["Остановился", "Недостаточно остатка бюджета для следующего вызова"]],
+  ["budget_unavailable", ["Остановился", "Месячный бюджет не удалось проверить"]],
+  ["busy", ["Ожидает запуска", "Попытка пропущена, пока шёл другой прогон агента"]],
+  ["completed", ["Ожидает запуска", "Черновики переданы на проверку"]],
+  ["failed_start", ["Остановился", "Не удалось запустить обработку"]],
+  ["missing_cost", ["Остановился", "Полная стоимость прогона неизвестна"]],
+  ["no_valid_drafts", ["Ожидает запуска", "Обработка завершилась без пригодных черновиков"]],
+  ["queue_empty", ["Ожидает запуска", "В очереди не оказалось подходящих аэропортов"]],
+  ["quota", ["Остановился", "Исчерпан баланс или лимит API OpenAI"]],
+  ["run_error", ["Остановился", "Ошибка при обработке"]],
+  ["run_timeout", ["Остановился", "Истекло время вызова модели"]],
+  ["systemd_failed", ["Остановился", "Служба завершилась с ошибкой"]],
+  ["systemd_timeout", ["Остановился", "Служба превысила время выполнения"]],
+]);
+
+const chargesTimerStates = new Map([
+  ["inactive", "Таймер не активен"],
+  ["unscheduled", "Таймер не назначил время"],
+]);
+
 function renderAirports(agent, airports, budget) {
   agentActive = agent.active === true;
+  const [idleStatus, reason] = chargesOutcomes.get(agent.outcome?.reason) || ["Ожидает запуска"];
   const agentFacts = [
-    ["Статус", agentActive ? "Работает" : agent.active === false ? "Ожидает запуска" : "—",
+    ["Статус", agentActive ? "Работает" : agent.active === false ? idleStatus : "Состояние службы неизвестно",
       agentActive ? "is-active" : undefined],
   ];
   if (agent.model) agentFacts.push(["Модель", agent.model]);
-  if (date(agent.last_finished)) agentFacts.push(["Последнее завершение", date(agent.last_finished)]);
-  if (date(agent.next)) agentFacts.push(["Следующий запуск", date(agent.next)]);
+  if (reason) {
+    agentFacts.push(["Итог последней попытки", [reason, date(agent.outcome.at)].filter(Boolean).join(" · ")]);
+  } else if (date(agent.last_finished)) {
+    agentFacts.push(["Последнее завершение", date(agent.last_finished)]);
+  }
+  agentFacts.push(["Следующая попытка", date(agent.next) || chargesTimerStates.get(agent.timer_state) ||
+    "Расписание недоступно"]);
   if (Number.isFinite(budget.spent) && Number.isFinite(budget.limit)) {
-    agentFacts.push(["Бюджет", number(budget.spent) + " / " + number(budget.limit)]);
+    agentFacts.push(["Учтено за месяц", number(budget.spent) + " из " + number(budget.limit) + " USD"]);
+  } else if (Number.isFinite(budget.limit)) {
+    agentFacts.push(["Бюджет", "Учёт недоступен · лимит " + number(budget.limit) + " USD"]);
+  }
+  if (Number.isFinite(budget.reserved)) agentFacts.push(["В резерве", number(budget.reserved) + " USD"]);
+  if (Number.isFinite(budget.available)) agentFacts.push(["Доступно", number(budget.available) + " USD"]);
+  const reconciliation = budget.reconciliation;
+  if (Number.isFinite(reconciliation?.platform_usd) && Number.isFinite(reconciliation?.accounted_usd)) {
+    agentFacts.push(["Сверка по API", [
+      number(reconciliation.platform_usd) + " USD на платформе",
+      number(reconciliation.accounted_usd) + " USD учтено",
+      date(reconciliation.at),
+    ].filter(Boolean).join(" · ")]);
   }
   renderMetrics("agent", agentFacts, "fact");
 

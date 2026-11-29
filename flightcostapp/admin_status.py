@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import grp
 import json
-import math
 import os
 import pwd
 import re
@@ -20,6 +19,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import monotonic
 
+from .agent_budget import Budget
 from .ticket_controls import TICKET_CONTROL, select_tickets, ticket_controls
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,14 +66,6 @@ def _iso(moment):
     return moment.isoformat(timespec="seconds") if moment else None
 
 
-def _amount(value):
-    try:
-        value = float(value)
-    except (TypeError, ValueError, OverflowError):
-        return None
-    return value if math.isfinite(value) and 0 <= value <= 1_000_000 else None
-
-
 def _read(path: Path, limit: int):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, "rb") as stream:
@@ -105,69 +97,113 @@ def _entries(path: Path, limit: int):
         return []
 
 
-def _property(unit, prop):
+def _properties(unit, *names):
     try:
         result = subprocess.run(
-            ["/usr/bin/systemctl", "show", "--value", "-p", prop, unit],
+            ["/usr/bin/systemctl", "show", *(f"--property={name}" for name in names), unit],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=1.5, check=True,
             env={**os.environ, "LC_ALL": "C", "TZ": "UTC"},
         )
-        return result.stdout.strip()
     except (OSError, subprocess.SubprocessError):
-        return ""
+        return {}
+    values = (line.partition("=") for line in result.stdout.splitlines())
+    return {name: value.strip() for name, _, value in values if name in names}
 
 
-def _next_timer(unit):
-    timer = _property(unit, "NextElapseUSecRealtime")
+def _systemd_timestamp(value):
     try:
-        return _iso(datetime.strptime(timer, "%a %Y-%m-%d %H:%M:%S UTC").replace(tzinfo=timezone.utc))
+        return datetime.strptime(value, "%a %Y-%m-%d %H:%M:%S UTC").replace(tzinfo=timezone.utc)
     except ValueError:
         return None
 
 
+def _next_timer(unit):
+    value = _properties(unit, "NextElapseUSecRealtime").get("NextElapseUSecRealtime", "")
+    return _iso(_systemd_timestamp(value))
+
+
+def _charges_timer(now):
+    timer = _properties("fca-agent-charges.timer", "ActiveState", "NextElapseUSecRealtime")
+    if timer.get("ActiveState") in {"inactive", "failed"}:
+        return None, "inactive"
+    if timer.get("ActiveState") != "active":
+        return None, "unavailable"
+    value = timer.get("NextElapseUSecRealtime", "")
+    next_at = _systemd_timestamp(value)
+    if next_at and next_at > now:
+        return _iso(next_at), "scheduled"
+    if next_at or value in {"", "n/a"}:
+        return None, "unscheduled"
+    return None, "unavailable"
+
+
+_CHARGES_REASONS = {
+    "auth", "budget", "budget_unavailable", "busy", "completed", "failed_start",
+    "missing_cost", "no_valid_drafts", "queue_empty", "quota", "run_error", "run_timeout",
+}
+_ACTIVE_SERVICE_STATES = {"active", "activating", "reloading", "deactivating"}
+
+
+def _charges_outcome(home, service, last_activity):
+    stored, _ = _document(home / "charges_outcome.json", 4096)
+    reason = stored.get("reason")
+    started_at = _timestamp(stored.get("started_at"))
+    finished_at = _timestamp(stored.get("finished_at"))
+    outcome = None
+    latest = last_activity
+    if (isinstance(reason, str) and reason in _CHARGES_REASONS
+            and started_at and finished_at and started_at <= finished_at):
+        outcome = {"reason": reason, "at": _iso(finished_at)}
+        drafts = stored.get("drafts")
+        if type(drafts) is int and drafts >= 0:
+            outcome["drafts"] = drafts
+        if latest is None or finished_at > latest:
+            latest = finished_at
+
+    state = service.get("ActiveState")
+    service_start = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
+    if state == "failed":
+        failed_at = (_systemd_timestamp(service.get("StateChangeTimestamp", ""))
+                     or _systemd_timestamp(service.get("ExecMainExitTimestamp", "")))
+        failure_evidence = failed_at or service_start
+        if latest is None or (failure_evidence and failure_evidence > latest):
+            reason = "systemd_timeout" if service.get("Result") == "timeout" else "systemd_failed"
+            return {"reason": reason, "at": _iso(failed_at)}
+    if outcome and state not in _ACTIVE_SERVICE_STATES:
+        # A newer run may have no structured outcome, for example after an
+        # interrupted manual run or a server still using the legacy runner.
+        if any(moment and moment > finished_at for moment in (last_activity, service_start)):
+            return None
+    return outcome
+
+
 def _agent(home, now):
-    from .agent_run import JOBS, MONTH_USD
+    from .agent_run import JOBS
 
-    budget = {"spent": None, "limit": _amount(MONTH_USD)}
-    try:
-        ledger, _ = _read(home / "ledger.jsonl", 2 * 1024 * 1024)
-    except FileNotFoundError:
-        ledger = b"" if home.is_dir() else None
-    except (OSError, ValueError):
-        ledger = None
-
+    budget, history = Budget(home).snapshot(now)
     last_started = last_finished = None
     newest_model = None
-    if ledger is not None:
-        spent = 0.0
-        for line in ledger.splitlines():
-            if len(line) > 16 * 1024:
-                continue
-            try:
-                row = json.loads(line)
-            except (ValueError, RecursionError):
-                continue
-            at = _timestamp(row.get("ts")) if isinstance(row, dict) else None
-            if at is None:
-                continue
-            if (at.year, at.month) == (now.year, now.month):
-                spent += _amount(row.get("cost_usd")) or 0.0
-            if row.get("job") != "charges":
-                continue
-            if row.get("status") != "running" and (last_finished is None or at >= last_finished):
-                last_finished = at
-            if last_started is None or at >= last_started:
-                last_started = at
-                model = _text(row.get("model"), 40)
-                if MODEL.fullmatch(model):
-                    newest_model = model
-        budget["spent"] = round(spent, 6)
+    for row in history:
+        at = _timestamp(row.get("ts"))
+        if at is None or row.get("job") != "charges":
+            continue
+        if row.get("status") != "running" and (last_finished is None or at >= last_finished):
+            last_finished = at
+        if last_started is None or at >= last_started:
+            last_started = at
+            model = _text(row.get("model"), 40)
+            if MODEL.fullmatch(model):
+                newest_model = model
 
-    state = _property("fca-agent@charges.service", "ActiveState")
-    active = state in {"active", "activating", "reloading"} if state else None
-    return budget, {"active": active, "last_finished": _iso(last_finished),
-                    "next": _next_timer("fca-agent-charges.timer"), "model": JOBS["charges"]["model"],
-                    "last_model": newest_model}
+    service = _properties("fca-agent@charges.service", "ActiveState", "Result", "StateChangeTimestamp",
+                          "ExecMainStartTimestamp", "ExecMainExitTimestamp")
+    state = service.get("ActiveState")
+    active = state in _ACTIVE_SERVICE_STATES if state else None
+    outcome = _charges_outcome(home, service, last_started)
+    next_at, timer_state = _charges_timer(now)
+    return budget.as_dict(), {"active": active, "last_finished": (outcome or {}).get("at") or _iso(last_finished),
+                              "next": next_at, "timer_state": timer_state, "model": JOBS["charges"]["model"],
+                              "last_model": newest_model, "outcome": outcome}
 
 
 def _airport_queue(todo, have, state, directory):

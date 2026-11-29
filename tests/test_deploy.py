@@ -10,9 +10,15 @@ from __future__ import annotations
 
 import pathlib
 import re
+import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 DEPLOY = pathlib.Path(__file__).resolve().parents[1] / "deploy"
+
+with patch.object(sys, "path", [str(DEPLOY / "owner-ops"), *sys.path]):
+    import agent_entrypoint
 
 
 class Deploy(unittest.TestCase):
@@ -54,6 +60,51 @@ class Deploy(unittest.TestCase):
             if code.startswith(("NEW=", "SITE=", "OUT=", "TAKE=", "TMP=$(as_dep", "trap ")):
                 continue
             self.assertRegex(code, r"(^|\|\s*)(as_bot|as_dep)\b", f"root трогает путь сам: {code}")
+
+
+class AgentEntrypoint(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.config = pathlib.Path(directory) / "fca-agent@.service.d" / "zz-owner-ops-entrypoint.conf"
+        self.enterContext(patch.object(agent_entrypoint, "DROP_IN", self.config))
+        self.enterContext(patch.object(agent_entrypoint.migrate, "safe_path",
+                                       side_effect=lambda path, *_args, **_kwargs: path.exists()))
+        self.show = self.enterContext(patch.object(agent_entrypoint.migrate, "show", side_effect=self.property))
+        self.reload = self.enterContext(patch.object(agent_entrypoint.release, "systemctl"))
+        self.verify = self.enterContext(patch.object(agent_entrypoint, "verify_checkout"))
+
+    def property(self, unit, name):
+        if name != "ExecStart":
+            return {"LoadState": "loaded", "NeedDaemonReload": "no"}[name]
+        job = unit.removeprefix("fca-agent@").removesuffix(".service")
+        options = "-I -u " if self.config.exists() else ""
+        return f"{{ argv[]=/srv/fca/venv/bin/python {options}-m flightcostapp.agent_run {job} ; }}"
+
+    def test_check_and_install_the_isolated_entrypoint(self):
+        with agent_entrypoint.use_reviewed_checkout(True):
+            self.assertIn(b"ExecStart=/srv/fca/venv/bin/python -I -u -m flightcostapp.agent_run %i",
+                          self.config.read_bytes())
+        self.verify.assert_called_once()
+        self.reload.assert_called_once_with("daemon-reload")
+        self.assertTrue(agent_entrypoint.check_layout())
+
+    def test_failed_activation_restores_the_prior_entrypoint(self):
+        with self.assertRaisesRegex(ValueError, "activation failed"):
+            with agent_entrypoint.use_reviewed_checkout(True):
+                raise ValueError("activation failed")
+        self.assertFalse(self.config.exists())
+        self.assertEqual(self.reload.call_count, 2)
+        self.assertFalse(agent_entrypoint.check_layout())
+
+    def test_unexpected_start_command_leaves_existing_units_untouched(self):
+        self.show.side_effect = lambda unit, name: (
+            "{ argv[]=/bin/false ; }" if name == "ExecStart" else self.property(unit, name)
+        )
+        with self.assertRaisesRegex(ValueError, "Unexpected agent start command"):
+            with agent_entrypoint.use_reviewed_checkout(True):
+                self.fail("deployment must stop before changing units")
+        self.assertFalse(self.config.exists())
+        self.reload.assert_not_called()
 
 
 if __name__ == "__main__":
