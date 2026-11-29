@@ -29,7 +29,9 @@ import math
 import os
 import re
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
+from statistics import median
 from urllib.parse import quote, urlencode
 
 from . import forecast_site
@@ -147,19 +149,26 @@ T = {
         "cost_model_mro": "ТОиР по модели",
         "cost_model_lease_detail": "в месяц · по MTOW и поколению",
         "cost_model_mro_detail": "за час + {cycle} EUR за цикл",
-        "cost_value_unavailable": "Стоимость самолёта",
-        "cost_unavailable": "Данных пока нет",
+        "cost_empty": "Пока недостаточно сопоставимых данных.",
+        "cost_details": "Расчёты и спорные данные",
+        "cost_review": "Требует проверки",
+        "cost_lease_ended": "Выпуск завершён. Модельную ставку нужно сверить с возрастом и остаточным ресурсом борта.",
+        "cost_value_review": "Стоимость рассчитана из модельной ставки лизинга, которая требует проверки.",
+        "cost_mro_sample": "Перевозчиков — {carriers}, блок-часов — {hours}",
+        "cost_mro_few_carriers": "Для общей ставки по типу нужны данные хотя бы двух перевозчиков.",
+        "cost_mro_period": "Период за пределами двух последних полных отчётных лет.",
+        "cost_mro_shift": "Ставка отличается от медианы сопоставимых лет более чем вдвое.",
+        "cost_mro_inconsistent": "Прямая и полная ставки в отчётности требуют сверки.",
+        "cost_mro_history": "Последняя точка отчётности требует проверки.",
         "cost_footnote": (
             "В справочнике FlightCost пока нет опубликованной цены этого типа. "
             "Стоимость рассчитана по показанному месячному лизингу. В модели заложены {months} мес., "
             "{rate}% годовых, остаточная стоимость {residual}% и платежи {timing}."
         ),
-        "cost_footnote_unavailable": "Для оценки стоимости нужна опубликованная цена или месячная ставка лизинга.",
         "cost_timing": ("в конце месяца", "авансом"),
         "type_desc": ("{name}: {facts}.{rates} Бесплатный расчёт экономики маршрута на {icao} — топливо, сборы, "
                       "экипаж, ТОиР, лизинг, безубыточная загрузка."),
         "type_reference_desc": "Характеристики {name} ({icao}), стоимость самолёта, лизинг и ТОиР по доступным данным.",
-        "type_rates": " Лизинг — около {lease} EUR в месяц, ТОиР — около {mfh} EUR на лётный час (оценка).",
         "type_h1": "{name} — характеристики и экономика маршрута",
         "type_lead": ("{name} ({icao}){facts}. На FlightCost можно бесплатно посчитать любой маршрут на этом типе: "
                       "топливо, сборы аэропортов и аэронавигации, экипаж, ТОиР, лизинг и безубыточную загрузку — "
@@ -337,19 +346,26 @@ T = {
         "cost_model_mro": "Modelled maintenance cost",
         "cost_model_lease_detail": "per month · by MTOW and generation",
         "cost_model_mro_detail": "per hour + {cycle} EUR per cycle",
-        "cost_value_unavailable": "Aircraft value",
-        "cost_unavailable": "Data unavailable",
+        "cost_empty": "Comparable data is limited for this type.",
+        "cost_details": "Estimates and data under review",
+        "cost_review": "Needs review",
+        "cost_lease_ended": "Production has ended. Check the modelled rate against the aircraft’s age and remaining service life.",
+        "cost_value_review": "This value comes from a modelled lease rate that needs review.",
+        "cost_mro_sample": "Carriers {carriers} · Block hours {hours}",
+        "cost_mro_few_carriers": "A type-wide rate needs data from at least two carriers.",
+        "cost_mro_period": "This period falls outside the two most recent full reporting years.",
+        "cost_mro_shift": "The rate differs by more than a factor of two from the median of comparable years.",
+        "cost_mro_inconsistent": "The reported direct and total rates need reconciliation.",
+        "cost_mro_history": "The latest reported figure needs review.",
         "cost_footnote": (
             "FlightCost has yet to record a published price for this type. The value is estimated from the monthly "
             "lease rate above. The model assumes a {months}-month term, a {rate}% annual discount rate, "
             "a {residual}% residual value and payments {timing}."
         ),
-        "cost_footnote_unavailable": "An aircraft value requires a published price or a monthly lease rate.",
         "cost_timing": ("at month end", "in advance"),
         "type_desc": ("{name}: {facts}.{rates} Free route economics on the {icao} — fuel, charges, crew, "
                       "maintenance, leasing, break-even load factor."),
         "type_reference_desc": "Specifications for the {name} ({icao}), with aircraft value, lease and maintenance data where available.",
-        "type_rates": " Lease rate about EUR {lease} a month, maintenance about EUR {mfh} per flight hour (estimate).",
         "type_h1": "{name} — specifications and route economics",
         "type_lead": ("{name} ({icao}){facts}. With FlightCost you can calculate any route on this type for free: "
                       "fuel, airport and air navigation charges, crew, maintenance, leasing and the break-even "
@@ -528,19 +544,26 @@ T = {
         "cost_model_mro": "Modellierte Wartungskosten",
         "cost_model_lease_detail": "pro Monat · nach MTOW und Generation",
         "cost_model_mro_detail": "je Stunde + {cycle} EUR je Zyklus",
-        "cost_value_unavailable": "Flugzeugwert",
-        "cost_unavailable": "Kein Wert verfügbar",
+        "cost_empty": "Für diesen Typ liegen zu wenige vergleichbare Daten vor.",
+        "cost_details": "Schätzungen und zu prüfende Daten",
+        "cost_review": "Prüfung erforderlich",
+        "cost_lease_ended": "Die Produktion ist beendet. Die Modellrate muss mit Alter und Restnutzungsdauer abgeglichen werden.",
+        "cost_value_review": "Der Wert beruht auf einer Modellrate für Leasing, die geprüft werden muss.",
+        "cost_mro_sample": "Fluggesellschaften {carriers} · Blockstunden {hours}",
+        "cost_mro_few_carriers": "Für einen typweiten Satz sind Daten von mindestens zwei Fluggesellschaften erforderlich.",
+        "cost_mro_period": "Der Zeitraum liegt außerhalb der beiden jüngsten vollständigen Berichtsjahre.",
+        "cost_mro_shift": "Der Satz weicht um mehr als den Faktor zwei vom Median vergleichbarer Jahre ab.",
+        "cost_mro_inconsistent": "Die gemeldeten direkten Kosten und Gesamtkosten müssen abgeglichen werden.",
+        "cost_mro_history": "Der jüngste gemeldete Wert muss geprüft werden.",
         "cost_footnote": (
             "Im FlightCost-Katalog ist für diesen Typ bisher kein veröffentlichter Preis erfasst. "
             "Der Wert ergibt sich aus der oben angegebenen Monatsrate. Das Modell rechnet mit {months} Monaten, "
             "{rate} % Abzinsung pro Jahr, {residual} % Restwert und Zahlungen {timing}."
         ),
-        "cost_footnote_unavailable": "Für den Flugzeugwert ist ein veröffentlichter Preis oder eine monatliche Leasingrate erforderlich.",
         "cost_timing": ("am Monatsende", "im Voraus"),
         "type_desc": ("{name}: {facts}.{rates} Streckenwirtschaftlichkeit mit der {icao} kostenlos berechnen — "
                       "Treibstoff, Gebühren, Crew, Wartung, Leasing, Break-even-Auslastung."),
         "type_reference_desc": "Technische Daten der {name} ({icao}) mit verfügbaren Angaben zu Flugzeugwert, Leasing und Wartung.",
-        "type_rates": " Leasingrate etwa {lease} EUR im Monat, Wartung etwa {mfh} EUR je Flugstunde (Schätzung).",
         "type_h1": "{name} — technische Daten und Streckenwirtschaftlichkeit",
         "type_lead": ("{name} ({icao}){facts}. Mit FlightCost berechnen Sie jede Strecke mit diesem Typ kostenlos: "
                       "Treibstoff, Flughafen- und Flugsicherungsgebühren, Crew, Wartung, Leasing und die "
@@ -778,6 +801,11 @@ details{margin:6px 0;border-bottom:1px solid var(--line2);padding:6px 0}summary{
 #aircraft-cost .kpi-source a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 #aircraft-cost .kpi sup{margin-left:4px;line-height:0}
 #aircraft-cost .cost-footnote{max-width:none;font-size:12px;margin:0 0 10px}
+#aircraft-cost .cost-disclosure{margin:12px 0}
+#aircraft-cost .cost-disclosure summary{padding:4px 0;font-weight:600}
+#aircraft-cost .needs-review .fc-kpi-number,#aircraft-cost .cost-review{color:var(--warn)}
+#aircraft-cost .cost-review{font-weight:600}
+.ts .p-review{fill:var(--warn)}
 @media(max-width:760px){#aircraft-cost .kpis{grid-template-columns:minmax(0,1fr)}}
 tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .p-doc{color:var(--doc)}.p-calc{color:var(--calc)}.p-guess{color:var(--guess)}
@@ -1490,7 +1518,7 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     facts_suffix = f" — {facts}" if facts else ""
     lead = (t["type_lead"].format(name=name, icao=icao, facts=facts_suffix) if entry.get("usable")
             else f"{name} ({icao}){facts_suffix}.")
-    cost_summary, has_published_costs = aircraft_cost_summary(lang, name, icao, defaults)
+    cost_summary, published_costs = aircraft_cost_summary(lang, name, icao, defaults)
     intro = f'<div class="type-cost-intro"><p class="lead">{esc(lead)}</p>{cost_summary}</div>'
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › <a href="/{lang}/types">'
             f'{esc(t["nav_types"])}</a> › {esc(icao)}</div>',
@@ -1556,11 +1584,12 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
         frows = [(t["f_lease"], lease_eur), (t["f_hours"], fd.get("monthly_hours")),
                  (t["f_own"], own), (t["f_mfh"], fd.get("maint_eur_per_fh")), (t["f_mfc"], fd.get("maint_eur_per_fc")),
                  (t["f_cfh"], fd.get("crew_eur_per_fh")), (t["f_cfc"], fd.get("crew_eur_per_fc"))]
-        body.append(f"<h2>{esc(t['fleet_h'])}</h2><p class=dim>{esc(t['fleet_lead'])}</p><div class=tw><table>")
+        body.append(f'<details class="sil-details" id="aircraft-model-rates"><summary><h2>{esc(t["fleet_h"])}</h2></summary>'
+                    f'<div data-nosnippet><p class=dim>{esc(t["fleet_lead"])}</p><div class=tw><table>')
         for lab, v in frows:
             if v is not None:
                 body.append(f"<tr><td>{esc(lab)}</td><td class='r guess'>{num(v, lang, 0)}</td></tr>")
-        body.append("</table></div>")
+        body.append("</table></div></div></details>")
     body.append(toir_block(lang, icao))
     from .fleet import generation
     body.append(prices_block(lang, icao, model_lease_eur,
@@ -1573,18 +1602,13 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
         body.append(f"<h2>{esc(t['similar_h'])}</h2><div class=chips>" + "".join(
             f'<a href="{type_url(lang, x["icao"])}">{esc(name_of(x, lang))}</a>' for x in sim) + "</div>")
     body.append(comparison)
-    # Ставки — в описание для выдачи: по запросам «a321neo price», «maintenance rates»
-    # человек видит цифру уже в сниппете (Search Console, ноябрь 2026).
-    rates = ""
-    if fd and entry.get("usable") and lease_eur is not None and fd.get("maint_eur_per_fh"):
-        rates = t["type_rates"].format(lease=num(round(lease_eur, -3), lang, 0),
-                                       mfh=num(round(fd["maint_eur_per_fh"], -1), lang, 0))
+    rates = "".join(f" {tile.label} — {tile.value} ({tile.period})." for tile in published_costs.values())
     if entry.get("usable"):
         desc = t["type_desc"].format(name=name, icao=icao, facts=facts or icao, rates=rates)
     else:
-        desc = t["type_reference_desc"].format(name=name, icao=icao)
+        desc = t["type_reference_desc"].format(name=name, icao=icao) + rates
     title = t["type_title"]
-    if icao == "A21N" and has_published_costs:
+    if icao == "A21N" and len(published_costs) == 3 and published_costs["price"].label == t["cost_value"]:
         title = t["a21n_title"]
         desc = t["a21n_desc"].format(name=name)
     h = head(lang, title.format(name=name, icao=icao), desc[:300], site() + type_url(lang, icao),
@@ -1681,15 +1705,21 @@ def toir_block(lang: str, icao: str) -> str:
     if len(ser) < 3:
         return ""
     ys = sorted(ser)
-    svg = _ts_svg([("l2", [(y, ser[y][1]) for y in ys]), ("l1", [(y, ser[y][0]) for y in ys])],
-                  [("p1", y, ser[y][0]) for y in ys], t["ts_unit"], lang)
     last = ys[-1]
+    needs_review = bool(_form41_warnings(ser, last, _form41_report_year()))
+    points = [("p-review" if needs_review and y == last else "p1", y, ser[y][0]) for y in ys]
+    svg = _ts_svg([("l2", [(y, ser[y][1]) for y in ys]), ("l1", [(y, ser[y][0]) for y in ys])],
+                  points, t["ts_unit"], lang)
     d, tot, n, _ = ser[last]
+    if needs_review:
+        caption = (f'<p class="dim">{esc(t["cost_mro_history"])} '
+                   f'<a href="#aircraft-cost-details">{esc(t["cost_details"])}</a></p>')
+    else:
+        caption = f'<p>{esc(t["ts_last"].format(y=last, d=num(d, lang, 0), t=num(tot, lang, 0), n=n))}</p>'
     return (f'<h2>{esc(t["ts_m_h"])}</h2><p class=dim>{esc(t["ts_m_lead"])}</p><div class=ts>'
             f'<div class=lg><i style="background:var(--accent)"></i>{esc(t["ts_direct"])}'
             f'<i style="background:var(--dim)"></i>{esc(t["ts_total"])} · {esc(t["ts_unit"])}</div>{svg}</div>'
-            f'<p>{esc(t["ts_last"].format(y=last, d=num(d, lang, 0), t=num(tot, lang, 0), n=n))}</p>'
-            f'<p class=dim>{esc(t["ts_src"])} <a href="/{lang}/research/toir">→</a></p>')
+            f'{caption}<p class=dim>{esc(t["ts_src"])} <a href="/{lang}/research/toir">→</a></p>')
 
 
 @dataclass(frozen=True)
@@ -1700,13 +1730,19 @@ class _AircraftCostTile:
     period: str = ""
     source: str = ""
     url: str = ""
+    review_reason: str = ""
 
-    def render(self, note_ref: str = "") -> str:
+    def render(self, note_ref: str = "", *, review_label: str = "") -> str:
         source = f'<a href="{esc(self.url)}">{esc(self.source)}</a>' if self.url else esc(self.source)
         reference = " · ".join(filter(None, (esc(self.period), source)))
-        return (f'<div class="kpi"><span>{esc(self.label)}</span>'
+        css = "kpi needs-review" if self.review_reason else "kpi"
+        review = ""
+        if self.review_reason:
+            review = (f'<span class="cost-review">{esc(review_label)}</span>'
+                      f'<span>{esc(self.review_reason)}</span>')
+        return (f'<div class="{css}"><span>{esc(self.label)}</span>'
                 f'<strong class="fc-kpi-number">{esc(self.value)}</strong>'
-                f'<span class="fc-value-unit">{esc(self.detail)}{note_ref}</span>'
+                f'<span class="fc-value-unit">{esc(self.detail)}{note_ref}</span>{review}'
                 f'<span class="kpi-source">{reference}</span></div>')
 
 
@@ -1728,8 +1764,7 @@ def _cost_money(bounds: tuple[float, float], lang: str, currency: str, *, monthl
 
 
 def _cost_observation(observations: list[dict], kind: str, new_gen: bool) -> dict | None:
-    rows = [row for row in observations
-            if row["kind"] == kind and (kind != "lease" or row.get("age") not in (None, ""))]
+    rows = [row for row in observations if row["kind"] == kind and row.get("age") not in (None, "")]
     # Сопоставимые возрастные группы уже используются при расчёте годового лизинга.
     if new_gen:
         preferred = (row for row in rows if row.get("age") == "new")
@@ -1766,8 +1801,55 @@ def _valid_cost_rate(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
 
 
-def aircraft_cost_summary(lang: str, name: str, icao: str, defaults: dict) -> tuple[str, bool]:
-    """Опубликованные показатели типа и заготовки модели, если показателя нет в справочнике."""
+def _form41_report_year() -> int:
+    return date.today().year - 1
+
+
+def _form41_valid_rates(row: list) -> bool:
+    direct, total, _, _ = row
+    return _valid_cost_rate(direct) and _valid_cost_rate(total) and total >= direct
+
+
+def _form41_warnings(series: dict, year: int, report_year: int) -> list[str]:
+    """Проверка репрезентативности точки для верхнего блока, не отбраковка исходных данных."""
+    row = series[year]
+    _, _, carriers, _ = row
+    warnings = []
+    if year not in (report_year, report_year - 1):
+        warnings.append("cost_mro_period")
+    if carriers < 2:
+        warnings.append("cost_mro_few_carriers")
+    if not _form41_valid_rates(row):
+        warnings.append("cost_mro_inconsistent")
+        return warnings
+
+    # Сопоставляем недавние годы по тому же типу и методике. Выборки одного
+    # перевозчика и агрегаты по нескольким перевозчикам сравниваются отдельно.
+    previous = [point for earlier, point in series.items()
+                if year - 3 <= earlier < year and _form41_valid_rates(point)
+                and (point[2] >= 2) == (carriers >= 2)]
+    if len(previous) >= 2:
+        for column in (0, 1):
+            centre = median(point[column] for point in previous)
+            if row[column] > 2 * centre or 2 * row[column] < centre:
+                warnings.append("cost_mro_shift")
+                break
+    return warnings
+
+
+def _form41_cost_tile(lang: str, year: int, row: list, warnings: list[str]) -> _AircraftCostTile:
+    t = T[lang]
+    direct, total, carriers, hours = row
+    detail = t["cost_mro_total"].format(total=num(total, lang, 0))
+    if warnings:
+        sample = t["cost_mro_sample"].format(carriers=num(carriers, lang, 0), hours=num(hours, lang, 0))
+        detail = f"{detail}. {sample}"
+    return _AircraftCostTile(t["cost_mro"], f"{num(direct, lang, 0)} {t['ts_unit']}", detail, str(year),
+                             "Form 41", f"/{lang}/research/toir", " ".join(t[warning] for warning in warnings))
+
+
+def aircraft_cost_summary(lang: str, name: str, icao: str, defaults: dict) -> tuple[str, dict[str, _AircraftCostTile]]:
+    """Показатели для верхнего блока и раскрытие с моделями и спорными наблюдениями."""
     from . import prices
     from .fleet import generation
     from .solve import LEASE_TERMS, implied_aircraft_value
@@ -1782,56 +1864,80 @@ def aircraft_cost_summary(lang: str, name: str, icao: str, defaults: dict) -> tu
     lease_row = _cost_observation(observations, "lease", new_gen)
     default_lease = defaults.get("lease_eur_month")
     lease_bounds, lease_currency = None, "EUR"
+    lease = None
     if lease_row:
         lease_bounds = prices.amount_bounds(lease_row)
         lease_currency = str(lease_row.get("currency") or "USD").upper()
         lease = _quoted_cost_tile(lang, lease_row, lease_bounds, lease_currency)
     elif _valid_cost_rate(default_lease):
+        from . import fleetreport
+
+        availability = fleetreport.availability_for(icao, name, prices.load(fleetreport.AVAIL)) or {}
+        reason = t["cost_lease_ended"] if availability.get("kind") == "ended" else ""
         lease_bounds = (default_lease, default_lease)
         lease = _AircraftCostTile(t["cost_model_lease"], _cost_money(lease_bounds, lang, lease_currency, monthly=True),
-                                 t["cost_model_lease_detail"], source=t["cost_model"])
-    else:
-        lease = _AircraftCostTile(t["cost_lease"], "—", t["cost_unavailable"])
+                                 t["cost_model_lease_detail"], source=t["cost_model"], review_reason=reason)
 
+    price = None
     footnote = ""
     if price_row:
         price = _quoted_cost_tile(lang, price_row, prices.amount_bounds(price_row),
                                   str(price_row.get("currency") or "USD").upper())
     elif lease_bounds:
         low, high = (implied_aircraft_value(payment)["value"] for payment in lease_bounds)
+        reason = t["cost_value_review"] if lease.review_reason else ""
         price = _AircraftCostTile(t["cost_model_value"], f'≈ {_cost_money((low, high), lang, lease_currency)}',
-                                 t["cost_model_value_detail"], lease.period, t["cost_model"])
+                                 t["cost_model_value_detail"], lease.period, t["cost_model"], review_reason=reason)
         footnote = t["cost_footnote"].format(
             months=LEASE_TERMS["months"], rate=_cost_num(100 * LEASE_TERMS["annual_rate"], lang),
             residual=_cost_num(100 * LEASE_TERMS["balloon_share"], lang),
             timing=t["cost_timing"][bool(LEASE_TERMS["in_advance"])],
         )
-    else:
-        price = _AircraftCostTile(t["cost_value_unavailable"], "—", t["cost_unavailable"])
-        footnote = t["cost_footnote_unavailable"]
+    published = {}
+    additional = []
+    note_ref = '<sup><a href="#aircraft-cost-note">1</a></sup>' if footnote else ""
+    if price_row:
+        published["price"] = price
+    elif price:
+        additional.append(price.render(note_ref, review_label=t["cost_review"]))
+    if lease_row:
+        published["lease"] = lease
+    elif lease:
+        additional.append(lease.render(review_label=t["cost_review"]))
 
     series = toir_series(icao)
     hourly, cycle = defaults.get("maint_eur_per_fh"), defaults.get("maint_eur_per_fc")
     if series:
-        year = max(series)
-        direct, total, _, _ = series[year]
-        detail = t["cost_mro_total"].format(total=num(total, lang, 0))
-        maintenance = _AircraftCostTile(t["cost_mro"], f"{num(direct, lang, 0)} {t['ts_unit']}", detail,
-                                       str(year), "Form 41", f"/{lang}/research/toir")
+        report_year = _form41_report_year()
+        for year in (report_year, report_year - 1):
+            if year in series and not _form41_warnings(series, year, report_year):
+                published["maintenance"] = _form41_cost_tile(lang, year, series[year], [])
+                break
+        latest = max(series)
+        warnings = _form41_warnings(series, latest, report_year)
+        if warnings:
+            review = _form41_cost_tile(lang, latest, series[latest], warnings)
+            additional.append(review.render(review_label=t["cost_review"]))
     elif _valid_cost_rate(hourly) and (_valid_cost_rate(cycle) or cycle == 0):
         detail = t["cost_model_mro_detail"].format(cycle=_cost_num(cycle, lang))
         maintenance = _AircraftCostTile(t["cost_model_mro"], f"{_cost_num(hourly, lang)} EUR", detail,
                                        source=t["cost_model"])
-    else:
-        maintenance = _AircraftCostTile(t["cost_mro"], "—", t["cost_unavailable"])
+        additional.append(maintenance.render())
 
-    note_ref = '<sup><a href="#aircraft-cost-note">1</a></sup>' if footnote else ""
-    note_html = f'<p id="aircraft-cost-note" class="dim cost-footnote">1. {esc(footnote)}</p>' if footnote else ""
+    if published:
+        tiles = "".join(tile.render() for tile in published.values())
+        headline = f'<div class="kpis cost-published">{tiles}</div>'
+    else:
+        headline = f'<p class="dim cost-empty">{esc(t["cost_empty"])}</p>'
+    details = ""
+    if additional:
+        note_html = f'<p id="aircraft-cost-note" class="dim cost-footnote">1. {esc(footnote)}</p>' if footnote else ""
+        details = ('<details class="cost-disclosure" id="aircraft-cost-details">'
+                   f'<summary>{esc(t["cost_details"])}</summary><div data-nosnippet>'
+                   f'<div class="kpis cost-secondary">{"".join(additional)}</div>{note_html}</div></details>')
     title = esc(t["cost_h"].format(name=name))
-    rows = price.render(note_ref) + lease.render() + maintenance.render()
     return (f'<section id="aircraft-cost" aria-labelledby="aircraft-cost-title">'
-            f'<h2 id="aircraft-cost-title">{title}</h2><div class="kpis">{rows}</div>{note_html}</section>',
-            bool(price_row and price_row["kind"] == "value" and lease_row and series))
+            f'<h2 id="aircraft-cost-title">{title}</h2>{headline}{details}</section>', published)
 
 
 US_CPI = Path(__file__).resolve().parents[1] / "data" / "macro" / "_us_cpi.yaml"
@@ -1983,6 +2089,8 @@ def prices_block(lang: str, icao: str, lease_eur: float | None = None, new_gen: 
                     rel = p26 / pre - 1
                     w = "near" if abs(rel) <= 0.1 else ("above" if rel > 0 else "below")
                     note += (f'<p class=dim>{esc(t["ts_real"].format(p=num(round(p26), lang, 0), r=num(round(pre), lang, 0), where=t["ts_where"][w]))}</p>')
+        if note:
+            note = f'<div data-nosnippet>{note}</div>'
         body.append(f'<p class=dim>{esc(t["ts_k_usd"])}</p>'
                     + _ts_svg(lines, lease, t["ts_k_usd"], lang, h=190, ranges=lease_ranges) + note)
     if craft_ranges or lease_ranges:
