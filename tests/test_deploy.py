@@ -65,8 +65,9 @@ class Deploy(unittest.TestCase):
 class AgentEntrypoint(unittest.TestCase):
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
-        self.config = pathlib.Path(directory) / "fca-agent@.service.d" / "zz-owner-ops-entrypoint.conf"
-        self.enterContext(patch.object(agent_entrypoint, "DROP_IN", self.config))
+        self.units = pathlib.Path(directory)
+        self.config = self.units / "fca-agent@charges.service.d" / agent_entrypoint.DROP_IN
+        self.enterContext(patch.object(agent_entrypoint.release, "UNITS", self.units))
         self.enterContext(patch.object(agent_entrypoint.migrate, "safe_path",
                                        side_effect=lambda path, *_args, **_kwargs: path.exists()))
         self.show = self.enterContext(patch.object(agent_entrypoint.migrate, "show", side_effect=self.property))
@@ -77,16 +78,17 @@ class AgentEntrypoint(unittest.TestCase):
         if name != "ExecStart":
             return {"LoadState": "loaded", "NeedDaemonReload": "no"}[name]
         job = unit.removeprefix("fca-agent@").removesuffix(".service")
-        options = "-I -u " if self.config.exists() else ""
+        path = self.units / f"{unit}.d" / agent_entrypoint.DROP_IN
+        options = "-I -u " if path.exists() else ""
         return f"{{ argv[]=/srv/fca/venv/bin/python {options}-m flightcostapp.agent_run {job} ; }}"
 
     def test_check_and_install_the_isolated_entrypoint(self):
         with agent_entrypoint.use_reviewed_checkout(True):
-            self.assertIn(b"ExecStart=/srv/fca/venv/bin/python -I -u -m flightcostapp.agent_run %i",
+            self.assertIn(b"ExecStart=/srv/fca/venv/bin/python -I -u -m flightcostapp.agent_run charges",
                           self.config.read_bytes())
         self.verify.assert_called_once()
         self.reload.assert_called_once_with("daemon-reload")
-        self.assertTrue(agent_entrypoint.check_layout())
+        self.assertFalse(agent_entrypoint.check_layout())
 
     def test_failed_activation_restores_the_prior_entrypoint(self):
         with self.assertRaisesRegex(ValueError, "activation failed"):
@@ -94,7 +96,7 @@ class AgentEntrypoint(unittest.TestCase):
                 raise ValueError("activation failed")
         self.assertFalse(self.config.exists())
         self.assertEqual(self.reload.call_count, 2)
-        self.assertFalse(agent_entrypoint.check_layout())
+        self.assertEqual(len(agent_entrypoint.check_layout()), len(agent_entrypoint.JOBS))
 
     def test_unexpected_start_command_leaves_existing_units_untouched(self):
         self.show.side_effect = lambda unit, name: (
