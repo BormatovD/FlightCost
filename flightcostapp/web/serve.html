@@ -780,6 +780,7 @@ tr.sel td,tr:hover td.v{background:var(--select)}
     <div id="ctxfields"></div>
 
     <div class="lede" id="hint"></div>
+    <!-- route-cost-case -->
   </aside>
 
   <!-- Режим «Сеть»: аэропорты чипами, парк, цена, частоты. Показывается
@@ -2094,6 +2095,11 @@ async function boot(){
   }
   const loadPercent = Number(QP.get("load"));
   if (Number.isInteger(loadPercent) && loadPercent >= 40 && loadPercent <= 100) $("#lf").value = loadPercent;
+  const month = QP.get("month") || "";
+  if (!forecastRoute && /^(?:[1-9]|1[0-2])$/.test(month)) {
+    $("#month").value = month;
+    psum();
+  }
   if (QP.get("lease_observation")) setLeaseObservation(QP.get("lease_observation"));
   $("#layout").addEventListener("change", () => {
     CHOSEN.op = $("#layout").value;
