@@ -4,6 +4,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import zlib
@@ -41,21 +42,23 @@ _HEAD_META = re.compile(
 )
 _ROBOTS = re.compile(rb"""<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot|bingbot)["'][^>]*>""", re.I)
 
+SearchEdition = tuple[str, tuple[tuple[int, float], ...], int]
+
 _SEARCH_COPY = {
     "ru": (
         "Прогноз пассажиропотока и потребности авиакомпаний в самолётах",
-        "Редакция от {issued}. Горизонты: {years}. В базовом сценарии спрос выражен в пассажирских "
-        "сегментах по миру и {regions} субрегионам. Отчёт также оценивает потребность в парке.",
+        "Выпуск от {issued}. Мировой пассажиропоток в базовом сценарии (млрд пассажирских сегментов в год) — "
+        "{world}. Отчёт даёт разбивку по {regions} субрегионам и оценку потребности в самолётах.",
     ),
     "en": (
         "Air passenger demand and aircraft fleet forecast",
-        "Edition issued {issued}. Forecast horizons: {years}. The baseline scenario measures demand "
-        "in passenger segments worldwide and across {regions} subregions. The report also estimates fleet requirements.",
+        "Edition of {issued}. Baseline global passenger demand (billions of passenger segments per year) — "
+        "{world}. The report covers {regions} subregions and estimates fleet requirements.",
     ),
     "de": (
         "Prognose des Fluggastaufkommens und des Flugzeugbedarfs",
-        "Ausgabe vom {issued}. Prognosehorizonte: {years}. Das Basisszenario misst die Nachfrage "
-        "in Passagiersegmenten weltweit und in {regions} Teilregionen. Der Bericht schätzt auch den Flottenbedarf.",
+        "Ausgabe vom {issued}. Weltweites Fluggastaufkommen im Basisszenario (Milliarden Passagiersegmente pro Jahr) — "
+        "{world}. Der Bericht deckt {regions} Teilregionen ab und schätzt den Flottenbedarf.",
     ),
 }
 MAP_CHUNK = re.compile(r"forecast-world-networks/map-data/(?:2029|2031|2036)-[A-Z]{2}\.[0-9a-f]{12}\.js")
@@ -174,7 +177,7 @@ def overlay_assets(root: Path) -> frozenset[str]:
 
 @lru_cache(maxsize=6)
 def web_page(asset: Path, site_lang: str | None, version: tuple,
-             search: tuple[str, tuple[int, ...], int] | None = None) -> tuple[bytes, str]:
+             search: SearchEdition | None = None) -> tuple[bytes, str]:
     """Hold the small localized page and its current validator per installed edition."""
     body = asset.read_bytes()
     if site_lang:
@@ -236,7 +239,7 @@ def _verified_search_web(root: Path, edition: str, versions: tuple) -> tuple[Pat
 
 
 @lru_cache(maxsize=4)
-def _verified_search_model(asset: Path, digest: str, version: tuple) -> tuple[str, tuple[int, ...], int]:
+def _verified_search_model(asset: Path, digest: str, version: tuple) -> SearchEdition:
     payload = asset.read_bytes()
     if hashlib.sha256(payload).hexdigest() != digest:
         raise ValueError("Forecast core checksum mismatch")
@@ -247,14 +250,16 @@ def _verified_search_model(asset: Path, digest: str, version: tuple) -> tuple[st
     regions = series["regions"]
     if (date.fromisoformat(issued).isoformat() != issued or series["version"] != issued
             or series["unit"] != "пассажирских сегментов" or not years
-            or any(type(year) is not int for year in years) or tuple(sorted(set(years))) != years
-            or any(str(year) not in regions["world"]["forecast"] for year in years)
-            or len(regions) < 2):
+            or any(type(year) is not int for year in years) or tuple(sorted(set(years))) != years or len(regions) < 2):
         raise ValueError("Forecast core has no supported passenger demand summary")
-    return issued, years, len(regions) - 1
+    world = regions["world"]["forecast"]
+    periods = tuple((year, world[str(year)]) for year in years)
+    if any(type(value) not in (int, float) or not math.isfinite(value) or value <= 0 for _, value in periods):
+        raise ValueError("Forecast core has no usable passenger demand values")
+    return issued, periods, len(regions) - 1
 
 
-def search_edition(public: bool) -> tuple[str, tuple[int, ...], int] | None:
+def search_edition(public: bool) -> SearchEdition | None:
     """Return search facts only for the approved web report that can actually be served."""
     root = OUTPUTS
     edition = forecast_release.EDITION
@@ -269,7 +274,7 @@ def search_edition(public: bool) -> tuple[str, tuple[int, ...], int] | None:
         if asset.resolve() != asset:
             return None
         return _verified_search_model(asset, digest, _version(asset))
-    except (OSError, TypeError, ValueError, KeyError, RuntimeError, EOFError, zlib.error):
+    except (OSError, TypeError, ValueError, KeyError, RuntimeError, OverflowError, EOFError, zlib.error):
         return None
 
 
@@ -344,7 +349,7 @@ def forecast_map_page(lang: str, *, probe: bool = False) -> bytes:
     return page.replace(marker, scripts, 1)
 
 
-def site_page(body: bytes, lang: str, *, search: tuple[str, tuple[int, ...], int] | None = None) -> bytes:
+def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None) -> bytes:
     from . import seo
 
     is_map_link = forecast_map_available() and body.count(_REPORT_API) == 1
@@ -360,11 +365,12 @@ def site_page(body: bytes, lang: str, *, search: tuple[str, tuple[int, ...], int
         from .forecast_language import localize_intro
         head = localize_intro(head, lang)
     if search is not None:
-        issued, years, regions = search
+        issued, periods, regions = search
         title, template = _SEARCH_COPY[lang]
         if lang != "en":
             issued = ".".join(reversed(issued.split("-")))
-        synopsis = template.format(issued=issued, years=", ".join(map(str, years)), regions=regions)
+        world = " · ".join(f"{year} — {seo.num(value / 1e9, lang, 3)}" for year, value in periods)
+        synopsis = template.format(issued=issued, world=world, regions=regions)
         meta = seo.head(lang, f"{title} | FlightCost", synopsis, f"{seo.site()}/{lang}/forecast",
                         seo.alternates("/forecast"))
         document_head, end, intro = head.partition(b"</head>")

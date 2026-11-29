@@ -52,7 +52,7 @@ class ForecastSite(unittest.TestCase):
                 forecast_site.local_review.reset(token)
             return handler.status, headers, handler.wfile.getvalue()
 
-        def write_edition(root):
+        def write_edition(root, forecast_2030=4_250_000_000):
             base = (b'<html lang="ru"><head><title>Old title</title><style></style>'
                     b'<meta name="description" content="Stale description">'
                     b'<meta name="robots" content="noindex,nofollow">'
@@ -61,7 +61,7 @@ class ForecastSite(unittest.TestCase):
                     b'<script id="core"></script>')
             core = {"jointForecast": {"issued_on": "2027-06-15"},
                     "series": {"version": "2027-06-15", "unit": "пассажирских сегментов", "years": [2030, 2040],
-                               "regions": {"world": {"forecast": {"2030": 1, "2040": 2}},
+                               "regions": {"world": {"forecast": {"2030": forecast_2030, "2040": 6_125_000_000}},
                                            "N1": {}, "N2": {}, "N3": {}}}}
             gz = gzip.compress(json.dumps(core).encode())
             core_hash = hashlib.sha256(gz).hexdigest()
@@ -88,10 +88,10 @@ class ForecastSite(unittest.TestCase):
             root = releases / edition
             with patch.object(forecast_release, "RELEASES", releases), patch.object(forecast_release, "EDITION", edition):
                 self.assertEqual(request(root, "/forecast")[0], 302)
-                for lang, heading, date_text, segment_text in (
-                    ("ru", "Прогноз пассажиропотока", "15.06.2027", "пассажирских сегментах"),
-                    ("en", "Air passenger demand", "2027-06-15", "passenger segments"),
-                    ("de", "Prognose des Fluggastaufkommens", "15.06.2027", "Passagiersegmenten"),
+                for lang, heading, date_text, segment_text, values in (
+                    ("ru", "Прогноз пассажиропотока", "15.06.2027", "пассажирских сегментов", ("4,250", "6,125")),
+                    ("en", "Air passenger demand", "2027-06-15", "passenger segments", ("4.250", "6.125")),
+                    ("de", "Prognose des Fluggastaufkommens", "15.06.2027", "Passagiersegmente", ("4,250", "6,125")),
                 ):
                     url = f"/{lang}/forecast"
                     with self.subTest(lang=lang):
@@ -109,8 +109,10 @@ class ForecastSite(unittest.TestCase):
                         self.assertEqual(alts, seo.alternates("/forecast"))
                         prefix = page.split(b'<script id="core"', 1)[0].decode()
                         self.assertIn(heading, prefix)
-                        for part in ("forecast-synopsis", date_text, "2030, 2040", segment_text):
-                            self.assertIn(part, prefix)
+                        synopsis = re.search(r'id="forecast-synopsis">([^<]+)', prefix)
+                        self.assertIsNotNone(synopsis)
+                        for part in (date_text, segment_text, f"2030 — {values[0]}", f"2040 — {values[1]}"):
+                            self.assertIn(part, synopsis[1])
                         etag = headers["ETag"]
                         self.assertEqual(request(root, url, validator=etag)[0], 304)
                         self.assertEqual(request(root, url, method="HEAD")[2], b"")
@@ -119,8 +121,16 @@ class ForecastSite(unittest.TestCase):
                             self.assertEqual(status, 200)
                             self.assertNotEqual(other_headers["ETag"], etag)
                             self.assertIn(b'content="noindex,nofollow"', other)
+                            self.assertNotIn(b'id="forecast-synopsis"', other)
                         raw = request(root, f"/outputs/{forecast_site.INDEX}")[2]
                         self.assertIn(b'content="noindex,nofollow"', raw)
+                current_etag = request(root, "/en/forecast")[1]["ETag"]
+                next_edition, _, _ = write_edition(releases, forecast_2030=4_500_000_000)
+                with patch.object(forecast_release, "EDITION", next_edition):
+                    code, headers, page = request(releases / next_edition, "/en/forecast", validator=current_etag)
+                    self.assertEqual(code, 200)
+                    self.assertNotEqual(headers["ETag"], current_etag)
+                    self.assertIn("2030 — 4.500".encode(), page)
                 sitemap = ElementTree.fromstring(request(root, "/sitemap.xml")[2])
                 locs = [loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
                 urls = [seo.site() + f"/{lang}/forecast" for lang in seo.LANGS]
