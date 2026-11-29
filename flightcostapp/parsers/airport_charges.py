@@ -22,6 +22,19 @@ from ..store import Fact
 from ..store import CERTAINTY
 
 
+def _tariff_date(value, field: str) -> date:
+    message = f"{field}: нужна подтверждённая дата действия в формате ГГГГ-ММ-ДД"
+    if not isinstance(value, str):
+        raise ValueError(message)
+    try:
+        day = date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(message) from None
+    if day.isoformat() != value:
+        raise ValueError(message)
+    return day
+
+
 def parse(blob: bytes, ctx: dict) -> list[Fact]:
     """Разбор по документу, а не по папке целиком.
 
@@ -37,6 +50,7 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
     for d in docs:
         name = d.get("icao") or d.get("state") or "<без имени>"
         try:
+            _tariff_date(d.get("valid_from"), "valid_from")
             got = _state(d, ctx) if "state" in d else _one(d, ctx)
             facts += got
             ok += 1
@@ -151,8 +165,8 @@ def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
         if type(estimate) is not bool or (estimate and raw["code"] not in ESTIMATABLE_CODES):
             raise ValueError(f"недопустимая оценка статьи {raw['code']}")
         start, end = raw.get("valid_from", d["valid_from"]), raw.get("valid_to")
-        first_day = date.fromisoformat(start)
-        if end is not None and date.fromisoformat(end) <= first_day:
+        first_day = _tariff_date(start, "unpriced.valid_from")
+        if end is not None and _tariff_date(end, "unpriced.valid_to") <= first_day:
             raise ValueError("unpriced.valid_to должен быть после valid_from")
         when = raw.get("when", {})
         if not isinstance(when, dict):
@@ -230,13 +244,9 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
         conf_by = raw.pop("confirm_by", d.get("confirm_by"))
         vfrom = raw.pop("valid_from", d["valid_from"])
         vto = raw.pop("valid_to", None)
-        if vto is not None:
-            try:
-                first_day, end_day = date.fromisoformat(vfrom), date.fromisoformat(vto)
-            except (TypeError, ValueError):
-                raise ValueError("valid_to требует дат valid_from и valid_to в формате ГГГГ-ММ-ДД") from None
-            if vfrom != first_day.isoformat() or vto != end_day.isoformat() or end_day <= first_day:
-                raise ValueError("valid_to должен быть датой после valid_from")
+        first_day = _tariff_date(vfrom, "rules.valid_from")
+        if vto is not None and _tariff_date(vto, "rules.valid_to") <= first_day:
+            raise ValueError("rules.valid_to должен быть датой после valid_from")
         if certainty not in CERTAINTY:
             raise ValueError(
                 f"достоверность вне словаря: {certainty!r}. "
