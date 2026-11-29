@@ -39,7 +39,7 @@ def call(*args):
 
 
 def systemctl(action, *units):
-    if units:
+    if units or action == 'daemon-reload':
         call('systemctl', action, *units)
 
 
