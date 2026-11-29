@@ -156,25 +156,28 @@ class ChargesRunOutcome(unittest.TestCase):
                 self.assertEqual(outcome["drafts"], 0)
                 self.assertLessEqual(outcome["started_at"], outcome["finished_at"])
 
-    def test_completed_run_records_exported_draft_count(self):
+    def test_completed_run_records_draft_count_after_a_failed_attempt(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
             runner = agent_run.Runner(home)
             candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"
+            failed = ("TSTE", *candidate[1:])
 
             def execute(job, workspace, task, model):
+                if workspace.name.endswith("-TSTE"):
+                    return {"status": "error", "costUsd": 0.1}
                 (workspace / "out" / "TEST-2026.json").write_text("{}", encoding="utf-8")
                 return {"status": "ok", "costUsd": 0.2}
 
             with (
-                patch.object(agent_run, "pick_charges", side_effect=[candidate, None]),
+                patch.object(agent_run, "pick_charges", side_effect=[failed, candidate, None]),
                 patch.object(agent_run, "validate_charges_draft", return_value=1),
                 patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                 patch.object(runner, "budget_ok", return_value=True),
                 patch.object(runner, "say"),
                 patch.object(runner, "exec", side_effect=execute),
             ):
-                self.assertEqual(runner.charges(per_run=2), 1)
+                self.assertEqual(runner.charges(per_run=3), 1)
             outcome = json.loads((home / "charges_outcome.json").read_text(encoding="utf-8"))
             self.assertEqual(outcome["reason"], "completed")
             self.assertEqual(outcome["drafts"], 1)

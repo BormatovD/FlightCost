@@ -1785,7 +1785,8 @@ class Runner:
         try:
             for _ in range(max(1, per_run or CHARGES_PER_RUN)):
                 result = self.charges_one(model, only)
-                reason = self.charges_reason or reason
+                if result is not None or self.charges_reason is not None:
+                    reason = self.charges_reason
                 if result is not None:
                     made += result
                     attempted = True
