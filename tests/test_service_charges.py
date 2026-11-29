@@ -304,11 +304,11 @@ class RouteChargeTests(unittest.TestCase):
             Fact("aircraft", "A320/seats_typical", day, value=170),
         ])
 
-    def route(self, start, end, **fields):
+    def route(self, start, end, *, store=None, as_of="2026-11-29", **fields):
         from flightcostapp.serve import Context
 
-        context = Context(self.store, {"sources": {}})
-        return context.route(dict(origin=start, destination=end, as_of="2026-11-29",
+        context = Context(self.store if store is None else store, {"sources": {}})
+        return context.route(dict(origin=start, destination=end, as_of=as_of,
                                   seats="170", lf="0.85", fare="100", **fields))
 
     def test_ticket_estimate_and_exact_amount_do_not_change_operating_cost(self):
@@ -342,23 +342,57 @@ class RouteChargeTests(unittest.TestCase):
     def test_malta_retains_only_applicable_regional_components(self):
         from flightcostapp.econ import regional_charge_k
         from flightcostapp.charge_components import component_estimates
+        from flightcostapp.drafts import DraftStore
 
         k, region, _ = regional_charge_k("LMML")
         expected = component_estimates(region, k * 9.5 * 78, k * 11 * 145)
         path = Path(__file__).resolve().parents[1] / "data" / "charges" / "LMML-2026.json"
-        self.store.commit_facts(airport_charges.parse(path.read_bytes(),
-                                {"source_id": "test", "node": "src_airport_tariff"}))
+        facts = airport_charges.parse(path.read_bytes(),
+                                     {"source_id": "test", "node": "src_airport_tariff"})
+        preview = self.route("MLA", "FRA", store=DraftStore(self.store, "LMML", facts, partial=True))
+        self.store.commit_facts(facts)
         mixed = self.route("MLA", "FRA")
+        self.assertEqual(preview["charge_lines"], mixed["charge_lines"])
+        self.assertEqual(preview["charge_estimates"], mixed["charge_estimates"])
         free = self.route("MLA", "FRA", **{"set": "charge_context.LMML.park_h=6"})
         exact_zero = self.route("MLA", "FRA", **{"set": "charge_context.LMML.pfc_pax=0"})
-        self.assertEqual(mixed["charge_estimates"]["LMML"],
-                         {code: expected[code] for code in ("landing", "parking")})
-        self.assertEqual(free["charge_estimates"]["LMML"], {"landing": expected["landing"]})
+        self.assertEqual(mixed["charge_estimates"]["LMML"], {"parking": expected["parking"]})
+        self.assertNotIn("LMML", free["charge_estimates"])
         self.assertEqual(exact_zero["charge_estimates"], mixed["charge_estimates"])
+        self.assertAlmostEqual(mixed["charge_lines"]["LMML/landing"], 280.46)
         self.assertAlmostEqual(mixed["charge_lines"]["LMML/passenger"], 145 * 15.84)
         self.assertAlmostEqual(mixed["charge_lines"]["LMML/security"], 145 * 3.24)
         self.assertAlmostEqual(mixed["charge_lines"]["LMML/prm"], 145 * 0.4)
-        self.assertEqual(exact_zero["charge_lines"], {"LMML/prm": 145 * 0.4})
+        self.assertEqual(exact_zero["charge_lines"].keys(), {"LMML/prm", "LMML/landing"})
+        self.assertAlmostEqual(exact_zero["charge_lines"]["LMML/prm"], 145 * 0.4)
+        self.assertAlmostEqual(exact_zero["charge_lines"]["LMML/landing"], 280.46)
+        unknown_group = self.route("MLA", "FRA", **{"set": "charge_context.LMML.ac_group=2"})
+        self.assertEqual(unknown_group["charge_estimates"]["LMML"],
+                         {code: expected[code] for code in ("landing", "parking")})
+        historical = self.route("MLA", "FRA", as_of="2026-08-04")
+        self.assertNotIn("LMML/landing", historical["charge_lines"])
+        self.assertEqual(historical["charge_estimates"]["LMML"]["landing"], expected["landing"])
+
+    def test_malta_first_paid_parking_period_uses_catalog_dimensions(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "charges" / "LMML-2026.json"
+        self.store.commit_facts(airport_charges.parse(path.read_bytes(),
+                                {"source_id": "test", "node": "src_airport_tariff"}))
+        paid = "charge_context.LMML.park_h=6.01"
+        missing = self.route("MLA", "FRA", **{"set": paid})
+        self.assertNotIn("LMML/parking", missing["charge_lines"])
+        self.assertIn("parking", missing["charge_estimates"]["LMML"])
+        self.store.commit_facts([
+            Fact("aircraft", "A320/span_m", "2024-01-01", value=35.8),
+            Fact("aircraft", "A320/length_m", "2024-01-01", value=37.57),
+        ])
+        for hours in (6.01, 24):
+            with self.subTest(hours=hours):
+                priced = self.route("MLA", "FRA", **{"set": f"charge_context.LMML.park_h={hours}"})
+                self.assertAlmostEqual(priced["charge_lines"]["LMML/parking"], 13.50)
+                self.assertNotIn("LMML", priced["charge_estimates"])
+        later = self.route("MLA", "FRA", **{"set": "charge_context.LMML.park_h=24.01"})
+        self.assertNotIn("LMML/parking", later["charge_lines"])
+        self.assertIn("parking", later["charge_estimates"]["LMML"])
 
 if __name__ == "__main__":
     unittest.main()

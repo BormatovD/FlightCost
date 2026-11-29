@@ -37,6 +37,17 @@ class MassChargeTests(unittest.TestCase):
         nearest = self.rule(rate=10, round_mass='nearest_unit')
         self.assertEqual(charges.evaluate([nearest], c, fx=lambda _: 1)['landing'], 20)
 
+    def test_started_500kg_steps_above_mass_threshold(self):
+        rule = self.rule(rate=1.89, currency="EUR", mass_basis="mtow", rate_unit="500kg",
+                         round_mass="ceil_unit", threshold=12)
+        self.assertFalse(charges.self_check([rule]))
+        for mtow, units in ((11.99, 0), (12, 0), (12.001, 1), (12.5, 1),
+                            (12.501, 2), (78, 132), (78.2, 133)):
+            with self.subTest(mtow=mtow):
+                out = charges.evaluate([rule], self.context(mtow=mtow))
+                self.assertAlmostEqual(out.get("landing", 0), units * 1.89)
+        self.assertTrue(charges.self_check([self.rule(rate_unit="500kg", threshold=-1)]))
+
     def test_universal_types_and_units(self):
         for unit, units in (('tonne', 78), ('100kg', 780),
                             ('1000lb', 78 / .45359237)):

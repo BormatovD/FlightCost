@@ -51,6 +51,20 @@ class DraftStore:
     def __getattr__(self, name):
         return getattr(self._inner, name)
 
+    @staticmethod
+    def _active(row, day: str) -> bool:
+        start, end = row.get("valid_from"), row.get("valid_to")
+        return (not start or start <= day) and (not end or end > day)
+
+    def get(self, domain, key, as_of=None):
+        if domain == "airport_charge" and key.startswith(self._icao + "/"):
+            row = self._rows.get(key)
+            if row is not None and self._active(row, str(as_of or date.today())):
+                return row
+            if not self._partial:
+                return None
+        return self._inner.get(domain, key, as_of)
+
     def current(self, domain, as_of=None, prefixes=None):
         try:
             out = self._inner.current(domain, as_of, prefixes=prefixes)
@@ -64,8 +78,7 @@ class DraftStore:
         for k, row in self._rows.items():
             if prefixes and not any(k.startswith(p) for p in prefixes):
                 continue
-            start, end = row.get("valid_from"), row.get("valid_to")
-            if (not start or start <= day) and (not end or end > day):
+            if self._active(row, day):
                 result[k] = row
         return result
 
