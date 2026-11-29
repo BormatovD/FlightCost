@@ -82,10 +82,17 @@ MONTHS = {"ru": "января февраля марта апреля мая ию
           "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()}
 
 
+@lru_cache(maxsize=4)
+def _read_index(path: pathlib.Path, version: tuple[int, int, int, int]) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
 def _load_items() -> list[dict]:
-    if not INDEX.exists():
+    try:
+        stat = INDEX.stat()
+        doc = _read_index(INDEX, (stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
+    except FileNotFoundError:
         return []
-    doc = yaml.safe_load(INDEX.read_text(encoding="utf-8")) or {}
     out = []
     for it in doc.get("items") or []:
         slug = str(it.get("slug") or "")

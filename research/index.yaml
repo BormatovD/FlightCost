@@ -4,6 +4,30 @@
 # calc — маркер связи с расчётом (обязателен): in_calc «уже в расчёте», on_input «учесть при вводе»,
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 items:
+  - slug: fra-bcn-a320
+    date: '2026-11-29'
+    report: fra-bcn-a320/report.html
+    draft: true
+    calc: in_calc
+    calc_note:
+      ru: Пример рассчитан действующей моделью FlightCost.
+      en: This worked example uses the FlightCost model.
+      de: Das Rechenbeispiel verwendet das FlightCost-Modell.
+    lang: ru
+    title:
+      ru: Сколько стоит рейс Франкфурт — Барселона на Airbus A320?
+      en: How much does a Frankfurt–Barcelona flight cost on an Airbus A320?
+      de: Was kostet ein Flug von Frankfurt nach Barcelona mit einem Airbus A320?
+    lede:
+      ru: Расчёт затрат на рейс FRA–BCN, тарифа безубыточности и затрат на кресло-километр при загрузке 82% в ноябре 2026 года.
+      en: Calculate flight cost, break-even fare and cost per available seat kilometre for FRA–BCN at 82% load in November 2026.
+      de: Flugkosten, kostendeckender Tarif und Kosten pro angebotenem Sitzplatzkilometer für FRA–BCN bei 82 % Auslastung im November 2026.
+    tags:
+      ru: [экономика рейса, Airbus A320]
+      en: [flight economics, Airbus A320]
+      de: [Flugkosten, Airbus A320]
+    assets:
+      - calculation.json
   - slug: demand-series-01-2026-11
     date: '2026-11-17'
     report: demand-series-2026-11/01/report.html

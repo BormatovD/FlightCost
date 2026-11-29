@@ -99,6 +99,58 @@ class SeoHttp(unittest.TestCase):
             links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], expected)
 
+    def test_fra_bcn_case_links_indexable_translations_and_reproducible_numbers(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        slug = "fra-bcn-a320"
+        localized = {
+            "ru": ("Сколько стоит рейс Франкфурт", "138,94 EUR", "10,4 евроцента", "806\xa0777"),
+            "en": ("How much does a Frankfurt–Barcelona flight cost", "138.94 EUR", "10.4 euro cents", "806,777"),
+            "de": ("Was kostet ein Flug von Frankfurt", "138,94 EUR", "10,4 Eurocent", "806.777"),
+        }
+        from flightcostapp import research
+
+        self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=False)
+        status, _, _ = self.get(f"/en/research/{slug}")
+        self.assertEqual(status, 404)
+        _, calc, _ = self.get("/en/calc")
+        self.assertNotIn(f'href="/en/research/{slug}"', calc)
+
+        with tempfile.TemporaryDirectory() as directory:
+            preview = pathlib.Path(directory) / "index.yaml"
+            index = yaml.safe_load(research.INDEX.read_text(encoding="utf-8"))
+            entry = next(item for item in index["items"] if item["slug"] == slug)
+            self.assertTrue(entry.pop("draft"))
+            preview.write_text(yaml.safe_dump(index, allow_unicode=True), encoding="utf-8")
+            with mock.patch.object(research, "INDEX", preview):
+                for lang, expected in localized.items():
+                    with self.subTest(lang=lang):
+                        url = f"/{lang}/research/{slug}"
+                        status, calc, _ = self.get(f"/{lang}/calc")
+                        self.assertEqual(status, 200)
+                        self.assertIn(f'href="{url}"', calc)
+                        status, page, _ = self.get(url)
+                        self.assertEqual(status, 200)
+                        head = self.head_of(page)
+                        self.assertIn(f'<html lang="{lang}">', head)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}{url}">', head)
+                        self.assertNotIn("noindex", head)
+                        for text in expected:
+                            self.assertIn(text, page)
+                        match = re.search(rf'href="(/{lang}/calc\?o=[^"]+)"', page)
+                        self.assertIsNotNone(match)
+                        query = parse_qs(urlsplit(match[1].replace("&amp;", "&")).query)
+                        self.assertEqual(query, {"o": ["EDDF"], "d": ["LEBL"], "ac": ["A320"],
+                                                 "load": ["82"], "month": ["11"], "cur": ["EUR"]})
+                self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=True)
+                status, body, _ = self.get(f"/research/assets/{slug}/calculation.json")
+                self.assertEqual(status, 200)
+                data = json.loads(body)
+                cost, route = data["cost_total_eur"], data["route"]
+                self.assertAlmostEqual(cost, sum(item["eur"] for item in data["cost"]))
+                self.assertAlmostEqual(data["breakeven_fare_eur"], cost / route["pax"])
+                self.assertAlmostEqual(data["cask_euro_cents"], 100 * cost / (route["seats"] * data["distance_km"]))
+
     def test_accepting_price_drafts_updates_type_and_route_without_inserting_article_sections(self):
         from flightcostapp import master, prices
         from flightcostapp.parsers.openap_aircraft import parse

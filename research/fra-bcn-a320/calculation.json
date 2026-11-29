@@ -1,0 +1,131 @@
+{
+  "scenario": {
+    "origin": "EDDF",
+    "destination": "LEBL",
+    "currency": "EUR",
+    "aircraft": "A320",
+    "as_of": "2026-11-29",
+    "month": 11,
+    "load_factor": 0.82
+  },
+  "route": {
+    "origin": "EDDF",
+    "destination": "LEBL",
+    "aircraft": "A320",
+    "distance_nm": 589.925332263688,
+    "block_h": 2.121737520548295,
+    "fuel_kg": 4503.4007377263115,
+    "seats": 170,
+    "pax": 139
+  },
+  "cost_total_eur": 19313.227185669282,
+  "breakeven_fare_eur": 138.94408047244087,
+  "distance_km": 1092.5417153523501,
+  "cask_euro_cents": 10.39843304313485,
+  "default_share": 0.2460203501384686,
+  "cost": [
+    {
+      "item": "fuel",
+      "label": "Топливо",
+      "eur": 5580.7657127135335,
+      "prov": "derived"
+    },
+    {
+      "item": "airport_charges",
+      "label": "Аэропортовые сборы",
+      "eur": 4680.1091961127995,
+      "prov": "derived"
+    },
+    {
+      "item": "maintenance",
+      "label": "ТОиР",
+      "eur": 1972.4241227519535,
+      "prov": "derived"
+    },
+    {
+      "item": "crew",
+      "label": "Экипаж",
+      "eur": 1686.3786740058852,
+      "prov": "default"
+    },
+    {
+      "item": "ownership",
+      "label": "Владение ВС",
+      "eur": 1468.4533051161727,
+      "prov": "source"
+    },
+    {
+      "item": "distribution",
+      "label": "Дистрибуция и продажи",
+      "eur": 1351.9259029968498,
+      "prov": "default"
+    },
+    {
+      "item": "ground_handling",
+      "label": "Наземное обслуживание",
+      "eur": 1205.8,
+      "prov": "default"
+    },
+    {
+      "item": "enroute",
+      "label": "Аэронавигация",
+      "eur": 1100.506543652804,
+      "prov": "derived"
+    },
+    {
+      "item": "terminal",
+      "label": "Терминальный сбор",
+      "eur": 266.8637283192828,
+      "prov": "derived"
+    }
+  ],
+  "maintenance_note": "ТОиР по Form 41 (перевозчики США, прямые затраты): A320 926 USD 2025/блок-ч, средняя за срок службы; индекс +3% в год × 1.030; ÷ 1.097 USD/EUR; без накладных и без поправки на страну",
+  "monthly_hours": 300.0,
+  "lease": {
+    "id": "394325125a367723c0dcf0dda4a49a65b8ad40eba99a3837f4535011b963c1ec",
+    "icao": "A320",
+    "month": "2026-Q1",
+    "age": 12,
+    "currency": "USD",
+    "low": 215000.0,
+    "high": 240000.0,
+    "midpoint": 227500.0,
+    "lease_eur_month": 207629.8256822123,
+    "fx": {
+      "rate": 1.0957,
+      "provenance": "справочный курс ЕЦБ",
+      "kind": "ecb",
+      "date": "2026-11-27",
+      "source": "fx_rates",
+      "as_of": "2026-11-29"
+    },
+    "year": 2026,
+    "source_count": 1,
+    "sources": [
+      {
+        "publisher": "IBA / ICLG",
+        "source": "https://iclg.com/practice-areas/aviation-finance-and-leasing/02-the-aviation-finance-market-robust-demand-entrenched-supply-chain-challenges-and-strong-market-performance/",
+        "month": "2026-Q1",
+        "age": 12,
+        "variant": "A320-200",
+        "published_on": "2026-06-03",
+        "source_family": "IBA",
+        "currency": "USD",
+        "low": 215000.0,
+        "high": 240000.0,
+        "id": "394325125a367723c0dcf0dda4a49a65b8ad40eba99a3837f4535011b963c1ec"
+      }
+    ],
+    "source": "https://iclg.com/practice-areas/aviation-finance-and-leasing/02-the-aviation-finance-market-robust-demand-entrenched-supply-chain-challenges-and-strong-market-performance/",
+    "publisher": "IBA / ICLG",
+    "note": "Оценка IBA за I квартал 2026 года. A320-200, возраст 12 лет.",
+    "quote": "between US$ 215,000 and US$ 240,000",
+    "automatic": true,
+    "applied": true
+  },
+  "warnings": [
+    "запасной аэродром не задан (--alternate-nm): в запасе нет ухода, предельная коммерческая нагрузка завышена",
+    "цена топлива — спот Мексиканского залива × 1.10 (Европа, уверенность низкая): в кризис региональный спот расходится до 20 %; своя цена — ключом --fuel",
+    "часть ставок флота — параметрическая заготовка: monthly_hours, crew_eur_per_fh, crew_eur_per_fc"
+  ]
+}

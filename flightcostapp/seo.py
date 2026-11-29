@@ -973,6 +973,17 @@ def calc_page(lang: str | None, page: str) -> str:
     seo = (f'<h1 class="vh">{esc(t["calc_h1"])}</h1>'
            f'<noscript><div class="nojs"><h1>{esc(t["calc_h1"])}</h1><p>{esc(t["calc_desc"])}</p>'
            f'<p>{esc(t["noscript"])} {links}</p></div></noscript>')
+    from .research import find, sitemap_ready
+    case = find("fra-bcn-a320")
+    case_link = ""
+    if case and sitemap_ready(case):
+        case_text = {
+            "ru": "Пример расчёта на A320 · Франкфурт — Барселона",
+            "en": "A320 worked example · Frankfurt–Barcelona",
+            "de": "A320-Rechenbeispiel · Frankfurt–Barcelona",
+        }[lg]
+        case_link = f'<p class="lede"><a href="/{lg}/research/{case["slug"]}">{esc(case_text)}</a></p>'
+    page = page.replace("<!-- route-cost-case -->", case_link, 1)
     return page.replace("<body>", "<body>\n" + seo, 1) if "<body>" in page else page
 
 
