@@ -6,10 +6,13 @@ import hashlib
 import json
 import os
 import re
+import zlib
 from contextvars import ContextVar
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+from . import forecast_release
 from .forecast_provenance import historical_provenance, joint_provenance
 from .forecast_release import published_outputs
 
@@ -26,6 +29,35 @@ WEB_MANIFEST = "forecast-web/manifest.json"
 WEB_INDEX = "forecast-web/forecast.html"
 WEB_NETWORK = "forecast-web/network.html"
 WEB_CHUNK = re.compile(r"forecast-web/[0-9a-f]{64}\.json\.gz")
+_WEB_CORE = re.compile(rb'\bconst forecastAssets\s*=\s*\{\s*"core"\s*:\s*"/outputs/([^"]+)"')
+_TITLE = re.compile(rb"<title\b[^>]*>.*?</title>", re.I | re.S)
+_H1 = re.compile(rb"(<h1\b[^>]*>).*?(</h1>)", re.I | re.S)
+_HEAD_META = re.compile(
+    rb"""<meta\b[^>]*\b(?:name\s*=\s*["'](?:description|robots|googlebot|bingbot|twitter:card)["']|"""
+    rb"""property\s*=\s*["']og:[^"']+["'])[^>]*>|"""
+    rb"""<link\b[^>]*\b(?:rel\s*=\s*["'](?:canonical|icon|apple-touch-icon)["']|"""
+    rb"""hreflang\s*=\s*["'][^"']+["'])[^>]*>""",
+    re.I,
+)
+_ROBOTS = re.compile(rb"""<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot|bingbot)["'][^>]*>""", re.I)
+
+_SEARCH_COPY = {
+    "ru": (
+        "Прогноз пассажиропотока и потребности авиакомпаний в самолётах",
+        "Редакция от {issued}. Горизонты: {years}. В базовом сценарии спрос выражен в пассажирских "
+        "сегментах по миру и {regions} субрегионам. Отчёт также оценивает потребность в парке.",
+    ),
+    "en": (
+        "Air passenger demand and aircraft fleet forecast",
+        "Edition issued {issued}. Forecast horizons: {years}. The baseline scenario measures demand "
+        "in passenger segments worldwide and across {regions} subregions. The report also estimates fleet requirements.",
+    ),
+    "de": (
+        "Prognose des Fluggastaufkommens und des Flugzeugbedarfs",
+        "Ausgabe vom {issued}. Prognosehorizonte: {years}. Das Basisszenario misst die Nachfrage "
+        "in Passagiersegmenten weltweit und in {regions} Teilregionen. Der Bericht schätzt auch den Flottenbedarf.",
+    ),
+}
 MAP_CHUNK = re.compile(r"forecast-world-networks/map-data/(?:2029|2031|2036)-[A-Z]{2}\.[0-9a-f]{12}\.js")
 
 MAP_PATH = "/forecast/map"
@@ -141,14 +173,21 @@ def overlay_assets(root: Path) -> frozenset[str]:
 
 
 @lru_cache(maxsize=6)
-def web_page(asset: Path, site_lang: str | None, version: tuple) -> tuple[bytes, str]:
+def web_page(asset: Path, site_lang: str | None, version: tuple,
+             search: tuple[str, tuple[int, ...], int] | None = None) -> tuple[bytes, str]:
     """Hold the small localized page and its current validator per installed edition."""
     body = asset.read_bytes()
     if site_lang:
-        body = site_page(body, site_lang)
-    if b'name="robots"' not in body:
-        body = body.replace(b"</head>", b'<meta name="robots" content="noindex,nofollow"></head>', 1)
+        body = site_page(body, site_lang, search=search)
+    if search is None:
+        body = noindex_page(body)
     return body, 'W/"' + hashlib.sha256(body).hexdigest() + '"'
+
+
+def noindex_page(page: bytes) -> bytes:
+    head, end, body = page.partition(b"</head>")
+    return (_ROBOTS.sub(b"", head) + b'<meta name="robots" content="noindex,nofollow">' + end + body
+            if end else page)
 
 
 def matches_etag(offered: str, etag: str) -> bool:
@@ -169,7 +208,69 @@ def forecast_map_available() -> bool:
 
 def _version(path: Path) -> tuple:
     stat = path.stat()
-    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+@lru_cache(maxsize=4)
+def _verified_search_web(root: Path, edition: str, versions: tuple) -> tuple[Path, str]:
+    sums = (root / "SHA256SUMS").read_bytes()
+    if hashlib.sha256(sums).hexdigest() != edition:
+        raise ValueError("Unexpected forecast edition")
+    files = dict(line.split("  ", 1)[::-1] for line in sums.decode().splitlines())
+    manifest = (root / WEB_MANIFEST).read_bytes()
+    page = (root / WEB_INDEX).read_bytes()
+    for name, content in ((WEB_MANIFEST, manifest), (WEB_INDEX, page)):
+        if hashlib.sha256(content).hexdigest() != files[name]:
+            raise ValueError("Unverified forecast web report")
+    source = _WEB_CORE.search(page)
+    head, marker, _ = page.partition(b'<script id="core"')
+    if not source or not marker or len(_H1.findall(head)) != 1 or b"</head>" not in head:
+        raise ValueError("Forecast web report has no supported document header or model")
+    relative = source[1].decode("ascii")
+    digest = Path(relative).name.split(".")[0]
+    if (not WEB_CHUNK.fullmatch(relative) or files.get(relative) != digest
+            or not {WEB_INDEX, relative} <= overlay_assets(root)
+            or json.loads(manifest)["assets"][relative] != digest):
+        raise ValueError("Forecast core is outside the verified web overlay")
+    return root / relative, digest
+
+
+@lru_cache(maxsize=4)
+def _verified_search_model(asset: Path, digest: str, version: tuple) -> tuple[str, tuple[int, ...], int]:
+    payload = asset.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != digest:
+        raise ValueError("Forecast core checksum mismatch")
+    core = json.loads(gzip.decompress(payload))
+    series = core["series"]
+    issued = core["jointForecast"]["issued_on"]
+    years = tuple(series["years"])
+    regions = series["regions"]
+    if (date.fromisoformat(issued).isoformat() != issued or series["version"] != issued
+            or series["unit"] != "пассажирских сегментов" or not years
+            or any(type(year) is not int for year in years) or tuple(sorted(set(years))) != years
+            or any(str(year) not in regions["world"]["forecast"] for year in years)
+            or len(regions) < 2):
+        raise ValueError("Forecast core has no supported passenger demand summary")
+    return issued, years, len(regions) - 1
+
+
+def search_edition(public: bool) -> tuple[str, tuple[int, ...], int] | None:
+    """Return search facts only for the approved web report that can actually be served."""
+    root = OUTPUTS
+    edition = forecast_release.EDITION
+    if (not public or local_review.get() or not forecast_available()
+            or root != forecast_release.RELEASES / edition):
+        return None
+    try:
+        paths = tuple(root / name for name in ("SHA256SUMS", WEB_MANIFEST, WEB_INDEX))
+        if any(path.resolve() != path for path in paths):
+            return None
+        asset, digest = _verified_search_web(root, edition, tuple(_version(path) for path in paths))
+        if asset.resolve() != asset:
+            return None
+        return _verified_search_model(asset, digest, _version(asset))
+    except (OSError, TypeError, ValueError, KeyError, RuntimeError, EOFError, zlib.error):
+        return None
 
 
 @lru_cache(maxsize=4)
@@ -188,7 +289,7 @@ def _map_model(root: Path, edition: Path, version: tuple) -> tuple[dict, bytes]:
             break
     if core is None:
         # The split web edition names its exact, content-addressed model input.
-        asset = re.search(rb'\bconst forecastAssets\s*=\s*\{\s*"core"\s*:\s*"/outputs/([^"]+)"', report)
+        asset = _WEB_CORE.search(report)
         if asset is not None:
             relative = asset[1].decode("ascii")
             chunk = root / relative
@@ -243,8 +344,8 @@ def forecast_map_page(lang: str, *, probe: bool = False) -> bytes:
     return page.replace(marker, scripts, 1)
 
 
-def site_page(body: bytes, lang: str) -> bytes:
-    from .seo import site_header
+def site_page(body: bytes, lang: str, *, search: tuple[str, tuple[int, ...], int] | None = None) -> bytes:
+    from . import seo
 
     is_map_link = forecast_map_available() and body.count(_REPORT_API) == 1
     if is_map_link:
@@ -258,6 +359,20 @@ def site_page(body: bytes, lang: str) -> bytes:
     if lang in ("en", "de"):
         from .forecast_language import localize_intro
         head = localize_intro(head, lang)
+    if search is not None:
+        issued, years, regions = search
+        title, template = _SEARCH_COPY[lang]
+        if lang != "en":
+            issued = ".".join(reversed(issued.split("-")))
+        synopsis = template.format(issued=issued, years=", ".join(map(str, years)), regions=regions)
+        meta = seo.head(lang, f"{title} | FlightCost", synopsis, f"{seo.site()}/{lang}/forecast",
+                        seo.alternates("/forecast"))
+        document_head, end, intro = head.partition(b"</head>")
+        document_head = _HEAD_META.sub(b"", _TITLE.sub(b"", document_head))
+        heading = seo.esc(title).encode()
+        summary = f'<p class="brief-files" id="forecast-synopsis">{seo.esc(synopsis)}</p>'.encode()
+        intro = _H1.sub(lambda match: match[1] + heading + match[2] + summary, intro, count=1)
+        head = document_head + meta.encode() + end + intro
     verification = _VERIFICATION.search(head)
     regional_forecast = _REGIONAL_FORECAST.search(head)
     if verification is not None and regional_forecast is not None:
@@ -274,7 +389,7 @@ def site_page(body: bytes, lang: str) -> bytes:
                 next_link = b'<a href="#local-scenario">'
                 target = next_link if next_link in after else b"</nav>"
                 head = before + nav + after.replace(target, link + target, 1)
-    header = f'<div lang="{lang}">{site_header(lang, "forecast", "/forecast")}</div>'
+    header = f'<div lang="{lang}">{seo.site_header(lang, "forecast", "/forecast")}</div>'
     head = head.replace(b"<body>", b"<body>" + header.encode(), 1)
     if is_map_link:
         link = (f'<p class="brief-files" lang="{lang}"><a id="forecast-map-link" '

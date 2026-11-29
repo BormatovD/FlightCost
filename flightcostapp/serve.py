@@ -414,7 +414,8 @@ class _Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(query or "")
         return any(k in q for k in ("o", "d", "ac", "mode", "origin", "destination"))
 
-    def _forecast_asset(self, relative: str, *, site_lang: str | None = None) -> None:
+    def _forecast_asset(self, relative: str, *, site_lang: str | None = None,
+                        indexable: bool = False) -> None:
         root = FORECAST_OUTPUTS.resolve()
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
         original = root / relative
@@ -435,8 +436,15 @@ class _Handler(BaseHTTPRequestHandler):
         if web_page or web_chunk or map_chunk:
             stat = asset.stat()
             if web_page:
-                version = stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
-                body, etag = forecast_site.web_page(asset, site_lang, version)
+                default_page = (site_lang is not None and asset == forecast_site.OUTPUTS / forecast_site.WEB_INDEX
+                                and all(key == PROBE_PARAM or key.startswith("utm_") for key in query))
+                search = forecast_site.search_edition(indexable and default_page)
+                try:
+                    body, etag = forecast_site.web_page(asset, site_lang, forecast_site._version(asset), search)
+                except (OSError, ValueError):
+                    if site_lang is None:
+                        raise
+                    return self._forecast_report(original, site_lang)
                 ctype = "text/html; charset=utf-8"
                 caching = "public, no-cache"
             else:
@@ -460,13 +468,7 @@ class _Handler(BaseHTTPRequestHandler):
                         shutil.copyfileobj(source, self.wfile, length=256 * 1024)
             return
         if asset.suffix == ".html":
-            body = asset.read_bytes()
-            if site_lang:
-                body = forecast_site.site_page(body, site_lang)
-            if b'name="robots"' not in body:
-                body = body.replace(b"</head>", b'<meta name="robots" content="noindex,nofollow"></head>', 1)
-            self._send(200, body, "text/html; charset=utf-8")
-            return
+            return self._forecast_report(asset, site_lang)
         if asset.suffix in {".md", ".txt", ".sha256"}:
             ctype = "text/plain; charset=utf-8"
         elif asset.name.endswith((".csv.gz", ".json.gz")):
@@ -485,6 +487,18 @@ class _Handler(BaseHTTPRequestHandler):
             self.end_headers()
             if self.command != "HEAD":
                 shutil.copyfileobj(source, self.wfile, length=256 * 1024)
+
+    def _forecast_report(self, asset: Path, lang: str | None) -> None:
+        try:
+            if asset.resolve() != asset:
+                raise OSError("Forecast report is not a regular release asset")
+            body = asset.read_bytes()
+            if lang:
+                body = forecast_site.site_page(body, lang)
+        except (OSError, ValueError):
+            self._send(503, b"Forecast report could not be loaded", "text/plain; charset=utf-8")
+        else:
+            self._send(200, forecast_site.noindex_page(body), "text/html; charset=utf-8")
 
     def _seo(self, u) -> bool:
         """Языковые адреса и служебные файлы. True — ответ отправлен."""
@@ -543,7 +557,8 @@ class _Handler(BaseHTTPRequestHandler):
         if u.path in ("/sitemap.xml", "/llms.txt"):
             types = ctx.seo_types()
             if u.path == "/sitemap.xml":
-                self._public(seo.sitemap(types).encode(), "application/xml; charset=utf-8")
+                self._public(seo.sitemap(types, public=ctx.public).encode(),
+                             "application/xml; charset=utf-8", revalidate=True)
             else:
                 self._public(seo.llms(types).encode(), "text/plain; charset=utf-8")
             return True
@@ -592,7 +607,7 @@ class _Handler(BaseHTTPRequestHandler):
             return True
         if tail in ("/forecast", "/forecast/"):
             if forecast_site.forecast_available():
-                self._forecast_asset(FORECAST_INDEX, site_lang=lang)
+                self._forecast_asset(FORECAST_INDEX, site_lang=lang, indexable=ctx.public)
             else:
                 self._send(404, b"Forecast edition is not installed", "text/plain; charset=utf-8")
             return True

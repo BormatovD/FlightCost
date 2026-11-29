@@ -2444,19 +2444,23 @@ def robots() -> str:
             f"Sitemap: {site()}/sitemap.xml\n")
 
 
+def _forecast_search_tails(public: bool) -> list[str]:
+    return ["/forecast"] if forecast_site.search_edition(public) is not None else []
+
+
 def _research_tails() -> list[str]:
     from .research import items, sitemap_ready
     return [f"/research/{it['slug']}" for it in items() if sitemap_ready(it)]
 
 
-def sitemap(types: list[dict]) -> str:
+def sitemap(types: list[dict], *, public: bool = False) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
     tails = (["/", "/calc", "/about", "/types", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for tail in tails:
+    for tail in tails + _forecast_search_tails(public):
         alts = alternates(tail)
         for lg in LANGS:
             out.append(f"<url><loc>{esc(site())}/{lg}{esc(tail)}</loc>"
@@ -2468,11 +2472,11 @@ def sitemap(types: list[dict]) -> str:
     return "\n".join(out)
 
 
-def urls(types: list[dict]) -> list[str]:
+def urls(types: list[dict], *, public: bool = False) -> list[str]:
     """Все адреса сайта для IndexNow."""
     tails = (["/", "/calc", "/about", "/types", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
-    return [f"{site()}/{lg}{tl}" for tl in tails for lg in LANGS] + [site() + p for p in ("/data", "/map")]
+    return [f"{site()}/{lg}{tl}" for tl in tails + _forecast_search_tails(public) for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 
 
 def llms(types: list[dict]) -> str:

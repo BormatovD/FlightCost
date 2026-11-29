@@ -7,14 +7,146 @@ import re
 import tarfile
 import unittest
 from io import BytesIO
+from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
-from flightcostapp import forecast_provenance, forecast_site, seo, serve
+from flightcostapp import forecast_provenance, forecast_release, forecast_site, seo, serve
+from flightcostapp.probe import probe_url
 
 
 class ForecastSite(unittest.TestCase):
+    def test_search_uses_only_the_verified_public_default_forecast(self):
+        class Metadata(HTMLParser):
+            def __init__(self, page):
+                super().__init__()
+                self.tags = []
+                self.feed(page.decode())
+
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+
+        def request(root, path, *, public=True, validator="", method="GET"):
+            handler = object.__new__(serve._Handler)
+            handler.path = probe_url(path)
+            handler.command = method
+            handler.headers = {"Host": "localhost", "If-None-Match": validator}
+            handler.server = SimpleNamespace(ctx=SimpleNamespace(public=public, seo_types=lambda: []),
+                                             server_address=("127.0.0.1", 1234))
+            handler.client_address = ("127.0.0.1", 1235)
+            handler.wfile = BytesIO()
+            handler.send_response = lambda code: setattr(handler, "status", code)
+            headers = {}
+            handler.send_header = lambda name, value: headers.update({name: value})
+            handler.end_headers = lambda: None
+            token = forecast_site.local_review.set(False)
+            try:
+                with patch.object(serve, "FORECAST_OUTPUTS", root), patch.object(forecast_site, "OUTPUTS", root), \
+                     patch.dict(os.environ, {"FCA_FORECAST_OUTPUTS": str(root)}):
+                    self.assertTrue(handler._seo(urlsplit(handler.path)))
+            finally:
+                forecast_site.local_review.reset(token)
+            return handler.status, headers, handler.wfile.getvalue()
+
+        def write_edition(root):
+            base = (b'<html lang="ru"><head><title>Old title</title><style></style>'
+                    b'<meta name="description" content="Stale description">'
+                    b'<meta name="robots" content="noindex,nofollow">'
+                    b'<link rel="canonical" href="https://stale.invalid/"></head>'
+                    b'<body><header class="brief-head"><h1>Old heading</h1></header>'
+                    b'<script id="core"></script>')
+            core = {"jointForecast": {"issued_on": "2027-06-15"},
+                    "series": {"version": "2027-06-15", "unit": "пассажирских сегментов", "years": [2030, 2040],
+                               "regions": {"world": {"forecast": {"2030": 1, "2040": 2}},
+                                           "N1": {}, "N2": {}, "N3": {}}}}
+            gz = gzip.compress(json.dumps(core).encode())
+            core_hash = hashlib.sha256(gz).hexdigest()
+            chunk = f"forecast-web/{core_hash}.json.gz"
+            index = base + f'<script>const forecastAssets = {{"core":"/outputs/{chunk}"}};</script>'.encode()
+            reports = {forecast_site.INDEX: base, forecast_site.NETWORK: base}
+            pages = {forecast_site.WEB_INDEX: index, forecast_site.WEB_NETWORK: base, chunk: gz}
+            def sums(values):
+                return {name: hashlib.sha256(data).hexdigest() for name, data in values.items()}
+
+            manifest = json.dumps({"base": sums(reports), "assets": sums(pages)}).encode()
+            files = {**reports, **pages, forecast_site.WEB_MANIFEST: manifest}
+            digest_file = "".join(f"{digest}  {name}\n" for name, digest in sums(files).items()).encode()
+            edition = hashlib.sha256(digest_file).hexdigest()
+            for name, data in {**files, "SHA256SUMS": digest_file}.items():
+                asset = root / edition / name
+                asset.parent.mkdir(parents=True, exist_ok=True)
+                asset.write_bytes(data)
+            return edition, chunk, gz
+
+        with TemporaryDirectory() as directory:
+            releases = Path(directory).resolve()
+            edition, chunk, gz = write_edition(releases)
+            root = releases / edition
+            with patch.object(forecast_release, "RELEASES", releases), patch.object(forecast_release, "EDITION", edition):
+                self.assertEqual(request(root, "/forecast")[0], 302)
+                for lang, heading, date_text, segment_text in (
+                    ("ru", "Прогноз пассажирских авиаперевозок", "15.06.2027", "пассажирских сегментах"),
+                    ("en", "Air passenger demand", "2027-06-15", "passenger segments"),
+                    ("de", "Prognose für Passagiernachfrage", "15.06.2027", "Passagiersegmenten"),
+                ):
+                    url = f"/{lang}/forecast"
+                    with self.subTest(lang=lang):
+                        code, headers, page = request(root, url + "?utm_source=example")
+                        self.assertEqual(code, 200)
+                        tags = Metadata(page).tags
+                        self.assertEqual(sum(tag == "title" for tag, _ in tags), 1)
+                        self.assertEqual(sum(tag == "h1" for tag, _ in tags), 1)
+                        self.assertEqual(sum(attrs.get("name") == "description" for _, attrs in tags), 1)
+                        self.assertFalse(any(attrs.get("name") == "robots" for _, attrs in tags))
+                        self.assertEqual([attrs["href"] for _, attrs in tags if attrs.get("rel") == "canonical"],
+                                         [seo.site() + url])
+                        alts = [(attrs["hreflang"], attrs["href"]) for tag, attrs in tags
+                                if tag == "link" and attrs.get("rel") == "alternate"]
+                        self.assertEqual(alts, seo.alternates("/forecast"))
+                        prefix = page.split(b'<script id="core"', 1)[0].decode()
+                        self.assertIn(heading, prefix)
+                        for part in ("forecast-synopsis", date_text, "2030, 2040", segment_text):
+                            self.assertIn(part, prefix)
+                        etag = headers["ETag"]
+                        self.assertEqual(request(root, url, validator=etag)[0], 304)
+                        self.assertEqual(request(root, url, method="HEAD")[2], b"")
+                        for kwargs, path in (({"public": False}, url), ({}, url + "?year=2030")):
+                            status, other_headers, other = request(root, path, validator=etag, **kwargs)
+                            self.assertEqual(status, 200)
+                            self.assertNotEqual(other_headers["ETag"], etag)
+                            self.assertIn(b'content="noindex,nofollow"', other)
+                        raw = request(root, f"/outputs/{forecast_site.INDEX}")[2]
+                        self.assertIn(b'content="noindex,nofollow"', raw)
+                sitemap = ElementTree.fromstring(request(root, "/sitemap.xml")[2])
+                locs = [loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+                urls = [seo.site() + f"/{lang}/forecast" for lang in seo.LANGS]
+                self.assertEqual([loc for loc in locs if "/forecast" in loc], urls)
+                with patch.object(forecast_site, "OUTPUTS", root), patch.dict(os.environ, {"FCA_FORECAST_OUTPUTS": str(root)}):
+                    self.assertEqual([loc for loc in seo.urls([], public=True) if "/forecast" in loc], urls)
+                    self.assertFalse(any("/forecast" in loc for loc in seo.urls([])))
+                self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml", public=False)[2])
+                with patch.object(forecast_release, "RELEASES", releases / "other"):
+                    self.assertIn(b'content="noindex,nofollow"', request(root, "/en/forecast")[2])
+                    self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
+                (root / chunk).write_bytes(gz + b"tampered")
+                self.assertIn(b'content="noindex,nofollow"', request(root, "/en/forecast")[2])
+                self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
+                (root / chunk).write_bytes(gz)
+                self.assertIn(b"forecast-synopsis", request(root, "/en/forecast")[2])
+                (root / forecast_site.WEB_INDEX).write_bytes(b"Invalid web report")
+                status, _, fallback = request(root, "/en/forecast")
+                self.assertEqual(status, 200)
+                self.assertIn(b"<h1>Old heading</h1>", fallback)
+                self.assertIn(b'content="noindex,nofollow"', fallback)
+                self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
+                (root / "SHA256SUMS").write_bytes(b"stale")
+                self.assertIn(b'content="noindex,nofollow"', request(root, "/en/forecast")[2])
+                self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
+
     def test_release_visibility(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -125,6 +257,7 @@ class ForecastSite(unittest.TestCase):
             network.touch()
             with patch.object(forecast_site, "OUTPUTS", root), patch.dict(os.environ, FCA_FORECAST_OUTPUTS=directory):
                 page = forecast_site.forecast_map_page("de", probe=True)
+                self.assertIn(b'<meta name="robots" content="noindex,nofollow">', page)
                 data = json.loads(re.search(rb'window.ForecastMapPageData = (.*?);</script>', page)[1])
                 self.assertEqual(data["core"]["series"], report_core["series"])
                 self.assertEqual(data["core"]["jointForecast"], report_core.get("jointForecast"))
