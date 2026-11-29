@@ -64,7 +64,8 @@ class DraftStore:
         for k, row in self._rows.items():
             if prefixes and not any(k.startswith(p) for p in prefixes):
                 continue
-            if row["valid_from"] <= day and (row["valid_to"] is None or row["valid_to"] > day):
+            start, end = row.get("valid_from"), row.get("valid_to")
+            if (not start or start <= day) and (not end or end > day):
                 result[k] = row
         return result
 
@@ -137,7 +138,7 @@ def check(blob: bytes, store) -> dict:
         res = econ.route_economics(preview, orig, icao, aircraft=CHECK_AC, as_of=check_on,
                                    load_factor=CHECK_PAX / CHECK_SEATS, seats=CHECK_SEATS, month=CHECK_MONTH)
         lines = {k: v for k, v in (res.charge_lines or {}).items() if k.startswith(icao + "/")}
-        estimates = res.charge_estimates.get(icao, {})
+        estimates = (getattr(res, "charge_estimates", None) or {}).get(icao, {})
         out["turnaround_eur"] = round(sum(lines.values()) + sum(estimates.values())) if lines or estimates else None
         if estimates:
             out["estimated_components_eur"] = estimates
