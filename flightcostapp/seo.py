@@ -123,14 +123,16 @@ T = {
         "a21n_desc": ("Рыночная оценка {name}, месячный лизинг и затраты на ТОиР по Form 41. "
                       "Максимальная взлётная масса, запас топлива и расчёт стоимости рейса."),
         "a21n_cost_h": "Сколько стоит Airbus A321neo",
-        "a21n_value": "Рыночная оценка нового самолёта",
+        "a21n_value": "Рыночная оценка",
         "a21n_lease": "Оценка лизинга нового самолёта",
         "a21n_mro": "Прямые затраты на ТОиР",
         "a21n_value_unit": "млн {currency}",
-        "a21n_lease_unit": "тыс. {currency} в месяц",
+        "a21n_lease_unit": "тыс. {currency}",
+        "a21n_value_note": "Новый самолёт",
+        "a21n_lease_note": "в месяц",
+        "a21n_mro_note": "С накладными — {total} USD",
         "a21n_quarter": "{quarter}-й квартал {year}",
         "a21n_source": "Первоисточник",
-        "a21n_mro_note": "{year}, данные {carriers} перевозчиков США. С накладными — {total} {unit}.",
         "type_desc": ("{name}: {facts}.{rates} Бесплатный расчёт экономики маршрута на {icao} — топливо, сборы, "
                       "экипаж, ТОиР, лизинг, безубыточная загрузка."),
         "type_rates": " Лизинг — около {lease} EUR в месяц, ТОиР — около {mfh} EUR на лётный час (оценка).",
@@ -289,14 +291,16 @@ T = {
         "a21n_desc": ("See published {name} price appraisals, monthly lease estimates and Form 41 maintenance costs. "
                       "Check MTOW and fuel capacity or calculate the cost of a flight."),
         "a21n_cost_h": "How much does an Airbus A321neo cost?",
-        "a21n_value": "Appraised market value, new aircraft",
-        "a21n_lease": "Lease estimate, new aircraft",
+        "a21n_value": "Appraised market value",
+        "a21n_lease": "New aircraft lease estimate",
         "a21n_mro": "Direct maintenance cost",
         "a21n_value_unit": "million {currency}",
-        "a21n_lease_unit": "thousand {currency} per month",
+        "a21n_lease_unit": "thousand {currency}",
+        "a21n_value_note": "New aircraft",
+        "a21n_lease_note": "per month",
+        "a21n_mro_note": "{total} USD with overheads",
         "a21n_quarter": "Q{quarter} {year}",
         "a21n_source": "Original source",
-        "a21n_mro_note": "{year}, {carriers} U.S. airlines. {total} {unit} including overheads.",
         "type_desc": ("{name}: {facts}.{rates} Free route economics on the {icao} — fuel, charges, crew, "
                       "maintenance, leasing, break-even load factor."),
         "type_rates": " Lease rate about EUR {lease} a month, maintenance about EUR {mfh} per flight hour (estimate).",
@@ -456,14 +460,16 @@ T = {
         "a21n_desc": ("Marktwert, monatliche Leasingrate und Wartungskosten des {name} mit Quellen. "
                       "Dazu Höchstabflugmasse, Tankkapazität und Flugkostenrechner."),
         "a21n_cost_h": "Was kostet ein Airbus A321neo?",
-        "a21n_value": "Geschätzter Marktwert eines Neuflugzeugs",
-        "a21n_lease": "Geschätzte Leasingrate für ein Neuflugzeug",
+        "a21n_value": "Geschätzter Marktwert",
+        "a21n_lease": "Leasingschätzung für Neuflugzeuge",
         "a21n_mro": "Direkte Wartungskosten",
         "a21n_value_unit": "Mio. {currency}",
-        "a21n_lease_unit": "Tsd. {currency} pro Monat",
+        "a21n_lease_unit": "Tsd. {currency}",
+        "a21n_value_note": "Neuflugzeug",
+        "a21n_lease_note": "pro Monat",
+        "a21n_mro_note": "{total} USD mit Gemeinkosten",
         "a21n_quarter": "{quarter}. Quartal {year}",
         "a21n_source": "Originalquelle",
-        "a21n_mro_note": "{year}, {carriers} US-Fluggesellschaften. {total} {unit} mit Gemeinkosten.",
         "type_desc": ("{name}: {facts}.{rates} Streckenwirtschaftlichkeit mit der {icao} kostenlos berechnen — "
                       "Treibstoff, Gebühren, Crew, Wartung, Leasing, Break-even-Auslastung."),
         "type_rates": " Leasingrate etwa {lease} EUR im Monat, Wartung etwa {mfh} EUR je Flugstunde (Schätzung).",
@@ -696,6 +702,13 @@ details{margin:6px 0;border-bottom:1px solid var(--line2);padding:6px 0}summary{
 .kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
 .kpi b{display:block;font-size:20px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--dim)}
+.type-cost-intro{max-width:840px}
+.type-cost-intro .lead{max-width:none}
+#aircraft-cost .kpis{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+#aircraft-cost .kpi{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+#aircraft-cost .kpi-source{margin-top:auto}
+#aircraft-cost .kpi-source a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){#aircraft-cost .kpis{grid-template-columns:minmax(0,1fr)}}
 tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .p-doc{color:var(--doc)}.p-calc{color:var(--calc)}.p-guess{color:var(--guess)}
 .warn{border:1px solid var(--warn);border-radius:8px;padding:10px 12px;color:var(--ink);margin:10px 0}
@@ -1403,13 +1416,14 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     if fd and (lease_market or {}).get("lease_eur_month") is not None:
         fd = {**fd, "lease_eur_month": lease_market["lease_eur_month"]}
     lease_eur = fd.get("lease_eur_month")
-    body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › <a href="/{lang}/types">'
-            f'{esc(t["nav_types"])}</a> › {esc(icao)}</div>',
-            f"<h1>{esc(t['type_h1'].format(name=name, icao=icao))}</h1>",
-            f'<p class="lead">{esc(t["type_lead"].format(name=name, icao=icao, facts=(" — " + facts) if facts else ""))}</p>']
+    lead = t["type_lead"].format(name=name, icao=icao, facts=(" — " + facts) if facts else "")
+    intro = f'<p class="lead">{esc(lead)}</p>'
     cost_summary, has_all_costs = a321neo_cost_summary(lang) if icao == "A21N" else ("", False)
     if cost_summary:
-        body.append(cost_summary)
+        intro = f'<div class="type-cost-intro">{intro}{cost_summary}</div>'
+    body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › <a href="/{lang}/types">'
+            f'{esc(t["nav_types"])}</a> › {esc(icao)}</div>',
+            f"<h1>{esc(t['type_h1'].format(name=name, icao=icao))}</h1>", intro]
     cls = cls_of(entry)
     widget = ""
     if entry.get("usable"):
@@ -1624,25 +1638,28 @@ def a321neo_cost_summary(lang: str) -> tuple[str, bool]:
         if "-Q" in period:
             year, quarter = period.split("-Q")
             period = t["a21n_quarter"].format(quarter=quarter, year=year)
+        note = t[f"a21n_{kind}_note"]
         if row.get("variant"):
-            period = f"{period} · {row['variant']}"
+            note = f"{note} · {row['variant']}"
         publisher = (row.get("publisher") or "").partition(" (данные ")[0]
-        tiles.append((t[f"a21n_{kind}"], f"{amount} {unit}", period, row["source"], publisher or t["a21n_source"]))
+        tiles.append((t[f"a21n_{kind}"], f"{amount} {unit}", note, period,
+                      row["source"], publisher or t["a21n_source"]))
 
     series = toir_series("A21N")
     if series:
         year = max(series)
-        direct, total, carriers, _ = series[year]
-        unit = t["ts_unit"]
-        note = t["a21n_mro_note"].format(year=year, carriers=carriers, total=num(total, lang, 0), unit=unit)
-        tiles.append((t["a21n_mro"], f"{num(direct, lang, 0)} {unit}", note, f"/{lang}/research/toir", "Form 41"))
+        direct, total, _, _ = series[year]
+        note = t["a21n_mro_note"].format(total=num(total, lang, 0))
+        tiles.append((t["a21n_mro"], f"{num(direct, lang, 0)} {t['ts_unit']}", note, str(year),
+                      f"/{lang}/research/toir", "Form 41"))
 
     if not tiles:
         return "", False
     rows = "".join(
-        f'<div class="kpi"><span>{esc(label)}</span><b>{esc(value)}</b><span>{esc(note)} '
-        f'<a href="{esc(url)}">{esc(source)}</a></span></div>'
-        for label, value, note, url, source in tiles
+        f'<div class="kpi"><span>{esc(label)}</span><strong class="fc-kpi-number">{esc(value)}</strong>'
+        f'<span class="fc-value-unit">{esc(note)}</span>'
+        f'<span class="kpi-source">{esc(period)} · <a href="{esc(url)}">{esc(source)}</a></span></div>'
+        for label, value, note, period, url, source in tiles
     )
     return (f'<section id="aircraft-cost" aria-labelledby="aircraft-cost-title">'
             f'<h2 id="aircraft-cost-title">{esc(t["a21n_cost_h"])}</h2><div class="kpis">{rows}</div></section>',

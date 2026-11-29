@@ -759,9 +759,9 @@ class TypeEconomics(unittest.TestCase):
         series = {2024: [876, 1244, 7, 1059891], 2025: [825, 1190, 7, 1347771]}
         aircraft = {"icao": "A21N", "name": "Airbus A321neo", "seats_typical": 220, "usable": True}
         expected = {
-            "ru": ("47,6 млн USD", "456–488 тыс. USD в месяц", "1-й квартал 2026", "825 USD за блок-час"),
-            "en": ("47.6 million USD", "456–488 thousand USD per month", "Q1 2026", "825 USD per block hour"),
-            "de": ("47,6 Mio. USD", "456–488 Tsd. USD pro Monat", "1. Quartal 2026", "825 USD je Blockstunde"),
+            "ru": ("47,6 млн USD", "456–488 тыс. USD", "в месяц", "1-й квартал 2026", "825 USD за блок-час"),
+            "en": ("47.6 million USD", "456–488 thousand USD", "per month", "Q1 2026", "825 USD per block hour"),
+            "de": ("47,6 Mio. USD", "456–488 Tsd. USD", "pro Monat", "1. Quartal 2026", "825 USD je Blockstunde"),
         }
         with mock.patch.object(prices, "of", return_value=observations), mock.patch.object(seo, "toir_series", return_value=series):
             for lang, values in expected.items():
@@ -774,8 +774,12 @@ class TypeEconomics(unittest.TestCase):
                     section = re.search(r'<section id="aircraft-cost"[^>]*>(.*?)</section>', body, re.S)
                     self.assertIsNotNone(section)
                     summary = section.group(1)
-                    for label in (*values, "2020-10", "2025", "A321-200NX", "Aviation Strategy", "IBA / ICLG"):
+                    appraisal, lease, monthly, quarter, maintenance = values
+                    for label in (appraisal, quarter, maintenance, "2020-10", "2025", "Aviation Strategy", "IBA / ICLG"):
                         self.assertIn(label, summary)
+                    self.assertIn(f'<strong class="fc-kpi-number">{lease}</strong>'
+                                  f'<span class="fc-value-unit">{monthly} · A321-200NX</span>', summary)
+                    self.assertNotRegex(summary, r"перевозчик|U\.S\. airlines|US-Fluggesellschaften")
                     for url in (value_url, lease_url, f"/{lang}/research/toir"):
                         self.assertIn(f'href="{url}"', summary)
                     self.assertNotIn("/used-aircraft", summary)
