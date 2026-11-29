@@ -1,0 +1,5380 @@
+{
+  "icao": "FALE",
+  "valid_from": "2026-04-01",
+  "checked_at": "2026-11-29",
+  "certainty": "exact",
+  "source": "ACSA, Government Gazette 53922, General Notice 3720 · King Shaka International Airport · ставки без НДС",
+  "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf",
+  "publisher": "Airports Company South Africa SOC Ltd",
+  "icao_note": "Только подтверждённая плата за внутреннюю посадку при явном признаке обычной платной операции. Иностранная классификация, действующий мост, права перевозчика и пассажирский плательщик вне прямых начислений.",
+  "doubts": [
+    "Annexure A §4. Зона определяется аэропортом начала рейса с учётом прав перевозки и иногда предыдущего плеча. Аэропорты Ботсваны, Лесото, Намибии и Эсватини перечислены по справочнику FlightCost. Многоэтапный рейс с иными правами перевозки требует отдельной проверки.",
+    "§4(3)–(5) и §7. Для вертолётов и учебных посадок 20%, для военных учебных 10%, для отдельных аварийных, калибровочных и сертификационных рейсов освобождение. Эти категории не определены контекстом обычного расчёта.",
+    "§5. Для сценария pier предполагается действующий мост. §6. Возраст до двух лет включительно и сквозной транзит без выхода освобождены, член экипажа не является пассажиром. Обычная оценка применяет PSC к числу вылетающих."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.airports.co.za/about-us/airports-company/company-profile",
+      "where": "Introduction",
+      "note": "В перечне компании прямо назван King Shaka International Airport."
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 81.79,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          0.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤0.5 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 121.26,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0.5,
+          1
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤1 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 155.03,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          1,
+          1.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤1.5 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 187.22,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          1.5,
+          2
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤2 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 220.96,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          2,
+          2.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤2.5 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 254.7,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          2.5,
+          3
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤3 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 355.48,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          3,
+          4
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤4 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 453.54,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          4,
+          5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤5 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 552.68,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          5,
+          6
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤6 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 654.99,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          6,
+          7
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤7 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 753.66,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          7,
+          8
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤8 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 847.98,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          8,
+          9
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤9 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 952.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          9,
+          10
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, строка MTOW ≤10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1091.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          12
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1231.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          14
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1370.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          14,
+          16
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1510.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          16,
+          18
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1649.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          18,
+          20
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1788.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          20,
+          22
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1928.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          22,
+          24
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2067.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          24,
+          26
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2207.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          26,
+          28
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2346.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          28,
+          30
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2485.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          30,
+          32
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2625.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          32,
+          34
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2764.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          34,
+          36
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 2904.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          36,
+          38
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3043.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          38,
+          40
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3182.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          40,
+          42
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3322.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          42,
+          44
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3461.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          44,
+          46
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3601.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          46,
+          48
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3740.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          48,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3879.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          52
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4019.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          52,
+          54
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4158.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          54,
+          56
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4298.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          56,
+          58
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4437.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          58,
+          60
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4576.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          60,
+          62
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4716.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          62,
+          64
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4855.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          64,
+          66
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4995.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          66,
+          68
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5134.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          68,
+          70
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5273.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          70,
+          72
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5413.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          72,
+          74
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5552.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          74,
+          76
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5692.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          76,
+          78
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5831.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          78,
+          80
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 5970.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          80,
+          82
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6110.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          82,
+          84
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6249.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          84,
+          86
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6389.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          86,
+          88
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6528.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          88,
+          90
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6667.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          90,
+          92
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6807.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          92,
+          94
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 6946.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          94,
+          96
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7086.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          96,
+          98
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7225.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          98,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7364.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          102
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7504.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          102,
+          104
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7643.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          104,
+          106
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7783.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          106,
+          108
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7922.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          108,
+          110
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8061.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          110,
+          112
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8201.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          112,
+          114
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8340.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          114,
+          116
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8480.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          116,
+          118
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8619.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          118,
+          120
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8758.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          120,
+          122
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8898.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          122,
+          124
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9037.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          124,
+          126
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9177.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          126,
+          128
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9316.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          128,
+          130
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9455.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          130,
+          132
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9595.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          132,
+          134
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9734.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          134,
+          136
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 9874.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          136,
+          138
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10013.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          138,
+          140
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10152.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          140,
+          142
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10292.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          142,
+          144
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10431.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          144,
+          146
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10571.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          146,
+          148
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10710.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          148,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10849.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          150,
+          152
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 10989.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          152,
+          154
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11128.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          154,
+          156
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11268.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          156,
+          158
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11407.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          158,
+          160
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11546.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          160,
+          162
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11686.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          162,
+          164
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11825.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          164,
+          166
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 11965.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          166,
+          168
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12104.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          168,
+          170
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12243.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          170,
+          172
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12383.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          172,
+          174
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12522.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          174,
+          176
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12662.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          176,
+          178
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12801.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          178,
+          180
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 12940.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          180,
+          182
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13080.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          182,
+          184
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13219.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          184,
+          186
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13359.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          186,
+          188
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13498.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          188,
+          190
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13637.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          190,
+          192
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13777.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          192,
+          194
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13916.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          194,
+          196
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14056.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          196,
+          198
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14195.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          198,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14334.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          200,
+          202
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14474.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          202,
+          204
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14613.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          204,
+          206
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14753.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          206,
+          208
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 14892.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          208,
+          210
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15031.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          210,
+          212
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15171.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          212,
+          214
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15310.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          214,
+          216
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15450.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          216,
+          218
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15589.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          218,
+          220
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15728.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          220,
+          222
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 15868.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          222,
+          224
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16007.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          224,
+          226
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16147.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          226,
+          228
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16286.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          228,
+          230
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16425.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          230,
+          232
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16565.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          232,
+          234
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16704.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          234,
+          236
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16844.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          236,
+          238
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 16983.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          238,
+          240
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17122.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          240,
+          242
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17262.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          242,
+          244
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17401.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          244,
+          246
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17541.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          246,
+          248
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17680.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          248,
+          250
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17819.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          250,
+          252
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 17959.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          252,
+          254
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18098.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          254,
+          256
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18238.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          256,
+          258
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18377.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          258,
+          260
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18516.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          260,
+          262
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18656.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          262,
+          264
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18795.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          264,
+          266
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 18935.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          266,
+          268
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19074.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          268,
+          270
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19213.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          270,
+          272
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19353.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          272,
+          274
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19492.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          274,
+          276
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19632.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          276,
+          278
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19771.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          278,
+          280
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 19910.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          280,
+          282
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20050.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          282,
+          284
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20189.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          284,
+          286
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20329.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          286,
+          288
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20468.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          288,
+          290
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20607.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          290,
+          292
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20747.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          292,
+          294
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 20886.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          294,
+          296
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21026.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          296,
+          298
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21165.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          298,
+          300
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21304.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          300,
+          302
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21444.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          302,
+          304
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21583.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          304,
+          306
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21723.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          306,
+          308
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 21862.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          308,
+          310
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22001.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          310,
+          312
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22141.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          312,
+          314
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22280.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          314,
+          316
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22420.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          316,
+          318
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22559.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          318,
+          320
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22698.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          320,
+          322
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22838.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          322,
+          324
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 22977.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          324,
+          326
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23117.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          326,
+          328
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23256.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          328,
+          330
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23395.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          330,
+          332
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23535.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          332,
+          334
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23674.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          334,
+          336
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23814.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          336,
+          338
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 23953.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          338,
+          340
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24092.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          340,
+          342
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24232.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          342,
+          344
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24371.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          344,
+          346
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24511.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          346,
+          348
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24650.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          348,
+          350
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24789.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          350,
+          352
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24929.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          352,
+          354
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25068.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          354,
+          356
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25208.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          356,
+          358
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25347.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          358,
+          360
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25486.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          360,
+          362
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25626.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          362,
+          364
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25765.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          364,
+          366
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25905.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          366,
+          368
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26044.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          368,
+          370
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26183.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          370,
+          372
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26323.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          372,
+          374
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26462.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          374,
+          376
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26602.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          376,
+          378
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26741.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          378,
+          380
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 26880.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          380,
+          382
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27020.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          382,
+          384
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27159.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          384,
+          386
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27299.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          386,
+          388
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27438.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          388,
+          390
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27577.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          390,
+          392
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27717.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          392,
+          394
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27856.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          394,
+          396
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 27996.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          396,
+          398
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28135.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          398,
+          400
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28274.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          400,
+          402
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28414.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          402,
+          404
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28553.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          404,
+          406
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28693.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          406,
+          408
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28832.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          408,
+          410
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 28971.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          410,
+          412
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29111.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          412,
+          414
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29250.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          414,
+          416
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29390.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          416,
+          418
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29529.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          418,
+          420
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29668.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          420,
+          422
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29808.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          422,
+          424
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 29947.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          424,
+          426
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30087.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          426,
+          428
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30226.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          428,
+          430
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30365.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          430,
+          432
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30505.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          432,
+          434
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30644.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          434,
+          436
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30784.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          436,
+          438
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30923.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          438,
+          440
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31062.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          440,
+          442
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31202.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          442,
+          444
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31341.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          444,
+          446
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31481.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          446,
+          448
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31620.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          448,
+          450
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31759.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          450,
+          452
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 31899.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          452,
+          454
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32038.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          454,
+          456
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32178.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          456,
+          458
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32317.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          458,
+          460
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32456.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          460,
+          462
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32596.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          462,
+          464
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32735.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          464,
+          466
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 32875.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          466,
+          468
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33014.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          468,
+          470
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33153.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          470,
+          472
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33293.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          472,
+          474
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33432.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          474,
+          476
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33572.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          476,
+          478
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33711.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          478,
+          480
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33850.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          480,
+          482
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 33990.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          482,
+          484
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34129.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          484,
+          486
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34269.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          486,
+          488
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34408.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          488,
+          490
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34547.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          490,
+          492
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34687.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          492,
+          494
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34826.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          494,
+          496
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 34966.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          496,
+          498
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35105.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          498,
+          500
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35244.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          500,
+          502
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35384.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          502,
+          504
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35523.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          504,
+          506
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35663.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          506,
+          508
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35802.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          508,
+          510
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 35941.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          510,
+          512
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36081.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          512,
+          514
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36220.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          514,
+          516
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36360.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          516,
+          518
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36499.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          518,
+          520
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36638.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          520,
+          522
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36778.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          522,
+          524
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 36917.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          524,
+          526
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37057.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          526,
+          528
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37196.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          528,
+          530
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37335.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          530,
+          532
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37475.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          532,
+          534
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37614.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          534,
+          536
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37754.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          536,
+          538
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 37893.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          538,
+          540
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38032.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          540,
+          542
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38172.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          542,
+          544
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38311.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          544,
+          546
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38451.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          546,
+          548
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38590.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          548,
+          550
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38729.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          550,
+          552
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 38869.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          552,
+          554
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39008.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          554,
+          556
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39148.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          556,
+          558
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39287.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          558,
+          560
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39426.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          560,
+          562
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39566.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          562,
+          564
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39705.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          564,
+          566
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39845.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          566,
+          568
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 39984.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          568,
+          570
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40123.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          570,
+          572
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40263.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          572,
+          574
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40402.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          574,
+          576
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40542.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          576,
+          578
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40681.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          578,
+          580
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40820.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          580,
+          582
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 40960.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          582,
+          584
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41099.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          584,
+          586
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41239.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          586,
+          588
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41378.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          588,
+          590
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41517.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          590,
+          592
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41657.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          592,
+          594
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41796.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          594,
+          596
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 41936.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          596,
+          598
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42075.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          598,
+          600
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42214.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          600,
+          602
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42354.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          602,
+          604
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42493.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          604,
+          606
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42633.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          606,
+          608
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42772.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          608,
+          610
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 42911.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          610,
+          612
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43051.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          612,
+          614
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43190.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          614,
+          616
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43330.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          616,
+          618
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43469.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          618,
+          620
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43608.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          620,
+          622
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43748.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          622,
+          624
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43887.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          624,
+          626
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44027.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          626,
+          628
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44166.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          628,
+          630
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44305.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          630,
+          632
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44445.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          632,
+          634
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44584.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          634,
+          636
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44724.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          636,
+          638
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 44863.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          638,
+          640
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 45002.85,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          640,
+          642
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 45142.25,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          642,
+          644
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 45281.65,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          644,
+          646
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 45421.05,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          646,
+          648
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 45560.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          648,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, шаг 2 т сверх 10 т",
+      "events": "landing"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональный компонент остаётся, пока не подтверждена подпадающая под официальный domestic сценарий платная посадка. Международная география и спецветви требуют полного ввода."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "При точном расчёте отдельно необходимы время и работа моста. В данной версии остаётся региональная компонента."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "PSC опубликован, но его окончательный плательщик и независимая сумма операционного терминального расхода требуют раздельной проверки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Отдельно оплачиваемая перевозчиком ставка безопасности в данном извещении не выделена; оставлена региональная компонента."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Отдельно оплачиваемая перевозчиком ставка PRM в данном извещении не выделена; оставлена региональная компонента."
+    }
+  ],
+  "partial": true
+}

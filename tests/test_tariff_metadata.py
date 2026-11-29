@@ -77,6 +77,25 @@ class TariffMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "evidence"):
             self.parse(doc)
 
+    def test_dated_money_and_minimum_end_on_the_same_day(self):
+        doc = self.document()
+        original_key = self.parse(doc)[0].key
+        doc["rules"][0].update(valid_to="2026-12-01", minimum=30)
+        facts = self.parse(doc)
+        self.assertEqual(facts[0].key, original_key)
+        self.assertEqual([f.valid_to for f in facts], ["2026-12-01", "2026-12-01"])
+        self.assertNotIn("valid_to", json.loads(facts[0].value_text))
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(facts)
+        self.assertTrue(charges.load_rules(store, "KLAX", "2026-11-30"))
+        self.assertFalse(charges.load_rules(store, "KLAX", "2026-12-01"))
+        for invalid in ("2026-07-01", "2026-06-30", "20261201", 20261201):
+            with self.subTest(invalid=invalid):
+                doc["rules"][0]["valid_to"] = invalid
+                with self.assertRaisesRegex(ValueError, "valid_to"):
+                    self.parse(doc)
+
     def test_unpriced_round_trip_provenance_and_date_without_zero_rule(self):
         doc = self.document()
         doc["unpriced"] = [self.unpriced()]

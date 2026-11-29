@@ -78,6 +78,14 @@ class ServiceChargeTests(unittest.TestCase):
                                           fx=lambda _: 1)
                 self.assertEqual(result.get("cleanup", 0), expected)
 
+    def test_daily_parking_rounds_mass_and_elapsed_days_separately(self):
+        rule = charges.Rule(code="parking", base="per_tonne_day_above", rate=.20,
+                            round_mtow="ceil_tonne", threshold=2)
+        for hours, expected in ((2, 0), (2.01, 15.8), (26, 15.8), (26.01, 31.6)):
+            with self.subTest(hours=hours):
+                result = charges.evaluate([rule], self.context(mtow_t=78.01, park_h=hours))
+                self.assertAlmostEqual(result.get("parking", 0), expected)
+
     def test_quantity_rounding_is_applied_to_units(self):
         for rounding, quantity, expected in ((None, 2.5, 25), ("nearest_unit", 2.5, 30),
                                               ("floor_unit", 2.9, 20), ("ceil_unit", 2.1, 30)):
