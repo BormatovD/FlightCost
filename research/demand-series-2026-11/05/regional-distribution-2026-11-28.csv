@@ -1,0 +1,89 @@
+﻿version,geography,scenario,year,m49,region,region_ru,segments,share
+2026-11-28,carrier_registration,base,2026,005,South America,Южная Америка,254119665.83086067,0.051183754963565996
+2026-11-28,carrier_registration,base,2026,011,Western Africa,Западная Африка,12891254.591527715,0.002596504343842757
+2026-11-28,carrier_registration,base,2026,013,Central America,Центральная Америка,123015736.43649223,0.02477733193077177
+2026-11-28,carrier_registration,base,2026,014,Eastern Africa,Восточная Африка,36429317.718568996,0.007337445787600631
+2026-11-28,carrier_registration,base,2026,015,Northern Africa,Северная Африка,47522835.26148007,0.009571857208471568
+2026-11-28,carrier_registration,base,2026,017,Middle Africa,Центральная Африка,4411039.077191444,0.0008884536445595422
+2026-11-28,carrier_registration,base,2026,018,Southern Africa,Южная Африка,19417197.562363017,0.003910933374092473
+2026-11-28,carrier_registration,base,2026,021,Northern America,Северная Америка,1024508812.7147634,0.20635242005594595
+2026-11-28,carrier_registration,base,2026,029,Caribbean,Карибский бассейн,28012325.794811696,0.0056421293281391565
+2026-11-28,carrier_registration,base,2026,030,Eastern Asia,Восточная Азия,1071588249.4916824,0.2158349697355776
+2026-11-28,carrier_registration,base,2026,034,Southern Asia,Южная Азия,274110663.1446075,0.055210260762078904
+2026-11-28,carrier_registration,base,2026,035,South-eastern Asia,Юго-Восточная Азия,394088695.8254964,0.07937575069246731
+2026-11-28,carrier_registration,base,2026,039,Southern Europe,Южная Европа,378421945.0929802,0.07622021714512627
+2026-11-28,carrier_registration,base,2026,053,Australia and New Zealand,Австралия и Новая Зеландия,96655235.18621561,0.019467906419371298
+2026-11-28,carrier_registration,base,2026,054,Melanesia,Меланезия,5125606.554552868,0.0010323789348223747
+2026-11-28,carrier_registration,base,2026,057,Micronesia,Микронезия,1271756.79910829,0.0002561521091489753
+2026-11-28,carrier_registration,base,2026,061,Polynesia,Полинезия,872258.7946078919,0.00017568683738841895
+2026-11-28,carrier_registration,base,2026,143,Central Asia,Центральная Азия,23937254.40757777,0.004821344936418576
+2026-11-28,carrier_registration,base,2026,145,Western Asia,Западная Азия,404453728.720167,0.08146343368282363
+2026-11-28,carrier_registration,base,2026,151,Eastern Europe,Восточная Европа,201547926.77532244,0.04059496797996363
+2026-11-28,carrier_registration,base,2026,154,Northern Europe,Северная Европа,248351186.6428265,0.05002189122386909
+2026-11-28,carrier_registration,base,2026,155,Western Europe,Западная Европа,314097307.57679653,0.0632642089039541
+2026-11-28,carrier_registration,base,2029,005,South America,Южная Америка,277061149.1928272,0.051025586489045295
+2026-11-28,carrier_registration,base,2029,011,Western Africa,Западная Африка,14149303.407052968,0.0026058381222328936
+2026-11-28,carrier_registration,base,2029,013,Central America,Центральная Америка,135646443.85299012,0.024981630852671573
+2026-11-28,carrier_registration,base,2029,014,Eastern Africa,Восточная Африка,43609813.95813517,0.00803149896827761
+2026-11-28,carrier_registration,base,2029,015,Northern Africa,Северная Африка,51941263.05586112,0.009565878933688148
+2026-11-28,carrier_registration,base,2029,017,Middle Africa,Центральная Африка,4757525.940851647,0.0008761804102669441
+2026-11-28,carrier_registration,base,2029,018,Southern Africa,Южная Африка,20495866.828935858,0.003774667175800829
+2026-11-28,carrier_registration,base,2029,021,Northern America,Северная Америка,1048222317.8213977,0.1930482086484031
+2026-11-28,carrier_registration,base,2029,029,Caribbean,Карибский бассейн,28276552.24435265,0.005207614515278193
+2026-11-28,carrier_registration,base,2029,030,Eastern Asia,Восточная Азия,1208874345.1096895,0.22263504872656234
+2026-11-28,carrier_registration,base,2029,034,Southern Asia,Южная Азия,332586904.0936535,0.06125161138396763
+2026-11-28,carrier_registration,base,2029,035,South-eastern Asia,Юго-Восточная Азия,447277103.61750466,0.08237378860837956
+2026-11-28,carrier_registration,base,2029,039,Southern Europe,Южная Европа,395911700.2548909,0.07291396416363348
+2026-11-28,carrier_registration,base,2029,053,Australia and New Zealand,Австралия и Новая Зеландия,99471659.81743485,0.018319420806599377
+2026-11-28,carrier_registration,base,2029,054,Melanesia,Меланезия,5513572.158500857,0.0010154193536581959
+2026-11-28,carrier_registration,base,2029,057,Micronesia,Микронезия,1238770.8097206475,0.00022814099802752848
+2026-11-28,carrier_registration,base,2029,061,Polynesia,Полинезия,846427.6733940222,0.00015588424642471013
+2026-11-28,carrier_registration,base,2029,143,Central Asia,Центральная Азия,26087234.90415338,0.0048044139885361475
+2026-11-28,carrier_registration,base,2029,145,Western Asia,Западная Азия,481331755.92742896,0.08864553985122539
+2026-11-28,carrier_registration,base,2029,151,Eastern Europe,Восточная Европа,225725506.9498501,0.041571243067490146
+2026-11-28,carrier_registration,base,2029,154,Northern Europe,Северная Европа,258676471.35139057,0.047639731157092656
+2026-11-28,carrier_registration,base,2029,155,Western Europe,Западная Европа,322145731.8393373,0.05932868953273817
+2026-11-28,carrier_registration,base,2031,005,South America,Южная Америка,294216646.32438326,0.050996409458725356
+2026-11-28,carrier_registration,base,2031,011,Western Africa,Западная Африка,15081601.195079904,0.00261408563874911
+2026-11-28,carrier_registration,base,2031,013,Central America,Центральная Америка,145096049.21181202,0.02514941839249598
+2026-11-28,carrier_registration,base,2031,014,Eastern Africa,Восточная Африка,49566313.04027414,0.008591301772824586
+2026-11-28,carrier_registration,base,2031,015,Northern Africa,Северная Африка,55076721.1580348,0.00954641778059861
+2026-11-28,carrier_registration,base,2031,017,Middle Africa,Центральная Африка,5015156.412149526,0.0008692743020785818
+2026-11-28,carrier_registration,base,2031,018,Southern Africa,Южная Африка,21307109.232488185,0.00369314952221894
+2026-11-28,carrier_registration,base,2031,021,Northern America,Северная Америка,1061601024.1263244,0.18400672152472133
+2026-11-28,carrier_registration,base,2031,029,Caribbean,Карибский бассейн,28488622.34593652,0.004937917239620065
+2026-11-28,carrier_registration,base,2031,030,Eastern Asia,Восточная Азия,1309789913.005761,0.22702516510539952
+2026-11-28,carrier_registration,base,2031,034,Southern Asia,Южная Азия,380794011.3555893,0.06600281651334552
+2026-11-28,carrier_registration,base,2031,035,South-eastern Asia,Юго-Восточная Азия,487989305.29322314,0.08458291784338694
+2026-11-28,carrier_registration,base,2031,039,Southern Europe,Южная Европа,407910887.0227258,0.07070296965572752
+2026-11-28,carrier_registration,base,2031,053,Australia and New Zealand,Австралия и Новая Зеландия,101573027.5206747,0.0176055969848006
+2026-11-28,carrier_registration,base,2031,054,Melanesia,Меланезия,5798909.5577833615,0.0010051218036684151
+2026-11-28,carrier_registration,base,2031,057,Micronesia,Микронезия,1217287.3271855991,0.00021099174279089569
+2026-11-28,carrier_registration,base,2031,061,Polynesia,Полинезия,829601.1911721391,0.0001437943181019616
+2026-11-28,carrier_registration,base,2031,143,Central Asia,Центральная Азия,27560631.407234896,0.004777069080703053
+2026-11-28,carrier_registration,base,2031,145,Western Asia,Западная Азия,533502891.7471717,0.09247176274641002
+2026-11-28,carrier_registration,base,2031,151,Eastern Europe,Восточная Европа,243954279.22785372,0.0422844610192296
+2026-11-28,carrier_registration,base,2031,154,Northern Europe,Северная Европа,265706838.14176592,0.04605482008968774
+2026-11-28,carrier_registration,base,2031,155,Western Europe,Западная Европа,327283202.5807412,0.056727817464715724
+2026-11-28,carrier_registration,base,2036,005,South America,Южная Америка,337967133.0526536,0.050509854212849
+2026-11-28,carrier_registration,base,2036,011,Western Africa,Западная Африка,17534711.992992546,0.00262059727060017
+2026-11-28,carrier_registration,base,2036,013,Central America,Центральная Америка,169761842.91173562,0.025371242046310027
+2026-11-28,carrier_registration,base,2036,014,Eastern Africa,Восточная Африка,68616916.34645218,0.010254933401037537
+2026-11-28,carrier_registration,base,2036,015,Northern Africa,Северная Африка,63002819.089016,0.009415895499781978
+2026-11-28,carrier_registration,base,2036,017,Middle Africa,Центральная Африка,5653684.434154093,0.0008449542828476373
+2026-11-28,carrier_registration,base,2036,018,Southern Africa,Южная Африка,23091867.27313118,0.003451125081108407
+2026-11-28,carrier_registration,base,2036,021,Northern America,Северная Америка,1076805423.52792,0.16093069307282842
+2026-11-28,carrier_registration,base,2036,029,Caribbean,Карибский бассейн,28735182.229729217,0.004294529625095673
+2026-11-28,carrier_registration,base,2036,030,Eastern Asia,Восточная Азия,1590067018.1422415,0.23763865009474638
+2026-11-28,carrier_registration,base,2036,034,Southern Asia,Южная Азия,536516575.30666775,0.08018345972504629
+2026-11-28,carrier_registration,base,2036,035,South-eastern Asia,Юго-Восточная Азия,603254079.0170695,0.09015751120305403
+2026-11-28,carrier_registration,base,2036,039,Southern Europe,Южная Европа,432486093.0213205,0.0646358990895965
+2026-11-28,carrier_registration,base,2036,053,Australia and New Zealand,Австралия и Новая Зеландия,105280245.66486886,0.015734340235968994
+2026-11-28,carrier_registration,base,2036,054,Melanesia,Меланезия,6492767.2558939895,0.0009703568645004077
+2026-11-28,carrier_registration,base,2036,057,Micronesia,Микронезия,1146660.305820551,0.00017137064292471776
+2026-11-28,carrier_registration,base,2036,061,Polynesia,Полинезия,775421.9361769364,0.00011588833682132108
+2026-11-28,carrier_registration,base,2036,143,Central Asia,Центральная Азия,31170058.88520491,0.004658426740721961
+2026-11-28,carrier_registration,base,2036,145,Western Asia,Западная Азия,685130105.7137183,0.1023940447813969
+2026-11-28,carrier_registration,base,2036,151,Eastern Europe,Восточная Европа,292974835.3368748,0.04378566663342827
+2026-11-28,carrier_registration,base,2036,154,Northern Europe,Северная Европа,280145745.7990009,0.04186833391415275
+2026-11-28,carrier_registration,base,2036,155,Western Europe,Западная Европа,334503632.61339825,0.04999222724518267

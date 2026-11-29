@@ -1,0 +1,68 @@
+{
+  "release_date": "2026-11-28",
+  "cutoff": "2026-11-21",
+  "forecast_year": 2029,
+  "positive_baseline_pair_count": 13619,
+  "covered_forecast_segments": 1864758733.8953543,
+  "total_forecast_segments": 5429847420.809353,
+  "coverage_fraction": 0.3434274647845262,
+  "baseline_rebase_factor": 1.0016127999340596,
+  "method": "baseline trend on the pair + weight × (line-specific forecast − baseline trend on the pair)",
+  "example": {
+    "airport_pair": "FRA–BCN",
+    "source_url": "https://www.statistikportal.de/de/veroeffentlichungen/open-data-luftverkehr",
+    "observed_2025_segments": {
+      "FRA to BCN": 404057,
+      "BCN to FRA": 404623
+    },
+    "method": "flat",
+    "record_count_for_method_selection": 1612,
+    "baseline_2025_segments": 808680,
+    "baseline_trend_2029_segments": 887260.6554070866,
+    "line_specific_2029_segments": 808680.0,
+    "route_weight": 0.23223948485689,
+    "joint_2029_segments": 869011.124475628
+  },
+  "weight_fit": {
+    "cutoff": "2020-06-30",
+    "target_years": "2013–2019",
+    "weight": 0.23223948485689,
+    "objective": "sum of absolute errors divided by the observed volume"
+  },
+  "holdout": {
+    "period": "2023-2025",
+    "horizon_years": 3,
+    "results": {
+      "all": {
+        "observations": 691,
+        "actual": 22585158878.0,
+        "base_wape_pct": 9.142932751215529,
+        "forecast_wape_pct": 8.821032335563647
+      },
+      "route": {
+        "observations": 150,
+        "actual": 288140192.0,
+        "base_wape_pct": 28.519999440712116,
+        "forecast_wape_pct": 26.938849931725628
+      },
+      "country": {
+        "observations": 472,
+        "actual": 4325009343.0,
+        "base_wape_pct": 15.470221741581243,
+        "forecast_wape_pct": 13.589882491898448
+      },
+      "subregion": {
+        "observations": 66,
+        "actual": 4325009343.0,
+        "base_wape_pct": 13.160945526717002,
+        "forecast_wape_pct": 12.170609722692301
+      },
+      "world": {
+        "observations": 3,
+        "actual": 13647000000.0,
+        "base_wape_pct": 5.455174378691288,
+        "forecast_wape_pct": 5.865602833348721
+      }
+    }
+  }
+}
