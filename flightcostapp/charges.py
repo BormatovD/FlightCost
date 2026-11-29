@@ -41,6 +41,7 @@ BASE_RU = {
     "per_tonne_hour_above": "за тонну массы за час стоянки сверх порога",
     "per_day":           "за сутки стоянки",
     "per_day_above":     "за сутки стоянки сверх порога",
+    "per_tonne_day_above": "за тонну за начатые сутки сверх порога",
     "per_pax_per_movement": "за пассажира при посадке и при взлёте",
     "per_service_unit":  "за единицу обслуживания",
 }
@@ -179,6 +180,10 @@ def _per_quantity(c, r):
     return units * c["n"]
 
 
+def _parking_days_above(c, r):
+    return math.ceil(max(0.0, c["park_h"] - r.threshold) / 24.0)
+
+
 BASES = {
     "per_turnaround":    lambda c, r: 1.0,
     "per_gate_turn":     lambda c, r: c["n"] / 2.0,
@@ -215,8 +220,8 @@ BASES = {
     "per_pax_per_movement": lambda c, r: c["pax"] * c["n"],
     # Нарита: стоянка «за каждые 24 часа сверх первых шести, неполные —
     # как полные». Сутки считаются от порога, а не от посадки.
-    "per_day_above":     lambda c, r: max(0, math.ceil(
-                             max(0.0, c["park_h"] - r.threshold) / 24.0)),
+    "per_day_above":     _parking_days_above,
+    "per_tonne_day_above": lambda c, r: c["mtow_t"] * _parking_days_above(c, r),
     # Индия (ордера AERA): стоянка «в рупиях за тонну МВМ за час», первые
     # два часа бесплатно, начатый час — как полный. Обходилось бы
     # разложением «ставка × масса» в само число ставки, но тогда правило
@@ -230,7 +235,7 @@ BASES = {
 # раз в час, а «5% от посадочного» с базой per_movement — доля один раз,
 # как заведено в Барселоне и Дохе до появления этого списка.
 TIME_BASES = {"per_hour", "per_15min", "per_hour_above", "per_day", "per_day_above",
-              "per_tonne_hour_above"}
+              "per_tonne_hour_above", "per_tonne_day_above"}
 # `nearest_tonne` — Бангалор: «based on the nearest MT». Не `round()`:
 # банковское округление даёт 78,5 → 78, а документ имеет в виду
 # арифметическое.

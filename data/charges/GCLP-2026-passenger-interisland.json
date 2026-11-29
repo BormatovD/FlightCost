@@ -1,0 +1,89 @@
+{
+  "icao": "GCLP",
+  "valid_from": "2026-08-01",
+  "source": "Aena SME S.A., Guía de Tarifas 2026, edición agosto 2026. Gran Canaria: строка «Alicante-Elche, Gran Canaria, Tenerife Sur, Málaga-Costa del Sol y Palma de Mallorca»",
+  "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf",
+  "publisher": "Aena SME S.A., надзор — CNMC (DORA)",
+  "checked_at": "2026-11-29",
+  "partial": true,
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -3.21,
+      "currency": "EUR",
+      "when": {
+        "flight": "domestic",
+        "pax_type": "local",
+        "other": "GCTS",
+        "carrier_type": "passenger"
+      },
+      "source_note": "Отклонение от действующей материковой ставки для GCLP–GCTS. Подтверждённый коммерческий пассажирский рейс, итог 1.76 EUR за облагаемого. Для трансфера применяется 40% к PSC и безопасности при условиях §2.2.",
+      "source": "Aena, Guía de Tarifas, agosto 2026, §§2.2–2.2.3, pp. 18–19",
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=19"
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.926,
+      "currency": "EUR",
+      "when": {
+        "flight": "domestic",
+        "pax_type": "transfer",
+        "other": "GCTS",
+        "carrier_type": "passenger"
+      },
+      "source_note": "Отклонение от действующей материковой ставки для GCLP–GCTS. Подтверждённый коммерческий пассажирский рейс, итог 1.056 EUR за облагаемого. Для трансфера применяется 40% к PSC и безопасности при условиях §2.2.",
+      "source": "Aena, Guía de Tarifas, agosto 2026, §§2.2–2.2.3, pp. 18–19",
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=19"
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -2.79,
+      "currency": "EUR",
+      "when": {
+        "flight": "domestic",
+        "pax_type": "local",
+        "other": "GCTS",
+        "carrier_type": "passenger"
+      },
+      "source_note": "Отклонение от действующей материковой ставки для GCLP–GCTS. Подтверждённый коммерческий пассажирский рейс, итог 0.60 EUR за облагаемого. Для трансфера применяется 40% к PSC и безопасности при условиях §2.2.",
+      "source": "Aena, Guía de Tarifas, agosto 2026, §§2.2–2.2.3, pp. 18–19",
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=19"
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -1.674,
+      "currency": "EUR",
+      "when": {
+        "flight": "domestic",
+        "pax_type": "transfer",
+        "other": "GCTS",
+        "carrier_type": "passenger"
+      },
+      "source_note": "Отклонение от действующей материковой ставки для GCLP–GCTS. Подтверждённый коммерческий пассажирский рейс, итог 0.36 EUR за облагаемого. Для трансфера применяется 40% к PSC и безопасности при условиях §2.2.",
+      "source": "Aena, Guía de Tarifas, agosto 2026, §§2.2–2.2.3, pp. 18–19",
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=19"
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "rate": -0.48,
+      "currency": "EUR",
+      "when": {
+        "flight": "domestic",
+        "pax_type": [
+          "local",
+          "transfer"
+        ],
+        "other": "GCTS",
+        "carrier_type": "passenger"
+      },
+      "source_note": "Отклонение от действующей материковой ставки для GCLP–GCTS. Подтверждённый коммерческий пассажирский рейс, итог 0.26 EUR за облагаемого. Для трансфера применяется 40% к PSC и безопасности при условиях §2.2.",
+      "source": "Aena, Guía de Tarifas, agosto 2026, §§2.2–2.2.3, pp. 18–19",
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=19"
+    }
+  ]
+}

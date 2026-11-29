@@ -42,3 +42,68 @@ KLAS:
   beneficiary: Clark County Department of Aviation
   forecast_destination_country: US
   legacy_airport_charge: pfc
+KATL:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2001-04-01
+  collection_expiry: 2040-12-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=5
+  collection_source: https://www.atl.com/wp-content/uploads/2026/08/GAAtlanta02a-FIN-2026-OS.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City of Atlanta Department of Aviation
+  forecast_destination_country: US
+KMDW:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2007-01-01
+  collection_expiry: 2056-05-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=7
+  collection_source: https://www.faa.gov/airports/great_lakes/pfc
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City of Chicago Department of Aviation
+  forecast_destination_country: US
+KSEA:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2001-10-01
+  collection_expiry: 2043-01-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=19
+  collection_source: https://www.faa.gov/airports/northwest_mountain/pfc
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: Port of Seattle
+  forecast_destination_country: US
+KSFO:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2001-10-01
+  collection_expiry: 2030-12-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=3
+  collection_source: https://www.flysfo.com/sites/default/files/2026-06/Series%202026CDE%20OS.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: San Francisco Airport Commission
+  forecast_destination_country: US
+KJFK:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2006-04-01
+  collection_expiry: 2030-07-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=14
+  collection_source: https://www.panynj.gov/content/dam/airports/pdfs/2026/Schedule%20of%20Charges-JFK2026.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: Port Authority of New York and New Jersey
+  forecast_destination_country: US

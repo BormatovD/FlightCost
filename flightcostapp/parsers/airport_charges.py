@@ -104,7 +104,7 @@ def _split(blob: bytes) -> list[dict]:
 
 
 # Поля записи, а не правила: в Rule они не идут.
-RECORD_FIELDS = ("variant", "certainty", "valid_from", "error_cost", "confirm_by",
+RECORD_FIELDS = ("variant", "certainty", "valid_from", "valid_to", "error_cost", "confirm_by",
                  "source", "source_url")
 
 
@@ -229,6 +229,14 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
         err = raw.pop("error_cost", d.get("error_cost"))
         conf_by = raw.pop("confirm_by", d.get("confirm_by"))
         vfrom = raw.pop("valid_from", d["valid_from"])
+        vto = raw.pop("valid_to", None)
+        if vto is not None:
+            try:
+                first_day, end_day = date.fromisoformat(vfrom), date.fromisoformat(vto)
+            except (TypeError, ValueError):
+                raise ValueError("valid_to требует дат valid_from и valid_to в формате ГГГГ-ММ-ДД") from None
+            if vfrom != first_day.isoformat() or vto != end_day.isoformat() or end_day <= first_day:
+                raise ValueError("valid_to должен быть датой после valid_from")
         if certainty not in CERTAINTY:
             raise ValueError(
                 f"достоверность вне словаря: {certainty!r}. "
@@ -251,7 +259,7 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"{r.base}: одна затрёт другую. Если ставки разные — не хватает "
                 f"условия или различителя `variant`, если одинаковые — строка лишняя")
         keys.add(key)
-        base = dict(domain="airport_charge", valid_from=vfrom,
+        base = dict(domain="airport_charge", valid_from=vfrom, valid_to=vto,
                     source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
                     extracted_by=ctx.get("extracted_by", "parser:airport_charges@2"),
                     certainty=certainty, node=d.get("map_node") or ctx.get("node"),
