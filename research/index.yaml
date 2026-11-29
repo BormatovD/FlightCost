@@ -7,7 +7,6 @@ items:
   - slug: fra-bcn-a320
     date: '2026-11-29'
     report: fra-bcn-a320/report.html
-    draft: true
     calc: in_calc
     calc_note:
       ru: Пример рассчитан действующей моделью FlightCost.
