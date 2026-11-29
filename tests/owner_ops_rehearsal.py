@@ -438,13 +438,14 @@ def seed_agent_metrics(release_id):
     command(*python, "flightcostapp.agent_run", "charges", "--only", "EDDF")
 
 
-def snapshot(release_id):
+def snapshot(release_id, *, expected_outcome="queue_empty"):
     oneshot(SNAPSHOT, release_id)
     status = json.loads(request("/api/status", owner=OWNER))
     budget, agent = status["budget"], status["agent"]
     assert (budget["spent"], budget["reserved"], budget["available"], budget["limit"]) == (20, 0, 60, 80)
     assert budget["reconciliation"]["platform_usd"] == 18
-    assert agent["outcome"]["reason"] == "queue_empty" and agent["timer_state"] == "scheduled"
+    assert (agent["outcome"] or {}).get("reason") == expected_outcome, agent
+    assert agent["timer_state"] == "scheduled"
     assert agent["next"] == "2050-01-01T07:40:00+00:00"
     tickets = status["tickets"]
     assert tickets["total"] == 4 and tickets["unsupported"] == 1
@@ -531,7 +532,7 @@ def run(work, *, legacy):
         assert len(added) == 1
         target, payload = added[0]
         assert target == ORDINARY and json.loads(payload)["items"][0]["price_usd"] == 222
-        assert snapshot(second)["deferred"] == [DEFERRED]
+        assert snapshot(second, expected_outcome=None)["deferred"] == [DEFERRED]
         expected_files = outbox_files()
         expected_rows = staging_state()
         expected_queue = ticket_state()
@@ -550,7 +551,7 @@ def run(work, *, legacy):
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(INGEST, first)
-        tickets = snapshot(first)
+        tickets = snapshot(first, expected_outcome=None)
         assert tickets["prioritized"] == [PRIORITY] and tickets["deferred"] == [DEFERRED]
         assert ticket_state() == expected_queue and staging_state() == expected_rows
         assert outbox_files() == expected_files and OVERRIDES.read_bytes() == expected_overrides

@@ -22,6 +22,10 @@ def telegram(request, timeout):
     elif method == "getUpdates":
         sleep(0.2)
         result = []
+    elif method == "sendMessage":
+        params = parse_qs(request.data.decode())
+        assert params["chat_id"] == ["123456"]
+        result = {"message_id": 1}
     else:
         raise AssertionError(f"unexpected Telegram fixture request: {method}")
     return BytesIO(json.dumps({"ok": True, "result": result}).encode())
