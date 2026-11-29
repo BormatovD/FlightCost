@@ -13,11 +13,12 @@ import subprocess
 import sys
 from collections import defaultdict
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from itertools import islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import monotonic
+from urllib.parse import urlsplit
 
 from .agent_budget import Budget
 from .ticket_controls import TICKET_CONTROL, select_tickets, ticket_controls
@@ -310,6 +311,88 @@ def _readonly(path, seconds):
         connection.close()
 
 
+def _charge_review(master, now):
+    """Preview exported draft rules against the dated tariff layer without writes."""
+    from .charges import BASE_RU
+    from .parsers.airport_charges import parse
+
+    directory = master.parent / "export" / "drafts"
+    candidates = []
+    for name in _entries(directory, 4096):
+        match = re.fullmatch(r"charges-([A-Z0-9]{4})-.+\.json", name)
+        if not match:
+            continue
+        path = directory / name
+        try:
+            info = path.lstat()
+        except OSError:
+            continue
+        if stat.S_ISREG(info.st_mode):
+            candidates.append((info.st_mtime, path, match[1]))
+    result, seen = [], set()
+    today = now.date().isoformat()
+    try:
+        with _readonly(master, 2) as db:
+            for _, path, code in sorted(candidates, reverse=True):
+                if len(result) >= 12:
+                    break
+                if code in seen:
+                    continue
+                seen.add(code)
+                document, _ = _document(path, 1536 * 1024)
+                row = {"icao": code, "file": path.name}
+                result.append(row)
+                metadata = {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}
+                try:
+                    if document.get("icao") != code:
+                        raise ValueError("wrong airport")
+                    facts = parse(json.dumps(document, ensure_ascii=False).encode(), metadata)
+                    rates = [f for f in facts if (f.value_text or f.unit == "minimum")
+                             and f.key.startswith(code + "/") and "/_" not in f.key]
+                    starts = [date.fromisoformat(f.valid_from).isoformat() for f in rates]
+                    if not starts:
+                        raise ValueError("no rates")
+                    day = max(today, min(starts))
+                    until = document.get("valid_to")
+                    if until and date.fromisoformat(until).isoformat() <= day:
+                        row.update(status="expired", date=day)
+                        continue
+                    current = {f.key: (f.value, f.currency, f.unit) for f in rates if f.valid_from <= day
+                               and (f.valid_to is None or day < f.valid_to)}
+                    link = urlsplit(document.get("source_url", ""))
+                    source = link.geturl() if (link.scheme in ("http", "https")
+                                              and link.hostname and not link.username) else None
+                except (TypeError, ValueError, RecursionError):
+                    row["status"] = "needs_review"
+                    continue
+                before = {}
+                for key, value, currency, unit in db.execute("""
+                    SELECT key, value, currency, unit FROM facts
+                    WHERE domain='airport_charge' AND key >= ? AND key < ?
+                      AND instr(key,'/_')=0 AND (value_text <> '' OR unit='minimum')
+                      AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to)
+                    ORDER BY key, valid_from DESC, created_at DESC
+                """, (code + "/", code + "0", day, day)):
+                    before.setdefault(key, (value, currency, unit))
+                added = current.keys() - before.keys()
+                altered = {key for key in current.keys() & before.keys() if current[key] != before[key]}
+                samples = []
+                for key in (sorted(altered) + sorted(added))[:6]:
+                    amount, currency, unit = current[key]
+                    category = key.split("/")[1]
+                    samples.append({"article": CHARGE_LABELS.get(category, category),
+                                    "before": before[key][0] if key in before else None,
+                                    "after": amount, "currency": currency,
+                                    "base": "минимум" if unit == "minimum" else BASE_RU.get(unit, unit)})
+                row.update(status="compared", date=day, source=source,
+                           added=len(added), changed=len(altered), omitted=len(before.keys() - current.keys()),
+                           published=len(before), unpriced=sum("/_unpriced/" in f.key for f in facts),
+                           samples=samples)
+    except (OSError, sqlite3.Error):
+        return []
+    return result
+
+
 def _updates(path, now):
     since = now - timedelta(days=30)
     since_db = since.strftime("%Y-%m-%dT%H:%M:%S")
@@ -497,6 +580,7 @@ def build_snapshot(*, home=AGENT_HOME, charges_dir=ROOT / "data" / "charges", ma
     budget, agent = _agent(home, now)
     tickets = _tickets(ticket_queue, fare_db)
     return {"as_of": _iso(now), "budget": budget, "agent": agent, "airports": _airports(home, charges_dir, master),
+            "charge_review": _charge_review(master, now),
             "updates": _updates(master, now), "tickets": tickets, "work": _work(master, agent, tickets, now)}
 
 

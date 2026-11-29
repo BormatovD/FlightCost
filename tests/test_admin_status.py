@@ -7,10 +7,58 @@ from pathlib import Path
 from unittest.mock import patch
 
 from flightcostapp import agent_run
-from flightcostapp.admin_status import _agent, _airport_queue, _charges_outcome, _charges_timer, _work
+from flightcostapp.admin_status import (
+    _agent, _airport_queue, _charge_review, _charges_outcome, _charges_timer, _work,
+)
+from flightcostapp.parsers.airport_charges import parse
+from flightcostapp.store import Store
 
 
 class AdminSnapshot(unittest.TestCase):
+    def test_charge_review_compares_future_rates_and_leaves_inputs_untouched(self):
+        now = datetime(2026, 11, 29, 17, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            master = folder / "master.db"
+            export = folder / "export" / "drafts"
+            export.mkdir(parents=True)
+            source = "https://example.com/tariffs"
+            published = {"icao": "EDDF", "source_url": source, "valid_from": "2026-01-01",
+                         "rules": [
+                             {"code": "landing", "base": "per_movement", "rate": 25},
+                             {"code": "prm", "base": "per_departing_pax", "rate": 0.8},
+                             {"code": "parking", "base": "per_tonne_mtow", "rate": 1, "minimum": 30},
+                         ]}
+            store = Store(master)
+            try:
+                store.commit_facts(parse(json.dumps(published).encode(),
+                                         {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}))
+            finally:
+                store.db.close()
+            candidate = {**published, "valid_from": "2027-01-01", "rules": [
+                {**published["rules"][1], "rate": 0.89},
+                {**published["rules"][2], "minimum": 32},
+                {"code": "security", "base": "per_departing_pax", "rate": 2.5},
+            ]}
+            draft = export / "charges-EDDF-2027.json"
+            draft.write_text(json.dumps(candidate))
+            archived = export / "accepted-charges-OMDB-2026.json"
+            archived.write_text("{}")
+            invalid = export / "charges-KLAS-2026.json"
+            invalid.write_text("{}")
+            before = {file: file.read_bytes() for file in (master, draft, archived, invalid)}
+            previews = {row["icao"]: row for row in _charge_review(master, now)}
+            self.assertEqual(set(previews), {"EDDF", "KLAS"})
+            self.assertEqual(previews["KLAS"]["status"], "needs_review")
+            row = previews["EDDF"]
+            self.assertEqual((row["status"], row["date"], row["source"]),
+                             ("compared", "2027-01-01", source))
+            self.assertEqual((row["published"], row["added"], row["changed"], row["omitted"]),
+                             (4, 1, 2, 1))
+            self.assertEqual([(rate["before"], rate["after"]) for rate in row["samples"]],
+                             [(30, 32), (0.8, 0.89), (None, 2.5)])
+            self.assertEqual({file: file.read_bytes() for file in before}, before)
+
     def test_charges_timer_only_reports_a_future_systemd_attempt(self):
         now = datetime(2026, 11, 28, 10, tzinfo=timezone.utc)
         future = "Mon 2026-11-30 07:40:00 UTC"
