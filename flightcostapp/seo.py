@@ -123,9 +123,13 @@ T = {
         "col_type": "Тип", "col_seats": "Кресел, макс.", "col_mtow": "MTOW, т", "col_status": "",
         "card_only": "только карточка",
         "type_title": "{name} ({icao}) — характеристики, лизинг и стоимость эксплуатации | FlightCost",
-        "a21n_title": "{name} ({icao}) — цена, лизинг и характеристики | FlightCost",
-        "a21n_desc": ("Рыночная оценка {name}, месячный лизинг и затраты на ТОиР по Form 41. "
-                      "Максимальная взлётная масса, запас топлива и расчёт стоимости рейса."),
+        "cost_type_title": "{name} ({icao}) — цена, лизинг и характеристики | FlightCost",
+        "cost_type_desc": ("Рыночная оценка {name}, месячный лизинг, затраты на ТОиР по Form 41, "
+                           "максимальная взлётная масса, запас топлива и расчёт стоимости рейса."),
+        "dated_lease_title": "{name} ({icao}) — ставка лизинга и характеристики | FlightCost",
+        "dated_lease_desc": "Опубликованная оценка ежемесячного лизинга {name} с источником и датой.{rates}",
+        "cost_compare": "Сравнить цены и ставки лизинга самолётов",
+        "mro_compare": "Сравнить стоимость ТОиР за блок-час",
         "cost_h": "Сколько стоит {name}",
         "cost_value": "Рыночная оценка",
         "cost_deal": "Цена сделки",
@@ -320,9 +324,13 @@ T = {
         "col_type": "Type", "col_seats": "Seats, max", "col_mtow": "MTOW, t", "col_status": "",
         "card_only": "card only",
         "type_title": "{name} ({icao}) — specs, lease rate and operating cost | FlightCost",
-        "a21n_title": "{name} ({icao}) — price, lease rates and specs | FlightCost",
-        "a21n_desc": ("See published {name} price appraisals, monthly lease estimates and Form 41 maintenance costs. "
-                      "Check MTOW and fuel capacity or calculate the cost of a flight."),
+        "cost_type_title": "{name} ({icao}) — price, lease rates and specs | FlightCost",
+        "cost_type_desc": ("Published {name} appraisals, monthly lease estimates and Form 41 maintenance costs. "
+                           "Check MTOW and fuel capacity or calculate the cost of a flight."),
+        "dated_lease_title": "{name} ({icao}) — lease rate and specs | FlightCost",
+        "dated_lease_desc": "See the published monthly lease estimate for the {name}, with its source and date.{rates}",
+        "cost_compare": "Compare aircraft prices and lease rates",
+        "mro_compare": "Compare aircraft maintenance costs per block hour",
         "cost_h": "How much does the {name} cost?",
         "cost_value": "Appraised market value",
         "cost_deal": "Transaction price",
@@ -518,9 +526,13 @@ T = {
         "col_type": "Typ", "col_seats": "Sitze, max.", "col_mtow": "MTOW, t", "col_status": "",
         "card_only": "nur Karte",
         "type_title": "{name} ({icao}) — technische Daten, Leasingrate und Betriebskosten | FlightCost",
-        "a21n_title": "{name} ({icao}) — Preis, Leasing und technische Daten | FlightCost",
-        "a21n_desc": ("Marktwert, monatliche Leasingrate und Wartungskosten des {name} mit Quellen. "
-                      "Dazu Höchstabflugmasse, Tankkapazität und Flugkostenrechner."),
+        "cost_type_title": "{name} ({icao}) — Preis, Leasing und technische Daten | FlightCost",
+        "cost_type_desc": ("Marktwert, monatliche Leasingrate und Form-41-Wartungskosten für den {name}. "
+                           "Dazu Höchstabflugmasse, Tankkapazität und Flugkostenrechner."),
+        "dated_lease_title": "{name} ({icao}) — Leasingrate und technische Daten | FlightCost",
+        "dated_lease_desc": "Veröffentlichte Schätzung der Monatsrate für den {name} mit Quelle und Datum.{rates}",
+        "cost_compare": "Flugzeugpreise und Leasingraten vergleichen",
+        "mro_compare": "Flugzeugwartungskosten je Blockstunde vergleichen",
         "cost_h": "Was kostet ein {name}?",
         "cost_value": "Geschätzter Marktwert",
         "cost_deal": "Kaufpreis aus einer Transaktion",
@@ -1519,7 +1531,11 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     lead = (t["type_lead"].format(name=name, icao=icao, facts=facts_suffix) if entry.get("usable")
             else f"{name} ({icao}){facts_suffix}.")
     cost_summary, published_costs = aircraft_cost_summary(lang, name, icao, defaults)
-    intro = f'<div class="type-cost-intro"><p class="lead">{esc(lead)}</p>{cost_summary}</div>'
+    cost_links = ""
+    if icao in {"A20N", "A21N", "AT76"}:
+        cost_links = (f'<p class="dim"><a href="/{lang}/research/aircraft-prices-2026-11">{esc(t["cost_compare"])}</a> · '
+                      f'<a href="/{lang}/research/toir">{esc(t["mro_compare"])}</a></p>')
+    intro = f'<div class="type-cost-intro"><p class="lead">{esc(lead)}</p>{cost_summary}{cost_links}</div>'
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › <a href="/{lang}/types">'
             f'{esc(t["nav_types"])}</a> › {esc(icao)}</div>',
             f"<h1>{esc(t['type_h1'].format(name=name, icao=icao))}</h1>", intro]
@@ -1608,9 +1624,12 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     else:
         desc = t["type_reference_desc"].format(name=name, icao=icao) + rates
     title = t["type_title"]
-    if icao == "A21N" and len(published_costs) == 3 and published_costs["price"].label == t["cost_value"]:
-        title = t["a21n_title"]
-        desc = t["a21n_desc"].format(name=name)
+    if icao in {"A20N", "A21N"} and len(published_costs) == 3 and published_costs["price"].label == t["cost_value"]:
+        title = t["cost_type_title"]
+        desc = t["cost_type_desc"].format(name=name)
+    elif icao == "AT76" and "lease" in published_costs:
+        title = t["dated_lease_title"]
+        desc = t["dated_lease_desc"].format(name=name, rates=rates)
     h = head(lang, title.format(name=name, icao=icao), desc[:300], site() + type_url(lang, icao),
              alternates(f"/type/{quote(icao)}"),
              [crumbs_ld([("FlightCost", f"{site()}/{lang}/"), (t["nav_types"], f"{site()}/{lang}/types"),

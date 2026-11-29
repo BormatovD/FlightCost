@@ -19,8 +19,8 @@ LANGS = {"ru": "report.html", "en": "report.en.html", "de": "report.de.html"}
 
 COPY = {
     "ru": {
-        "title": "Сколько стоит самолёт: цена, лизинг и стоимость рейса | FlightCost",
-        "description": "Сколько стоит самолёт и его лизинг: оценки Airbus A320neo, A321neo, исторические графики, пример стоимости одного рейса и расчёт ставки по источникам.",
+        "title": "Ставки лизинга самолётов, рыночные цены и стоимость рейса | FlightCost",
+        "description": "Сравните ставки лизинга Airbus A320neo и A321neo, исторические ряды цен Airbus и Boeing и расчёт лизинговой части себестоимости рейса.",
         "heading": "Сколько стоит самолёт — краткий ответ",
         "subtitle": "Ориентиры I квартала 2026 года, не цены конкретных сделок. Валюты и периоды не смешиваются.",
         "appraisal": "A320neo, рыночная оценка нового ВС",
@@ -33,7 +33,7 @@ COPY = {
         "units_flight": "2 508–2 692 EUR",
         "context": "Пример: Франкфурт — Барселона, 2,12 ч, 300 ч налёта в месяц. Это только владение, а не полная себестоимость рейса.",
         "source": "Опубликованные оценки IBA, I квартал 2026",
-        "to_types": "Характеристики A320neo и A321neo",
+        "atr_lease": "ATR 72-600 · историческая оценка лизинга",
         "to_calc": "Посчитать стоимость своего рейса в калькуляторе",
         "about": "Как цена самолёта связана со стоимостью перелёта",
         "about_text": "Цена покупки не списывается целиком на один рейс. В сценарии аренды стоимость владения на рейс = месячный лизинг ÷ налёт борта в месяц × блок-время рейса. Топливо, сборы, экипаж и ТОиР считаются отдельно; билет пассажиру не равен себестоимости рейса.",
@@ -47,8 +47,8 @@ COPY = {
         "date": "11 ноября 2026",
     },
     "en": {
-        "title": "Aircraft cost: price, leasing and cost per flight | FlightCost",
-        "description": "How much an aircraft costs: A320neo and A321neo market appraisals, historical lease charts and a sourced example of leasing cost per flight.",
+        "title": "Aircraft lease rates, market values and flight costs | FlightCost",
+        "description": "Compare Airbus A320neo and A321neo lease rates and historical Airbus and Boeing market values. See how to allocate a monthly lease rate to one flight.",
         "heading": "How much does an aircraft cost? The short answer",
         "subtitle": "Q1 2026 appraisals, not disclosed transaction prices. Periods and currencies remain explicit.",
         "appraisal": "New A320neo, appraised market value",
@@ -61,7 +61,7 @@ COPY = {
         "units_flight": "EUR 2,508–2,692",
         "context": "Illustration: Frankfurt–Barcelona, 2.12 block hours, 300 monthly flight hours. Ownership component only, not total flight cost.",
         "source": "IBA published appraisals, Q1 2026",
-        "to_types": "A320neo and A321neo aircraft details",
+        "atr_lease": "ATR 72-600 · historical lease estimate",
         "to_calc": "Calculate the total cost of a flight",
         "about": "From aircraft price to the cost of a flight",
         "about_text": "The purchase price is not charged in full to a flight. Under a leasing scenario, ownership per flight = monthly rent ÷ monthly aircraft utilisation × flight block hours. Fuel, airport fees, crew and maintenance are separate; a passenger fare is not the same as flight cost.",
@@ -75,8 +75,8 @@ COPY = {
         "date": "11 November 2026",
     },
     "de": {
-        "title": "Was kostet ein Flugzeug? Kaufpreis, Leasing und Flugkosten | FlightCost",
-        "description": "Flugzeugpreise und Leasingraten: Marktwert A320neo, A321neo, historische Kurven und ein nachvollziehbares Beispiel für Leasingkosten je Flug.",
+        "title": "Leasingraten für Flugzeuge, Marktwerte und Flugkosten | FlightCost",
+        "description": "Leasingraten für Airbus A320neo und A321neo, historische Marktwerte von Airbus und Boeing und eine Beispielrechnung für den Leasinganteil je Flug.",
         "heading": "Was kostet ein Flugzeug? Die kurze Antwort",
         "subtitle": "Schätzungen des ersten Quartals 2026, keine veröffentlichten Einzeltransaktionspreise. Währungen und Zeiträume sind ausgewiesen.",
         "appraisal": "Neuer A320neo, geschätzter Marktwert",
@@ -89,7 +89,7 @@ COPY = {
         "units_flight": "2.508–2.692 EUR",
         "context": "Beispiel Frankfurt–Barcelona: 2,12 Blockstunden, 300 Flugstunden pro Monat. Nur Besitzkosten, nicht die gesamten Flugkosten.",
         "source": "Veröffentlichte IBA-Schätzungen, Q1 2026",
-        "to_types": "Details zu A320neo und A321neo",
+        "atr_lease": "ATR 72-600 · historische Leasingschätzung",
         "to_calc": "Gesamte Flugkosten berechnen",
         "about": "Vom Flugzeugpreis zu den Kosten eines Flugs",
         "about_text": "Der Kaufpreis wird nicht vollständig einem Flug zugerechnet. Bei Leasing gilt: Besitzkosten je Flug = Monatsrate ÷ monatliche Flugstunden × Blockzeit. Kraftstoff, Gebühren, Besatzung und Wartung werden getrennt berechnet; Flugpreis und Flugkosten sind nicht dasselbe.",
@@ -143,6 +143,7 @@ def quick_answer(lang: str) -> str:
         f'<p class="note"><a href="{escape(IBA_SOURCE,quote=True)}">{escape(t["source"])}</a></p>'
         f'<div class="seo-links"><a href="{link(lang,"/type/A20N")}">A320neo</a>'
         f'<a href="{link(lang,"/type/A21N")}">A321neo</a>'
+        f'<a href="{link(lang,"/type/AT76")}">{escape(t["atr_lease"])}</a>'
         f'<a href="{link(lang,"/calc")}">{escape(t["to_calc"])}</a></div>'
         '</section>'
     )

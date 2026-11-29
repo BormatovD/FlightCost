@@ -35,6 +35,7 @@ class PriceSeoTest(unittest.TestCase):
                 self.assertIn(f'href="https://flightcost.app/{lang}/calc"', html)
                 self.assertIn(f'href="https://flightcost.app/{lang}/type/A20N"', html)
                 self.assertIn(f'href="https://flightcost.app/{lang}/type/A21N"', html)
+                self.assertIn(f'href="https://flightcost.app/{lang}/type/AT76"', html)
                 self.assertIn(seo.IBA_SOURCE, html)
                 self.assertEqual(seo.apply_to_html(html, lang), html)  # idempotence
                 self.assertLess(html.find('id="fca-seo-answer"'), html.find('class="verdict"'))
