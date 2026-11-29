@@ -48,6 +48,12 @@ class Deploy(unittest.TestCase):
             for m in re.finditer(r"/srv/fca/app/deploy/([\w.-]+)", unit.read_text(encoding="utf-8")):
                 self.assertTrue((DEPLOY / m.group(1)).exists(), f"{unit.name}: нет {m.group(1)}")
 
+    def test_owner_ops_reloads_systemd_without_unit_names(self):
+        with patch.object(agent_entrypoint.release, "call") as call:
+            agent_entrypoint.release.systemctl("stop")
+            agent_entrypoint.release.systemctl("daemon-reload")
+        call.assert_called_once_with("systemctl", "daemon-reload")
+
     def test_swap_root_never_touches_paths_itself(self):
         """Root в swap.sh работает с файлами только через runuser (as_bot/as_dep):
         каталоги out/ и site/data пишут процессы, смотрящие в интернет, и

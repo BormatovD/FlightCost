@@ -96,6 +96,15 @@ def arm(tree, version, expected_current=None, *, sync_agent=False):
         try:
             release.write_config(files, 0o644)
             release.systemctl('daemon-reload')
+            service = f'{UNIT}.service'
+            expected = next(line.removeprefix('ExecStart=') for line in
+                            files[release.UNITS / service].decode().splitlines()
+                            if line.startswith('ExecStart='))
+            loaded = subprocess.check_output(
+                ['systemctl', 'show', '--value', '-p', 'ExecStart', service], text=True,
+            )
+            if re.findall(r'argv\[\]=(.*?)\s+;', loaded) != [expected]:
+                raise ValueError('systemd did not load the prepared publication command')
             release.systemctl('start', f'{UNIT}.path')
         except (OSError, ValueError, subprocess.CalledProcessError):
             for path in files:
