@@ -1,0 +1,24 @@
+{
+  "icao": "LPFR",
+  "valid_from": "2026-11-25",
+  "source": "Portaria 530/2026/1 от 24.11.2026, Diário da República №228, статьи 2–3; сообщение ANA",
+  "source_url": "https://diariodarepublica.pt/dr/detalhe/portaria/530-2026-1197651190",
+  "checked_at": "2026-11-29",
+  "publisher": "Presidência do Conselho de Ministros, Finanças e Administração Interna / ANA",
+  "icao_note": "Точечная замена действующей ставки оператора по тому же ключу.",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": 1.99,
+      "currency": "EUR",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "Статья 2 Portaria заменяет §3 Portaria 77-B/2014: 1,99 EUR с посадившегося на борт пассажира, независимо от направления. Это компонент оператора по ст. 49(b), государственный компонент ст. 49(a) начисляется отдельно. Статья 3 — с 25.11.2026."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "icao": "DAAG",
+  "valid_from": "2016-01-01",
+  "publisher": "Gouvernement de la République Algérienne",
+  "source": "Décret exécutif n°16-49, JO n°06, pp.30–31, art.2–3",
+  "source_url": "https://www.joradp.dz/FTP/jo-francais/2016/F2016006.pdf",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": 500,
+      "currency": "DZD",
+      "events": "takeoff",
+      "when": {
+        "flight": "domestic"
+      },
+      "certainty": "exact",
+      "source": "Décret exécutif 16-49, Journal officiel no. 06 pp.30–31 art. 2–3",
+      "source_url": "https://www.joradp.dz/FTP/jo-francais/2016/F2016006.pdf",
+      "source_note": "Ст. 2, новая редакция ст. 8, использование пассажирских сооружений. Alger Houari Boumediene, вылетающий пассажир, ставка по аэропорту назначения. Ст. 3 — с 01.01.2016."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": 1300,
+      "currency": "DZD",
+      "events": "takeoff",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ]
+      },
+      "certainty": "exact",
+      "source": "Décret exécutif 16-49, Journal officiel no. 06 pp.30–31 art. 2–3",
+      "source_url": "https://www.joradp.dz/FTP/jo-francais/2016/F2016006.pdf",
+      "source_note": "Ст. 2, новая редакция ст. 8, использование пассажирских сооружений. Alger Houari Boumediene, вылетающий пассажир, ставка по аэропорту назначения. Ст. 3 — с 01.01.2016."
+    }
+  ]
+}

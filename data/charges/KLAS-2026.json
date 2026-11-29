@@ -311,6 +311,150 @@
       "source_note": "§20.10.010(l), стр. 3: За каждый случай стоянки без разрешения, ДОПОЛНИТЕЛЬНО к обычной плате за стоянку. Предварительное согласование — не менее 48 часов. Количество задаётся явно; 0 означает отсутствие нарушений, None требует уточнения.",
       "quantity_key": "unauthorized_parking_uses",
       "quantity_unit": 1
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 200,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier1",
+        "fee_status": "signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          7.999999999999999
+        ]
+      },
+      "source_note": "Таблица FY2027, tier1, signatory, менее 8 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 400,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier1",
+        "fee_status": "signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          8,
+          23.999999999999996
+        ]
+      },
+      "source_note": "Таблица FY2027, tier1, signatory, более 8 ч и менее 24 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 250,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier1",
+        "fee_status": "non_signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          7.999999999999999
+        ]
+      },
+      "source_note": "Таблица FY2027, tier1, non_signatory, менее 8 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 500,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier1",
+        "fee_status": "non_signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          8,
+          23.999999999999996
+        ]
+      },
+      "source_note": "Таблица FY2027, tier1, non_signatory, более 8 ч и менее 24 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 150,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier2",
+        "fee_status": "signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          7.999999999999999
+        ]
+      },
+      "source_note": "Таблица FY2027, tier2, signatory, менее 8 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 250,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier2",
+        "fee_status": "signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          8,
+          23.999999999999996
+        ]
+      },
+      "source_note": "Таблица FY2027, tier2, signatory, более 8 ч и менее 24 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 187.5,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier2",
+        "fee_status": "non_signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          7.999999999999999
+        ]
+      },
+      "source_note": "Таблица FY2027, tier2, non_signatory, менее 8 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 312.5,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "parking_area": "tier2",
+        "fee_status": "non_signatory",
+        "parking_chargeable": true,
+        "park_h": [
+          8,
+          23.999999999999996
+        ]
+      },
+      "source_note": "Таблица FY2027, tier2, non_signatory, более 8 ч и менее 24 ч. Один подтверждённый оплачиваемый эпизод off-gate на присвоенной аэропортом позиции. Время считается для этой позиции. parking_chargeable=true означает, что пользователь уже учёл бесплатное выделение позиций.",
+      "certainty": "exact"
     }
   ],
   "doubts": [
@@ -633,66 +777,6 @@
   "next_edition": "2027-07-01",
   "unpriced": [
     {
-      "code": "parking",
-      "when": {
-        "parking_area": "tier1",
-        "fee_status": "signatory",
-        "parking_chargeable": true,
-        "park_h": [
-          0,
-          240
-        ]
-      },
-      "source": "Clark County Ordinance 5386 / Bill 5-19-26-7, §20.10.010, effective July 1, 2026",
-      "source_url": "https://clark.legistar.com/View.ashx?M=F&ID=15505829&GUID=F6015FE9-59D2-451C-8F74-33C997044AF8",
-      "reason": "§20.10.010(k), стр. 3; FY2027 rate sheet, стр. 1: Tier 1, signatory: <8h 200, >8h и <24h 400, >24h 500 USD; примечание [1] упоминает последующие 24h или их часть. Нельзя надёжно установить, заменяет ли >24h ставка первый интервал или добавляется к нему; формула сверх 24h не выдумана. Точные границы 8h/24h в тексте не включены однозначно; расчётная конвенция (0,8], (8,24] пока НЕ применена. Tier выбирается по подтверждённой парковочной зоне, не по массе/типу ВС. parking_chargeable=True означает, что пользователь уже учёл бесплатные позиции: .4 позиции на арендованный выход с округлением до ближайшего целого и минимум 1 позиция каждому оператору терминала. Назначение Tier 1/2 и текущая доступность подтверждаются аэропортом."
-    },
-    {
-      "code": "parking",
-      "when": {
-        "parking_area": "tier1",
-        "fee_status": "non_signatory",
-        "parking_chargeable": true,
-        "park_h": [
-          0,
-          240
-        ]
-      },
-      "source": "Clark County Ordinance 5386 / Bill 5-19-26-7, §20.10.010, effective July 1, 2026",
-      "source_url": "https://clark.legistar.com/View.ashx?M=F&ID=15505829&GUID=F6015FE9-59D2-451C-8F74-33C997044AF8",
-      "reason": "§20.10.010(k), стр. 3; FY2027 rate sheet, стр. 1: Tier 1, non_signatory: <8h 250, >8h и <24h 500, >24h 625 USD; примечание [1] упоминает последующие 24h или их часть. Нельзя надёжно установить, заменяет ли >24h ставка первый интервал или добавляется к нему; формула сверх 24h не выдумана. Точные границы 8h/24h в тексте не включены однозначно; расчётная конвенция (0,8], (8,24] пока НЕ применена. Tier выбирается по подтверждённой парковочной зоне, не по массе/типу ВС. parking_chargeable=True означает, что пользователь уже учёл бесплатные позиции: .4 позиции на арендованный выход с округлением до ближайшего целого и минимум 1 позиция каждому оператору терминала. Назначение Tier 1/2 и текущая доступность подтверждаются аэропортом."
-    },
-    {
-      "code": "parking",
-      "when": {
-        "parking_area": "tier2",
-        "fee_status": "signatory",
-        "parking_chargeable": true,
-        "park_h": [
-          0,
-          240
-        ]
-      },
-      "source": "Clark County Ordinance 5386 / Bill 5-19-26-7, §20.10.010, effective July 1, 2026",
-      "source_url": "https://clark.legistar.com/View.ashx?M=F&ID=15505829&GUID=F6015FE9-59D2-451C-8F74-33C997044AF8",
-      "reason": "§20.10.010(k), стр. 3; FY2027 rate sheet, стр. 1: Tier 2, signatory: <8h 150, >8h и <24h 250, >24h 300 USD; примечание [1] упоминает последующие 24h или их часть. Нельзя надёжно установить, заменяет ли >24h ставка первый интервал или добавляется к нему; формула сверх 24h не выдумана. Точные границы 8h/24h в тексте не включены однозначно; расчётная конвенция (0,8], (8,24] пока НЕ применена. Tier выбирается по подтверждённой парковочной зоне, не по массе/типу ВС. parking_chargeable=True означает, что пользователь уже учёл бесплатные позиции: .4 позиции на арендованный выход с округлением до ближайшего целого и минимум 1 позиция каждому оператору терминала. Назначение Tier 1/2 и текущая доступность подтверждаются аэропортом."
-    },
-    {
-      "code": "parking",
-      "when": {
-        "parking_area": "tier2",
-        "fee_status": "non_signatory",
-        "parking_chargeable": true,
-        "park_h": [
-          0,
-          240
-        ]
-      },
-      "source": "Clark County Ordinance 5386 / Bill 5-19-26-7, §20.10.010, effective July 1, 2026",
-      "source_url": "https://clark.legistar.com/View.ashx?M=F&ID=15505829&GUID=F6015FE9-59D2-451C-8F74-33C997044AF8",
-      "reason": "§20.10.010(k), стр. 3; FY2027 rate sheet, стр. 1: Tier 2, non_signatory: <8h 187.5, >8h и <24h 312.5, >24h 375 USD; примечание [1] упоминает последующие 24h или их часть. Нельзя надёжно установить, заменяет ли >24h ставка первый интервал или добавляется к нему; формула сверх 24h не выдумана. Точные границы 8h/24h в тексте не включены однозначно; расчётная конвенция (0,8], (8,24] пока НЕ применена. Tier выбирается по подтверждённой парковочной зоне, не по массе/типу ВС. parking_chargeable=True означает, что пользователь уже учёл бесплатные позиции: .4 позиции на арендованный выход с округлением до ближайшего целого и минимум 1 позиция каждому оператору терминала. Назначение Tier 1/2 и текущая доступность подтверждаются аэропортом."
-    },
-    {
       "code": "joint_use",
       "when": {
         "joint_use": true
@@ -700,6 +784,36 @@
       "source": "Clark County Ordinance 5386 / Bill 5-19-26-7, §20.10.010, effective July 1, 2026",
       "source_url": "https://clark.legistar.com/View.ashx?M=F&ID=15505829&GUID=F6015FE9-59D2-451C-8F74-33C997044AF8",
       "reason": "§20.10.010(c), стр. 2: распределение стоимости совместных площадей по формуле §20.10.005(e), не фиксированная ставка за пассажира. Пул = 145.56 USD/ft²/year × совместная площадь; ежемесячное распределение 90% по доле пассажиров, 10% по числу signatory + 1; non-signatory платит 125% доли. Исходный договор §1.01(A)(35), стр. 21 и §6.02(B), стр. 73: https://www.sec.gov/Archives/edgar/data/1362468/000143774912001771/ex10-20.htm. Нужны площадь/месячный пул, общий пассажиропоток, число участников и правила распределения; их нет в контексте одного рейса."
+    },
+    {
+      "code": "parking",
+      "reason": "Опубликованные строгие границы не определяют ровно 8 ч.",
+      "when": {
+        "parking_area": [
+          "tier1",
+          "tier2"
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          7.999999999999999,
+          8
+        ]
+      }
+    },
+    {
+      "code": "parking",
+      "reason": "Отнесение ровно 24 ч и применение первого/последующих блоков ≥24 ч требуют разъяснения по оплачиваемой стоянке. Ведомость, сноска 1.",
+      "when": {
+        "parking_area": [
+          "tier1",
+          "tier2"
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          23.999999999999996,
+          240
+        ]
+      }
     }
   ],
   "tariff_inventory": [
