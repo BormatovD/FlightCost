@@ -8,7 +8,7 @@ import unittest
 
 from flightcostapp import charges
 from flightcostapp.parsers import airport_charges
-from flightcostapp.store import Store
+from flightcostapp.store import Fact, Store
 
 
 class ServiceChargeTests(unittest.TestCase):
@@ -196,6 +196,50 @@ class ServiceChargeTests(unittest.TestCase):
         self.assertEqual(report["partial_codes"], ["terminal"])
         self.assertFalse(report["lost_codes"])
 
+    def test_partial_draft_preserves_old_articles_and_respects_dates(self):
+        from flightcostapp.drafts import DraftStore
+
+        doc = self.document()
+        doc["partial"] = True
+        doc["rules"] = [{"code": "security", "base": "per_departing_pax", "rate": 3,
+                         "valid_from": "2026-07-03"}]
+        doc["unpriced"] = [{"code": "security", "estimate": True, "reason": "Pending rate",
+                            "valid_to": "2026-07-03"}]
+        ctx = {"source_id": "test", "node": "src_airport_tariff"}
+        draft = airport_charges.parse(json.dumps(doc).encode(), ctx)
+        self.assertEqual(ctx.get("parsed_prefixes", []), [])
+        self.assertEqual({f.valid_to for f in draft if f.unit == "unpriced_charge"}, {"2026-07-03"})
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(self.parse(self.document()))
+        preview = DraftStore(store, "KLAX", draft, partial=True)
+        for day, known, estimates in (
+            ("2026-07-02", {"landing": 50}, ["security"]),
+            ("2026-07-03", {"landing": 50, "security": 444}, []),
+        ):
+            with self.subTest(day=day):
+                info, report = {}, {}
+                rules = charges.load_rules(preview, "KLAX", day, report=info)
+                result = charges.evaluate(rules, self.context(), report=report, unpriced=info["unpriced"])
+                self.assertEqual({k: v for k, v in result.items() if not k.startswith("_")}, known)
+                self.assertEqual([r["code"] for r in report["unpriced"] if r.get("estimate")], estimates)
+
+    def test_confirmed_zero_blocks_only_its_estimate(self):
+        entries = [{"code": code, "estimate": True, "reason": "Pending rate"}
+                   for code in ("passenger", "security", "parking")]
+        rule = self.rule(code="passenger", base="per_quantity", events="takeoff",
+                         currency="EUR", quantity_key="pfc_pax", quantity_fallback="pax", rate=15.84)
+        for eligible, expected, estimated in ((None, 148 * 15.84, True), (138, 138 * 15.84, False),
+                                               (0, 0, False)):
+            with self.subTest(eligible=eligible):
+                report = {}
+                lines = charges.evaluate([rule], self.context(pfc_pax=eligible), report=report,
+                                         unpriced=entries, not_applicable=("parking",))
+                self.assertAlmostEqual(lines.get("passenger", 0), expected)
+                self.assertEqual(report["calculated_codes"], ["passenger"])
+                self.assertEqual(report["lost_codes"], ["security"])
+                self.assertEqual(bool(report["pax_from_load"]), estimated)
+
     def test_browse_shows_unpriced_reason_without_zero_price(self):
         from flightcostapp import browse
 
@@ -236,6 +280,77 @@ class ServiceChargeTests(unittest.TestCase):
         self.assertEqual(result["dropped_ctx"], ["body_class", "noise_cat"])
         self.assertEqual(seen, [{"charge_context.KLAX.fee_status": "signatory"}] * 2)
 
+
+
+class RouteChargeTests(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(":memory:")
+        self.addCleanup(self.store.db.close)
+        day = "2024-01-01"
+        self.store.commit_facts([
+            Fact("airport", "MCO", day, value_text="28.429,-81.309|KMCO|US|Orlando"),
+            Fact("airport", "LAS", day, value_text="36.080,-115.152|KLAS|US|Las Vegas"),
+            Fact("airport", "FRA", day, value_text="50.026,8.558|EDDF|DE|Frankfurt"),
+            Fact("airport", "MLA", day, value_text="35.857,14.477|LMML|MT|Malta"),
+            Fact("aircraft", "A320/mtow_t", day, value=78),
+            Fact("aircraft", "A320/seats_typical", day, value=170),
+        ])
+
+    def route(self, start, end, **fields):
+        from flightcostapp.serve import Context
+
+        context = Context(self.store, {"sources": {}})
+        return context.route(dict(origin=start, destination=end, as_of="2026-11-29",
+                                  seats="170", lf="0.85", fare="100", **fields))
+
+    def test_ticket_estimate_and_exact_amount_do_not_change_operating_cost(self):
+        raw = dict(icao="KLAS", source_url="https://example.com/tariff",
+                   valid_from="2026-01-01", rules=[
+                       dict(code="landing", base="per_turnaround", rate=50),
+                       dict(code="pfc", base="per_quantity", rate=4.5, currency="USD",
+                            quantity_key="pfc_pax", quantity_unit=1, events="takeoff"),
+                   ])
+        self.store.commit_facts(airport_charges.parse(json.dumps(raw).encode(),
+                                {"source_id": "test", "node": "src_airport_tariff"}))
+        estimate = self.route("LAS", "MCO")
+        exact = self.route("LAS", "MCO", ticket_fee_pax="148")
+        zero = self.route("LAS", "MCO", **{"set": "charge_context.KLAS.pfc_pax=0"})
+        self.assertEqual(estimate["ticket_fees"]["lines"][0]["amount"], 652.5)
+        self.assertTrue(estimate["ticket_fees"]["estimated"])
+        self.assertEqual(exact["ticket_fees"]["lines"][0]["amount"], 666)
+        self.assertEqual(zero["ticket_fees"]["amount_eur"], 0)
+        self.assertFalse(exact["ticket_fees"]["estimated"])
+        for response in (estimate, exact, zero):
+            self.assertEqual(response["cost"], estimate["cost"])
+            self.assertEqual(response["answer"], estimate["answer"])
+            self.assertEqual(response["charge_lines"], {"KLAS/landing": 50})
+        self.assertIsNone(self.route("LAS", "FRA")["ticket_fees"])
+        self.assertIsNone(self.route("LAS", "MCO", **{
+            "set": "charge_context.KLAS.pax_type=transfer"})["ticket_fees"])
+        self.assertIsNone(self.route("LAS", "MCO", **{
+            "set": "charge_context.KLAS.carrier_type=cargo"})["ticket_fees"])
+        self.assertEqual(self.route("MCO", "LAS")["ticket_fees"]["airport"], "KMCO")
+
+    def test_malta_retains_only_applicable_regional_components(self):
+        from flightcostapp.econ import regional_charge_k
+        from flightcostapp.charge_components import component_estimates
+
+        k, region, _ = regional_charge_k("LMML")
+        expected = component_estimates(region, k * 9.5 * 78, k * 11 * 145)
+        path = Path(__file__).resolve().parents[1] / "data" / "charges" / "LMML-2026.json"
+        self.store.commit_facts(airport_charges.parse(path.read_bytes(),
+                                {"source_id": "test", "node": "src_airport_tariff"}))
+        mixed = self.route("MLA", "FRA")
+        free = self.route("MLA", "FRA", **{"set": "charge_context.LMML.park_h=6"})
+        exact_zero = self.route("MLA", "FRA", **{"set": "charge_context.LMML.pfc_pax=0"})
+        self.assertEqual(mixed["charge_estimates"]["LMML"],
+                         {code: expected[code] for code in ("landing", "parking")})
+        self.assertEqual(free["charge_estimates"]["LMML"], {"landing": expected["landing"]})
+        self.assertEqual(exact_zero["charge_estimates"], mixed["charge_estimates"])
+        self.assertAlmostEqual(mixed["charge_lines"]["LMML/passenger"], 145 * 15.84)
+        self.assertAlmostEqual(mixed["charge_lines"]["LMML/security"], 145 * 3.24)
+        self.assertAlmostEqual(mixed["charge_lines"]["LMML/prm"], 145 * 0.4)
+        self.assertEqual(exact_zero["charge_lines"], {"LMML/prm": 145 * 0.4})
 
 if __name__ == "__main__":
     unittest.main()

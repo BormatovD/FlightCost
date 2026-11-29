@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 
 from .airspace import billing_zones, crossing
+from .charge_components import component_estimates
 from .charges import (CODE_RU, evaluate, load_rules, rule_nodes, parse_context_sets,
                       charge_caveats)
 from .navcharge import FORMULA_RU, charge as nav_charge
@@ -29,6 +30,7 @@ from . import categories as _cat
 from .overrides import Resolver, split_context
 from .fuel import (Airframe, BurnRef, ReserveSpec, airframe_from_openap, fit_burn,
                    required_runway_m, trip_fuel)
+from .passenger_fees import estimate_ticket_fees, legacy_ticket_code
 from .store import Store
 
 R_EARTH_NM = 3440.065
@@ -626,6 +628,9 @@ class Result:
                     for k, v in self.cost.items())
         return risky / self.cost_total
 
+    charge_estimates: dict[str, dict[str, float]] = field(default_factory=dict)
+    ticket_fees: dict | None = None
+
     @property
     def cost_total(self) -> float:
         return sum(self.cost.values())
@@ -982,7 +987,8 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     freshness: list[dict] | None = None,
                     aircraft_age: float | None = None,
                     lease_observation: dict | None = None,
-                    _ctx_scope: bool = True) -> Result:
+                    _ctx_scope: bool = True,
+                    ticket_fee_pax: int | None = None) -> Result:
     as_of = as_of or date.today().isoformat()
     # Один ключ `--set` на входе, два механизма внутри: переопределения
     # фактов идут в слой сценария, условия начисления — в контекст.
@@ -1562,6 +1568,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
     # прилетающих, а тариф аэропорта вылета не участвовал вовсе.
     legs = [(a["icao"], b["icao"]), (b["icao"], a["icao"])]
     apt_lines: dict[str, float] = {}
+    charge_estimates: dict[str, dict[str, float]] = {}
     charge_gaps: dict[str, dict] = {}
     caveats: dict[str, list] = {}
     currencies_seen: set = {"EUR"}
@@ -1572,11 +1579,13 @@ def route_economics(store: Store, origin: str, destination: str, *,
     # спрашивает, и предупреждение было бы ложным.
     # (условия из `--set` сведены выше, сразу после разбора контекста)
     apt_any = False
-    apt_est: dict[str, float] = {}       # оценка оборота аэропорта без тарифа, EUR
+    apt_est: dict[str, float] = {}       # оценка всех сборов или отдельных статей за оборот, EUR
     apt_est_txt: list[str] = []
     for ap, other in ((a, b), (b, a)):
         load_report: dict = {}
-        rules_ = load_rules(store, ap["icao"], as_of, report=load_report)
+        ticket_code = legacy_ticket_code(ap["icao"])
+        rules_ = [rule for rule in load_rules(store, ap["icao"], as_of, report=load_report)
+                  if rule.code != ticket_code]
         for line in load_report.get("broken", []):
             warnings.append(f"{ap['icao']}: факт не стал правилом — {line}")
         if load_report.get("duplicates"):
@@ -1591,8 +1600,9 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 + ". Предупреждение до установки retire_missing; после неё "
                   "близнецы могут означать только дефект, и расчёт будет "
                   "отказывать (решения 45 и 80)")
-        if not rules_:
-            k_r, reg_code, reg = regional_charge_k(ap["icao"])
+        unpriced = load_report.get("unpriced", [])
+        if not rules_ and not any(entry.get("estimate") for entry in unpriced):
+            k_r, _, reg = regional_charge_k(ap["icao"])
             est = k_r * (APT_EST_MTOW * ac.mtow_t + APT_EST_PAX * pax)
             apt_est[ap["icao"]] = est
             apt_est_txt.append(f"{ap['icao']}: {k_r:.2f} · ({APT_EST_MTOW} · {ac.mtow_t} + "
@@ -1602,7 +1612,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 f"(×{k_r:.2f} к прежней параметрике; тарифов в выборке региона — {reg.get('n', 0)}; ярус 3, "
                 f"внутри региона аэропорты расходятся в разы)")
             continue
-        apt_any = True
+        apt_any = apt_any or bool(rules_)
         # Узел карты для каждой статьи берётся у ФАКТА, а не ставится
         # литералом: в день, когда общегосударственные статьи переедут на
         # AIP GEN 4.1, провенанс сменится и узел сменится вместе с ним.
@@ -1739,8 +1749,25 @@ def route_economics(store: Store, origin: str, destination: str, *,
         report: dict = {}
         lines = evaluate(rules_, ctx, report=report,
                          fx=lambda cur: store.value("fx", cur, as_of),
-                         unpriced=load_report.get("unpriced"))
+                         unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
+                         unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         charge_gaps[ap["icao"]] = report
+        fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
+        if fallback_codes:
+            k_r, reg_code, reg = regional_charge_k(ap["icao"])
+            components = component_estimates(reg_code, k_r * APT_EST_MTOW * ac.mtow_t,
+                                             k_r * APT_EST_PAX * pax)
+            estimates = {code: components[code] for code in sorted(fallback_codes)}
+            charge_estimates[ap["icao"]] = estimates
+            apt_est[ap["icao"]] = sum(estimates.values())
+            labels = ", ".join(CODE_RU.get(code, code) for code in estimates)
+            apt_est_txt.append(f"{ap['icao']}: {labels} ({reg.get('name')})")
+            warnings.append(f"{ap['icao']}: по региону оценены статьи {labels}")
+        quantity = report.get("pax_from_load")
+        if quantity:
+            labels = ", ".join(CODE_RU.get(code, code) for code in quantity["codes"])
+            warnings.append(f"{ap['icao']}: по загрузке принято {quantity['pax']:g} "
+                            f"облагаемых пассажиров для статей {labels}")
         # По сработавшим правилам и по тому же контексту, что и начисление:
         # оговорка о правиле, которое не применилось, — шум, растущий с
         # объёмом хранилища.
@@ -1763,12 +1790,13 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 f"источник {row['source_id']}; берётся последняя котировка "
                 f"на дату расчёта (решение 23)",
                 node="d_fx")
-        if report.get("lost_codes"):
+        missing_codes = set(report["lost_codes"]) - fallback_codes
+        if missing_codes:
             rec(G5, f"Полнота начисления {ap['icao']}",
                 "статей с ценой из статей тарифа",
-                f"{len(report['priced_codes'])} из {report['total_codes']}, "
-                f"без цены: {', '.join(report['lost_codes'])}",
-                float(len(report["lost_codes"])), "статей", "derived",
+                f"{len(report['calculated_codes'])} из {report['total_codes']}, "
+                f"без цены: {', '.join(sorted(missing_codes))}",
+                float(len(missing_codes)), "статей", "derived",
                 # Кому адресован пропуск. Свалить в одну строку значило бы
                 # предложить пользователю ввести класс ВС, которого он не
                 # знает, или винить справочник в незаданном перроне.
@@ -1874,11 +1902,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
         item("airport_charges",
              rot / LEGS_PER_ROTATION,
              "derived", ("Σ строк тарифа обоих аэропортов за оборот ÷ 2 рейса" if not apt_est else
-                         "(Σ строк тарифа + оценка аэропорта без тарифа) за оборот ÷ 2 рейса"),
+                         "(Σ строк тарифа + оценки) за оборот ÷ 2 рейса"),
              f"{len(apt_lines)} статей"
              + (f" + оценка {est_rot:,.0f} ({'; '.join(apt_est_txt)})" if apt_est else "")
              + f"; оборот {rot:,.0f} EUR ÷ {LEGS_PER_ROTATION}",
-             ("оценка второго конца — по региону, решение 234" if apt_est else ""), node="c_apt")
+             ("оценки по региону за оборот" if apt_est else ""), node="c_apt")
         # Часть статьи — оценка: в долю «выдуманного» идёт именно она.
         if apt_est:
             default_part["airport_charges"] = est_rot / LEGS_PER_ROTATION
@@ -2119,6 +2147,20 @@ def route_economics(store: Store, origin: str, destination: str, *,
         rec("Безубыточность", "Безубыточная загрузка", "База / (тариф · 0.93 · кресла)",
             f"{base:.0f} / ({fare_eur} · 0.93 · {seats})", be_lf, "доля", "derived", node="t_lf")
 
+    departure_ctx = cctx.get(a["icao"], {})
+    if ticket_fee_pax is None and legacy_ticket_code(a["icao"]):
+        ticket_fee_pax = departure_ctx.get("pfc_pax")
+        if type(ticket_fee_pax) is float and ticket_fee_pax.is_integer():
+            ticket_fee_pax = int(ticket_fee_pax)
+    if ticket_fee_pax is not None and (type(ticket_fee_pax) is not int
+                                       or not 0 <= ticket_fee_pax <= seats):
+        raise ValueError("число облагаемых билетным сбором должно быть целым от 0 до числа кресел")
+    ticket_fees = estimate_ticket_fees(
+        store, a, b, day=as_of, passengers=pax, eligible=ticket_fee_pax,
+        cargo=departure_ctx.get("carrier_type") == "cargo",
+        transit=departure_ctx.get("pax_type") in {"transfer", "transit"},
+    )
+
     res = Result(origin.upper(), destination.upper(), ac.icao, dist, block_h,
                  fuel_kg, cost, be_fare, be_lf, warnings=warnings,
                  trace=trace, cost_prov=prov, cost_default_part=default_part,
@@ -2138,6 +2180,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                                   | ({"lease_observation": selected_lease} if selected_lease else {}),
                          "via": [list(w) for w in (via or [])]},
                  charge_gaps=charge_gaps, charge_lines=apt_lines,
+                 charge_estimates=charge_estimates, ticket_fees=ticket_fees,
                  feasibility=feasibility, caveats=caveats,
                  currencies_seen=currencies_seen)
 

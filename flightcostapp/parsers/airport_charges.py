@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import date
 from urllib.parse import urlsplit
 
 from ..store import Fact
@@ -39,10 +40,10 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
             got = _state(d, ctx) if "state" in d else _one(d, ctx)
             facts += got
             ok += 1
-            # Документ разобран ПОЛНОСТЬЮ — только такие дают право снимать
-            # с учёта старые ключи (решение 63). Отвергнутый не даёт.
-            ctx.setdefault("parsed_prefixes", []).extend(
-                sorted({f.key.rsplit("/", 2)[0] for f in got}))
+            # Снимать старые ключи может успешно прочитанная полная редакция.
+            if not d.get("partial"):
+                ctx.setdefault("parsed_prefixes", []).extend(
+                    sorted({f.key.rsplit("/", 2)[0] for f in got}))
         except Exception as e:                                    # noqa: BLE001
             ctx.setdefault("rejected", []).append(f"{name}: {type(e).__name__}: {e}")
     ctx["parsed_docs"] = ok
@@ -129,6 +130,7 @@ def _record_source(raw: dict, d: dict) -> tuple[str, str]:
 
 def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
     """Документированные статьи без цены — служебные факты, не нулевые правила."""
+    from ..charge_components import ESTIMATABLE_CODES
     from ..charges import Rule, self_check
 
     entries = d.get("unpriced", [])
@@ -138,12 +140,20 @@ def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
     for raw in entries:
         if not isinstance(raw, dict):
             raise ValueError("статья unpriced должна быть объектом")
-        bad = set(raw) - {"code", "when", "reason", "source", "source_url"}
+        bad = set(raw) - {"code", "when", "reason", "source", "source_url",
+                          "estimate", "valid_from", "valid_to"}
         if bad:
             raise ValueError(f"неизвестные поля статьи unpriced: {sorted(bad)}")
         for field in ("code", "reason"):
             if not isinstance(raw.get(field), str) or not raw[field].strip():
                 raise ValueError(f"unpriced.{field} должен быть непустой строкой")
+        estimate = raw.get("estimate", False)
+        if type(estimate) is not bool or (estimate and raw["code"] not in ESTIMATABLE_CODES):
+            raise ValueError(f"недопустимая оценка статьи {raw['code']}")
+        start, end = raw.get("valid_from", d["valid_from"]), raw.get("valid_to")
+        first_day = date.fromisoformat(start)
+        if end is not None and date.fromisoformat(end) <= first_day:
+            raise ValueError("unpriced.valid_to должен быть после valid_from")
         when = raw.get("when", {})
         if not isinstance(when, dict):
             raise ValueError("unpriced.when должен быть объектом условий")
@@ -162,8 +172,10 @@ def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
         keys.add(key)
         description = {**ident, "reason": raw["reason"], "source": source,
                        "source_url": source_url}
+        if estimate:
+            description["estimate"] = True
         facts.append(Fact(
-            domain="airport_charge", key=key, valid_from=d["valid_from"],
+            domain="airport_charge", key=key, valid_from=start, valid_to=end,
             value=0.0, value_text="", unit="unpriced_charge", currency=None,
             source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
             extracted_by=ctx.get("extracted_by", "parser:airport_charges@3"),
@@ -188,8 +200,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
             "threshold": r.threshold, "exponent": r.exponent,
             "pct_of": r.pct_of, "round_mtow": r.round_mtow,
             "variant": variant}
-    # Не менять идентификаторы прежних документов: новые поля входят
-    # в ключ только у нового типа правила `per_mass`.
+    # Оценка количества не меняет идентификатор ставки.
     for f in ("mass_basis", "rate_unit", "round_mass", "quantity_key",
               "quantity_unit", "round_quantity"):
         if getattr(r, f) is not None:
@@ -273,6 +284,8 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
     from ..charges import Rule, coverage_check, self_check
 
     icao = d["icao"].upper()
+    if type(d.get("partial", False)) is not bool:
+        raise ValueError(f"{icao}: partial должен быть логическим значением")
     # Ссылка на публикацию — обязательное поле, а не украшение. Тариф
     # переиздаётся ежегодно, и без адреса обновление превращается в
     # поиск заново по каждому аэропорту.

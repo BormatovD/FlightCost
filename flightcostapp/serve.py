@@ -321,6 +321,8 @@ def result_json(res) -> dict:
                    # пробел (решение 67).
                    "ref": s.ref, **({"links": s.links} if s.links else {})} for s in res.trace],
         "charge_lines": res.charge_lines,
+        "charge_estimates": res.charge_estimates,
+        "ticket_fees": res.ticket_fees,
         # `None` и `{}` здесь значат разное, и сериализатор обязан это
         # сохранить: «не считалось» против «считалось, пропусков нет».
         "charge_gaps": res.charge_gaps,
@@ -1536,6 +1538,8 @@ class Context:
     def route(self, q: dict) -> dict:
         from .econ import route_economics
         kw = self._kwargs(q)
+        if q.get("ticket_fee_pax") not in (None, ""):
+            kw["ticket_fee_pax"] = int(str(q["ticket_fee_pax"]))
         # Разрешение кодов ДО замка. Прежде `resolve` стоял аргументом
         # внутри `with self.lock`, звал `airports`, который берёт тот же
         # замок, — а `Lock` не реентрантный, и сервер вставал намертво,

@@ -1,0 +1,118 @@
+# Эмпирические доли для распределения оценки. Ставки первичных документов хранятся отдельно.
+version: 1
+source:
+  matrix: research/charges-model-2026-11/results/matrix-expanded/matrix.jsonl
+  sha256: 83a545864cda2afc13ebffec59dc2d7ddc3296786634388b4d16219658fe2ee5
+  as_of: '2026-11-24'
+  screened_only: true
+  scenario:
+    aircraft: A320
+    seats: 170
+    passengers: 136
+    load_factor: 0.8
+    market: cross_border
+    profile: local_signatory
+  parking_hours:
+    mass: 4
+    passenger: 1
+method: Для каждой группы считаются доли положительных начислений одного оборота. Медианы берутся сначала
+  по сопоставимым строкам аэропорта, затем по аэропортам страны и по странам с одинаковым весом. После
+  агрегации доли нормируются внутри весовой и пассажирской частей отдельно.
+limitations: Синтетические обороты по опубликованным тарифам, без сверки счетов и плательщика. Группа требует
+  наблюдаемого положительного начисления каждой её статьи. Пропуски не считаются нулём. Весовой профиль отражает
+  наблюдаемую оплачиваемую стоянку при четырёх часах, а пассажирская выборка только европейская. Доли распределяют
+  существующую агрегатную оценку и не являются тарифами. Дополнительные услуги, PFC и совокупные тарифные суммы
+  не использовались.
+fallback:
+  region: world
+  minimum_regional_sample:
+    countries: 3
+    airports: 5
+  note: Для каждой части отдельно. world объединяет все доступные страны, включая регионы с малой выборкой.
+groups:
+  mass:
+    europe:
+      sample:
+        rows: 12
+        airports: 6
+        countries: 5
+      shares:
+        landing: 0.8115749114
+        parking: 0.1884250886
+    russia_cis:
+      sample:
+        rows: 12
+        airports: 6
+        countries: 2
+    india:
+      sample:
+        rows: 8
+        airports: 4
+        countries: 1
+    asia_gulf:
+      sample:
+        rows: 22
+        airports: 11
+        countries: 2
+    africa:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    north_america:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    world:
+      sample:
+        rows: 54
+        airports: 27
+        countries: 10
+      shares:
+        landing: 0.8695652174
+        parking: 0.1304347826
+  passenger:
+    europe:
+      sample:
+        rows: 29
+        airports: 15
+        countries: 6
+      shares:
+        passenger: 0.7107770398
+        security: 0.2470947089
+        prm: 0.0421282513
+    russia_cis:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    india:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    asia_gulf:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    africa:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    north_america:
+      sample:
+        rows: 0
+        airports: 0
+        countries: 0
+    world:
+      sample:
+        rows: 29
+        airports: 15
+        countries: 6
+      shares:
+        passenger: 0.7107770398
+        security: 0.2470947089
+        prm: 0.0421282513

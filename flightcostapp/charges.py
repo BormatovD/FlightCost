@@ -160,8 +160,7 @@ def _per_mass(c, r):
     return units * c["n"]
 
 
-# Измеримые количества на одну операцию. Их нельзя выводить из числа
-# кресел, цены топлива или общего времени стоянки.
+# Подстановка расчётных пассажиров допустима только для явно размеченной ставки.
 QUANTITY_KEYS = {
     "pfc_pax", "fuel_us_gal", "unauthorized_gate_uses",
     "unauthorized_counter_positions", "unauthorized_parking_uses",
@@ -514,6 +513,7 @@ class Rule:
     quantity_key: str | None = None
     quantity_unit: float | None = None
     round_quantity: str | None = None
+    quantity_fallback: str | None = None
 
     def matches(self, ctx: dict) -> bool:
         for k, want in self.when.items():
@@ -563,10 +563,9 @@ class Rule:
         d = asdict(self)
         d.pop("rate")                 # ставка живёт в числовом поле факта
         d.pop("node")                 # узел — свойство факта, не правила
-        # Не переписывать сериализацию существующих правил и их хеши:
-        # новые поля есть только у универсальной базы `per_mass`.
+        # Старые правила сохраняют прежнее представление.
         for f in ("mass_basis", "rate_unit", "round_mass", "quantity_key",
-                  "quantity_unit", "round_quantity"):
+                  "quantity_unit", "round_quantity", "quantity_fallback"):
             if d.get(f) is None:
                 d.pop(f, None)
         for f in ("key", "certainty", "error_cost", "confirm_by"):
@@ -648,6 +647,7 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
     broken: list[str] = []
     empty: list[str] = []
     unpriced: list[dict] = []
+    not_applicable: list[str] = []
     # Префиксы, которые относятся к этому аэропорту. Кроме собственного
     # тарифа это ОБЩЕГОСУДАРСТВЕННАЯ статья: муниципальная надбавка
     # Италии установлена законом, ключуется государством и действует на
@@ -675,6 +675,8 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
             except (TypeError, ValueError) as e:
                 broken.append(f"{key}: {type(e).__name__}: {e}")
             continue
+        if "/_na/" in key:
+            not_applicable.append(key.rsplit("/", 1)[-1])
         if "/_cat/" in key:
             # Раздел категорий типов — не строка тарифа: его читает
             # categories.py, а здесь он собрался бы в сломанное правило.
@@ -721,7 +723,8 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
                          f"ставка {r.rate})")
         seen[sig] = True
     if report is not None:
-        report.update(broken=broken, empty_text=empty, duplicates=twins, unpriced=unpriced)
+        report.update(broken=broken, empty_text=empty, duplicates=twins,
+                      unpriced=unpriced, not_applicable=sorted(set(not_applicable)))
     return out
 
 
@@ -794,7 +797,8 @@ def charge_caveats(rules: list[Rule], ctx: dict) -> list[Caveat]:
 
 def evaluate(rules: list[Rule], ctx: dict, fx=None,
              report: dict | None = None,
-             expected_codes=None, unpriced=None) -> dict[str, float]:
+             expected_codes=None, unpriced=None, *,
+             unknown_estimate_inputs=(), not_applicable=()) -> dict[str, float]:
     """Сумма по каждой статье, в евро.
 
     fx(currency, ...) -> курс к евро; нужен, потому что тарифы вне зоны
@@ -807,6 +811,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     mins: dict[str, float] = {}
     skipped: list[str] = []
     missing_basis: dict[str, set[str]] = {}
+    pax_from_load: set[str] = set()
+    calculated: set[str] = set()
 
     def to_eur(v, cur):
         if cur == "EUR":
@@ -832,28 +838,24 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
         for k in r.unknown_keys(ctx):
             unknown.setdefault(k, set()).add(r.code)
 
-    unresolved = []
-    for entry in unpriced or []:
-        probe = Rule(code=entry["code"], base="per_turnaround", rate=0,
-                     when=entry.get("when") or {})
-        missing = probe.unknown_keys(ctx)
-        if not probe.matches(ctx) and not missing:
-            continue
-        unresolved.append(entry)
-        for k in missing:
-            unknown.setdefault(k, set()).add(entry["code"])
-
     for r in active:
         if r.pct_of is not None:
             continue
+        n = ctx[EVENT_COUNT_KEY[r.events]]
+        c = {**ctx, "n": n}
+        estimated_quantity = False
         if r.base == "per_quantity":
             value = ctx.get(r.quantity_key)
+            if value is None and r.quantity_fallback == "pax":
+                value = ctx.get("pax")
+                estimated_quantity = value is not None
             if value is None:
                 unknown.setdefault(r.quantity_key, set()).add(r.code)
                 continue
             if (isinstance(value, bool) or not isinstance(value, (int, float))
                     or not math.isfinite(value) or value < 0):
                 raise ValueError(f"{r.code}: некорректное количество {r.quantity_key}={value!r}")
+            c[r.quantity_key] = value
         if r.base == "per_mass" and not _mass_available(ctx, r):
             # Отсутствие MLW не означает MLW=0 или MLW=MTOW. Эта статья
             # должна попасть в явный отчёт о неполном начислении.
@@ -862,13 +864,14 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
                 raise ValueError(f"{r.code}: неизвестная масса {r.mass_basis!r}")
             missing_basis.setdefault(field, set()).add(r.code)
             continue
-        n = ctx[EVENT_COUNT_KEY[r.events]]
-        c = {**ctx, "n": n}
         if r.round_mtow:
             c["mtow_t"] = ROUND[r.round_mtow](c["mtow_t"])
         amount = to_eur(r.rate, r.currency)
         if amount is not None:
             out[r.code] = out.get(r.code, 0.0) + amount * BASES[r.base](c, r)
+            calculated.add(r.code)
+            if estimated_quantity:
+                pax_from_load.add(r.code)
         # Минимум — пол над статьёй, а не отдельный сбор, и применяется на
         # ЛЮБОЙ базе. Раньше поле читалось только при `per_movement`, а на
         # прочих игнорировалось молча: в первых разборах Пальмы и Дублина
@@ -894,6 +897,26 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
             n = ctx[EVENT_COUNT_KEY[r.events]]
             times = BASES[r.base]({**ctx, "n": n}, r)
         out[r.code] = out.get(r.code, 0.0) + r.rate * src * times
+        if (r.pct_of == "*" and calculated) or r.pct_of in calculated:
+            calculated.add(r.code)
+
+    unresolved = []
+    estimate_ctx = {**ctx, **dict.fromkeys(unknown_estimate_inputs)}
+    covered = calculated | set(not_applicable)
+    for entry in unpriced or []:
+        code = entry["code"]
+        for_estimate = entry.get("estimate", False)
+        if for_estimate and code in covered:
+            continue
+        scope = Rule(code=code, base="per_turnaround", rate=0, when=entry.get("when") or {})
+        inputs = estimate_ctx if for_estimate else ctx
+        missing = scope.unknown_keys(inputs)
+        if not scope.matches(inputs) and not missing:
+            continue
+        unresolved.append(entry)
+        if not for_estimate:
+            for key in missing:
+                unknown.setdefault(key, set()).add(code)
 
     if skipped:
         out["_нет курса"] = 0.0
@@ -902,7 +925,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     for k, codes in sorted(missing_basis.items()):
         out[f"_нет паспортной {k} для сборов: пропущены {', '.join(sorted(codes))}"] = 0.0
     for entry in unresolved:
-        out[f"_не рассчитано {entry['code']}: {entry['reason']}"] = 0.0
+        if not entry.get("estimate"):
+            out[f"_не рассчитано {entry['code']}: {entry['reason']}"] = 0.0
 
     # Счёт пропущенного, а не строка о нём. В предупреждениях рейса эта
     # информация растворяется среди восьми других, а вопрос «насколько
@@ -925,8 +949,10 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
             total_codes=len({r.code for r in rules} | {e["code"] for e in unresolved}),
             unpriced=unresolved,
             priced_codes=sorted(priced),
-            lost_codes=sorted(touched - priced),
-            partial_codes=sorted(touched & priced),
+            calculated_codes=sorted(calculated),
+            lost_codes=sorted(touched - calculated),
+            partial_codes=sorted(touched & calculated),
+            pax_from_load={"pax": ctx["pax"], "codes": sorted(pax_from_load)} if pax_from_load else None,
             # Решение 78: пропуск справочного значения и пропуск ввода —
             # разные утверждения, и адресованы разным людям. Объединения
             # трёх списков здесь нет намеренно: имя `unknown_keys` не
@@ -1175,6 +1201,10 @@ def self_check(rules: list[Rule]) -> list[str]:
                 dead.append(f"{r.code}: per_quantity требует неотрицательный конечный threshold")
         elif any(getattr(r, f) is not None for f in ("quantity_key", "quantity_unit", "round_quantity")):
             dead.append(f"{r.code}: quantity_key/quantity_unit/round_quantity только для per_quantity")
+        if r.quantity_fallback is not None and (
+                r.quantity_fallback != "pax" or r.base != "per_quantity"
+                or r.quantity_key != "pfc_pax" or r.events != "takeoff"):
+            dead.append(f"{r.code}: quantity_fallback=pax требует per_quantity, pfc_pax и takeoff")
         if r.base == "per_gate_turn" and r.events != "movement":
             dead.append(f"{r.code}: per_gate_turn требует events=movement")
         if r.base == "per_mass":
