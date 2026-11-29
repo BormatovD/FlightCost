@@ -52,6 +52,7 @@ CHARGES = "fca-fo@charges.service"
 DISCOVERY = "fca-fo@discovery.service"
 DATA_TIMERS = ("fca-fo-tickets.timer", "fca-fo-ingest.timer")
 SNAPSHOT_TIMER = "fca-admin-snapshot.timer"
+AGENT_TIMER = "fca-agent-charges.timer"
 TRIGGERS = (SNAPSHOT_TIMER, "fca-admin-run.path", *DATA_TIMERS)
 BOUNDARIES = {TICKETS: "tickets", INGEST: "ingest", CHARGES: "charges", DISCOVERY: "discovery"}
 PRIORITY = "CDG-FCO"
@@ -92,7 +93,7 @@ def guard():
         raise SystemExit("The rehearsal requires a VM with systemd as PID 1")
     units = (BOT, ADMIN, SNAPSHOT, DISPATCH, "fca-agent@.service", "fca-fo@.service",
              TICKETS, INGEST, CHARGES, DISCOVERY, *TRIGGERS,
-             "fca-fo-charges.timer", OPTIONAL_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
+             "fca-fo-charges.timer", OPTIONAL_TIMER, AGENT_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
     paths = (
         FCA, OPS, LEGACY, Path("/opt/fca-fare-observer"), SPOOL, QUEUE.parent, STAGING.parent,
         Path("/var/lib/fca-admin-snapshot"), Path("/var/lib/fca-fo-charges"),
@@ -127,6 +128,10 @@ Type=oneshot
 User=agent
 PrivateNetwork=yes
 ExecStart=/usr/bin/touch /srv/fca/agent/dispatch-%i
+""")
+    write(SERVICE_DIR / AGENT_TIMER, """[Timer]
+OnCalendar=2050-01-01 07:40:00 UTC
+Unit=fca-agent@charges.service
 """)
     for unit in (BOT, "fca-fo@.service"):
         write(SERVICE_DIR / f"{unit}.d/99-ci-offline.conf",
@@ -421,9 +426,27 @@ def staging_state():
     return set(rows(STAGING, "SELECT * FROM handoff"))
 
 
+def seed_agent_metrics(release_id):
+    systemctl("start", AGENT_TIMER)
+    python = ("runuser", "-u", "agent", "--", "env", f"PYTHONPATH={OPS / 'releases' / release_id}",
+              "FCA_AGENT_HOME=/srv/fca/agent", "FCA_SPOOL=/srv/fca/spool", "/usr/bin/python3", "-B", "-P", "-m")
+    charge_state = FCA / "agent/charges_state.json"
+    write(charge_state, '{"EDDF":{"status":"not_found"}}\n')
+    command("chown", "agent:fcaq", charge_state)
+    command(*python, "flightcostapp.agent_budget", "reconcile", "--home", FCA / "agent",
+            "--accounted", "20", "--platform", "18")
+    command(*python, "flightcostapp.agent_run", "charges", "--only", "EDDF")
+
+
 def snapshot(release_id):
     oneshot(SNAPSHOT, release_id)
-    tickets = json.loads(request("/api/status", owner=OWNER))["tickets"]
+    status = json.loads(request("/api/status", owner=OWNER))
+    budget, agent = status["budget"], status["agent"]
+    assert (budget["spent"], budget["reserved"], budget["available"], budget["limit"]) == (20, 0, 60, 80)
+    assert budget["reconciliation"]["platform_usd"] == 18
+    assert agent["outcome"]["reason"] == "queue_empty" and agent["timer_state"] == "scheduled"
+    assert agent["next"] == "2050-01-01T07:40:00+00:00"
+    tickets = status["tickets"]
     assert tickets["total"] == 4 and tickets["unsupported"] == 1
     assert UNSUPPORTED not in {item["route"] for item in tickets["planned"]}
     assert rows(QUEUE, "SELECT due, status FROM targets WHERE target = ?", (UNSUPPORTED,)) == [
@@ -454,6 +477,7 @@ def run(work, *, legacy):
         else:
             release("install", first)
         invocations = check_active(first, "A", legacy=legacy)
+        seed_agent_metrics(first)
         pause_timers()
         oneshot(TICKETS, first)
         oneshot(CHARGES, first)

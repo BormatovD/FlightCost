@@ -124,6 +124,35 @@ class Runner(unittest.TestCase):
         self.assertTrue(self.queue.exists(), "при исчерпанном бюджете очередь не трогаем")
         self.assertTrue(any("потрачено" in t for t in self.spool_texts()))
 
+    def test_retry_reserves_again_after_settlement(self):
+        runner = A.Runner(self.home, spool=self.spool)
+        runner.ledger.write_text(json.dumps({"ts": A._now().isoformat(), "cost_usd": 77.8}) + "\n")
+        workspace = runner.workspace("charges", "EDDF")
+
+        def fake_call(*args, **kwargs):
+            state = runner.budget.read()
+            self.assertEqual((state.spent, state.reserved, state.available), (77.8, 2, 0.2))
+            return subprocess.CompletedProcess(args, 0, '{"status":"ok","costUsd":0.3}', "")
+
+        with mock.patch.object(A.subprocess, "run", side_effect=fake_call) as call:
+            runner.exec("charges", workspace, "test")
+            with self.assertRaises(A.BudgetBlocked):
+                runner.exec("charges", workspace, "correction", attempt="correction")
+            call.assert_called_once()
+        state = runner.budget.read()
+        self.assertEqual((state.spent, state.reserved, state.available), (78.1, 0, 1.9))
+        self.assertEqual(runner.stop_reason, "budget")
+
+    def test_denied_reservation_does_not_move_submission_to_failed(self):
+        runner = A.Runner(self.home, spool=self.spool)
+        with (mock.patch.object(runner.budget, "reserve", return_value=False),
+              mock.patch.object(runner, "_prepare"),
+              mock.patch.object(A.subprocess, "run") as launch):
+            self.assertEqual(runner.submissions(self.home / "queue"), 0)
+        launch.assert_not_called()
+        self.assertTrue(self.queue.exists())
+        self.assertFalse((self.home / "queue" / "failed").exists())
+
 
 class RunnerFailures(Runner):
 
@@ -493,8 +522,10 @@ class PricesRunner(unittest.TestCase):
         coverage["news_review"] = {**A.price_news_review.review({}, []), "second_pass_calls": 1}
         (ws / "news_coverage.json").write_text(json.dumps(coverage), "utf-8")
         ended_at = "2026-11-10T21:03:00+00:00"
-        for name in (ws.name, ws.name + "-news-review-at76"):
-            self.runner._ledger_put(name, {"run": name, "status": "ok", "ts": ended_at, "cost_usd": 0.01})
+        self.runner.ledger.write_text("".join(
+            json.dumps({"run": name, "status": "ok", "ts": ended_at, "cost_usd": 0.01}) + "\n"
+            for name in (ws.name, ws.name + "-news-review-at76")
+        ), "utf-8")
         with mock.patch.object(self.runner, "exec", side_effect=AssertionError("API не нужен")):
             self.assertEqual(self.runner.finish_price_run(ws.name), 1)
             self.assertEqual(self.runner.finish_price_run(ws.name), 0)
