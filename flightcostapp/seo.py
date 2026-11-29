@@ -108,7 +108,8 @@ T = {
         "sil_lead": "Вид сверху в одном масштабе с соседями по классу.",
         "dev_burn": "Расход топлива — оценка разработчика FlightCost: {src}",
         "dev_field": "оценка разработчика",
-        "nav_calc": "Расчёт", "nav_types": "Типы ВС", "nav_research": "Исследования", "nav_about": "О сервисе", "nav_data": "Данные",
+        "nav_calc": "Расчёт", "nav_network": "Сеть", "nav_types": "Типы ВС", "nav_research": "Исследования",
+        "nav_about": "О сервисе", "nav_data": "Данные",
         "nav_map": "Карта данных", "nav_database": "База данных", "nav_forecast_map": "Мировой прогноз", "nav_monitor": "План",
         "nav_series": "Показатели", "nav_forecast": "Прогноз",
         "about_title": "О сервисе: бесплатный калькулятор экономики авиарейса | FlightCost",
@@ -306,7 +307,8 @@ T = {
         "sil_lead": "Top view at the same scale as its class neighbours.",
         "dev_burn": "Fuel burn is a FlightCost developer estimate: {src}",
         "dev_field": "developer estimate",
-        "nav_calc": "Calculator", "nav_types": "Aircraft types", "nav_research": "Research", "nav_about": "About", "nav_data": "Data",
+        "nav_calc": "Calculator", "nav_network": "Network", "nav_types": "Aircraft types", "nav_research": "Research",
+        "nav_about": "About", "nav_data": "Data",
         "nav_map": "Data map", "nav_database": "Database", "nav_forecast_map": "World forecast", "nav_monitor": "Plan",
         "nav_series": "Indicators", "nav_forecast": "Forecast",
         "about_title": "About: free airline flight cost calculator | FlightCost",
@@ -505,7 +507,8 @@ T = {
         "sil_lead": "Draufsicht im gleichen Maßstab wie die Nachbarn der Klasse.",
         "dev_burn": "Treibstoffverbrauch ist eine Schätzung der FlightCost-Entwickler: {src}",
         "dev_field": "Schätzung der Entwickler",
-        "nav_calc": "Rechner", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen", "nav_about": "Über", "nav_data": "Daten",
+        "nav_calc": "Rechner", "nav_network": "Streckennetz", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen",
+        "nav_about": "Über", "nav_data": "Daten",
         "nav_map": "Datenkarte", "nav_database": "Datenbank", "nav_forecast_map": "Weltprognose", "nav_monitor": "Plan",
         "nav_series": "Kennzahlen", "nav_forecast": "Prognose",
         "about_title": "Über FlightCost: kostenloser Flugkostenrechner",
@@ -859,7 +862,8 @@ tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 
 </style>"""
 
 
-NAV = (("calc", "/calc", "nav_calc"), ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
+NAV = (("calc", "/calc", "nav_calc"), ("network", NETWORK_PATH, "nav_network"),
+       ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
        ("forecast", "/forecast", "nav_forecast"), ("data", "/map", "nav_data"), ("about", "/about", "nav_about"))
 SECTION_TABS = {
     "data": (("map", "/map", "nav_map"), ("data", "/data", "nav_database"),

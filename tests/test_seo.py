@@ -236,6 +236,9 @@ class SeoHttp(unittest.TestCase):
                 self.assertIn(f'href="/{lang}/calc?mode=net"', body)
                 self.assertIn(f'href="/{lang}/research/network-2026-10"', body)
                 self.assertEqual(self.get(f"/{lang}/research/network-2026-10")[0], 200)
+                self.assertRegex(body, fr'href="{path}"[^>]*aria-current="page"')
+                research = self.get(f"/{lang}/research")[1].partition('</header>')[0]
+                self.assertRegex(research, fr'href="{path}"[^>]*>{seo.T[lang]["nav_network"]}</a>')
                 self.assertIn(f'href="{path}"', self.get(f"/{lang}/")[1])
                 self.assertIn(f'id="networklink" href="{path}"', self.get(f"/{lang}/calc?mode=net")[1])
                 status, _, location = self.get(path + "/")

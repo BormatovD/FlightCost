@@ -148,4 +148,4 @@ def page(lang: str) -> str:
 <p class="dim">{seo.esc(t["limits"].format(fuel=n(1.2392336453564567, 1)))}</p>
 <p><a href="/{lang}/research/network-2026-10">{seo.esc(t["method"])}</a></p>
 """
-    return seo.shell(lang, seo.NETWORK_PATH, metadata, body)
+    return seo.shell(lang, seo.NETWORK_PATH, metadata, body, on="network")
