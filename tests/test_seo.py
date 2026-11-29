@@ -434,6 +434,34 @@ class SeoHttp(unittest.TestCase):
         card = body[body.index('href="/en/research/toir"'):].split("</a>")[0]
         self.assertNotIn("report in Russian", card)
 
+    def test_cost_topics_link_between_research_and_aircraft_cards(self):
+        from flightcostapp import research
+
+        topics = ("aircraft-prices-2026-11", "toir")
+        names = {"A20N": "Airbus A320neo", "A21N": "Airbus A321neo", "AT76": "ATR 72-600"}
+        for lang in seo.LANGS:
+            for slug in topics:
+                with self.subTest(lang=lang, slug=slug):
+                    it = research.find(slug)
+                    page = research.report_page(lang, it)
+                    self.assertTrue(research.sitemap_ready(it))
+                    for tag in ("<title>", 'rel="canonical"', 'name="description"'):
+                        self.assertEqual(self.head_of(page).count(tag), 1)
+                    for code in names:
+                        self.assertRegex(page, fr'href="(?:https://flightcost\.app)?/{lang}/type/{code}"')
+            for code, name in names.items():
+                with self.subTest(lang=lang, code=code):
+                    aircraft = {"icao": code, "name": name, "usable": True}
+                    with mock.patch.object(seo, "_form41_report_year", return_value=2025):
+                        page = seo.type_page(lang, {}, aircraft, [aircraft])
+                    key = "dated_lease_title" if code == "AT76" else "cost_type_title"
+                    title = seo.T[lang][key].format(name=name, icao=code)
+                    self.assertIn(f"<title>{seo.esc(title)}</title>", self.head_of(page))
+                    for slug in topics:
+                        self.assertIn(f'href="/{lang}/research/{slug}"', page)
+                    if code == "AT76":
+                        self.assertIn("2019-12", self.head_of(page))
+
     def test_demand_series_publication(self):
         """The published series has public pages, unique covers and unlisted placeholders."""
         intro = "demand-series-intro-2026-11"
@@ -871,7 +899,7 @@ class TypeEconomics(unittest.TestCase):
                 with self.subTest(lang=lang):
                     page = seo.type_page(lang, {}, aircraft, [aircraft])
                     head, _, body = page.partition("</head>")
-                    title = seo.T[lang]["a21n_title"].format(name="Airbus A321neo", icao="A21N")
+                    title = seo.T[lang]["cost_type_title"].format(name="Airbus A321neo", icao="A21N")
                     self.assertIn(f"<title>{seo.esc(title)}</title>", head)
                     self.assertIn(f'rel="canonical" href="{seo.site()}/{lang}/type/A21N"', head)
                     section = re.search(r'<section id="aircraft-cost"[^>]*>(.*?)</section>', body, re.S)

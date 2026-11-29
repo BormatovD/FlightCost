@@ -198,6 +198,9 @@ def build() -> str:
             trows.append(f"<tr{' class=dimrow' if t.get('weak') else ''}><td><b>{e(t['icao'])}</b></td><td>{e(T(*CLS[cls]))}</td>"
                          f"<td class=r>{n(t['mature'])}</td><td class=r>{n(t['life'])}</td>"
                          f"<td class=r>{money(t['mature'] * BLOCK / USD_EUR)}</td><td class=s>{e(note)}</td></tr>")
+    lang = T("ru", "en", "de")
+    type_links = " · ".join(f'<a href="/{lang}/type/{code}">{label}</a>' for code, label in
+                            (("A20N", "Airbus A320neo"), ("A21N", "Airbus A321neo"), ("AT76", "ATR 72-600")))
     facts = f"""<section><h2>{T("Таблица для расчёта", "Table for the calculation", "Tabelle für die Berechnung")}</h2>
 <details open><summary>{T("Ставки по 53 типам — Form 41, 1991–2025", "Rates for 53 types — Form 41, 1991–2025",
                           "Sätze für 53 Typen — Form 41, 1991–2025")}</summary>
@@ -215,7 +218,15 @@ def build() -> str:
         f"costs: in Europe and Asia labour is cheaper, materials are the same.",
         f"Direkte Kosten (Arbeit, Material, Fremdleistungen), ohne Gemeinkosten. Die Flugspalte ist der Satz × 2,12 h zu "
         f"{n(USD_EUR, 3)} $/EUR (EZB, {FX['as_of']}), zum Vergleich mit der Voreinstellung des Rechners. Es sind Kosten von "
-        f"US-Airlines: In Europa und Asien ist die Arbeit billiger, das Material gleich teuer.")}</p></section>"""
+        f"US-Airlines: In Europa und Asien ist die Arbeit billiger, das Material gleich teuer.")}</p>
+<p class="small">{T(
+    "В карточках типов значения по Form 41 Schedule P-5.2 приведены за год отчётности в долларах этого года. "
+    "Полные затраты включают прямые затраты и накладные. Охват зависит от того, какие перевозчики США отчитались по типу.",
+    "Type cards show Form 41 Schedule P-5.2 values by reporting year in that year’s dollars. "
+    "Total costs include direct costs and overheads. Coverage depends on which US carriers reported the type.",
+    "Die Typkarten zeigen Werte aus Form 41 Schedule P-5.2 nach Berichtsjahr in Dollar des jeweiligen Jahres. "
+    "Die Gesamtkosten umfassen direkte Kosten und Gemeinkosten. Die Abdeckung hängt von den meldenden US-Airlines ab.")}</p>
+<p class="small">{T("Карточки типов", "Aircraft type cards", "Flugzeugtypkarten")} · {type_links}</p></section>"""
 
     pct_gap = n(round((F41_FLIGHT / CALC_FLIGHT - 1) * 100))
     concl = f"""<section><h2>{T("Что меняем в калькуляторе", "What we change in the calculator", "Was wir im Rechner ändern")}</h2>

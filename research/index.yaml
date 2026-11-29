@@ -522,9 +522,9 @@ items:
       de: "Für das passende Flugzeugalter mittelt der Rechner bestätigte Originalquellen im Kalenderjahr. Eine manuell eingegebene Rate hat Vorrang."
     lang: ru
     title:
-      ru: "Сколько стоит самолёт: цена, лизинг и стоимость рейса"
-      en: "Aircraft cost: Airbus and Boeing prices, leasing and flight cost"
-      de: "Was kostet ein Flugzeug? Kaufpreis, Leasing und Flugkosten"
+      ru: "Ставки лизинга самолётов, рыночные цены и стоимость рейса"
+      en: "Aircraft lease rates, market values and flight costs"
+      de: "Leasingraten für Flugzeuge, Marktwerte und Flugkosten"
     lede:
       ru: "Цены самолётов Airbus и Boeing по публикациям, диапазоны лизинга 2026 года, четыре исторических графика и пример стоимости владения на рейс."
       en: "Published Airbus and Boeing appraisals, 2026 lease ranges, four history charts and an illustrative ownership cost per flight."
@@ -738,22 +738,13 @@ items:
       de: "Im Rechner: Instandhaltungssatz des Typs aus Form 41 — Mittel über die Nutzungsdauer oder nach Flugzeugalter, +3 % pro Jahr; neue Typen nach dem Vorgänger × 0,7."
     lang: ru                       # язык самого отчёта
     title:
-      ru: "ТОиР: сколько стоит и как быстро дорожает"
-      en: "Aircraft maintenance: what it costs and how fast it gets dearer"
-      de: "Flugzeugwartung: was sie kostet und wie schnell sie teurer wird"
+      ru: "Стоимость ТОиР самолёта за блок-час по данным Form 41"
+      en: "Aircraft maintenance cost per block hour from Form 41"
+      de: "Kosten der Flugzeugwartung pro Blockstunde nach Form 41"
     lede:
-      ru: >-
-        Растёт ли ТОиР в 2–3 раза быстрее инфляции? Каталог запчастей — да (6–9 % в год), фактические затраты — нет:
-        +3,0 % против +2,6 % у инфляции. Почему производители двигателей живут сервисом, почему расчёт по каталогу
-        в 1,5–2,5 раза выше отчётности и ставки ТОиР 53 типов по Form 41.
-      en: >-
-        Does maintenance get dearer two to three times faster than inflation? The parts catalogue does (6–9 % a year);
-        actual costs do not: +3.0 % against +2.6 % inflation. Why engine makers live on aftermarket, why catalogue-based
-        estimates run 1.5–2.5× above reported costs, and maintenance rates for 53 types from Form 41.
-      de: >-
-        Steigen die Wartungskosten zwei- bis dreimal schneller als die Inflation? Der Teilekatalog ja (6–9 % pro Jahr),
-        die tatsächlichen Kosten nicht: +3,0 % gegenüber +2,6 % Inflation. Warum Triebwerkshersteller vom Service leben,
-        warum Katalogrechnungen 1,5–2,5-mal über den berichteten Kosten liegen, und Wartungssätze für 53 Typen aus Form 41.
+      ru: "Прямые затраты на ТОиР за блок-час для 53 типов ВС по Form 41 перевозчиков США за 1991–2025 годы. Как учитывать накладные и сравнивать затраты с ценами из каталогов."
+      en: "Compare direct maintenance costs per block hour for 53 aircraft types from US carriers’ 1991–2025 Form 41 filings. See how overheads and catalogue prices affect comparisons."
+      de: "Direkte Wartungskosten je Blockstunde für 53 Flugzeugtypen nach Form 41 der US-Fluggesellschaften von 1991 bis 2025. Mit Hinweisen zu Gemeinkosten und Katalogpreisen."
     tags:
       ru: [ТОиР, Form 41, двигатели, инфляция]
       en: [maintenance, Form 41, engines, inflation]
