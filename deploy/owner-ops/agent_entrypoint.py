@@ -15,24 +15,29 @@ PYTHON = '/srv/fca/venv/bin/python'
 CHECKOUT = Path('/srv/fca/app')
 JOBS = ('charges', 'submissions', 'watch', 'fuel', 'night', 'prices', 'reports', 'smoke', 'check')
 MODULE = 'flightcostapp.agent_run'
-DROP_IN = release.UNITS / 'fca-agent@.service.d/zz-owner-ops-entrypoint.conf'
-CONFIG = f'[Service]\nExecStart=\nExecStart={PYTHON} -I -u -m {MODULE} %i\n'.encode()
+DROP_IN = 'zz-owner-ops-entrypoint.conf'
 
 
 def check_layout():
-    migrate.safe_path(DROP_IN.parent, stat.S_ISDIR, missing=True)
-    installed = migrate.safe_path(DROP_IN, stat.S_ISREG, missing=True)
-    if installed and DROP_IN.read_bytes() != CONFIG:
-        raise ValueError(f'Existing agent entrypoint differs: {DROP_IN}')
-    options = '-I -u ' if installed else ''
+    missing = {}
     for job in JOBS:
         unit = f'fca-agent@{job}.service'
+        path = release.UNITS / f'{unit}.d' / DROP_IN
+        intended = f'{PYTHON} -I -u -m {MODULE} {job}'
+        config = f'[Service]\nExecStart=\nExecStart={intended}\n'.encode()
+        migrate.safe_path(path.parent, stat.S_ISDIR, missing=True)
+        installed = migrate.safe_path(path, stat.S_ISREG, missing=True)
+        if installed and path.read_bytes() != config:
+            raise ValueError(f'Existing agent entrypoint differs: {path}')
         if migrate.show(unit, 'LoadState') != 'loaded' or migrate.show(unit, 'NeedDaemonReload') == 'yes':
             raise ValueError(f'Agent unit is missing or has unapplied changes: {unit}')
         commands = re.findall(r'argv\[\]=(.*?)\s+;', migrate.show(unit, 'ExecStart'))
-        if commands != [f'{PYTHON} {options}-m {MODULE} {job}']:
+        expected = intended if installed else f'{PYTHON} -m {MODULE} {job}'
+        if commands != [expected]:
             raise ValueError(f'Unexpected agent start command: {unit}')
-    return installed
+        if not installed:
+            missing[path] = config
+    return missing
 
 
 def verify_checkout():
@@ -59,26 +64,29 @@ def use_reviewed_checkout(enabled):
     if not enabled:
         yield
         return
-    installed = check_layout()
+    missing = check_layout()
     verify_checkout()
-    if installed:
+    if not missing:
         yield
         return
-    created_directory = not DROP_IN.parent.exists()
-    DROP_IN.parent.mkdir(mode=0o755, exist_ok=True)
-    created = False
+    files = []
+    directories = []
     try:
-        migrate.create_file(DROP_IN, CONFIG, 0o644)
-        created = True
+        for path, config in missing.items():
+            if not path.parent.exists():
+                path.parent.mkdir(mode=0o755)
+                directories.append(path.parent)
+            migrate.create_file(path, config, 0o644)
+            files.append(path)
         release.systemctl('daemon-reload')
         check_layout()
         yield
     except BaseException:
-        if created:
-            DROP_IN.unlink()
-        if created_directory:
-            DROP_IN.parent.rmdir()
-        if created:
+        for path in reversed(files):
+            path.unlink()
+        for directory in reversed(directories):
+            directory.rmdir()
+        if files:
             release.systemctl('daemon-reload')
             check_layout()
         raise

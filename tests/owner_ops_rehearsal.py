@@ -14,9 +14,11 @@ import runpy
 import shutil
 import sqlite3
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
+from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -53,6 +55,8 @@ DISCOVERY = "fca-fo@discovery.service"
 DATA_TIMERS = ("fca-fo-tickets.timer", "fca-fo-ingest.timer")
 SNAPSHOT_TIMER = "fca-admin-snapshot.timer"
 AGENT_TIMER = "fca-agent-charges.timer"
+AGENT_TEMPLATE = "fca-agent@.service"
+AGENT_JOBS = ("charges", "submissions", "watch", "fuel", "night", "prices", "reports", "smoke", "check")
 TRIGGERS = (SNAPSHOT_TIMER, "fca-admin-run.path", *DATA_TIMERS)
 BOUNDARIES = {TICKETS: "tickets", INGEST: "ingest", CHARGES: "charges", DISCOVERY: "discovery"}
 PRIORITY = "CDG-FCO"
@@ -96,8 +100,9 @@ def guard():
         raise SystemExit("Use only the disposable GitHub-hosted pull_request job")
     if Path("/proc/1/comm").read_text().strip() != "systemd":
         raise SystemExit("The rehearsal requires a VM with systemd as PID 1")
-    units = (BOT, ADMIN, SNAPSHOT, DISPATCH, "fca-agent@.service", "fca-fo@.service",
+    units = (BOT, ADMIN, SNAPSHOT, DISPATCH, AGENT_TEMPLATE, "fca-fo@.service",
              TICKETS, INGEST, CHARGES, DISCOVERY, *TRIGGERS,
+             *(f"fca-agent@{job}.service" for job in AGENT_JOBS),
              "fca-fo-charges.timer", OPTIONAL_TIMER, AGENT_TIMER, f"{PUBLISH}.service", f"{PUBLISH}.path")
     paths = (
         FCA, OPS, LEGACY, Path("/opt/fca-fare-observer"), SPOOL, QUEUE.parent, STAGING.parent,
@@ -128,7 +133,7 @@ def provision():
     write(Path("/etc/fca/bot.env"), f"FCA_BOT_OWNER={OWNER}\nFCA_ADMIN_URL=https://fixture.invalid/bot-admin/\n", 0o600)
     write(Path("/etc/fca/bot.token"), BOT_TOKEN + "\n", 0o600)
     write(Path("/etc/fca-fare-observer/ticket-token"), "TicketFixture\n", 0o600)
-    write(SERVICE_DIR / "fca-agent@.service", """[Service]
+    write(SERVICE_DIR / AGENT_TEMPLATE, """[Service]
 Type=oneshot
 User=agent
 PrivateNetwork=yes
@@ -398,6 +403,81 @@ def service_property(unit, name):
     return systemctl("show", unit, "-p", name, "--value", capture=True).strip()
 
 
+def rehearse_agent_entrypoint():
+    sys.path.insert(0, str(RELEASE.parent))
+    try:
+        import agent_entrypoint
+    finally:
+        sys.path.pop(0)
+
+    systemctl("stop", AGENT_TIMER)
+    units = {job: f"fca-agent@{job}.service" for job in AGENT_JOBS}
+    host = SERVICE_DIR / f"{AGENT_TEMPLATE}.d/10-host.conf"
+    legacy = SERVICE_DIR / f"{units['charges']}.d/60-fca-ops-release.conf"
+    python = FCA / "venv/bin/python"
+    write(SERVICE_DIR / AGENT_TEMPLATE, (ROOT / "deploy" / AGENT_TEMPLATE).read_text(encoding="utf-8"))
+    write(host, "[Service]\nEnvironment=FCA_FIXTURE_HOST=1\n")
+    write(legacy, "[Service]\nEnvironment=PYTHONPATH=/opt/fca-fixture-legacy/modules\n"
+          f"ExecStart=\nExecStart={python} -m flightcostapp.agent_run charges\n")
+    original_files = {path: path.read_bytes() for path in (host, legacy)}
+    systemctl("daemon-reload")
+
+    def inspect(options=""):
+        drop_ins = {}
+        for job, unit in units.items():
+            loaded = service_property(unit, "ExecStart")
+            assert re.findall(r"argv\[\]=(.*?)\s+;", loaded) == [
+                f"{python} {options}-m flightcostapp.agent_run {job}",
+            ], f"Unexpected {unit} ExecStart: {loaded}"
+            drop_ins[unit] = set(map(Path, service_property(unit, "DropInPaths").split()))
+        return drop_ins
+
+    before = inspect()
+    assert all(host in paths for paths in before.values()) and legacy in before[units["charges"]]
+
+    template_override = host.with_name("zz-owner-ops-entrypoint.conf")
+    write(template_override, f"[Service]\nExecStart=\nExecStart={python} -I -u -m flightcostapp.agent_run %i\n")
+    try:
+        systemctl("daemon-reload")
+        for job in ("charges", "fuel"):
+            loaded = service_property(units[job], "ExecStart")
+            print(f"Template override for {units[job]}: {loaded}", flush=True)
+    finally:
+        template_override.unlink()
+        systemctl("daemon-reload")
+    assert inspect() == before
+
+    def inspect_managed():
+        managed = inspect("-I -u ")
+        added = set()
+        for unit, paths in managed.items():
+            assert before[unit] < paths, f"Missing original drop-ins for {unit}: {paths}"
+            new = paths - before[unit]
+            assert len(new) == 1 and all(path.parent == SERVICE_DIR / f"{unit}.d" for path in new), new
+            added.update(new)
+        return added
+
+    class SimulatedActivationFailure(Exception):
+        pass
+
+    with patch.object(agent_entrypoint, "verify_checkout") as verify:
+        try:
+            with agent_entrypoint.use_reviewed_checkout(True):
+                added = inspect_managed()
+                raise SimulatedActivationFailure
+        except SimulatedActivationFailure:
+            pass
+        assert inspect() == before
+        assert all(not path.exists() for path in added)
+
+        with agent_entrypoint.use_reviewed_checkout(True):
+            assert inspect_managed() == added
+        assert inspect_managed() == added
+        assert verify.call_count == 2
+    assert all(path.read_bytes() == data for path, data in original_files.items())
+    print("Agent rehearsal passed: instance commands switched and restored under systemd", flush=True)
+
+
 def oneshot(unit, release_id):
     role = "snapshot" if unit == SNAPSHOT else "observer"
     line = f"owner-ops {release_id} {role}"
@@ -585,6 +665,8 @@ def run(work, *, legacy):
         assert ticket_state() == expected_queue and staging_state() == expected_rows
         assert outbox_files() == expected_files and OVERRIDES.read_bytes() == expected_overrides
         systemctl("start", SNAPSHOT_TIMER, *DATA_TIMERS)
+        if not legacy:
+            rehearse_agent_entrypoint()
         print("Rehearsal passed: A -> B -> A; queue, handoff, outboxes and overrides preserved", flush=True)
 
 

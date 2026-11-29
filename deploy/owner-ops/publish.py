@@ -1,6 +1,7 @@
 """Arm a single reviewed owner-ops release for the GitHub deployment."""
 
 import argparse
+from contextlib import suppress
 import json
 import os
 from pathlib import Path
@@ -134,18 +135,22 @@ def receipt(tree, commit, version, outcome):
     return f'{tree} {commit} {version} {outcome}\n'.encode('ascii')
 
 
+def write_result(target, data, mode):
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fchmod(stream.fileno(), mode)
+            pending.replace(target)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
 def record(tree, commit, version, outcome):
     data = receipt(tree, commit, version, outcome)
     for target in (RECEIPTS / tree, RESULT):
-        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
-            pending = Path(stream.name)
-            try:
-                stream.write(data)
-                stream.flush()
-                os.fchmod(stream.fileno(), 0o644)
-                pending.replace(target)
-            finally:
-                pending.unlink(missing_ok=True)
+        write_result(target, data, 0o644)
 
 
 def activate_managed(version, expected_current, *, sync_agent):
@@ -173,8 +178,11 @@ def apply(tree, version, expected_current=None, *, sync_agent=False):
             subprocess.run(['/usr/bin/python3', '-E', '-B', HERE / 'migrate.py', 'install', version], check=True)
         else:
             activate_managed(version, expected_current, sync_agent=sync_agent)
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         record(tree, commit, version, 'failed')
+        with suppress(OSError):
+            message = f'{type(error).__name__}: {error}'[:512]
+            write_result(RECEIPTS / f'{tree}.error', (message + '\n').encode('utf-8', 'replace'), 0o600)
         raise
     record(tree, commit, version, 'applied')
 
