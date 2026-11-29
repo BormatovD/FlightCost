@@ -25,8 +25,10 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import os
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
@@ -122,19 +124,41 @@ T = {
         "a21n_title": "{name} ({icao}) — цена, лизинг и характеристики | FlightCost",
         "a21n_desc": ("Рыночная оценка {name}, месячный лизинг и затраты на ТОиР по Form 41. "
                       "Максимальная взлётная масса, запас топлива и расчёт стоимости рейса."),
-        "a21n_cost_h": "Сколько стоит Airbus A321neo",
-        "a21n_value": "Рыночная оценка",
-        "a21n_lease": "Оценка лизинга нового самолёта",
-        "a21n_mro": "Прямые затраты на ТОиР",
-        "a21n_value_unit": "млн {currency}",
-        "a21n_lease_unit": "тыс. {currency}",
-        "a21n_value_note": "Новый самолёт",
-        "a21n_lease_note": "в месяц",
-        "a21n_mro_note": "С накладными — {total} USD",
-        "a21n_quarter": "{quarter}-й квартал {year}",
-        "a21n_source": "Первоисточник",
+        "cost_h": "Сколько стоит {name}",
+        "cost_value": "Рыночная оценка",
+        "cost_deal": "Цена сделки",
+        "cost_list": "Каталожная цена",
+        "cost_lease": "Оценка лизинга",
+        "cost_lease_new": "Оценка лизинга нового самолёта",
+        "cost_mro": "Прямые затраты на ТОиР",
+        "cost_million": "млн",
+        "cost_thousand": "тыс.",
+        "cost_new": "Новый самолёт",
+        "cost_age": "Возраст борта — {years} г.",
+        "cost_age_unknown": "Возраст не указан",
+        "cost_monthly": "в месяц",
+        "cost_mro_total": "С накладными — {total} USD",
+        "cost_quarter": "{quarter}-й квартал {year}",
+        "cost_source": "Первоисточник",
+        "cost_model": "Модель FlightCost",
+        "cost_model_value": "Расчётная стоимость",
+        "cost_model_value_detail": "По ставке лизинга",
+        "cost_model_lease": "Лизинг по модели",
+        "cost_model_mro": "ТОиР по модели",
+        "cost_model_lease_detail": "в месяц · по MTOW и поколению",
+        "cost_model_mro_detail": "за час + {cycle} EUR за цикл",
+        "cost_value_unavailable": "Стоимость самолёта",
+        "cost_unavailable": "Данных пока нет",
+        "cost_footnote": (
+            "В справочнике FlightCost пока нет опубликованной цены этого типа. "
+            "Стоимость рассчитана по показанному месячному лизингу. В модели заложены {months} мес., "
+            "{rate}% годовых, остаточная стоимость {residual}% и платежи {timing}."
+        ),
+        "cost_footnote_unavailable": "Для оценки стоимости нужна опубликованная цена или месячная ставка лизинга.",
+        "cost_timing": ("в конце месяца", "авансом"),
         "type_desc": ("{name}: {facts}.{rates} Бесплатный расчёт экономики маршрута на {icao} — топливо, сборы, "
                       "экипаж, ТОиР, лизинг, безубыточная загрузка."),
+        "type_reference_desc": "Характеристики {name} ({icao}), стоимость самолёта, лизинг и ТОиР по доступным данным.",
         "type_rates": " Лизинг — около {lease} EUR в месяц, ТОиР — около {mfh} EUR на лётный час (оценка).",
         "type_h1": "{name} — характеристики и экономика маршрута",
         "type_lead": ("{name} ({icao}){facts}. На FlightCost можно бесплатно посчитать любой маршрут на этом типе: "
@@ -290,19 +314,41 @@ T = {
         "a21n_title": "{name} ({icao}) — price, lease rates and specs | FlightCost",
         "a21n_desc": ("See published {name} price appraisals, monthly lease estimates and Form 41 maintenance costs. "
                       "Check MTOW and fuel capacity or calculate the cost of a flight."),
-        "a21n_cost_h": "How much does an Airbus A321neo cost?",
-        "a21n_value": "Appraised market value",
-        "a21n_lease": "New aircraft lease estimate",
-        "a21n_mro": "Direct maintenance cost",
-        "a21n_value_unit": "million {currency}",
-        "a21n_lease_unit": "thousand {currency}",
-        "a21n_value_note": "New aircraft",
-        "a21n_lease_note": "per month",
-        "a21n_mro_note": "{total} USD with overheads",
-        "a21n_quarter": "Q{quarter} {year}",
-        "a21n_source": "Original source",
+        "cost_h": "How much does the {name} cost?",
+        "cost_value": "Appraised market value",
+        "cost_deal": "Transaction price",
+        "cost_list": "List price",
+        "cost_lease": "Lease estimate",
+        "cost_lease_new": "New aircraft lease estimate",
+        "cost_mro": "Direct maintenance cost",
+        "cost_million": "million",
+        "cost_thousand": "thousand",
+        "cost_new": "New aircraft",
+        "cost_age": "Aircraft age {years} yr",
+        "cost_age_unknown": "Age unspecified",
+        "cost_monthly": "per month",
+        "cost_mro_total": "{total} USD with overheads",
+        "cost_quarter": "Q{quarter} {year}",
+        "cost_source": "Original source",
+        "cost_model": "FlightCost model",
+        "cost_model_value": "Modelled aircraft value",
+        "cost_model_value_detail": "Implied by the lease rate",
+        "cost_model_lease": "Modelled lease rate",
+        "cost_model_mro": "Modelled maintenance cost",
+        "cost_model_lease_detail": "per month · by MTOW and generation",
+        "cost_model_mro_detail": "per hour + {cycle} EUR per cycle",
+        "cost_value_unavailable": "Aircraft value",
+        "cost_unavailable": "Data unavailable",
+        "cost_footnote": (
+            "FlightCost has yet to record a published price for this type. The value is estimated from the monthly "
+            "lease rate above. The model assumes a {months}-month term, a {rate}% annual discount rate, "
+            "a {residual}% residual value and payments {timing}."
+        ),
+        "cost_footnote_unavailable": "An aircraft value requires a published price or a monthly lease rate.",
+        "cost_timing": ("at month end", "in advance"),
         "type_desc": ("{name}: {facts}.{rates} Free route economics on the {icao} — fuel, charges, crew, "
                       "maintenance, leasing, break-even load factor."),
+        "type_reference_desc": "Specifications for the {name} ({icao}), with aircraft value, lease and maintenance data where available.",
         "type_rates": " Lease rate about EUR {lease} a month, maintenance about EUR {mfh} per flight hour (estimate).",
         "type_h1": "{name} — specifications and route economics",
         "type_lead": ("{name} ({icao}){facts}. With FlightCost you can calculate any route on this type for free: "
@@ -459,19 +505,41 @@ T = {
         "a21n_title": "{name} ({icao}) — Preis, Leasing und technische Daten | FlightCost",
         "a21n_desc": ("Marktwert, monatliche Leasingrate und Wartungskosten des {name} mit Quellen. "
                       "Dazu Höchstabflugmasse, Tankkapazität und Flugkostenrechner."),
-        "a21n_cost_h": "Was kostet ein Airbus A321neo?",
-        "a21n_value": "Geschätzter Marktwert",
-        "a21n_lease": "Leasingschätzung für Neuflugzeuge",
-        "a21n_mro": "Direkte Wartungskosten",
-        "a21n_value_unit": "Mio. {currency}",
-        "a21n_lease_unit": "Tsd. {currency}",
-        "a21n_value_note": "Neuflugzeug",
-        "a21n_lease_note": "pro Monat",
-        "a21n_mro_note": "{total} USD mit Gemeinkosten",
-        "a21n_quarter": "{quarter}. Quartal {year}",
-        "a21n_source": "Originalquelle",
+        "cost_h": "Was kostet ein {name}?",
+        "cost_value": "Geschätzter Marktwert",
+        "cost_deal": "Kaufpreis aus einer Transaktion",
+        "cost_list": "Listenpreis",
+        "cost_lease": "Geschätzte Leasingrate",
+        "cost_lease_new": "Leasingschätzung für Neuflugzeuge",
+        "cost_mro": "Direkte Wartungskosten",
+        "cost_million": "Mio.",
+        "cost_thousand": "Tsd.",
+        "cost_new": "Neuflugzeug",
+        "cost_age": "Flugzeugalter {years} J.",
+        "cost_age_unknown": "Alter unbekannt",
+        "cost_monthly": "pro Monat",
+        "cost_mro_total": "{total} USD mit Gemeinkosten",
+        "cost_quarter": "{quarter}. Quartal {year}",
+        "cost_source": "Originalquelle",
+        "cost_model": "FlightCost-Modell",
+        "cost_model_value": "Modellierter Flugzeugwert",
+        "cost_model_value_detail": "Aus der Leasingrate abgeleitet",
+        "cost_model_lease": "Modellierte Leasingrate",
+        "cost_model_mro": "Modellierte Wartungskosten",
+        "cost_model_lease_detail": "pro Monat · nach MTOW und Generation",
+        "cost_model_mro_detail": "je Stunde + {cycle} EUR je Zyklus",
+        "cost_value_unavailable": "Flugzeugwert",
+        "cost_unavailable": "Kein Wert verfügbar",
+        "cost_footnote": (
+            "Im FlightCost-Katalog ist für diesen Typ bisher kein veröffentlichter Preis erfasst. "
+            "Der Wert ergibt sich aus der oben angegebenen Monatsrate. Das Modell rechnet mit {months} Monaten, "
+            "{rate} % Abzinsung pro Jahr, {residual} % Restwert und Zahlungen {timing}."
+        ),
+        "cost_footnote_unavailable": "Für den Flugzeugwert ist ein veröffentlichter Preis oder eine monatliche Leasingrate erforderlich.",
+        "cost_timing": ("am Monatsende", "im Voraus"),
         "type_desc": ("{name}: {facts}.{rates} Streckenwirtschaftlichkeit mit der {icao} kostenlos berechnen — "
                       "Treibstoff, Gebühren, Crew, Wartung, Leasing, Break-even-Auslastung."),
+        "type_reference_desc": "Technische Daten der {name} ({icao}) mit verfügbaren Angaben zu Flugzeugwert, Leasing und Wartung.",
         "type_rates": " Leasingrate etwa {lease} EUR im Monat, Wartung etwa {mfh} EUR je Flugstunde (Schätzung).",
         "type_h1": "{name} — technische Daten und Streckenwirtschaftlichkeit",
         "type_lead": ("{name} ({icao}){facts}. Mit FlightCost berechnen Sie jede Strecke mit diesem Typ kostenlos: "
@@ -705,9 +773,11 @@ details{margin:6px 0;border-bottom:1px solid var(--line2);padding:6px 0}summary{
 .type-cost-intro{max-width:840px}
 .type-cost-intro .lead{max-width:none}
 #aircraft-cost .kpis{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
-#aircraft-cost .kpi{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+#aircraft-cost .kpi{display:flex;flex-direction:column;gap:4px;line-height:1.4;overflow-wrap:anywhere}
 #aircraft-cost .kpi-source{margin-top:auto}
 #aircraft-cost .kpi-source a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#aircraft-cost .kpi sup{margin-left:4px;line-height:0}
+#aircraft-cost .cost-footnote{max-width:none;font-size:12px;margin:0 0 10px}
 @media(max-width:760px){#aircraft-cost .kpis{grid-template-columns:minmax(0,1fr)}}
 tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .p-doc{color:var(--doc)}.p-calc{color:var(--calc)}.p-guess{color:var(--guess)}
@@ -1411,16 +1481,17 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     icao, name = entry["icao"], name_of(entry, lang) or info.get("name") or entry["icao"]
     by = {f["field"]: f for f in info.get("fields", [])}
     facts = facts_line(lang, by)
-    fd = info.get("fleet_default") or {}
-    model_lease_eur = fd.get("lease_eur_month")
+    defaults = info.get("fleet_default") or {}
+    model_lease_eur = defaults.get("lease_eur_month")
+    fd = defaults
     if fd and (lease_market or {}).get("lease_eur_month") is not None:
         fd = {**fd, "lease_eur_month": lease_market["lease_eur_month"]}
     lease_eur = fd.get("lease_eur_month")
-    lead = t["type_lead"].format(name=name, icao=icao, facts=(" — " + facts) if facts else "")
-    intro = f'<p class="lead">{esc(lead)}</p>'
-    cost_summary, has_all_costs = a321neo_cost_summary(lang) if icao == "A21N" else ("", False)
-    if cost_summary:
-        intro = f'<div class="type-cost-intro">{intro}{cost_summary}</div>'
+    facts_suffix = f" — {facts}" if facts else ""
+    lead = (t["type_lead"].format(name=name, icao=icao, facts=facts_suffix) if entry.get("usable")
+            else f"{name} ({icao}){facts_suffix}.")
+    cost_summary, has_published_costs = aircraft_cost_summary(lang, name, icao, defaults)
+    intro = f'<div class="type-cost-intro"><p class="lead">{esc(lead)}</p>{cost_summary}</div>'
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › <a href="/{lang}/types">'
             f'{esc(t["nav_types"])}</a> › {esc(icao)}</div>',
             f"<h1>{esc(t['type_h1'].format(name=name, icao=icao))}</h1>", intro]
@@ -1508,9 +1579,12 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     if fd and entry.get("usable") and lease_eur is not None and fd.get("maint_eur_per_fh"):
         rates = t["type_rates"].format(lease=num(round(lease_eur, -3), lang, 0),
                                        mfh=num(round(fd["maint_eur_per_fh"], -1), lang, 0))
-    desc = t["type_desc"].format(name=name, icao=icao, facts=facts or icao, rates=rates)
+    if entry.get("usable"):
+        desc = t["type_desc"].format(name=name, icao=icao, facts=facts or icao, rates=rates)
+    else:
+        desc = t["type_reference_desc"].format(name=name, icao=icao)
     title = t["type_title"]
-    if has_all_costs:
+    if icao == "A21N" and has_published_costs:
         title = t["a21n_title"]
         desc = t["a21n_desc"].format(name=name)
     h = head(lang, title.format(name=name, icao=icao), desc[:300], site() + type_url(lang, icao),
@@ -1618,52 +1692,146 @@ def toir_block(lang: str, icao: str) -> str:
             f'<p class=dim>{esc(t["ts_src"])} <a href="/{lang}/research/toir">→</a></p>')
 
 
-def a321neo_cost_summary(lang: str) -> tuple[str, bool]:
-    """Короткий обзор данных карточки с периодами и ссылками на источники."""
+@dataclass(frozen=True)
+class _AircraftCostTile:
+    label: str
+    value: str
+    detail: str
+    period: str = ""
+    source: str = ""
+    url: str = ""
+
+    def render(self, note_ref: str = "") -> str:
+        source = f'<a href="{esc(self.url)}">{esc(self.source)}</a>' if self.url else esc(self.source)
+        reference = " · ".join(filter(None, (esc(self.period), source)))
+        return (f'<div class="kpi"><span>{esc(self.label)}</span>'
+                f'<strong class="fc-kpi-number">{esc(self.value)}</strong>'
+                f'<span class="fc-value-unit">{esc(self.detail)}{note_ref}</span>'
+                f'<span class="kpi-source">{reference}</span></div>')
+
+
+def _cost_num(value: float, lang: str) -> str:
+    rounded = round(float(value), 1)
+    return num(rounded, lang, 0 if rounded.is_integer() else 1)
+
+
+def _cost_money(bounds: tuple[float, float], lang: str, currency: str, *, monthly: bool = False) -> str:
+    t = T[lang]
+    if not monthly and bounds[0] >= 100_000:
+        scale, unit = 1_000_000, f'{t["cost_million"]} {currency}'
+    elif bounds[0] >= 100:
+        scale, unit = 1_000, f'{t["cost_thousand"]} {currency}'
+    else:
+        scale, unit = 1, currency
+    amounts = dict.fromkeys(_cost_num(value / scale, lang) for value in bounds)
+    return f'{"–".join(amounts)} {unit}'
+
+
+def _cost_observation(observations: list[dict], kind: str, new_gen: bool) -> dict | None:
+    rows = [row for row in observations
+            if row["kind"] == kind and (kind != "lease" or row.get("age") not in (None, ""))]
+    # Сопоставимые возрастные группы уже используются при расчёте годового лизинга.
+    if new_gen:
+        preferred = (row for row in rows if row.get("age") == "new")
+    else:
+        preferred = (row for row in rows if isinstance(row.get("age"), (int, float)) and 8 <= row["age"] <= 14)
+    return next(preferred, rows[0] if rows else None)
+
+
+def _quoted_cost_tile(lang: str, row: dict, bounds: tuple[float, float], currency: str) -> _AircraftCostTile:
+    t, kind, age = T[lang], row["kind"], row.get("age")
+    if age == "new":
+        age_text = t["cost_new"]
+    elif isinstance(age, (int, float)):
+        age_text = t["cost_age"].format(years=_cost_num(age, lang))
+    else:
+        age_text = t["cost_age_unknown"]
+    if kind == "lease":
+        label = t["cost_lease_new"] if age == "new" else t["cost_lease"]
+        details = (t["cost_monthly"], "" if age == "new" else age_text, row.get("variant"))
+    else:
+        label = t[f"cost_{kind}"]
+        details = (age_text, row.get("variant"))
+
+    period = str(row["month"])
+    if "-Q" in period:
+        year, quarter = period.split("-Q")
+        period = t["cost_quarter"].format(quarter=quarter, year=year)
+    publisher = (row.get("publisher") or "").partition(" (данные ")[0] or t["cost_source"]
+    return _AircraftCostTile(label, _cost_money(bounds, lang, currency, monthly=kind == "lease"),
+                             " · ".join(filter(None, details)), period, publisher, row["source"])
+
+
+def _valid_cost_rate(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
+
+
+def aircraft_cost_summary(lang: str, name: str, icao: str, defaults: dict) -> tuple[str, bool]:
+    """Опубликованные показатели типа и заготовки модели, если показателя нет в справочнике."""
     from . import prices
+    from .fleet import generation
+    from .solve import LEASE_TERMS, implied_aircraft_value
 
     t = T[lang]
-    observations = [row for row in reversed(prices.of("A21N"))
-                    if row.get("age") == "new" and row.get("source")]
-    tiles = []
-    for kind, scale in (("value", 1_000_000), ("lease", 1_000)):
-        row = next((obs for obs in observations if obs["kind"] == kind), None)
-        if row is None:
-            continue
-        low, high = (amount / scale for amount in prices.amount_bounds(row))
-        bounds = (low,) if low == high else (low, high)
-        amount = "–".join(num(value, lang, 0 if value.is_integer() else 1) for value in bounds)
-        unit = t[f"a21n_{kind}_unit"].format(currency=str(row.get("currency") or "USD").upper())
-        period = str(row["month"])
-        if "-Q" in period:
-            year, quarter = period.split("-Q")
-            period = t["a21n_quarter"].format(quarter=quarter, year=year)
-        note = t[f"a21n_{kind}_note"]
-        if row.get("variant"):
-            note = f"{note} · {row['variant']}"
-        publisher = (row.get("publisher") or "").partition(" (данные ")[0]
-        tiles.append((t[f"a21n_{kind}"], f"{amount} {unit}", note, period,
-                      row["source"], publisher or t["a21n_source"]))
+    observations = [row for row in reversed(prices.of(icao))
+                    if str(row.get("source") or "").startswith(("https://", "http://"))]
+    new_gen = generation(icao) == "new"
+    price_row = (_cost_observation(observations, "value", new_gen)
+                 or _cost_observation(observations, "deal", new_gen)
+                 or _cost_observation(observations, "list", new_gen))
+    lease_row = _cost_observation(observations, "lease", new_gen)
+    default_lease = defaults.get("lease_eur_month")
+    lease_bounds, lease_currency = None, "EUR"
+    if lease_row:
+        lease_bounds = prices.amount_bounds(lease_row)
+        lease_currency = str(lease_row.get("currency") or "USD").upper()
+        lease = _quoted_cost_tile(lang, lease_row, lease_bounds, lease_currency)
+    elif _valid_cost_rate(default_lease):
+        lease_bounds = (default_lease, default_lease)
+        lease = _AircraftCostTile(t["cost_model_lease"], _cost_money(lease_bounds, lang, lease_currency, monthly=True),
+                                 t["cost_model_lease_detail"], source=t["cost_model"])
+    else:
+        lease = _AircraftCostTile(t["cost_lease"], "—", t["cost_unavailable"])
 
-    series = toir_series("A21N")
+    footnote = ""
+    if price_row:
+        price = _quoted_cost_tile(lang, price_row, prices.amount_bounds(price_row),
+                                  str(price_row.get("currency") or "USD").upper())
+    elif lease_bounds:
+        low, high = (implied_aircraft_value(payment)["value"] for payment in lease_bounds)
+        price = _AircraftCostTile(t["cost_model_value"], f'≈ {_cost_money((low, high), lang, lease_currency)}',
+                                 t["cost_model_value_detail"], lease.period, t["cost_model"])
+        footnote = t["cost_footnote"].format(
+            months=LEASE_TERMS["months"], rate=_cost_num(100 * LEASE_TERMS["annual_rate"], lang),
+            residual=_cost_num(100 * LEASE_TERMS["balloon_share"], lang),
+            timing=t["cost_timing"][bool(LEASE_TERMS["in_advance"])],
+        )
+    else:
+        price = _AircraftCostTile(t["cost_value_unavailable"], "—", t["cost_unavailable"])
+        footnote = t["cost_footnote_unavailable"]
+
+    series = toir_series(icao)
+    hourly, cycle = defaults.get("maint_eur_per_fh"), defaults.get("maint_eur_per_fc")
     if series:
         year = max(series)
         direct, total, _, _ = series[year]
-        note = t["a21n_mro_note"].format(total=num(total, lang, 0))
-        tiles.append((t["a21n_mro"], f"{num(direct, lang, 0)} {t['ts_unit']}", note, str(year),
-                      f"/{lang}/research/toir", "Form 41"))
+        detail = t["cost_mro_total"].format(total=num(total, lang, 0))
+        maintenance = _AircraftCostTile(t["cost_mro"], f"{num(direct, lang, 0)} {t['ts_unit']}", detail,
+                                       str(year), "Form 41", f"/{lang}/research/toir")
+    elif _valid_cost_rate(hourly) and (_valid_cost_rate(cycle) or cycle == 0):
+        detail = t["cost_model_mro_detail"].format(cycle=_cost_num(cycle, lang))
+        maintenance = _AircraftCostTile(t["cost_model_mro"], f"{_cost_num(hourly, lang)} EUR", detail,
+                                       source=t["cost_model"])
+    else:
+        maintenance = _AircraftCostTile(t["cost_mro"], "—", t["cost_unavailable"])
 
-    if not tiles:
-        return "", False
-    rows = "".join(
-        f'<div class="kpi"><span>{esc(label)}</span><strong class="fc-kpi-number">{esc(value)}</strong>'
-        f'<span class="fc-value-unit">{esc(note)}</span>'
-        f'<span class="kpi-source">{esc(period)} · <a href="{esc(url)}">{esc(source)}</a></span></div>'
-        for label, value, note, period, url, source in tiles
-    )
+    note_ref = '<sup><a href="#aircraft-cost-note">1</a></sup>' if footnote else ""
+    note_html = f'<p id="aircraft-cost-note" class="dim cost-footnote">1. {esc(footnote)}</p>' if footnote else ""
+    title = esc(t["cost_h"].format(name=name))
+    rows = price.render(note_ref) + lease.render() + maintenance.render()
     return (f'<section id="aircraft-cost" aria-labelledby="aircraft-cost-title">'
-            f'<h2 id="aircraft-cost-title">{esc(t["a21n_cost_h"])}</h2><div class="kpis">{rows}</div></section>',
-            len(tiles) == 3)
+            f'<h2 id="aircraft-cost-title">{title}</h2><div class="kpis">{rows}</div>{note_html}</section>',
+            bool(price_row and price_row["kind"] == "value" and lease_row and series))
 
 
 US_CPI = Path(__file__).resolve().parents[1] / "data" / "macro" / "_us_cpi.yaml"

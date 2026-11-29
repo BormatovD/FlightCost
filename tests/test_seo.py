@@ -794,8 +794,60 @@ class TypeEconomics(unittest.TestCase):
 
         with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
             page = seo.type_page("en", {}, aircraft, [aircraft])
-            self.assertNotIn('id="aircraft-cost"', page)
+            summary = page.split('<section id="aircraft-cost"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(summary.count('<div class="kpi">'), 3)
+            self.assertEqual(summary.count("Data unavailable"), 3)
+            self.assertIn('href="#aircraft-cost-note"', summary)
             self.assertIn("specs, lease rate and operating cost", page.partition("</head>")[0])
+
+    def test_reference_only_type_shows_model_and_lease_assumptions_in_every_language(self):
+        from flightcostapp import prices
+
+        aircraft = {"icao": "B779", "name": "Boeing 777-9", "seats_typical": 426, "usable": False}
+        defaults = {"lease_eur_month": 400000, "maint_eur_per_fh": 650, "maint_eur_per_fc": 390}
+        expected = {"ru": "≈ 56,3 млн EUR", "en": "≈ 56.3 million EUR", "de": "≈ 56,3 Mio. EUR"}
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
+            for lang, value in expected.items():
+                with self.subTest(lang=lang):
+                    page = seo.type_page(lang, {"fleet_default": defaults}, aircraft, [aircraft])
+                    summary = page.split('<section id="aircraft-cost"', 1)[1].split("</section>", 1)[0]
+                    t = seo.T[lang]
+                    for expected_text in (value, t["cost_model_value"], t["cost_model_lease"], t["cost_model_mro"],
+                                          "650 EUR", t["cost_model_mro_detail"].format(cycle="390"), "144", "55",
+                                          t["cost_timing"][1]):
+                        self.assertIn(expected_text, summary)
+                    self.assertEqual(summary.count('<div class="kpi">'), 3)
+                    self.assertIn('href="#aircraft-cost-note"', summary)
+                    self.assertIn('id="aircraft-cost-note"', summary)
+                    self.assertNotIn('<a class="cta"', page)
+                    self.assertNotIn(t["type_lead"].format(name="Boeing 777-9", icao="B779", facts=""), page)
+
+    def test_missing_aircraft_value_uses_the_published_lease_range_in_its_own_currency(self):
+        from flightcostapp import prices
+
+        exact = {"kind": "lease", "value_low": 200, "value_high": 400, "scale": "k", "currency": "GBP",
+                 "month": "2024-Q2", "age": 12, "variant": "737-800BCF", "source": "https://example.test/lease"}
+        generic = {**exact, "month": "2025-Q3", "age": None, "source": "https://example.test/generic"}
+        defaults = {"lease_eur_month": 500000, "maint_eur_per_fh": 650, "maint_eur_per_fc": 390}
+        series = {2024: [825, 1190, 7, 1347771]}
+        with mock.patch.object(prices, "of", return_value=[exact, generic]), mock.patch.object(seo, "toir_series", return_value=series):
+            html, published = seo.aircraft_cost_summary("en", "Boeing 737-800", "B738", defaults)
+            self.assertFalse(published)
+            for text in ("≈ 28.1–56.3 million GBP", "200–400 thousand GBP", "Aircraft age 12 yr",
+                         "737-800BCF", "Q2 2024", exact["source"], "825 USD per block hour", "Form 41"):
+                self.assertIn(text, html)
+            self.assertNotIn(generic["source"], html)
+            self.assertNotIn("500 thousand EUR", html)
+            self.assertIn('id="aircraft-cost-note"', html)
+
+        list_price = {"kind": "list", "value": 100.5, "scale": "m", "currency": "USD",
+                      "month": "2018-01", "age": "new", "source": "https://example.test/list"}
+        with mock.patch.object(prices, "of", return_value=[list_price]), mock.patch.object(seo, "toir_series", return_value={}):
+            html, _ = seo.aircraft_cost_summary("en", "Boeing 737-800", "B738", defaults)
+            self.assertIn("List price", html)
+            self.assertIn("100.5 million USD", html)
+            self.assertIn("2018-01", html)
+            self.assertNotIn('id="aircraft-cost-note"', html)
 
     def test_block_translated_and_compared(self):
         e = seo.econ_summary(self.J)
