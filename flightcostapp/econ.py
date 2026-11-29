@@ -1731,6 +1731,18 @@ def route_economics(store: Store, origin: str, destination: str, *,
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
                              **given)
+        area_key = "occupied_area_m2"
+        if ctx[area_key] is None and any(
+            r.quantity_key == area_key and (r.matches(ctx) or area_key in r.unknown_keys(ctx))
+            for r in rules_
+        ):
+            span = res_.value("aircraft", f"{ac.icao}/span_m")
+            length = res_.value("aircraft", f"{ac.icao}/length_m")
+            if span is not None and span > 0 and length is not None and length > 0:
+                ctx[area_key] = span * length
+                rec(G5, f"Площадь стоянки {ap['icao']}", "размах крыла × максимальная длина",
+                    f"{span:g} × {length:g}", ctx[area_key], "м²", "derived",
+                    "габариты выбранного типа из справочника", node="i_charge_ctx")
         for k, v in sorted(given.items()):
             if k in ("operator", "terminal") and k not in scenario \
                     and k not in ref:
@@ -1841,8 +1853,9 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 mass_t = ac.mlw_t if r.mass_basis == "mlw" else ac.mtow_t
                 label = "MLW" if r.mass_basis == "mlw" else "MTOW"
                 rounding = f", округление {r.round_mass}" if r.round_mass else ""
+                threshold = f", масса сверх {r.threshold:g} т" if r.threshold else ""
                 mass_notes.append(f"{label} {mass_t:g} т, {r.rate:g} {r.currency}/"
-                                  f"{r.rate_unit}{rounding}")
+                                  f"{r.rate_unit}{threshold}{rounding}")
             rec(G5, f"Сбор {ap['icao']}: {CODE_RU.get(code, code)}",
                 f"правило airport_charge/{ap['icao']}/{code}",
                 "; ".join(mass_notes),

@@ -130,7 +130,7 @@ EVENT_COUNTS = {"movements": 2, "landings": 1, "turnarounds": 1,
 # аэропорт, вид массы или единицу (решение 0066).
 KG_PER_LB = 0.45359237                # международный фунт, точно
 MASS_BASIS = {"mtow": "mtow_t", "mlw": "mlw_t"}
-MASS_UNITS_T = {"tonne": 1.0, "1000lb": KG_PER_LB, "100kg": 0.1}
+MASS_UNITS_T = {"tonne": 1.0, "1000lb": KG_PER_LB, "100kg": 0.1, "500kg": 0.5}
 MASS_ROUND = {None, "ceil_unit", "nearest_unit", "floor_unit"}
 
 
@@ -151,7 +151,7 @@ def _per_mass(c, r):
             or r.round_mass not in MASS_ROUND:
         raise ValueError(f"некорректная массовая база у {r.code}: "
                          f"{r.mass_basis}/{r.rate_unit}/{r.round_mass}")
-    units = c[MASS_BASIS[r.mass_basis]] / MASS_UNITS_T[r.rate_unit]
+    units = max(0.0, c[MASS_BASIS[r.mass_basis]] - r.threshold) / MASS_UNITS_T[r.rate_unit]
     if r.round_mass == "ceil_unit":
         units = math.ceil(units - 1e-10)
     elif r.round_mass == "nearest_unit":
@@ -165,7 +165,7 @@ def _per_mass(c, r):
 QUANTITY_KEYS = {
     "pfc_pax", "fuel_us_gal", "unauthorized_gate_uses",
     "unauthorized_counter_positions", "unauthorized_parking_uses",
-    "ramp_notice_min", "irregular_notice_min", "spill_cleanup_min",
+    "ramp_notice_min", "irregular_notice_min", "spill_cleanup_min", "occupied_area_m2",
 }
 
 
@@ -356,6 +356,7 @@ KEY_ORIGIN = {
     "pax_per_mtow": "derived",
 }
 KEY_ORIGIN.update({k: "input" for k in SERVICE_INPUT_DOMAINS})
+KEY_ORIGIN["occupied_area_m2"] = "data"
 
 # Условие без адресата — тот же тихий отказ, что условие без источника:
 # оно попадёт в отчёт о полноте и не будет знать, кому адресовано.
@@ -489,7 +490,7 @@ class Rule:
     pct_of: str | None = None        # доля от другой статьи; "*" — от суммы
     round_mtow: str | None = None
     exponent: float = 0.5           # для per_service_unit: 0.5 en-route, 0.70 терминальный
-    threshold: float = 0.0          # для per_hour_above: порог в часах
+    threshold: float = 0.0          # per_mass: тонны; per_hour_above: часы
     source_note: str = ""
     # Достоверность ПРОЧТЕНИЯ — ось, независимая от происхождения
     # (решение 73). Ярус 3 с параметрикой — `estimated` по происхождению и
@@ -1191,6 +1192,10 @@ def self_check(rules: list[Rule]) -> list[str]:
     """
     dead = []
     for r in rules:
+        if r.base in {"per_mass", "per_quantity"} and (
+                isinstance(r.threshold, bool) or not isinstance(r.threshold, (int, float))
+                or not math.isfinite(r.threshold) or r.threshold < 0):
+            dead.append(f"{r.code}: {r.base} требует неотрицательный конечный threshold")
         if r.base == "per_quantity":
             if r.quantity_key not in QUANTITY_KEYS:
                 dead.append(f"{r.code}: per_quantity требует quantity_key из {sorted(QUANTITY_KEYS)}")
@@ -1201,9 +1206,6 @@ def self_check(rules: list[Rule]) -> list[str]:
                 dead.append(f"{r.code}: неизвестное округление round_quantity={r.round_quantity!r}")
             if r.pct_of is not None or r.round_mtow is not None:
                 dead.append(f"{r.code}: per_quantity несовместимо с pct_of/round_mtow")
-            if (isinstance(r.threshold, bool) or not isinstance(r.threshold, (int, float))
-                    or not math.isfinite(r.threshold) or r.threshold < 0):
-                dead.append(f"{r.code}: per_quantity требует неотрицательный конечный threshold")
         elif any(getattr(r, f) is not None for f in ("quantity_key", "quantity_unit", "round_quantity")):
             dead.append(f"{r.code}: quantity_key/quantity_unit/round_quantity только для per_quantity")
         if r.quantity_fallback is not None and (
