@@ -1,0 +1,290 @@
+{
+  "icao": "KSFO",
+  "valid_from": "2026-07-01",
+  "source": "San Francisco International Airport, Summary of Airport Charges, July 1, 2026, Fiscal Year 2026/27",
+  "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf",
+  "publisher": "San Francisco International Airport, Airport Commission",
+  "checked_at": "2026-11-23",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "rate": 6.99,
+      "minimum": 597,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "source_note": "Airfield Charges / Aircraft Landing Fees I(a), II, печатная стр. 3: Signatory, fixed-wing; максимум из 597 USD и 6.99 USD за 1000 lb approved maximum landing weight. Ограничение narrow/wide исключает rotary-wing; не универсальный тариф для всех ВС. Округление массы не установлено. Базовое начисление для платной коммерческой посадки без льгот. В fee_status задаётся применимая тарифная категория. Для Signatory и его Affiliate порядок Revenue Aircraft Arrival определён в §4.3 договора. Для одобренных льготных рейсов действует отдельный режим Air Carrier Incentive Program."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "rate": 8.74,
+      "minimum": 746,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "source_note": "Airfield Charges / Aircraft Landing Fees I(b), II, печатная стр. 3: Non-Signatory Landings, fixed-wing; максимум из 746 USD и 8.74 USD за 1000 lb approved maximum landing weight. Не применять к отдельной категории General Aviation. Ограничение narrow/wide исключает rotary-wing; округление массы не установлено. Базовое начисление для платной коммерческой посадки без льгот. В fee_status задаётся применимая тарифная категория. Для Signatory и его Affiliate порядок Revenue Aircraft Arrival определён в §4.3 договора. Для одобренных льготных рейсов действует отдельный режим Air Carrier Incentive Program."
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Rate per 1,000 pounds of approved maximum landing weight is based on the status of",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees I",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Signatory landing fee = $6.99 per thousand pounds.",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees I(a)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "$597",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, II Minimum Landing Fees, Signatory Landings / 1. Fixed-wing aircraft / Minimum Fee",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Aircraft landing fees are based on the greater of the minimum landing fee or a fee based on the total weight of the aircraft calculated at the rate per 1,000 pounds.",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees II",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Rate per 1,000 pounds of approved maximum landing weight is based on the status of",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees I",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Non-signatory landing fee = $8.74 per thousand pounds.",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees I(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "$746",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, II Minimum Landing Fees, Non-Signatory Landings / 3. Fixed-wing aircraft / Minimum Fee",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "fee_status": "non_signatory",
+        "body_class": [
+          "narrow",
+          "wide"
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "quote": "Aircraft landing fees are based on the greater of the minimum landing fee or a fee based on the total weight of the aircraft calculated at the rate per 1,000 pounds.",
+      "where": "SFO Summary of Charges FY26-27.pdf, печатная стр. 3, Aircraft Landing Fees II",
+      "confidence": "exact"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "when": {},
+      "reason": "Печатные стр. 3–4, Outdoor Aircraft Parking Fees: интервалы по MLW, а не MTOW; в when нет MLW. Кроме того, первая и последующие начатые восьмичасовые части имеют разные ставки. Нельзя заменять их равномерной почасовой ставкой или группировать по mtow_t.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, Outdoor Aircraft Parking Fees",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "terminal_usage",
+      "when": {
+        "terminal": [
+          "1",
+          "2",
+          "3"
+        ],
+        "common_use_holdroom": true
+      },
+      "reason": "Печатная стр. 7: Usage Fee per Departure и per Arrival — 303/348 USD (narrow/wide); Holdroom Only — 265/305 USD. Последний режим определяется принадлежностью и обслуживанием телетрапа авиакомпанией; такого условия нет в схеме, separate_bridge не означает airline owned and maintained. Не выбран один из взаимоисключающих тарифов.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, Common Use Fees—Domestic Terminals",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "terminal_it_domestic",
+      "when": {},
+      "reason": "Печатные стр. 7–8: Turn Fee — Domestic Airlines Operating in Dianne Feinstein International Terminal, включая Canada operations. Нельзя подменять категорию domestic airlines направлением flight=domestic либо национальностью operator. Доли Airport/SFOTEC и половинные обороты также требуют установленного режима обслуживания.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, Turn Fee—Domestic Airlines Operating in Dianne Feinstein International Terminal",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "terminal_joint_use",
+      "when": {
+        "joint_use": true
+      },
+      "reason": "Печатные стр. 6–7: 20% платы делится поровну между авиакомпаниями, 80% — по доле пассажиров. Нет арендуемой площади, числа пользователей и распределения; не тариф на отдельный рейс.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, Joint Use Space",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "terminal_international_seasonal_charter",
+      "when": {},
+      "reason": "Печатная стр. 8: пассажирская ставка равна International Joint Use charges / total enplanements and deplanements; фиксированная сумма не опубликована. Категории seasonal/charter в when нет. Не подставлена ставка другого терминала.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, International Seasonal and Charter Use",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "transborder",
+      "when": {},
+      "reason": "Печатная стр. 8: добровольная программа Mexico/Canada; Mexico Full Turn Fee 651 USD, Arrival Only Fee 267 USD, дополнительно FIS Joint Use и SFOTEC member fees. В схеме нет участия в программе и конкретной страны маршрута; численные ставки не сделаны безусловными.",
+      "source": "SFO, Summary of Airport Charges FY2026/27, Transborder Program Fee",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "baggage_claim",
+      "when": {
+        "terminal": [
+          "1",
+          "2",
+          "3"
+        ],
+        "common_use_baggage_claim": true
+      },
+      "reason": "Терминалы 1–3: $483/$555 за использование для narrow/wide. Начисляется за конкретное оплачиваемое использование на прилёте.",
+      "source": "San Francisco International Airport, Summary of Airport Charges, July 1, 2026, Fiscal Year 2026/27",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    },
+    {
+      "code": "ticket_counter",
+      "when": {
+        "terminal": [
+          "1",
+          "2",
+          "3"
+        ],
+        "common_use_counter": true
+      },
+      "reason": "Терминалы 1–3: $189/$217 за использование для narrow/wide. Нужен подтверждённый выбор между тарифом за операцию и опубликованной почасовой схемой.",
+      "source": "San Francisco International Airport, Summary of Airport Charges, July 1, 2026, Fiscal Year 2026/27",
+      "source_url": "https://www.flysfo.com/sites/default/files/2026-06/SFO%20Summary%20of%20Charges%20FY26-27.pdf"
+    }
+  ],
+  "doubts": [
+    "Покрыт базовый опубликованный посадочный сбор для коммерческих самолётов. Для льготной посадки необходимо отдельно проверить договор или подтверждение программы аэропорта.",
+    "Ставки Common Use, стоянки, сборы за трансграничную программу и договорные статьи сохранены с указанием нужных условий."
+  ]
+}

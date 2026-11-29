@@ -1,0 +1,571 @@
+{
+  "icao": "OMDB",
+  "valid_from": "2026-10-25",
+  "source": "Dubai Airports, Conditions of Use for Passenger and Cargo, Dubai International Airport (DXB), Northern Winter 2026, Reference DXB P&C NW26, clauses 9.2.2–9.2.8 and Annex 5 Schedule of Charges",
+  "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3",
+  "publisher": "Dubai Airports",
+  "checked_at": "2026-11-23",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 16.0,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          4
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Annex 5, печатная стр. 56, Charges on Landing; §9.2.2(a)–(b), печатная стр. 14. Passenger & Cargo, не General Aviation. Up to 4.5 tonnes: AED 16.00 per tonne. Один сбор покрывает посадку и последующий взлёт; MTOW округляется вверх до метрической тонны. Прочитано как ставка на всю MTOW соответствующего диапазона; порядок выбора диапазона относительно округления требует подтверждения, см. doubts. Автоматический расчёт ограничен массами до 4 т включительно, пока не подтверждён выбор ставки для (4; 4,5] т. Интерпретация: ставка диапазона применяется ко всей округлённой MTOW. Сумма до НДС."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 18.58,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          4.5,
+          45
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "reading_unconfirmed",
+      "source_note": "Annex 5, печатная стр. 56, Charges on Landing; §9.2.2(a)–(b), печатная стр. 14. Passenger & Cargo, не General Aviation. 4.5–45 tonnes: AED 18.58 per tonne. Один сбор на посадку и последующий взлёт; MTOW округляется вверх до метрической тонны. Прочитано как ставка на всю MTOW диапазона, а не предельная ставка на его часть; см. doubts. Интерпретация: ставка диапазона применяется ко всей округлённой MTOW. Сумма до НДС. Разница с последовательным начислением по ступеням составляет 11.61 AED на посадку.",
+      "error_cost": 11.61,
+      "confirm_by": "Dubai Airports, Aviation Revenue: подтвердить применение ставки диапазона ко всей MTOW или по последовательным ступеням."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 20.19,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          650
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "certainty": "reading_unconfirmed",
+      "source_note": "Annex 5, печатная стр. 56, Charges on Landing; §9.2.2(a)–(b), печатная стр. 14. Passenger & Cargo, не General Aviation. Over 45 tonnes: AED 20.19 per tonne. Один сбор на посадку и последующий взлёт; MTOW округляется вверх до метрической тонны. Прочитано как ставка на всю MTOW диапазона; 650 т — верхняя граница области mtow_t схемы, не опубликованный предел тарифа. См. doubts. Интерпретация: ставка диапазона применяется ко всей округлённой MTOW. Сумма до НДС. Разница с последовательным начислением по ступеням составляет 84.06 AED на посадку.",
+      "error_cost": 84.06,
+      "confirm_by": "Dubai Airports, Aviation Revenue: подтвердить применение ставки диапазона ко всей MTOW или по последовательным ступеням."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": 75.0,
+      "currency": "AED",
+      "events": "takeoff",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_note": "Annex 5, печатная стр. 56, Passenger Service Charges; §9.2.4, печатная стр. 15. AED 75 за вылетающего пассажира коммерческой авиакомпании. Здесь только local; количество должно исключать infants и aircraft crew. Освобождение транзита/трансфера при продолжении поездки в пределах 24 ч и начисление при более долгой стыковке не заменены общим правилом transfer/transit, см. unpriced. Сумма до НДС. Для PSC/PSSF/API число пассажиров сценария должно совпадать с облагаемым числом; PFC использует отдельный ввод pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": 5.0,
+      "currency": "AED",
+      "events": "takeoff",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_note": "Annex 5, печатная стр. 57, Passenger Security & Safety Fee; §9.2.5, печатная стр. 15. AED 5 за вылетающего пассажира коммерческой авиакомпании. Здесь только local; количество должно исключать infants и aircraft operating crew. Для transit/transfer необходимо учитывать 24-часовое исключение, см. unpriced. Сумма до НДС. Для PSC/PSSF/API число пассажиров сценария должно совпадать с облагаемым числом; PFC использует отдельный ввод pfc_pax."
+    },
+    {
+      "code": "api",
+      "base": "per_pax_per_movement",
+      "rate": 5.0,
+      "currency": "AED",
+      "events": "movement",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_note": "Annex 5, печатная стр. 57, Advance Passenger Information Fee; §9.2.6, печатная стр. 15. AED 5 за Arriving и за Departing Passenger коммерческой авиакомпании; для local отдельно на прибытие и вылет, не один раз на оборот. Количество должно исключать infants и aircraft operating crew. Transferring/Transiting также указаны в публикации, но их события начисления не подменены двумя local movements, см. unpriced. Сумма до НДС. Для PSC/PSSF/API число пассажиров сценария должно совпадать с облагаемым числом; PFC использует отдельный ввод pfc_pax."
+    },
+    {
+      "code": "pfc",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 50.0,
+      "currency": "AED",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_note": "Annex 5, печатная стр. 57, Passenger Facility Charges; §9.2.7(b), печатные стр. 15–16. AED 50 за emplaning passenger коммерческой авиакомпании. pfc_pax — фактическое число облагаемых пассажиров: исключить infants, aircraft operating crew и transit между рейсами с одинаковым номером. Не подставлять автоматически всех пассажиров; без pfc_pax расчёт неполный. Сумма до НДС. Для PSC/PSSF/API число пассажиров сценария должно совпадать с облагаемым числом; PFC использует отдельный ввод pfc_pax."
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "currency": "AED",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "narrow"
+      },
+      "certainty": "exact",
+      "rate": 289,
+      "threshold": 1.5,
+      "source_note": "Annex 5, Aircraft Parking Charges, narrow. Базовая ставка 289 AED за каждый начатый час сверх 1.5 ч с on-block. Следующая строка доводит ставку поздних часов до опубликованного уровня. Сумма до НДС."
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "currency": "AED",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "narrow"
+      },
+      "certainty": "exact",
+      "rate": 183,
+      "threshold": 2.5,
+      "source_note": "Annex 5, Aircraft Parking Charges, narrow. Сверх 2.5 ч с on-block применяется ставка 472 AED за начатый час. Разница 183 AED добавляется к базовой строке 289 AED. Сумма до НДС."
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "currency": "AED",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "wide"
+      },
+      "certainty": "exact",
+      "rate": 435,
+      "threshold": 3,
+      "source_note": "Annex 5, Aircraft Parking Charges, wide. Базовая ставка 435 AED за каждый начатый час сверх 3 ч с on-block. Следующая строка доводит ставку поздних часов до опубликованного уровня. Сумма до НДС."
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "currency": "AED",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "wide"
+      },
+      "certainty": "exact",
+      "rate": 362,
+      "threshold": 6,
+      "source_note": "Annex 5, Aircraft Parking Charges, wide. Сверх 6 ч с on-block применяется ставка 797 AED за начатый час. Разница 362 AED добавляется к базовой строке 435 AED. Сумма до НДС."
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          4
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Up to 4.5 tonnes AED 16.00 per tonne",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 56, Annex 5, Charges on Landing",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          4.5,
+          45
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "4.5 – 45 tonnes AED 18.58 per tonne",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 56, Annex 5, Charges on Landing",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          650
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Over 45 tonnes AED 20.19 per tonne",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 56, Annex 5, Charges on Landing",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          4
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Charges on landing apply to each landing and the subsequent take-off of an aircraft.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(a)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          4.5,
+          45
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Charges on landing apply to each landing and the subsequent take-off of an aircraft.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(a)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          650
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Charges on landing apply to each landing and the subsequent take-off of an aircraft.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(a)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          4
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "These charges are calculated, in accordance with the Schedule of Charges, based on the MTOW set out in the documents supplied by you under Clause 3.1 above, rounded up to the nearest metric tonne.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          4.5,
+          45
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "These charges are calculated, in accordance with the Schedule of Charges, based on the MTOW set out in the documents supplied by you under Clause 3.1 above, rounded up to the nearest metric tonne.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          650
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "These charges are calculated, in accordance with the Schedule of Charges, based on the MTOW set out in the documents supplied by you under Clause 3.1 above, rounded up to the nearest metric tonne.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 14, §9.2.2(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          650
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ]
+      },
+      "quote": "Effective 25th October 2026",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 56, колонтитул Annex 5",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "An amount of AED 75.00 per Departing Passenger.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 56, Annex 5, Passenger Service Charges",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "PSC are levied in accordance with the Schedule of Charges, for each Departing Passenger (excluding infants, aircraft crew, Transit and Transfer Passengers continuing travel within 24 hours of arrival).",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 15, §9.2.4(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "An amount of AED 5.00 per Departing Passenger.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 57, Annex 5, Passenger Security & Safety Fee",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "PSSF is levied in accordance with the Schedule of Charges for each Departing Passenger (excluding infants, aircraft operating crew and Transit/Transfer Passengers continuing travel within 24 hours of arrival).",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 15, §9.2.5(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "api",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "An Amount of AED 5.00 per Arriving, Departing, Transferring, Transiting Passenger.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 57, Annex 5, Advance Passenger Information Fee",
+      "confidence": "exact"
+    },
+    {
+      "code": "api",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quote": "API is levied in accordance with the Schedule of Charges for each Arriving, Departing, Transiting, Transferring Passenger (excluding infants and aircraft operating crew).",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 15, §9.2.6(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "pfc",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "An amount of AED 50.00 per emplaning passenger.",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатная стр. 57, Annex 5, Passenger Facility Charges",
+      "confidence": "exact"
+    },
+    {
+      "code": "pfc",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "PFC are levied in accordance with the Schedule of Charges for each Departing Passenger (excluding infants, aircraft operating crew and Passengers in transit between two flights with the same flight number).",
+      "where": "conditions-of-use---dxb-passenger-cargo-nw26.pdf, печатные стр. 15–16, §9.2.7(b)",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "narrow"
+      },
+      "quote": "289",
+      "where": "Annex 5, печатная стр. 56, Aircraft Parking Charges, narrow",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "narrow"
+      },
+      "quote": "472",
+      "where": "Annex 5, печатная стр. 56, Aircraft Parking Charges, narrow",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "wide"
+      },
+      "quote": "435",
+      "where": "Annex 5, печатная стр. 56, Aircraft Parking Charges, wide",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "body_class": "wide"
+      },
+      "quote": "797",
+      "where": "Annex 5, печатная стр. 56, Aircraft Parking Charges, wide",
+      "confidence": "exact"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "parking_pier",
+      "when": {
+        "separate_bridge": true
+      },
+      "reason": "Annex 5, печатная стр. 57: Aerobridge Occupancy Charge — «Charge per hour AED 645 every two hours or part of». Формулировка одновременно называет час и двухчасовой блок; однозначная расчётная единица не установлена. Не подменено ставкой AED 645 за час или AED 322.50 за час. Нужна фактическая длительность использования телетрапа, не автоматически вся стоянка.",
+      "source": "Dubai Airports, DXB Passenger & Cargo Conditions of Use NW26, §9.2.8 and Annex 5",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": [
+          "transfer",
+          "transit"
+        ]
+      },
+      "reason": "§9.2.4(b), печатная стр. 15: исключены Transit and Transfer Passengers continuing travel within 24 hours of arrival. Для более долгих стыковок применяется опубликованная PSC AED 75, но when не содержит длительности стыковки; не создано ни всеобщее освобождение, ни безусловное начисление.",
+      "source": "Dubai Airports, DXB Passenger & Cargo Conditions of Use NW26, §9.2.4 and Annex 5",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": [
+          "transfer",
+          "transit"
+        ]
+      },
+      "reason": "§9.2.5(b), печатная стр. 15: исключены Transit/Transfer Passengers continuing travel within 24 hours of arrival. Ставка PSSF AED 5 подтверждена, но длительность стыковки в when не представлена.",
+      "source": "Dubai Airports, DXB Passenger & Cargo Conditions of Use NW26, §9.2.5 and Annex 5",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    },
+    {
+      "code": "api",
+      "when": {
+        "pax_type": [
+          "transfer",
+          "transit"
+        ]
+      },
+      "reason": "§9.2.6 и Annex 5, печатные стр. 15 и 57: AED 5 за каждого Arriving, Departing, Transferring, Transiting Passenger. Для transfer/transit требуется установить число облагаемых событий, не удваивая плату автоматически за прибытие и вылет и не добавляя ещё один сбор за тот же транзит.",
+      "source": "Dubai Airports, DXB Passenger & Cargo Conditions of Use NW26, §9.2.6 and Annex 5",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          4,
+          4.5
+        ]
+      },
+      "reason": "Для MTOW свыше 4 т и до 4,5 т включительно требуется уточнить, по какой массе выбирают диапазон — исходной или округлённой. Правило до 4 т включает ровно 4 т.",
+      "source": "Dubai Airports, Conditions of Use for Passenger and Cargo, Dubai International Airport (DXB), Northern Winter 2026, Reference DXB P&C NW26, clauses 9.2.2–9.2.8 and Annex 5 Schedule of Charges",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    },
+    {
+      "code": "parking_integrator",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "reason": "Отдельная надбавка к стоянке применяется к интеграторам при выполнении условий Annex 5. Обычная составляющая стоянки рассчитывается по опубликованной шкале.",
+      "source": "Dubai Airports, Conditions of Use for Passenger and Cargo, Dubai International Airport (DXB), Northern Winter 2026, Reference DXB P&C NW26, clauses 9.2.2–9.2.8 and Annex 5 Schedule of Charges",
+      "source_url": "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/conditions-of-use---dxb-passenger-cargo-nw26.pdf?sfvrsn=2d3983a2_3"
+    }
+  ],
+  "doubts": [
+    "Тариф Passenger & Cargo NW26 действует с 25 октября 2026 года. Для двух старших диапазонов посадки отмечена разница между начислением на всю MTOW и последовательными ступенями. Узкий участок свыше 4 т и до 4,5 т оставлен открытым до подтверждения порядка округления.",
+    "Пассажирские сборы PSC, PSSF и API применены к локальному пассажиропотоку. Сумма требует корректного числа облагаемых пассажиров. PFC имеет отдельное количество pfc_pax.",
+    "Обычная стоянка считается по начатым часам и опубликованным границам. Интеграторская надбавка, режимы телетрапа и применимость НДС требуют отдельных данных."
+  ]
+}
