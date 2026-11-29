@@ -912,7 +912,105 @@
     ]
    },
    "source_note": "Art. 7 / Appendix I 2025, €3,70 per 1.000 kg per 24 hours or part thereof; бесплатно < 6 ч 15 мин; здесь 3 начатых суток. Исключение ночи 23:00-06:00 из времени стоянки (Art. 7) не выражается — для ночёвки сумма завышена. Стоянка свыше 78 ч не заведена"
-  }
+  },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 109.0,
+    "when": {
+     "noise_cat": 1
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S1: 109.00 EUR × 1.00. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 65.4,
+    "when": {
+     "noise_cat": 2
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S2: 109.00 EUR × 0.60. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 54.5,
+    "when": {
+     "noise_cat": 3
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S3: 109.00 EUR × 0.50. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 49.05,
+    "when": {
+     "noise_cat": 4
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S4: 109.00 EUR × 0.45. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 43.6,
+    "when": {
+     "noise_cat": 5
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S5: 109.00 EUR × 0.40. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 38.15,
+    "when": {
+     "noise_cat": 6
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S6: 109.00 EUR × 0.35. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   },
+   {
+    "code": "noise_program",
+    "base": "per_movement",
+    "events": "landing",
+    "currency": "EUR",
+    "rate": 32.7,
+    "when": {
+     "noise_cat": 7
+    },
+    "source": "Ministerie van Infrastructuur en Waterstaat, Regeling luchtvaartheffingen, art. 9",
+    "source_url": "https://wetten.overheid.nl/BWBR0019721/2024-07-01#Artikel9",
+    "source_note": "Wet luchtvaart art. 8a.38 §§2, 5–6; Regeling luchtvaartheffingen art. 9; оператор, Charges & Conditions 2026 p. 22. GIS-4 с гражданского ВС за посадку, локальная шумовая категория S7: 109.00 EUR × 0.30. Отдельно от базовой посадочной и взлётной ставки. До покрытия расходов программы.",
+    "valid_from": "2026-01-01"
+   }
  ],
  "scales": {
   "noise_cat": 7
