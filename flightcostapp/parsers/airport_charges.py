@@ -50,7 +50,6 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
     for d in docs:
         name = d.get("icao") or d.get("state") or "<без имени>"
         try:
-            _tariff_date(d.get("valid_from"), "valid_from")
             got = _state(d, ctx) if "state" in d else _one(d, ctx)
             facts += got
             ok += 1
@@ -319,6 +318,7 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
         raise ValueError(
             f"{icao}: узел карты не задан — ни `node` источника в реестре, ни "
             f"`map_node` в документе. Без узла тариф не сверяется с картой")
+    _tariff_date(d.get("valid_from"), "valid_from")
     parsed = [Rule(**_bare(raw)) for raw in d["rules"]]
     dead = self_check(parsed)
     if dead:
@@ -398,6 +398,7 @@ def _state(d: dict, ctx: dict) -> list["Fact"]:
     st = d["state"].upper()
     if not d.get("source_url"):
         raise ValueError(f"{st}: не указан source_url")
+    _tariff_date(d.get("valid_from"), "valid_from")
     rules = list(d["rules"])
     for icao, extra in (d.get("airport_extra") or {}).items():
         rules += list(extra)
