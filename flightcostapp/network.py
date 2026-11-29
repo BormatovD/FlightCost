@@ -520,10 +520,10 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
         if c > 0:
             try:
                 from .traffic import obs_seats
-                seats, why = obs_seats(store, p.a_icao, p.b_icao, as_of)
+                observed_seats, why = obs_seats(store, p.a_icao, p.b_icao, as_of)
             except Exception:                              # noqa: BLE001
-                seats, why = None, ""
-            p.market_est_pax = c * WEEKS_PER_MONTH * (seats or MARKET_SEATS) * MARKET_LF
+                observed_seats, why = None, ""
+            p.market_est_pax = c * WEEKS_PER_MONTH * (observed_seats or MARKET_SEATS) * MARKET_LF
             p.market_est_src = (f"оценка: наблюдённые рейсы × "
                                 f"{why or str(MARKET_SEATS) + ' кресел (типы не известны)'} × "
                                 f"загрузка {MARKET_LF:.2f}")

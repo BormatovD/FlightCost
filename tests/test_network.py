@@ -239,6 +239,17 @@ class Formation(unittest.TestCase):
         self.assertTrue(p.market_src.startswith("оценка"))
         self.assertEqual((p.market_kind, p.legs[0].fare_kind), ("adsb", "market"))
 
+    def test_observed_seats_do_not_replace_explicit_layout_on_the_next_pair(self):
+        freq = {"EDDF-LEBL/2026-09-01": 2, "LEBL-EDDF/2026-09-01": 2}
+        with (patch(__name__ + ".fake_core", wraps=fake_core) as core,
+              patch("flightcostapp.traffic.obs_seats", return_value=(201, "наблюдение"))):
+            pairs = form(FakeStore(all_fares(), freq), airports=("FRA", "BCN", "DEL"),
+                         base="FRA", hub_only=True, seats=180)
+
+        self.assertEqual([(p.key, p.status) for p in pairs], [("FRA-BCN", "ok"), ("FRA-DEL", "ok")])
+        self.assertAlmostEqual(pairs[0].market_est_pax, 28 * N.WEEKS_PER_MONTH * 201 * N.MARKET_LF)
+        self.assertEqual({call.kwargs["seats"] for call in core.call_args_list}, {180})
+
     def test_unobserved_pair_is_not_an_empty_market(self):
         # Наблюдения есть только по DME–ALA. У OVB–ALA рейсов не видели —
         # это не «поток 0», а отсутствие оценки: дорога модели открыта.
