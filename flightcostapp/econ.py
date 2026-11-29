@@ -1749,7 +1749,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         report: dict = {}
         lines = evaluate(rules_, ctx, report=report,
                          fx=lambda cur: store.value("fx", cur, as_of),
-                         unpriced=unpriced, not_applicable=load_report["not_applicable"],
+                         unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
