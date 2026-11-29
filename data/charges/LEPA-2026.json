@@ -4,7 +4,7 @@
   "source": "Aena SME S.A., Guía de Tarifas 2026, издание август. Пальма-де-Мальорка входит в группу «Alicante-Elche, Gran Canaria, Tenerife Sur, Málaga-Costa del Sol y Palma de Mallorca»",
   "source_url": "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576874695617&ssbinary=true",
   "publisher": "Aena SME S.A., надзор за тарифами — CNMC, рамка DORA",
-  "checked_at": "2026-09-03",
+  "checked_at": "2026-11-29",
   "rules": [
     {
       "code": "landing",
@@ -318,6 +318,522 @@
       "base": "per_departing_pax",
       "rate": 0.0485,
       "source_note": "разд. 2.6.2, за пользование аэропортом при наземном обслуживании пассажиров (группа услуг 2), за вылетающего пассажира"
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.17,
+      "currency": "EUR",
+      "when": {
+        "dest": "schengen",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "EBBR",
+          "EDDB",
+          "EDDH",
+          "EDDF",
+          "EDDL",
+          "EDDM",
+          "EDDS",
+          "EDDV",
+          "EFHK",
+          "EHAM",
+          "EKCH",
+          "ENGM",
+          "ESSA",
+          "LFLL",
+          "LFMN",
+          "LFPG",
+          "LFPO",
+          "LIMC",
+          "LIRF",
+          "LKPR",
+          "LOWW",
+          "LPPT"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.17,
+      "currency": "EUR",
+      "when": {
+        "dest": "schengen",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "EBBR",
+          "EDDB",
+          "EDDH",
+          "EDDF",
+          "EDDL",
+          "EDDM",
+          "EDDS",
+          "EDDV",
+          "EFHK",
+          "EHAM",
+          "EKCH",
+          "ENGM",
+          "ESSA",
+          "LFLL",
+          "LFMN",
+          "LFPG",
+          "LFPO",
+          "LIMC",
+          "LIRF",
+          "LKPR",
+          "LOWW",
+          "LPPT"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.17,
+      "currency": "EUR",
+      "when": {
+        "dest": "eu_non_schengen",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.17,
+      "currency": "EUR",
+      "when": {
+        "dest": "eu_non_schengen",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.758,
+      "currency": "EUR",
+      "when": {
+        "dest": "europe_non_eu",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.758,
+      "currency": "EUR",
+      "when": {
+        "dest": "europe_non_eu",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.758,
+      "currency": "EUR",
+      "when": {
+        "dest": "intercontinental",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "DTTA",
+          "GMMN",
+          "GMMX",
+          "HECA"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.758,
+      "currency": "EUR",
+      "when": {
+        "dest": "intercontinental",
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "DTTA",
+          "GMMN",
+          "GMMX",
+          "HECA"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -0.702,
+      "currency": "EUR",
+      "when": {
+        "dest": "schengen",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "EBBR",
+          "EDDB",
+          "EDDH",
+          "EDDF",
+          "EDDL",
+          "EDDM",
+          "EDDS",
+          "EDDV",
+          "EFHK",
+          "EHAM",
+          "EKCH",
+          "ENGM",
+          "ESSA",
+          "LFLL",
+          "LFMN",
+          "LFPG",
+          "LFPO",
+          "LIMC",
+          "LIRF",
+          "LKPR",
+          "LOWW",
+          "LPPT"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -0.702,
+      "currency": "EUR",
+      "when": {
+        "dest": "schengen",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "EBBR",
+          "EDDB",
+          "EDDH",
+          "EDDF",
+          "EDDL",
+          "EDDM",
+          "EDDS",
+          "EDDV",
+          "EFHK",
+          "EHAM",
+          "EKCH",
+          "ENGM",
+          "ESSA",
+          "LFLL",
+          "LFMN",
+          "LFPG",
+          "LFPO",
+          "LIMC",
+          "LIRF",
+          "LKPR",
+          "LOWW",
+          "LPPT"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -0.702,
+      "currency": "EUR",
+      "when": {
+        "dest": "eu_non_schengen",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -0.702,
+      "currency": "EUR",
+      "when": {
+        "dest": "eu_non_schengen",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.0548,
+      "currency": "EUR",
+      "when": {
+        "dest": "europe_non_eu",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.0548,
+      "currency": "EUR",
+      "when": {
+        "dest": "europe_non_eu",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.0548,
+      "currency": "EUR",
+      "when": {
+        "dest": "intercontinental",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "DTTA",
+          "GMMN",
+          "GMMX",
+          "HECA"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": -1.0548,
+      "currency": "EUR",
+      "when": {
+        "dest": "intercontinental",
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "other": [
+          "DTTA",
+          "GMMN",
+          "GMMX",
+          "HECA"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -0.798,
+      "currency": "EUR",
+      "when": {
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -0.798,
+      "currency": "EUR",
+      "when": {
+        "pax_type": "local",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -0.4788,
+      "currency": "EUR",
+      "when": {
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": -0.4788,
+      "currency": "EUR",
+      "when": {
+        "pax_type": "transfer",
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+      "source_note": "§2.2 и §2.2.1, с. 18. Скидка 20% в Пальме с ноября по март включительно на соответствующую ставку с облагаемого вылетающего пассажира. Для пересадки ставка уже учитывает скидку 40%: один билет, до 12 часов включительно, другой номер рейса и пункт назначения, отличный от пункта отправления."
     }
   ]
 }

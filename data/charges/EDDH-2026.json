@@ -4,7 +4,7 @@
  "source": "Flughafen Hamburg GmbH, Flughafenentgelte, Stand 1. April 2026",
  "source_url": "https://www.hamburg-airport.de/resource/blob/92528/dc96fabd699f26bc46eaad3fd5d52854/flughafenentgelte-april-2026-data.pdf",
  "publisher": "Flughafen Hamburg GmbH",
- "checked_at": "2026-10-29",
+ "checked_at": "2026-11-29",
  "scales": {
   "noise_cat": 7
  },
@@ -365,6 +365,28 @@
    "currency": "EUR",
    "events": "turnaround",
    "source_note": "PRM-Entgelt 0,76 EUR je Fluggast an Bord beim Start"
+  },
+  {
+   "code": "waste",
+   "base": "per_arriving_pax",
+   "rate": 0.0801,
+   "currency": "EUR",
+   "events": "landing",
+   "source_note": "§2.2.4, с. 25. Ver- und Entsorgungsentgelt за каждого пассажира на борту при посадке. Инфраструктура воды, туалетных жидкостей и отходов. Платит авиакомпания. Транспортировка, заправка водой и откачка туалета отдельно."
+  },
+  {
+   "code": "cup",
+   "base": "per_departing_pax",
+   "rate": 0.12,
+   "currency": "EUR",
+   "events": "takeoff",
+   "when": {
+    "pax_type": [
+     "local",
+     "transfer"
+    ]
+   },
+   "source_note": "§2.3.2, с. 27. За каждого присоединяющегося пассажира (Zusteiger) при взлёте. Наличие CUPPS оплачивается даже при ручной регистрации. Прямой транзит, продолжающий полёт на том же ВС, выделен в §1.2.3."
   }
  ]
 }
