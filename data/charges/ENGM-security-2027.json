@@ -1,0 +1,22 @@
+{
+  "icao": "ENGM",
+  "valid_from": "2027-01-01",
+  "source": "Avinor AIS, AIC I 09/2026 Changes to security charge, 04.11.2026",
+  "source_url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/en_circ_2026_i_009_en.pdf",
+  "publisher": "Avinor AS / Luftfartstilsynet",
+  "checked_at": "2026-11-29",
+  "certainty": "exact",
+  "icao_note": "Частичный черновик с изменившимися ставками. Для существующих ключей сверять вместе с полной действующей редакцией.",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": 78,
+      "currency": "NOK",
+      "when": {
+        "pax_type": "local"
+      },
+      "source_note": "AIC I 09/2026, с. 1, 78 NOK за вылетающего с 01.01.2027; применимость к вылетающим начальным пассажирам, трансфер и транзит освобождены согласно действующей методике Avinor §7.3."
+    }
+  ]
+}
