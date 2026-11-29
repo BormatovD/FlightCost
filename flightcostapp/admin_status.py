@@ -329,42 +329,48 @@ def _charge_review(master, now):
             continue
         if stat.S_ISREG(info.st_mode):
             candidates.append((info.st_mtime, path, match[1]))
-    result, seen = [], set()
+    result, comparisons, seen = [], [], set()
     today = now.date().isoformat()
+    for _, path, code in sorted(candidates, reverse=True):
+        if len(result) >= 12:
+            break
+        if code in seen:
+            continue
+        seen.add(code)
+        document, _ = _document(path, 1536 * 1024)
+        row = {"icao": code, "file": path.name}
+        result.append(row)
+        metadata = {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}
+        try:
+            if document.get("icao") != code:
+                raise ValueError("wrong airport")
+            facts = parse(json.dumps(document, ensure_ascii=False).encode(), metadata)
+            rates = [f for f in facts if (f.value_text or f.unit == "minimum")
+                     and f.key.startswith(code + "/") and "/_" not in f.key]
+            starts = [date.fromisoformat(f.valid_from).isoformat() for f in rates]
+            if not starts:
+                raise ValueError("no rates")
+            day = max(today, min(starts))
+            until = document.get("valid_to")
+            if until and date.fromisoformat(until).isoformat() <= day:
+                row.update(status="expired", date=day)
+                continue
+            current = {f.key: (f.value, f.currency, f.unit) for f in rates if f.valid_from <= day
+                       and (f.valid_to is None or day < f.valid_to)}
+            link = urlsplit(document.get("source_url", ""))
+            source = link.geturl() if (link.scheme in ("http", "https")
+                                      and link.hostname and not link.username) else None
+        except (TypeError, ValueError, RecursionError):
+            row["status"] = "needs_review"
+            continue
+        row.update(date=day, source=source, unpriced=sum("/_unpriced/" in f.key for f in facts))
+        comparisons.append((row, current))
+    # Only the database comparison counts against the SQLite deadline.
+    # Parsing several operator documents can exceed it under the snapshot service's CPU quota.
     try:
         with _readonly(master, 2) as db:
-            for _, path, code in sorted(candidates, reverse=True):
-                if len(result) >= 12:
-                    break
-                if code in seen:
-                    continue
-                seen.add(code)
-                document, _ = _document(path, 1536 * 1024)
-                row = {"icao": code, "file": path.name}
-                result.append(row)
-                metadata = {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}
-                try:
-                    if document.get("icao") != code:
-                        raise ValueError("wrong airport")
-                    facts = parse(json.dumps(document, ensure_ascii=False).encode(), metadata)
-                    rates = [f for f in facts if (f.value_text or f.unit == "minimum")
-                             and f.key.startswith(code + "/") and "/_" not in f.key]
-                    starts = [date.fromisoformat(f.valid_from).isoformat() for f in rates]
-                    if not starts:
-                        raise ValueError("no rates")
-                    day = max(today, min(starts))
-                    until = document.get("valid_to")
-                    if until and date.fromisoformat(until).isoformat() <= day:
-                        row.update(status="expired", date=day)
-                        continue
-                    current = {f.key: (f.value, f.currency, f.unit) for f in rates if f.valid_from <= day
-                               and (f.valid_to is None or day < f.valid_to)}
-                    link = urlsplit(document.get("source_url", ""))
-                    source = link.geturl() if (link.scheme in ("http", "https")
-                                              and link.hostname and not link.username) else None
-                except (TypeError, ValueError, RecursionError):
-                    row["status"] = "needs_review"
-                    continue
+            for row, current in comparisons:
+                code, day = row["icao"], row["date"]
                 before = {}
                 for key, value, currency, unit in db.execute("""
                     SELECT key, value, currency, unit FROM facts
@@ -384,10 +390,8 @@ def _charge_review(master, now):
                                     "before": before[key][0] if key in before else None,
                                     "after": amount, "currency": currency,
                                     "base": "минимум" if unit == "minimum" else BASE_RU.get(unit, unit)})
-                row.update(status="compared", date=day, source=source,
-                           added=len(added), changed=len(altered), omitted=len(before.keys() - current.keys()),
-                           published=len(before), unpriced=sum("/_unpriced/" in f.key for f in facts),
-                           samples=samples)
+                row.update(status="compared", added=len(added), changed=len(altered),
+                           omitted=len(before.keys() - current.keys()), published=len(before), samples=samples)
     except (OSError, sqlite3.Error):
         return []
     return result
