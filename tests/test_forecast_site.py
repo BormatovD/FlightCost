@@ -89,9 +89,9 @@ class ForecastSite(unittest.TestCase):
             with patch.object(forecast_release, "RELEASES", releases), patch.object(forecast_release, "EDITION", edition):
                 self.assertEqual(request(root, "/forecast")[0], 302)
                 for lang, heading, date_text, segment_text in (
-                    ("ru", "Прогноз пассажирских авиаперевозок", "15.06.2027", "пассажирских сегментах"),
+                    ("ru", "Прогноз пассажиропотока", "15.06.2027", "пассажирских сегментах"),
                     ("en", "Air passenger demand", "2027-06-15", "passenger segments"),
-                    ("de", "Prognose für Passagiernachfrage", "15.06.2027", "Passagiersegmenten"),
+                    ("de", "Prognose des Fluggastaufkommens", "15.06.2027", "Passagiersegmenten"),
                 ):
                     url = f"/{lang}/forecast"
                     with self.subTest(lang=lang):
