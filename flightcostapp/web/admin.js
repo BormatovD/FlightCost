@@ -24,6 +24,26 @@ const shortDateFormat = new Intl.DateTimeFormat("ru-RU", {
 });
 const number = value => Number.isFinite(value) ? numberFormat.format(value) : "—";
 const list = value => Array.isArray(value) ? value : [];
+const publishedChargeComparisons = [
+  ["DAAG", "Алжир", "LFPG", "29.11.2026", 1713.394794797351, 2352.9751917619,
+    "Добавлено 1 300 DZD за вылетающего пассажира. Посадочная ставка сохранена.",
+    "https://www.joradp.dz/FTP/jo-francais/2016/F2016006.pdf#page=30"],
+  ["LEPA", "Пальма", "LFPG", "29.11.2026", 2888.659394, 2743.027394,
+    "В ноябре скидка 20% на обслуживание пассажиров и безопасность. При запросе без месяца работают базовые ставки.",
+    "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18"],
+  ["EDDB", "Берлин", "EDDM", "29.11.2026", 2662.2515, 2728.1115,
+    "Добавлено 0,89 € за обслуживание маломобильных пассажиров на вылет.",
+    "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"],
+  ["EFHK", "Хельсинки", "EDDM", "01.01.2027", 3430.8165, 3475.2565,
+    "С 1 января меняются пассажирская ставка, безопасность, стоянка и сопровождение. Сценарий с тремя часами на перроне.",
+    "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges_0.pdf"],
+  ["OTHH", "Доха", "OMDB", "29.11.2026", 1615.859008341379, 1601.2904443487114,
+    "При стоянке два часа у телетрапа новая версия учитывает бесплатное окно.",
+    "https://www.aim.gov.qa/eaip/2020-09-10-AIRAC/html/eAIP/GEN-4.1-en-GB.html"],
+];
+const chargeViewButtons = [...document.querySelectorAll("[data-charge-view]")];
+let chargeView = "published";
+let chargeDraftReviews = [];
 let busy = false;
 let agentActive = false;
 let accessExpired = false;
@@ -87,6 +107,99 @@ function renderRows(id, entries, rowValues, empty) {
 function displaySummary(id, label, count) {
   document.getElementById(id).textContent =
     Number.isFinite(count) ? label + " · " + number(count) : label;
+}
+
+function chargeReviewSource(url) {
+  try {
+    const source = new URL(url);
+    if (!["https:", "http:"].includes(source.protocol) || source.username || source.password) return null;
+    const link = node("a", "Тарифный документ");
+    link.href = source.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  } catch {
+    return null;
+  }
+}
+
+function publishedChargeRow(entry) {
+  const [icao, name, counterpart, day, before, after, note, url] = entry;
+  const result = node("details", null, "charge-review-entry");
+  result.name = "charge-review-items";
+  const heading = node("summary");
+  const route = node("span", null, "charge-review-route");
+  route.append(node("strong", name), node("span", icao + " → " + counterpart + " · " + day, "row-meta"));
+  const delta = after - before;
+  const values = node("span", null, "charge-review-values");
+  values.append(node("span", number(before) + " → " + number(after) + " €"),
+    node("strong", (delta > 0 ? "+" : "−") + number(Math.abs(delta)) + " €"));
+  const track = node("span", null, "charge-review-track");
+  track.setAttribute("aria-hidden", "true");
+  const fill = node("span");
+  fill.style.width = Math.max(2, Math.abs(delta) / 650 * 100) + "%";
+  track.append(fill);
+  values.append(track);
+  heading.append(route, values);
+  const body = node("div", null, "charge-review-body");
+  body.append(node("p", note));
+  const source = chargeReviewSource(url);
+  if (source) body.append(source);
+  result.append(heading, body);
+  return result;
+}
+
+function draftChargeRow(row) {
+  const result = node("details", null, "charge-review-entry");
+  result.name = "charge-review-items";
+  const heading = node("summary");
+  const route = node("span", null, "charge-review-route");
+  const summary = row.status === "compared" ? [
+    "Новые " + number(row.added), "Сменили значение " + number(row.changed),
+    row.omitted ? "Вне черновика " + number(row.omitted) : "",
+  ].filter(Boolean).join(" · ") : row.status === "expired" ? "Редакция завершилась" : "Нужна проверка файла";
+  route.append(node("strong", row.icao), node("span", row.date || "", "row-meta"));
+  heading.append(route, node("span", summary, "charge-review-values"));
+  const body = node("div", null, "charge-review-body");
+  body.append(node("p", row.file, "row-meta"));
+  if (row.status === "compared") {
+    if (row.omitted) body.append(node("p", "Проверьте сохранение действующих ставок при подстановке файла.", "charge-review-warning"));
+    if (!row.published) body.append(node("p", "Проверьте сохранение оценки оборота при импорте.", "charge-review-warning"));
+    if (row.unpriced) body.append(node("p", "Статьи без цены · " + number(row.unpriced), "row-meta"));
+    const rates = node("ul", null, "rows");
+    for (const rate of list(row.samples)) {
+      const entry = node("li", null, "row");
+      entry.append(node("strong", rate.article), node("span",
+        (Number.isFinite(rate.before) ? number(rate.before) + " → " : "") + number(rate.after) +
+          " " + rate.currency + " · " + rate.base, "row-meta"));
+      rates.append(entry);
+    }
+    if (rates.childElementCount) body.append(rates);
+    const source = chargeReviewSource(row.source);
+    if (source) body.append(source);
+  }
+  result.append(heading, body);
+  return result;
+}
+
+function renderChargeReview() {
+  const published = chargeView === "published";
+  for (const button of chargeViewButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.chargeView === chargeView));
+  }
+  document.getElementById("charge-review-context").textContent = published
+    ? "Сверка №87 и №88 от 29.11.2026 · A320, 78 т, 148 пассажиров · оба аэропорта за рейс"
+    : "Сравнение ставок на дату редакции · последние черновики по 12 аэропортам";
+  const rows = published ? publishedChargeComparisons.map(publishedChargeRow) : chargeDraftReviews.map(draftChargeRow);
+  document.getElementById("charge-review-rows").replaceChildren(
+    ...(rows.length ? rows : [node("p", "Сравнение черновиков пока отсутствует в снимке панели.", "dim")]));
+}
+
+for (const button of chargeViewButtons) {
+  button.addEventListener("click", () => {
+    chargeView = button.dataset.chargeView;
+    renderChargeReview();
+  });
 }
 
 function renderCharges(updates) {
@@ -316,6 +429,8 @@ function renderStatus(status) {
   if (ticketEdit) updateTicketQueue(ticketEdit);
   renderOverview(status);
   renderCharges(status.updates || {});
+  chargeDraftReviews = list(status.charge_review);
+  renderChargeReview();
   renderAirports(status.agent || {}, status.airports || {}, status.budget || {});
   renderTickets(status.tickets || {});
   renderJournalist(status.journalist);

@@ -43,6 +43,17 @@
           <tr class="detail-row" id="airports-detail" hidden>
             <td colspan="4"><div class="detail">
               <dl id="airport-metric" class="metrics"></dl>
+              <details class="list-section charge-review" open>
+                <summary>Изменения тарифов</summary>
+                <div class="actions" role="group" aria-label="Статус редакции">
+                  <button type="button" data-charge-view="published" aria-pressed="true"
+                          aria-controls="charge-review-rows">Принятые</button>
+                  <button type="button" data-charge-view="drafts" aria-pressed="false"
+                          aria-controls="charge-review-rows">Черновики</button>
+                </div>
+                <p id="charge-review-context" class="dim"></p>
+                <div id="charge-review-rows" class="charge-review-rows" aria-live="polite"></div>
+              </details>
               <details class="list-section">
                 <summary>Последние изменения</summary>
                 <ul id="airport-updates" class="rows"></ul>
