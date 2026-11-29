@@ -11,6 +11,7 @@
   (hreflang) и разметка schema.org. `/` отдаёт главную на языке браузера,
   но canonical у неё — языковая версия; x-default — `/en/`.
 - `/<язык>/about` — что считает сервис, откуда данные, вопросы и ответы.
+- `/<язык>/network` — пример расчёта частот, налёта и экономики сети.
 - `/<язык>/types` и `/<язык>/type/<ИКАО>` — страница каждого типа ВС из
   справочника: паспорт с источником у каждой величины и заготовка
   калькулятора (лизинг, ТОиР, экипаж). Это единственное содержание сайта,
@@ -37,6 +38,7 @@ from urllib.parse import quote, urlencode
 from . import forecast_site
 
 LANGS = ("ru", "en", "de")
+NETWORK_PATH = "/network"
 REPO = "https://github.com/BormatovD/FlightCost"
 OPENAP = "https://github.com/TUDelft-CNS-ATM/openap"
 # Ключ IndexNow — не секрет: по протоколу он и должен лежать открытым файлом
@@ -79,6 +81,7 @@ T = {
         "door_types": ("Типы ВС", "Характеристики, схема и экономика каждого типа на типовом маршруте из Франкфурта."),
         "door_calc": ("Расчёт маршрута", "Любая пара аэропортов и тип: стоимость рейса по статьям и безубыточность."),
         "door_net": ("Маршрутная сеть", "Для опытных: несколько направлений, частоты, парк и сравнение типов на сети."),
+        "network_example": "Как меняется экономика сети при трёх дополнительных рейсах в Барселону",
         "sample_h": "Пример расчёта",
         "sample_l": "{name} · {route} · загрузка 80%",
         "sample_open": "Открыть этот расчёт →",
@@ -105,7 +108,8 @@ T = {
         "sil_lead": "Вид сверху в одном масштабе с соседями по классу.",
         "dev_burn": "Расход топлива — оценка разработчика FlightCost: {src}",
         "dev_field": "оценка разработчика",
-        "nav_calc": "Расчёт", "nav_types": "Типы ВС", "nav_research": "Исследования", "nav_about": "О сервисе", "nav_data": "Данные",
+        "nav_calc": "Расчёт", "nav_network": "Сеть", "nav_types": "Типы ВС", "nav_research": "Исследования",
+        "nav_about": "О сервисе", "nav_data": "Данные",
         "nav_map": "Карта данных", "nav_database": "База данных", "nav_forecast_map": "Мировой прогноз", "nav_monitor": "План",
         "nav_series": "Показатели", "nav_forecast": "Прогноз",
         "about_title": "О сервисе: бесплатный калькулятор экономики авиарейса | FlightCost",
@@ -276,6 +280,7 @@ T = {
         "door_types": ("Aircraft types", "Specifications, a drawing and the economics of every type on a typical route from Frankfurt."),
         "door_calc": ("Route calculation", "Any airport pair and type: cost of the flight by item and break-even."),
         "door_net": ("Route network", "For experienced users: several routes, frequencies, fleet and type comparison on a network."),
+        "network_example": "See how three more Barcelona round trips affect network economics",
         "sample_h": "Example",
         "sample_l": "{name} · {route} · 80% load factor",
         "sample_open": "Open this calculation →",
@@ -302,7 +307,8 @@ T = {
         "sil_lead": "Top view at the same scale as its class neighbours.",
         "dev_burn": "Fuel burn is a FlightCost developer estimate: {src}",
         "dev_field": "developer estimate",
-        "nav_calc": "Calculator", "nav_types": "Aircraft types", "nav_research": "Research", "nav_about": "About", "nav_data": "Data",
+        "nav_calc": "Calculator", "nav_network": "Network", "nav_types": "Aircraft types", "nav_research": "Research",
+        "nav_about": "About", "nav_data": "Data",
         "nav_map": "Data map", "nav_database": "Database", "nav_forecast_map": "World forecast", "nav_monitor": "Plan",
         "nav_series": "Indicators", "nav_forecast": "Forecast",
         "about_title": "About: free airline flight cost calculator | FlightCost",
@@ -474,6 +480,7 @@ T = {
         "door_types": ("Flugzeugtypen", "Technische Daten, Zeichnung und Wirtschaftlichkeit jedes Typs auf einer typischen Strecke ab Frankfurt."),
         "door_calc": ("Streckenrechnung", "Jedes Flughafenpaar und jeder Typ: Flugkosten nach Positionen und Break-even."),
         "door_net": ("Streckennetz", "Für Erfahrene: mehrere Strecken, Frequenzen, Flotte und Typvergleich im Netz."),
+        "network_example": "So verändern drei zusätzliche Hin- und Rückflüge nach Barcelona das Betriebsergebnis",
         "sample_h": "Beispiel",
         "sample_l": "{name} · {route} · 80 % Auslastung",
         "sample_open": "Diese Rechnung öffnen →",
@@ -500,7 +507,8 @@ T = {
         "sil_lead": "Draufsicht im gleichen Maßstab wie die Nachbarn der Klasse.",
         "dev_burn": "Treibstoffverbrauch ist eine Schätzung der FlightCost-Entwickler: {src}",
         "dev_field": "Schätzung der Entwickler",
-        "nav_calc": "Rechner", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen", "nav_about": "Über", "nav_data": "Daten",
+        "nav_calc": "Rechner", "nav_network": "Streckennetz", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen",
+        "nav_about": "Über", "nav_data": "Daten",
         "nav_map": "Datenkarte", "nav_database": "Datenbank", "nav_forecast_map": "Weltprognose", "nav_monitor": "Plan",
         "nav_series": "Kennzahlen", "nav_forecast": "Prognose",
         "about_title": "Über FlightCost: kostenloser Flugkostenrechner",
@@ -854,7 +862,8 @@ tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 
 </style>"""
 
 
-NAV = (("calc", "/calc", "nav_calc"), ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
+NAV = (("calc", "/calc", "nav_calc"), ("network", NETWORK_PATH, "nav_network"),
+       ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
        ("forecast", "/forecast", "nav_forecast"), ("data", "/map", "nav_data"), ("about", "/about", "nav_about"))
 SECTION_TABS = {
     "data": (("map", "/map", "nav_map"), ("data", "/data", "nav_database"),
@@ -962,7 +971,7 @@ def calc_page(lang: str | None, page: str) -> str:
     page = page.replace('href="ui.css"', 'href="/ui.css"').replace('from "./geo.js"', 'from "/geo.js"')
     page = page.replace('from "./globe.js"', 'from "/globe.js"')
     if lang:
-        for path in ("/about", "/types", "/research", "/forecast"):
+        for path in ("/about", "/types", "/research", "/forecast", NETWORK_PATH):
             page = page.replace(f'href="{path}"', f'href="/{lang}{path}"')
         page = page.replace('href="/" id="homelink"', f'href="/{lang}/" id="homelink"')
         page = page.replace('href="/map" id="maplink"', f'href="/map?lang={lang}" id="maplink"')
@@ -1038,7 +1047,7 @@ def landing(lang: str, sample: dict | None) -> str:
              (f"/{lang}/calc?mode=net", *t["door_net"], " adv")]
     body = [f"<h2>{esc(t['doors_h'])}</h2><div class=doors>" + "".join(
         f'<a class="door{c}" href="{esc(u)}"><b>{esc(h)}</b><span>{esc(d)}</span></a>' for u, h, d, c in doors)
-        + "</div>"]
+        + f'</div><p><a href="/{lang}{NETWORK_PATH}">{esc(t["network_example"])}</a></p>']
     if sample and sample.get("e") and not sample["e"].get("no_model") and sample["e"].get("total"):
         cap = t["sample_l"].format(name=sample["name"], route=route_name(lang, sample["cls"]))
         body.append(f"<h2>{esc(t['sample_h'])}</h2><div class=sample><div class=cap>{esc(cap)}</div>"
@@ -2462,7 +2471,7 @@ def _research_tails() -> list[str]:
 
 def sitemap(types: list[dict]) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
-    tails = (["/", "/calc", "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2481,7 +2490,7 @@ def sitemap(types: list[dict]) -> str:
 
 def urls(types: list[dict]) -> list[str]:
     """Все адреса сайта для IndexNow."""
-    tails = (["/", "/calc", "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     return [f"{site()}/{lg}{tl}" for tl in tails for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 
@@ -2537,6 +2546,10 @@ The URL uses ICAO airport and aircraft codes.
 Set a base, aircraft type, fleet size, destinations and weekly round trips.
 The network calculator estimates aircraft utilisation, operating costs and the
 break-even load factor for the planned network.
+
+- [English — worked airline route network example]({base}/en{NETWORK_PATH})
+- [Русский — пример расчёта маршрутной сети]({base}/ru{NETWORK_PATH})
+- [Deutsch — Rechenbeispiel für ein Streckennetz]({base}/de{NETWORK_PATH})
 
 - [English — airline network costs and fleet utilisation]({base}/en/calc?mode=net)
 - [Русский — экономика маршрутной сети и налёт парка]({base}/ru/calc?mode=net)

@@ -573,7 +573,7 @@ class _Handler(BaseHTTPRequestHandler):
                 path, content_type = asset
                 self._public(path.read_bytes(), content_type, revalidate=True)
             return True
-        if u.path in ("/about", "/types", "/calc", "/research", "/monitor", "/forecast", forecast_site.MAP_PATH):
+        if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/research", "/monitor", "/forecast", forecast_site.MAP_PATH):
             self._redirect(f"/{self._pref_lang()}{u.path}" + (f"?{u.query}" if u.query else ""), 302)
             return True
         m = seo.LANG_PATH.match(u.path)
@@ -610,6 +610,13 @@ class _Handler(BaseHTTPRequestHandler):
             return True
         if tail in ("/calc", "/calc/"):
             self._send(200, seo.calc_page(lang, _page().decode("utf-8")).encode("utf-8"), html_t)
+            return True
+        if tail == seo.NETWORK_PATH + "/":
+            self._redirect(f"/{lang}{seo.NETWORK_PATH}" + (f"?{u.query}" if u.query else ""))
+            return True
+        if tail == seo.NETWORK_PATH:
+            from .network_page import page
+            self._public(page(lang).encode("utf-8"), html_t)
             return True
         if tail in ("/about", "/about/"):
             self._public(seo.about_page(lang).encode("utf-8"), html_t)

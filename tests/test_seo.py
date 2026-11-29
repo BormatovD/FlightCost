@@ -269,6 +269,51 @@ class SeoHttp(unittest.TestCase):
         # старая ссылка с параметрами на языковой главной — в калькулятор
         self.assertEqual(self.get("/en/?ac=A320&o=EDDF", probe=False)[2], "/en/calc?ac=A320&o=EDDF")
 
+    def test_network_example_is_indexable_and_linked_in_each_language(self):
+        urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
+        alternates = [*urls.items(), ("x-default", urls["en"])]
+        local_text = {
+            "ru": ("Расчёт маршрутной сети авиакомпании", "282,3", "337,7", "40 357"),
+            "en": ("Airline route network planner", "282.3", "337.7", "40,357"),
+            "de": ("Streckennetz einer Fluggesellschaft planen", "282,3", "337,7", "40.357"),
+        }
+        llms = self.get("/llms.txt")[1]
+        for lang, canonical in urls.items():
+            with self.subTest(lang=lang):
+                path = f"/{lang}/network"
+                status, body, _ = self.get(path)
+                self.assertEqual(status, 200)
+                head = self.head_of(body)
+                self.assertIn(f'<html lang="{lang}">', head)
+                self.assertIn(f'<link rel="canonical" href="{canonical}">', head)
+                self.assertCountEqual(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head), alternates)
+                self.assertNotIn("noindex", head)
+                self.assertIn(f"<h1>{local_text[lang][0]}</h1>", body)
+                for token in (*local_text[lang][1:], "EDDF", "LEBL", "LEMD", "BCN–MAD"):
+                    self.assertIn(token, body)
+                self.assertIn(f'href="/{lang}/calc?mode=net"', body)
+                self.assertIn(f'href="/{lang}/research/network-2026-10"', body)
+                self.assertEqual(self.get(f"/{lang}/research/network-2026-10")[0], 200)
+                self.assertRegex(body, fr'href="{path}"[^>]*aria-current="page"')
+                research = self.get(f"/{lang}/research")[1].partition('</header>')[0]
+                self.assertRegex(research, fr'href="{path}"[^>]*>{seo.T[lang]["nav_network"]}</a>')
+                self.assertIn(f'href="{path}"', self.get(f"/{lang}/")[1])
+                self.assertIn(f'id="networklink" href="{path}"', self.get(f"/{lang}/calc?mode=net")[1])
+                status, _, location = self.get(path + "/")
+                self.assertEqual((status, location), (301, probe_url(path)))
+                self.assertIn(canonical, llms)
+
+        status, _, location = self.get("/network", "de")
+        self.assertEqual((status, location), (302, probe_url("/de/network")))
+        entries = self.sitemap_entries()
+        matches = [entry for entry in entries
+                   if entry.findtext("sm:loc", namespaces=SITEMAP_NS) in urls.values()]
+        self.assertCountEqual([entry.findtext("sm:loc", namespaces=SITEMAP_NS) for entry in matches], urls.values())
+        for entry in matches:
+            links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
+            self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], alternates)
+        self.assertCountEqual([url for url in seo.urls([]) if url.endswith("/network")], urls.values())
+
     def test_head(self):
         """Роботы превью спрашивают HEAD: тот же код и заголовки, без тела."""
         for path in ("/", "/en/", "/en/type/A320", "/og.png"):
