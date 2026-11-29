@@ -467,12 +467,13 @@ class SeoHttp(unittest.TestCase):
         intro = "demand-series-intro-2026-11"
         first = "demand-series-01-2026-11"
         second = "demand-series-02-2026-11"
-        planned = [f"demand-series-{number:02d}-2026-11" for number in range(5, 19)]
+        published = [f"demand-series-{number:02d}-2026-11" for number in range(5, 0, -1)] + [intro]
+        planned = [f"demand-series-{number:02d}-2026-11" for number in range(6, 19)]
         planned.append("demand-series-results-2026-11")
         for path in ("/ru/research", "/research/feed.xml", "/sitemap.xml"):
             status, body, _ = self.get(path)
             self.assertEqual(status, 200)
-            for slug in (intro, first, second):
+            for slug in published:
                 self.assertIn(f"/ru/research/{slug}", body)
             for slug in planned:
                 self.assertNotIn(f"/ru/research/{slug}", body)
@@ -494,8 +495,8 @@ class SeoHttp(unittest.TestCase):
                 self.assertEqual(response.getheader("Content-Type"), "image/jpeg")
                 self.assertTrue(response.read().startswith(b"\xff\xd8\xff"))
 
-        for lang, title in (("ru", "От демографии к спросу"), ("en", "From demography to demand"),
-                            ("de", "Von der Demografie zur Nachfrage")):
+        for lang, title in (("ru", "№ 2 · От демографии к спросу"), ("en", "No. 2 · From demography to demand"),
+                            ("de", "Nr. 2 · Von der Demografie zur Nachfrage")):
             with self.subTest(lang=lang):
                 path = f"/{lang}/research/{second}"
                 status, body, _ = self.get(path)
@@ -509,6 +510,20 @@ class SeoHttp(unittest.TestCase):
                 self.assertEqual(status, 200)
                 teaser = previous.split('<p class="next-tease">', 1)[1].split('</p>', 1)[0]
                 self.assertIn(f'href="{path}"', teaser)
+
+        for lang, prefix in (("ru", "№"), ("en", "No."), ("de", "Nr.")):
+            for number in range(1, 6):
+                slug = f"demand-series-{number:02d}-2026-11"
+                with self.subTest(lang=lang, chapter=number):
+                    status, article, _ = self.get(f"/{lang}/research/{slug}")
+                    self.assertEqual(status, 200)
+                    self.assertRegex(article, fr"<h1\b[^>]*>{re.escape(prefix)} {number} · ")
+                    self.assertNotIn('name="robots" content="noindex', article)
+                    if number < 5:
+                        next_slug = f"demand-series-{number + 1:02d}-2026-11"
+                        self.assertIn(f'href="/{lang}/research/{next_slug}"', article)
+                    else:
+                        self.assertNotIn(f'href="/{lang}/research/{planned[0]}"', article)
 
         status, body, _ = self.get(f"/research/assets/{first}/historical-2010-2024.csv")
         self.assertEqual(status, 200)
@@ -530,11 +545,38 @@ class SeoHttp(unittest.TestCase):
         self.assertIn('lang="de"', body)
         self.assertIn("Artikel zur Veröffentlichung vorgesehen", body)
 
+    def test_research_catalogue_groups_articles_from_newest_to_oldest(self):
+        forecast = [f"demand-series-{number:02d}-2026-11" for number in range(5, 0, -1)]
+        forecast.append("demand-series-intro-2026-11")
+        sample = {"flight-economics": "fra-bcn-a320", "aircraft": "aircraft-prices-2026-11",
+                  "routes": "network-2026-10", "validation": "verify-2026-11"}
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                status, page, _ = self.get(f"/{lang}/research")
+                self.assertEqual(status, 200)
+                self.assertIn('<nav class="rtopics"', page)
+                for key in ("forecast-series", *sample):
+                    self.assertIn(f'href="#topic-{key}"', page)
+                    section = page.split(f'id="topic-{key}"', 1)[1].split("</section>", 1)[0]
+                    slugs = re.findall(fr'<a class="rcard" href="/{lang}/research/([^"]+)"', section)
+                    dates = re.findall(r'<time datetime="([^"]+)"', section)
+                    self.assertEqual(dates, sorted(dates, reverse=True))
+                    if key == "forecast-series":
+                        self.assertEqual(slugs, forecast)
+                    else:
+                        self.assertIn(sample[key], slugs)
+
     def test_withdrawn_demand_releases_stay_unavailable_with_legacy_overlay(self):
+        from flightcostapp import research
+
         with tempfile.TemporaryDirectory() as tmp:
             overlay = pathlib.Path(tmp)
-            # Include the next registered placeholder to exercise the same overlay.
-            for number in range(2, 6):
+            index = yaml.safe_load(research.INDEX.read_text(encoding="utf-8"))
+            index["items"] = [item for item in index["items"] if item["slug"] not in WITHDRAWN_DEMAND_RELEASES]
+            withdrawn_index = overlay / "index.yaml"
+            withdrawn_index.write_text(yaml.safe_dump(index, allow_unicode=True), encoding="utf-8")
+            # Exercise the withdrawn articles, the canonical public edition and the next placeholder.
+            for number in range(2, 7):
                 folder = overlay / f"{number:02d}"
                 folder.mkdir()
                 (folder / "article.json").write_text(json.dumps({
@@ -548,7 +590,8 @@ class SeoHttp(unittest.TestCase):
                 (folder / "cover.jpg").write_bytes(b"\xff\xd8\xff")
 
             for location in ("", str(overlay)):
-                with mock.patch.dict(os.environ, {"FCA_EDITORIAL_PUBLISHED": location}):
+                with (mock.patch.object(research, "INDEX", withdrawn_index),
+                      mock.patch.dict(os.environ, {"FCA_EDITORIAL_PUBLISHED": location})):
                     entries = self.sitemap_entries()
                     self.assert_sitemap_has_release(entries, "demand-series-01-2026-11", ready=True)
                     for slug in WITHDRAWN_DEMAND_RELEASES:
@@ -569,7 +612,10 @@ class SeoHttp(unittest.TestCase):
                     if location:
                         status, body, _ = self.get("/ru/research/demand-series-05-2026-11")
                         self.assertEqual(status, 200)
-                        self.assertIn("Архивная редакция №5", body)
+                        self.assertNotIn("Архивная редакция №5", body)
+                        status, body, _ = self.get("/ru/research/demand-series-06-2026-11")
+                        self.assertEqual(status, 200)
+                        self.assertIn("Архивная редакция №6", body)
 
     def test_sitemap_requires_an_indexable_trilingual_research_release(self):
         from flightcostapp import research
@@ -721,8 +767,7 @@ class SeoHttp(unittest.TestCase):
                         parser.feed(body)
                         self.assertIsNone(CYR.search(" ".join(parser.text)))
                         self.assertNotIn('/ru/research/demand-series-', main)
-                    for withdrawn in WITHDRAWN_DEMAND_RELEASES:
-                        self.assertNotIn(f"/research/{withdrawn}", main)
+                    self.assertNotIn("/research/demand-series-06-2026-11", main)
                     other = slugs[1] if slug == slugs[0] else slugs[0]
                     self.assertIn(f'/{lang}/research/{other}', main)
                     if slug == slugs[1]:

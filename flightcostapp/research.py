@@ -19,7 +19,7 @@ from urllib.parse import urljoin
 import yaml
 
 from . import seo
-from .seo import LANGS, T, esc, site
+from .seo import LANGS, esc, site
 
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "research"
 INDEX = ROOT / "index.yaml"
@@ -41,17 +41,30 @@ TXT = {
            "lead": ("Что мы выяснили, пока собирали данные для калькулятора: каждая цифра — с источником и "
                     "проверенной цитатой, журналы поиска и данные — в открытом репозитории."),
            "read": "Читать отчёт →", "journal": "журнал и данные", "lang_note": "",
-           "sources": "Источники", "empty": "Пока ничего не опубликовано.", "feed": "Лента (Atom)"},
+           "sources": "Источники", "empty": "Пока ничего не опубликовано.", "feed": "Лента (Atom)",
+           "topics": "Темы исследований"},
     "en": {"h": "Research", "title": "Research — FlightCost",
            "lead": ("What we found while collecting data for the calculator: every number comes with a source and a "
                     "verified quote; search logs and data are in the open repository."),
            "read": "Read the report →", "journal": "log and data", "lang_note": "report in Russian",
-           "sources": "Sources", "empty": "Nothing published yet.", "feed": "Feed (Atom)"},
+           "sources": "Sources", "empty": "Nothing published yet.", "feed": "Feed (Atom)",
+           "topics": "Research topics"},
     "de": {"h": "Recherchen", "title": "Recherchen — FlightCost",
            "lead": ("Was wir beim Sammeln der Daten für den Rechner herausgefunden haben: jede Zahl mit Quelle und "
                     "geprüftem Zitat; Suchprotokolle und Daten liegen im offenen Repository."),
            "read": "Bericht lesen →", "journal": "Protokoll und Daten", "lang_note": "Bericht auf Russisch",
-           "sources": "Quellen", "empty": "Noch nichts veröffentlicht.", "feed": "Feed (Atom)"},
+           "sources": "Quellen", "empty": "Noch nichts veröffentlicht.", "feed": "Feed (Atom)",
+           "topics": "Recherchethemen"},
+}
+CATEGORIES = {
+    "forecast-series": {"ru": "Прогноз пассажирского спроса", "en": "Passenger demand forecast",
+                        "de": "Prognose der Passagiernachfrage"},
+    "flight-economics": {"ru": "Экономика рейса", "en": "Flight economics", "de": "Flugkosten"},
+    "aircraft": {"ru": "Самолёты и эксплуатация", "en": "Aircraft and operations", "de": "Flugzeuge und Betrieb"},
+    "routes": {"ru": "Маршруты и сеть", "en": "Routes and networks", "de": "Strecken und Netze"},
+    "validation": {"ru": "Проверка модели и бенчмарки", "en": "Model validation and benchmarks",
+                   "de": "Modellprüfung und Vergleichswerte"},
+    "other": {"ru": "Другие исследования", "en": "Other research", "de": "Weitere Recherchen"},
 }
 # Маркер связи статьи с расчётом — поле `calc` в index.yaml (те же значки в самих
 # статьях, research/_report.py): уже в расчёте / учесть при вводе / в очереди.
@@ -245,12 +258,18 @@ def human_date(d: str, lang: str) -> str:
 
 
 STYLE = """<style>
-.rlist{display:grid;gap:14px;margin:18px 0}
+.rtopics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.rtopics a{display:flex;align-items:center;min-height:36px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 12px;color:var(--ink);font-size:13px;text-decoration:none}
+.rtopics a:is(:hover,:focus-visible){border-color:var(--accent);color:var(--ink2)}
+.rgroup{margin:26px 0;scroll-margin-top:16px}
+.rgroup h2{margin:0 0 10px;font-size:22px}
+.rlist{display:grid;gap:14px}
 .rcard{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel);
   text-decoration:none;color:var(--ink)}
 .rcard:hover{border-color:var(--accent)}
 .rcard time{font-size:12.5px;color:var(--dim)}
-.rcard h2{margin:4px 0 6px;font-size:19px}
+.rcard h3{margin:4px 0 6px;font-size:19px}
 .rcard p{margin:0 0 8px;color:var(--ink)}
 .rcard .tg span{display:inline-block;font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:10px;
   padding:1px 8px;margin:0 6px 4px 0}
@@ -263,21 +282,28 @@ STYLE = """<style>
 
 
 def index_page(lang: str) -> str:
-    t, x = T[lang], TXT[lang]
-    cards = []
+    x = TXT[lang]
+    groups = {}
     for it in items():
+        category = str(it.get("category") or "other")
+        cards = groups.setdefault(category if category in CATEGORIES else "other", [])
         tags = "".join(f"<span>{esc(g)}</span>" for g in (_tr(it, "tags", lang) or []))
         note = (f'<span class="ln">{esc(x["lang_note"])}</span>'
                 if lang not in it.get("langs", [it.get("lang")]) and x["lang_note"] else "")
         cards.append(f'<a class="rcard" href="/{lang}/research/{it["slug"]}">'
                      f'<time datetime="{esc(it["date"])}">{esc(human_date(it["date"], lang))}</time>{calc_mark(it, lang)}'
-                     f'<h2>{esc(_tr(it, "title", lang))}</h2><p>{esc(_tr(it, "lede", lang))}</p>'
+                     f'<h3>{esc(_tr(it, "title", lang))}</h3><p>{esc(_tr(it, "lede", lang))}</p>'
                      f'<div class="tg">{tags}</div><span class="go">{esc(x["read"])}</span>{note}</a>')
+    topics = [f'<a href="#topic-{key}">{esc(CATEGORIES[key][lang])}</a>' for key in groups]
+    sections = [f'<section class="rgroup" id="topic-{key}" aria-labelledby="topic-{key}-label">'
+                f'<h2 id="topic-{key}-label">{esc(CATEGORIES[key][lang])}</h2>'
+                f'<div class="rlist">{"".join(cards)}</div></section>' for key, cards in groups.items()]
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › {esc(x["h"])}</div>',
             f"<h1>{esc(x['h'])}</h1>", f'<p class="lead">{esc(x["lead"])}</p>',
+            f'<nav class="rtopics" aria-label="{esc(x["topics"])}">{"".join(topics)}</nav>' if topics else "",
             '<p class="rleg">' + "".join(f'<span style="color:{CALC[k][1]}">{CALC[k][0]} {esc(t)}</span>'
                                         for k, t in zip(CALC, LEGEND[lang])) + "</p>",
-            f'<div class="rlist">{"".join(cards) or esc(x["empty"])}</div>',
+            "".join(sections) or f'<p>{esc(x["empty"])}</p>',
             f'<p class="rfoot"><a href="/research/feed.xml">{esc(x["feed"])}</a> · '
             f'<a href="{seo.REPO}/tree/main/research">GitHub — {esc(x["journal"])}</a></p>']
     h = seo.head(lang, x["title"], x["lead"], f"{site()}/{lang}/research", seo.alternates("/research"),

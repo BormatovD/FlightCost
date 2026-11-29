@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>What does it take to start an airline? · FlightCost</title>
+<title>Prologue · What does it take to start an airline?</title>
 
 
 
@@ -765,7 +765,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     <div>
      <p class="research-breadcrumb"><a href="/en/">← FlightCost</a></p>
      <p class="eyebrow">FlightCost · Research series prologue</p>
-     <h1>What does it take to start an airline?</h1>
+     <h1>Prologue · What does it take to start an airline?</h1>
      <p class="hero-lead"><strong>Spoiler:</strong> first we need to know who will want to fly, where they’ll fly from and where they’ll go.</p>
     </div>
     <aside class="hero-side" aria-label="Scope of the research">
@@ -815,7 +815,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
      <h2>What we learn from getting it wrong</h2>
      <div class="prose">
       <p>It’s easy to extend a historical curve and call it a forecast. For a practical decision, we need to ask whether the model could have predicted what happened later using earlier observations.</p>
-      <p>At each starting point in the historical test, we trained the model on observations up to and including the start year and compared the forecast with what happened later. We compared a simple population-based model with a more complex one that uses economic indicators and trends in departures.</p>
+      <p>For each starting year we projected observed carrier traffic from the World Bank’s IS.AIR.PSGR series five years ahead. In one estimate only population changed. The other added GDP, consumption and departures from World Bank country series. We fitted their effects on annual observations through the start year and checked the resulting forecasts against later traffic.</p>
      </div>
      <div class="chart-card story-chart" id="forecast-check">
       <div class="chart-head">
@@ -831,13 +831,13 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
        <div class="plot-row"><span class="label">Macro model</span><div class="track"><span class="bar other" data-error-bar="macro" style="width:44.75%"></span></div><b data-error-value="macro">17.9%</b></div>
       </div>
       <p class="plot-hint" id="backtest-explainer" aria-live="polite">Target years 2008–2019. The more complex model had a lower error in this sample. WAPE expresses the sum of absolute errors across countries as a share of actual traffic. Lower is better.</p>
-      <p class="chart-note">Source: <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>historical test data (CSV)</a>. The figures refer to an earlier version of the macro model tested over five years. They do not measure the accuracy of future route forecasts.</p>
+      <p class="chart-note">The country inputs and how the weights are fitted are explained in <a href="/en/research/demand-series-01-2026-11#formula">Article No. 1</a>. The <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>test CSV</a> lets you recalculate the error for 1,687 country observations in 2008–2019 and 2,272 in 2008–2023.</p>
      </div>
      <div class="prose"><p>During a period of relatively steady growth, the more complex model had a lower error. The advantage disappeared when crisis years were included, and the macro model fell behind the population model. Accuracy in one historical period does not guarantee that a model will hold up in new conditions.</p><p>That’s why FlightCost publishes its forecasts alongside their test results, including cases where they performed poorly. In airline strategy, the size of the error matters as much as the passenger forecast itself.</p></div>
     </section>
     <section id="routes">
      <h2>Global passenger traffic doesn’t tell us where to fly</h2>
-     <div class="prose"><p>Even a strong forecast of regional traffic growth does not automatically identify a profitable nonstop route. One market may grow through large hubs, another through new routes, and a third through more frequent flights on existing services.</p><p>A pilot study of international airport pairs with one endpoint in the United States examined how route history relates to the start of nonstop service. The sample included pairs without service in the two most recent years for which data were published. The rates of first observed launches and resumptions differed substantially.</p></div>
+     <div class="prose"><p>Even a strong forecast of regional traffic growth does not automatically identify a profitable nonstop route. One market may grow through large hubs, another through new routes, and a third through more frequent flights on existing services.</p><p>The pilot used the US Bureau of Transportation Statistics’ international <a href="https://data.transportation.gov/resource/xgub-n9bw.csv">passenger</a> and <a href="https://data.transportation.gov/resource/innc-gbgc.csv">departure</a> data for 1998–2025, for pairs with one airport in the United States or its territories. A service qualified if it carried at least 120 passengers, had at least 12 departures and carried passengers in at least three months of a year. Among pairs with no qualifying service in the last two published years, service began within three years in 1,648 of 220,817 observations with no earlier service and resumed in 908 of 7,184 with earlier service. A pair could appear in multiple test years.</p></div>
      <div class="route-compare" aria-label="Historical frequency of nonstop service launches or resumptions within three years in the U.S. pilot">
       <div class="route-tile"><strong>0.75%</strong><span class="track"><span style="width:5.93%"></span></span><p>of pairs with no nonstop service on record gained service within three years</p></div>
       <div class="route-tile"><strong class="secondary">12.64%</strong><span class="track"><span class="secondary" style="width:100%"></span></span><p>of pairs that had nonstop service in the past regained it within three years</p></div>
@@ -857,6 +857,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     <section id="design">
      <h2>From forecasting to aircraft engineering</h2>
      <div class="prose"><p>The next question concerns the aircraft themselves: which types could serve routes where demand is expected to grow?</p><p>The segment with 200–299 seats on routes longer than 4,000 kilometers is of particular interest. In one FlightCost route analysis, at an assumed 90% load factor, it accounts for <strong>17.1% of additional flying hours and 8.25% of additional boardings</strong> on growing routes by 2036. The segment is large enough to test whether a dedicated aircraft type could serve that demand more effectively. Determining whether existing types can meet the demand requires a separate analysis of aircraft supply and flight economics.</p></div>
+     <div class="prose"><p>The 90% load scenario tests how fuller flights change the seats needed. We divide observed boardings by flights and by 0.90, holding frequency fixed. Comparable inputs were available for 45,294 of 45,365 directional routes and two-way pairs, from Eurostat for 2024 and BTS, ANAC and BITRE for 2025. For stages beyond 4,000 km we add the gains from the 2026 baseline in flying hours and boardings for the 200–250 and 251–299 seat groups. Each sum is divided by the corresponding gain across all growing routes in the sample.</p></div>
      <div class="aircraft-note"><span class="badge-line">Engineering hypothesis, no purchase recommendation</span><strong>What could bridge the gap between narrow-body aircraft and long-haul routes?</strong><p>Future work will compare modern configurations of the Boeing 757-200 and Airbus A321XLR with an extensively modernized Tu-214. On the same routes, we’ll compare range with a commercial payload, cost per seat, scheduling options and actual demand. At this stage, there is no basis for declaring one option the best.</p></div>
     </section>
     <section id="next">
@@ -872,31 +873,21 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     </section>
     <section class="research-series" id="research-list">
      <h2>Studies in the series</h2>
-     <p class="series-note">The articles will be released in stages. Forthcoming studies are marked as planned. The CSV files below contain the data from the historical tests discussed in this prologue.</p>
+     <p class="series-note">The CSV files below contain the data from the historical tests discussed in this prologue.</p>
      <ol>
       <li><a href="/en/research/demand-series-01-2026-11">No. 1 · What can we forecast in aviation?</a></li>
-<li value="5"><a href="/en/research/demand-series-05-2026-11">No. 5 · Regional macro model</a></li>
-<li><a href="/en/research/demand-series-06-2026-11">No. 6 · Shocks and forecast comparisons</a></li>
-<li><a href="/en/research/demand-series-07-2026-11">No. 7 · Air travel affordability</a></li>
-<li><a href="/en/research/demand-series-08-2026-11">No. 8 · Airfares in Brazil</a></li>
-<li><a href="/en/research/demand-series-09-2026-11">No. 9 · Validating Brazilian surveys</a></li>
-<li><a href="/en/research/demand-series-10-2026-11">No. 10 · Income at 3-, 5- and 10-year horizons</a></li>
-<li><a href="/en/research/demand-series-11-2026-11">No. 11 · Income and access to flights</a></li>
-<li><a href="/en/research/demand-series-12-2026-11">No. 12 · Transferring the model across regions</a></li>
-<li><a href="/en/research/demand-series-13-2026-11">No. 13 · Demand in the state of departure</a></li>
-<li><a href="/en/research/demand-series-14-2026-11">No. 14 · Launching nonstop service</a></li>
-<li><a href="/en/research/demand-series-15-2026-11">No. 15 · A gravity model for routes</a></li>
-<li><a href="/en/research/demand-series-16-2026-11">No. 16 · Route history and the start of ticket sales</a></li>
-<li><a href="/en/research/demand-series-17-2026-11">No. 17 · Nonstop service and concessions</a></li>
-<li><a href="/en/research/demand-series-18-2026-11">No. 18 · Evaluating investment</a></li>
+      <li><a href="/en/research/demand-series-02-2026-11">No. 2 · From demography to demand</a></li>
+      <li><a href="/en/research/demand-series-03-2026-11">No. 3 · What growth should we assume after a downturn?</a></li>
+      <li><a href="/en/research/demand-series-04-2026-11">No. 4 · Which routes did we analyse?</a></li>
+      <li><a href="/en/research/demand-series-05-2026-11">No. 5 · Why do regions with similar starting volumes grow differently?</a></li>
      </ol>
     </section>
     <section id="sources" style="margin-top:55px">
      <details class="data-disclosure"><summary>Definitions, sources and limitations</summary>
       <p>This is a thought experiment about starting an airline. It does not announce a new carrier or constitute investment advice.</p>
-      <p>For the 22 subregions and the 2029, 2031 and 2036 horizons, see the <a href="/en/research/demand-series-01-2026-11#formula">research question and assumptions</a>. The count of 45,365 directions and pairs and the example of flying hours for aircraft with 200–299 seats were checked against the saved calculations. The figures are in the <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>verification CSV</a>. The <a href="/en/research/demand-series-results-2026-11">full study is scheduled for publication</a>. Its route sample mainly covers the United States and Europe, so the shares need further validation before they can be applied globally.</p>
+      <p>The <a href="/en/research/demand-series-01-2026-11#formula">research design and assumptions</a> cover 22 subregions and horizons of 2029, 2031 and 2036. The <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>verification CSV</a> records coverage and shares of additional hours and boardings. The sample is concentrated on services linked to the US and Europe. The shares need separate checks in other markets.</p>
       <p>The five-year errors of 23.9%/17.9% and 29.3%/34.1%, and the nonstop launch or resumption rates of 0.75%/12.64%, are documented in the <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>country-level test observations</a> and the <a href="/research/assets/demand-series-intro-2026-11/route-entry-by-history.csv" download>route test</a>. WAPE divides the sum of absolute errors across countries by total observed traffic. It differs from the error obtained after aggregating traffic by region.</p>
-      <p>For the global forecast, passengers are assigned to the carrier’s country of registration. The route analysis counts boardings on each flight segment. The availability of historical and future schedules and gaps in regional coverage limit how confidently we can draw conclusions.</p>
+      <p>The World Bank country tests assign passengers by airline registration. The current global total starts from ICAO, and the route calculation assigns segments to the departure airport. Coverage in schedules and departure data affects the precision of route estimates.</p>
       <p>The study examines scenarios. Passenger traffic forecasts, estimates of new nonstop services and aircraft delivery requirements rely on different data. They do not establish whether a particular airline would be profitable.</p>
      <p><a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>Country-level observations from the historical test (CSV)</a> · <a href="/research/assets/demand-series-intro-2026-11/route-entry-by-history.csv" download>Nonstop service launch rates by route history (CSV)</a> · <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>Prologue figures and sample limitations (CSV)</a></p></details>
     </section>
@@ -908,7 +899,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
 (function(){
  const cases={
    pre:{demo:23.9,macro:17.9,detail:'Target years 2008–2019. The more complex model had a lower error in this sample. WAPE expresses the sum of absolute errors across countries as a share of actual traffic. Lower is better.'},
-   all:{demo:29.3,macro:34.1,detail:'Target years 2008–2023. With the crisis years included, the population-based model outperformed the earlier macro model. The comparison measures performance in historical tests.'}
+   all:{demo:29.3,macro:34.1,detail:'Target years 2008–2023. With the crisis years included, the population-only forecast outperformed the forecast with economic data and departures. These are five-year country tests.'}
  };
  const buttons=Array.from(document.querySelectorAll('[data-backtest]'));
  const percent = new Intl.NumberFormat('en-US', {style:'percent', minimumFractionDigits:1, maximumFractionDigits:1});
