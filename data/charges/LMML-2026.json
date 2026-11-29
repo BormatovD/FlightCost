@@ -1,0 +1,204 @@
+{
+  "icao": "LMML",
+  "domain": "airport_charge",
+  "partial": true,
+  "source": "Malta International Airport plc, Airport Charges / Tariff Regulations, редакция страницы 05.08.2026",
+  "source_url": "https://maltairport.com/corporate/traffic-development/airport-charges/",
+  "publisher": "Malta International Airport plc",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-11-29",
+  "valid_from": "2026-08-05",
+  "valid_from_note": "Дата наблюдаемой редакции страницы, подтверждённая метаданными и картой сайта. Не дата введения ставок. Для PRM установлена отдельная явно указанная дата.",
+  "rules": [
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "rate": 0.4,
+      "events": "takeoff",
+      "currency": "EUR",
+      "valid_from": "2024-10-27",
+      "source_note": "Passengers with Reduced Mobility (PRM) / Standard Charge. €0,40 за каждого вылетающего пассажира с 27.10.2024. Отдельных исключений в разделе PRM не указано. Плательщик — оператор ВС, его представитель или, где указан, владелец ВС. Сбор выставляет Malta International Airport plc, см. Tariff Regulations."
+    },
+    {
+      "code": "passenger",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "quantity_fallback": "pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "when": {
+        "pax_type": "local"
+      },
+      "rate": 15.84,
+      "source_note": "Passenger Service Charge / Standard Charge. Стандартная ставка €15,84. Дата 05.08.2026 означает границу подтверждённого снимка. Пользователь указывает pfc_pax — фактическое число вылетающих пассажиров от 2 лет без экипажа и прямого транзита на том же воздушном судне, на один вылет. PSC и security используют одинаковую совокупность. Скидки по договорам не учтены. Для прогноза при пустом счётчике используется число пассажиров по загрузке с допущением, что все они облагаются. Явный счётчик, включая ноль, имеет приоритет. Плательщик — оператор ВС, его представитель или, где указан, владелец ВС. Сбор выставляет Malta International Airport plc, см. Tariff Regulations."
+    },
+    {
+      "code": "passenger",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "quantity_fallback": "pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "when": {
+        "pax_type": "transfer"
+      },
+      "rate": 15.84,
+      "source_note": "Passenger Service Charge / Standard Charge. Стандартная ставка €15,84. Дата 05.08.2026 означает границу подтверждённого снимка. Пользователь указывает pfc_pax — фактическое число вылетающих пассажиров от 2 лет без экипажа и прямого транзита на том же воздушном судне, на один вылет. PSC и security используют одинаковую совокупность. Скидки по договорам не учтены. Для прогноза при пустом счётчике используется число пассажиров по загрузке с допущением, что все они облагаются. Явный счётчик, включая ноль, имеет приоритет. Плательщик — оператор ВС, его представитель или, где указан, владелец ВС. Сбор выставляет Malta International Airport plc, см. Tariff Regulations."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "quantity_fallback": "pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "when": {
+        "pax_type": "local"
+      },
+      "rate": 3.24,
+      "valid_from": "2026-03-29",
+      "source_note": "Security Fee / Standard Charge, примечание под списком освобождений. €3,24 с 29.03.2026. Предыдущая сумма €2,65 указана на странице без начальной даты. Пользователь указывает pfc_pax — фактическое число вылетающих пассажиров от 2 лет без экипажа и прямого транзита на том же воздушном судне, на один вылет. PSC и security используют одинаковую совокупность. Скидки по договорам не учтены. Для прогноза при пустом счётчике используется число пассажиров по загрузке с допущением, что все они облагаются. Явный счётчик, включая ноль, имеет приоритет. Плательщик — оператор ВС, его представитель или, где указан, владелец ВС. Сбор выставляет Malta International Airport plc, см. Tariff Regulations."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "quantity_fallback": "pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "when": {
+        "pax_type": "transfer"
+      },
+      "rate": 3.24,
+      "valid_from": "2026-03-29",
+      "source_note": "Security Fee / Standard Charge, примечание под списком освобождений. €3,24 с 29.03.2026. Предыдущая сумма €2,65 указана на странице без начальной даты. Пользователь указывает pfc_pax — фактическое число вылетающих пассажиров от 2 лет без экипажа и прямого транзита на том же воздушном судне, на один вылет. PSC и security используют одинаковую совокупность. Скидки по договорам не учтены. Для прогноза при пустом счётчике используется число пассажиров по загрузке с допущением, что все они облагаются. Явный счётчик, включая ноль, имеет приоритет. Плательщик — оператор ВС, его представитель или, где указан, владелец ВС. Сбор выставляет Malta International Airport plc, см. Tariff Regulations."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "when": {
+        "pax_type": "transit"
+      },
+      "rate": 0,
+      "currency": "EUR",
+      "valid_from": "2026-08-05",
+      "source_note": "Прямой транзит на том же ВС освобождён по перечню исключений соответствующего раздела Airport Charges."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "when": {
+        "pax_type": "transit"
+      },
+      "rate": 0,
+      "currency": "EUR",
+      "valid_from": "2026-03-29",
+      "source_note": "Прямой транзит на том же ВС освобождён по перечню исключений соответствующего раздела Airport Charges."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Landing Charge / General, Fixed Wing Aircraft, Helicopters, Rebates. До 12 000 кг включительно €1,33 за начатые 500 кг MTOW; выше €30,98 + €1,89 за каждые начатые 500 кг сверх 12 000 кг. Для вертолётов 50%, линия MLA–GZM исключена. Предварительно согласованные учебные/испытательные операции могут стоить 25% стандартной ставки. Действующая схема не округляет массу до начатых 500 кг и не отличает применимые типы и режимы. Веб-калькулятор оператора использует дробное число единиц, тогда как текст тарифа предписывает округление.",
+      "estimate": true,
+      "valid_from": "2024-10-27"
+    },
+    {
+      "code": "landing_night",
+      "reason": "Night Surcharge. +25%, с 1 апреля по 31 октября ночь 20:00–05:00 местного времени, с 1 ноября по 31 марта 19:00–06:00. Страница отдельно называет смешанный дневной/ночной оборот и далее пишет о посадке и/или взлёте ночью. Нужны режимы обоих движений, событие базовой ставки и уточнение случая ночь–ночь."
+    },
+    {
+      "code": "parking",
+      "when": {
+        "park_h": [
+          6,
+          240
+        ]
+      },
+      "reason": "Aircraft Parking Charges / Calculation of Charges. До 6 ч включительно бесплатно, далее до 2 500 кг €0,77 за каждые 24 ч, выше 2 500 кг €0,10 за начатые 10 м² размах×длина за каждые 24 ч, минимум €0,77. Площадь отсутствует во входах. Запросить границу вторых суток после бесплатных 6 ч.",
+      "estimate": true
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2024-10-27",
+      "valid_to": "2026-08-05",
+      "reason": "До проверенной редакции PSC от 05.08.2026 нет подтверждённой ставки для этого сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2024-10-27",
+      "valid_to": "2026-03-29",
+      "reason": "Для прежней ставки безопасности нет подтверждённой даты вступления."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2024-10-27",
+      "valid_to": "2026-08-05",
+      "reason": "До проверенной редакции от 05.08.2026 сохранилась региональная оценка стоянки."
+    }
+  ],
+  "evidence": [
+    {
+      "code": "prm",
+      "where": "Passengers with Reduced Mobility (PRM) / Standard Charge",
+      "quote": "Effective 27th October 2024, the charge will be €0.40 per departing passenger.",
+      "confidence": "high"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "where": "Passenger Service Charge / Standard Charge",
+      "quote": "Malta International Airport’s standard charge for each departing passenger is 15.84 euro",
+      "confidence": "high"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "where": "Security Fee / Standard Charge, примечание к сумме",
+      "quote": "The standard charge for each departing passenger will be 3.24 euro from 29th March 2026.",
+      "confidence": "high"
+    }
+  ],
+  "doubts": [
+    "Три статьи открытого операторского тарифа. Использовать в гибридном расчёте только для соответствующих компонентов, сохраняя оценку неподтверждённых. Страница Tariff Regulations указывает плательщика: оператор ВС или его представитель, получатель — Malta International Airport plc.",
+    "Ставки PSC и security используют число облагаемых за один вылет. При отсутствии фактического количества применяется расчётная загрузка, а явный ноль сохраняется. Исключения для прямого транзита на том же ВС, экипажа и детей до двух лет даны в соответствующих разделах оператора.",
+    "Индивидуальные скидки и их право на применение определяются операторским соглашением. Из суммы €2,65 для прежней ставки security и €0,30 для прежней ставки PRM даты старта не следуют. Начальная дата PSC €15,84 до проверенной редакции 05.08.2026 не установлена.",
+    "Посадка и платная или не заданная стоянка оцениваются по региону. Для ночной надбавки нужна отдельная модель. Терминальная аэронавигация учитывается отдельно. Новая редакция на 2027 год не подтверждена."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://maltairport.com/page-sitemap.xml",
+      "where": "Airport Charges, loc и lastmod",
+      "note": "Проверка даты свежести страницы 05.08.2026, без отдельной даты вступления PSC."
+    },
+    {
+      "source_url": "https://maltairport.com/app/uploads/2026/04/MLA-Incentive-Programme-2026.pdf",
+      "where": "Стр. 4 §§ I–II; стр. 10 §3.4",
+      "note": "Индивидуальное соглашение обязательно. Пример €7,92 после скидки 50% независимо подтверждает исходные €15,84."
+    },
+    {
+      "source_url": "https://legislation.mt/getpdf/65af7e638a3ed618b08426ec",
+      "where": "S.L. 499.19, reg. 2, definitions of airport charge and airport user",
+      "note": "Платёж пользователем аэропорта в пользу управляющего органа. База начисления на пассажира сама по себе не определяет плательщика."
+    }
+  ]
+}

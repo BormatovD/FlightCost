@@ -1,5 +1,11 @@
 {
  "de": {
+  "Билетные сборы за вылет": "Ticketgebühren pro Abflug",
+  "Платёж пассажира в составе билета": "Zahlung des Fluggasts mit dem Ticket",
+  "оценка по загрузке": "Schätzung anhand der Auslastung",
+  "по числу облагаемых пассажиров": "nach Anzahl der zahlungspflichtigen Fluggäste",
+  "оценка по региону": "regionale Schätzung",
+  "число пассажиров по загрузке": "Fluggastzahl nach Auslastung",
   "Обороты в неделю": "Umläufe pro Woche",
   "Не удалось прочитать параметры маршрута из прогноза.": "Die Streckenparameter der Prognose konnten nicht gelesen werden.",
   "В расчётном справочнике отсутствуют": "Im Berechnungskatalog fehlen",
@@ -1409,6 +1415,12 @@
   "maint_eur_per_fc": "Wartungskosten je Flugzyklus"
  },
  "en": {
+  "Билетные сборы за вылет": "Ticket fees per departure",
+  "Платёж пассажира в составе билета": "Passenger payment collected with the ticket",
+  "оценка по загрузке": "estimate from load factor",
+  "по числу облагаемых пассажиров": "based on eligible passenger count",
+  "оценка по региону": "regional estimate",
+  "число пассажиров по загрузке": "passenger count from load factor",
   "Обороты в неделю": "Round trips per week",
   "Не удалось прочитать параметры маршрута из прогноза.": "The forecast route parameters could not be read.",
   "В расчётном справочнике отсутствуют": "Missing from the calculator catalogue",

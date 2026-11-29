@@ -25,6 +25,7 @@
 from __future__ import annotations
 
 import dataclasses
+from datetime import date
 import json
 from pathlib import Path
 
@@ -36,10 +37,11 @@ DEFAULT_HUB = ("EDDF", "LEMD")
 
 
 class DraftStore:
-    """Хранилище, в котором тариф одного аэропорта заменён черновиком."""
+    """Читает тариф аэропорта с учётом черновика."""
 
-    def __init__(self, inner, icao: str, facts: list):
+    def __init__(self, inner, icao: str, facts: list, *, partial: bool = False):
         self._inner, self._icao = inner, icao.upper()
+        self._partial = partial
         self._rows = {}
         for f in facts:
             d = dataclasses.asdict(f) if dataclasses.is_dataclass(f) else dict(f)
@@ -56,11 +58,15 @@ class DraftStore:
             out = self._inner.current(domain, as_of)
         if domain != "airport_charge":
             return out
-        out = {k: v for k, v in out.items() if not k.startswith(self._icao + "/")}
+        day = str(as_of or date.today())
+        result = dict(out) if self._partial else {
+            k: v for k, v in out.items() if not k.startswith(self._icao + "/")}
         for k, row in self._rows.items():
-            if not prefixes or any(k.startswith(p) for p in prefixes):
-                out[k] = row
-        return out
+            if prefixes and not any(k.startswith(p) for p in prefixes):
+                continue
+            if row["valid_from"] <= day and (row["valid_to"] is None or row["valid_to"] > day):
+                result[k] = row
+        return result
 
 
 def band_of(icao: str) -> tuple[str, str, float | None, float | None]:
@@ -116,6 +122,9 @@ def check(blob: bytes, store) -> dict:
         out["reasons"].append(f"отвергнуто правил: {len(rejected)}")
     if doubts:
         out["reasons"].append(f"сомнений агента: {len(doubts)}")
+    partial = doc.get("partial", False)
+    if partial:
+        out["reasons"].append("частичное дополнение тарифа")
     icao = out["icao"]
     code, name, lo, hi = band_of(icao)
     out["region"], out["band"] = name, (lo, hi)
@@ -123,10 +132,16 @@ def check(blob: bytes, store) -> dict:
     orig = hubs[1] if hubs[0] == icao else hubs[0]
     try:
         from . import econ
-        res = econ.route_economics(DraftStore(store, icao, facts), orig, icao, aircraft=CHECK_AC,
+        preview = DraftStore(store, icao, facts, partial=partial)
+        check_on = max(date.today().isoformat(), doc["valid_from"])
+        res = econ.route_economics(preview, orig, icao, aircraft=CHECK_AC, as_of=check_on,
                                    load_factor=CHECK_PAX / CHECK_SEATS, seats=CHECK_SEATS, month=CHECK_MONTH)
         lines = {k: v for k, v in (res.charge_lines or {}).items() if k.startswith(icao + "/")}
-        out["turnaround_eur"] = round(sum(lines.values())) if lines else None
+        estimates = res.charge_estimates.get(icao, {})
+        out["turnaround_eur"] = round(sum(lines.values()) + sum(estimates.values())) if lines or estimates else None
+        if estimates:
+            out["estimated_components_eur"] = estimates
+            out["reasons"].append(f"оценены статьи: {', '.join(estimates)}")
         gaps = (getattr(res, "charge_gaps", None) or {}).get(icao, {})
         out["charge_gaps"] = gaps
         if gaps.get("missing_input"):

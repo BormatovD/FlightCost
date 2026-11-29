@@ -1181,6 +1181,7 @@ const CUR = {code: "EUR", rate: 1, q: null, cents: true};
 let FXQ = null;
 const M = eur => eur == null ? eur : eur * CUR.rate;            // евро → валюта показа
 const toEur = v => v === "" || v == null ? v : +v / CUR.rate;   // ввод → евро
+const fUpTo1 = n => Number(n).toLocaleString(LOCALE, {maximumFractionDigits: 1});
 const m0 = eur => f0(M(eur));
 const m2 = eur => f2(M(eur));
 // Крупные суммы: в рублях «1 142 881 тыс.» не помещается в ячейку и
@@ -1970,23 +1971,29 @@ function airportCard(icao){
   const ends = LAST ? [LAST.route.origin, LAST.route.destination] : [];
   const mine = LAST && (ends.includes(a.iata) || ends.includes(icao));
   if (mine && LAST.charge_lines) {
-    const pref = Object.keys(LAST.charge_lines)
-      .filter(k => k.startsWith(icao + "/"));
-    if (pref.length) {
-      const rows = pref
-        .map(k => [k.split("/")[1], LAST.charge_lines[k]])
-        .sort((x, y) => y[1] - x[1]);
-      const sum = rows.reduce((s, r) => s + r[1], 0);
-      const gaps = (LAST.charge_gaps || {})[icao] || {};
-      const lost = (gaps.lost_codes || []).concat(gaps.missing_data || []);
-      return head + `<table class="ac-t"><tbody>` + rows.map(r =>
-        `<tr><td>${esc(CODE_RU[r[0]] || r[0])}</td>
-         <td class="v">${m0(r[1])}</td></tr>`).join("")
+    const estimates = LAST.charge_estimates?.[icao] || {};
+    const rows = Object.entries(LAST.charge_lines)
+      .filter(([key]) => key.startsWith(icao + "/"))
+      .map(([key, amount]) => [key.split("/")[1], amount, false]);
+    rows.push(...Object.entries(estimates).map(([code, amount]) => [code, amount, true]));
+    if (rows.length) {
+      rows.sort((x, y) => y[1] - x[1]);
+      const sum = rows.reduce((s, row) => s + row[1], 0);
+      const gaps = LAST.charge_gaps?.[icao] || {};
+      const projected = gaps.pax_from_load?.codes || [];
+      const lost = (gaps.lost_codes || []).filter(code => !Object.hasOwn(estimates, code))
+        .concat(gaps.missing_data || []);
+      return head + `<table class="ac-t"><tbody>` + rows.map(([code, amount, estimate]) => {
+        const note = estimate ? _t("оценка по региону") : projected.includes(code)
+          ? _t("число пассажиров по загрузке") : "";
+        return `<tr><td>${esc(CODE_RU[code] || code)}${note ? ` <small>· ${note}</small>` : ""}</td>
+         <td class="v">${fUpTo1(M(amount))}</td></tr>`;
+      }).join("")
         + (lost.length ? `<tr><td class="ac-bad">${esc(
              lost.length > 3 ? lost.slice(0, 3).join(", ") + ` ${_t("и ещё")} ${
                lost.length - 3}` : lost.join(", "))}</td>
              <td class="v ac-bad">${_t("не начислено")}</td></tr>` : "")
-        + `<tr class="ac-sum"><td>${_t("всего")}</td><td class="v">${m0(sum)} ${CUR.code}</td></tr>
+        + `<tr class="ac-sum"><td>${_t("всего")}</td><td class="v">${fUpTo1(M(sum))} ${CUR.code}</td></tr>
         </tbody></table>`;
     }
   }
@@ -2636,6 +2643,23 @@ function flowBlock(r){
       Math.round(daily / tf.pax_month * 1000) / 10}%</b> ${_t("потока.")}</div>` : ""}</div>`;
   return h;
 }
+function ticketFeeBlock(fees){
+  if (!fees?.lines?.length) return "";
+  const rows = fees.lines.map(line => {
+    const name = esc(line.name);
+    const title = /^https:\/\//i.test(line.source)
+      ? `<a href="${escA(line.source)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+      : name;
+    const basis = line.estimated ? _t("оценка по загрузке") : _t("по числу облагаемых пассажиров");
+    return `<tr><td>${title}<br><span class="s">${esc(fees.airport)} · ${basis} ·
+      ${f0(line.quantity)}&nbsp;×&nbsp;${fUpTo1(line.rate)}&nbsp;${esc(line.currency)}</span></td>
+      <td class="v">${fUpTo1(line.amount)} ${esc(line.currency)}</td></tr>`;
+  });
+  return `<section id="ticket-fees"><h3>${_t("Билетные сборы за вылет")}</h3>
+    <p class="lede">${_t("Платёж пассажира в составе билета")}</p>
+    <table><tbody>${rows.join("")}</tbody></table></section>`;
+}
+
 function tabRoute(r){
   const a = r.answer, tot = a.cost_total;
   const fare = +$("#fare").value || 0;                 // в валюте показа
@@ -2677,6 +2701,7 @@ function tabRoute(r){
       .join("") + `<tr><td><b>${_t("Итого")}, ${CUR.code}</b></td><td class="v"><b>${m0(tot)}</b></td>
         <td class="v" style="color:var(--dim)">${
           caskFmt(tot/(r.route.seats*km)*100)}</td></tr></tbody></table>`;
+  h += ticketFeeBlock(r.ticket_fees);
   if (r.warnings.length) h += warnBlock(_t("Внимание"), r.warnings);
   h += flowBlock(r);
   h += `<h3>${_t("С чем сравнить")}</h3><div id="benchbox"><p class="lede">${_t("считаю…")}</p></div>`;
