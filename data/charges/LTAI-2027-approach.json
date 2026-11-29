@@ -1,0 +1,19 @@
+{
+  "icao": "LTAI",
+  "valid_from": "2027-01-01",
+  "checked_at": "2026-11-29",
+  "source": "DHMİ, 2027 Airport Charges, §2.b, International Parking, Approach and Lighting Service Charges",
+  "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/133/2027%20DHMI%20Airport%20Charges.pdf#page=3",
+  "publisher": "DHMİ Genel Müdürlüğü",
+  "rules": [
+    {
+      "code": "approach",
+      "base": "per_movement",
+      "rate": 58.16,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {"flight": ["EEA", "INTL"]},
+      "source_note": "§2.b, группа 1, столбец C. Подход для международного рейса, включая VFR, 58,16 EUR за посадку. Редакция с 01.01.2027."
+    }
+  ]
+}
