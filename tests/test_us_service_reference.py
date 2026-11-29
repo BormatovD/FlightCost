@@ -70,12 +70,24 @@ class USServiceReference(unittest.TestCase):
         self.assertNotIn("west_side", evaluate("KLAS", c, "west_side")[0])
         self.assertEqual(evaluate("KLAS", c, "off_hours")[0]["off_hours"], 1600)
 
-    def test_klas_parking_is_missing_instead_of_invented_zero(self):
-        out, report = evaluate("KLAS", context(parking_area="tier1",
-            parking_chargeable=True, fee_status="signatory", park_h=10), "parking")
-        self.assertNotIn("parking", out)
-        self.assertEqual(report["lost_codes"], ["parking"])
-        self.assertTrue(report["unpriced"])
+    def test_klas_parking_charges_known_intervals_and_reports_gaps(self):
+        c = context(parking_area="tier1", parking_chargeable=True,
+                    fee_status="signatory")
+        for hours, expected in ((4, 200), (10, 400)):
+            with self.subTest(hours=hours):
+                c["park_h"] = hours
+                out, report = evaluate("KLAS", c, "parking")
+                self.assertEqual(out["parking"], expected)
+                self.assertFalse(report["lost_codes"])
+                self.assertFalse(report["unpriced"])
+
+        for hours in (8, 24, 28):
+            with self.subTest(hours=hours):
+                c["park_h"] = hours
+                out, report = evaluate("KLAS", c, "parking")
+                self.assertNotIn("parking", out)
+                self.assertEqual(report["lost_codes"], ["parking"])
+                self.assertTrue(report["unpriced"])
 
     def test_klax_arra_services_do_not_double_charge_bridge(self):
         c = context(carrier_type="passenger", terminal_agreement="arra_2023",
