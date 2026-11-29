@@ -1,6 +1,7 @@
 """Install and switch content-addressed owner services on a provisioned systemd host."""
 
 import argparse
+from contextlib import contextmanager
 import fcntl
 import grp
 import hashlib
@@ -30,6 +31,7 @@ TRIGGERS = ('fca-admin-snapshot.timer', 'fca-admin-run.path', 'fca-fo-tickets.ti
 EXTRA = ('fca-fo-charges.timer', 'fca-fo-discovery.timer')
 ONESHOTS = ('fca-admin-snapshot.service', 'fca-admin-run.service', 'fca-fo-ingest.service',
             *(f'fca-fo@{role}.service' for role in ROLES if role != 'ingest'))
+DRAIN_TIMEOUT = 480
 
 
 def call(*args):
@@ -71,6 +73,17 @@ def verified(version):
     if manifest.is_symlink() or digest(manifest) != version or manifest.read_bytes() != inventory(release):
         raise ValueError(f'Release checksum mismatch: {version}')
     return release
+
+
+@contextmanager
+def locked():
+    descriptor = os.open(BASE / '.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, 'r+') as lock:
+        info = os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+            raise ValueError('Unexpected owner-ops lock permissions')
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def stage(source, seed):
@@ -206,9 +219,11 @@ def start(daemons, triggers):
             raise ValueError(f'Service did not start: {unit}')
 
 
-def activate(version):
+def activate(version, *, expected_current=None):
     verified(version)
     current = selected('current')
+    if expected_current is not None and current != expected_current:
+        raise ValueError('The active owner-ops release differs from the expected release')
     if current is None:
         raise ValueError('Install the owner services first')
     if version == current:
@@ -218,7 +233,7 @@ def activate(version):
     daemons = tuple(unit for unit in DAEMONS if active(unit))
     try:
         systemctl('stop', *triggers)
-        wait_idle()
+        wait_idle(DRAIN_TIMEOUT)
         systemctl('stop', *daemons)
         select('current', version)
     except (OSError, ValueError, subprocess.CalledProcessError):
@@ -229,7 +244,7 @@ def activate(version):
         select('previous', current)
     except (OSError, ValueError, subprocess.CalledProcessError):
         systemctl('stop', *triggers)
-        wait_idle()
+        wait_idle(DRAIN_TIMEOUT)
         systemctl('stop', *daemons)
         select('current', current)
         start(daemons, triggers)
@@ -277,8 +292,10 @@ def main():
     build = commands.add_parser('stage')
     build.add_argument('source', type=Path)
     build.add_argument('seed', type=Path)
-    for name in ('install', 'activate'):
-        commands.add_parser(name).add_argument('version')
+    commands.add_parser('install').add_argument('version')
+    activation = commands.add_parser('activate')
+    activation.add_argument('version')
+    activation.add_argument('--expected-current')
     commands.add_parser('rollback')
     args = parser.parse_args()
     if os.geteuid() != 0 or not Path('/run/systemd/system').is_dir():
@@ -286,19 +303,18 @@ def main():
     try:
         directory(BASE, 0o755)
         directory(RELEASES, 0o755)
-        descriptor = os.open(BASE / '.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(descriptor, 'r+') as lock:
-            info = os.fstat(lock.fileno())
-            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
-                raise ValueError('Unexpected owner-ops lock permissions')
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with locked():
             if args.command == 'stage':
                 print(stage(args.source, args.seed))
                 return
             if args.command == 'install':
                 install(args.version)
+            elif args.command == 'activate':
+                if args.expected_current is not None and not VERSION.fullmatch(args.expected_current):
+                    raise ValueError('Invalid expected active owner-ops release')
+                activate(args.version, expected_current=args.expected_current)
             else:
-                version = selected('previous') if args.command == 'rollback' else args.version
+                version = selected('previous')
                 if not version:
                     raise ValueError('There is no previous release')
                 activate(version)

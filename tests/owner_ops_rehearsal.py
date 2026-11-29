@@ -75,6 +75,11 @@ def release(*args, capture=False):
     return command("/usr/bin/python3", RELEASE, *args, capture=capture)
 
 
+def rejected(*args, reason):
+    result = subprocess.run(args, check=False, text=True, capture_output=True, timeout=75)
+    assert result.returncode != 0 and reason in result.stderr, result
+
+
 def write(path, content, mode=0o644):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -182,18 +187,19 @@ def prepare_publication():
                   "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", label)
         return as_deploy("git", "-C", SITE, "rev-parse", "HEAD", "HEAD^{tree}", capture=True).splitlines()
 
-    old_commit, _ = commit_site("legacy site")
+    old_commit, old_tree = commit_site("previous site")
     commit, tree = commit_site("reviewed site")
     as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", old_commit)
-    prepared = OPS / "prepared" / tree
-    for directory in (Path("deploy/owner-ops"), OBSERVER / "units"):
-        shutil.copytree(ROOT / directory, prepared / directory,
-                        ignore=shutil.ignore_patterns("__pycache__"))
-    for relative in (Path("deploy/fca-bot.service"), Path("flightcostapp/probe.py")):
-        target = prepared / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / relative, target)
-    return prepared / "deploy/owner-ops", old_commit, commit, tree
+    for revision in (old_tree, tree):
+        prepared = OPS / "prepared" / revision
+        for directory in (Path("deploy/owner-ops"), OBSERVER / "units"):
+            shutil.copytree(ROOT / directory, prepared / directory,
+                            ignore=shutil.ignore_patterns("__pycache__"))
+        for relative in (Path("deploy/fca-bot.service"), Path("flightcostapp/probe.py")):
+            target = prepared / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative, target)
+    return OPS / "prepared" / tree / "deploy/owner-ops", old_commit, commit, tree, old_tree
 
 
 @contextmanager
@@ -220,29 +226,53 @@ def health(revision):
             worker.join()
 
 
-def publish(prepared, old_commit, commit, tree, version):
+def publish(prepared, old_commit, commit, tree, old_tree, version, *, expected_current=None):
     def signal(revision):
         as_deploy("sh", "-c", 'printf "%s\\n" "$1" > "$2"', "fixture",
                   revision, FCA / "owner-ops.ready")
 
     result = OPS / "publish-result"
+    receipts = OPS / "publish-receipts"
+    launcher = ("/usr/bin/python3", "-B", prepared / "publish.py")
+    mismatch = "The active owner-ops release differs from the expected release"
+    spent = "The reviewed Git tree already has an owner-ops publication receipt"
+    previous_receipt = None
+    expected = ()
+    if expected_current is not None:
+        previous_receipt = f"{old_tree} {old_commit} {expected_current} applied\n"
+        write(result, previous_receipt)
+        rejected(*launcher, "arm", tree, version, "--expected-current", version, reason=mismatch)
+        rejected("/usr/bin/python3", RELEASE, "activate", version, "--expected-current", version, reason=mismatch)
+        expected = ("--expected-current", expected_current)
     displayed_revision = [old_commit]
     with health(displayed_revision):
-        command("/usr/bin/python3", "-B", prepared / "publish.py", "arm", tree, version)
+        command(*launcher, "arm", tree, version, *expected)
         assert service_property(f"{PUBLISH}.path", "ActiveState") == "active"
         signal(old_commit)
         eventually(lambda: f"Finished {PUBLISH}.service" in journal(f"{PUBLISH}.service"))
-        assert not result.exists() and not (OPS / "current").is_symlink()
+        assert not (receipts / tree).exists()
+        if expected_current is None:
+            assert not result.exists() and not (OPS / "current").is_symlink()
+        else:
+            assert (OPS / "current").resolve() == OPS / "releases" / expected_current
+            assert result.read_text(encoding="ascii") == previous_receipt
 
         as_deploy("git", "-C", SITE, "checkout", "--quiet", "--detach", commit)
         displayed_revision[0] = commit
         signal(commit)
-        eventually(result.is_file, timeout=90)
-        assert result.read_text(encoding="ascii") == f"{tree} {commit} {version} applied\n"
+        applied = f"{tree} {commit} {version} applied\n"
+        eventually(lambda: result.is_file() and result.read_text(encoding="ascii") == applied, timeout=90)
+        assert (receipts / tree).read_text(encoding="ascii") == applied
         eventually(lambda: service_property(f"{PUBLISH}.service", "ActiveState") == "inactive")
-        command("/usr/bin/python3", "-B", prepared / "publish.py", "disarm", tree, version)
+        command(*launcher, "disarm", tree, version, *expected)
         assert not (OPS / "publish-tree").exists()
         assert not any((SERVICE_DIR / f"{PUBLISH}.{suffix}").exists() for suffix in ("service", "path"))
+        rejected(*launcher, "arm", tree, version, "--expected-current", version, reason=spent)
+        if expected_current is not None:
+            assert (receipts / old_tree).read_text(encoding="ascii") == previous_receipt
+            old_launcher = OPS / "prepared" / old_tree / "deploy/owner-ops/publish.py"
+            rejected("/usr/bin/python3", "-B", old_launcher, "arm", old_tree, expected_current,
+                     "--expected-current", version, reason=spent)
 
 
 def replace_once(path, old, new):
@@ -469,8 +499,7 @@ def run(work, *, legacy):
     first, second = stage(work, "A", 111), stage(work, "B", 222)
     assert first != second
     provision()
-    if legacy:
-        publication = prepare_publication()
+    publication = prepare_publication()
     with proxy(work):
         print("Installing fixture release A", flush=True)
         if legacy:
@@ -518,7 +547,7 @@ def run(work, *, legacy):
             assert len(list(SERVICE_DIR.glob("*.service.d/zz-owner-ops.conf"))) == 7
             assert all(path.read_bytes() == data for path, data in legacy_files.items())
         else:
-            release("activate", second)
+            publish(*publication, second, expected_current=first)
         invocations = check_active(second, "B", invocations)
         pause_timers()
         assert ticket_state() == expected_queue
