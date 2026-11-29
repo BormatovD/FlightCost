@@ -168,14 +168,12 @@ class SeoHttp(unittest.TestCase):
                 self.assertNotIn('<section class="current-lease">', body)
 
     def test_type_page_rates_in_snippet(self):
-        """Ставки лизинга и ТОиР — в заголовке блока и в описании для выдачи (запросы «price», «maintenance rates»)."""
+        """Расчётные ставки не попадают в описание для выдачи."""
         st, body, _ = self.get("/en/type/A320")
         self.assertEqual(st, 200)
         h = self.head_of(body)
         self.assertIn("lease rate and operating cost", h)
-        if "Lease rate and maintenance cost" in body:
-            self.assertRegex(h, r'name="description" content="[^"]*Lease rate about EUR [\d,]+ a month, '
-                                r'maintenance about EUR [\d,]+ per flight hour')
+        self.assertNotRegex(h, r"Lease rate about EUR|maintenance about EUR")
         st, body, _ = self.get("/de/")
         self.assertIn("<title>Flugkosten-Rechner", body)
 
@@ -505,35 +503,48 @@ class SeoHttp(unittest.TestCase):
                             self.assertNotIn(robots, self.head_of(body))
                             self.assertIn(f"<main>{passage}</main>", body)
 
-    def test_aircraft_prices_research_head_has_one_canonical_and_keeps_structured_data(self):
-        class CanonicalLinks(HTMLParser):
+    def test_aircraft_prices_research_head_has_unique_metadata_and_keeps_structured_data(self):
+        class ArticleMetadata(HTMLParser):
             def __init__(self):
                 super().__init__()
-                self.hrefs = []
+                self.canonicals = []
+                self.alternates = []
+                self.descriptions = []
 
             def handle_starttag(self, tag, attrs):
                 attrs = dict(attrs)
-                if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
-                    self.hrefs.append(attrs.get("href"))
+                if tag == "link":
+                    rel = (attrs.get("rel") or "").lower().split()
+                    if "canonical" in rel:
+                        self.canonicals.append(attrs.get("href"))
+                    if "alternate" in rel and "hreflang" in attrs:
+                        self.alternates.append((attrs["hreflang"], attrs.get("href")))
+                if tag == "meta" and (attrs.get("name") or "").lower() == "description":
+                    self.descriptions.append(attrs.get("content"))
 
         slug = "aircraft-prices-2026-11"
-        with mock.patch.dict(os.environ, {"FCA_SITE_URL": "https://flightcost.app"}):
+        site = "https://flightcost.app"
+        expected_alternates = [(lang, f"{site}/{lang}/research/{slug}") for lang in ("ru", "en", "de")]
+        expected_alternates.append(("x-default", f"{site}/en/research/{slug}"))
+        with mock.patch.dict(os.environ, {"FCA_SITE_URL": site}):
             for lang in ("ru", "en", "de"):
                 with self.subTest(lang=lang):
                     path = f"/{lang}/research/{slug}"
                     status, body, _ = self.get(path)
                     self.assertEqual(status, 200)
                     head = self.head_of(body)
-                    canonical = CanonicalLinks()
-                    canonical.feed(head)
-                    url = f"https://flightcost.app{path}"
-                    self.assertEqual(canonical.hrefs, [url])
+                    metadata = ArticleMetadata()
+                    metadata.feed(head)
+                    url = f"{site}{path}"
+                    self.assertEqual(metadata.canonicals, [url])
+                    self.assertCountEqual(metadata.alternates, expected_alternates)
                     schema = [json.loads(raw) for raw in re.findall(
                         r'<script type="application/ld\+json">(.*?)</script>', head, re.S)]
                     articles = [node for node in schema if node.get("@type") == "Article"]
                     self.assertEqual(len(articles), 1)
                     self.assertEqual(articles[0]["inLanguage"], lang)
                     self.assertEqual(articles[0]["mainEntityOfPage"]["@id"], url)
+                    self.assertEqual(metadata.descriptions, [articles[0]["description"]])
                     breadcrumbs = [node for node in schema if node.get("@type") == "BreadcrumbList"]
                     self.assertEqual(len(breadcrumbs), 1)
                     self.assertEqual(breadcrumbs[0]["itemListElement"][-1]["item"], url)
@@ -727,6 +738,190 @@ class TypeEconomics(unittest.TestCase):
         self.assertAlmostEqual(e["cask_ct"], 15000 / (170 * 590 * 1.852) * 100)
         self.assertAlmostEqual(e["per_bh"], 7500)
         self.assertFalse(e["no_model"])
+
+    def test_a321neo_cost_summary_on_each_language_card(self):
+        from flightcostapp import prices
+
+        value_url = "https://example.test/appraisal"
+        lease_url = "https://example.test/lease"
+        observations = [
+            {"kind": "value", "value": 47.6, "scale": "m", "currency": "USD",
+             "month": "2020-10", "age": "new", "source": value_url, "publisher": "Aviation Strategy (данные AVAC)"},
+            {"kind": "lease", "value_low": 456000, "value_high": 488000, "currency": "USD",
+             "month": "2026-Q1", "age": "new", "source": lease_url, "variant": "A321-200NX", "publisher": "IBA / ICLG"},
+            {"kind": "value", "value": 66, "scale": "m", "currency": "USD",
+             "month": "2026-05", "age": 5, "source": "https://example.test/used-aircraft"},
+            {"kind": "list", "value": 130, "scale": "m", "currency": "USD",
+             "month": "2026-06", "age": "new", "source": "https://example.test/list-price"},
+        ]
+        series = {2024: [876, 1244, 7, 1059891], 2025: [825, 1190, 7, 1347771]}
+        aircraft = {"icao": "A21N", "name": "Airbus A321neo", "seats_typical": 220, "usable": True}
+        expected = {
+            "ru": ("47,6 млн USD", "456–488 тыс. USD", "в месяц", "1-й квартал 2026", "825 USD за блок-час"),
+            "en": ("47.6 million USD", "456–488 thousand USD", "per month", "Q1 2026", "825 USD per block hour"),
+            "de": ("47,6 Mio. USD", "456–488 Tsd. USD", "pro Monat", "1. Quartal 2026", "825 USD je Blockstunde"),
+        }
+        with (mock.patch.object(prices, "of", return_value=observations),
+              mock.patch.object(seo, "toir_series", return_value=series),
+              mock.patch.object(seo, "_form41_report_year", return_value=2025)):
+            for lang, values in expected.items():
+                with self.subTest(lang=lang):
+                    page = seo.type_page(lang, {}, aircraft, [aircraft])
+                    head, _, body = page.partition("</head>")
+                    title = seo.T[lang]["a21n_title"].format(name="Airbus A321neo", icao="A21N")
+                    self.assertIn(f"<title>{seo.esc(title)}</title>", head)
+                    self.assertIn(f'rel="canonical" href="{seo.site()}/{lang}/type/A21N"', head)
+                    section = re.search(r'<section id="aircraft-cost"[^>]*>(.*?)</section>', body, re.S)
+                    self.assertIsNotNone(section)
+                    summary = section.group(1)
+                    self.assertIn('<div class="kpis cost-published">', summary)
+                    self.assertNotIn('class="cost-disclosure"', summary)
+                    appraisal, lease, monthly, quarter, maintenance = values
+                    for label in (appraisal, quarter, maintenance, "2020-10", "2025", "Aviation Strategy", "IBA / ICLG"):
+                        self.assertIn(label, summary)
+                    self.assertIn(f'<strong class="fc-kpi-number">{lease}</strong>'
+                                  f'<span class="fc-value-unit">{monthly} · A321-200NX</span>', summary)
+                    self.assertNotRegex(summary, r"перевозчик|U\.S\. airlines|US-Fluggesellschaften")
+                    for url in (value_url, lease_url, f"/{lang}/research/toir"):
+                        self.assertIn(f'href="{url}"', summary)
+                    self.assertNotIn("/used-aircraft", summary)
+                    self.assertNotIn("/list-price", summary)
+                    self.assertIn(f'href="/{lang}/calc?o=EDDF&amp;d=LEBL&amp;ac=A21N"', body)
+
+        with (mock.patch.object(prices, "of", return_value=[]),
+              mock.patch.object(seo, "toir_series", return_value=series),
+              mock.patch.object(seo, "_form41_report_year", return_value=2025)):
+            page = seo.type_page("en", {}, aircraft, [aircraft])
+            self.assertIn('id="aircraft-cost"', page)
+            self.assertIn("825 USD per block hour", page)
+            self.assertIn("specs, lease rate and operating cost", page.partition("</head>")[0])
+
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
+            page = seo.type_page("en", {}, aircraft, [aircraft])
+            summary = page.split('<section id="aircraft-cost"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(summary.count('<p class="dim cost-empty">'), 1)
+            self.assertNotIn('class="kpi', summary)
+            self.assertNotIn('class="cost-disclosure"', summary)
+            self.assertIn("specs, lease rate and operating cost", page.partition("</head>")[0])
+
+    def test_reference_only_type_shows_model_and_lease_assumptions_in_every_language(self):
+        from flightcostapp import prices
+
+        aircraft = {"icao": "B779", "name": "Boeing 777-9", "seats_typical": 426, "usable": False}
+        defaults = {"lease_eur_month": 400000, "maint_eur_per_fh": 650, "maint_eur_per_fc": 390}
+        expected = {"ru": "≈ 56,3 млн EUR", "en": "≈ 56.3 million EUR", "de": "≈ 56,3 Mio. EUR"}
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
+            for lang, value in expected.items():
+                with self.subTest(lang=lang):
+                    page = seo.type_page(lang, {"fleet_default": defaults}, aircraft, [aircraft])
+                    summary = page.split('<section id="aircraft-cost"', 1)[1].split("</section>", 1)[0]
+                    t = seo.T[lang]
+                    for expected_text in (value, t["cost_model_value"], t["cost_model_lease"], t["cost_model_mro"],
+                                          "650 EUR", t["cost_model_mro_detail"].format(cycle="390"), "144", "55",
+                                          t["cost_timing"][1]):
+                        self.assertIn(expected_text, summary)
+                    headline, disclosure = summary.split('<details class="cost-disclosure" id="aircraft-cost-details">')
+                    self.assertEqual(headline.count('<p class="dim cost-empty">'), 1)
+                    self.assertNotIn('class="kpi', headline)
+                    self.assertIn('<div data-nosnippet>', disclosure)
+                    self.assertEqual(disclosure.count('<div class="kpi">'), 3)
+                    self.assertNotIn(value, page.partition("</head>")[0])
+                    self.assertNotIn('<a class="cta"', page)
+                    self.assertNotIn(t["type_lead"].format(name="Boeing 777-9", icao="B779", facts=""), page)
+
+    def test_missing_aircraft_value_uses_the_published_lease_range_in_its_own_currency(self):
+        from flightcostapp import prices
+
+        exact = {"kind": "lease", "value_low": 200, "value_high": 400, "scale": "k", "currency": "GBP",
+                 "month": "2024-Q2", "age": 12, "variant": "737-800BCF", "source": "https://example.test/lease"}
+        generic = {**exact, "month": "2025-Q3", "age": None, "source": "https://example.test/generic"}
+        defaults = {"lease_eur_month": 500000, "maint_eur_per_fh": 650, "maint_eur_per_fc": 390}
+        series = {2024: [825, 1190, 7, 1347771]}
+        aircraft = {"icao": "B738", "name": "Boeing 737-800", "seats_typical": 189, "usable": True}
+        with (mock.patch.object(prices, "of", return_value=[exact, generic]),
+              mock.patch.object(seo, "toir_series", return_value=series),
+              mock.patch.object(seo, "_form41_report_year", return_value=2025)):
+            html, published = seo.aircraft_cost_summary("en", "Boeing 737-800", "B738", defaults)
+            self.assertEqual(set(published), {"lease", "maintenance"})
+            headline, disclosure = html.split('<details class="cost-disclosure" id="aircraft-cost-details">')
+            for text in ("200–400 thousand GBP", "Aircraft age 12 yr", "737-800BCF", "Q2 2024",
+                         exact["source"], "825 USD per block hour", "Form 41"):
+                self.assertIn(text, headline)
+            self.assertIn("≈ 28.1–56.3 million GBP", disclosure)
+            self.assertIn('<div data-nosnippet>', disclosure)
+            self.assertNotIn('class="kpi needs-review"', disclosure)
+            self.assertNotIn("28.1–56.3", headline)
+            self.assertNotIn(generic["source"], html)
+            self.assertNotIn("500 thousand EUR", html)
+
+            head = seo.type_page("en", {"fleet_default": defaults}, aircraft, [aircraft]).partition("</head>")[0]
+            for text in ("200–400 thousand GBP", "825 USD per block hour", "2024"):
+                self.assertIn(text, head)
+            self.assertNotIn("28.1–56.3", head)
+
+        list_price = {"kind": "list", "value": 100.5, "scale": "m", "currency": "USD",
+                      "month": "2018-01", "age": "new", "source": "https://example.test/list"}
+        with mock.patch.object(prices, "of", return_value=[list_price]), mock.patch.object(seo, "toir_series", return_value={}):
+            html, published = seo.aircraft_cost_summary("en", "Boeing 737-800", "B738", defaults)
+            headline, disclosure = html.split('<details class="cost-disclosure" id="aircraft-cost-details">')
+            self.assertEqual(set(published), {"price"})
+            self.assertIn("List price", headline)
+            self.assertIn("100.5 million USD", headline)
+            self.assertIn("2018-01", headline)
+            self.assertNotIn(seo.T["en"]["cost_model_value"], disclosure)
+
+    def test_b744_ended_program_flags_the_model_lease_and_derived_value(self):
+        from flightcostapp import prices
+
+        aircraft = {"icao": "B744", "name": "Boeing 747-400", "seats_typical": 416, "usable": True}
+        defaults = {"lease_eur_month": 400000}
+        with mock.patch.object(prices, "of", return_value=[]), mock.patch.object(seo, "toir_series", return_value={}):
+            for lang in seo.LANGS:
+                with self.subTest(lang=lang):
+                    html, published = seo.aircraft_cost_summary(lang, aircraft["name"], "B744", defaults)
+                    self.assertEqual(published, {})
+                    headline, disclosure = html.split('<details class="cost-disclosure" id="aircraft-cost-details">')
+                    self.assertIn('<p class="dim cost-empty">', headline)
+                    self.assertIn('<div data-nosnippet>', disclosure)
+                    self.assertEqual(disclosure.count('<div class="kpi needs-review">'), 2)
+                    for label in ("cost_model_lease", "cost_model_value", "cost_review"):
+                        self.assertIn(seo.T[lang][label], disclosure)
+                    self.assertNotIn('class="kpi', headline)
+
+    def test_form41_latest_rejected_year_is_disclosed_with_previous_year_in_headline(self):
+        from flightcostapp import prices
+
+        aircraft = {"icao": "B738", "name": "Boeing 737-800", "seats_typical": 189, "usable": True}
+        history = {
+            2022: [790, 1080, 3, 100000],
+            2023: [810, 1100, 3, 100000],
+            2024: [825, 1190, 3, 100000],
+        }
+        rejected = {
+            "single carrier": [835, 1250, 1, 100000],
+            "outlier": [2400, 3200, 3, 100000],
+        }
+        for reason, point in rejected.items():
+            with (self.subTest(reason=reason),
+                  mock.patch.object(prices, "of", return_value=[]),
+                  mock.patch.object(seo, "toir_series", return_value={**history, 2025: point}),
+                  mock.patch.object(seo, "_form41_report_year", return_value=2025)):
+                html, published = seo.aircraft_cost_summary("en", aircraft["name"], "B738", {})
+                self.assertEqual(set(published), {"maintenance"})
+                headline, disclosure = html.split('<details class="cost-disclosure" id="aircraft-cost-details">')
+                self.assertIn('<div class="kpis cost-published">', headline)
+                self.assertIn("825 USD per block hour", headline)
+                self.assertIn("2024", headline)
+                self.assertNotIn("2025", headline)
+                disputed = f"{seo.num(point[0], 'en', 0)} USD per block hour"
+                self.assertIn(disputed, disclosure)
+                self.assertIn("2025", disclosure)
+                self.assertIn('<div class="kpi needs-review">', disclosure)
+                self.assertIn(seo.T["en"]["cost_review"], disclosure)
+                head = seo.type_page("en", {}, aircraft, [aircraft]).partition("</head>")[0]
+                self.assertIn("825 USD per block hour", head)
+                self.assertIn("2024", head)
+                self.assertNotIn(disputed, head)
 
     def test_block_translated_and_compared(self):
         e = seo.econ_summary(self.J)
