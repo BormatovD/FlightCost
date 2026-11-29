@@ -220,6 +220,117 @@ regions:
     candidates: []
 
 airports:
+  # Рабочий пакет 29.11.2026. Поиск ставок и проверка опубликованных условий.
+  LEVC:
+    city: Валенсия
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Редакция августа 2026, §§2.1.1, 2.1.4 и 2.2.1. Валенсия прямо названа в таблицах."
+  LEZL:
+    city: Севилья
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Редакция августа 2026, §§2.1.1, 2.1.4, 2.1.6 и 2.2.1. Уточнить операции вне штатных часов."
+  LEIB:
+    city: Ибица
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Раздельные ставки международных, материковых и межостровных рейсов. С ноября по март PSC и безопасность со скидкой 20%."
+  LEBB:
+    city: Бильбао
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Редакция августа 2026, §§2.1.1, 2.1.4, 2.1.6 и 2.2.1. Уточнить операции вне штатных часов."
+  LEMH:
+    city: Менорка
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Раздельные ставки международных, материковых и межостровных рейсов. С ноября по март PSC и безопасность со скидкой 20%."
+  LEST:
+    city: Сантьяго-де-Компостела
+    publisher: Aena
+    url: https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf
+    note: "Редакция августа 2026, §§2.1.1 и 2.2.1. Сантьяго прямо назван в таблицах."
+  KATL:
+    city: Атланта
+    publisher: City of Atlanta Department of Aviation
+    url: https://www.atl.com/wp-content/uploads/2026/09/FY27-Rates-Summary.pdf
+    note: "FY2027, стр. 1. Сверить посадку по MLW и договорные категории. На случай HTTP 403 использовать сохранённую редакцию и City Code §22-87."
+  KDFW:
+    city: Даллас / Форт-Уэрт
+    publisher: Dallas Fort Worth International Airport Board
+    url: https://assets.ctfassets.net/m2p70vmwc019/v0FuDSpJgsLrgeGgWe5Mb/cf72eaff5666214e896faf4f85c0ddbe/FY_2027_Schedule_of_Charges.pdf
+    note: "Утверждённый Schedule of Charges FY2027, стр. 12, 14 и 20. Посадка и международное обслуживание имеют разные условия."
+  KORD:
+    city: Чикаго / О’Хара
+    publisher: Chicago Department of Aviation
+    url: https://www.flychicago.com/SiteCollectionDocuments/Business/AccessiblePDFs/FactsandFigures/Financial/2026%20ORD%20Rates%20and%20Charges%20Summary%207%201%202026.pdf
+    note: "Числа в Annualized Rates, дата 01.07.2026. Область применения посадки в AULA §§6.2.2 и 8.2.3–8.2.5."
+  KDEN:
+    city: Денвер
+    publisher: City and County of Denver
+    url: https://www.flydenver.com/app/uploads/2023/09/120_rates_and_charges.pdf
+    note: "Part 120, редакция августа 2026. Разделить дату действия посадки и FIS."
+  KJFK:
+    city: Нью-Йорк / JFK
+    publisher: Port Authority of New York and New Jersey
+    url: https://www.panynj.gov/content/dam/airports/pdfs/2026/Schedule%20of%20Charges-JFK2026.pdf
+    note: "Редакция 01.07.2026, §I. Основной сбор non-signatory относится к взлёту. Сверить противоречивые минимумы и выделить PFC."
+  KMCO:
+    city: Орландо
+    publisher: Greater Orlando Aviation Authority
+    url: https://assets.ctfassets.net/qiecpoxp4bka/2KXWB42aBIPQaAAIHxotKR/1e0c80c102ad33113830734fa33d3a17/Air-Carrier-Guide-20261001.pdf
+    note: "Ставки в Air Carrier Guide, Exhibit 2, дата 01.10.2026. В Exhibit 1 — правило округления MLW."
+  LIRF:
+    city: Рим Фьюмичино
+    publisher: Aeroporti di Roma
+    url: https://www.adr.it/documents/d/guest/54-airport-charges-centralised-infrastructures-4mag26-
+    note: Прочитать числовые листы ADR от 27.03 и 04.05.2026, определить действующую редакцию, классы шума, местных
+      и стыкующихся. Муниципальный сбор и IRESA учитывать по своим основаниям.
+    prior_search: 'ADR: таблицы при извлечении перемешаны — нужен человек с PDF'
+  LPMA:
+    city: Мадейра
+    publisher: ANA Aeroportos de Portugal
+    url: https://www.ana.pt/en/negocios/aviacao/charges
+    note: Установить включение Madeira в регулируемые таблицы ANA и отдельный режим местных ставок. Проверить все условия
+      сетевого сбора безопасности.
+  LPPD:
+    city: Понта-Делгада
+    publisher: ANA Aeroportos de Portugal
+    url: https://www.ana.pt/en/negocios/aviacao/charges
+    note: Подтвердить строки Ponta Delgada и островные тарифы ANA, базы посадки и стоянки, пассажирские категории и
+      плательщика.
+  OPKC:
+    city: Карачи
+    publisher: Pakistan Airports Authority
+    url: https://paawebadmin.paa.gov.pk/media/eaip/02-26/eAIP/main.html
+    note: Получить действующие числовые таблицы PAA GEN 4.1 и применимые AIC. Сверить дату по GEN 0.4, округление массы,
+      стоянку и PSC.
+  OPLA:
+    city: Лахор
+    publisher: Pakistan Airports Authority
+    url: https://paawebadmin.paa.gov.pk/media/eaip/02-26/eAIP/main.html
+    note: Один документ PAA вместе с OPKC. Проверить отличия Лахора, сроки, валюту и для каких рейсов действует общий
+      PSC.
+  HTDA:
+    city: Дар-эс-Салам
+    publisher: Tanzania Civil Aviation Authority / Tanzania Airports Authority
+    url: https://www.tcaa.go.tz/pages/aeronautical-information-publication-aip
+    note: Действующая числовая глава TCAA GEN 4.1.1. Развести операторские начисления и общегосударственные PSC, Safety
+      Fee и авиационную безопасность.
+  HTKJ:
+    city: Килиманджаро
+    publisher: Tanzania Airports Authority
+    url: https://www.kilimanjaroairport.go.tz/pages/airport-charges
+    note: Сверить действующий прейскурант и дату перехода KADCO → TAA. Проверить получателя, условия посадки, стоянки
+      и бесплатный период.
+  WIII:
+    city: Джакарта
+    publisher: InJourney Airports
+    url: https://soekarnohatta.injourneyairports.id/
+    note: Получить подписанные числовые приложения InJourney PJP2U и PJP4U. Ограничить известную билетную надбавку своим
+      терминалом и рейсами.
+
   EIDW:
     city: Дублин
     publisher: daa plc
@@ -475,7 +586,6 @@ not_found_2026_10_29:
   # где документ не нашёлся или не читается — что нужно человеку
   EDDM: "Entgeltordnung 2026 найден, PDF без текстового слоя — нужен OCR или ручной ввод"
   LFPG: "ADP: по пресс-релизу в 2026 действуют тарифы 2025, сетка не найдена"
-  LIRF: "ADR: таблицы при извлечении перемешаны — нужен человек с PDF"
   HECA: "ни AIP, ни тарифа оператора"
   HAAB: "ни AIP, ни тарифа оператора"
   GMMN: "eAIP Марокко (ONDA) не открывается"
