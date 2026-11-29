@@ -101,10 +101,10 @@
   {
    "code": "prm",
    "base": "per_departing_pax",
-   "rate": 0.22,
+   "rate": 0.0,
    "currency": "EUR",
    "events": "turnaround",
-   "source_note": "2.1.4 b) PRM charge EUR 0.22 / departing passenger"
+   "source_note": "§2.1.4(b), с. 19, терминалы 2A/2B: 0.22 EUR за вылетающего составляет часть тарифа Passenger Service Charge, который включает CUTE и PRM. Ноль здесь означает дополнительное начисление сверх уже включённого компонента."
   },
   {
    "code": "security",

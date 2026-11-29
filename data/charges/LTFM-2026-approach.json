@@ -1,0 +1,25 @@
+{
+  "icao": "LTFM",
+  "valid_from": "2026-01-01",
+  "source": "DHMİ, 2026 PPP Charges Tariff, раздел 1",
+  "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf",
+  "publisher": "DHMİ Genel Müdürlüğü",
+  "checked_at": "2026-11-29",
+  "certainty": "exact",
+  "icao_note": "Частичный черновик с изменившимися ставками. Для существующих ключей сверять вместе с полной действующей редакцией.",
+  "rules": [
+    {
+      "code": "approach",
+      "base": "per_movement",
+      "rate": 74.4,
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ]
+      },
+      "source_note": "Раздел 1, §2.b, с. 1, Istanbul: 74.40 EUR за каждую международную посадку; подход включает VFR. §3: иностранный перевозчик на внутреннем рейсе также подпадает под международный режим; условие требует сведений о перевозчике."
+    }
+  ]
+}

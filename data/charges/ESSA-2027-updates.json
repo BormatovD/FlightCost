@@ -1,0 +1,34 @@
+{
+  "icao": "ESSA",
+  "valid_from": "2027-01-01",
+  "source": "Swedavia, Price Decision for Airport Charges 2027, 30.10.2026",
+  "source_url": "https://www.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+  "publisher": "Swedavia AB",
+  "checked_at": "2026-11-29",
+  "certainty": "exact",
+  "icao_note": "Частичный черновик с изменившимися ставками. Для существующих ключей сверять вместе с полной действующей редакцией.",
+  "rules": [
+    {
+      "code": "ramp_infra",
+      "base": "per_tonne_mtow",
+      "rate": 4.4,
+      "currency": "SEK",
+      "events": "takeoff",
+      "source_note": "С. 2, табл. 1.2, Ramp Handling, SEK/т MTOW за вылет; строка ARN."
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "rate": 8.6,
+      "currency": "SEK",
+      "source_note": "С. 2, табл. 1.1, PRM, SEK за вылетающего; строка ARN."
+    },
+    {
+      "code": "gh_infra_pax",
+      "base": "per_departing_pax",
+      "rate": 3.7,
+      "currency": "SEK",
+      "source_note": "С. 2, табл. 1.2, Common Handling, SEK за вылетающего; строка ARN."
+    }
+  ]
+}
