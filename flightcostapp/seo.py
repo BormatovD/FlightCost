@@ -109,7 +109,7 @@ T = {
         "dev_burn": "Расход топлива — оценка разработчика FlightCost: {src}",
         "dev_field": "оценка разработчика",
         "nav_calc": "Расчёт", "nav_network": "Сеть", "nav_types": "Типы ВС", "nav_research": "Исследования",
-        "nav_about": "О сервисе", "nav_data": "Данные",
+        "nav_about": "О сервисе", "nav_data": "Данные", "nav_arena": "Арена",
         "nav_map": "Карта данных", "nav_database": "База данных", "nav_forecast_map": "Мировой прогноз", "nav_monitor": "План",
         "nav_series": "Показатели", "nav_forecast": "Прогноз",
         "about_title": "О сервисе: бесплатный калькулятор экономики авиарейса | FlightCost",
@@ -312,7 +312,7 @@ T = {
         "dev_burn": "Fuel burn is a FlightCost developer estimate: {src}",
         "dev_field": "developer estimate",
         "nav_calc": "Calculator", "nav_network": "Network", "nav_types": "Aircraft types", "nav_research": "Research",
-        "nav_about": "About", "nav_data": "Data",
+        "nav_about": "About", "nav_data": "Data", "nav_arena": "Arena",
         "nav_map": "Data map", "nav_database": "Database", "nav_forecast_map": "World forecast", "nav_monitor": "Plan",
         "nav_series": "Indicators", "nav_forecast": "Forecast",
         "about_title": "About: free airline flight cost calculator | FlightCost",
@@ -516,7 +516,7 @@ T = {
         "dev_burn": "Treibstoffverbrauch ist eine Schätzung der FlightCost-Entwickler: {src}",
         "dev_field": "Schätzung der Entwickler",
         "nav_calc": "Rechner", "nav_network": "Streckennetz", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen",
-        "nav_about": "Über", "nav_data": "Daten",
+        "nav_about": "Über", "nav_data": "Daten", "nav_arena": "Arena",
         "nav_map": "Datenkarte", "nav_database": "Datenbank", "nav_forecast_map": "Weltprognose", "nav_monitor": "Plan",
         "nav_series": "Kennzahlen", "nav_forecast": "Prognose",
         "about_title": "Über FlightCost: kostenloser Flugkostenrechner",
@@ -875,7 +875,7 @@ tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 
 
 
 NAV = (("calc", "/calc", "nav_calc"), ("network", NETWORK_PATH, "nav_network"),
-       ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
+       ("types", "/types", "nav_types"), ("arena", "/arena", "nav_arena"), ("research", "/research", "nav_research"),
        ("forecast", "/forecast", "nav_forecast"), ("data", "/map", "nav_data"), ("about", "/about", "nav_about"))
 SECTION_TABS = {
     "data": (("map", "/map", "nav_map"), ("data", "/data", "nav_database"),
@@ -2501,7 +2501,7 @@ def _research_tails() -> list[str]:
 
 def sitemap(types: list[dict], *, public: bool = False) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2520,7 +2520,7 @@ def sitemap(types: list[dict], *, public: bool = False) -> str:
 
 def urls(types: list[dict], *, public: bool = False) -> list[str]:
     """Все адреса сайта для IndexNow."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor"] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     return [f"{site()}/{lg}{tl}" for tl in tails + _forecast_search_tails(public) for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 

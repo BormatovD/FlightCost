@@ -269,6 +269,24 @@ class SeoHttp(unittest.TestCase):
         # старая ссылка с параметрами на языковой главной — в калькулятор
         self.assertEqual(self.get("/en/?ac=A320&o=EDDF", probe=False)[2], "/en/calc?ac=A320&o=EDDF")
 
+    def test_arena_routes_and_packaged_data(self):
+        for lang, title in (("ru", "Арена"), ("en", "Arena"), ("de", "Arena")):
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<html lang="{lang}">', body)
+                self.assertIn(f'<h1>{title}</h1>', body)
+                self.assertIn(f'<a href="/{lang}/arena"', body)
+                self.assertIn('src="/arena.js?probe=dev"', body)
+        self.assertEqual(self.get("/arena", "de")[:1], (302,))
+        self.assertEqual(self.get("/en/arena/")[2], "/en/arena?probe=dev")
+        status, data, _ = self.get("/arena-data.json")
+        self.assertEqual(status, 200)
+        payload = json.loads(data)
+        self.assertEqual(payload["schema"], 1)
+        self.assertEqual({row["category"] for row in payload["organizations"]},
+                         {"airlines", "manufacturers", "lessors", "mro"})
+
     def test_network_example_is_indexable_and_linked_in_each_language(self):
         urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
         alternates = [*urls.items(), ("x-default", urls["en"])]

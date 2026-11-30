@@ -73,8 +73,8 @@ jobs:
           tests.test_admin_app tests.test_admin_status tests.test_airport_queue
           tests.test_ticket_admin tests.test_fare_observer tests.test_editorial_review
           tests.test_forecast_site -v
-      - name: Проверка обмена с конструктором (без npm и внешней сети)
-        run: node --test tests/test_aircraft_designer_bridge.cjs
+      - name: Проверка обмена с конструктором и бенчмарков Арены
+        run: node --test tests/test_aircraft_designer_bridge.cjs tests/test_arena_model.cjs
       - name: Агент OpenAI и совместимость черновиков (без сети и ключа)
         run: >-
           python3 -m unittest

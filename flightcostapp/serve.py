@@ -55,6 +55,14 @@ from .probe import PROBE_PARAM, PROBE_VALUE
 from . import forecast_site
 
 WEB = Path(__file__).resolve().parent / "web"
+ARENA_ASSETS = {
+    "/arena.css": "text/css; charset=utf-8",
+    "/arena.js": "text/javascript; charset=utf-8",
+    "/arena-chart.js": "text/javascript; charset=utf-8",
+    "/arena-model.js": "text/javascript; charset=utf-8",
+    "/arena-copy.js": "text/javascript; charset=utf-8",
+    "/arena-data.json": "application/json; charset=utf-8",
+}
 FORECAST_OUTPUTS = forecast_site.OUTPUTS
 FORECAST_INDEX = forecast_site.INDEX
 # Files linked from the local forecast and its review report.
@@ -591,7 +599,11 @@ class _Handler(BaseHTTPRequestHandler):
                 path, content_type = asset
                 self._public(path.read_bytes(), content_type, revalidate=True)
             return True
-        if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/research", "/monitor", "/forecast", forecast_site.MAP_PATH):
+        if u.path in ARENA_ASSETS:
+            self._public((WEB / u.path[1:]).read_bytes(), ARENA_ASSETS[u.path], revalidate=True)
+            return True
+        if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/arena", "/research",
+                      "/monitor", "/forecast", forecast_site.MAP_PATH):
             self._redirect(f"/{self._pref_lang()}{u.path}" + (f"?{u.query}" if u.query else ""), 302)
             return True
         m = seo.LANG_PATH.match(u.path)
@@ -607,6 +619,14 @@ class _Handler(BaseHTTPRequestHandler):
                 self._redirect(f"/{lang}/calc?{u.query}")
                 return True
             self._public(seo.landing(lang, ctx.seo_sample()).encode("utf-8"), html_t)
+            return True
+        if tail == "/arena/":
+            self._redirect(f"/{lang}/arena" + (f"?{u.query}" if u.query else ""))
+            return True
+        if tail == "/arena":
+            from .arena import page
+            probe = PROBE_VALUE in urllib.parse.parse_qs(u.query).get(PROBE_PARAM, ())
+            self._public(page(lang, probe=probe).encode("utf-8"), html_t, revalidate=True)
             return True
         if tail in ("/forecast", "/forecast/"):
             if forecast_site.forecast_available():
@@ -919,7 +939,8 @@ class _Handler(BaseHTTPRequestHandler):
             # строка «/en/type», чтобы перебор адресов не раздувал таблицу.
             tail = (m.group(2) or "/").rstrip("/")
             kind = {"": "/", "/calc": "/calc", "/about": "/about", "/types": "/types",
-                    "/research": "/research", "/monitor": "/monitor", "/forecast": "/forecast"}.get(tail)
+                    "/research": "/research", "/monitor": "/monitor", "/forecast": "/forecast",
+                    "/arena": "/arena"}.get(tail)
             if kind is None and tail.startswith("/type/"):
                 kind = "/type"
             if kind is None and tail.startswith("/research/"):
