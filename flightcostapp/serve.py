@@ -637,7 +637,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._public(page(lang).encode("utf-8"), html_t)
             return True
         if tail in ("/about", "/about/"):
-            self._public(seo.about_page(lang).encode("utf-8"), html_t)
+            email = _legal_values().get("email")
+            self._public(seo.about_page(lang, email=email).encode("utf-8"), html_t)
             return True
         if tail in ("/types", "/types/"):
             self._public(seo.types_index(lang, ctx.seo_types()).encode("utf-8"), html_t)
