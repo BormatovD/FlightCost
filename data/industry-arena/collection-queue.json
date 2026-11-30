@@ -193,6 +193,11 @@
           "scope_note": "SU и SUG относятся к одной группе, но имеют разные границы расходов. Зачесть готовые 2023–2025 включённые в снимок, поручить только оставшиеся показатели и следующий опубликованный полный год.",
           "source_hints": [
             {
+              "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+              "kind": "document",
+              "hint": "Справочник аналитика, годовые таблицы, редакция 31 августа 2026"
+            },
+            {
               "url": "https://disclosure.skrin.ru/disclosure/7712040126/9",
               "kind": "primary_lead"
             },
@@ -231,6 +236,11 @@
           "intent": "fill_existing",
           "source_hints": [
             {
+              "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+              "kind": "document",
+              "hint": "Annual Report 2025, financial and operating data"
+            },
+            {
               "url": "https://www.aircanada.com/media/aircanada-reports-third-quarter-2026-financial-results/",
               "kind": "document",
               "hint": "Q3 2026 · 30 Sep 2026"
@@ -245,6 +255,16 @@
           "name": "Finnair",
           "intent": "fill_existing",
           "source_hints": [
+            {
+              "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+              "kind": "document",
+              "hint": "Financial Statements Release 2025, full year"
+            },
+            {
+              "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+              "kind": "document",
+              "hint": "Financial Statements Release 2024, full year"
+            },
             {
               "url": "https://mb.cision.com/Main/3718/4413041/4339918.pdf",
               "kind": "document",
