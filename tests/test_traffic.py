@@ -266,7 +266,7 @@ class PublishedObservations(unittest.TestCase):
     """Аэропорты с наблюдениями видны и на сервере, где сырой таблицы нет:
     `fca publish` её вычищает, остаются агрегаты `observed/frequency/…`."""
 
-    def test_airport_list_reads_aggregated_frequency(self):
+    def test_airport_list_includes_observed_airports_and_ticket_fees(self):
         from flightcostapp.serve import Context
         from flightcostapp.store import Fact
         st = Store(pathlib.Path(tempfile.mkdtemp()) / "s.db")
@@ -275,7 +275,8 @@ class PublishedObservations(unittest.TestCase):
                  source_id="t", confidence="exact")
             for k, t in (("SVO", "55.97,37.41|UUEE|RU|Sheremetyevo"),
                          ("LED", "59.80,30.26|ULLI|RU|Pulkovo"),
-                         ("KZN", "55.61,49.28|UWKD|RU|Kazan"))] + [
+                         ("KZN", "55.61,49.28|UWKD|RU|Kazan"),
+                         ("GOX", "15.74,73.86|VOGA|IN|Goa Mopa"))] + [
             Fact(domain="observed", key=f"frequency/UUEE-ULLI/2026-09-0{d}", valid_from="2026-10-01",
                  value=12.0, unit="рейсов", source_id="observation", confidence="derived")
             for d in (1, 2)])
@@ -285,7 +286,10 @@ class PublishedObservations(unittest.TestCase):
         apts = {a["icao"]: a for a in c.airports()}
         self.assertTrue(apts["UUEE"]["seen"])
         self.assertEqual(apts["ULLI"]["flights"], 24)
-        self.assertNotIn("UWKD", apts)               # ни тарифа, ни наблюдений, ни перечня
+        self.assertEqual(apts["VOGA"]["key"], "GOX")
+        self.assertEqual(apts["VOGA"]["tier"], 3)  # билетный сбор хранится отдельно от операционных
+        self.assertFalse(apts["VOGA"]["seen"] or apts["VOGA"]["watch"])
+        self.assertNotIn("UWKD", apts)
 
 
 if __name__ == "__main__":
