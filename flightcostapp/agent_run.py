@@ -189,9 +189,9 @@ def pick_charges(doc: dict, have: set, state: dict, want: list | None = None, *,
     fresh = (_d.today() - _td(days=DRAFT_DAYS)).isoformat()
     drafts = {k for k, v in state.items()
               if (v or {}).get("status") == "draft" and str((v or {}).get("at", "")) >= fresh}
+    covered_by_region = Counter(region_of(icao, regions) for icao in have | drafts)
     for rid, r in regions.items():
-        got = {i for i in have | drafts if region_of(i, regions) == rid}
-        if len(got) >= int(r.get("min", CHARGES_MIN_PER_REGION)):
+        if covered_by_region[rid] >= int(r.get("min", CHARGES_MIN_PER_REGION)):
             continue
         for c in r.get("candidates") or []:
             icao = c["icao"]

@@ -62,6 +62,11 @@ class Pick(unittest.TestCase):
         icao, _, _ = A.pick_charges(DOC, {"KJFK"}, st)
         self.assertEqual(icao, "KDFW")
 
+    def test_existing_tariff_and_fresh_draft_share_one_regional_slot(self):
+        state = {"KJFK": {"status": "draft", "at": date.today().isoformat()}}
+        icao, _, rid = A.pick_charges(DOC, {"KJFK"}, state)
+        self.assertEqual((icao, rid), ("KATL", "na"))
+
     def test_explicit_list_wins(self):
         icao, _, rid = A.pick_charges(DOC, set(), {}, ["OERK"])
         self.assertEqual((icao, rid), ("OERK", "me"))
