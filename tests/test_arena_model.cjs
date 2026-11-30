@@ -120,7 +120,7 @@ test('accepted drafts and new manufacturers keep period, scope and program facts
   assert.equal(annualRows(sia, 'revenue')[0].value, 1422850000);
   assert.equal(annualRows(sia, 'revenue')[0].end, '2026-03-31');
   assert.deepEqual(annualRows(comac, 'deliveries').map(row => row.value), [47, 25]);
-  const c919 = comac.observations.find(row => row.family === 'C919' && row.metric === 'deliveries' && row.end === '2025-12-31');
+  const c919 = comac.observations.find(row => row.family === 'C919' && row.metric === 'confirmed_deliveries' && row.end === '2025-12-31');
   assert.equal(c919.value, 15);
   assert.equal(c919.relatedSources.length, 2);
   assert.equal(annualRows(uac, 'deliveries').length, 0);

@@ -468,7 +468,7 @@
       "scope": "Получение C919 тремя названными китайскими перевозчиками по их публичной отчётности.",
       "scope_key": "comac-verified-listed-operators-intake",
       "values": {
-        "deliveries": 15
+        "confirmed_deliveries": 15
       },
       "currency": null,
       "source": {
@@ -478,7 +478,7 @@
       },
       "family": "C919",
       "definitions": {
-        "deliveries": "4 у China Eastern (чистый прирост C919; плановых выбытий не было), 6 введено Air China и 5 введено China Southern. Всего 15 у трёх перевозчиков. Отчёты Air China и China Southern доступны в документах карточки."
+        "confirmed_deliveries": "4 у China Eastern (чистый прирост C919; плановых выбытий не было), 6 введено Air China и 5 введено China Southern. Всего 15 у трёх перевозчиков. Отчёты Air China и China Southern доступны в документах карточки."
       },
       "related_sources": [
         {
