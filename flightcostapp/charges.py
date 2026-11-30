@@ -278,6 +278,7 @@ CONDITION_KEYS = {
     "ac_group",      # int, группа ВС у оператора
     "ac_class",      # int, класс ВС у оператора
     "mtow_t",        # интервал (lo, hi]
+    "pax",           # расчётное число пассажиров одного движения
     "pax_per_mtow",  # интервал
     "park_h",        # интервал
     "park_h_over_free",
@@ -353,7 +354,7 @@ KEY_ORIGIN = {
     "pax_type": "input", "cargo": "input", "return_technical": "input",
 
     "dest": "derived", "flight": "derived", "mtow_t": "derived",
-    "pax_per_mtow": "derived",
+    "pax": "derived", "pax_per_mtow": "derived",
 }
 KEY_ORIGIN.update({k: "input" for k in SERVICE_INPUT_DOMAINS})
 KEY_ORIGIN["occupied_area_m2"] = "data"
@@ -368,8 +369,7 @@ assert set(KEY_ORIGIN) == CONDITION_KEYS, (
 
 
 # Величины, которые контекст подаёт помимо условий: они входят в базы
-# начисления, а не в отбор правил. `mtow_t` и `park_h` числятся в обоих
-# списках намеренно — по ним и отбирают, и считают.
+# начисления. `pax` используется и для отбора ставок по загрузке.
 CONTEXT_VALUES = {"pax", "cargo_kg", "mlw_t"} | set(EVENT_COUNTS)
 
 
@@ -390,7 +390,9 @@ def check_context(ctx: dict) -> None:
     расчёт его подавать, и повторение — вопрос времени.
     """
     keys = set(ctx)
-    missing = CONDITION_KEYS - keys
+    # Вызов оценщика только с поштучными или массовыми правилами
+    # мог обходиться без числа пассажиров. Маршрут передаёт его всегда.
+    missing = CONDITION_KEYS - keys - {"pax"}
     extra = keys - CONDITION_KEYS - CONTEXT_VALUES - {"n"}
     if missing or extra:
         raise KeyError(
@@ -416,6 +418,8 @@ def parse_context_value(key: str, raw):
     if key not in CONDITION_KEYS:
         raise KeyError(f"{key} не является условием применения; "
                        f"допустимы: {sorted(CONDITION_KEYS)}")
+    if key == "pax":
+        raise ValueError("pax для тарифных условий вычисляется по загрузке рейса")
     dom = DOMAINS.get(key)
     if dom == "icao":                                # открытая область
         v = str(raw).strip().upper()
@@ -1036,6 +1040,7 @@ DOMAINS = {
     "ac_class":         set(range(0, 7)),
     # непрерывные: интервал правила должен пересекаться с областью
     "mtow_t":           (0.4, 650.0),
+    "pax":              (0.0, 1000.0),
     "pax_per_mtow":     (0.0, 5.0),
     "park_h":           (0.0, 240.0),
     # Месяц интервальный намеренно, хотя значений всего двенадцать: так

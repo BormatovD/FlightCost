@@ -817,6 +817,19 @@ CTX_DOMAIN = "airport_ac_category"
 # которого нет. Они остаются входом и задаются через `--set`.
 CTX_FROM_STORE = ("noise_cat", "ac_class", "ac_group")
 
+# Условия обычного пассажирского расчёта для сверенных публичных шкал.
+# Автоматические терминалы относятся к прямым международным рейсам.
+_PUBLIC_REGULAR_OPERATION = {
+    "carrier_type": "passenger", "fee_status": "non_signatory",
+    "ferry": False, "revenue_landing": True,
+}
+_PUBLIC_REGULAR_DEFAULTS = {
+    "FIMP": {"revenue_landing": True},
+    "VRMM": {"carrier_type": "passenger", "revenue_landing": True},
+    "YBBN": {**_PUBLIC_REGULAR_OPERATION, "terminal": "1"},
+    "YMML": {**_PUBLIC_REGULAR_OPERATION, "terminal": "2"},
+}
+
 
 # Ступени шкалы направлений по коду страны. Ярус ниже — дешевле.
 #
@@ -1657,7 +1670,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # поимённо названный тип, затем правило над свойствами типа, затем
         # умолчание документа. Ниже сценария и ниже прежнего поимённого
         # ключа — те остаются перебивающими слоями.
-        from_rules: set = set()
+        traced_conditions: set[str] = set()
         specs = _cat.load_specs(store, ap["icao"], as_of)
         if specs:
             props = _cat.aircraft_props(store, ac.icao, as_of)
@@ -1671,7 +1684,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                         f"определена — {rz.note or 'ни одно правило не подошло'}")
                     continue
                 given[cond] = rz.value
-                from_rules.add(cond)
+                traced_conditions.add(cond)
                 prov = {"named": "store", "rule": "derived",
                         "default": "default"}[rz.how]
                 basis = {"named": "названа документом",
@@ -1698,6 +1711,21 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # базы. Показывается как `default`, задаётся
         # --set charge_context.<ИКАО>.operator=national|foreign.
         uses = {k for r in rules_ for k in r.when}
+        public_defaults = _PUBLIC_REGULAR_DEFAULTS.get(ap["icao"], {})
+        if public_defaults and not scenario.get("return_technical") and all(
+            scenario.get(key, value) == value for key, value in _PUBLIC_REGULAR_OPERATION.items()
+        ):
+            for key, value in public_defaults.items():
+                if key not in uses or key in given:
+                    continue
+                if key == "terminal" and ap["country"] == other["country"]:
+                    continue
+                given[key] = value
+                traced_conditions.add(key)
+                rec(G5, f"Условие {ap['icao']}: {key}",
+                    "регулярный пассажирский рейс по публичному тарифу",
+                    str(value), 0.0, "", "default",
+                    "базовый сценарий FlightCost и область тарифа аэропорта", node="i_charge_ctx")
         if "operator" in uses and "operator" not in given:
             given["operator"] = ("national" if ap["country"] == a["country"]
                                  else "foreign")
@@ -1711,7 +1739,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # `terminal`: к какому терминалу встанет борт, на этапе
         # планирования неизвестно. Умолчание — САМЫЙ ДОРОГОЙ из терминалов,
         # названных в тарифе: оценка сверху, а не снизу, и она названа.
-        if "terminal" in uses and "terminal" not in given:
+        if "terminal" in uses and "terminal" not in given and "terminal" not in public_defaults:
             cands = sorted({v for r in rules_ if "terminal" in r.when
                             for v in (r.when["terminal"] if isinstance(
                                 r.when["terminal"], list) else [r.when["terminal"]])})
@@ -1757,7 +1785,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
             if k in ("operator", "terminal") and k not in scenario \
                     and k not in ref:
                 continue                      # уже записано как умолчание
-            if k in from_rules:
+            if k in traced_conditions:
                 continue                      # уже записано с правилом
             from_set = k in scenario
             was = ref.get(k)

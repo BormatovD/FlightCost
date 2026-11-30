@@ -310,8 +310,8 @@ class RouteChargeTests(unittest.TestCase):
         from flightcostapp.serve import Context
 
         context = Context(self.store if store is None else store, {"sources": {}})
-        return context.route(dict(origin=start, destination=end, as_of=as_of,
-                                  seats="170", lf="0.85", fare="100", **fields))
+        return context.route({"origin": start, "destination": end, "as_of": as_of,
+                              "seats": "170", "lf": "0.85", "fare": "100", **fields})
 
     def test_ticket_estimate_and_exact_amount_do_not_change_operating_cost(self):
         raw = dict(icao="KLAS", source_url="https://example.com/tariff",
@@ -425,6 +425,89 @@ class RouteChargeTests(unittest.TestCase):
         later = self.route("MLA", "FRA", **{"set": "charge_context.LMML.park_h=24.01"})
         self.assertNotIn("LMML/parking", later["charge_lines"])
         self.assertIn("parking", later["charge_estimates"]["LMML"])
+
+    def test_public_regular_australian_routes_use_scoped_published_charges(self):
+        day = "2024-01-01"
+        self.store.commit_facts([
+            Fact("airport", "BNE", day, value_text="-27.384,153.117|YBBN|AU|Brisbane"),
+            Fact("airport", "MEL", day, value_text="-37.673,144.843|YMML|AU|Melbourne"),
+            Fact("airport", "AKL", day, value_text="-37.008,174.792|NZAA|NZ|Auckland"),
+            Fact("fx", "AUD", day, value=2),
+        ])
+        catalog = Path(__file__).resolve().parents[1] / "data" / "charges"
+        for name in ("YBBN-2026-07-01.json", "YBBN-2026-07-01-passenger.json",
+                     "YMML-2026-07-01-passenger.json"):
+            self.store.commit_facts(airport_charges.parse((catalog / name).read_bytes(),
+                                    {"source_id": "test", "node": "src_airport_tariff"}))
+
+        def quote(start, end="AKL", *, pax=148, as_of="2026-12-01", conditions=""):
+            return self.route(start, end, as_of=as_of, lf=str(pax / 170), **{"set": conditions})
+
+        bne = quote("BNE")
+        self.assertEqual(bne["route"]["pax"], 148)
+        self.assertAlmostEqual(bne["charge_lines"]["YBBN/passenger"], 31.79 * 148)
+        self.assertAlmostEqual(bne["charge_lines"]["YBBN/landing"], 22.48 * 148)
+        self.assertAlmostEqual(bne["charge_lines"]["YBBN/security"], (4.17 + 6.33) * 148)
+        self.assertEqual(set(bne["charge_estimates"]["YBBN"]), {"parking", "prm"})
+        self.assertEqual(quote("YBBN", "NZAA")["charge_lines"], bne["charge_lines"])
+        self.assertEqual(quote("AKL", "BNE")["charge_lines"], bne["charge_lines"])
+
+        mel = quote("MEL")
+        self.assertEqual(set(mel["charge_lines"]), {"YMML/passenger", "YMML/security"})
+        self.assertAlmostEqual(mel["charge_lines"]["YMML/passenger"], 37.98 * 148)
+        self.assertAlmostEqual(mel["charge_lines"]["YMML/security"], (1.30 + 9.20) * 148 / 2)
+        self.assertNotIn("YMML", mel["charge_estimates"])
+        self.assertEqual(set(mel["charge_gaps"]["YMML"]["calculated_codes"]),
+                         {"landing", "parking", "passenger", "security", "prm"})
+
+        all_estimates = {"landing", "parking", "passenger", "security", "prm"}
+        cases = (("MEL", "YMML", "terminal=3"), ("MEL", "YMML", "fee_status=signatory"),
+                 ("BNE", "YBBN", "ferry=true"), ("BNE", "YBBN", "fee_status=signatory"))
+        for start, icao, value in cases:
+            with self.subTest(start=start, condition=value):
+                result = quote(start, conditions=f"charge_context.{icao}.{value}")
+                self.assertEqual(result["charge_lines"], {})
+                self.assertEqual(set(result["charge_estimates"][icao]), all_estimates)
+        domestic = quote("BNE", "MEL")
+        self.assertFalse(domestic["charge_lines"])
+        for airport in ("YBBN", "YMML"):
+            self.assertEqual(set(domestic["charge_estimates"][airport]), all_estimates)
+
+        freight = quote("BNE", pax=0, conditions=(
+            "charge_context.YBBN.carrier_type=cargo~charge_context.YBBN.fee_status=non_signatory~"
+            "charge_context.YBBN.revenue_landing=true"))
+        self.assertEqual(set(freight["charge_lines"]), {"YBBN/landing"})
+        self.assertAlmostEqual(freight["charge_lines"]["YBBN/landing"], 14.01 * 78)
+
+        self.assertEqual(quote("BNE", pax=1, as_of="2026-08-31")["charge_lines"]["YBBN/landing"], 64.50)
+        four = quote("BNE", pax=4, as_of="2026-09-01")
+        self.assertNotIn("YBBN/landing", four["charge_lines"])
+        self.assertIn("landing", four["charge_estimates"]["YBBN"])
+        self.assertAlmostEqual(quote("BNE", pax=5, as_of="2026-09-01")["charge_lines"]["YBBN/landing"],
+                               22.48 * 5)
+        january = quote("BNE", as_of="2027-01-01")
+        self.assertNotIn("YBBN/security", january["charge_lines"])
+        self.assertEqual(set(january["charge_estimates"]["YBBN"]), {"parking", "prm", "security"})
+        self.assertFalse(quote("MEL", as_of="2027-07-01")["charge_lines"])
+        self.assertFalse(quote("BNE", as_of="2026-06-30")["charge_lines"])
+
+    def test_male_uses_published_passenger_landing_for_regular_route(self):
+        day = "2024-01-01"
+        self.store.commit_facts([
+            Fact("airport", "MLE", day, value_text="4.192,73.529|VRMM|MV|Malé"),
+            Fact("airport", "CMB", day, value_text="7.181,79.885|VCBI|LK|Colombo"),
+            Fact("fx", "USD", day, value=2),
+        ])
+        path = Path(__file__).resolve().parents[1] / "data" / "charges" / "VRMM-2025-07-10.json"
+        self.store.commit_facts(airport_charges.parse(path.read_bytes(),
+                                {"source_id": "test", "node": "src_airport_tariff"}))
+
+        regular = self.route("MLE", "CMB")
+        self.assertAlmostEqual(regular["charge_lines"]["VRMM/landing"], 477.88 / 2)
+        self.assertEqual(set(regular["charge_estimates"]["VRMM"]), {"parking", "prm"})
+        exempt = self.route("MLE", "CMB", **{"set": "charge_context.VRMM.revenue_landing=false"})
+        self.assertNotIn("VRMM/landing", exempt["charge_lines"])
+        self.assertEqual(set(exempt["charge_estimates"]["VRMM"]), {"landing", "parking", "prm"})
 
 
 TICKET_AIRPORTS = {
