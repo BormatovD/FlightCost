@@ -10,11 +10,13 @@ import json
 from math import isfinite
 from pathlib import Path
 import sqlite3
+import sys
 from urllib.parse import urlsplit
 
-from arena_benchmarks import AMOUNTS, CARDS, catalog_rows
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from flightcostapp.arena_benchmarks import AMOUNTS, CARDS, catalog_rows  # noqa: E402
 HISTORY = ROOT / "data/industry-arena"
 OUTPUT = ROOT / "flightcostapp/web/arena-data.json"
 
