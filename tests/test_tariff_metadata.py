@@ -77,6 +77,41 @@ class TariffMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "evidence"):
             self.parse(doc)
 
+    def test_unknown_document_start_is_reported_without_a_type_error(self):
+        bad = self.document()
+        bad.update(icao="LEMH", valid_from=None, unpriced=[self.unpriced()])
+        for include_unpriced in (True, False):
+            with self.subTest(include_unpriced=include_unpriced):
+                if not include_unpriced:
+                    bad.pop("unpriced")
+                ctx = {"source_id": "airport_charges_tier1"}
+                blob = (json.dumps(bad) + "\n" + json.dumps(self.document())).encode()
+                facts = airport_charges.parse(blob, ctx)
+                self.assertEqual(len(facts), 1)
+                self.assertTrue(facts[0].key.startswith("KLAX/"))
+                self.assertEqual(ctx["parsed_prefixes"], ["KLAX"])
+                (rejection,) = ctx["rejected"]
+                self.assertIn("LEMH: ValueError: valid_from:", rejection)
+                self.assertNotIn("TypeError", rejection)
+
+    def test_tariff_dates_require_iso_strings_and_keep_open_ends(self):
+        doc = self.document()
+        for field, invalid in (("valid_from", None), ("valid_from", "20260701"),
+                               ("valid_to", "2026-01-01"), ("valid_to", 20261201)):
+            with self.subTest(field=field, invalid=invalid):
+                doc["unpriced"] = [self.unpriced(**{field: invalid})]
+                with self.assertRaisesRegex(ValueError, rf"unpriced\.{field}"):
+                    self.parse(doc)
+        doc["unpriced"] = [self.unpriced(valid_from="2026-08-01", valid_to="2026-09-01")]
+        _, meta = self.parse(doc)
+        self.assertEqual((meta.valid_from, meta.valid_to), ("2026-08-01", "2026-09-01"))
+        doc["rules"][0]["valid_from"] = None
+        with self.assertRaisesRegex(ValueError, "rules.valid_from"):
+            self.parse(doc)
+        doc["rules"][0].update(valid_from="2026-08-01", valid_to=None)
+        rule, _ = self.parse(doc)
+        self.assertEqual((rule.valid_from, rule.valid_to), ("2026-08-01", None))
+
     def test_dated_money_and_minimum_end_on_the_same_day(self):
         doc = self.document()
         original_key = self.parse(doc)[0].key
