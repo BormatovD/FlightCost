@@ -421,6 +421,755 @@ airports:
            Ставка PRM живёт в отдельном документе и перебивает основной"
     status: заведён, LIBR-2026.json, 12 правил
 
+  # ── Источники для следующего сбора, 30.11.2026 ──
+  # Каталог источников: https://gpaviationintelligence.com/airports/operating-costs/
+  # Для общего документа сверять применимость тарифной строки к каждому ИКАО.
+  ENAL:
+    city: "Ålesund"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBO:
+    city: "Bodø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBR:
+    city: "Bergen"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENCN:
+    city: "Kristiansand(Kjevik)"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENEV:
+    city: "Evenes"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENTC:
+    city: "Tromsø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENVA:
+    city: "Trondheim"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENZV:
+    city: "Stavanger"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENAN:
+    city: "Andenes"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENAT:
+    city: "Alta"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBN:
+    city: "Brønnøy"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBS:
+    city: "Båtsfjord"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBV:
+    city: "Berlevåg"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENDU:
+    city: "Målselv"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENFL:
+    city: "Florø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENHF:
+    city: "Hammerfest"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENHV:
+    city: "Honningsvåg"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENKB:
+    city: "Kvernberget"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENKR:
+    city: "Kirkenes"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENLK:
+    city: "Leknes"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENMH:
+    city: "Mehamn"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENML:
+    city: "Årø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENMS:
+    city: "Mosjøen"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENNA:
+    city: "Lakselv"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENOV:
+    city: "Ørsta"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENRA:
+    city: "Mo i Rana"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENRM:
+    city: "Rørvik"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENRO:
+    city: "Røros"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSB:
+    city: "Longyearbyen"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSH:
+    city: "Svolvær"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSK:
+    city: "Hadsel"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSR:
+    city: "Sørkjosen"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSS:
+    city: "Vardø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENST:
+    city: "Alstahaug"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENVD:
+    city: "Vadsø"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENBL:
+    city: "Førde"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENHK:
+    city: "Hasvik"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENNM:
+    city: "Namsos"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENRS:
+    city: "Røst"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSD:
+    city: "Sandane"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  ENSG:
+    city: "Sogndal"
+    publisher: "Avinor"
+    url: "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf"
+  GCFV:
+    city: "El Matorral"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GCRR:
+    city: "San Bartolomé"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GCXO:
+    city: "Tenerife"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEAS:
+    city: "Ranón"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEGE:
+    city: "Girona"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LERS:
+    city: "Reus"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEZG:
+    city: "Zaragoza"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GCHI:
+    city: "El Hierro Island"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GCLA:
+    city: "Sta Cruz de la Palma, La Palma Island"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GEML:
+    city: "Melilla"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEAB:
+    city: "Albacete"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEAM:
+    city: "Almería"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEBA:
+    city: "Córdoba"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEBG:
+    city: "Burgos"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEBZ:
+    city: "Badajoz"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LECO:
+    city: "Culleredo"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LECU:
+    city: "Madrid"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEGR:
+    city: "Granada"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEJR:
+    city: "Jerez de la Frontera"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LELN:
+    city: "La Virgen del Camino"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEPP:
+    city: "Pamplona"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LERJ:
+    city: "Logroño"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LESA:
+    city: "Salamanca"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LESO:
+    city: "Hondarribia"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEVD:
+    city: "Valladolid"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEVT:
+    city: "Alava"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEVX:
+    city: "Vigo"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEXJ:
+    city: "Santander"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  GCGM:
+    city: "Alajero, La Gomera Island"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LEHC:
+    city: "Monflorite/Alcalá del Obispo"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LELL:
+    city: "Sabadell"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  LESB:
+    city: "Marratxí"
+    publisher: "Aena"
+    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
+    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
+  EFIV:
+    city: "Ivalo"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKT:
+    city: "Kittilä"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKU:
+    city: "Kuopio / Siilinjärvi"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFOU:
+    city: "Oulu / Oulunsalo"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFRO:
+    city: "Rovaniemi"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFTP:
+    city: "Tampere / Pirkkala"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFTU:
+    city: "Turku"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFVA:
+    city: "Vaasa"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFJO:
+    city: "Joensuu"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFJY:
+    city: "Jyväskylän Maalaiskunta"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKE:
+    city: "Kemi / Tornio"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKI:
+    city: "Kajaani"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKK:
+    city: "Kokkola / Kruunupyy"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFKS:
+    city: "Kuusamo"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFMA:
+    city: "Mariehamn"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFPO:
+    city: "Pori"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EFSA:
+    city: "Savonlinna"
+    publisher: "Finavia"
+    url: "https://www.finavia.fi/en/media/7610/download?navref=paragraph"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  LTAC:
+    city: "Ankara"
+    publisher: "TAV Airports"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTAJ:
+    city: "Gaziantep"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTAN:
+    city: "Konya"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTAU:
+    city: "Kayseri"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTBJ:
+    city: "Gaziemir"
+    publisher: "TAV Airports"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTBS:
+    city: "Dalaman"
+    publisher: "DHMİ (airside); terminal under a PPP concession"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://www.igairport.aero/media/rjdp1csl/2026-ppp-charges-tariff-2.pdf"
+  LTFE:
+    city: "Bodrum"
+    publisher: "DHMİ (airside); terminal under a PPP concession"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://www.igairport.aero/media/rjdp1csl/2026-ppp-charges-tariff-2.pdf"
+  LTCC:
+    city: "Diyarbakır"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTCG:
+    city: "Trabzon"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTDA:
+    city: "Antakya"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  LTFH:
+    city: "Samsun"
+    publisher: "DHMİ"
+    url: "https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО. Дополнительно: https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/126/2026%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri%20Rev.01.pdf"
+  ESGG:
+    city: "Göteborg"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESMS:
+    city: "Malmö"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESNQ:
+    city: "Kiruna"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESNU:
+    city: "Umeå"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESPA:
+    city: "Luleå"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESSV:
+    city: "Visby"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESDF:
+    city: "Ronneby"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESNZ:
+    city: "Östersund"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  ESSB:
+    city: "Stockholm"
+    publisher: "Swedavia"
+    url: "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf"
+    note: "Общий источник. Сверить строки и условия для этого ИКАО."
+  EGSS:
+    city: "London, Essex"
+    publisher: "Manchester Airports Group"
+    url: "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  EGNX:
+    city: "Nottingham, Leicestershire"
+    publisher: "Manchester Airports Group"
+    url: "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  OMDW:
+    city: "Dubai(Jebel Ali)"
+    publisher: "Dubai Airports"
+    url: "https://dubaiairports.ae/docs/corporatelibraries/conditions-of-use---charges-2026/schedule-of-charges---dwc-passenger-cargo-ns26.pdf?sfvrsn=e2f7c0b_5"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  BIKF:
+    city: "Reykjavík"
+    publisher: "Isavia"
+    url: "https://eu-assets.contentstack.com/v3/assets/bltde8e98ee10782d85/bltffb93c688f0dfcb6/69493ad933e98d234cff452d/KEF_Airport_Charges_2026_-_Valid_from_01.05.26.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LIML:
+    city: "Segrate (MI)"
+    publisher: "SEA Milan Airports"
+    url: "https://milanairports.com/sites/default/files/2026-05/TARIFFARIO_ENG_May%202026.pdf"
+    note: "Таблицы SEA с 03.05.2026. Разделять LIN и MXP, включая терминалы и другие условия."
+  SBCR:
+    city: "Corumbá"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737294&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBPP:
+    city: "Ponta Porã"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737478&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBSN:
+    city: "Santarém"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737562&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBMA:
+    city: "Marabá"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737677&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBCJ:
+    city: "Parauapebas"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737792&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBHT:
+    city: "Altamira"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737907&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBUL:
+    city: "Uberlândia"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872737982&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBUR:
+    city: "Uberaba"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872738112&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBMK:
+    city: "Montes Claros"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872738227&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBSP:
+    city: "São Paulo"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872738342&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBCG:
+    city: "Campo Grande"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872738433&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBRF:
+    city: "Recife"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872739414&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBMO:
+    city: "Maceió"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872739613&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBAR:
+    city: "Aracaju"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872739728&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBJP:
+    city: "João Pessoa"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872739843&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBJU:
+    city: "Juazeiro do Norte"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872739958&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  SBKG:
+    city: "Campina Grande"
+    publisher: "Aena"
+    url: "https://www.aenabrasil.com.br/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872740074&ssbinary=true"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  EKRK:
+    city: "Roskilde"
+    publisher: "Copenhagen Airports"
+    url: "https://www.cph.dk/48facd/globalassets/9.-cph-business/5.-aviation/charges-and-slot/charges%20cphrke%202026/charges%20regulations%20roskilde%20airport%201%20april%202026.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGKR:
+    city: "Kerkyra (Corfu)"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/CFU%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/CFU%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGSA:
+    city: "Souda"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/CHQ%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/CHQ%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGKF:
+    city: "Kefallinia Island"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/EFL%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/EFL%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGKV:
+    city: "Kavala"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/KVA%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/KVA%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGPZ:
+    city: "Preveza"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/PVK%20Pricelist%20April_May%202026%20-ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/PVK%20Pricelist%20April_May%202026%20-ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGTS:
+    city: "Thessaloniki"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/SKG%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/SKG%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGZA:
+    city: "Zakynthos"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/ZTH%20Pricelist%20April_May%202026%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/ZTH%20Pricelist%20April_May%202026%20-%20ENG.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGMK:
+    city: "Mykonos"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JMK-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JMK-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGSK:
+    city: "Skiathos"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGSR:
+    city: "Santorini Island"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JTR-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JTR-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGKO:
+    city: "Kos Island"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-KGS-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-KGS-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGMT:
+    city: "Mytilene"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-MJT-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-MJT-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGRP:
+    city: "Rhodes"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-RHO-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-RHO-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LGSM:
+    city: "Samos Island"
+    publisher: "Fraport"
+    url: "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-SMI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-SMI-ENG_1.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  LSGG:
+    city: "Geneva"
+    publisher: "Genève Aéroport"
+    url: "https://www.gva.ch/content/dam/gva-aem/documents/professionals/compagnies-a%C3%A9riennes-/tarifs-et-redevances/AIRPORT%20CHARGES%20REGULATION%20for%20SCHEDULED%20and%20CHARTER%20AIR%20TRAFFIC.pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+  WSSL:
+    city: "Seletar"
+    publisher: "Changi Airport Group"
+    url: "https://www.seletarairport.com/content/dam/seletarAirport/files/List%20of%20Fees%20Charges%20at%20Seletar%20Airport%20(wef%201%20Apr%202026).pdf"
+    note: "Проверить срок действия, условия тарифа и строки для этого ИКАО."
+
 # Общегосударственные статьи, не входящие в тарифы операторов
 # (AIP Italia GEN 4.1.3): муниципальная надбавка к сбору за посадку
 # пассажиров 6,50 EUR за вылетающего, плюс 0,50 для направлений вне ЕС
