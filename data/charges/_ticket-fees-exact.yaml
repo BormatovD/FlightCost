@@ -1,0 +1,334 @@
+# Passenger-paid charges evidenced for a confirmed ticket. No per-load estimate.
+MMMX:
+- id: mmmx_domestic
+  code: tua
+  name: TUA AICM
+  rate: '30.59'
+  currency: USD
+  valid_from: '2026-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country: MX
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-01'
+  source: https://sidof.segob.gob.mx/notas/docFuente/5783884
+- id: mmmx_international
+  code: tua
+  name: TUA AICM
+  rate: '58.09'
+  currency: USD
+  valid_from: '2026-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country_not: MX
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-01'
+  source: https://sidof.segob.gob.mx/notas/docFuente/5783884
+MMUN:
+- id: mmun_domestic
+  code: tua
+  name: TUA ASUR
+  rate: '328.88'
+  currency: MXN
+  valid_from: '2026-06-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country: MX
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://sidof.segob.gob.mx/notas/docFuente/5789928
+SAEZ:
+- id: saez_domestic_ars
+  code: tua_xr
+  name: TUA XR Ezeiza
+  rate: '5685'
+  currency: ARS
+  valid_from: '2026-05-29'
+  dated_by: issue_and_travel
+  tax_basis: published_xr_includes_iva
+  conditions:
+    final_country: AR
+    direct: true
+  event: local_departure
+  collection: ticket
+  valid_to: '2026-12-08'
+  source: https://ais.anac.gob.ar/descarga/aic-6a1986a33b972
+- id: saez_domestic_usd
+  code: tua_xr
+  name: TUA XR Ezeiza
+  rate: '9'
+  currency: USD
+  valid_from: '2026-12-10'
+  dated_by: initial_issue
+  tax_basis: published_xr_includes_iva
+  conditions:
+    final_country: AR
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.sec.gov/Archives/edgar/data/1717393/000110465926129103/tm2630072d1_ex99-1.htm
+SCEL:
+- id: scel_domestic_short
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '3210'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SCCV
+    - SCSD
+    - SCSN
+    - SCTL
+    - SCVM
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_domestic_other
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '8122'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SCAR
+    - SCAT
+    - SCBA
+    - SCCF
+    - SCCI
+    - SCDA
+    - SCFA
+    - SCIE
+    - SCIP
+    - SCJO
+    - SCQP
+    - SCSE
+    - SCTE
+    - SCVD
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_international_short
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '8122'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SAME
+    - SAMM
+    - SAMR
+    - SANU
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_international_long
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '25'
+  currency: USD
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - KJFK
+    - KLAX
+    - KMIA
+    - LEMD
+    - LFPG
+    - MMMX
+    - MMUN
+    - MPTO
+    - NZAA
+    - SABE
+    - SACO
+    - SAEZ
+    - SASA
+    - SBGL
+    - SBGR
+    - SEGU
+    - SEQM
+    - SGAS
+    - SKBO
+    - SLLP
+    - SLVR
+    - SPJC
+    - SUMU
+    - YSSY
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/wp-content/uploads/2024/04/Adjunto-N2-Texto-Tarifario-Internacional-para-actualizar-link.pdf
+VHHH:
+- id: vhhh_security
+  code: hkg_security
+  name: Hong Kong Passenger Security Charge
+  rate: '65'
+  currency: HKD
+  valid_from: '2025-01-01'
+  dated_by: initial_issue
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.hongkongairport.com/en/media-centre/press-release/2024/pr-1716
+SPJC:
+- id: spjc_transfer
+  code: tuua_transfer
+  name: Международный пересадочный TUUA LAP
+  rate: '11.86'
+  currency: USD
+  valid_from: '2025-12-07'
+  dated_by: travel
+  tax_basis: includes_igv
+  conditions:
+    matched_connection: true
+  event: international_connection
+  collection: direct_to_airport
+  valid_to: '2027-01-01'
+  source: https://www.lima-airport.com/cms/pasajeros/tarifa-aeroportuaria
+VOGA:
+- id: voga_udf_domestic_local_departure_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '910'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_arrival_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '390'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_local_departure_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '1270'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country_not: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_arrival_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '530'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country_not: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_local_departure_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '985'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_arrival_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '415'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_local_departure_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '1340'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country_not: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_arrival_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '560'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country_not: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf

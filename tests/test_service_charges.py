@@ -1,12 +1,14 @@
 """Synthetic service quantities and unresolved tariff articles, without live calls."""
 from dataclasses import asdict, replace
+from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from flightcostapp import charges
+from flightcostapp import charges, passenger_fees
 from flightcostapp.parsers import airport_charges
 from flightcostapp.store import Fact, Store
 
@@ -393,6 +395,149 @@ class RouteChargeTests(unittest.TestCase):
         later = self.route("MLA", "FRA", **{"set": "charge_context.LMML.park_h=24.01"})
         self.assertNotIn("LMML/parking", later["charge_lines"])
         self.assertIn("parking", later["charge_estimates"]["LMML"])
+
+
+TICKET_AIRPORTS = {
+    "MMMX": "MX", "MMUN": "MX", "MMGL": "MX", "KLAX": "US",
+    "SAEZ": "AR", "SACO": "AR", "SAAR": "AR", "SCEL": "CL", "SCIE": "CL",
+    "SAME": "AR", "SCTL": "CL", "LEMD": "ES", "VHHH": "HK", "RJTT": "JP",
+    "SPJC": "PE", "SKBO": "CO", "SPZO": "PE", "VOGA": "IN", "VIDP": "IN",
+    "OMDB": "AE", "DTTA": "TN",
+}
+
+
+def _ticket_airport(code):
+    return {"icao": code, "country": TICKET_AIRPORTS.get(code, "US")}
+
+
+def _ticket_quote(origin, destination, travel, *, final=None, issue=None, event="local_departure",
+          eligible=148, inbound=None, **flags):
+    return passenger_fees.estimate_ticket_fees(
+        None, _ticket_airport(origin), _ticket_airport(destination), day=travel,
+        passengers=148, eligible=eligible, event=event,
+        final=_ticket_airport(final) if final else None, issue=issue,
+        inbound=_ticket_airport(inbound) if inbound else None, **flags,
+    )
+
+
+def _ticket_line(response):
+    return response["lines"][0]
+
+
+class ConfirmedTicketFees(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(patch.stopall)
+        patch.object(passenger_fees, "resolve", side_effect=lambda store, code, day:
+                     (None, "FX missing") if code in {"ARS", "CLP"} else (1.25, "FX test")).start()
+
+    def test_mexico_city_uses_ticket_final_not_first_leg(self):
+        selection = _ticket_quote("MMMX", "MMUN", "2026-12-31", issue="2026-04-01", final="MMUN")
+        self.assertEqual((_ticket_line(selection)["rate"], _ticket_line(selection)["amount"]), (30.59, 4527.32))
+        self.assertEqual(_ticket_line(selection)["tax_basis"], "before_iva")
+        onward = _ticket_quote("MMMX", "MMUN", "2026-12-31", issue="2026-04-01", final="KLAX")
+        self.assertEqual((_ticket_line(onward)["rate"], _ticket_line(onward)["amount"]), (58.09, 8597.32))
+        self.assertEqual(_ticket_line(onward)["currency"], "USD")
+        self.assertEqual(onward["collection"], "ticket")
+        self.assertFalse(onward["estimated"])
+        self.assertIsNone(_ticket_quote("MMMX", "KLAX", "2026-12-31", issue="2026-04-01", final="MMUN"))
+
+    def test_mexico_city_rejects_either_date_outside_the_notice(self):
+        for travel, issue in (("2026-03-31", "2026-03-31"), ("2026-04-01", "2026-03-31"),
+                              ("2027-01-01", "2026-12-31")):
+            self.assertIsNone(_ticket_quote("MMMX", "MMUN", travel, issue=issue, final="MMUN"))
+        self.assertIsNotNone(_ticket_quote("MMMX", "MMUN", "2026-04-01", issue="2026-04-01", final="MMUN"))
+
+    def test_cancun_publishes_only_current_verified_domestic(self):
+        self.assertIsNone(_ticket_quote("MMUN", "MMMX", "2026-06-01", issue="2026-05-31", final="MMMX"))
+        val = _ticket_quote("MMUN", "MMMX", "2026-06-01", issue="2026-06-01", final="MMMX")
+        self.assertEqual((_ticket_line(val)["currency"], _ticket_line(val)["amount"]), ("MXN", 48674.24))
+        self.assertIsNone(_ticket_quote("MMUN", "KLAX", "2026-11-30", issue="2026-06-01", final="KLAX"))
+
+    def test_ezeiza_no_overlap_and_conservative_gap(self):
+        prior = _ticket_quote("SAEZ", "SACO", "2026-12-07", issue="2026-05-29", final="SACO")
+        self.assertEqual((_ticket_line(prior)["amount"], _ticket_line(prior)["currency"]), (841380, "ARS"))
+        self.assertIsNone(prior["amount_eur"])
+        for travel, issue in (("2026-12-08", "2026-12-07"), ("2026-12-08", "2026-12-08"),
+                              ("2026-12-09", "2026-12-09"), ("2026-12-10", "2026-12-09"),
+                              ("2026-12-11", "2026-05-29")):
+            self.assertIsNone(_ticket_quote("SAEZ", "SACO", travel, issue=issue, final="SACO"))
+        current = _ticket_quote("SAEZ", "SACO", "2026-12-10", issue="2026-12-10", final="SACO")
+        self.assertEqual((_ticket_line(current)["amount"], _ticket_line(current)["currency"]), (1332, "USD"))
+        self.assertIsNone(_ticket_quote("SAEZ", "SACO", "2026-12-10", issue="2026-12-10", final="SAAR"))
+
+    def test_chile_all_four_bands_whitelist_and_quarter(self):
+        for final, currency, amount in (("SCTL", "CLP", 475080), ("SCIE", "CLP", 1202056),
+                                        ("SAME", "CLP", 1202056), ("SAEZ", "USD", 3700)):
+            positive = _ticket_quote("SCEL", final, "2027-01-09", issue="2026-10-10", final=final)
+            self.assertEqual((_ticket_line(positive)["currency"], _ticket_line(positive)["amount"]), (currency, amount))
+            if currency == "CLP":
+                self.assertIsNone(positive["amount_eur"])
+            self.assertIsNone(_ticket_quote("SCEL", final, "2027-01-10", issue="2026-10-10", final=final))
+        self.assertIsNone(_ticket_quote("SCEL", "SAME", "2026-11-30", issue="2026-10-10", final="SAEZ"))
+        self.assertIsNone(_ticket_quote("SCEL", "VOGA", "2026-11-30", issue="2026-10-10", final="VOGA"))
+
+    def test_hong_kong_disambiguates_issue_date(self):
+        self.assertIsNone(_ticket_quote("VHHH", "RJTT", "2025-02-01", issue="2024-12-31", final="RJTT"))
+        charged = _ticket_quote("VHHH", "RJTT", "2027-01-01", issue="2025-01-01", final="RJTT")
+        self.assertEqual((_ticket_line(charged)["rate"], _ticket_line(charged)["amount"]), (65, 9620))
+        self.assertIsNone(_ticket_quote("VHHH", "RJTT", "2025-02-01", issue="2025-01-01", final="RJTT", transit=True))
+
+    def test_lima_connection_is_a_direct_passenger_payment(self):
+        kwargs = dict(event="international_connection", final="SKBO", issue="2026-11-01")
+        res = _ticket_quote("SPJC", "SKBO", "2026-12-31", inbound="MMMX", **kwargs)
+        self.assertEqual((res["event"], res["collection"], res["payer"]),
+                         ("international_connection", "direct_to_airport", "passenger"))
+        self.assertEqual((_ticket_line(res)["amount"], _ticket_line(res)["tax_basis"]), (1755.28, "includes_igv"))
+        for travel, inbound in (("2027-01-01", "MMMX"), ("2026-12-31", "SPZO"), ("2026-12-31", None)):
+            self.assertIsNone(_ticket_quote("SPJC", "SKBO", travel, inbound=inbound, **kwargs))
+        self.assertIsNone(_ticket_quote("SPJC", "SPZO", "2026-12-31",
+                                inbound="MMMX", **{**kwargs, "final":"SPZO"}))
+
+    def test_goa_both_event_ends_and_travel_date(self):
+        for day, amounts in (("2027-03-31", (910, 390, 1270, 530)),
+                             ("2027-04-01", (985, 415, 1340, 560))):
+            for (origin, destination, event), rate in zip(
+                (("VOGA","VIDP","local_departure"), ("VIDP","VOGA","arrival"),
+                 ("VOGA","OMDB","local_departure"), ("OMDB","VOGA","arrival")), amounts,
+                strict=True,
+            ):
+                result = _ticket_quote(origin, destination, day, final=destination,
+                               issue="2026-03-01", event=event)
+                self.assertEqual((result["airport"], result["event"]), ("VOGA", event))
+                self.assertEqual((_ticket_line(result)["rate"], _ticket_line(result)["amount"]), (rate, 148 * rate))
+        self.assertIsNone(_ticket_quote("VOGA", "VIDP", "2026-03-31", final="VIDP", issue="2026-03-01", event=None))
+        self.assertIsNone(_ticket_quote("OMDB", "VOGA", "2028-04-01", final="VOGA", issue="2028-03-01", event="arrival"))
+        self.assertIsNone(_ticket_quote("OMDB", "VOGA", "2027-04-01", final="VOGA", issue="2027-03-01",
+                                event="arrival", arrival_cargo=True))
+
+    def test_exact_zero_missing_inputs_unknown_dates_and_wrong_event(self):
+        params = dict(final="MMUN", issue="2026-11-01")
+        for overrides in ({"eligible":None},{"event":None},{"final":None},{"issue":None},{"issue":"foo"},
+                          {"issue":"2026-12-01"},{"cargo":True},{"transit":True},{"event":"arrival"}):
+            self.assertIsNone(_ticket_quote("MMMX", "MMUN", "2026-11-30", **(params | overrides)))
+        zero = _ticket_quote("MMMX", "MMUN", "2026-11-30", eligible=0, **params)
+        self.assertEqual((_ticket_line(zero)["quantity"], _ticket_line(zero)["amount"], zero["amount_eur"]), (0, 0, 0))
+        self.assertIsNone(_ticket_quote("DTTA", "VOGA", "2026-11-30",
+                                issue="2026-11-01", eligible=148, final="VOGA"))
+        self.assertIsNone(_ticket_quote("SKBO", "MMMX", "2026-11-30", issue="2026-11-01", final="MMMX"))
+
+    def test_all_existing_pfc_forecasts_exact_counts_zero_and_dates(self):
+        rows = passenger_fees._catalog()
+        self.assertEqual(len(rows), 13)
+        self.assertFalse(set(rows) & set(passenger_fees._exact_catalog()))
+        for code, row in rows.items():
+            seen = _ticket_quote(code, "ZZZZ", row["valid_from"], event=None, eligible=None)
+            self.assertEqual((_ticket_line(seen)["amount"], seen["estimated"]), (666, True))
+            self.assertNotIn("event", seen)
+            self.assertEqual(_ticket_line(_ticket_quote(code, "VHHH", row["valid_from"], event=None,
+                                        eligible=140))["amount"], 630)
+            self.assertEqual(_ticket_quote(code, "ZZZZ", row["valid_from"], event=None,
+                                   eligible=0)["amount_eur"], 0)
+            self.assertIsNone(_ticket_quote(code, "ZZZZ", row["collection_expiry"], event=None))
+            self.assertIsNone(_ticket_quote(code, "ZZZZ", row["valid_from"]-timedelta(days=1), event=None))
+            self.assertIsNone(_ticket_quote(code, "ZZZZ", row["valid_from"], event=None,
+                                    eligible=None, transit=True))
+
 
 if __name__ == "__main__":
     unittest.main()
