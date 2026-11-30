@@ -5,8 +5,9 @@ import unittest
 from dataclasses import fields
 from pathlib import Path
 from unittest import mock
-from flightcostapp import agent_run
+from flightcostapp import agent_run, refresh
 from flightcostapp.charges import Rule, self_check, CONDITION_KEYS, DOMAINS
+from flightcostapp.parsers import airport_charges
 from flightcostapp.parsers.airport_charges import RECORD_FIELDS
 
 
@@ -49,6 +50,9 @@ class ChargesSkillContract(unittest.TestCase):
         self.assertIn('"code": "landing", "when": {}', schema)
         self.assertNotIn('rule_index', schema)
         self.assertIn('quote, where, confidence не входят в Rule', schema)
+        required = next(line for line in schema.splitlines() if line.startswith('Обязательный верхний уровень'))
+        self.assertNotIn('map_node', required)
+        self.assertIn('По умолчанию используется узел источника из реестра.', schema)
 
 
 class ChargesPreflight(unittest.TestCase):
@@ -126,6 +130,49 @@ class ChargesPreflight(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertEqual(run.call_count, 1)
         self.assertEqual(self.budget.call_count, 1)
+
+    def test_registry_node_allows_draft_without_map_node(self):
+        self.valid.pop('map_node')
+        result, _, run = self.execute_drafts([self.valid])
+        self.assertEqual(result, 1)
+        self.assertEqual(run.call_count, 1)
+        exported = json.loads((self.runner.out / 'charges-TEST-2026.json').read_text())
+        self.assertEqual(exported, self.valid)
+
+    def test_validation_uses_configured_node_and_respects_draft_override(self):
+        path = self.home / 'draft.json'
+        registry = {'sources': {'airport_charges_tier1': {'node': 'changed.registry.node'}}}
+        parse = airport_charges.parse
+        parsed = []
+
+        def capture_facts(blob, ctx):
+            facts = parse(blob, ctx)
+            parsed.extend(facts)
+            return facts
+
+        for override in (None, 'charges.TEST'):
+            with self.subTest(override=override):
+                parsed.clear()
+                doc = self.valid.copy()
+                doc.pop('map_node')
+                if override:
+                    doc['map_node'] = override
+                path.write_text(json.dumps(doc), 'utf-8')
+                with mock.patch.object(refresh, 'load_registry', return_value=registry), \
+                        mock.patch.object(airport_charges, 'parse', side_effect=capture_facts):
+                    self.assertEqual(agent_run.validate_charges_draft(path, 'TEST'), 1)
+                self.assertEqual([fact.node for fact in parsed], [override or 'changed.registry.node'])
+
+    def test_missing_date_is_rejected_even_with_registry_node(self):
+        self.valid.pop('map_node')
+        self.valid.pop('valid_from')
+        result, calls, run = self.execute_drafts([self.valid])
+        self.assertEqual(result, 0)
+        self.assertEqual(run.call_count, 2)
+        checks = json.loads((calls[0][0] / 'validation.json').read_text())
+        for check in checks:
+            self.assertIn('valid_from: нужна подтверждённая дата', check['error'])
+        self.assertEqual(self.runner.charges_state()['TEST']['status'], 'rejected')
 
     def test_exhausted_budget_exports_rejection_without_second_call(self):
         self.budget.side_effect = [True, False]
