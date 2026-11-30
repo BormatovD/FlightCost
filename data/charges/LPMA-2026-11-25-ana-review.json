@@ -1,0 +1,132 @@
+{
+  "icao": "LPMA",
+  "valid_from": "2026-11-25",
+  "publisher": "ANA Aeroportos de Portugal, S.A.",
+  "source": "ANA, Guia de Taxas Reguladas 2026, Aeroportos da Madeira, p. 19, pp. 23–24",
+  "source_url": "https://www.ana.pt/sites/default/files/2026-11/Guia_de_taxas_reguladas_20261125.pdf",
+  "checked_at": "2026-11-30",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 1.99,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source_url": "https://www.ana.pt/sites/default/files/2026-11/Guia_de_taxas_reguladas_20261125.pdf",
+      "source_note": "Segurança оператора ANA, с. 19; база и исключения — с. 24. Положения Portaria 530/2026/1, ст. 2–3, подтверждают €1,99 за посадившегося на борт независимо от назначения: https://diariodarepublica.pt/dr/detalhe/portaria/530-2026-1197651190 Только обычный начальный вылет. pfc_pax — число фактически облагаемых пассажиров после исключений, применимое к обеим статьям. Дата 25.11.2026 и ставка подтверждены сообщением ANA: https://www.ana.pt/en/negocios/aviacao/charges.",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-11-25",
+        "url": "https://www.ana.pt/sites/default/files/2026-11/Guia_de_taxas_reguladas_20261125.pdf",
+        "where": "Capa, p. 1",
+        "quote": "Em vigor a partir de 25 novembro de 2026"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.86,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source_url": "https://www.ana.pt/sites/default/files/2026-11/Guia_de_taxas_reguladas_20261125.pdf",
+      "source_note": "Serviço a PMR, с. 19; с. 24 подтверждает платёж перевозчика за облагаемого посадившегося на борт и исключения Passenger Service с. 23. Aviação Geral освобождена. Только обычный начальный вылет. pfc_pax — число фактически облагаемых пассажиров после исключений, применимое к обеим статьям. ANAC отказал в предложенной модуляции PMR сети: https://www.anac.pt/vPT/Generico/Noticias/Noticias2025/Paginas/ComunicadoImprensa1425.aspx.",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-11-25",
+        "url": "https://www.ana.pt/sites/default/files/2026-11/Guia_de_taxas_reguladas_20261125.pdf",
+        "where": "Capa, p. 1",
+        "quote": "Em vigor a partir de 25 novembro de 2026"
+      }
+    }
+  ],
+  "icao_note": "Операторские Segurança и PMR, только обычный начальный вылет.",
+  "doubts": [
+    "Граница 01.01.2027 ограничивает проверенный выпуск 2026, а не утверждает дату отмены ставок.",
+    "Решение ANA на 2027, п. 3, направляет Segurança и PMR на отдельные утверждения.",
+    "Госкомпонент ANAC из Outras Entidades, NAV и остальные статьи вне этого пакета."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "estimate": true,
+      "reason": "Посадочная часть сохраняет региональную оценку до отдельного подтверждения.",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "estimate": true,
+      "reason": "Стоянка сохраняет региональную оценку до отдельного подтверждения.",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "estimate": true,
+      "reason": "Пассажирская статья сохраняет региональную оценку до отдельного подтверждения.",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      }
+    },
+    {
+      "code": "security",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление ANA неприменимо или не хватает ввода.",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      }
+    },
+    {
+      "code": "prm",
+      "valid_from": "2026-11-25",
+      "valid_to": "2027-01-01",
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление ANA неприменимо или не хватает ввода.",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      }
+    }
+  ]
+}
