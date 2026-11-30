@@ -163,16 +163,18 @@ def pick_charges(doc: dict, have: set, state: dict, want: list | None = None, *,
     blocked = {k for sec, v in doc.items() if sec.startswith("not_found") and isinstance(v, dict) for k in v}
     regions = doc.get("regions") or {}
 
-    def usable(icao):
+    def usable(icao, *, explicit=False):
         st = state.get(icao) or {}
         a = airports.get(icao) or {}
+        awaiting_source = st.get("reason") in ("needs_effective_date", "needs_official_source")
+        skipped = st.get("status") == "not_found" and not (explicit and awaiting_source)
         return (icao not in excluded and icao not in have and icao not in blocked
-                and st.get("status") not in ("draft", "not_found")
+                and st.get("status") != "draft" and not skipped
                 and not str(a.get("status", "")).startswith("заведён"))
 
     if want:
         for icao in want:
-            if usable(icao):
+            if usable(icao, explicit=True):
                 return icao, airports.get(icao) or {"city": ""}, region_of(icao, regions)
         return None
     # Новая редакция уже заведённого тарифа (её нашла проверка свежести) —
@@ -295,14 +297,38 @@ CHARGES_TASK = """# Задание: тариф аэропорта {icao} ({city}
 Издатель: {publisher}. Документ: {url}
 {have_doc}
 
+Открой in/charge-sources.json. В списке sources есть локальные копии и официальные адреса.
+Если действующая редакция не называет день, ищи его на официальной странице оператора,
+в действующем решении регулятора, AIP GEN 4.1 или AIC. Используй web_fetch и ссылки с
+официальной страницы. Поле official_hosts перечисляет подтверждённые в плане домены.
+Для нового домена укажи, почему он принадлежит оператору или регулятору. Такой черновик
+будет отмечен для ручной проверки источника.
+Дата публикации, год в имени файла и дата скачивания хранятся отдельно от даты действия.
+Цитируй только фрагмент о начале действия с одним точным днём.
+
+Если network_check=ready, используй verified_dates. Для общей статьи укажи date_ref с ключом
+из этого списка и её valid_from. Проверяй охват ICAO и условия статьи. Новое официальное
+свидетельство ищи для аэропортовых исключений или отсутствующей статьи. Если найдена новая
+общая дата, добавь её в out/network-dates.json под новым ключом.
+Если network_check=requested, проверь общее издание один раз и запиши out/network-dates.json.
+Формат {{ "records": {{ "имя": {{ "code": "security", "airports": ["ИКАО"],
+  "date": "ГГГГ-ММ-ДД", "url": "https://...", "where": "номер или пункт",
+  "quote": "дословная цитата со словами о вступлении в силу и точным днём" }} }} }}.
+code="*" годится для общей даты всего документа, когда это прямо указано.
+Используй отдельные записи для отличающихся сроков и областей применения.
+Если общий документ прочитан и не даёт точных дат, запиши {{"records": {{}}, "no_shared_date": true}}.
+
 Разложи тариф по закрытой схеме проекта — правила в `schema.md`, полный пример готового файла —
 `examples/`. Процедура и пять частых ошибок — `SKILL.md` (шаги 2–4; шаг 1 и шаг 5 сделает
 программа). Командной строки у тебя нет: `fca` не запускай, просто запиши файл.
 
 Запиши `out/{icao}-{year}.json` в формате примера. Поле `source_url` обязательно: это адрес, с которого ты
 взял документ; без него файл отвергается целиком, и вся работа пропадёт. У каждого правила —
-`source_note` с разделом документа. Чего нет в схеме — опиши в `doubts` (массив строк в том же
-файле, верхний уровень).
+`source_url` и `source_note` с разделом документа со ставкой. Если date_ref отсутствует,
+добавь date_evidence с полями date, url, where и quote. Для частичного покрытия задай partial=true.
+Если дату подтвердить не удалось, сохрани найденные данные в отчёте с rules=[], valid_from=null,
+report_reason="date_unconfirmed" и пояснением в doubts. Если в официальном источнике нет
+применимых денежных правил, сохрани проблему в doubts. Отчёт не заменяет тариф.
 """
 
 
@@ -674,6 +700,8 @@ def charges_schema() -> str:
              "доказательства в отчёте о пробеле. Не подставляй условную дату в расчётный файл.",
              "Даты отдельных строк rules и unpriced используют тот же формат. "
              "Если документ оставляет срок открытым, valid_to можно опустить.",
+             "У каждого расчётного правила укажи source_url, source_note и date_evidence "
+             "с ключами date, url, where и quote. Для проверенной общей даты можно указать date_ref.",
              "rules — непустой массив расчётных правил. `rules: []` — отчёт о поиске, не тариф.",
              "Сомнения — doubts (массив строк). Доказательства — evidence верхнего уровня:",
              '`"evidence": [{"code": "landing", "when": {}, "quote": "дословная цитата", '
@@ -723,7 +751,7 @@ def charges_schema() -> str:
     return "\n".join(lines) + "\n"
 
 
-def validate_charges_draft(path: Path, icao: str) -> int:
+def validate_charges_draft(path: Path, icao: str, *, provenance=None) -> int:
     """Парсер и настройки источника берутся из того же контура, что при импорте."""
     from .parsers import airport_charges
     from .refresh import load_registry
@@ -732,12 +760,17 @@ def validate_charges_draft(path: Path, icao: str) -> int:
     doc = json.loads(blob)
     if not isinstance(doc, dict) or doc.get("icao", "").upper() != icao:
         raise ValueError(f"ожидается один объект тарифа с icao={icao}")
+    if provenance is not None:
+        doc = provenance.verify_draft(doc, icao)
+        blob = json.dumps(doc, ensure_ascii=False, indent=1).encode()
     source_id = "airport_charges_tier1"
     source = load_registry()["sources"][source_id]
     ctx = {**source, "source_id": source_id, "url": None, "fetched_at": _now().date().isoformat()}
     facts = airport_charges.parse(blob, ctx)
     if ctx.get("rejected"):
         raise ValueError("\n".join(ctx["rejected"]))
+    if provenance is not None:
+        path.write_bytes(blob)
     return len(facts)
 
 
@@ -1816,6 +1849,8 @@ class Runner:
         """Один аэропорт. None — дальше в этом прогоне не идти."""
         import yaml
         from .airport_queue import consume_airport, queue_airports, request_identity
+        from .tariff_provenance import EvidenceNeeded, Provenance, SourceNeeded, source_plan
+        from .tariff_sources import SourceCache
 
         self.charges_reason = None
         doc = yaml.safe_load((ROOT / "data" / "charges" / "_todo.yaml").read_text("utf-8"))
@@ -1853,25 +1888,12 @@ class Runner:
         icao, a, rid = pick
         rname = ((doc.get("regions") or {}).get(rid) or {}).get("name", rid or "—")
         ws = self.workspace("charges", icao)
-        have_doc, corpus = "", ""
-        try:
-            if not a.get("url"):
-                raise ValueError("адрес документа не задан в _todo.yaml")
-            req = urllib.request.Request(a["url"], headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                blob = r.read(MAX_DOC + 1)
-            if len(blob) > MAX_DOC:
-                raise ValueError("документ больше 30 МБ")
-            ext = ".pdf" if blob[:5] == b"%PDF-" else ".html"
-            doc = ws / "in" / f"doc{ext}"
-            doc.write_bytes(blob)
-            corpus = extract_text_safe(doc) or ""
-            if corpus:
-                (ws / "in" / "doc.txt").write_text(corpus, "utf-8")
-            have_doc = (f"Документ уже скачан: `in/{doc.name}`" + (", текст — `in/doc.txt`." if corpus else "."))
-        except Exception as e:                                     # noqa: BLE001
-            have_doc = (f"Скачать документ программой не удалось ({e}). Найди его через web_fetch "
-                        "на сайте издателя; не нашёл — так и напиши в doubts, файл не выдумывай.")
+        support = ROOT / "data" / "charges" / "_date_sources.yaml"
+        supplements = yaml.safe_load(support.read_text("utf-8")) if support.is_file() else {}
+        plan = source_plan(doc, a, icao, supplements or {})
+        provenance = Provenance(plan, SourceCache(self.home / "tariff-source-cache"),
+                                self.home / "tariff-network-dates", ws)
+        provenance.prepare()
         (ws / "schema.md").write_text(charges_schema(), "utf-8")
         (ws / "examples").mkdir()
         for ex in ("EDDF-2026.json", "EIDW-2026.json"):
@@ -1882,7 +1904,8 @@ class Runner:
         year = _now().year
         task = CHARGES_TASK.format(icao=icao, city=a.get("city", ""), publisher=a.get("publisher", "—"),
                                    url=a.get("url") or "не задан — найди сам (SKILL.md, шаг 1)",
-                                   have_doc=have_doc, year=year)
+                                   have_doc="Копии источников и адреса подготовлены в in/charge-sources.json.",
+                                   year=year)
         try:
             res = self.exec("charges", ws, task, model)
         except Exception as e:                                     # noqa: BLE001
@@ -1892,6 +1915,7 @@ class Runner:
         self.charges_reason = self._charges_execution_reason(res)
         outs = sorted((ws / "out").glob(f"{icao}-*.json"))
         if not outs:
+            provenance.learn_network()
             rec = state.setdefault(icao, {})
             rec["tries"] = int(rec.get("tries", 0)) + 1
             rec["at"] = _now().date().isoformat()
@@ -1906,24 +1930,38 @@ class Runner:
                      + ("\nПопыток " + str(rec["tries"]) + " — помечен «не найден», следующий прогон возьмёт "
                         "следующего кандидата региона." if gave_up else ""), "warn")
             return 0
-        draft = outs[0]
+        expected = ws / "out" / f"{icao}-{year}.json"
+        draft = expected if expected.is_file() else outs[0]
         url_note = fill_source_url(draft, a.get("url"), res, ws)
         costs = [res.get("costUsd")]
         checks = []
 
         def preflight():
             try:
-                count = validate_charges_draft(draft, icao)
+                provenance.learn_network()
+                count = validate_charges_draft(draft, icao, provenance=provenance)
                 checks.append({"accepted": True, "facts": count})
                 return True, f"парсер принял: фактов {count}"
             except Exception as e:                                 # noqa: BLE001
                 error = str(e)
                 checks.append({"accepted": False, "error": error})
+                if isinstance(e, EvidenceNeeded) or "valid_from: нужна подтверждённая дата" in error:
+                    checks[-1]["reason"] = "needs_effective_date"
+                elif isinstance(e, SourceNeeded):
+                    checks[-1]["reason"] = "needs_official_source"
                 return False, error
 
+        try:
+            report = json.loads(draft.read_bytes())
+        except (OSError, ValueError):
+            report = None
+        unresolved = (isinstance(report, dict) and report.get("report_reason") == "date_unconfirmed"
+                      and report.get("rules") == [])
         valid, verdict = preflight()
         repair_note = ""
-        if not valid and not self.stop and self.budget_ok("charges"):
+        if not valid and unresolved:
+            repair_note = "Для следующей проверки нужен официальный документ с датой действия."
+        elif not valid and not self.stop and self.budget_ok("charges"):
             # Один и тот же документ и папка: повторного поиска и скачивания нет.
             # Исходный брак остаётся для сравнения, отдельный run — для учёта денег.
             shutil.copyfile(draft, ws / "rejected-original.json")
@@ -1954,9 +1992,13 @@ class Runner:
             state[icao] = {"status": "draft", "at": _now().date().isoformat(), "region": rid}
         else:
             tries = int((state.get(icao) or {}).get("tries", 0)) + 1
-            state[icao] = {"status": "not_found" if tries >= CHARGES_MAX_TRIES else "rejected",
+            reason = checks[-1].get("reason")
+            disposition = "not_found" if reason or tries >= CHARGES_MAX_TRIES else "rejected"
+            state[icao] = {"status": disposition,
                            "tries": tries, "at": _now().date().isoformat(), "region": rid,
                            "error": verdict}
+            if reason:
+                state[icao]["reason"] = reason
             verdict = "парсер отверг: " + verdict
             if manual_request:
                 state[icao]["admin_request"] = request_identity(manual_request)
