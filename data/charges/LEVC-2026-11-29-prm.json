@@ -1,0 +1,37 @@
+{
+  "icao": "LEVC",
+  "publisher": "Aena SME S.A.",
+  "valid_from": "2026-11-29",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "source": "Aena, Guía de Tarifas 2026, edición agosto, §§2 y 2.2.1, pp. 13,18",
+  "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+  "icao_note": "Только подтверждённая PRM коммерческого EEA/INTL c фактическим числом облагаемых. Прежняя посадка и региональный резерв для неизвестных вводов сохраняются.",
+  "rules": [
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.871044,
+      "currency": "EUR",
+      "events": "takeoff",
+      "valid_to": "2027-01-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "Valencia, Aena §2.2.1, с. 18: €0,87 за вылетающего, платит перевозчик. С обязательной надбавкой §2 для 2026 множитель 1,0012 даёт €0,871044. Скидки пассажирской и security строк не меняют PRM."
+    }
+  ],
+  "doubts": [
+    "Дата начала — срез подтверждения августовской редакции, совпадает с действующим ограниченным каноном посадки. Период заканчивается перед 01.01.2027."
+  ]
+}

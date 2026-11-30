@@ -1,0 +1,87 @@
+{
+  "icao": "EGCC",
+  "publisher": "Manchester Airport Plc",
+  "valid_from": "2026-04-01",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/b6ff05d3ce/manchester-airport-fees-and-charges-booklet-fy27.pdf",
+  "source": "Manchester Airport Charges FY27, §§10, 11.2 and 17, from 1 April 2026 to 31 March 2027",
+  "icao_note": "CAA Security и CUPPS за одного облагаемого вылетающего Terminal Passenger. Для трансфера подтверждается другой борт и не более пяти часов от планового прибытия. Фактическое pfc_pax исключает детей младше двух лет и работающий экипаж. CUPPS указан без НДС. Airport PSC, Regulatory Charge и BHS остаются отдельными.",
+  "rules": [
+    {
+      "code": "caa_security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.0759,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "§10, с. 27. Аэропорт взимает £0,0759 от имени CAA, официальная шкала CAA ORS5 456 §3.2, таблица 1. Не дублировать основной Passenger Security Charge §2.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "cupps",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.45,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "§11.2, с. 28. £0,45 без НДС за облагаемого вылетающего Terminal Passenger. §17 явно включает подтверждённых transfer.",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.caa.co.uk/publication/download/27249#page=3",
+      "where": "CAA ORS5 No. 456, table 1",
+      "note": "Официальные 7,59 пенсов для соответствующей категории аэропортов."
+    }
+  ]
+}

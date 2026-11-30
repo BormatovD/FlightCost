@@ -1,0 +1,227 @@
+{
+  "icao": "WSSS",
+  "source": "Changi Airport Group List of Fees and Charges, 1 Apr 2026, pp. 5–6",
+  "source_url": "https://www.changiairport.com/content/dam/changiairport/sg/corporate/evergreen/resources/forms-and-manuals/documents/list-of-fees-and-charges.pdf?trk=article-ssr-frontend-pulse_little-text-block",
+  "partial": true,
+  "review_scope": "Первый отдельно оплачиваемый интервал одного фактического телетрапа при стоянке до 3 ч. Отдельно стандартная пассажирская стоянка первых 24 ч на позиции с подтверждённой публичной ценой. Для платной стоянки требуется фактическая площадь до 2 000 м², вне дробных промежутков между табличными границами.",
+  "valid_from": "2026-04-01",
+  "rules": [
+    {
+      "code": "pbb",
+      "base": "per_movement",
+      "rate": 254.9,
+      "currency": "SGD",
+      "events": "turnaround",
+      "when": {
+        "separate_bridge": true,
+        "seats": [
+          0,
+          250
+        ],
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source_note": "CAG, стр. 6. За первый блок фактического непрерывного использования телетрапа в подтверждённом обороте, если длительность всей стоянки ≤3 ч. Прайс использует установленную вместимость. Использование нескольких самостоятельных услуг или длительная стоянка требуют отдельного времени ресурса.",
+      "certainty": "exact",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "pbb",
+      "base": "per_movement",
+      "rate": 339.6,
+      "currency": "SGD",
+      "events": "turnaround",
+      "when": {
+        "separate_bridge": true,
+        "seats": [
+          250,
+          350
+        ],
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source_note": "CAG, стр. 6. За первый блок фактического непрерывного использования телетрапа в подтверждённом обороте, если длительность всей стоянки ≤3 ч. Прайс использует установленную вместимость. Использование нескольких самостоятельных услуг или длительная стоянка требуют отдельного времени ресурса.",
+      "certainty": "exact",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "pbb",
+      "base": "per_movement",
+      "rate": 494.1,
+      "currency": "SGD",
+      "events": "turnaround",
+      "when": {
+        "separate_bridge": true,
+        "seats": [
+          350,
+          450
+        ],
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source_note": "CAG, стр. 6. За первый блок фактического непрерывного использования телетрапа в подтверждённом обороте, если длительность всей стоянки ≤3 ч. Прайс использует установленную вместимость. Использование нескольких самостоятельных услуг или длительная стоянка требуют отдельного времени ресурса.",
+      "certainty": "exact",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "pbb",
+      "base": "per_movement",
+      "rate": 772.1,
+      "currency": "SGD",
+      "events": "turnaround",
+      "when": {
+        "separate_bridge": true,
+        "seats": [
+          450,
+          2000
+        ],
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source_note": "CAG, стр. 6. За первый блок фактического непрерывного использования телетрапа в подтверждённом обороте, если длительность всей стоянки ≤3 ч. Прайс использует установленную вместимость. Использование нескольких самостоятельных услуг или длительная стоянка требуют отдельного времени ресурса.",
+      "certainty": "exact",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "SGD",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source_note": "CAG с. 5, первые три часа для пассажирского ВС.",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 75.6,
+      "currency": "SGD",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "park_h": [
+          3,
+          24
+        ],
+        "occupied_area_m2": [
+          0,
+          1000
+        ]
+      },
+      "source_note": "CAG с. 5. Первый подтверждённый период свыше 3 ч, площадь размах × длина в м².",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 112.6,
+      "currency": "SGD",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "park_h": [
+          3,
+          24
+        ],
+        "occupied_area_m2": [
+          1000.9999999999999,
+          1500
+        ]
+      },
+      "source_note": "CAG с. 5. Первый подтверждённый период свыше 3 ч, площадь размах × длина в м².",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 149.8,
+      "currency": "SGD",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "park_h": [
+          3,
+          24
+        ],
+        "occupied_area_m2": [
+          1500.9999999999998,
+          2000
+        ]
+      },
+      "source_note": "CAG с. 5. Первый подтверждённый период свыше 3 ч, площадь размах × длина в м².",
+      "variant": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Для непроверенной области или неизвестной применимости сохраняется региональная посадка.",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Без подтверждённого времени, позиции или применимости сохраняется региональная стоянка.",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "В оценке остаётся обслуживание пассажиров. Платёж с путешественника хранится отдельно.",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Без подтверждённых условий и фактической облагаемой группы сохраняется оценка досмотра.",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Подтверждённая применимая ставка PRM в этой подвыборке отсутствует.",
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    }
+  ]
+}
