@@ -666,7 +666,9 @@ def charges_schema() -> str:
         return json.dumps(value, ensure_ascii=False)
 
     lines = ["# Закрытая схема правил тарифа", "",
-             "Обязательный верхний уровень: icao, valid_from, source, source_url, map_node, rules.",
+             "Обязательный верхний уровень: icao, valid_from, source, source_url, rules.",
+             "map_node можно указать, если для документа нужен другой узел карты. "
+             "По умолчанию используется узел источника из реестра.",
              "valid_from — подтверждённая источником дата вступления в силу, строка ГГГГ-ММ-ДД.",
              "Если установлены только месяц редакции или дата просмотра, сохрани ставки и "
              "доказательства в отчёте о пробеле. Не подставляй условную дату в расчётный файл.",
@@ -722,14 +724,17 @@ def charges_schema() -> str:
 
 
 def validate_charges_draft(path: Path, icao: str) -> int:
-    """Тот же парсер, что при приёмке; число фактов только после полного успеха."""
+    """Парсер и настройки источника берутся из того же контура, что при импорте."""
     from .parsers import airport_charges
+    from .refresh import load_registry
 
     blob = path.read_bytes()
     doc = json.loads(blob)
     if not isinstance(doc, dict) or doc.get("icao", "").upper() != icao:
         raise ValueError(f"ожидается один объект тарифа с icao={icao}")
-    ctx = {"source_id": "airport_charges_tier1", "url": None, "fetched_at": _now().date().isoformat()}
+    source_id = "airport_charges_tier1"
+    source = load_registry()["sources"][source_id]
+    ctx = {**source, "source_id": source_id, "url": None, "fetched_at": _now().date().isoformat()}
     facts = airport_charges.parse(blob, ctx)
     if ctx.get("rejected"):
         raise ValueError("\n".join(ctx["rejected"]))
