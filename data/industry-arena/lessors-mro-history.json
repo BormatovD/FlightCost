@@ -1,0 +1,370 @@
+{
+  "organizations": [
+    {
+      "slug": "aercap",
+      "name": "AerCap",
+      "category": "lessors",
+      "scope": "Aircraft portfolio of AerCap Holdings N.V.; owned, managed and on order.",
+      "site": "https://www.aercap.com/"
+    },
+    {
+      "slug": "boc-aviation",
+      "name": "BOC Aviation",
+      "category": "lessors",
+      "scope": "Aircraft portfolio of BOC Aviation Limited; owned, managed and on order.",
+      "site": "https://www.bocaviation.com/"
+    },
+    {
+      "slug": "lufthansa-technik",
+      "name": "Lufthansa Technik",
+      "category": "mro",
+      "scope": "Lufthansa Group MRO reporting segment headed by Lufthansa Technik.",
+      "site": "https://www.lufthansa-technik.com/en/financials"
+    },
+    {
+      "slug": "afi-klm-em",
+      "name": "AFI KLM E&M",
+      "category": "mro",
+      "scope": "Air France-KLM Maintenance reporting segment, including intra-group business.",
+      "site": "https://www.afiklmem.com/"
+    }
+  ],
+  "observations": [
+    {
+      "slug": "aercap",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 1556,
+        "managed_aircraft": 184,
+        "aircraft_on_order": 338
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001378789-24-000030/aer-20231231.htm",
+        "title": "AerCap 2023 Form 20-F/A",
+        "locator": "Item 4.B — Aircraft leasing; Item 5.A — Aviation assets"
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "aercap",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 1543,
+        "managed_aircraft": 179,
+        "aircraft_on_order": 296
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001378789-25-000007/aer-20241231.htm",
+        "title": "AerCap 2024 Form 20-F",
+        "locator": "Item 4.B — Aircraft leasing; Item 5.A — Aviation assets"
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "aercap",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 1501,
+        "managed_aircraft": 148,
+        "aircraft_on_order": 283
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001628280-26-007513/aer-20251231.htm",
+        "title": "AerCap 2025 Form 20-F",
+        "locator": "Item 4.B — Aircraft leasing; Item 5.A — Aviation assets"
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "boc-aviation",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 426,
+        "managed_aircraft": 34,
+        "aircraft_on_order": 224
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.bocaviation.com/-/media/2024-IR/Financial-Results/BOC-Aviation-FY2023-presentationFINAL-EN.pdf",
+        "title": "BOC Aviation FY2023 results presentation",
+        "locator": "100% of Orderbook Comprises Latest Technology Aircraft — aircraft portfolio table, total row"
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "boc-aviation",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 435,
+        "managed_aircraft": 32,
+        "aircraft_on_order": 232
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.bocaviation.com/en/-/media/BC0E7BDA742E450D92F6EEDBB3228290.ashx",
+        "title": "BOC Aviation Annual Report 2024",
+        "locator": "Exhibit 4 — Portfolio at 31 December 2024, by number. Exclude the Engines row."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "boc-aviation",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Commercial aircraft only, including passenger and freighter aircraft. Orders are issuer-reported aircraft purchase commitments.",
+      "scope_key": "aircraft-portfolio",
+      "values": {
+        "owned_aircraft": 451,
+        "managed_aircraft": 16,
+        "aircraft_on_order": 337
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.bocaviation.com/en/Investors/-/media/9C6259F40CBA46B087B257B8EC1135D6.ashx",
+        "title": "BOC Aviation Annual Report 2025",
+        "locator": "Exhibit 4 — Portfolio at 31 December 2025, by number. Exclude the Engines row."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "lufthansa-technik",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Lufthansa Group MRO segment including Lufthansa Industry Solutions.",
+      "scope_key": "lh-mro-including-industry-solutions",
+      "values": {
+        "revenue": 6547000000,
+        "external_revenue": 4389000000,
+        "operating_income": 628000000,
+        "operating_margin": 9.592179624255385,
+        "adjusted_operating_income": 628000000,
+        "adjusted_operating_margin": 9.6
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://report.lufthansagroup.com/2024/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+        "title": "Lufthansa Group Annual Report 2024",
+        "locator": "T040 — Key figures MRO, 2023 column"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-with-it-segment-total-revenue",
+        "external_revenue": "mro-with-it-segment-external-revenue",
+        "operating_income": "lh-mro-reported-ebit",
+        "operating_margin": "lh-mro-reported-ebit-margin",
+        "adjusted_operating_income": "lh-mro-adjusted-ebit",
+        "adjusted_operating_margin": "lh-mro-adjusted-ebit-margin"
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://report.lufthansagroup.com/2024/annual-report/en/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-segment-reporting/",
+          "title": "Lufthansa Group Annual Report 2024",
+          "locator": "Segment information for the 2023 reporting segments — MRO, External revenue"
+        },
+        "operating_margin": {
+          "url": "https://report.lufthansagroup.com/2024/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+          "title": "Lufthansa Group Annual Report 2024",
+          "locator": "T040 — Key figures MRO, 2023 column — calculated as reported EBIT divided by total revenue."
+        }
+      }
+    },
+    {
+      "slug": "lufthansa-technik",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Lufthansa Group MRO segment excluding Lufthansa Industry Solutions.",
+      "scope_key": "lh-mro-excluding-industry-solutions",
+      "values": {
+        "revenue": 7183000000,
+        "external_revenue": 4898000000,
+        "operating_income": 555000000,
+        "operating_margin": 7.726576639287206,
+        "adjusted_operating_income": 607000000,
+        "adjusted_operating_margin": 8.5
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://report.lufthansagroup.com/2025/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+        "title": "Lufthansa Group Annual Report 2025",
+        "locator": "T040 — Key figures MRO, 2024 column (restated)"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-segment-total-revenue",
+        "external_revenue": "mro-segment-external-revenue",
+        "operating_income": "lh-mro-reported-ebit",
+        "operating_margin": "lh-mro-reported-ebit-margin",
+        "adjusted_operating_income": "lh-mro-adjusted-ebit",
+        "adjusted_operating_margin": "lh-mro-adjusted-ebit-margin"
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://report.lufthansagroup.com/2025/annual-report/en/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-segment-reporting/",
+          "title": "Lufthansa Group Annual Report 2025",
+          "locator": "Segment information for the 2024 reporting segments — MRO, External revenue"
+        },
+        "operating_margin": {
+          "url": "https://report.lufthansagroup.com/2025/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+          "title": "Lufthansa Group Annual Report 2025",
+          "locator": "T040 — Key figures MRO, 2024 column (restated) — calculated as reported EBIT divided by total revenue."
+        }
+      }
+    },
+    {
+      "slug": "lufthansa-technik",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Lufthansa Group MRO segment excluding Lufthansa Industry Solutions.",
+      "scope_key": "lh-mro-excluding-industry-solutions",
+      "values": {
+        "revenue": 8049000000,
+        "external_revenue": 6044000000,
+        "operating_income": 609000000,
+        "operating_margin": 7.566157286619456,
+        "adjusted_operating_income": 603000000,
+        "adjusted_operating_margin": 7.5
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://report.lufthansagroup.com/2025/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+        "title": "Lufthansa Group Annual Report 2025",
+        "locator": "T040 — Key figures MRO, 2025 column"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-segment-total-revenue",
+        "external_revenue": "mro-segment-external-revenue",
+        "operating_income": "lh-mro-reported-ebit",
+        "operating_margin": "lh-mro-reported-ebit-margin",
+        "adjusted_operating_income": "lh-mro-adjusted-ebit",
+        "adjusted_operating_margin": "lh-mro-adjusted-ebit-margin"
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://report.lufthansagroup.com/2025/annual-report/en/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-segment-reporting/",
+          "title": "Lufthansa Group Annual Report 2025",
+          "locator": "Segment information for the 2025 reporting segments — MRO, External revenue"
+        },
+        "operating_margin": {
+          "url": "https://report.lufthansagroup.com/2025/annual-report/en/combined-management-report/business-segments/mro-business-segment/",
+          "title": "Lufthansa Group Annual Report 2025",
+          "locator": "T040 — Key figures MRO, 2025 column — calculated as reported EBIT divided by total revenue."
+        }
+      }
+    },
+    {
+      "slug": "afi-klm-em",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Air France-KLM Maintenance reporting segment; total revenue includes intra-group business.",
+      "scope_key": "afi-klm-maintenance",
+      "values": {
+        "revenue": 4242000000,
+        "external_revenue": 1712000000,
+        "operating_income": 150000000,
+        "operating_margin": 3.5
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airfranceklm.com/sites/default/files/2024-02/2023_q4_-_afklm_-_press_release_-_final.pdf",
+        "title": "Air France–KLM Full Year 2023 results",
+        "locator": "Maintenance business — Full Year 2023 table"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-segment-total-revenue",
+        "external_revenue": "mro-segment-external-revenue",
+        "operating_income": "afkl-mro-operating-result",
+        "operating_margin": "afkl-mro-operating-margin"
+      }
+    },
+    {
+      "slug": "afi-klm-em",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Air France-KLM Maintenance reporting segment; total revenue includes intra-group business.",
+      "scope_key": "afi-klm-maintenance",
+      "values": {
+        "revenue": 5085000000,
+        "external_revenue": 2086000000,
+        "operating_income": 170000000,
+        "operating_margin": 3.3
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airfranceklm.com/sites/default/files/2025-03/20250305-fy-2024-afklm-press-release-english.pdf",
+        "title": "Air France–KLM Full Year 2024 results",
+        "locator": "Maintenance — Full Year 2024 table, p. 13"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-segment-total-revenue",
+        "external_revenue": "mro-segment-external-revenue",
+        "operating_income": "afkl-mro-operating-result",
+        "operating_margin": "afkl-mro-operating-margin"
+      }
+    },
+    {
+      "slug": "afi-klm-em",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Air France-KLM Maintenance reporting segment; total revenue includes intra-group business.",
+      "scope_key": "afi-klm-maintenance",
+      "values": {
+        "revenue": 5570000000,
+        "external_revenue": 2307000000,
+        "operating_income": 267000000,
+        "operating_margin": 4.8
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2026/02/FCMKW115515_20260219.pdf",
+        "title": "Air France–KLM Full Year 2025 results",
+        "locator": "Maintenance — Full Year 2025 table, p. 15; issuer release filed in France"
+      },
+      "benchmark_groups": {
+        "revenue": "mro-segment-total-revenue",
+        "external_revenue": "mro-segment-external-revenue",
+        "operating_income": "afkl-mro-operating-result",
+        "operating_margin": "afkl-mro-operating-margin"
+      }
+    }
+  ]
+}

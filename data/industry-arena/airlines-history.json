@@ -1,0 +1,305 @@
+[
+  {
+    "slug": "ryanair",
+    "fiscal_year_start": "2023-04-01",
+    "fiscal_year_end": "2024-03-31",
+    "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 13443800000,
+      "operating_income": 2060700000,
+      "load_factor": 94,
+      "passengers": 183700000
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Booked passengers (rounded to 0.1 million in source)."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "label": "Ryanair 2026 Form 20-F",
+        "evidence": "Consolidated Statements of Comprehensive Income (F-5), F-61. FY2026 includes EUR 85 million exceptional AGCM provision.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://investor.ryanair.com/traffic/",
+        "label": "Ryanair Traffic and Load Factor Stats",
+        "evidence": "FY24 total in the full-year table (guests in millions and load factor).",
+        "metrics": [
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ryanair",
+    "fiscal_year_start": "2024-04-01",
+    "fiscal_year_end": "2025-03-31",
+    "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 13948500000,
+      "operating_income": 1558000000,
+      "load_factor": 94,
+      "passengers": 200200000
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Booked passengers (rounded to 0.1 million in source)."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "label": "Ryanair 2026 Form 20-F",
+        "evidence": "Consolidated Statements of Comprehensive Income (F-5), F-61. FY2026 includes EUR 85 million exceptional AGCM provision.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://investor.ryanair.com/traffic/",
+        "label": "Ryanair Traffic and Load Factor Stats",
+        "evidence": "FY25 total in the full-year table (guests in millions and load factor).",
+        "metrics": [
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ryanair",
+    "fiscal_year_start": "2025-04-01",
+    "fiscal_year_end": "2026-03-31",
+    "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 15544300000,
+      "operating_income": 2374200000,
+      "load_factor": 94,
+      "passengers": 208400000
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Booked passengers (rounded to 0.1 million in source)."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "label": "Ryanair 2026 Form 20-F",
+        "evidence": "Consolidated Statements of Comprehensive Income (F-5), F-61. FY2026 includes EUR 85 million exceptional AGCM provision.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://investor.ryanair.com/traffic/",
+        "label": "Ryanair Traffic and Load Factor Stats",
+        "evidence": "FY26 total in the full-year table (guests in millions and load factor).",
+        "metrics": [
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wizz-air",
+    "fiscal_year_start": "2023-04-01",
+    "fiscal_year_end": "2024-03-31",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 5073100000,
+      "operating_income": 437900000,
+      "load_factor": 90.1,
+      "passengers": 62015792
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Passenger segments, reported as passengers carried."
+    },
+    "documents": [
+      {
+        "url": "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2025.pdf",
+        "label": "Wizz Air F25 Final Results",
+        "evidence": "Printed pp. 14–15. Operating data and Consolidated Statement of Comprehensive Income. FY2024 is the comparative column, labelled restated.",
+        "metrics": [
+          "revenue",
+          "operating_income",
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wizz-air",
+    "fiscal_year_start": "2024-04-01",
+    "fiscal_year_end": "2025-03-31",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 5267600000,
+      "operating_income": 167500000,
+      "load_factor": 91.2,
+      "passengers": 63403320
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Passenger segments, reported as passengers carried."
+    },
+    "documents": [
+      {
+        "url": "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2026.pdf",
+        "label": "Wizz Air F26 Final Results",
+        "evidence": "Printed pp. 14–15. Operating data and Consolidated Statement of Comprehensive Income.",
+        "metrics": [
+          "revenue",
+          "operating_income",
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wizz-air",
+    "fiscal_year_start": "2025-04-01",
+    "fiscal_year_end": "2026-03-31",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "currency": "EUR",
+    "values": {
+      "revenue": 5691400000,
+      "operating_income": 139700000,
+      "load_factor": 90.7,
+      "passengers": 69747746
+    },
+    "metric_definitions": {
+      "load_factor": "Seats sold divided by all seats available, as a percentage.",
+      "passengers": "Passenger segments, reported as passengers carried."
+    },
+    "documents": [
+      {
+        "url": "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2026.pdf",
+        "label": "Wizz Air F26 Final Results",
+        "evidence": "Printed pp. 14–15. Operating data and Consolidated Statement of Comprehensive Income.",
+        "metrics": [
+          "revenue",
+          "operating_income",
+          "passengers",
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "delta-air-lines",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Delta Air Lines, Inc., consolidated US GAAP",
+    "currency": "USD",
+    "values": {
+      "revenue": 58048000000,
+      "operating_income": 5521000000,
+      "load_factor": 85
+    },
+    "metric_definitions": {
+      "load_factor": "Revenue passenger miles divided by available seat miles, as a percentage."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "label": "Delta Air Lines 2025 Form 10-K",
+        "evidence": "Consolidated Statements of Operations (Item 8); includes the refinery segment.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790425000004/dal-20241231.htm",
+        "label": "Delta Air Lines 2024 Form 10-K",
+        "evidence": "Operating Statistics (p. 39); includes regional carriers under capacity purchase agreements.",
+        "metrics": [
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "delta-air-lines",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Delta Air Lines, Inc., consolidated US GAAP",
+    "currency": "USD",
+    "values": {
+      "revenue": 61643000000,
+      "operating_income": 5995000000,
+      "load_factor": 85
+    },
+    "metric_definitions": {
+      "load_factor": "Revenue passenger miles divided by available seat miles, as a percentage."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "label": "Delta Air Lines 2025 Form 10-K",
+        "evidence": "Consolidated Statements of Operations (Item 8); includes the refinery segment.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "label": "Delta Air Lines 2025 Form 10-K",
+        "evidence": "Operating Statistics (p. 39); includes regional carriers under capacity purchase agreements.",
+        "metrics": [
+          "load_factor"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "delta-air-lines",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Delta Air Lines, Inc., consolidated US GAAP",
+    "currency": "USD",
+    "values": {
+      "revenue": 63364000000,
+      "operating_income": 5822000000,
+      "load_factor": 84
+    },
+    "metric_definitions": {
+      "load_factor": "Revenue passenger miles divided by available seat miles, as a percentage."
+    },
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "label": "Delta Air Lines 2025 Form 10-K",
+        "evidence": "Consolidated Statements of Operations (Item 8); includes the refinery segment.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "label": "Delta Air Lines 2025 Form 10-K",
+        "evidence": "Operating Statistics (p. 39); includes regional carriers under capacity purchase agreements.",
+        "metrics": [
+          "load_factor"
+        ]
+      }
+    ]
+  }
+]

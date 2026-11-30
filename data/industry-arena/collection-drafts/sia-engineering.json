@@ -1,0 +1,689 @@
+{
+  "assignment_id": "mro-focused",
+  "status": "partial",
+  "organizations": [
+    {
+      "slug": "sia-engineering",
+      "name": "SIA Engineering Company",
+      "category": "mro",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "site": "https://www.siaec.com.sg/",
+      "legal_entity": "SIA Engineering Company Limited"
+    }
+  ],
+  "records": [
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period_kind": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1094217000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover.",
+          "comparability_group": "mro-total-revenue",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+            "evidence": "Revenue"
+          },
+          "source_value": 1094217,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "external_revenue",
+          "value": 1094217000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported external revenue for the SIAEC consolidation perimeter. Equals consolidated revenue and includes sales to Singapore Airlines and other related entities external to SIAEC. This is not sales outside the wider parent group.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 184, Note 38 Segment Information, FY ending March 2024, consolidated column",
+            "evidence": "External revenue, Company and subsidiaries"
+          },
+          "source_value": 1094217,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_income",
+          "value": 2356000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+            "evidence": "Operating profit"
+          },
+          "source_value": 2356,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_margin",
+          "value": 0.21531378145285623,
+          "unit": "percent",
+          "currency": null,
+          "definition": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "calculated": true,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+            "evidence": "Operating profit / Revenue"
+          },
+          "formula": "operating_income / revenue * 100",
+          "inputs": [
+            {
+              "metric": "operating_income",
+              "value": 2356000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+                "title": "SIA Engineering Company Annual Report FY2024/25",
+                "published_at": "2025-06-23",
+                "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+                "evidence": "Operating profit"
+              }
+            },
+            {
+              "metric": "revenue",
+              "value": 1094217000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+                "title": "SIA Engineering Company Annual Report FY2024/25",
+                "published_at": "2025-06-23",
+                "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+                "evidence": "Revenue"
+              }
+            }
+          ]
+        },
+        {
+          "metric": "share_of_profit_associates",
+          "value": 70656000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profits of associated companies, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+            "evidence": "Share of profits of associated companies"
+          },
+          "source_value": 70656,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "share_of_profit_joint_venture",
+          "value": 30338000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profit of a joint venture company, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column",
+            "evidence": "Share of profits of a joint venture company"
+          },
+          "source_value": 30338,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "sales_to_parent_and_related_corporations",
+          "value": 645145000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported sales of services and related materials to its immediate holding company and related corporations. Other related parties are disclosed separately.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 187, Related Party Transactions, FY ending March 2024 Group column",
+            "evidence": "Sales to immediate holding company and related corporations"
+          },
+          "source_value": 645145,
+          "source_unit": "thousand SGD"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period_kind": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "observations": [
+        {
+          "metric": "base_maintenance_checks",
+          "value": 89,
+          "unit": "count",
+          "currency": null,
+          "definition": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 20, Number of Checks Performed at Singapore Base, FY ending March 2024",
+            "evidence": "Heavy checks"
+          },
+          "source_value": 89,
+          "source_unit": "count"
+        },
+        {
+          "metric": "line_maintenance_events",
+          "value": 146289,
+          "unit": "count",
+          "currency": null,
+          "definition": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+            "title": "SIA Engineering Company Annual Report FY2024/25",
+            "published_at": "2025-06-23",
+            "locator": "p. 20, Flights Handled at Changi Airport, FY ending March 2024",
+            "evidence": "Flights handled"
+          },
+          "source_value": 146289,
+          "source_unit": "count"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period_kind": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1245149000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover.",
+          "comparability_group": "mro-total-revenue",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+            "evidence": "Revenue"
+          },
+          "source_value": 1245149,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "external_revenue",
+          "value": 1245149000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported external revenue for the SIAEC consolidation perimeter. Equals consolidated revenue and includes sales to Singapore Airlines and other related entities external to SIAEC. This is not sales outside the wider parent group.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 179, Note 35 Segment Information, FY ending March 2025, consolidated column",
+            "evidence": "External revenue, Company and subsidiaries"
+          },
+          "source_value": 1245149,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_income",
+          "value": 14648000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+            "evidence": "Operating profit"
+          },
+          "source_value": 14648,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_margin",
+          "value": 1.1764053940532417,
+          "unit": "percent",
+          "currency": null,
+          "definition": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "calculated": true,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+            "evidence": "Operating profit / Revenue"
+          },
+          "formula": "operating_income / revenue * 100",
+          "inputs": [
+            {
+              "metric": "operating_income",
+              "value": 14648000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+                "title": "SIA Engineering Company Annual Report FY2025/26",
+                "published_at": "2026-06-24",
+                "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+                "evidence": "Operating profit"
+              }
+            },
+            {
+              "metric": "revenue",
+              "value": 1245149000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+                "title": "SIA Engineering Company Annual Report FY2025/26",
+                "published_at": "2026-06-24",
+                "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+                "evidence": "Revenue"
+              }
+            }
+          ]
+        },
+        {
+          "metric": "share_of_profit_associates",
+          "value": 81343000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profits of associated companies, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+            "evidence": "Share of profits of associated companies"
+          },
+          "source_value": 81343,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "share_of_profit_joint_venture",
+          "value": 37246000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profit of a joint venture company, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column",
+            "evidence": "Share of profits of a joint venture company"
+          },
+          "source_value": 37246,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "sales_to_parent_and_related_corporations",
+          "value": 723539000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported sales of services and related materials to its immediate holding company and related corporations. Other related parties are disclosed separately.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 182, Related Party Transactions, FY ending March 2025 Group column",
+            "evidence": "Sales to immediate holding company and related corporations"
+          },
+          "source_value": 723539,
+          "source_unit": "thousand SGD"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period_kind": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "observations": [
+        {
+          "metric": "base_maintenance_checks",
+          "value": 75,
+          "unit": "count",
+          "currency": null,
+          "definition": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 22, Number of Checks Performed at Singapore Base, FY ending March 2025",
+            "evidence": "Heavy checks"
+          },
+          "source_value": 75,
+          "source_unit": "count"
+        },
+        {
+          "metric": "line_maintenance_events",
+          "value": 157358,
+          "unit": "count",
+          "currency": null,
+          "definition": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 22, Flights Handled at Changi Airport, FY ending March 2025",
+            "evidence": "Flights handled"
+          },
+          "source_value": 157358,
+          "source_unit": "count"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period_kind": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1422850000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover.",
+          "comparability_group": "mro-total-revenue",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+            "evidence": "Revenue"
+          },
+          "source_value": 1422850,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "external_revenue",
+          "value": 1422850000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported external revenue for the SIAEC consolidation perimeter. Equals consolidated revenue and includes sales to Singapore Airlines and other related entities external to SIAEC. This is not sales outside the wider parent group.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 178, Note 35 Segment Information, FY ending March 2026, consolidated column",
+            "evidence": "External revenue, Company and subsidiaries"
+          },
+          "source_value": 1422850,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_income",
+          "value": 29362000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+            "evidence": "Operating profit"
+          },
+          "source_value": 29362,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "operating_margin",
+          "value": 2.063604736971571,
+          "unit": "percent",
+          "currency": null,
+          "definition": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation.",
+          "comparability_group": "siaec-operating-profit-before-equity-method",
+          "calculated": true,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+            "evidence": "Operating profit / Revenue"
+          },
+          "formula": "operating_income / revenue * 100",
+          "inputs": [
+            {
+              "metric": "operating_income",
+              "value": 29362000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+                "title": "SIA Engineering Company Annual Report FY2025/26",
+                "published_at": "2026-06-24",
+                "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+                "evidence": "Operating profit"
+              }
+            },
+            {
+              "metric": "revenue",
+              "value": 1422850000,
+              "unit": "currency",
+              "currency": "SGD",
+              "source": {
+                "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+                "title": "SIA Engineering Company Annual Report FY2025/26",
+                "published_at": "2026-06-24",
+                "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+                "evidence": "Revenue"
+              }
+            }
+          ]
+        },
+        {
+          "metric": "share_of_profit_associates",
+          "value": 111910000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profits of associated companies, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+            "evidence": "Share of profits of associated companies"
+          },
+          "source_value": 111910,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "share_of_profit_joint_venture",
+          "value": 33436000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Equity-method share of profit of a joint venture company, net of tax; reported below operating profit.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column",
+            "evidence": "Share of profits of a joint venture company"
+          },
+          "source_value": 33436,
+          "source_unit": "thousand SGD"
+        },
+        {
+          "metric": "sales_to_parent_and_related_corporations",
+          "value": 801943000,
+          "unit": "currency",
+          "currency": "SGD",
+          "definition": "Issuer-reported sales of services and related materials to its immediate holding company and related corporations. Other related parties are disclosed separately.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 182, Related Party Transactions, FY ending March 2026 Group column",
+            "evidence": "Sales to immediate holding company and related corporations"
+          },
+          "source_value": 801943,
+          "source_unit": "thousand SGD"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period_kind": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "observations": [
+        {
+          "metric": "base_maintenance_checks",
+          "value": 78,
+          "unit": "count",
+          "currency": null,
+          "definition": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 22, Number of Checks Performed at Singapore Base, FY ending March 2026",
+            "evidence": "Heavy checks"
+          },
+          "source_value": 78,
+          "source_unit": "count"
+        },
+        {
+          "metric": "line_maintenance_events",
+          "value": 162608,
+          "unit": "count",
+          "currency": null,
+          "definition": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+            "title": "SIA Engineering Company Annual Report FY2025/26",
+            "published_at": "2026-06-24",
+            "locator": "p. 22, Flights Handled at Changi Airport, FY ending March 2026",
+            "evidence": "Flights handled"
+          },
+          "source_value": 162608,
+          "source_unit": "count"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "slug": "sia-engineering",
+      "metric": "third_party_revenue_excluding_related_entities",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf"
+      ],
+      "detail": "The published external-revenue line includes sales to the parent and other related entities. Related party transactions are disclosed in a separate note, and the issuer does not present an exact unrelated-customer revenue line in the checked reports."
+    },
+    {
+      "slug": "sia-engineering",
+      "metric": "engine_shop_visits",
+      "reason": "not_disclosed",
+      "attempted_sources": [
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf"
+      ],
+      "detail": "Checked the Business and Operations Review and segment disclosure. No full-year actual count of shop visits over a consistent consolidated scope was found; network capacity descriptions and investee output are not substituted."
+    },
+    {
+      "slug": "sia-engineering",
+      "metric": "adjusted_operating_income",
+      "reason": "not_disclosed",
+      "attempted_sources": [
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf"
+      ],
+      "detail": "Use the audited consolidated operating result; the checked reports do not publish a consistent adjusted operating measure with a reconciliation."
+    },
+    {
+      "slug": "sia-engineering",
+      "metric": "adjusted_operating_margin",
+      "reason": "not_disclosed",
+      "attempted_sources": [
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf"
+      ],
+      "detail": "Use the audited consolidated operating result; the checked reports do not publish a consistent adjusted operating measure with a reconciliation."
+    }
+  ],
+  "search_log": [
+    {
+      "step": "local_inventory",
+      "sources": [
+        "research/toir",
+        "research/demand-2026-11/RESEARCH-REGISTER.ru.md",
+        "data/industry-arena"
+      ],
+      "result": "No accepted company-level financial series found."
+    },
+    {
+      "step": "audited_reports",
+      "sources": [
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2023_2.pdf"
+      ],
+      "result": "Company annual reports and original FY2023/24 financial disclosure reconciled. Used latest comparison columns where available. Revenue less operating expenditure agrees with group operating profit in all three periods."
+    },
+    {
+      "step": "publication_dates",
+      "sources": [
+        "https://links.sgx.com/1.0.0/corporate-announcements/ZDV6ID5Q1MOAX443/",
+        "https://links.sgx.com/1.0.0/corporate-announcements/6L8G3C4MK3QXZD2P/"
+      ],
+      "result": "Annual report announcement dates cross-checked from the issuer filing index."
+    }
+  ]
+}

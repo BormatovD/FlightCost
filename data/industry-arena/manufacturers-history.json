@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "airbus",
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "scope": "Airbus Commercial Aircraft worldwide. Headline series includes two A330 military derivatives in 2025.",
+    "values": {
+      "deliveries": 735,
+      "backlog": 8598
+    },
+    "source": {
+      "url": "https://www.airbus.com/sites/default/files/2024-02/EN-Press-Release-Airbus-FY2023-Results.pdf",
+      "title": "Airbus FY2023 results",
+      "locator": "Commercial aircraft order backlog and deliveries"
+    },
+    "guidance": [
+      {
+        "issued": "2023-11-08",
+        "low": 720,
+        "high": 720,
+        "approximate": true,
+        "source": {
+          "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2023-11/EN-Press-Release-Airbus-9m2023-Results-rp3p5a.pdf",
+          "title": "Airbus 9M 2023 results",
+          "locator": "Outlook, p. 4. Guidance first issued in February and reaffirmed in November."
+        },
+        "status": "reaffirmed"
+      }
+    ]
+  },
+  {
+    "slug": "airbus",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "scope": "Airbus Commercial Aircraft worldwide. Headline series includes two A330 military derivatives in 2025.",
+    "values": {
+      "deliveries": 766,
+      "backlog": 8658
+    },
+    "source": {
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2025-02-airbus-reports-full-year-fy-2024-results",
+      "title": "Airbus FY2024 results",
+      "locator": "Commercial aircraft order backlog and deliveries"
+    },
+    "guidance": [
+      {
+        "issued": "2024-02-15",
+        "low": 800,
+        "high": 800,
+        "approximate": true,
+        "source": {
+          "url": "https://www.airbus.com/sites/default/files/2024-02/EN-Press-Release-Airbus-FY2023-Results.pdf",
+          "title": "Airbus FY2023 results",
+          "locator": "Outlook"
+        },
+        "status": "initial"
+      },
+      {
+        "issued": "2024-06-24",
+        "low": 770,
+        "high": 770,
+        "approximate": true,
+        "source": {
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2024-06-airbus-provides-2024-guidance-update",
+          "title": "Airbus 2024 guidance update",
+          "locator": "2024 commercial aircraft delivery guidance"
+        },
+        "status": "revised"
+      }
+    ]
+  },
+  {
+    "slug": "airbus",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "scope": "Airbus Commercial Aircraft worldwide. Headline series includes two A330 military derivatives in 2025.",
+    "values": {
+      "deliveries": 793,
+      "backlog": 8754
+    },
+    "source": {
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2026-01-airbus-reports-793-commercial-aircraft-deliveries-in-2025",
+      "title": "Airbus full-year 2025 orders and deliveries",
+      "locator": "Lead and table of commercial aircraft deliveries"
+    },
+    "guidance": [
+      {
+        "issued": "2025-02-20",
+        "low": 820,
+        "high": 820,
+        "approximate": true,
+        "source": {
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2025-02-airbus-reports-full-year-fy-2024-results",
+          "title": "Airbus FY2024 results",
+          "locator": "Outlook"
+        },
+        "status": "initial"
+      },
+      {
+        "issued": "2025-12-03",
+        "low": 790,
+        "high": 790,
+        "approximate": true,
+        "source": {
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2025-12-airbus-updates-2025-commercial-aircraft-delivery-target-maintains",
+          "title": "Airbus 2025 delivery target update",
+          "locator": "Revised commercial aircraft delivery target"
+        },
+        "status": "revised"
+      }
+    ]
+  },
+  {
+    "slug": "boeing",
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "scope": "Boeing Commercial Airplanes reported program totals. Deliveries include intercompany deliveries. Firm orders include certain military derivatives.",
+    "values": {
+      "deliveries": 528,
+      "backlog": 5626
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "title": "Boeing FY2025 Form 10-K",
+      "locator": "Item 7, Commercial Airplanes, pp. 34–35. BCA deliveries total and sum of undelivered firm orders by program. Customer financing orders identified in parentheses are included in the reported units."
+    },
+    "guidance": []
+  },
+  {
+    "slug": "boeing",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "scope": "Boeing Commercial Airplanes reported program totals. Deliveries include intercompany deliveries. Firm orders include certain military derivatives.",
+    "values": {
+      "deliveries": 348,
+      "backlog": 5557
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "title": "Boeing FY2025 Form 10-K",
+      "locator": "Item 7, Commercial Airplanes, pp. 34–35. BCA deliveries total and sum of undelivered firm orders by program. Customer financing orders identified in parentheses are included in the reported units."
+    },
+    "guidance": []
+  },
+  {
+    "slug": "boeing",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "scope": "Boeing Commercial Airplanes reported program totals. Deliveries include intercompany deliveries. Firm orders include certain military derivatives.",
+    "values": {
+      "deliveries": 600,
+      "backlog": 6130
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "title": "Boeing FY2025 Form 10-K",
+      "locator": "Item 7, Commercial Airplanes, pp. 34–35. BCA deliveries total and sum of undelivered firm orders by program. Customer financing orders identified in parentheses are included in the reported units."
+    },
+    "guidance": []
+  },
+  {
+    "slug": "embraer",
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "scope": "Embraer Commercial Aviation segment only, excluding Executive Aviation and Defense & Security.",
+    "values": {
+      "deliveries": 64,
+      "backlog": 298
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+      "title": "Embraer FY2025 Form 20-F",
+      "locator": "Selected Operational Data, Commercial Aviation Segment rows in annual delivery and year-end backlog tables"
+    },
+    "guidance": [
+      {
+        "issued": "2023-03-10",
+        "low": 65,
+        "high": 70,
+        "approximate": false,
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281423000840/embraerpr4q22_6k.htm",
+          "title": "Embraer 4Q22 and FY2022 results",
+          "locator": "2023 guidance, commercial jet deliveries"
+        },
+        "status": "initial"
+      }
+    ]
+  },
+  {
+    "slug": "embraer",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "scope": "Embraer Commercial Aviation segment only, excluding Executive Aviation and Defense & Security.",
+    "values": {
+      "deliveries": 73,
+      "backlog": 343
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+      "title": "Embraer FY2025 Form 20-F",
+      "locator": "Selected Operational Data, Commercial Aviation Segment rows in annual delivery and year-end backlog tables"
+    },
+    "guidance": [
+      {
+        "issued": "2024-03-18",
+        "low": 72,
+        "high": 80,
+        "approximate": false,
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000119312524087644/d679073d20f.htm",
+          "title": "Embraer FY2023 Form 20-F",
+          "locator": "Item 5, March 18 guidance"
+        },
+        "status": "initial"
+      },
+      {
+        "issued": "2024-11-08",
+        "low": 70,
+        "high": 73,
+        "approximate": false,
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281424004113/erj20241108_6k.htm",
+          "title": "Embraer FY2024 guidance update",
+          "locator": "Commercial Aviation deliveries, CURRENT column"
+        },
+        "status": "revised"
+      }
+    ]
+  },
+  {
+    "slug": "embraer",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "scope": "Embraer Commercial Aviation segment only, excluding Executive Aviation and Defense & Security. The detailed firm order book (459) and the report's Selected Operational Data summary (449) disagree at Dec. 31, 2025. The series uses the detailed firm order book verified against the Q4 issuer filing.",
+    "values": {
+      "deliveries": 78,
+      "backlog": 459
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426000187/embj20260127_6k.htm",
+      "title": "Embraer 4Q25 deliveries and firm order backlog",
+      "locator": "Deliveries by Segment, FY2025 Commercial Aviation; p. 5, 4Q25 Backlog – Commercial Aviation, Firm Order Backlog. Confirmed by Form 20-F Item 5 order book."
+    },
+    "guidance": [
+      {
+        "issued": "2025-02-27",
+        "low": 77,
+        "high": 85,
+        "approximate": false,
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000119312525069283/d914513d20f.htm",
+          "title": "Embraer FY2024 Form 20-F",
+          "locator": "Item 5, February 27 guidance"
+        },
+        "status": "initial"
+      }
+    ]
+  }
+]

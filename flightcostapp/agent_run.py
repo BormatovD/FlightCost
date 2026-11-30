@@ -70,6 +70,7 @@ JOBS = {
     "night": {"model": "openai/gpt-6-luna", "timeout": 900},
     "prices": {"model": "openai/gpt-6-luna", "timeout": 1200},
     "reports": {"model": "openai/gpt-6-luna", "timeout": 1200},
+    "arena": {"model": "openai/gpt-6-luna", "timeout": 240},
     "smoke": {"model": "openai/gpt-6-luna", "timeout": 120},
 }
 
@@ -2076,7 +2077,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m flightcostapp.agent_run")
     p.add_argument("job", nargs="?", choices=sorted(JOBS) + ["check"])
     p.add_argument("--model", help="модель OpenAI на один прогон, напр. openai/gpt-6-astra")
-    p.add_argument("--only", help="charges: ИКАО; reports и prices: коды через запятую")
+    p.add_argument("--only", help="charges: ИКАО; reports и prices: коды через запятую; arena: id пакета")
     p.add_argument("--finish-run", help="prices: собрать сохранённый прогон без вызова модели")
     p.add_argument("--check", action="store_true")
     p.add_argument("--extract", help=argparse.SUPPRESS)       # служебное: текст файла в stdout
@@ -2127,6 +2128,16 @@ def main(argv=None) -> int:
             print(f"бюджет:   {budget.spent:.2f} учтено, {budget.reserved:.2f} зарезервировано, "
                   f"{budget.available:.2f} доступно из {budget.limit:.2f} USD за месяц")
         return 0 if ok and valid_config and _api_key() else 2
+    if a.job == "arena":
+        from .arena_collection import run_queue
+        directory = ROOT / "data" / "industry-arena"
+        try:
+            run_queue(r, directory / "collection-queue.json", directory / "collection-known.json", only=a.only,
+                      model=a.model, call_seconds=JOBS["arena"]["timeout"] + 420)
+        except (OSError, ValueError) as error:
+            print(f"Очередь Арены: {error}", file=sys.stderr)
+            return 2
+        return 2 if r.stop_reason in {"auth", "quota", "budget_unavailable"} else 0
     started_at = _now()
     HOME.mkdir(parents=True, exist_ok=True)
     lock = open(HOME / ".lock", "w")

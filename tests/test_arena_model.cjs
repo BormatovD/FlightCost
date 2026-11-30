@@ -1,0 +1,138 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { test } = require('node:test');
+
+const web = join(__dirname, '../flightcostapp/web');
+const model = import('data:text/javascript;base64,' + readFileSync(join(web, 'arena-model.js')).toString('base64'));
+const { organizations } = JSON.parse(readFileSync(join(web, 'arena-data.json')));
+const find = (...ids) => ids.map(id => organizations.find(org => org.id === id));
+
+test('latest common financial year, exact dates and participant benchmark', async () => {
+  const { annualComparison } = await model;
+  const comparison = annualComparison(find('ryanair', 'wizz-air', 'delta-air-lines'), 'operating_margin', 'ryanair');
+  assert.equal(comparison.year, 2026);
+  assert.equal(comparison.baseline.count, 2);
+  assert.equal(comparison.exactPeriod, null);
+  assert.equal(comparison.items[0].delta, 0);
+  assert.ok(comparison.items[1].delta < 0);
+  assert.equal(comparison.items[2].delta, null);
+  assert.equal(comparison.items[2].row.end, '2025-12-31');
+  assert.equal(comparison.items[2].outsideWindow, true);
+});
+
+test('distinct reporting currencies get separate plots and no shared benchmark', async () => {
+  const { annualComparison, trendGroups } = await model;
+  const peers = find('ryanair', 'singapore-airlines');
+  assert.equal(annualComparison(peers, 'revenue', 'median').baseline, null);
+  const trend = trendGroups(peers, 'revenue', 2026);
+  assert.deepEqual(trend.years, [2024, 2025, 2026]);
+  assert.deepEqual(trend.groups.map(group => group.currency).sort(), ['EUR', 'SGD']);
+});
+
+test('manufacturer annual facts exclude interim figures, family rows and plans', async () => {
+  const { annualComparison, companyReports } = await model;
+  const peers = find('airbus', 'boeing', 'embraer');
+  const comparison = annualComparison(peers, 'deliveries', 'median');
+  assert.equal(comparison.year, 2025);
+  assert.deepEqual(comparison.items.map(({ row }) => row.value), [793, 600, 78]);
+  assert.equal(comparison.baseline.value, 600);
+  const backlog = annualComparison(peers, 'backlog', 'median');
+  assert.deepEqual(backlog.items.map(({ row }) => row.value), [8754, 6130, 459]);
+  assert.equal(backlog.baseline, null);
+  const reports = companyReports(peers[0]);
+  assert.ok(reports.interim.some(report => report.end === '2026-10-31'));
+  assert.ok(peers[0].plans.some(plan => plan.metric === 'production_rate'));
+});
+
+test('MRO has common latest revenue and flags the restated segment boundary', async () => {
+  const { annualComparison, trendGroups } = await model;
+  const peers = find('lufthansa-technik', 'afi-klm-em');
+  const revenue = annualComparison(peers, 'revenue', 'median');
+  assert.ok(revenue.baseline);
+  assert.equal(revenue.year, 2025);
+  assert.equal(annualComparison(peers, 'operating_margin', 'median').baseline, null);
+  const points = trendGroups(peers, 'revenue', 2025).groups[0].series[0].points;
+  const scope = year => points.find(point => point.year === year).row.series;
+  assert.equal(scope(2024), scope(2025));
+  assert.notEqual(scope(2023), scope(2024));
+});
+
+test('without a shared annual year, show each available disclosure without a delta', async () => {
+  const { annualComparison } = await model;
+  const item = (end, value) => ({ metric: 'passengers', period: 'year', start: end.slice(0, 4) + '-01-01',
+    end, value, unit: 'passengers', bench: 'passenger-bookings' });
+  const peers = [
+    { id: 'a', observations: [item('2026-12-31', 10)] },
+    { id: 'b', observations: [item('2025-12-31', 0)] },
+  ];
+  const compare = annualComparison(peers, 'passengers', 'median');
+  assert.equal(compare.latestAvailable, true);
+  assert.equal(compare.baseline, null);
+  assert.deepEqual(compare.items.map(({ row, delta }) => [row.value, delta]), [[10, null], [0, null]]);
+});
+
+test('existing FlightCost carrier data preserve group and standalone operator scopes', async () => {
+  const { annualComparison, annualRows } = await model;
+  const [group, operator, rossiya, pobeda, s7, airbaltic, norwegian, norse] = find(
+    'aeroflot-group', 'aeroflot', 'rossiya-airlines', 'pobeda', 's7-airlines',
+    'airbaltic', 'norwegian', 'norse-atlantic',
+  );
+  assert.ok(group.aliases.includes('SU') && group.aliases.includes('SUG'));
+  assert.ok(s7.aliases.includes('S7') && airbaltic.aliases.includes('BTX'));
+  assert.ok(norwegian.aliases.includes('NO'));
+  assert.ok(!norse.aliases?.includes('NO'));
+  assert.equal(annualRows(group, 'revenue').length, 3);
+  assert.equal(annualRows(group, 'revenue')[0].value, 902261000000);
+  assert.equal(annualRows(operator, 'revenue').length, 0);
+  assert.notEqual(annualRows(group, 'ebitda')[0].series, annualRows(group, 'ebitda')[1].series);
+  const comparison = annualComparison([operator, rossiya, pobeda], 'passengers', 'median');
+  assert.equal(comparison.year, 2025);
+  assert.equal(comparison.items[0].row.value, 29547310);
+  assert.equal(comparison.baseline.count, 3);
+});
+
+test('commercial manufacturer segment finance keeps currency and EBITDA scope visible', async () => {
+  const { annualComparison, annualRows, trendGroups } = await model;
+  const peers = find('airbus', 'boeing', 'embraer');
+  assert.deepEqual(peers.map(org => annualRows(org, 'revenue').length), [3, 3, 3]);
+  const margin = annualComparison(peers, 'operating_margin', 'median');
+  assert.equal(margin.year, 2025);
+  assert.deepEqual(margin.items.map(({ row }) => Math.round(row.value * 100)), [866, -1706, 265]);
+  assert.equal(margin.baseline, null);
+  const ebitda = annualComparison(peers, 'ebitda', 'median');
+  assert.deepEqual(ebitda.items.map(({ row }) => row?.value), [6998000000, -6263000000, undefined]);
+  assert.equal(ebitda.baseline, null);
+  assert.equal(trendGroups(peers, 'revenue', 2025).groups.length, 2);
+  assert.ok(peers[2].missing[0].metrics.includes('ebitda'));
+});
+
+test('accepted drafts and new manufacturers keep period, scope and program facts', async () => {
+  const { annualRows } = await model;
+  const [atr, avolon, sia, comac, uac] = find('atr', 'avolon', 'sia-engineering', 'comac', 'uac');
+  assert.deepEqual(annualRows(atr, 'deliveries').map(row => row.value), [32, 35, 36]);
+  assert.deepEqual(annualRows(atr, 'backlog').map(row => row.value), [134, 95, 111]);
+  assert.equal(atr.plans[0].unit, 'percent');
+  assert.equal(annualRows(avolon, 'owned_aircraft')[0].value, 596);
+  assert.equal(annualRows(avolon, 'managed_aircraft')[0].value, 36);
+  assert.equal(annualRows(avolon, 'new_aircraft_commitments')[0].value, 500);
+  assert.equal(annualRows(avolon, 'aircraft_on_order').length, 0);
+  assert.equal(annualRows(sia, 'revenue')[0].value, 1422850000);
+  assert.equal(annualRows(sia, 'revenue')[0].end, '2026-03-31');
+  assert.deepEqual(annualRows(comac, 'deliveries').map(row => row.value), [47, 25]);
+  const c919 = comac.observations.find(row => row.family === 'C919' && row.metric === 'confirmed_deliveries' && row.end === '2025-12-31');
+  assert.equal(c919.value, 15);
+  assert.equal(c919.relatedSources.length, 2);
+  assert.equal(annualRows(uac, 'deliveries').length, 0);
+  assert.equal(uac.plans.filter(plan => plan.target_precision === 'month').reduce((n, plan) => n + plan.value, 0), 11);
+});
+
+test('profile headline financials include comparable-length series and calculation evidence', async () => {
+  const { annualRows } = await model;
+  const [ryanair, wizz] = find('ryanair', 'wizz-air');
+  assert.deepEqual(annualRows(ryanair, 'ebitda').map(row => row.value), [3747600000, 2772400000, 3120200000]);
+  assert.match(annualRows(ryanair, 'ebitda')[0].definition, /^Calculated EBITDA/);
+  assert.equal(annualRows(ryanair, 'net_profit')[0].value, 2173700000);
+  assert.equal(annualRows(wizz, 'ebitda')[0].value, 1318300000);
+  assert.doesNotMatch(annualRows(wizz, 'ebitda')[0].definition, /^Calculated EBITDA/);
+});

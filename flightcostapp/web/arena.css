@@ -1,0 +1,479 @@
+main:has(> .arena) {
+  max-width: 1240px;
+}
+
+.arena {
+  color-scheme: dark;
+  min-width: 0;
+  font-family: var(--sans);
+}
+
+.arena [hidden] {
+  display: none !important;
+}
+
+.arena :is(button, input, select) {
+  color: var(--ink);
+  font: inherit;
+}
+
+.arena :is(button, select, summary) {
+  cursor: pointer;
+}
+
+.arena :is(button, input):disabled {
+  color: var(--dim);
+  cursor: default;
+}
+
+.arena :is(a, button, input, select, summary):focus-visible {
+  outline-offset: 2px;
+}
+
+.arena .arena-title,
+.arena .arena-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.arena .arena-title {
+  margin-bottom: 12px;
+}
+
+.arena .arena-title h1,
+.arena .arena-panel-head h2 {
+  margin: 0;
+}
+
+.arena :is(#arena-as-of, #arena-count, #arena-period, #arena-years) {
+  color: var(--dim);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.arena-tabs :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  text-align: center;
+  text-decoration: none;
+}
+
+.arena-tabs :is(a, button):hover {
+  color: var(--ink2);
+}
+
+.arena-tabs :is(.on, [aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+  border-bottom-color: var(--accent);
+  background: var(--select);
+  color: var(--ink2);
+}
+
+.arena-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.arena-workbench {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+
+.arena-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.arena-panel-head {
+  margin-bottom: 12px;
+}
+
+.arena :is(input[type="search"], select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raise);
+}
+
+.arena :is(.arena-search, input[type="search"]) {
+  width: 100%;
+}
+
+.arena input[type="search"]::placeholder {
+  color: var(--dim);
+}
+
+.arena-roster-list {
+  max-height: clamp(15rem, 60vh, 29rem);
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 0 3px;
+  list-style: none;
+  scrollbar-color: var(--dim) transparent;
+}
+
+.arena-roster-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  min-height: 52px;
+  padding: 4px 0 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.arena-roster-row:last-child {
+  border-bottom: 0;
+}
+
+.arena-roster-row:has(input:checked) {
+  background: var(--select);
+}
+
+.arena .arena-org {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--doc);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.arena .arena-org:hover {
+  color: var(--ink2);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.arena .arena-org-meta {
+  display: block;
+  color: var(--dim);
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.arena .arena-pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--dim);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.arena-pick input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.arena-pick:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.arena-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.arena-field {
+  display: grid;
+  flex: 1 1 12rem;
+  min-width: 0;
+  gap: 3px;
+  color: var(--dim);
+  font-size: .875rem;
+}
+
+.arena .arena-field select {
+  width: 100%;
+  font-size: .9375rem;
+}
+
+.arena-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-comparison-item {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  max-width: none;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.arena .arena-comparison-item .arena-org {
+  min-height: 34px;
+}
+
+.arena-value {
+  font: 600 1.25rem/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.arena :is(.arena-delta, .arena-context, .arena-caption, .arena-empty, .arena-trend-caption, .arena-status) {
+  color: var(--dim);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.arena-delta {
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-delta[data-comparable="true"] {
+  color: var(--calc);
+}
+
+.arena-empty {
+  margin: 10px 0 0;
+}
+
+.arena :is(.arena-caption, .arena-trend-caption) {
+  margin: 10px 0 0;
+  max-width: none;
+}
+
+.arena :is(.arena-source, .arena-report a) {
+  color: var(--doc);
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+
+.arena-chart {
+  container-type: inline-size;
+}
+
+.arena-chart-panel + .arena-chart-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.arena-chart__plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arena-chart__label {
+  font: 14px var(--sans);
+  fill: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-chart__axis {
+  stroke: var(--faint);
+}
+
+.arena-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.arena-chart__legend-key {
+  flex: none;
+}
+
+.arena-dialog {
+  width: min(720px, calc(100% - 32px));
+  max-height: min(84vh, 800px);
+  max-height: min(84dvh, 800px);
+  overflow: auto;
+  padding: 0 20px 20px;
+  border: 1px solid var(--faint);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.arena-dialog::backdrop {
+  background: var(--bg);
+  opacity: .78;
+}
+
+.arena-card-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.arena .arena-card-head :is(h2, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.arena .arena-card-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raise);
+}
+
+.arena .arena-card-close:hover {
+  border-color: var(--accent);
+}
+
+.arena-report-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-report {
+  max-width: none;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.arena-report summary {
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.arena-report p {
+  margin: 4px 0;
+}
+
+@media (max-width: 900px) {
+  .arena-value {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 781px) {
+  .arena-catalog {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .arena-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena-roster-list {
+    max-height: 15rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .arena-panel {
+    padding: 12px;
+  }
+
+  .arena-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .arena-tabs :is(a, button) {
+    padding-inline: 5px;
+  }
+
+  .arena-comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .arena .arena-comparison-item .arena-org,
+  .arena-report summary {
+    min-height: 44px;
+  }
+}
+
+@container (max-width: 580px) {
+  .arena-chart__label {
+    font-size: 18px;
+  }
+}
+
+@container (max-width: 400px) {
+  .arena-chart__label {
+    font-size: 25px;
+  }
+}
