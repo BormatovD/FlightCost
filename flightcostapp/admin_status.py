@@ -12,7 +12,7 @@ import stat
 import subprocess
 import sys
 from collections import defaultdict
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from datetime import date, datetime, timedelta, timezone
 from itertools import islice
 from pathlib import Path
@@ -26,6 +26,7 @@ from .ticket_controls import TICKET_CONTROL, select_tickets, ticket_controls
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = Path("/var/lib/fca-admin-snapshot/status.json")
 AGENT_HOME = Path("/srv/fca/agent")
+ARENA_QUEUE = ROOT / "data" / "industry-arena" / "collection-queue.json"
 MASTER_DB = Path("/srv/fca/master/flightcost.db")
 FARE_DB = Path("/var/lib/fca-fo-ingest/staging.sqlite3")
 TICKET_QUEUE = Path("/var/lib/fca-fo-tickets/queue.sqlite3")
@@ -67,8 +68,8 @@ def _iso(moment):
     return moment.isoformat(timespec="seconds") if moment else None
 
 
-def _read(path: Path, limit: int):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+def _read(path: Path, limit: int, *, dir_fd=None):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dir_fd)
     with os.fdopen(fd, "rb") as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
@@ -205,6 +206,115 @@ def _agent(home, now):
     return budget.as_dict(), {"active": active, "last_finished": (outcome or {}).get("at") or _iso(last_finished),
                               "next": next_at, "timer_state": timer_state, "model": JOBS["charges"]["model"],
                               "last_model": newest_model, "outcome": outcome}
+
+
+_ARENA_STOP_REASONS = {"budget", "budget_unavailable", "time_limit", "auth", "quota", "missing_cost", "provider"}
+_ARENA_SERVICE_STATES = {"active", "activating", "deactivating", "inactive", "failed"}
+_ARENA_UNIT = "fca-agent@arena.service"
+
+
+def _arena_batches(queue_file):
+    from .arena_collection_contract import prepare_batches
+
+    queue, _ = _document(queue_file, 256 * 1024)
+    known, _ = _document(queue_file.with_name("collection-known.json"), 256 * 1024)
+    assignments = prepare_batches(queue, known)
+    return queue["as_of"], {job["id"]: len(job["organizations"]) for job in assignments}
+
+
+def _arena_state(home, edition, now):
+    # The worker owns these directories. Open each component relative to a
+    # pinned directory descriptor so a rename or symlink cannot escape its tree.
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    try:
+        with ExitStack() as stack:
+            parent = os.open(home, flags)
+            stack.callback(os.close, parent)
+            for part in ("drafts", "industry-arena", edition):
+                parent = os.open(part, flags, dir_fd=parent)
+                stack.callback(os.close, parent)
+            raw, mtime = _read(Path("_state.json"), 64 * 1024, dir_fd=parent)
+        state = json.loads(raw)
+        updated = datetime.fromtimestamp(mtime, timezone.utc)
+        if not isinstance(state, dict) or updated > now + timedelta(seconds=5):
+            raise ValueError("invalid Arena checkpoint")
+    except FileNotFoundError:
+        return None, None, False
+    except (OSError, ValueError, OverflowError, RecursionError):
+        return None, None, True
+    return state, updated, False
+
+
+def _arena_collector(home, now, queue_file=ARENA_QUEUE):
+    service = _properties(_ARENA_UNIT, "ActiveState", "Result", "StateChangeTimestamp", "ExecMainStartTimestamp")
+    native = service.get("ActiveState")
+    service_state = native if native in _ARENA_SERVICE_STATES else "unknown"
+    active = service_state in {"active", "activating", "deactivating"}
+    start = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
+    changed = _systemd_timestamp(service.get("StateChangeTimestamp", ""))
+    counts = dict.fromkeys(("total", "pending", "finished", "failed", "running"), 0)
+    result = {"status": "unavailable", "reason": "queue_unavailable", "service_state": service_state,
+              "queue_date": None, "updated_at": None, "batches": counts.copy(),
+              "organizations": counts.copy(), "current": None}
+    try:
+        edition, batches = _arena_batches(queue_file)
+    except (OSError, ValueError, KeyError, TypeError):
+        return result
+
+    state, updated, invalid = _arena_state(home, edition, now)
+    if state is not None and (state.get("queued") != list(batches)
+                              or not isinstance(state.get("finished"), list)
+                              or not isinstance(state.get("failed"), dict)):
+        state, updated, invalid = None, None, True
+    state = state or {}
+    stale = bool(updated and start and updated < start)
+    finished = {batch for batch in state.get("finished", []) if isinstance(batch, str) and batch in batches}
+    failed = set() if stale else (set(state.get("failed", {})) & batches.keys()) - finished
+    saved_running = state.get("running")
+    if not isinstance(saved_running, str) or saved_running not in batches or saved_running in finished:
+        saved_running = None
+    running = saved_running if active and not stale else None
+    if running:
+        failed.discard(running)
+    stop = state.get("stop")
+    reason = stop if isinstance(stop, str) and stop in _ARENA_STOP_REASONS else "failed_run" if stop else None
+
+    if active:
+        status, reason = "running", "state_unavailable" if invalid else None
+    elif service_state == "failed":
+        status = "failed"
+        if stale or reason not in {"auth", "quota", "budget_unavailable"}:
+            reason = "time_limit" if service.get("Result") == "timeout" else "failed_run"
+    elif invalid or (saved_running and service_state == "unknown") or (
+            not state and start and start.date().isoformat() >= edition):
+        status, reason = "unavailable", "state_unavailable"
+    elif stale or saved_running:
+        status, reason = "failed", "interrupted"
+    elif reason in {"auth", "quota", "budget_unavailable", "failed_run"}:
+        status = "failed"
+    elif reason:
+        status = "paused"
+    elif failed:
+        status, reason = "failed", "invalid_drafts"
+    elif len(finished) == len(batches):
+        status = "complete"
+    else:
+        status = "ready"
+
+    result.update(status=status, reason=reason, queue_date=edition)
+    if service_state == "failed" or active:
+        updated = max((value for value in (updated, changed or start) if value), default=None)
+    result["updated_at"] = _iso(updated)
+    if running:
+        result["current"] = {"id": running, "organizations": batches[running]}
+    for batch, size in batches.items():
+        key = ("finished" if batch in finished else "running" if batch == running
+               else "failed" if batch in failed else "pending")
+        result["batches"]["total"] += 1
+        result["organizations"]["total"] += size
+        result["batches"][key] += 1
+        result["organizations"][key] += size
+    return result
 
 
 def _airport_queue(todo, have, state, directory):
@@ -579,12 +689,12 @@ def _tickets(queue, staging):
 
 
 def build_snapshot(*, home=AGENT_HOME, charges_dir=ROOT / "data" / "charges", master=MASTER_DB,
-                   ticket_queue=TICKET_QUEUE, fare_db=FARE_DB, now=None):
+                   ticket_queue=TICKET_QUEUE, fare_db=FARE_DB, arena_queue=ARENA_QUEUE, now=None):
     now = now or datetime.now(timezone.utc)
     budget, agent = _agent(home, now)
     tickets = _tickets(ticket_queue, fare_db)
     return {"as_of": _iso(now), "budget": budget, "agent": agent, "airports": _airports(home, charges_dir, master),
-            "charge_review": _charge_review(master, now),
+            "charge_review": _charge_review(master, now), "arena_collector": _arena_collector(home, now, arena_queue),
             "updates": _updates(master, now), "tickets": tickets, "work": _work(master, agent, tickets, now)}
 
 

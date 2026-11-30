@@ -22,6 +22,9 @@ const dateFormat = new Intl.DateTimeFormat("ru-RU", {
 const shortDateFormat = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
 });
+const calendarDateFormat = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
 const number = value => Number.isFinite(value) ? numberFormat.format(value) : "—";
 const list = value => Array.isArray(value) ? value : [];
 const publishedChargeComparisons = [
@@ -406,6 +409,90 @@ for (const row of overviewRows) {
   });
 }
 
+const collectorStates = new Map([
+  ["ready", "Готов к запуску"],
+  ["running", "Работает"],
+  ["paused", "Остановлен"],
+  ["failed", "Сбой"],
+  ["complete", "Сбор завершён"],
+  ["unavailable", "Статус недоступен"],
+]);
+
+const collectorReasons = new Map([
+  ["queue_unavailable", "Очередь пока недоступна"],
+  ["state_unavailable", "Состояние последнего прогона недоступно"],
+  ["budget", "Недостаточно средств для следующего пакета"],
+  ["budget_unavailable", "Учёт расходов недоступен"],
+  ["time_limit", "Истекло время прогона"],
+  ["auth", "Сервису не удалось подтвердить доступ к API"],
+  ["quota", "Достигнут лимит API"],
+  ["missing_cost", "Учёт стоимости последнего пакета недоступен"],
+  ["provider", "Исполнитель остановил обработку"],
+  ["failed_run", "Служба завершилась с ошибкой"],
+  ["invalid_drafts", "Часть черновиков не прошла проверку формата"],
+  ["interrupted", "Предыдущий прогон был прерван"],
+]);
+
+const collectorBatchLabels = new Map([
+  ["airlines-local-registry", "Авиакомпании из справочника"],
+  ["airlines-asia-calendar", "Азиатские авиакомпании с календарным годом"],
+  ["airlines-asia-other", "Другие авиакомпании Азии"],
+  ["airlines-middle-east", "Авиакомпании Ближнего Востока"],
+  ["airlines-africa", "Авиакомпании Африки"],
+  ["airlines-europe-standalone", "Европейские авиакомпании с отдельной отчётностью"],
+  ["manufacturers-commercial-finance", "Финансы производителей"],
+  ["manufacturers-new", "Новые производители"],
+  ["lessors-fleet-leading", "Парк крупных лизингодателей"],
+  ["lessors-diversify", "Другие лизингодатели"],
+  ["mro-focused", "Специализированные организации ТОиР"],
+  ["mro-mixed-segments", "Смешанные сегменты ТОиР"],
+]);
+
+function collectorCount(value) {
+  return Number.isInteger(value) && value >= 0 ? number(value) : "—";
+}
+
+function renderArenaCollector(collector) {
+  const panel = document.getElementById("arena-collector-panel");
+  const available = collector !== null && typeof collector === "object" && collectorStates.has(collector.status);
+  panel.hidden = !available;
+  if (!available) return;
+
+  const status = document.getElementById("arena-collector-status");
+  status.textContent = collectorStates.get(collector.status);
+  status.classList.toggle("is-active", collector.status === "running");
+  const facts = [];
+  if (collector.current && typeof collector.current.id === "string") {
+    const label = collectorBatchLabels.get(collector.current.id) || collector.current.id;
+    facts.push(["Текущий пакет", label]);
+  }
+  const reason = collectorReasons.get(collector.reason);
+  if (reason) facts.push(["Причина", reason]);
+  const updated = date(collector.updated_at);
+  if (updated) facts.push(["Последнее изменение", updated]);
+  const queueDate = date(collector.queue_date, calendarDateFormat);
+  if (queueDate) facts.push(["Дата очереди", queueDate]);
+  const factsList = document.getElementById("arena-collector-facts");
+  factsList.hidden = !facts.length;
+  renderMetrics("arena-collector-facts", facts, "fact");
+
+  const counts = document.getElementById("arena-collector-counts");
+  counts.replaceChildren(...[
+    ["total", "Всего"],
+    ["pending", "Ожидают"],
+    ["running", "В работе"],
+    ["finished", "Черновики готовы"],
+    ["failed", "С ошибками"],
+  ].map(([key, label]) => {
+    const row = node("tr");
+    const heading = node("th", label);
+    heading.scope = "row";
+    row.append(heading, node("td", collectorCount(collector.batches?.[key])),
+      node("td", collectorCount(collector.organizations?.[key])));
+    return row;
+  }));
+}
+
 function renderJournalist(state) {
   const available = typeof state?.paused === "boolean";
   document.getElementById("journalist-panel").hidden = !available;
@@ -433,6 +520,7 @@ function renderStatus(status) {
   renderChargeReview();
   renderAirports(status.agent || {}, status.airports || {}, status.budget || {});
   renderTickets(status.tickets || {});
+  renderArenaCollector(status.arena_collector);
   renderJournalist(status.journalist);
   const asOf = date(status.as_of);
   ui.asOf.textContent = asOf ? "Данные на " + asOf : "";

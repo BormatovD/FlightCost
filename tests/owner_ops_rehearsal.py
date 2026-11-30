@@ -291,6 +291,10 @@ def stage(work, name, price):
     for directory in ("flightcostapp", "data/charges"):
         shutil.copytree(ROOT / directory, source / directory, symlinks=True,
                         ignore=shutil.ignore_patterns("__pycache__"))
+    arena = Path("data/industry-arena")
+    (source / arena).mkdir()
+    for name in ("collection-queue.json", "collection-known.json"):
+        shutil.copy2(ROOT / arena / name, source / arena / name)
     (source / OBSERVER).mkdir(parents=True)
     shutil.copy2(ROOT / "research/index.yaml", source / "research/index.yaml")
     for path in (ROOT / OBSERVER).glob("*.py"):
@@ -312,6 +316,9 @@ def stage(work, name, price):
         stream.write(f"\n// Rehearsal release {name}\n")
     result = release("stage", source, work / "queue.json.gz", capture=True).strip()
     assert re.fullmatch("[0-9a-f]{64}", result), f"unexpected stage output: {result!r}"
+    for name in ("collection-queue.json", "collection-known.json"):
+        relative = arena / name
+        assert (OPS / "releases" / result / relative).read_bytes() == (ROOT / relative).read_bytes()
     return result
 
 
@@ -557,6 +564,11 @@ def snapshot(release_id, *, expected_outcome="queue_empty"):
     assert (agent["outcome"] or {}).get("reason") == expected_outcome, agent
     assert agent["timer_state"] == "scheduled"
     assert agent["next"] == "2050-01-01T07:40:00+00:00"
+    arena = status["arena_collector"]
+    assert arena["status"] == "ready" and arena["current"] is None, arena
+    for field in ("batches", "organizations"):
+        counts = arena[field]
+        assert counts["total"] == counts["pending"] > 0, arena
     tickets = status["tickets"]
     assert tickets["total"] == 4 and tickets["unsupported"] == 1
     assert UNSUPPORTED not in {item["route"] for item in tickets["planned"]}
