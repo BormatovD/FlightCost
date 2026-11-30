@@ -27,6 +27,7 @@
   {"code": "passenger", "base": "per_departing_pax", "rate": 55, "currency": "SEK", "when": {"pax_type": "transfer"},
    "source_note": "§3.1 столбец Transfer: 55 SEK. Транзит на том же борту освобождён (§3.2)"},
   {"code": "security_state", "base": "per_departing_pax", "rate": 46, "currency": "SEK", "when": {"pax_type": "local"},
+   "valid_to": "2027-03-01",
    "source_note": "§7 Security Charge 46 SEK в 2026 за вылетающего пассажира (ВС >10 т, трансфер освобождён); взимает Transportstyrelsen, не Swedavia"},
   {"code": "prm", "base": "per_departing_pax", "rate": 8.4, "currency": "SEK",
    "source_note": "§5 PRM, Stockholm Arlanda 8.4 SEK за вылетающего пассажира"},

@@ -1731,6 +1731,12 @@ def route_economics(store: Store, origin: str, destination: str, *,
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
                              **given)
+        # Для государственного сбора ESSA тариф требует явный признак
+        # технического или погодного возврата. Старые ставки не используют его.
+        if (ap["icao"] == "ESSA" and "return_technical" not in given
+                and any(r.code == "security_state" and "return_technical" in r.when
+                        for r in rules_)):
+            ctx["return_technical"] = None
         area_key = "occupied_area_m2"
         if ctx[area_key] is None and any(
             r.quantity_key == area_key and (r.matches(ctx) or area_key in r.unknown_keys(ctx))
