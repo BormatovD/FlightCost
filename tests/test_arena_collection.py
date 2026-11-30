@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from flightcostapp.arena_collection import run_queue
 from flightcostapp.arena_collection_contract import prepare_batches, validate_draft
@@ -64,7 +65,8 @@ class ArenaCollection(unittest.TestCase):
         self.assertFalse({"atr", "avolon", "sia-engineering"} & targets.keys())
         self.assertTrue(all(targets.values()))
 
-    def test_resume_only_collects_remaining_and_keeps_full_queue_visible(self):
+    @patch("flightcostapp.arena_collection._prepare_sources")
+    def test_resume_only_collects_remaining_and_keeps_full_queue_visible(self, prefetch):
         first = self.assignments()[0]["id"]
         with TemporaryDirectory() as work:
             runner = AgentFixture(work)

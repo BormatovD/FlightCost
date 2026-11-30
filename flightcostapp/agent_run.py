@@ -2133,7 +2133,7 @@ def main(argv=None) -> int:
         directory = ROOT / "data" / "industry-arena"
         try:
             run_queue(r, directory / "collection-queue.json", directory / "collection-known.json", only=a.only,
-                      model=a.model, call_seconds=JOBS["arena"]["timeout"] + 120)
+                      model=a.model, call_seconds=JOBS["arena"]["timeout"] + 420)
         except (OSError, ValueError) as error:
             print(f"Очередь Арены: {error}", file=sys.stderr)
             return 2
