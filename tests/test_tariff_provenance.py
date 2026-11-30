@@ -1,0 +1,163 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from flightcostapp.agent_run import pick_charges, validate_charges_draft
+from flightcostapp.parsers import airport_charges
+from flightcostapp.tariff_provenance import EvidenceNeeded, Provenance, source_plan
+from flightcostapp.tariff_sources import MAX_AGE, SourceCache
+
+
+RATE = 'https://airport.example/tariffs.html'
+DECISION = 'https://regulator.example/amendment.html'
+FUTURE = 'https://regulator.example/circular.html'
+OTHER = 'https://municipality.example/tariff.html'
+JAN = '2026-01-01'
+FEB = '2026-02-01'
+NEXT = '2027-01-01'
+JAN_QUOTE = 'Forskriften trer i kraft 1. januar 2026.'
+FEB_QUOTE = 'Fra 1. februar 2026 skal satsen for passasjeravgiften være NOK 99.'
+NEXT_QUOTE = 'The security charge will apply from 1. January 2027.'
+
+
+class TariffProvenanceTests(unittest.TestCase):
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.directory = Path(scratch.name)
+        self.todo = {'airports': {'ENBR': {'url': RATE}, 'ENBO': {'url': RATE + '#page=3'},
+                                  'EFHK': {'url': OTHER}}}
+        self.supplements = {RATE: [DECISION, FUTURE]}
+        self.bodies = {
+            RATE: '<h1>Airport charges</h1><p>Passenger charge 99 NOK</p>',
+            DECISION: f'<p>{JAN_QUOTE}</p><p>{FEB_QUOTE}</p><p>Published from 1 March 2026.</p>',
+            FUTURE: f'<p>{NEXT_QUOTE}</p>',
+            OTHER: '<p>Applicable from 1.1.2026.</p>',
+        }
+        self.calls = []
+        self.now = 100_000
+
+        def fetch(url, hosts):
+            self.calls.append(url)
+            return url, self.bodies[url].encode()
+
+        self.cache = SourceCache(self.directory / 'cache', fetch=fetch, now=lambda: self.now)
+
+    def workspace(self, icao, name=None, row=None):
+        ws = self.directory / (name or icao)
+        for folder in ('in', 'out'):
+            (ws / folder).mkdir(parents=True)
+        plan = source_plan(self.todo, self.todo['airports'][icao] if row is None else row,
+                           icao, self.supplements)
+        process = Provenance(plan, self.cache, self.directory / 'shared', ws)
+        process.prepare()
+        return ws, process
+
+    @staticmethod
+    def proof(day, url, quote):
+        return {'date': day, 'url': url, 'where': '§ 2 or page 1', 'quote': quote}
+
+    def learn(self, ws, process):
+        network = {'passenger-feb': {'code': 'passenger', 'airports': ['ENBR', 'ENBO'],
+                                     **self.proof(FEB, DECISION, FEB_QUOTE)},
+                   'security-2027': {'code': 'security', 'airports': ['ENBR'],
+                                     **self.proof(NEXT, FUTURE, NEXT_QUOTE)},
+                   'invalid-publication': {'code': '*', 'airports': ['ENBR'],
+                                           **self.proof('2026-03-01', DECISION,
+                                                        'Published from 1 March 2026.')}}
+        (ws / 'out' / 'network-dates.json').write_text(json.dumps({'records': network}))
+        process.learn_network()
+
+    @staticmethod
+    def draft(icao, day=FEB, code='passenger', **evidence):
+        return {'icao': icao, 'valid_from': day, 'source': 'Published tariff', 'source_url': RATE,
+                'partial': True, 'rules': [{'code': code, 'base': 'per_departing_pax',
+                                           'rate': 99, 'currency': 'NOK', 'events': 'takeoff',
+                                           'source_url': RATE, 'source_note': 'p. 7', **evidence}]}
+
+    def test_shared_source_verified_once_and_normalized_per_article(self):
+        ws, first = self.workspace('ENBR')
+        self.assertEqual(first.plan.airports, ('ENBO', 'ENBR'))
+        self.assertEqual(first.manifest['network_check'], 'requested')
+        self.learn(ws, first)
+        self.assertEqual(first.manifest['network_check'], 'ready')
+        self.assertNotIn('invalid-publication', first.records)
+        ws, second = self.workspace('ENBO')
+        self.assertEqual(second.manifest['network_check'], 'ready')
+        self.assertEqual(self.calls, [RATE, DECISION, FUTURE])
+
+        path = ws / 'out' / 'ENBO-2026.json'
+        path.write_text(json.dumps(self.draft('ENBO', date_ref='passenger-feb')))
+        self.assertEqual(validate_charges_draft(path, 'ENBO', provenance=second), 1)
+        rule = json.loads(path.read_text())['rules'][0]
+        self.assertNotIn('date_ref', rule)
+        self.assertEqual(rule['source_url'], RATE)
+        self.assertEqual(rule['date_evidence']['url'], DECISION)
+        self.assertRegex(rule['date_evidence']['sha256'], r'^[0-9a-f]{64}$')
+        context = {'source_id': 'airport_charges_tier1', 'node': 'src_airport_tariff'}
+        fact, = airport_charges.parse(path.read_bytes(), context)
+        self.assertEqual((fact.valid_from, fact.value), (FEB, 99))
+        self.assertIn(DECISION, fact.source_note)
+        self.assertTrue(fact.note.endswith(RATE))
+        self.assertFalse(context.get('parsed_prefixes'))
+
+    def test_network_proof_cannot_cross_article_airport_or_date(self):
+        ws, process = self.workspace('ENBR')
+        self.learn(ws, process)
+        for icao, day, code, name in (
+            ('ENBR', FEB, 'security', 'passenger-feb'),
+            ('ENBO', NEXT, 'security', 'security-2027'),
+            ('ENBR', JAN, 'passenger', 'passenger-feb'),
+        ):
+            with self.subTest(icao=icao, day=day, code=code), self.assertRaisesRegex(
+                    EvidenceNeeded, 'статьи и ИКАО'):
+                process.verify_draft(self.draft(icao, day, code, date_ref=name), icao)
+
+    def test_new_source_bytes_invalidate_prior_network_dates(self):
+        ws, process = self.workspace('ENBR')
+        self.learn(ws, process)
+        self.now += MAX_AGE
+        self.bodies[DECISION] += '<p>Amended edition.</p>'
+        _, refreshed = self.workspace('ENBO')
+        self.assertNotEqual(refreshed.network_path, process.network_path)
+        self.assertIsNone(refreshed.records)
+
+    def test_explicit_empty_review_is_reused_and_can_be_supplemented(self):
+        ws, process = self.workspace('ENBR')
+        (ws / 'out' / 'network-dates.json').write_text('{"records": {}, "no_shared_date": true}')
+        process.learn_network()
+        _, second = self.workspace('ENBO')
+        self.assertEqual(second.manifest['network_check'], 'ready')
+        self.assertEqual(second.records, {})
+        self.learn(ws, process)
+        _, final = self.workspace('ENBO', name='follow-up')
+        self.assertIn('passenger-feb', final.records)
+        self.assertEqual(self.calls, [RATE, DECISION, FUTURE])
+
+    def test_published_date_wrong_day_and_fabricated_quote_are_rejected(self):
+        _, process = self.workspace('ENBR')
+        for day, quote in (
+            (JAN, 'Published from 1 January 2026. Applicable from 2 January 2026.'),
+            ('2026-03-01', 'Published from 1 March 2026.'),
+            (FEB, JAN_QUOTE),
+            (JAN, 'This rate is valid from 1 January 2026.'),
+        ):
+            with self.subTest(quote=quote), self.assertRaises(EvidenceNeeded):
+                process.verify_draft(self.draft('ENBR', day, date_evidence=self.proof(day, DECISION, quote)),
+                                     'ENBR')
+
+    def test_discovered_domain_is_flagged_for_manual_review(self):
+        _, process = self.workspace('EFHK', row={})
+        draft = self.draft('EFHK', JAN, date_evidence=self.proof(JAN, OTHER, 'Applicable from 1.1.2026.'))
+        draft['source_url'] = draft['rules'][0]['source_url'] = OTHER
+        result = process.verify_draft(draft, 'EFHK')
+        self.assertIn('municipality.example', result['doubts'][0])
+        self.assertEqual(result['rules'][0]['date_evidence']['url'], OTHER)
+
+    def test_date_failure_remains_out_of_automatic_queue_but_allows_targeted_retry(self):
+        state = {'ENBR': {'status': 'not_found', 'reason': 'needs_effective_date'},
+                 'ENBO': {'status': 'not_found'}}
+        self.assertEqual(pick_charges(self.todo, set(), state)[0], 'EFHK')
+        self.assertEqual(pick_charges(self.todo, set(), state, ['ENBR'])[0], 'ENBR')
+        self.assertIsNone(pick_charges(self.todo, set(), state, ['ENBO']))
