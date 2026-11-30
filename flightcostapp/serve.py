@@ -49,6 +49,7 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .passenger_fees import exact_ticket_airports
 from .probe import PROBE_PARAM, PROBE_VALUE
 
 from . import forecast_site
@@ -1438,7 +1439,8 @@ class Context:
                 watch = {r[0] for r in self.store.db.execute(
                     "SELECT DISTINCT key FROM facts WHERE domain='airport_watch' "
                     "AND valid_to IS NULL")}
-            keep = tariffed | seen | watch
+            # Билетный сбор тоже делает аэропорт доступным для расчёта.
+            keep = tariffed | seen | watch | exact_ticket_airports()
             for a in out:
                 a["tier"] = 1 if a["icao"] in tariffed else 3
                 a["seen"] = a["icao"] in seen

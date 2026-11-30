@@ -22,7 +22,15 @@ def _catalog() -> dict:
 
 @lru_cache(maxsize=1)
 def _exact_catalog() -> dict:
-    return yaml.safe_load(EXACT_CATALOG.read_text(encoding="utf-8")) or {}
+    try:
+        return yaml.safe_load(EXACT_CATALOG.read_text(encoding="utf-8")) or {}
+    except FileNotFoundError:
+        return {}
+
+
+def exact_ticket_airports() -> frozenset[str]:
+    """Airport codes in the confirmed ticket fee catalog."""
+    return frozenset(_exact_catalog())
 
 
 def _in_period(when: date, rule: dict) -> bool:
