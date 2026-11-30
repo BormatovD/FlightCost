@@ -110,6 +110,10 @@ def _source_hints(target):
         if not _public_link(hint["url"]):
             raise ValueError("source hint must be public HTTPS")
         _text(hint["kind"], "source hint kind", limit=60)
+        if "pages" in hint:
+            pages = _items(hint["pages"], 10, "source pages", required=True)
+            if any(type(page) is not int or not 1 <= page <= 420 for page in pages):
+                raise ValueError("source pages must be PDF page numbers")
 
 
 def _known_observations(org, as_of, metrics):

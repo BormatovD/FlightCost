@@ -23,7 +23,8 @@ from .arena_collection_contract import _public_link
 from .tariff_sources import MAX_BYTES, _fetch, canonical_url, official_host
 
 
-PREPARATION_SECONDS = 80
+PREPARATION_SECONDS = 110
+DOCUMENT_SECONDS = 42
 MAX_DOCUMENTS = 12
 MAX_PER_ORGANIZATION = 3
 MAX_EXCERPT = 34_000
@@ -52,19 +53,20 @@ def _candidates(assignment):
     groups = []
     for organization in assignment["organizations"]:
         slug = organization["slug"]
-        hints = [(row["url"], row["kind"]) for row in organization.get("source_hints", ())]
-        known = [(row["source_url"], "known") for row in assignment["known"].get(slug, ())]
-        links = [(url, kind) for url, kind in hints + known if _public_link(url)]
-        hosts = sorted({official_host(url) for url, _ in links})
+        hints = [(row["url"], row["kind"], row.get("pages", [])) for row in organization.get("source_hints", ())]
+        known = [(row["source_url"], "known", []) for row in assignment["known"].get(slug, ())]
+        links = [(url, kind, pages) for url, kind, pages in hints + known if _public_link(url)]
+        hosts = sorted({official_host(url) for url, _, _ in links})
         direct, possible = {}, {}
-        for url, kind in links:
+        for url, kind, pages in links:
             key = canonical_url(url)
             parts = urlsplit(key)
+            document = {"url": url, "pages": pages}
             if _DOCUMENT_ROUTE.search(parts.path) or _DOCUMENT_QUERY.search(parts.query):
-                direct.setdefault(key, url)
+                direct.setdefault(key, document)
             elif kind in {"document", "known"} and not parts.path.lower().endswith((".htm", ".html")):
                 # Some publisher document IDs have no filename extension.
-                possible.setdefault(key, url)
+                possible.setdefault(key, document)
         groups.append((slug, hosts, list({**direct, **possible}.items())[:MAX_PER_ORGANIZATION]))
 
     chosen = {}
@@ -72,11 +74,11 @@ def _candidates(assignment):
         for slug, hosts, docs in groups:
             if position >= len(docs):
                 continue
-            key, url = docs[position]
+            key, document = docs[position]
             if key in chosen:
                 chosen[key]["organizations"].append(slug)
             elif len(chosen) < MAX_DOCUMENTS:
-                chosen[key] = {"url": url, "organizations": [slug], "hosts": hosts}
+                chosen[key] = {**document, "organizations": [slug], "hosts": hosts}
     return list(chosen.values())
 
 
@@ -189,13 +191,19 @@ def _positioned_pdf_text(page):
     return "\n".join(output)
 
 
-def _pdf_sections(blob):
+def _pdf_sections(blob, pages=()):
     from pypdf import PdfReader
 
     reader = PdfReader(io.BytesIO(blob))
     if reader.is_encrypted and not reader.decrypt(""):
         raise ValueError("PDF requires a password")
-    for number, page in enumerate(reader.pages[:MAX_PAGES], 1):
+    count = min(len(reader.pages), MAX_PAGES)
+    if pages and all(1 <= page <= count for page in pages):
+        numbers = sorted({1, *pages})
+    else:
+        numbers = range(1, count + 1)
+    for number in numbers:
+        page = reader.pages[number - 1]
         body = page.extract_text(extraction_mode="layout", layout_mode_space_vertically=False) or ""
         if not body.strip():
             body = _positioned_pdf_text(page)
@@ -262,7 +270,9 @@ def _document(options):
         kind = "pdf"
         page = re.search(r"(?:^|&)page=(\d{1,4})(?:&|$)", urlsplit(url).fragment)
         pinned = {f"PDF стр. {int(page[1])}"} if page else set()
-        text = _extract_sections(_pdf_sections(blob), pinned)
+        pages = options.get("pages", [])
+        pinned.update(f"PDF стр. {number}" for number in pages)
+        text = _extract_sections(_pdf_sections(blob, pages), pinned)
     elif blob.startswith(b"PK\x03\x04"):
         kind = "xlsx"
         text = _extract_sections(_workbook_sections(blob), set())
@@ -273,12 +283,15 @@ def _document(options):
 
 
 def _run_document(options, deadline):
-    timeout = min(28, deadline - time.monotonic())
+    timeout = min(DOCUMENT_SECONDS, deadline - time.monotonic())
     if timeout <= 0:
         return {"status": "timeout"}
     # The fetch and both document parsers always run outside the process that
     # has the model key. The deadline covers DNS, transport and extraction.
-    env = {"PATH": os.defpath, "LANG": "C.UTF-8", "TZ": "UTC"}
+    # openpyxl imports NumPy when available. Bound the BLAS pools so thread
+    # stacks cannot exhaust the document worker's virtual address space.
+    env = {"PATH": os.defpath, "LANG": "C.UTF-8", "TZ": "UTC",
+           "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
     try:
         with subprocess.Popen([sys.executable, "-B", "-m", "flightcostapp.arena_sources"],
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -321,7 +334,7 @@ def prepare_sources(assignment, directory):
 def _main():
     import resource
 
-    for limit, value in ((resource.RLIMIT_AS, 384 * 1024 * 1024), (resource.RLIMIT_CPU, 24)):
+    for limit, value in ((resource.RLIMIT_AS, 384 * 1024 * 1024), (resource.RLIMIT_CPU, 36)):
         try:
             resource.setrlimit(limit, (value, value))
         except (OSError, ValueError):

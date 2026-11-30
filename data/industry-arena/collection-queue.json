@@ -226,7 +226,8 @@
             },
             {
               "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
-              "kind": "primary_lead"
+              "kind": "primary_lead",
+              "pages": [6, 11, 93, 158]
             }
           ]
         },
@@ -238,7 +239,8 @@
             {
               "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
               "kind": "document",
-              "hint": "Annual Report 2025, financial and operating data"
+              "hint": "Annual Report 2025, financial and operating data",
+              "pages": [26, 53, 69, 70, 81, 84]
             },
             {
               "url": "https://www.aircanada.com/media/aircanada-reports-third-quarter-2026-financial-results/",
