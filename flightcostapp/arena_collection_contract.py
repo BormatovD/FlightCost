@@ -1,0 +1,346 @@
+"""Prepare and check bounded, draft-only research assignments for the Arena agent."""
+
+from datetime import date
+import ipaddress
+import json
+import math
+import re
+from urllib.parse import parse_qsl, urlsplit
+
+_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+_METRIC = re.compile(r"[a-z][a-z0-9_]*")
+_KEY = re.compile(r"[a-zA-Z0-9]+(?:[._-][a-zA-Z0-9]+)*")
+_CURRENCY = re.compile(r"[A-Z]{3}")
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+_PRIORITIES = ("P0", "P1", "P2")
+_PERIODS = {"year", "half", "quarter", "ytd", "month", "snapshot", "event", "plan"}
+_KNOWN_METRICS_PER_ORG = 28
+_MAX_DRAFT_BYTES = 1_000_000
+_PRIVATE_SUFFIXES = {"arpa", "example", "internal", "invalid", "lan", "local", "localhost", "onion", "test"}
+_AUTH_QUERY_KEYS = {"access_token", "api_key", "apikey", "auth", "authorization", "password",
+                    "sig", "signature", "token", "x-amz-credential", "x-amz-security-token",
+                    "x-amz-signature", "x-goog-credential", "x-goog-signature"}
+_MONEY = {"currency", "currency_per_ask", "currency_per_rpk"}
+_COUNT_UNITS = {"aircraft", "count", "checks", "flights", "passengers", "events", "engines", "visits"}
+_UNITS = _MONEY | _COUNT_UNITS | {
+    "ASK", "RPK", "aircraft/month", "aircraft_per_month", "hours", "gigajoules", "tonnes",
+    "kilometers", "percent", "percentage_points", "years", "months", "ratio", "people",
+}
+_EXPECTED_UNITS = {
+    **{metric: {"currency"} for metric in (
+        "revenue", "external_revenue", "operating_profit", "operating_income", "operating_expenses",
+        "operating_expense", "fuel_expense", "adjusted_operating_income", "ebitda", "adjusted_ebitda",
+        "lease_revenue", "net_profit", "average_lease_assets",
+    )},
+    **{metric: {"percent"} for metric in ("operating_margin", "adjusted_operating_margin", "load_factor")},
+    **{metric: {"currency_per_ask"} for metric in ("rask", "cask", "cask_ex_fuel")},
+    **{metric: {"aircraft"} for metric in (
+        "deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_aircraft", "aircraft_on_order",
+    )},
+    "capacity_ask": {"ASK"},
+    "traffic_rpk": {"RPK"},
+    "passengers": {"passengers"},
+    "production_rate": {"aircraft/month", "aircraft_per_month"},
+    "delivery_guidance": {"aircraft", "percent"},
+    "average_age_years": {"years"},
+    "remaining_lease_years": {"years"},
+    "engine_shop_visits": {"count", "visits"},
+    "base_maintenance_checks": {"count", "checks"},
+    "line_maintenance_events": {"count", "events", "flights"},
+}
+
+
+def _mapping(value, fields, label):
+    if not isinstance(value, dict) or not set(fields).issubset(value):
+        raise ValueError(f"{label}: expected an object with {', '.join(fields)}")
+    return value
+
+
+def _items(value, limit, label, *, required=False):
+    if not isinstance(value, list) or len(value) > limit or (required and not value):
+        raise ValueError(f"{label}: expected {'a nonempty' if required else 'a'} list of at most {limit} items")
+    return value
+
+
+def _text(value, label, *, limit=1500, pattern=None):
+    if (not isinstance(value, str) or not value.strip() or len(value) > limit or
+            (pattern is not None and not pattern.fullmatch(value))):
+        raise ValueError(f"{label}: invalid text")
+    return value
+
+
+def _date(value, label):
+    _text(value, label, limit=10, pattern=_DATE)
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"{label}: invalid date") from exc
+
+
+def _public_link(value):
+    """Check the stored URL itself; the collector's cage controls the actual network."""
+    if (not isinstance(value, str) or not 1 <= len(value) <= 2000 or
+            any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value) or "\\" in value):
+        return False
+    try:
+        url = urlsplit(value)
+        if (url.scheme != "https" or not url.hostname or url.username is not None or
+                url.password is not None or url.port not in (443, None) or "%" in url.netloc):
+            return False
+        if any(key.lower() in _AUTH_QUERY_KEYS for key, _ in parse_qsl(url.query, max_num_fields=100)):
+            return False
+        host = url.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+        try:
+            ip = ipaddress.ip_address(host)
+        except ValueError:
+            labels = host.split(".")
+            return (len(host) <= 253 and len(labels) >= 2 and labels[-1][0:1].isalpha()
+                    and labels[-1] not in _PRIVATE_SUFFIXES
+                    and all(_HOST_LABEL.fullmatch(label) for label in labels))
+        return ip.is_global and not ip.is_multicast and not ip.is_reserved
+    except (ValueError, UnicodeError):
+        return False
+
+
+def _source_hints(target):
+    hints = _items(target.get("source_hints", []), 16, "source_hints")
+    for hint in hints:
+        _mapping(hint, ("url", "kind"), "source hint")
+        if not _public_link(hint["url"]):
+            raise ValueError("source hint must be public HTTPS")
+        _text(hint["kind"], "source hint kind", limit=60)
+
+
+def _known_observations(org, as_of, metrics):
+    if not org:
+        return []
+    entries = []
+    relevant = set(metrics)
+    for row in org.get("observations", []):
+        metric = row.get("metric")
+        if metric == "operating_expense" and "operating_expenses" in relevant:
+            metric = "operating_expenses"
+        end = row.get("end")
+        url = row.get("source", {}).get("url")
+        if metric not in relevant or not isinstance(end, str) or end > as_of or not _public_link(url):
+            continue
+        entry = {
+            "metric": metric, "start": row.get("start"), "end": end,
+            "period_kind": row.get("period"), "source_url": url,
+        }
+        if row.get("family"):
+            entry["family"] = row["family"]
+        if entry not in entries:
+            entries.append(entry)
+    # Favor supported full annual rows, then show recent interim documents.
+    entries.sort(key=lambda row: (row["period_kind"] == "year", row["end"]), reverse=True)
+    return entries[:_KNOWN_METRICS_PER_ORG]
+
+
+def prepare_batches(queue, snapshot):
+    """Return all ready assignments with accepted targets removed and public known evidence."""
+    _mapping(queue, ("schema", "as_of", "batches", "profiles", "acceptance", "instructions"), "queue")
+    _mapping(snapshot, ("schema", "organizations"), "Arena snapshot")
+    if type(queue["schema"]) is not int or queue["schema"] != 1 or snapshot["schema"] != 1:
+        raise ValueError("unsupported Arena queue or snapshot schema")
+    as_of = queue["as_of"]
+    _date(as_of, "queue as_of")
+    accepted = set()
+    for slug in _items(queue.get("accepted_organizations", []), 128, "accepted organizations"):
+        slug = _text(slug, "accepted organization", limit=85, pattern=_SLUG)
+        if slug in accepted:
+            raise ValueError(f"duplicate accepted organization: {slug}")
+        accepted.add(slug)
+    snapshot_orgs = {}
+    for org in _items(snapshot["organizations"], 1000, "Arena snapshot organizations"):
+        _mapping(org, ("id",), "snapshot organization")
+        snapshot_orgs[org["id"]] = org
+    instructions = _items(queue["instructions"], 12, "queue instructions", required=True)
+    for line in instructions:
+        _text(line, "queue instruction", limit=1200)
+    acceptance = _mapping(queue["acceptance"], ("draft_keys", "required_record_fields",
+                          "required_observation_fields", "required_source_fields",
+                          "required_gap_fields", "gap_reason_codes", "status_values"), "acceptance")
+    if not isinstance(queue["profiles"], dict):
+        raise ValueError("queue profiles must be an object")
+    for label, rules in acceptance.items():
+        for rule in _items(rules, 24, f"acceptance {label}"):
+            _text(rule, f"acceptance {label}", limit=1200)
+
+    ready, seen_ids, seen_orgs = [], set(), set()
+    for batch in _items(queue["batches"], 64, "queue batches"):
+        _mapping(batch, ("id", "category", "status", "priority", "organizations", "objective"), "batch")
+        batch_id = _text(batch["id"], "batch id", limit=85, pattern=_SLUG)
+        if batch_id in seen_ids:
+            raise ValueError(f"duplicate batch id: {batch_id}")
+        seen_ids.add(batch_id)
+        category = _text(batch["category"], "batch category", limit=25, pattern=_SLUG)
+        if category not in {"airlines", "manufacturers", "lessors", "mro"}:
+            raise ValueError(f"invalid category in {batch_id}: {category}")
+        priority = _text(batch["priority"], "batch priority", limit=4)
+        if priority not in _PRIORITIES or batch["status"] not in acceptance["status_values"]:
+            raise ValueError(f"invalid priority or status in {batch_id}")
+        _text(batch["objective"], "batch objective")
+        profile = _mapping(queue["profiles"].get(category), ("metrics", "instructions"), "category profile")
+        metrics = _items(profile["metrics"], 40, "profile metrics", required=True)
+        for metric in metrics:
+            _text(metric, "profile metric", limit=80, pattern=_METRIC)
+        for line in _items(profile["instructions"], 20, "profile instructions", required=True):
+            _text(line, "profile instruction")
+
+        targets = []
+        for target in _items(batch["organizations"], 12, f"{batch_id} organizations", required=True):
+            _mapping(target, ("slug", "name"), "target organization")
+            slug = _text(target["slug"], "target slug", limit=85, pattern=_SLUG)
+            if slug in seen_orgs:
+                raise ValueError(f"duplicate target organization: {slug}")
+            seen_orgs.add(slug)
+            _text(target["name"], "target name", limit=220)
+            _source_hints(target)
+            if slug not in accepted:
+                targets.append(target)
+        if batch["status"] == "ready" and targets:
+            known = {target["slug"]: _known_observations(snapshot_orgs.get(target["slug"]), as_of, metrics)
+                     for target in targets}
+            assignment = {**batch, "organizations": targets, "as_of": as_of, "instructions": instructions,
+                          "profile": profile, "acceptance": acceptance, "known": known}
+            if len(json.dumps(assignment, ensure_ascii=False).encode("utf-8")) > 65_536:
+                raise ValueError(f"assignment is too large: {batch_id}")
+            ready.append(assignment)
+    return sorted(ready, key=lambda row: (row["priority"], row["id"]))
+
+
+def _source(evidence, as_of, required):
+    _mapping(evidence, required, "observation source")
+    if not _public_link(evidence.get("url")):
+        raise ValueError("observation source must be public HTTPS")
+    for field in ("title", "locator", "evidence"):
+        _text(evidence.get(field), f"source {field}", limit=1400)
+    published = _date(evidence.get("published_at"), "source publication date")
+    if published > as_of:
+        raise ValueError("source publication lies after assignment cut-off")
+    if "publisher_page" in evidence and not _public_link(evidence["publisher_page"]):
+        raise ValueError("publisher page must be public HTTPS")
+    return published
+
+
+def _finite(value):
+    return type(value) in (int, float) and abs(value) <= 1e18 and math.isfinite(value)
+
+
+def _measure(observation, *, plan=False):
+    metric = _text(observation.get("metric"), "metric", limit=85, pattern=_METRIC)
+    unit = _text(observation.get("unit"), "unit", limit=32)
+    if unit not in _UNITS or (metric in _EXPECTED_UNITS and unit not in _EXPECTED_UNITS[metric]):
+        raise ValueError(f"invalid unit for {metric}")
+    currency = observation.get("currency")
+    if unit in _MONEY:
+        _text(currency, "currency", limit=3, pattern=_CURRENCY)
+    elif currency is not None:
+        raise ValueError(f"non-monetary metric has currency: {metric}")
+    value = observation.get("value")
+    bounds = [observation[name] for name in ("value_low", "value_high") if name in observation]
+    numbers = bounds if value is None and plan else [value, *bounds]
+    if not numbers or not all(_finite(number) for number in numbers):
+        raise ValueError(f"non-finite or missing value for {metric}")
+    if len(bounds) == 2 and bounds[0] > bounds[1]:
+        raise ValueError(f"reversed range for {metric}")
+    if unit in _COUNT_UNITS and any(number < 0 or int(number) != number for number in numbers):
+        raise ValueError(f"count must be a nonnegative integer for {metric}")
+    if metric == "load_factor" and not 0 <= value <= 100:
+        raise ValueError("load_factor must be a percentage from 0 to 100")
+    return metric
+
+
+def validate_draft(payload, assignment):
+    """Reject malformed or out-of-scope output before saving it for human review."""
+    required = assignment["acceptance"]
+    _mapping(payload, required["draft_keys"], "draft")
+    try:
+        size = len(json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+    except (ValueError, TypeError, RecursionError, UnicodeError) as exc:
+        raise ValueError("invalid JSON value in draft") from exc
+    if size > _MAX_DRAFT_BYTES:
+        raise ValueError("draft too large")
+    if payload.get("assignment_id") != assignment["id"]:
+        raise ValueError("draft assignment id mismatch")
+    if "status" in payload and payload["status"] not in required["status_values"]:
+        raise ValueError("invalid draft status")
+    as_of = _date(assignment["as_of"], "assignment cut-off")
+    allowed = {org["slug"] for org in assignment["organizations"]}
+    named = set()
+    for org in _items(payload["organizations"], len(allowed), "draft organizations", required=True):
+        _mapping(org, ("slug", "name", "category"), "draft organization")
+        slug = _text(org["slug"], "organization slug", limit=85, pattern=_SLUG)
+        if slug not in allowed or slug in named or org["category"] != assignment["category"]:
+            raise ValueError("unassigned, duplicate or wrong-category organization")
+        _text(org["name"], "organization name", limit=220)
+        if org.get("site") and not _public_link(org["site"]):
+            raise ValueError("organization site must be public HTTPS")
+        named.add(slug)
+    if named != allowed:
+        raise ValueError("draft organizations do not match the assignment")
+
+    covered, seen_records, seen_observations = set(), set(), set()
+    for row in _items(payload["records"], 96, "draft records"):
+        _mapping(row, required["required_record_fields"], "draft record")
+        slug = _text(row.get("slug"), "record slug", limit=85, pattern=_SLUG)
+        if slug not in allowed:
+            raise ValueError("record for an unassigned organization")
+        period = _text(row.get("period_kind"), "period kind", limit=20)
+        if period not in _PERIODS:
+            raise ValueError("invalid period kind")
+        end = _date(row.get("end"), "record end")
+        start_value = row.get("start")
+        start = None if start_value is None else _date(start_value, "record start")
+        if ((start is None and period not in {"event", "snapshot"}) or (start is not None and start > end)
+                or (period != "plan" and end > as_of) or end.year < 1900
+                or end.year > as_of.year + 50):
+            raise ValueError("record period outside its permitted date bounds")
+        if period == "year" and not 350 <= (end - start).days + 1 <= 380:
+            raise ValueError("annual record must cover a full fiscal year")
+        _text(row.get("scope"), "reporting scope")
+        scope = _text(row.get("scope_key"), "scope key", limit=100, pattern=_KEY)
+        record_key = (slug, scope, period, start, end)
+        if record_key in seen_records:
+            raise ValueError("duplicate records for the same scope and reporting period")
+        seen_records.add(record_key)
+        for observation in _items(row["observations"], 40, "record observations", required=True):
+            _mapping(observation, required["required_observation_fields"], "observation")
+            metric = _measure(observation, plan=period == "plan")
+            family = observation.get("family")
+            if family is not None:
+                _text(family, "aircraft family", limit=100)
+            key = (*record_key, metric, family)
+            if key in seen_observations:
+                raise ValueError("duplicate observation")
+            seen_observations.add(key)
+            _text(observation.get("definition"), "metric definition")
+            group = observation.get("comparability_group")
+            if group is not None:
+                _text(group, "comparison group", limit=100, pattern=_KEY)
+            _source(observation.get("source"), as_of, required["required_source_fields"])
+            if observation.get("calculated") is True:
+                _text(observation.get("formula"), "calculation formula")
+                for operand in _items(observation.get("inputs"), 12, "calculation inputs", required=True):
+                    _mapping(operand, ("metric", "value", "unit", "currency", "source"), "calculation input")
+                    _measure(operand)
+                    _source(operand["source"], as_of, required["required_source_fields"])
+        covered.add(slug)
+
+    for gap in _items(payload["missing"], 160, "draft gaps"):
+        _mapping(gap, required["required_gap_fields"], "draft gap")
+        slug = _text(gap.get("slug"), "gap slug", limit=85, pattern=_SLUG)
+        if slug not in allowed or gap.get("reason") not in required["gap_reason_codes"]:
+            raise ValueError("unassigned gap or invalid gap reason")
+        _text(gap.get("metric"), "gap metric", limit=85, pattern=_METRIC)
+        _text(gap.get("detail"), "gap detail")
+        for url in _items(gap.get("attempted_sources"), 16, "attempted sources"):
+            if not _public_link(url):
+                raise ValueError("attempted source must be public HTTPS")
+        covered.add(slug)
+    _items(payload["search_log"], 120, "draft search log")
+    if covered != allowed:
+        raise ValueError("draft must include records or documented gaps for every assigned organization")
+    return payload

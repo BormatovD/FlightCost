@@ -1,0 +1,914 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "purpose": "Расширение базы организаций FlightCost Arena",
+  "handoff": {
+    "route": "fca-agent@arena.service",
+    "output_state": "draft",
+    "note": "Разовый запуск на сервере FlightCost. Черновики в папке даты отсечения под drafts/industry-arena.",
+    "airport_queue": "incompatible"
+  },
+  "source_registry": {
+    "local_research": [
+      "research/demand-2026-11/RESEARCH-REGISTER.ru.md",
+      "research/demand-2026-11/atlas",
+      "outputs/forecast-releases",
+      "data/benchmarks",
+      "data/prices/_lessor_yield.yaml",
+      "research/toir",
+      "outputs/industry-intelligence-2026-11-30/industry.sqlite"
+    ],
+    "prior_airline_intake": "outputs/industry-intelligence-2026-11-30/reports-to-collect.json",
+    "prior_airline_intake_count": 90,
+    "note": "Сверить с актуальным снимком до повторного сбора. В старой очереди пробелы рассчитаны на 2022–2025 и требуют пересчёта по календарю эмитента."
+  },
+  "instructions": [
+    "Проверить принятый ряд и источник в проекте. Сохранить ссылку на локальный файл, показатель, период и периметр. Повторно проверять только пробелы, иное определение и новые публикации.",
+    "Выбрать три последних завершённых финансовых года по календарю эмитента на дату отсечения. Совпадающие периоды и сравнительные колонки могут быть в одном отчёте. Даты периода хранить в ISO, относить к году окончания. Текущий неполный год хранить отдельно.",
+    "Первичный документ эмитента, биржи или официального реестра имеет приоритет. Поиски и агрегаторы годятся для навигации. Показания складывать и масштабировать только после сверки единиц, валюты, дат и периметра. Сохранить исходное опубликованное значение.",
+    "Для каждого значения нужен URL точного публичного документа, отчётная строка/таблица/страница, дата публикации, короткая цитата или название строки, исходные число/единица и нормализованное значение. В вычисленном наблюдении приложить формулу и источники всех исходных строк.",
+    "При смене периметра и restatement сохранить даты, версию и отдельный scope_key. Для равнозначных рядов выбрать последний пересчитанный ряд с отметкой, а не соединять несовместимые наблюдения.",
+    "При отсутствии числа записать missing с причиной. Открытый документ с неполным периметром приложить как пробел scope_mismatch. Не ставить ноль и не подставлять групповые значения. Не переносить оценки и планы в факт."
+  ],
+  "acceptance": {
+    "status_values": [
+      "ready",
+      "complete",
+      "partial",
+      "not_found"
+    ],
+    "gap_reason_codes": [
+      "not_disclosed",
+      "document_unavailable",
+      "scope_mismatch",
+      "period_incomplete",
+      "metric_ambiguous",
+      "conflicting_sources",
+      "not_applicable"
+    ],
+    "required_record_fields": [
+      "slug",
+      "start",
+      "end",
+      "period_kind",
+      "scope",
+      "scope_key",
+      "observations"
+    ],
+    "required_observation_fields": [
+      "metric",
+      "value",
+      "unit",
+      "currency",
+      "definition",
+      "comparability_group",
+      "source"
+    ],
+    "required_source_fields": [
+      "url",
+      "title",
+      "published_at",
+      "locator",
+      "evidence"
+    ],
+    "required_gap_fields": [
+      "slug",
+      "metric",
+      "reason",
+      "attempted_sources",
+      "detail"
+    ],
+    "draft_keys": [
+      "assignment_id",
+      "organizations",
+      "records",
+      "missing",
+      "search_log"
+    ],
+    "review_checks": [
+      "Все назначенные организации получили строку с результатом или причиной. Ключи slug/scope_key/period_kind/start/end/metric уникальны.",
+      "Проверить несколько страниц вручную и каждое граничное число. Маржа сверена повторным делением согласованных числителя и выручки. Планы содержат дату публикации, целевой период и собственную единицу.",
+      "Публиковать факты и менять сервер только после отдельной приёмки. Значения из дублей, неоткрытых документов и несогласованных контуров приёмку не проходят."
+    ]
+  },
+  "profiles": {
+    "airlines": {
+      "metrics": [
+        "revenue",
+        "operating_profit",
+        "operating_margin",
+        "passengers",
+        "load_factor",
+        "capacity_ask",
+        "traffic_rpk",
+        "operating_expenses",
+        "fuel_expense",
+        "rask",
+        "cask",
+        "cask_ex_fuel",
+        "fleet_size"
+      ],
+      "instructions": [
+        "Отделить группу, отдельного оператора и отчётность по РСБУ. Указывать включённые компании и меры для исключения двойного счёта.",
+        "Различать оплаченных, перевезённых, забронировавших и пассажирские сегменты. Сохранить формулу загрузки по RPK/ASK или по креслам.",
+        "Для CASK/RASK и CASK без топлива привести определение, ASK того же периметра и валюту на кресло-километр. При выводе из исходных строк записать арифметику и источники.",
+        "Перевод ASM/RPM в ASK/RPK умножением на 1,609344 допустим с сохранением исходной величины."
+      ]
+    },
+    "manufacturers": {
+      "metrics": [
+        "revenue",
+        "external_revenue",
+        "operating_income",
+        "operating_margin",
+        "adjusted_operating_income",
+        "adjusted_operating_margin",
+        "ebitda",
+        "adjusted_ebitda",
+        "deliveries",
+        "backlog",
+        "delivery_guidance",
+        "production_rate"
+      ],
+      "instructions": [
+        "Финансы брать у гражданского самолётостроительного сегмента по точному названию. Указать включение сервисов, корпоративных и внутригрупповых операций. Групповые значения к сегменту не приписывать.",
+        "Маржу считать с согласованным числителем и выручкой. Скорректированный EBIT и EBITDA держать отдельно. EBITDA рассчитывать из EBIT и D&A только при подтверждённых общем периметре и определениях.",
+        "Поставки записать по дате передачи и семейству, заказ и опцион разделить. В планах указать дату объявления, целевой период, единицы, точный диапазон, условия и предыдущую редакцию при наличии.",
+        "При разной ширине портфеля заказов, валюте или метрике прибыли зафиксировать отдельную comparability_group либо null."
+      ]
+    },
+    "lessors": {
+      "metrics": [
+        "owned_aircraft",
+        "managed_aircraft",
+        "aircraft_on_order",
+        "lease_revenue",
+        "revenue",
+        "net_profit",
+        "average_age_years",
+        "remaining_lease_years",
+        "average_lease_assets"
+      ],
+      "instructions": [
+        "Собственный парк, управление, заказы и обязательства считать отдельно. Разделить самолёты, двигатели и вертолёты. Не вычитать одну величину из общей без совпадающего определения.",
+        "Для возраста и остаточного срока аренды указать метод взвешивания (число бортов, NBV или иной).",
+        "Для сделки M&A указать дату и смену периметра. Беречь отдельные исторические ряды продавца и покупателя и исключить двойной счёт."
+      ]
+    },
+    "mro": {
+      "metrics": [
+        "revenue",
+        "external_revenue",
+        "operating_income",
+        "operating_margin",
+        "adjusted_operating_income",
+        "adjusted_operating_margin",
+        "engine_shop_visits",
+        "base_maintenance_checks",
+        "line_maintenance_events"
+      ],
+      "instructions": [
+        "Установить границы ТОиР. Выделить техобслуживание двигателей, линейное, базовое и компоненты. Сторонние продажи отделить от внутригрупповых и проверить сторонний периметр маржи.",
+        "Показатели более широких сегментов раскрывать как отдельный периметр. Разделить исходную и скорректированную маржу.",
+        "Считать объём работ внутри одного вида. Договор, мощность и фактическую загрузку не приравнивать. Из расходов авиакомпании не выводить цену или выручку поставщика ТОиР."
+      ]
+    }
+  },
+  "batches": [
+    {
+      "id": "airlines-local-registry",
+      "category": "airlines",
+      "priority": "P0",
+      "objective": "Заполнить пробелы в уже принятых контурах. Проверить последние документы, сопоставимость и исторические окна.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "aeroflot-group",
+          "name": "Группа «Аэрофлот»",
+          "intent": "fill_existing",
+          "accepted_local": [
+            "data/benchmarks/SU-2025.yaml",
+            "data/benchmarks/SUG-2025.yaml"
+          ],
+          "scope_note": "SU и SUG относятся к одной группе, но имеют разные границы расходов. Зачесть готовые 2023–2025 включённые в снимок, поручить только оставшиеся показатели и следующий опубликованный полный год.",
+          "source_hints": [
+            {
+              "url": "https://disclosure.skrin.ru/disclosure/7712040126/9",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://e-disclosure.ru/portal/files.aspx?id=1480&type=4",
+              "kind": "primary_lead"
+            }
+          ]
+        },
+        {
+          "slug": "s7-airlines",
+          "name": "S7 Airlines",
+          "intent": "fill_existing",
+          "accepted_local": [
+            "data/benchmarks/S7-2025.yaml"
+          ],
+          "scope_note": "Единица АО «Авиакомпания «Сибирь» и контур показателей SASB S7 Airlines требуют сверки. Границы и разницу МСФО/РСБУ зафиксировать.",
+          "source_hints": [
+            {
+              "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+              "kind": "primary_lead"
+            }
+          ]
+        },
+        {
+          "slug": "air-canada",
+          "name": "Air Canada",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.aircanada.com/media/aircanada-reports-third-quarter-2026-financial-results/",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ],
+          "accepted_local": [
+            "data/benchmarks/AC-2025.yaml"
+          ]
+        },
+        {
+          "slug": "finnair",
+          "name": "Finnair",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://mb.cision.com/Main/3718/4413041/4339918.pdf",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ],
+          "accepted_local": [
+            "data/benchmarks/AY-2025.yaml"
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-local-registry.json",
+      "reports_latest_only": {
+        "known_carrier_codes": [
+          "SU",
+          "SUG",
+          "S7",
+          "AC",
+          "AY"
+        ],
+        "coverage": "Только обновление последнего полного года для штатного бенчмарка расходов авиакомпаний. Исторический ряд и полный состав карточки собираются отдельным заданием."
+      }
+    },
+    {
+      "id": "airlines-asia-calendar",
+      "category": "airlines",
+      "priority": "P1",
+      "objective": "Добрать календарную историю крупнейших перевозчиков Китая и Гонконга с актуальным interim при необходимости.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "air-china",
+          "name": "Air China",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901657.pdf",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ]
+        },
+        {
+          "slug": "china-eastern-airlines",
+          "name": "China Eastern Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103001602.pdf",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ]
+        },
+        {
+          "slug": "china-southern-airlines",
+          "name": "China Southern Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002247.pdf",
+              "kind": "document",
+              "hint": "China Southern, отчёт за III квартал и 9 месяцев 2026 года."
+            }
+          ]
+        },
+        {
+          "slug": "cathay-pacific",
+          "name": "Cathay Pacific",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://news.cathaypacific.com/the-cathay-group-announces-its-2026-interim-results",
+              "kind": "document",
+              "hint": "H1 2026 · 30 Jun 2026"
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-asia-calendar.json"
+    },
+    {
+      "id": "airlines-asia-other",
+      "category": "airlines",
+      "priority": "P1",
+      "objective": "Добрать сопоставимые финансовые годы в Азии. Начать с трёх последних закрытых в каждой компании.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "japan-airlines",
+          "name": "Japan Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.jal.com/sites/en/investor/library/results_briefing/pdf_sites/fy2026q2_1102en.pdf",
+              "kind": "document",
+              "hint": "H1 FY2026 · 30 Sep 2026"
+            }
+          ]
+        },
+        {
+          "slug": "ana-holdings",
+          "name": "ANA Holdings",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.anahd.co.jp/group/en/pr/pdf/20261029-1-1.pdf",
+              "kind": "document",
+              "hint": "H1 FY2026 · 30 Sep 2026"
+            }
+          ]
+        },
+        {
+          "slug": "air-india",
+          "name": "Air India",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.airindia.com/in/en/corporate-information.html",
+              "kind": "discovery",
+              "hint": "Искать отдельную отчётность Air India Limited. Показатели Air India Group могут включать Air India Express."
+            }
+          ],
+          "scope_note": "Air India Limited отдельно от Air India Express и группы; Vistara и смена периметра требуют датировки."
+        },
+        {
+          "slug": "starlux-airlines",
+          "name": "Starlux Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&off=1&step=2&TYPEK=sii&co_id=2646&seq_no=1&spoke_time=173548&spoke_date=20261110",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-asia-other.json"
+    },
+    {
+      "id": "airlines-middle-east",
+      "category": "airlines",
+      "priority": "P1",
+      "objective": "Добавить сопоставимую историю для Ближнего Востока. Отметить смену состава и точную валюту.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "turkish-airlines",
+          "name": "Turkish Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://investor.turkishairlines.com/en/financial-and-operational/presentations",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ],
+          "scope_note": "Проверить единицы и валюту опубликованных сравнительных колонок. Не смешивать показатели Turkish Technic с отдельной авиакомпанией."
+        },
+        {
+          "slug": "qatar-airways",
+          "name": "Qatar Airways",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://d21buns5ku92am.cloudfront.net/69647/documents/62698-1779203702-Qatar%20Airways%20Group%20Q.C.S.C%20-%20English%20-%20Consolidated%20-%20March%202026-9c5f47.pdf",
+              "kind": "document",
+              "hint": "FY2025/26 · 31 Mar 2026"
+            }
+          ]
+        },
+        {
+          "slug": "air-arabia",
+          "name": "Air Arabia",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.airarabia.com/-/media/project/air-arabia/air-arabia/investor-relations/2026/results-presentation-3q-9m-2026-ppt.pdf",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ]
+        },
+        {
+          "slug": "flynas",
+          "name": "flynas",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.saudiexchange.sa/Resources/fsPdf/35633_7606_2026-11-03_21-46-02_en.pdf",
+              "kind": "document",
+              "hint": "Q3 2026 · 30 Sep 2026"
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-middle-east.json"
+    },
+    {
+      "id": "airlines-africa",
+      "category": "airlines",
+      "priority": "P2",
+      "objective": "Заполнить пробелы перевозок и финансовых лет Африки и первой сопоставимой группы. Сохранить календарь каждого перевозчика.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "ethiopian-airlines",
+          "name": "Ethiopian Airlines",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://corporate.ethiopianairlines.com/media/Performance-Report",
+              "kind": "discovery",
+              "hint": "В официальном архиве есть предыдущие годы. Искать годовой отчёт группы за финансовый год до июня 2026."
+            }
+          ],
+          "revenue_years_in_snapshot": [
+            "2024",
+            "2025"
+          ],
+          "coverage_note": "Годы выручки из старого снимка для поиска пробелов. Показатели других лет и свежая версия могут уже быть приняты."
+        },
+        {
+          "slug": "kenya-airways",
+          "name": "Kenya Airways",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://corporate.kenya-airways.com/en/news-press-release/2026/august/kenya-airways-revenue-rises/",
+              "kind": "document",
+              "hint": "H1 2026 · 30 Jun 2026"
+            }
+          ]
+        },
+        {
+          "slug": "royal-air-maroc",
+          "name": "Royal Air Maroc",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://corpo.royalairmaroc.com/fr/chiffres-cl%C3%A9s",
+              "kind": "discovery",
+              "hint": "Официальные ключевые показатели. Проверить, к какому году они относятся, и найти годовой отчёт."
+            }
+          ]
+        },
+        {
+          "slug": "south-african-airways",
+          "name": "South African Airways",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.flysaa.com/documents/d/south-african-airways/annual-report-sustaining-profitability",
+              "kind": "document",
+              "hint": "Проверить период на титульной странице и наличие отчёта FY2024/25."
+            }
+          ],
+          "revenue_years_in_snapshot": [
+            "2025"
+          ],
+          "coverage_note": "Годы выручки из старого снимка для поиска пробелов. Показатели других лет и свежая версия могут уже быть приняты."
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-africa.json"
+    },
+    {
+      "id": "airlines-europe-standalone",
+      "category": "airlines",
+      "priority": "P2",
+      "objective": "Собрать открытые сведения о перевозчиках с низким текущим покрытием. Для закрытых цифр оставить документированный пробел.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "condor",
+          "name": "Condor",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://condor-newsroom.condor.com/en/de/news-article/condor-reorganizes-its-shareholder-structure/",
+              "kind": "discovery",
+              "hint": "Сообщение компании. Проверить отдельный финансовый отчёт Condor за финансовый год до 30 сентября."
+            }
+          ]
+        },
+        {
+          "slug": "sunexpress",
+          "name": "SunExpress",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.sunexpress.com/en-gb/company/media-center/press-releases/sunexpress-reports-7-passenger-growth-in-2025",
+              "kind": "document",
+              "hint": "FY2025 · 31 Dec 2025"
+            }
+          ]
+        },
+        {
+          "slug": "smartwings",
+          "name": "Smartwings",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.smartwings.com/en/home/investor-relations/",
+              "kind": "discovery",
+              "hint": "Искать годовую отчётность Smartwings a.s.; показатели группы хранить в её периметре."
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/airlines-europe-standalone.json"
+    },
+    {
+      "id": "manufacturers-commercial-finance",
+      "category": "manufacturers",
+      "priority": "P0",
+      "objective": "Заполнить незакрытые показатели и последние публикации по гражданским сегментам трёх производителей после сверки с текущим снимком.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "airbus",
+          "name": "Airbus",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Airbus Commercial Aircraft. Различать EBIT, EBIT Adjusted, внешнюю и общую сегментную выручку."
+        },
+        {
+          "slug": "boeing",
+          "name": "Boeing",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Boeing Commercial Airplanes. Отдельно оговорить внутригрупповые поставки и военные производные."
+        },
+        {
+          "slug": "embraer",
+          "name": "Embraer",
+          "intent": "fill_existing",
+          "source_hints": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Embraer Commercial Aviation. Сверить долларовую сегментную таблицу, не подставлять Executive Aviation или всю Embraer."
+        }
+      ],
+      "output": "drafts/industry-arena/manufacturers-commercial-finance.json"
+    },
+    {
+      "id": "manufacturers-new",
+      "category": "manufacturers",
+      "priority": "P1",
+      "objective": "Получить отдельные карточки производителей региональных самолётов и гражданских программ. Добавлять финансовые поля только при отдельном раскрытии.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "atr",
+          "name": "ATR",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Сверить новые самолёты vs все передачи, твёрдые заказы vs обязательства, USD-выручку и объявленный темп."
+        },
+        {
+          "slug": "de-havilland-canada",
+          "name": "De Havilland Aircraft of Canada",
+          "intent": "add_organization",
+          "scope_note": "Отделить действующие гражданские программы, восстановленные подержанные борта и объявленные планы.",
+          "source_hints": [
+            {
+              "url": "https://dehavilland.com/media/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://dehavilland.com/aircraft-sales/de-havilland-canada-delivers-first-twin-otter-classic-300-g-to-ethiopian-airlines/",
+              "kind": "primary_lead"
+            }
+          ]
+        },
+        {
+          "slug": "comac",
+          "name": "COMAC",
+          "intent": "add_organization",
+          "scope_note": "Верифицировать C909 и C919 по производителю и принимающему оператору. Пресс-релиз сертификации не является поставкой.",
+          "source_hints": [
+            {
+              "url": "https://english.comac.cc/news/latest/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+              "kind": "primary_lead"
+            }
+          ]
+        },
+        {
+          "slug": "yakovlev-commercial",
+          "name": "Яковлев / гражданские программы",
+          "intent": "add_organization",
+          "scope_note": "Только гражданские программы. Выручка и маржа допустимы только при раздельном раскрытии собственного коммерческого сегмента.",
+          "source_hints": [
+            {
+              "url": "https://yakovlev.ru/press-centre/releases/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://yakovlev.ru/press-centre/releases/aviakompaniya-avrora-i-yakovlev-podpisali-soglashenie-na-postavku-otechestvennykh-samoletov/",
+              "kind": "primary_lead"
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/manufacturers-new.json"
+    },
+    {
+      "id": "lessors-fleet-leading",
+      "category": "lessors",
+      "priority": "P1",
+      "objective": "Собрать первые полные карточки трёх крупных лизингодателей. Разделить парк на одинаковые категории и обозначить M&A.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "avolon",
+          "name": "Avolon",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.avolon.aero/news/avolon-2025-fy-results",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Выделить дату включения Castlelake Aviation и различия между total revenue, lease revenue и чистой прибылью."
+        },
+        {
+          "slug": "smbc-aviation-capital",
+          "name": "SMBC Aviation Capital",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.smbc.aero/news/2026/smbc-aviation-capital-reports-continued-strong-performance-financial-year-ended-31-march",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Отделить FY до 31 марта и закрытую после периода сделку с Air Lease. Не суммировать два периметра."
+        },
+        {
+          "slug": "air-lease",
+          "name": "Air Lease Corporation",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1487712/000162828026007707/al-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Сохранить самостоятельный исторический контур для отчётности до включения в покупателя."
+        }
+      ],
+      "output": "drafts/industry-arena/lessors-fleet-leading.json"
+    },
+    {
+      "id": "lessors-diversify",
+      "category": "lessors",
+      "priority": "P2",
+      "objective": "Расширить выбор лизингодателей открытыми отчётами и добавить поля парка.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "cdb-aviation",
+          "name": "CDB Aviation",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.cdbaviation.aero/our-fleet/",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "По компании и CDB Leasing проверить отдельное раскрытие. Объединённый показатель самолётов и двигателей хранить только с явным определением."
+        },
+        {
+          "slug": "avation",
+          "name": "Avation",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.avation.net/results.html",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.avation.net/files/AVAP_AR2025.pdf",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Отдельно operating lease/finance lease, покупки и purchase rights."
+        },
+        {
+          "slug": "aercap",
+          "name": "AerCap",
+          "intent": "fill_existing",
+          "accepted_local": [
+            "data/prices/_lessor_yield.yaml"
+          ],
+          "scope_note": "Проверить наличие разбивки по самолётам для арендной выручки и активов. Общие цифры для самолётов, двигателей и вертолётов не использовать для авиационного pure-play-yield.",
+          "source_hints": [
+            {
+              "url": "https://www.aercap.com/investors/overview",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001628280-26-007513/aer-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ]
+        },
+        {
+          "slug": "boc-aviation",
+          "name": "BOC Aviation",
+          "intent": "fill_existing",
+          "scope_note": "Закрыть пропуски в средних сроках аренды и возрасте, указав веса.",
+          "source_hints": [
+            {
+              "url": "https://www.bocaviation.com/en/Investors/Announcements-and-Circulars",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.bocaviation.com/en/Investors/-/media/9C6259F40CBA46B087B257B8EC1135D6.ashx",
+              "kind": "primary_lead"
+            }
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/lessors-diversify.json"
+    },
+    {
+      "id": "mro-focused",
+      "category": "mro",
+      "priority": "P1",
+      "objective": "Собрать открытые финансовые ряды и объёмы работ независимых и выделенных групп ТОиР.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "sia-engineering",
+          "name": "SIA Engineering Company",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024_2.pdf",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Текущая выручка группы и вклад ассоциированных компаний из отчёта. Нельзя смешивать выручку JV с прибылью группы."
+        },
+        {
+          "slug": "haeco",
+          "name": "HAECO",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.haeco.com/en/media-centre/published-documents/financial-reports",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Отчётность группы HAECO из Swire Pacific. Вынести отдельной метрикой раскрытую работу по типу."
+        },
+        {
+          "slug": "turkish-technic",
+          "name": "Turkish Technic",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://investor.turkishairlines.com/documents/thyao-4q25-earnings-call-transcript.pdf",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Отдельно раскрытый Turkish Technic и сторонние продажи, если доступны."
+        }
+      ],
+      "output": "drafts/industry-arena/mro-focused.json"
+    },
+    {
+      "id": "mro-mixed-segments",
+      "category": "mro",
+      "priority": "P2",
+      "objective": "Проверить широкие сегменты на доступность отдельных сопоставимых показателей ТОиР.",
+      "status": "ready",
+      "organizations": [
+        {
+          "slug": "st-engineering-commercial-aerospace",
+          "name": "ST Engineering Commercial Aerospace",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.stengg.com/getmedia/636a7ee6-a8b8-4200-870f-09c626cfbec2/ST-Engineering-FY2025-Results-Financial-Statements.pdf",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Отделить Engine MRO от Nacelles и производства. Широкий сегмент раскрыть отдельно."
+        },
+        {
+          "slug": "aar-repair-engineering",
+          "name": "AAR Repair, Engineering and Software",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926085459/air-20260531x10k.htm",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Проверить пересчёт сегмента и приобретения. Коммерческие продажи не использовать знаменателем сегментной маржи без соответствующей прибыли."
+        },
+        {
+          "slug": "standardaero-engine-services",
+          "name": "StandardAero Engine Services",
+          "intent": "add_organization",
+          "source_hints": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2025410/000119312526072618/saro-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ],
+          "scope_note": "Выделить гражданский рынок там, где он раскрыт. У сегмента Engine Services и компании разные границы."
+        }
+      ],
+      "output": "drafts/industry-arena/mro-mixed-segments.json"
+    }
+  ],
+  "pilots": [
+    {
+      "assignment_id": "manufacturers-new",
+      "file": "collection-drafts/atr.json",
+      "status": "partial"
+    },
+    {
+      "assignment_id": "lessors-fleet-leading",
+      "file": "collection-drafts/avolon.json",
+      "status": "partial"
+    },
+    {
+      "assignment_id": "mro-focused",
+      "file": "collection-drafts/sia-engineering.json",
+      "status": "partial"
+    }
+  ],
+  "accepted_organizations": [
+    "atr",
+    "avolon",
+    "sia-engineering"
+  ]
+}
