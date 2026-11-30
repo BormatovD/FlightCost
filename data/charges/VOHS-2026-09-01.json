@@ -1,0 +1,411 @@
+{
+  "icao": "VOHS",
+  "valid_from": "2026-09-01",
+  "source": "AERA Order No. 15/2026-27, Annexure I A–B, pp. 540–541",
+  "source_url": "https://aera.gov.in/uploads/airports/17875898143972.pdf",
+  "review_conditions": [
+    "Посадка только для обычного платного движения и известной тарифной ветви domestic/intl. revenue_landing относится к фактической применимости, включая освобождения и классификацию.",
+    "Ставка только для явно заданной контактной позиции, применимой обычной платной схемы и времени на позиции без руления. Удалённая позиция остаётся оценкой.",
+    "UDF на прилёт и вылет сохранён отдельно. Налоги и специальные режимы не включены."
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 435,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-04-01",
+      "variant": "2026-09-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 630,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-04-01",
+      "variant": "2026-09-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 34,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-04-01",
+      "variant": "2026-09-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 530,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2027-04-01",
+      "valid_to": "2028-04-01",
+      "variant": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 735,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2027-04-01",
+      "valid_to": "2028-04-01",
+      "variant": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 36,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2027-04-01",
+      "valid_to": "2028-04-01",
+      "variant": "2027-04-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 640,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2028-04-01",
+      "valid_to": "2029-04-01",
+      "variant": "2028-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 845,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2028-04-01",
+      "valid_to": "2029-04-01",
+      "variant": "2028-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 38,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2028-04-01",
+      "valid_to": "2029-04-01",
+      "variant": "2028-04-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 745,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2029-04-01",
+      "valid_to": "2029-11-01",
+      "variant": "2029-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 905,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2029-04-01",
+      "valid_to": "2029-11-01",
+      "variant": "2029-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 40,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2029-04-01",
+      "valid_to": "2029-11-01",
+      "variant": "2029-04-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 230,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2029-11-01",
+      "valid_to": "2030-04-01",
+      "variant": "2029-11-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 245,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2029-11-01",
+      "valid_to": "2030-04-01",
+      "variant": "2029-11-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 40,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2029-11-01",
+      "valid_to": "2030-04-01",
+      "variant": "2029-11-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 275,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2030-04-01",
+      "valid_to": "2031-04-01",
+      "variant": "2030-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 315,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure I, A, стр. 540, стандартная разовая посадка, ближайшая тонна паспортной MTOW. Исключения и особые внутренние сегменты в примечаниях 4–8.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2030-04-01",
+      "valid_to": "2031-04-01",
+      "variant": "2030-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 42,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "valid_from": "2030-04-01",
+      "valid_to": "2031-04-01",
+      "variant": "2030-04-01",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Annexure I B, p. 541. Contact Stand. Ближайшая MTOW, каждый начатый час сверх 2 ч фактической стоянки на позиции."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Для режима, где применимость или опубликованная ставка платной посадки не установлена, сохраняется региональный компонент посадки.",
+      "estimate": true,
+      "valid_from": "2026-09-01",
+      "valid_to": "2031-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Для стоянки вне проверенной ветви или при неизвестных часах и типе позиции сохраняется только плановая оценка.",
+      "estimate": true,
+      "valid_from": "2026-09-01",
+      "valid_to": "2031-04-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Отдельная ставка расходов перевозчика на обслуживание пассажиров не установлена. Регулируемый UDF хранится отдельно как билетный платёж.",
+      "estimate": true,
+      "valid_from": "2026-09-01",
+      "valid_to": "2031-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Отдельная применимая операторская ставка безопасности не установлена. Билетные сборы в эту смету не добавляются.",
+      "estimate": true,
+      "valid_from": "2026-09-01",
+      "valid_to": "2031-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Отдельная применимая ставка обслуживания пассажиров с ограниченной подвижностью не установлена.",
+      "estimate": true,
+      "valid_from": "2026-09-01",
+      "valid_to": "2031-04-01"
+    }
+  ],
+  "partial": true
+}

@@ -1,0 +1,131 @@
+{
+  "icao": "EPWA",
+  "valid_from": "2025-12-01",
+  "source": "Polskie Porty Lotnicze S.A., Taryfa opłat lotniskowych Lotniska Chopina, od 01.12.2025",
+  "source_url": "https://www.lotnisko-chopina.pl/uploads/user_files/OH/HSL/EPWA-Taryfa-oplat-lotniskowych.pdf",
+  "publisher": "Polskie Porty Lotnicze S.A.",
+  "checked_at": "2026-11-30",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Частичный прейскурант PPL с 01.12.2025. Только опубликованные стандартные посадки коммерческих самолётов, до скидок и НДС. Для расчёта явно укажите carrier_type=passenger, revenue_landing=true, return_technical=false и Terminal A. Служебные оценки других статей сохраняются.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 1250,
+      "base": "per_movement",
+      "events": "landing",
+      "currency": "PLN",
+      "source_note": "§2.1.2–2.1.3 с. 3–4. Самолёты, только за посадку. Для MTOW свыше 100 т — стоимость первых 100 т по 50 PLN/т.",
+      "when": {
+        "mtow_t": [
+          0,
+          25
+        ],
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "terminal": "A"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5000,
+      "base": "per_movement",
+      "events": "landing",
+      "currency": "PLN",
+      "source_note": "§2.1.2–2.1.3 с. 3–4. Самолёты, только за посадку. Для MTOW свыше 100 т — стоимость первых 100 т по 50 PLN/т.",
+      "when": {
+        "mtow_t": [
+          100,
+          650
+        ],
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "terminal": "A"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 50,
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "PLN",
+      "source_note": "§2.1.3 с. 4. Каждая начатая тонна MTOW от 25 до 100 т включительно.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "when": {
+        "mtow_t": [
+          25,
+          100
+        ],
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "terminal": "A"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.5,
+      "base": "per_tonne_above",
+      "events": "landing",
+      "currency": "PLN",
+      "source_note": "§2.1.3 с. 4. Ставка за каждую начатую тонну сверх первых 100 т MTOW.",
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "mtow_t": [
+          100,
+          650
+        ],
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "terminal": "A"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Условия стандартной платной посадки или MTOW не подтверждены. Сохраняется прежняя оценка этой статьи."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "§2.4 предусматривает льготы по длительности, исключение первой ночи и особый порядок учёта перерыва. Нужен фактически зачётный срок."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "§2.3 объединяет PSC и стандартный security в одной сумме. Нужны терминал, учтённое оператором число и правило подавления оценки включённой статьи."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "§2.3.1 включает стандартную безопасность в PSC. До переноса полного комбинированного правила оставить прежний резерв."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "§1.16 выносит в отдельный прейскурант PPL. Неподтверждённая сумма остаётся оценкой."
+    },
+    {
+      "code": "noise",
+      "reason": "§2.2.2–2.2.3 разделяет движения, класс и время. Не задан числовой тариф в этой вставке."
+    }
+  ],
+  "scales": {
+    "pax_type": 1,
+    "noise_cat": 8,
+    "terminal": 1
+  },
+  "doubts": [
+    "Ставки для вертолётов, технологические и исключённые операции здесь не представлены. Плательщик стандартной посадки — выполняющий её пользователь по §2.1.2.",
+    "§3 даёт индивидуальные и условные скидки, применяется номинальный стандартный тариф до скидок.",
+    "81 PLN из §2.3.3 относится к Terminal A и уже включает досмотр. Из него не выведена отдельная ставка security."
+  ],
+  "partial": true
+}

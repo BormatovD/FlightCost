@@ -1,0 +1,118 @@
+{
+  "icao": "NZAA",
+  "valid_from": "2026-07-01",
+  "source": "Auckland International Airport Ltd, PSE4 Discounted Standard Aeronautical Charges FY27, July 2025 edition",
+  "source_url": "https://corporate.aucklandairport.co.nz/content/dam/aia/files/corporate/aeronautical-operations/pse4-schedule-of-charges-with-discounts-aug-2025.pdf",
+  "review_scope": "PSE4, с. 2–4, действующая дисконтированная FY27, стандартные цены при отсутствии иного письменного соглашения. Включены посадка и подтверждённый бесплатный период на земле. Последняя колонка действует до выпуска следующей таблицы.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 96.84,
+      "base": "per_movement",
+      "events": "landing",
+      "currency": "NZD",
+      "source_note": "С. 2, FY27 discounted. MCTOW строго менее 6 т: фиксированная ставка за посадку.",
+      "when": {
+        "return_technical": false,
+        "mtow_t": [
+          0,
+          5.999999999999999
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "landing",
+      "rate": 16.31,
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "NZD",
+      "source_note": "С. 2, FY27 discounted, прим. 1 на с. 4. MCTOW 6–40 т, применяется ко всему весу за посадку.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "when": {
+        "return_technical": false,
+        "mtow_t": [
+          5.999999999999999,
+          40
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "landing",
+      "rate": 26.53,
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "NZD",
+      "source_note": "С. 2, FY27 discounted, прим. 1 на с. 4. MCTOW свыше 40 т, применяется ко всему весу за посадку.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "when": {
+        "return_technical": false,
+        "mtow_t": [
+          40,
+          650
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 0,
+      "currency": "NZD",
+      "events": "turnaround",
+      "when": {
+        "fee_status": "non_signatory",
+        "return_technical": false,
+        "revenue_landing": true,
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          6
+        ]
+      },
+      "valid_from": "2026-07-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-07-01"
+    }
+  ],
+  "partial": true
+}

@@ -1,0 +1,85 @@
+{
+  "icao": "KDEN",
+  "valid_from": "2026-08-01",
+  "source": "DEN Rules and Regulations, Part 120 – Rates and Charges, August 2026",
+  "source_url": "https://www.flydenver.com/app/uploads/2023/09/120_rates_and_charges.pdf",
+  "publisher": "City and County of Denver, Denver International Airport",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 4.74,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "Part 120, печатная стр. 2, §120.01-2(a). Разрешённые авиаперевозчики, за каждую посадку. Паспортная максимальная допустимая посадочная масса по FAA Aircraft Specifications без местных поправок. Округление не указано. Исключения: вынужденный возврат, указанные государственные рейсы, одобренные испытательные рейсы без выручки и индивидуальные освобождения.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "signatory",
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 5.68,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "Part 120, печатная стр. 2, §120.01-2(a). Разрешённые авиаперевозчики, за каждую посадку. Паспортная максимальная допустимая посадочная масса по FAA Aircraft Specifications без местных поправок. Округление не указано. Исключения: вынужденный возврат, указанные государственные рейсы, одобренные испытательные рейсы без выручки и индивидуальные освобождения.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "non_signatory",
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-08-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-08-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-08-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-08-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-08-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}
