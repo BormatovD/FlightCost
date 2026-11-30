@@ -1,0 +1,73 @@
+{
+  "icao": "KJFK",
+  "valid_from": "2026-07-01",
+  "source": "JFK Schedule of Charges for Air Terminals, revised July 1, 2026",
+  "source_url": "https://www.panynj.gov/content/dam/airports/pdfs/2026/Schedule%20of%20Charges-JFK2026.pdf",
+  "map_node": "src_airport_tariff",
+  "publisher": "The Port Authority of New York and New Jersey, Aviation Department",
+  "checked_at": "2026-11-29",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 9.17,
+      "events": "takeoff",
+      "currency": "USD",
+      "source_note": "PDF стр. 5, I §§1–3; отдельное Public Notice от 01.07.2026 подтверждает Non-Signatory Airlines и Itinerant Aircraft Movements. Обычный вылет авиакомпании по максимальной допустимой взлётной массе без указанного округления. В этой строке масса свыше 2.5 т: произведение тогда превышает любой минимум 20/25/50 USD в §I. Исключение последующего вылета после вынужденного возврата при сохранении пункта и нагрузки; 100 USD в пиковые часы не распространяются на авиакомпании. Для типовой коммерческой операции подтвердить отсутствие исключения.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "non_signatory",
+        "return_technical": false,
+        "mtow_t": [
+          2.5,
+          1000
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "mass_basis": "mtow",
+      "rate_unit": "1000lb"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "valid_from": "2026-07-01",
+      "estimate": true,
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "parking",
+      "valid_from": "2026-07-01",
+      "estimate": true,
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "passenger",
+      "valid_from": "2026-07-01",
+      "estimate": true,
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "security",
+      "valid_from": "2026-07-01",
+      "estimate": true,
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "prm",
+      "valid_from": "2026-07-01",
+      "estimate": true,
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    }
+  ],
+  "doubts": [
+    "Подтверждённый платный вылет обычного перевозчика non-signatory. На туристическом или грузовом рейсе нет дневной надбавки §I.1(b) по §I.1(c).",
+    "Статья в расчёте относится к операционному компоненту landing, но согласно §I.1(a) применяется только один раз на взлёте.",
+    "Масса свыше 2,5 т, за пределом задачи остаются специальные минимумы, стоянка, AirTrain и договоры signatory."
+  ],
+  "partial": true
+}

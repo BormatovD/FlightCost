@@ -1,0 +1,97 @@
+{
+  "icao": "KORD",
+  "valid_from": "2026-07-01",
+  "source": "Chicago O’Hare International Airport, Summary of Rates and Charges, 2026 Annualized Rates as of July 1, 2026",
+  "source_url": "https://www.flychicago.com/SiteCollectionDocuments/Business/AccessiblePDFs/FactsandFigures/Financial/2026%20ORD%20Rates%20and%20Charges%20Summary%207%201%202026.pdf",
+  "publisher": "City of Chicago, Chicago Department of Aviation",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 12.054,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "Стр. 1, Landing Fee Rate; City of Chicago Airline Use and Lease Agreement, Art. 1, §§6.2.2 и 8.2.3–8.2.5. Паспортная MLW из руководства ВС, одна посадка. Минимум выведен из §8.2.4: 12.5 × 12.054 USD без предположения о денежном округлении. Типовая ставка Signatory и квалифицированных Affiliates, исключения вынужденного возврата и операций §8.2.5.",
+      "when": {
+        "fee_status": "signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "minimum": 150.675,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 12.054,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "Стр. 1, единая Landing Fee Rate; City of Chicago Airline Use and Lease Agreement, Exhibit H, Art. 8 и §9.1.2 отсылают к Art. 8 Signatory Agreement. §§8.2.3–8.2.5: паспортная MLW, одна посадка, минимум по 12.5 × 12.054 USD, исключения вынужденного возврата и других операций. Только коммерческие авиакомпании по типовому Non-Signatory Airline Operating Agreement.",
+      "when": {
+        "fee_status": "non_signatory",
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "minimum": 150.675,
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "doubts": [
+    "Граница срока в пакете ограничивает применение подтверждённым отчётным периодом. Продление требует проверки следующей опубликованной редакции."
+  ],
+  "partial": true
+}

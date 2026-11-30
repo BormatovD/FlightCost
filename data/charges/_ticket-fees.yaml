@@ -107,3 +107,68 @@ KJFK:
   collector: issuing_air_carrier_or_agent
   beneficiary: Port Authority of New York and New Jersey
   forecast_destination_country: US
+KDAL:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2010-02-01
+  collection_expiry: 2031-01-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=17
+  collection_source: https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol3/pdf/CFR-2025-title14-vol3-sec158-49.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City of Dallas Department of Aviation
+  forecast_destination_country: US
+KDEN:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2001-04-01
+  collection_expiry: 2049-07-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=3
+  collection_source: https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol3/pdf/CFR-2025-title14-vol3-sec158-49.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City and County of Denver Department of Aviation
+  forecast_destination_country: US
+KDFW:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2002-07-01
+  collection_expiry: 2038-10-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=17
+  collection_source: https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol3/pdf/CFR-2025-title14-vol3-sec158-49.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: Dallas Fort Worth International Airport Board
+  forecast_destination_country: US
+KORD:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2001-04-01
+  collection_expiry: 2039-02-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=7
+  collection_source: https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol3/pdf/CFR-2025-title14-vol3-sec158-49.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City of Chicago Department of Aviation
+  forecast_destination_country: US
+KPHX:
+  code: pfc
+  name: Passenger Facility Charge
+  rate: 4.50
+  currency: USD
+  valid_from: 2002-07-01
+  collection_expiry: 2036-05-01
+  source: https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261031.pdf#page=1
+  collection_source: https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol3/pdf/CFR-2025-title14-vol3-sec158-49.pdf
+  payer: passenger
+  collector: issuing_air_carrier_or_agent
+  beneficiary: City of Phoenix Aviation Department
+  forecast_destination_country: US

@@ -1,0 +1,92 @@
+{
+  "icao": "KDFW",
+  "valid_from": "2026-10-01",
+  "source": "DFW Airport FY 2027 Schedule of Charges, effective October 1, 2026",
+  "source_url": "https://assets.ctfassets.net/m2p70vmwc019/v0FuDSpJgsLrgeGgWe5Mb/cf72eaff5666214e896faf4f85c0ddbe/FY_2027_Schedule_of_Charges.pdf",
+  "publisher": "Dallas Fort Worth International Airport Board, Finance Department",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 4.4,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "FY2027 Schedule of Charges, стр. 12 (Definitions), 14 (Aircraft Operations, A–B). DFW Use and Lease Agreement, §5.3(b)–(d). За посадку, по 1000 lb паспортной максимальной одобренной MLW; при нескольких сертифицированных MLW берётся наибольшая. Нет указания об округлении в тарифном листе. Исключения для указанных государственных ВС и отдельных поставщиков безвозмездных услуг. Ставки с 01.10.2026 по 30.09.2027 включительно.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "signatory",
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "valid_to": "2027-10-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 5.5,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "FY2027 Schedule of Charges, стр. 12 (Definitions), 14 (Aircraft Operations, A–B). DFW Use and Lease Agreement, §5.3(b)–(d). За посадку, по 1000 lb паспортной максимальной одобренной MLW; при нескольких сертифицированных MLW берётся наибольшая. Нет указания об округлении в тарифном листе. Исключения для указанных государственных ВС и отдельных поставщиков безвозмездных услуг. Ставки с 01.10.2026 по 30.09.2027 включительно.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "valid_to": "2027-10-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-10-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-10-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-10-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-10-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-10-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}

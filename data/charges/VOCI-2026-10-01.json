@@ -1,0 +1,198 @@
+{
+  "icao": "VOCI",
+  "valid_from": "2026-10-01",
+  "checked_at": "2026-11-29",
+  "source": "AERA Amendment to Order 08/2021-22, 28.11.2025, §4 and Annexure I. AERA Order 19/2026-27 §3 Table II.",
+  "publisher": "Airports Economic Regulatory Authority of India",
+  "source_url": "https://aera.adgstaging.in/uploads/airports/17643508012994.pdf",
+  "supporting_sources": [
+    {
+      "source_url": "https://aera.gov.in/uploads/airports/17900810069466.pdf",
+      "where": "§3 Table II pp. 2–3",
+      "note": "С 01.10.2026 по 31.03.2027 либо до более раннего окончательного решения."
+    },
+    {
+      "source_url": "https://aera.gov.in/uploads/topics/17918193556370.pdf",
+      "where": "Consultation Paper 07/2026-27, pp. 26–27, §1.5.1(iv)–(v)",
+      "note": "Подтверждает сохранение уровня апреля–декабря 2025 и весеннее продление до 30.09.2026."
+    },
+    {
+      "source_url": "https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2025/AIC_20_2025.pdf",
+      "where": "DGCA AIC 20/2025 от 18.12.2025, p. 1 и приложенный ордер §4.1–4.2, Annexure I",
+      "note": "DGCA ввёл продолжение уровня апреля–декабря 2025 на январь–март 2026. Последующие два ордера продлили эту редакцию по 31.03.2027 либо до более ранней замены."
+    }
+  ],
+  "doubts": [
+    "Действовавшая колонка Annexure I: подписанный AIC 20/2025, далее AERA 26/2025-26 и 19/2026-27 сохраняют её по 31.03.2027 или до вступления более раннего решения.",
+    "Ставки только при подтверждённой обычной платной посадке. В опубликованной колонке MTOW берётся в метрических тоннах, отдельное округление не добавлено.",
+    "Дневная и ночная стоянка, работа и число мостов, а также UDF и валюта билета в этот денежный слой не включены."
+  ],
+  "unpriced": [
+    {
+      "code": "boarding_bridge",
+      "reason": "Annexure I, p. 7. До 90 мин domestic INR2965, затем INR1185/30 мин; intl один мост USD70 и USD23/30 мин, два моста USD105 и USD35/30 мин. Требуется фактическое время и число мостов.",
+      "source_url": "https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2025/AIC_20_2025.pdf",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "reason": "Для режима, где применимость или опубликованная ставка платной посадки не установлена, сохраняется региональный компонент посадки.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Для стоянки вне проверенной ветви или при неизвестных часах и типе позиции сохраняется только плановая оценка.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Отдельная ставка расходов перевозчика на обслуживание пассажиров не установлена. Регулируемый UDF хранится отдельно как билетный платёж.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Отдельная применимая операторская ставка безопасности не установлена. Билетные сборы в эту смету не добавляются.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Отдельная применимая ставка обслуживания пассажиров с ограниченной подвижностью не установлена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 480,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 48000,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 640,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "threshold": 100,
+      "variant": "excess",
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 705,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          0,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 70500,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          100,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 950,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          100,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "threshold": 100,
+      "variant": "excess",
+      "source_note": "§4.1 и Annexure I стр. 6, Landing Charges, Applicable rates from 1st April 2025 to 31st December 2025.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "partial": true
+}

@@ -1,0 +1,67 @@
+{
+  "icao": "SBGL",
+  "valid_from": "2026-06-13",
+  "source": "RIOgaleão, Tarifas vigentes a partir de 13.06.2026, Portaria ANAC 19.264/2026",
+  "source_url": "https://www.riogaleao.com/corporativo/programas-de-incentivos-tarifas-aeroportuarias/",
+  "publisher": "RIOgaleão",
+  "checked_at": "2026-11-29",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 29.9838,
+      "currency": "BRL",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "ac_group": 1,
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "source_note": "RIOgaleão, Tarifas vigentes, Pouso Grupo I. Опубликованную ставку с налогами умножить на PMD, один раз за посадку. Стандартный международный Grupo I, без индивидуальных скидок. Политика RIOgaleão §§4.2, 5.1.4–5.1.6: первые три часа после посадки включены."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-06-13",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-06-13",
+      "reason": "Стандартная посадочная ставка включает первые три часа после посадки. При неизвестном времени сохраняется оценка возможной отдельной стоянки.",
+      "when": {
+        "park_h": [
+          3,
+          240
+        ]
+      }
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-06-13",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-06-13",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-06-13",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}
