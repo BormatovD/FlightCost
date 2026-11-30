@@ -1,0 +1,1335 @@
+{
+  "organizations": [
+    {
+      "slug": "comac",
+      "name": "COMAC",
+      "aliases": [
+        "中国商飞",
+        "Commercial Aircraft Corporation of China",
+        "Комак",
+        "C909",
+        "C919",
+        "C929"
+      ],
+      "category": "manufacturers",
+      "scope": "Commercial Aircraft Corporation of China. Подтверждённые поставки и отдельные сообщения об эксплуатации C909 и C919. План получения самолётов относится к указанному перевозчику. C929 находится в разработке.",
+      "sources": [
+        {
+          "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+          "title": "COMAC · обзор рынка за 2024 год",
+          "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+        },
+        {
+          "url": "https://english.comac.cc/news/latest/202607/24/t20260724_7405767.shtml",
+          "title": "COMAC · авиасалон в Фарнборо",
+          "locator": "24 июля 2026 года, состояние программ C909, C919 и C929"
+        },
+        {
+          "url": "https://www.comac.cc/xwzx/gsxw/202512/04/t20251204_7404883.shtml",
+          "title": "COMAC · более 170 поставленных C909",
+          "locator": "4 декабря 2025 года, последний абзац сообщения"
+        },
+        {
+          "url": "https://www.comac.cc/xwzx/mtjj/mtsp/202607/07/t20260707_7405691.shtml",
+          "title": "COMAC · публикация CCTV к 10-летию эксплуатации C909",
+          "locator": "7 июля 2026 года, в заголовке выпуска 186 поставок с начала программы"
+        },
+        {
+          "url": "https://scca.miit.gov.cn/xwdt/xydt/art/2026/art_5b10bb276d414deeaff817137fdb0075.html",
+          "title": "Минпром КНР · брифинг по итогам I полугодия 2026 года",
+          "locator": "20 июля 2026 года, ответ главного инженера министерства Ван Вэйминя"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042702576.pdf",
+          "title": "China Eastern · годовой отчёт 2025",
+          "locator": "Fleet Structure, строки C919/C909, чистое изменение и парк на конец года"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf",
+          "title": "Air China · годовой отчёт 2025",
+          "locator": "Business Overview, Fleet Information, ввод 6 C919 и парк 9"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=15",
+          "title": "China Southern · годовой отчёт 2025",
+          "locator": "С. 13, структура парка и число введённых C919"
+        }
+      ]
+    },
+    {
+      "slug": "uac",
+      "name": "United Aircraft Corporation",
+      "names": {
+        "ru": "ОАК",
+        "en": "UAC",
+        "de": "UAC"
+      },
+      "aliases": [
+        "ОАК",
+        "UAC",
+        "Объединённая авиастроительная корпорация",
+        "МС-21",
+        "SJ-100",
+        "Ил-114-300",
+        "Ту-214"
+      ],
+      "category": "manufacturers",
+      "scope": "Гражданские программы ОАК. Карточка содержит отдельные подтверждённые события и опубликованные обязательства по программам, а также графики при наличии раскрытия.",
+      "sources": [
+        {
+          "url": "https://uacrussia.ru/ru/",
+          "title": "ОАК · официальный сайт",
+          "locator": "Раздел пресс-центра и гражданские программы"
+        },
+        {
+          "url": "https://elements.rostec.ru/media/news/aeroflot-i-rostekh-zaklyuchili-kontrakt-na-postavku-90-samoletov-ms-21/",
+          "title": "Ростех · контракт с «Аэрофлотом» на 90 МС-21",
+          "locator": "Раздел о новом контракте и сроках первой партии по договору 2023 года"
+        },
+        {
+          "url": "https://rostec.ru/media/news/oak-postavit-polyarnym-avialiniyam-shest-il-114-300/",
+          "title": "Ростех · контракт «Ила» с «Полярными авиалиниями»",
+          "locator": "18 ноября 2026 года, шесть Ил-114-300 и разбивка по годам"
+        },
+        {
+          "url": "https://favt.gov.ru/novosti-novosti/?id=18741",
+          "title": "Росавиация · сертификат типа Ил-114-300",
+          "locator": "Июнь 2026 года, сертификат типа и подписание договора лизинга трёх самолётов"
+        },
+        {
+          "url": "https://rostec.ru/media/news/oak-konsolidiruet-upravlenie-grazhdanskimi-programmami/",
+          "title": "Ростех · объединение управления гражданскими программами ОАК",
+          "locator": "25 ноября 2024 года, периметр управления гражданскими программами"
+        },
+        {
+          "url": "https://www.interfax.ru/business/1098088",
+          "title": "ОАК · заявление о первых Ту-214 для Red Wings",
+          "locator": "24 июня 2026 года, заявление генерального директора ОАК о 11 коммерческих Ту-214"
+        },
+        {
+          "url": "https://tass.ru/interviews/28070209",
+          "title": "Минпромторг РФ · интервью Геннадия Абраменкова",
+          "locator": "7 сентября 2026 года, ответ о 42 SJ-100 по контрактам с лизингодателями"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "slug": "comac",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Годовые поставки самолётов семейства, опубликованные в сравнительной таблице издания COMAC.",
+      "scope_key": "comac-magazine-family-deliveries",
+      "values": {
+        "deliveries": 22
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C909"
+    },
+    {
+      "slug": "comac",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Годовые поставки самолётов семейства, опубликованные в сравнительной таблице издания COMAC.",
+      "scope_key": "comac-magazine-family-deliveries",
+      "values": {
+        "deliveries": 3
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C919"
+    },
+    {
+      "slug": "comac",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Общий выпуск поставок по C909 и C919 из сравнительной таблицы издания COMAC.",
+      "scope_key": "comac-magazine-total-deliveries",
+      "values": {
+        "deliveries": 25
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "definitions": {
+        "deliveries": "Сумма строк C909 и C919. Опубликованный итог таблицы совпадает с этой суммой."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Годовые поставки самолётов семейства, опубликованные в сравнительной таблице издания COMAC.",
+      "scope_key": "comac-magazine-family-deliveries",
+      "values": {
+        "deliveries": 35
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C909"
+    },
+    {
+      "slug": "comac",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Годовые поставки самолётов семейства, опубликованные в сравнительной таблице издания COMAC.",
+      "scope_key": "comac-magazine-family-deliveries",
+      "values": {
+        "deliveries": 12
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C919"
+    },
+    {
+      "slug": "comac",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Общий выпуск поставок по C909 и C919 из сравнительной таблицы издания COMAC.",
+      "scope_key": "comac-magazine-total-deliveries",
+      "values": {
+        "deliveries": 47
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "definitions": {
+        "deliveries": "Сумма строк C909 и C919. Опубликованный итог таблицы совпадает с этой суммой."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2024-12-31",
+      "period": "snapshot",
+      "scope": "Портфель по таблице COMAC. Границы твёрдых заказов и иных обязательств не указаны.",
+      "scope_key": "comac-reported-order-book",
+      "values": {
+        "backlog": 1353
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "definitions": {
+        "backlog": "Показатель из столбца 年底积压订单. Распределение по юридической обязательности не раскрыто."
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2024-12-31",
+      "period": "snapshot",
+      "scope": "Портфель по таблице COMAC. Границы твёрдых заказов и иных обязательств не указаны.",
+      "scope_key": "comac-reported-order-book",
+      "values": {
+        "backlog": 137
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C909",
+      "definitions": {
+        "backlog": "Показатель из столбца 年底积压订单. Распределение по юридической обязательности не раскрыто."
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2024-12-31",
+      "period": "snapshot",
+      "scope": "Портфель по таблице COMAC. Границы твёрдых заказов и иных обязательств не указаны.",
+      "scope_key": "comac-reported-order-book",
+      "values": {
+        "backlog": 1216
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C919",
+      "definitions": {
+        "backlog": "Показатель из столбца 年底积压订单. Распределение по юридической обязательности не раскрыто."
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2024-11-12",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 150
+      },
+      "currency": null,
+      "source": {
+        "url": "https://m.comac.cc/xw/202411/12/t20241112_7395972.html",
+        "title": "COMAC · новое название C909",
+        "locator": "12 ноября 2024 года, третий абзац"
+      },
+      "family": "C909",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2024-12-31",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 16
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+        "title": "COMAC · обзор рынка за 2024 год",
+        "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+      },
+      "family": "C919",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2025-03-30",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 162
+      },
+      "currency": null,
+      "source": {
+        "url": "https://english.comac.cc/news/latest/202503/31/t20250331_7404354.shtml",
+        "title": "COMAC · первая поставка C909 в Lao Airlines",
+        "locator": "Передача 30 марта 2025 года, пресс-релиз от 31 марта"
+      },
+      "family": "C909",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2025-06-17",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 20
+      },
+      "currency": null,
+      "source": {
+        "url": "https://english.comac.cc/news/latest/202506/17/t20250617_7404566.shtml",
+        "title": "COMAC · авиасалон в Париже",
+        "locator": "17 июня 2025 года, суммарные поставки по моделям"
+      },
+      "family": "C919",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2025-06-17",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 165
+      },
+      "currency": null,
+      "source": {
+        "url": "https://english.comac.cc/news/latest/202506/17/t20250617_7404566.shtml",
+        "title": "COMAC · авиасалон в Париже",
+        "locator": "17 июня 2025 года, суммарные поставки по моделям"
+      },
+      "family": "C909",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2026-07-07",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 186
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.comac.cc/xwzx/mtjj/mtsp/202607/07/t20260707_7405691.shtml",
+        "title": "COMAC · публикация CCTV к 10-летию эксплуатации C909",
+        "locator": "7 июля 2026 года, в заголовке выпуска 186 поставок с начала программы"
+      },
+      "family": "C909",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2026-07-20",
+      "period": "snapshot",
+      "scope": "Накопленные поставки семейства с начала программы на дату раскрытия.",
+      "scope_key": "comac-cumulative-by-model",
+      "values": {
+        "cumulative_deliveries": 41
+      },
+      "currency": null,
+      "source": {
+        "url": "https://scca.miit.gov.cn/xwdt/xydt/art/2026/art_5b10bb276d414deeaff817137fdb0075.html",
+        "title": "Минпром КНР · брифинг по итогам I полугодия 2026 года",
+        "locator": "20 июля 2026 года, ответ главного инженера министерства Ван Вэйминя"
+      },
+      "family": "C919",
+      "definitions": {
+        "cumulative_deliveries": "Накопленный итог. Сопоставляется с другими накопленными срезами того же семейства."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": "2025-03-30",
+      "end": "2025-03-30",
+      "period": "snapshot",
+      "scope": "Первая подтверждённая передача C909 перевозчику Lao Airlines в лизинг.",
+      "scope_key": "comac-first-lao-delivery",
+      "values": {
+        "deliveries": 1
+      },
+      "currency": null,
+      "source": {
+        "url": "https://english.comac.cc/news/latest/202503/31/t20250331_7404354.shtml",
+        "title": "COMAC · первая поставка C909 в Lao Airlines",
+        "locator": "Передача 30 марта 2025 года, пресс-релиз от 31 марта"
+      },
+      "family": "C909",
+      "definitions": {
+        "deliveries": "Единичное событие передачи. Этот самолёт входит в накопленный итог."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Получение C919 тремя названными китайскими перевозчиками по их публичной отчётности.",
+      "scope_key": "comac-verified-listed-operators-intake",
+      "values": {
+        "deliveries": 15
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042702576.pdf",
+        "title": "China Eastern · годовой отчёт 2025",
+        "locator": "Fleet Structure, строки C919/C909, чистое изменение и парк на конец года"
+      },
+      "family": "C919",
+      "definitions": {
+        "deliveries": "4 у China Eastern (чистый прирост C919; плановых выбытий не было), 6 введено Air China и 5 введено China Southern. Всего 15 у трёх перевозчиков. Отчёты Air China и China Southern доступны в документах карточки."
+      },
+      "related_sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf",
+          "title": "Air China · годовой отчёт 2025",
+          "locator": "Business Overview, Fleet Information, ввод 6 C919 и парк 9"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=15",
+          "title": "China Southern · годовой отчёт 2025",
+          "locator": "С. 13, структура парка и число введённых C919"
+        }
+      ]
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2025-12-31",
+      "period": "snapshot",
+      "scope": "Парк C919 у China Eastern, Air China и China Southern на 31 декабря 2025 года.",
+      "scope_key": "comac-c919-three-operator-fleet",
+      "values": {
+        "fleet_size": 31
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042702576.pdf",
+        "title": "China Eastern · годовой отчёт 2025",
+        "locator": "Fleet Structure, строки C919/C909, чистое изменение и парк на конец года"
+      },
+      "family": "C919",
+      "definitions": {
+        "fleet_size": "Сумма парка C919 трёх перевозчиков: 14 у China Eastern, 9 у Air China, 8 у China Southern. Две дополнительные ссылки в документах карточки."
+      },
+      "related_sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf",
+          "title": "Air China · годовой отчёт 2025",
+          "locator": "Business Overview, Fleet Information, ввод 6 C919 и парк 9"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=15",
+          "title": "China Southern · годовой отчёт 2025",
+          "locator": "С. 13, структура парка и число введённых C919"
+        }
+      ]
+    },
+    {
+      "slug": "uac",
+      "start": "2023-11-29",
+      "end": "2023-11-29",
+      "period": "snapshot",
+      "scope": "Единичная подтверждённая поставка SSJ100 авиакомпании «Азимут».",
+      "scope_key": "uac-confirmed-one-civil-operator-delivery",
+      "values": {
+        "deliveries": 1
+      },
+      "currency": null,
+      "source": {
+        "url": "https://azimuth.ru/ru/news/aviakompaniya-azimut-rasshirila-park-vozdushnyh-sudov",
+        "title": "«Азимут» · получение нового SSJ100",
+        "locator": "29 ноября 2023 года, сообщение об увеличении парка и начале рейсов нового судна"
+      },
+      "family": "SSJ100",
+      "definitions": {
+        "deliveries": "Первичное сообщение перевозчика о получении нового самолёта и его вводе в расписание."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2026-10-22",
+      "period": "snapshot",
+      "scope": "Парк в эксплуатации у China Eastern на дату сообщения корпоративного издания COMAC.",
+      "scope_key": "comac-china-eastern-operator-fleet",
+      "values": {
+        "fleet_size": 17
+      },
+      "currency": null,
+      "source": {
+        "url": "https://paper.comac.cc/page/1/2026-10/22/02/2026102202_pdf.pdf",
+        "title": "COMAC · China Commercial Aircraft News, 22 октября 2026",
+        "locator": "С. 2, сообщение China Eastern о 17 C919 и 32 C909 в эксплуатации"
+      },
+      "family": "C919",
+      "definitions": {
+        "fleet_size": "Парк одного перевозчика. Дата публикации является датой раскрытия."
+      }
+    },
+    {
+      "slug": "comac",
+      "start": null,
+      "end": "2026-10-22",
+      "period": "snapshot",
+      "scope": "Парк в эксплуатации у China Eastern на дату сообщения корпоративного издания COMAC.",
+      "scope_key": "comac-china-eastern-operator-fleet",
+      "values": {
+        "fleet_size": 32
+      },
+      "currency": null,
+      "source": {
+        "url": "https://paper.comac.cc/page/1/2026-10/22/02/2026102202_pdf.pdf",
+        "title": "COMAC · China Commercial Aircraft News, 22 октября 2026",
+        "locator": "С. 2, сообщение China Eastern о 17 C919 и 32 C909 в эксплуатации"
+      },
+      "family": "C909",
+      "definitions": {
+        "fleet_size": "Парк одного перевозчика. Дата публикации является датой раскрытия."
+      }
+    }
+  ],
+  "plans": [
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2026-12-31",
+      "value": 3,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Eastern · Второе полугодие 2026. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Eastern",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300276.pdf#page=70",
+        "title": "China Eastern · промежуточный отчёт 2026",
+        "locator": "С. 68, план пополнения парка на II полугодие 2026, 2027 и 2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2027-12-31",
+      "value": 6,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Eastern · Полный 2027 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Eastern",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300276.pdf#page=70",
+        "title": "China Eastern · промежуточный отчёт 2026",
+        "locator": "С. 68, план пополнения парка на II полугодие 2026, 2027 и 2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2028-12-31",
+      "value": 10,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Eastern · Полный 2028 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Eastern",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300276.pdf#page=70",
+        "title": "China Eastern · промежуточный отчёт 2026",
+        "locator": "С. 68, план пополнения парка на II полугодие 2026, 2027 и 2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2026-12-31",
+      "value": 10,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Air China · Полный 2026 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "Air China",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300452.pdf#page=8",
+        "title": "Air China · промежуточный отчёт 2026",
+        "locator": "С. 6, план пополнения парка на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2027-12-31",
+      "value": 10,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Air China · Полный 2027 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "Air China",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300452.pdf#page=8",
+        "title": "Air China · промежуточный отчёт 2026",
+        "locator": "С. 6, план пополнения парка на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-09-23",
+      "end": "2028-12-31",
+      "value": 15,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Air China · Полный 2028 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "Air China",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300452.pdf#page=8",
+        "title": "Air China · промежуточный отчёт 2026",
+        "locator": "С. 6, план пополнения парка на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-04-27",
+      "end": "2026-12-31",
+      "value": 13,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Southern · Полный 2026 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Southern",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=49",
+        "title": "China Southern · годовой отчёт 2025",
+        "locator": "С. 47, план получения самолётов на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-04-27",
+      "end": "2027-12-31",
+      "value": 12,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Southern · Полный 2027 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Southern",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=49",
+        "title": "China Southern · годовой отчёт 2025",
+        "locator": "С. 47, план получения самолётов на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C919",
+      "issued": "2026-04-27",
+      "end": "2028-12-31",
+      "value": 15,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Southern · Полный 2028 год. План пополнения парка перевозчика на дату раскрытия.",
+      "scope": "China Southern",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=49",
+        "title": "China Southern · годовой отчёт 2025",
+        "locator": "С. 47, план получения самолётов на 2026–2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "delivery_guidance",
+      "family": "C909",
+      "issued": "2026-09-23",
+      "end": "2026-12-31",
+      "value": 3,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Eastern · план пополнения парка C909 на второе полугодие 2026 года.",
+      "scope": "China Eastern",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300276.pdf#page=70",
+        "title": "China Eastern · промежуточный отчёт 2026",
+        "locator": "С. 68, план пополнения парка на II полугодие 2026, 2027 и 2028"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "order_agreement",
+      "family": "C919",
+      "issued": "2023-09-28",
+      "end": null,
+      "value": 100,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Eastern · объявленный размер отдельного договора. Карточка раскрытия отражает исходный объём сделки.",
+      "scope": "China Eastern",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0928/2023092801219.pdf",
+        "title": "China Eastern · приобретение 100 C919",
+        "locator": "С. 2, Aircraft Purchase Agreement"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "order_agreement",
+      "family": "C919",
+      "issued": "2024-08-29",
+      "end": null,
+      "value": 100,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Air China · объявленный размер отдельного договора. Карточка раскрытия отражает исходный объём сделки.",
+      "scope": "Air China",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0829/2024082901534.pdf",
+        "title": "Air China · согласование договора на 100 C919",
+        "locator": "Subsequent events, одобрение акционерами от 9 августа 2024 года"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "order_agreement",
+      "family": "C919",
+      "issued": "2024-06-21",
+      "end": null,
+      "value": 100,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "China Southern · объявленный размер отдельного договора. Карточка раскрытия отражает исходный объём сделки.",
+      "scope": "China Southern",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0621/2024062101113.pdf",
+        "title": "China Southern · договор приобретения 100 C919",
+        "locator": "С. 1, определения об объёме соглашения от 29 апреля 2024 года"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "comac",
+      "metric": "order_agreement",
+      "family": "C909",
+      "issued": "2026-07-21",
+      "end": null,
+      "value": null,
+      "low": null,
+      "high": 20,
+      "unit": "aircraft",
+      "qualification": "Соглашение Air Cambodia на объём до 20 самолётов. Структура твёрдой части и опционов в профиле не раскрыта. Дата публичного сообщения указана в материалах COMAC.",
+      "scope": "Air Cambodia",
+      "source": {
+        "url": "https://www.aircambodia.com/en/page/company-profile",
+        "title": "Air Cambodia · профиль перевозчика",
+        "locator": "Раздел о расширении парка, соглашение на поставку до 20 C909"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "order_agreement",
+      "family": "MC-21",
+      "issued": "2026-09-18",
+      "end": "2028-12-31",
+      "value": 18,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Первая партия для «Аэрофлота» по контракту 2023 года. Период 2027–2028 подтверждён в сообщении от 18 сентября 2026 года.",
+      "scope": "«Аэрофлот», первая партия",
+      "source": {
+        "url": "https://elements.rostec.ru/media/news/aeroflot-i-rostekh-zaklyuchili-kontrakt-na-postavku-90-samoletov-ms-21/",
+        "title": "Ростех · контракт с «Аэрофлотом» на 90 МС-21",
+        "locator": "Раздел о новом контракте и сроках первой партии по договору 2023 года"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "order_agreement",
+      "family": "MC-21",
+      "issued": "2026-09-18",
+      "end": "2032-12-31",
+      "value": 90,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Новый контракт на поставки «Аэрофлоту» в 2029–2032 годах. Показатель совпадает с суммой годовых планов этой партии.",
+      "scope": "«Аэрофлот», вторая партия",
+      "source": {
+        "url": "https://elements.rostec.ru/media/news/aeroflot-i-rostekh-zaklyuchili-kontrakt-na-postavku-90-samoletov-ms-21/",
+        "title": "Ростех · контракт с «Аэрофлотом» на 90 МС-21",
+        "locator": "Раздел о новом контракте и сроках первой партии по договору 2023 года"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "MC-21",
+      "issued": "2026-09-21",
+      "end": "2029-12-31",
+      "value": 14,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "План распределения второй партии «Аэрофлота» на 2029 год по материалам подписания контракта.",
+      "scope": "«Аэрофлот», вторая партия",
+      "source": {
+        "url": "https://fmba.gov.ru/press-tsentr/fedpov/detail/?ELEMENT_ID=88190",
+        "title": "ФМБА · материалы подписания контракта на 90 МС-21",
+        "locator": "21 сентября 2026 года, цитата из материалов к подписанию с разбивкой по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "MC-21",
+      "issued": "2026-09-21",
+      "end": "2030-12-31",
+      "value": 18,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "План распределения второй партии «Аэрофлота» на 2030 год по материалам подписания контракта.",
+      "scope": "«Аэрофлот», вторая партия",
+      "source": {
+        "url": "https://fmba.gov.ru/press-tsentr/fedpov/detail/?ELEMENT_ID=88190",
+        "title": "ФМБА · материалы подписания контракта на 90 МС-21",
+        "locator": "21 сентября 2026 года, цитата из материалов к подписанию с разбивкой по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "MC-21",
+      "issued": "2026-09-21",
+      "end": "2031-12-31",
+      "value": 24,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "План распределения второй партии «Аэрофлота» на 2031 год по материалам подписания контракта.",
+      "scope": "«Аэрофлот», вторая партия",
+      "source": {
+        "url": "https://fmba.gov.ru/press-tsentr/fedpov/detail/?ELEMENT_ID=88190",
+        "title": "ФМБА · материалы подписания контракта на 90 МС-21",
+        "locator": "21 сентября 2026 года, цитата из материалов к подписанию с разбивкой по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "MC-21",
+      "issued": "2026-09-21",
+      "end": "2032-12-31",
+      "value": 34,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "План распределения второй партии «Аэрофлота» на 2032 год по материалам подписания контракта.",
+      "scope": "«Аэрофлот», вторая партия",
+      "source": {
+        "url": "https://fmba.gov.ru/press-tsentr/fedpov/detail/?ELEMENT_ID=88190",
+        "title": "ФМБА · материалы подписания контракта на 90 МС-21",
+        "locator": "21 сентября 2026 года, цитата из материалов к подписанию с разбивкой по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "order_agreement",
+      "family": "SJ-100",
+      "issued": "2026-09-07",
+      "end": null,
+      "value": 42,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Контракты с двумя лизингодателями по заявлению Минпромторга. Количество назначенных конечным эксплуатантам машин и календарь не раскрыты.",
+      "scope": "«Авиакапитал-Сервис» и ГТЛК",
+      "source": {
+        "url": "https://tass.ru/interviews/28070209",
+        "title": "Минпромторг РФ · интервью Геннадия Абраменкова",
+        "locator": "7 сентября 2026 года, ответ о 42 SJ-100 по контрактам с лизингодателями"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "order_agreement",
+      "family": "Il-114-300",
+      "issued": "2026-11-18",
+      "end": "2030-12-31",
+      "value": 6,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Подписанный договор с «Полярными авиалиниями». Из этого объёма пять по плану в 2029 году и один в 2030 году.",
+      "scope": "«Полярные авиалинии»",
+      "source": {
+        "url": "https://rostec.ru/media/news/oak-postavit-polyarnym-avialiniyam-shest-il-114-300/",
+        "title": "Ростех · контракт «Ила» с «Полярными авиалиниями»",
+        "locator": "18 ноября 2026 года, шесть Ил-114-300 и разбивка по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Il-114-300",
+      "issued": "2026-11-18",
+      "end": "2029-12-31",
+      "value": 5,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Договор с «Полярными авиалиниями», количество на 2029 год.",
+      "scope": "«Полярные авиалинии»",
+      "source": {
+        "url": "https://rostec.ru/media/news/oak-postavit-polyarnym-avialiniyam-shest-il-114-300/",
+        "title": "Ростех · контракт «Ила» с «Полярными авиалиниями»",
+        "locator": "18 ноября 2026 года, шесть Ил-114-300 и разбивка по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Il-114-300",
+      "issued": "2026-11-18",
+      "end": "2030-12-31",
+      "value": 1,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Договор с «Полярными авиалиниями», количество на 2030 год.",
+      "scope": "«Полярные авиалинии»",
+      "source": {
+        "url": "https://rostec.ru/media/news/oak-postavit-polyarnym-avialiniyam-shest-il-114-300/",
+        "title": "Ростех · контракт «Ила» с «Полярными авиалиниями»",
+        "locator": "18 ноября 2026 года, шесть Ил-114-300 и разбивка по годам"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Il-114-300",
+      "issued": "2026-11-16",
+      "end": "2026-12-31",
+      "value": 1,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "График первой партии из трёх самолётов для Второго Архангельского авиаотряда по сообщению Минтранса.",
+      "scope": "Второй Архангельский авиаотряд",
+      "source": {
+        "url": "https://www.mintrans.gov.ru/press-center/branch-news/9789",
+        "title": "Минтранс РФ · первые серийные Ил-114-300",
+        "locator": "16 ноября 2026 года, последний абзац о графике для Второго Архангельского авиаотряда"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Il-114-300",
+      "issued": "2026-11-16",
+      "end": "2027-01-31",
+      "value": 2,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "График первой партии из трёх самолётов для Второго Архангельского авиаотряда по сообщению Минтранса.",
+      "scope": "Второй Архангельский авиаотряд",
+      "source": {
+        "url": "https://www.mintrans.gov.ru/press-center/branch-news/9789",
+        "title": "Минтранс РФ · первые серийные Ил-114-300",
+        "locator": "16 ноября 2026 года, последний абзац о графике для Второго Архангельского авиаотряда"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-06-24",
+      "end": null,
+      "value": 11,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Первые одиннадцать коммерческих самолётов названы генеральным директором ОАК для Red Wings. Количество относится к объявленной партии. График передачи этой партии приведён отдельными окнами. Он охватывает те же одиннадцать самолётов.",
+      "scope": "Планируемый оператор Red Wings",
+      "source": {
+        "url": "https://www.interfax.ru/business/1098088",
+        "title": "ОАК · заявление о первых Ту-214 для Red Wings",
+        "locator": "24 июня 2026 года, заявление генерального директора ОАК о 11 коммерческих Ту-214"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "memorandum",
+      "family": "Tu-214",
+      "issued": "2026-02-05",
+      "end": null,
+      "value": 100,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Меморандум сторон на предполагаемые сто самолётов. Параметры поставки по состоянию на 7 сентября продолжали обсуждаться.",
+      "scope": "S7 Airlines и ГТЛК",
+      "source": {
+        "url": "https://rostec.ru/media/news/oak-s7-i-gtlk-podpisali-memorandum-o-postavke-100-samoletov-tu-214/",
+        "title": "Ростех · меморандум ОАК, S7 и ГТЛК по Ту-214",
+        "locator": "Пресс-релиз о меморандуме на 100 самолётов и проработке параметров сделки"
+      },
+      "approximate": false
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-07-02",
+      "end": "2027-10-31",
+      "value": 2,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Плановое окно передачи эксплуатанту: сентябрь — октябрь 2027 года. Часть опубликованного графика на 11 Ту-214.",
+      "scope": "Льготный лизинг, первый коммерческий заказ",
+      "source": {
+        "url": "https://www.garant.ru/products/ipo/prime/doc/414457364/",
+        "title": "Распоряжение Правительства РФ №1702-р",
+        "locator": "Приложение 1, строки 33–34, 41–43, 55–57, 61–63, графа передачи эксплуатанту"
+      },
+      "approximate": false,
+      "target_start": "2027-09-01",
+      "target_precision": "month"
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-07-02",
+      "end": "2028-01-31",
+      "value": 3,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Плановое окно передачи эксплуатанту: декабрь 2027 — январь 2028 года. Часть опубликованного графика на 11 Ту-214.",
+      "scope": "Льготный лизинг, первый коммерческий заказ",
+      "source": {
+        "url": "https://www.garant.ru/products/ipo/prime/doc/414457364/",
+        "title": "Распоряжение Правительства РФ №1702-р",
+        "locator": "Приложение 1, строки 33–34, 41–43, 55–57, 61–63, графа передачи эксплуатанту"
+      },
+      "approximate": false,
+      "target_start": "2027-12-01",
+      "target_precision": "month"
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-07-02",
+      "end": "2028-10-31",
+      "value": 3,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Плановое окно передачи эксплуатанту: сентябрь — октябрь 2028 года. Часть опубликованного графика на 11 Ту-214.",
+      "scope": "Льготный лизинг, первый коммерческий заказ",
+      "source": {
+        "url": "https://www.garant.ru/products/ipo/prime/doc/414457364/",
+        "title": "Распоряжение Правительства РФ №1702-р",
+        "locator": "Приложение 1, строки 33–34, 41–43, 55–57, 61–63, графа передачи эксплуатанту"
+      },
+      "approximate": false,
+      "target_start": "2028-09-01",
+      "target_precision": "month"
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-07-02",
+      "end": "2029-01-31",
+      "value": 2,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Плановое окно передачи эксплуатанту: декабрь 2028 — январь 2029 года. Часть опубликованного графика на 11 Ту-214.",
+      "scope": "Льготный лизинг, первый коммерческий заказ",
+      "source": {
+        "url": "https://www.garant.ru/products/ipo/prime/doc/414457364/",
+        "title": "Распоряжение Правительства РФ №1702-р",
+        "locator": "Приложение 1, строки 33–34, 41–43, 55–57, 61–63, графа передачи эксплуатанту"
+      },
+      "approximate": false,
+      "target_start": "2028-12-01",
+      "target_precision": "month"
+    },
+    {
+      "slug": "uac",
+      "metric": "delivery_guidance",
+      "family": "Tu-214",
+      "issued": "2026-07-02",
+      "end": "2029-04-30",
+      "value": 1,
+      "low": null,
+      "high": null,
+      "unit": "aircraft",
+      "qualification": "Плановое окно передачи эксплуатанту: март — апрель 2029 года. Часть опубликованного графика на 11 Ту-214.",
+      "scope": "Льготный лизинг, первый коммерческий заказ",
+      "source": {
+        "url": "https://www.garant.ru/products/ipo/prime/doc/414457364/",
+        "title": "Распоряжение Правительства РФ №1702-р",
+        "locator": "Приложение 1, строки 33–34, 41–43, 55–57, 61–63, графа передачи эксплуатанту"
+      },
+      "approximate": false,
+      "target_start": "2029-03-01",
+      "target_precision": "month"
+    }
+  ],
+  "missing": [
+    {
+      "slug": "comac",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "metrics": [
+        "revenue",
+        "external_revenue",
+        "operating_income",
+        "operating_margin",
+        "ebitda"
+      ],
+      "reason": "В проверенных первоисточниках отсутствует сопоставимый публичный ряд финансовых показателей производителя.",
+      "sources": [
+        {
+          "url": "https://english.comac.cc/news/latest/202607/24/t20260724_7405767.shtml",
+          "title": "COMAC · авиасалон в Фарнборо",
+          "locator": "24 июля 2026 года, состояние программ C909, C919 и C929"
+        },
+        {
+          "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+          "title": "COMAC · обзор рынка за 2024 год",
+          "locator": "С. 14 PDF, таблица 2024 年国内外大型商用飞机交付和订单数量"
+        }
+      ]
+    },
+    {
+      "slug": "comac",
+      "years": [
+        2025
+      ],
+      "metrics": [
+        "deliveries",
+        "backlog"
+      ],
+      "reason": "Подтверждённые сведения за 2025 год охватывают отдельные семейства, авиакомпании и даты. Полный сопоставимый годовой итог производителя и состав портфеля твёрдых заказов недоступны.",
+      "sources": [
+        {
+          "url": "https://english.comac.cc/news/latest/202607/24/t20260724_7405767.shtml",
+          "title": "COMAC · авиасалон в Фарнборо",
+          "locator": "24 июля 2026 года, состояние программ C909, C919 и C929"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042702576.pdf",
+          "title": "China Eastern · годовой отчёт 2025",
+          "locator": "Fleet Structure, строки C919/C909, чистое изменение и парк на конец года"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf",
+          "title": "Air China · годовой отчёт 2025",
+          "locator": "Business Overview, Fleet Information, ввод 6 C919 и парк 9"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=15",
+          "title": "China Southern · годовой отчёт 2025",
+          "locator": "С. 13, структура парка и число введённых C919"
+        }
+      ]
+    },
+    {
+      "slug": "uac",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "metrics": [
+        "deliveries",
+        "backlog",
+        "revenue",
+        "external_revenue",
+        "operating_income",
+        "operating_margin",
+        "ebitda"
+      ],
+      "reason": "В проверенных первоисточниках есть отдельные гражданские поставки, контракты и планы. Полный годовой ряд по сопоставимому гражданскому периметру не установлен.",
+      "sources": [
+        {
+          "url": "https://uacrussia.ru/ru/",
+          "title": "ОАК · официальный сайт",
+          "locator": "Раздел пресс-центра и гражданские программы"
+        },
+        {
+          "url": "https://rostec.ru/media/news/oak-konsolidiruet-upravlenie-grazhdanskimi-programmami/",
+          "title": "Ростех · объединение управления гражданскими программами ОАК",
+          "locator": "25 ноября 2024 года, периметр управления гражданскими программами"
+        },
+        {
+          "url": "https://elements.rostec.ru/media/news/aeroflot-i-rostekh-zaklyuchili-kontrakt-na-postavku-90-samoletov-ms-21/",
+          "title": "Ростех · контракт с «Аэрофлотом» на 90 МС-21",
+          "locator": "Раздел о новом контракте и сроках первой партии по договору 2023 года"
+        },
+        {
+          "url": "https://rostec.ru/media/news/oak-postavit-polyarnym-avialiniyam-shest-il-114-300/",
+          "title": "Ростех · контракт «Ила» с «Полярными авиалиниями»",
+          "locator": "18 ноября 2026 года, шесть Ил-114-300 и разбивка по годам"
+        }
+      ]
+    }
+  ]
+}

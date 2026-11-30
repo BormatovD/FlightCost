@@ -3,9 +3,9 @@
   "as_of": "2026-11-30",
   "purpose": "Расширение базы организаций FlightCost Arena",
   "handoff": {
-    "route": "category_agent_with_review",
+    "route": "fca-agent@arena.service",
     "output_state": "draft",
-    "note": "Серверный reports подходит только для указанного обновления известных авиакомпаний. Для полной исторической выборки и категорий вне авиаоператоров использовать самостоятельные задания по пачкам.",
+    "note": "Разовый запуск на сервере FlightCost. Черновики в папке даты отсечения под drafts/industry-arena.",
     "airport_queue": "incompatible"
   },
   "source_registry": {
@@ -190,7 +190,17 @@
             "data/benchmarks/SU-2025.yaml",
             "data/benchmarks/SUG-2025.yaml"
           ],
-          "scope_note": "SU и SUG относятся к одной группе, но имеют разные границы расходов. Зачесть готовые 2023–2025 включённые в снимок, поручить только оставшиеся показатели и следующий опубликованный полный год."
+          "scope_note": "SU и SUG относятся к одной группе, но имеют разные границы расходов. Зачесть готовые 2023–2025 включённые в снимок, поручить только оставшиеся показатели и следующий опубликованный полный год.",
+          "source_hints": [
+            {
+              "url": "https://disclosure.skrin.ru/disclosure/7712040126/9",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://e-disclosure.ru/portal/files.aspx?id=1480&type=4",
+              "kind": "primary_lead"
+            }
+          ]
         },
         {
           "slug": "s7-airlines",
@@ -199,7 +209,21 @@
           "accepted_local": [
             "data/benchmarks/S7-2025.yaml"
           ],
-          "scope_note": "Единица АО «Авиакомпания «Сибирь» и контур показателей SASB S7 Airlines требуют сверки. Границы и разницу МСФО/РСБУ зафиксировать."
+          "scope_note": "Единица АО «Авиакомпания «Сибирь» и контур показателей SASB S7 Airlines требуют сверки. Границы и разницу МСФО/РСБУ зафиксировать.",
+          "source_hints": [
+            {
+              "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+              "kind": "primary_lead"
+            }
+          ]
         },
         {
           "slug": "air-canada",
@@ -606,19 +630,49 @@
           "slug": "de-havilland-canada",
           "name": "De Havilland Aircraft of Canada",
           "intent": "add_organization",
-          "scope_note": "Отделить действующие гражданские программы, восстановленные подержанные борта и объявленные планы."
+          "scope_note": "Отделить действующие гражданские программы, восстановленные подержанные борта и объявленные планы.",
+          "source_hints": [
+            {
+              "url": "https://dehavilland.com/media/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://dehavilland.com/aircraft-sales/de-havilland-canada-delivers-first-twin-otter-classic-300-g-to-ethiopian-airlines/",
+              "kind": "primary_lead"
+            }
+          ]
         },
         {
           "slug": "comac",
           "name": "COMAC",
           "intent": "add_organization",
-          "scope_note": "Верифицировать C909 и C919 по производителю и принимающему оператору. Пресс-релиз сертификации не является поставкой."
+          "scope_note": "Верифицировать C909 и C919 по производителю и принимающему оператору. Пресс-релиз сертификации не является поставкой.",
+          "source_hints": [
+            {
+              "url": "https://english.comac.cc/news/latest/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14",
+              "kind": "primary_lead"
+            }
+          ]
         },
         {
           "slug": "yakovlev-commercial",
           "name": "Яковлев / гражданские программы",
           "intent": "add_organization",
-          "scope_note": "Только гражданские программы. Выручка и маржа допустимы только при раздельном раскрытии собственного коммерческого сегмента."
+          "scope_note": "Только гражданские программы. Выручка и маржа допустимы только при раздельном раскрытии собственного коммерческого сегмента.",
+          "source_hints": [
+            {
+              "url": "https://yakovlev.ru/press-centre/releases/",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://yakovlev.ru/press-centre/releases/aviakompaniya-avrora-i-yakovlev-podpisali-soglashenie-na-postavku-otechestvennykh-samoletov/",
+              "kind": "primary_lead"
+            }
+          ]
         }
       ],
       "output": "drafts/industry-arena/manufacturers-new.json"
@@ -711,13 +765,33 @@
           "accepted_local": [
             "data/prices/_lessor_yield.yaml"
           ],
-          "scope_note": "Проверить наличие разбивки по самолётам для арендной выручки и активов. Общие цифры для самолётов, двигателей и вертолётов не использовать для авиационного pure-play-yield."
+          "scope_note": "Проверить наличие разбивки по самолётам для арендной выручки и активов. Общие цифры для самолётов, двигателей и вертолётов не использовать для авиационного pure-play-yield.",
+          "source_hints": [
+            {
+              "url": "https://www.aercap.com/investors/overview",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001628280-26-007513/aer-20251231.htm",
+              "kind": "primary_lead"
+            }
+          ]
         },
         {
           "slug": "boc-aviation",
           "name": "BOC Aviation",
           "intent": "fill_existing",
-          "scope_note": "Закрыть пропуски в средних сроках аренды и возрасте, указав веса."
+          "scope_note": "Закрыть пропуски в средних сроках аренды и возрасте, указав веса.",
+          "source_hints": [
+            {
+              "url": "https://www.bocaviation.com/en/Investors/Announcements-and-Circulars",
+              "kind": "primary_lead"
+            },
+            {
+              "url": "https://www.bocaviation.com/en/Investors/-/media/9C6259F40CBA46B087B257B8EC1135D6.ashx",
+              "kind": "primary_lead"
+            }
+          ]
         }
       ],
       "output": "drafts/industry-arena/lessors-diversify.json"
@@ -831,5 +905,10 @@
       "file": "collection-drafts/sia-engineering.json",
       "status": "partial"
     }
+  ],
+  "accepted_organizations": [
+    "atr",
+    "avolon",
+    "sia-engineering"
   ]
 }

@@ -27,11 +27,12 @@ AIRLINE_METRICS = {
 }
 MONEY = {"revenue", "external_revenue", "operating_profit", "net_profit", *AMOUNTS.values(),
          "operating_expense_before_other_income", "operating_income", "adjusted_operating_income",
-         "ebitda", "adjusted_ebitda", "adjusted_net_profit"}
+         "ebitda", "adjusted_ebitda", "adjusted_net_profit", "associates_profit", "joint_ventures_profit"}
 PERCENT = {"operating_margin", "adjusted_operating_margin", "load_factor", "ebitda_margin",
            "adjusted_ebitda_margin"}
 AIRCRAFT = {"deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_aircraft", "aircraft_on_order",
-            "a320neo_fleet", "a321neo_order_size", "a330neo_fleet", "aircraft_deliveries", "fleet_average"}
+            "a320neo_fleet", "a321neo_order_size", "a330neo_fleet", "aircraft_deliveries", "fleet_average", "new_aircraft_commitments",
+            "cumulative_deliveries", "reported_orders", "confirmed_deliveries", "active_fleet"}
 SCALE = {"million": 1_000_000, "million passengers": 1_000_000, "million ASK": 1_000_000, "million RPK": 1_000_000}
 AIRCRAFT_MAKERS = {"airbus": "Airbus", "boeing": "Boeing", "embraer": "Embraer"}
 
@@ -65,11 +66,12 @@ def unit_for(metric):
     return {"passengers": "passengers", "capacity_ask": "ASK", "traffic_rpk": "RPK",
             "block_hours": "hours", "flight_hours": "hours", "flights": "flights", "employees": "people",
             "fuel_mass": "tonnes", "fuel_energy": "gigajoules", "rask": "currency_per_ask",
-            "cask": "currency_per_ask", "cask_ex_fuel": "currency_per_ask"}[metric]
+            "cask": "currency_per_ask", "cask_ex_fuel": "currency_per_ask",
+            "base_maintenance_checks": "checks", "line_maintenance_events": "flights"}[metric]
 
 
 def add(org, metric, start, end, period, value, currency, evidence, scope, series,
-        bench=None, definition=None, priority=0, family=None):
+        bench=None, definition=None, priority=0, family=None, annual_snapshot=False):
     unit = unit_for(metric)
     if not isfinite(value) or not scope or not is_public_link(evidence.get("url")):
         raise ValueError((org["id"], metric, end, value, scope, evidence))
@@ -85,6 +87,10 @@ def add(org, metric, start, end, period, value, currency, evidence, scope, serie
     })
     if family:
         org["observations"][-1]["family"] = family
+    if annual_snapshot:
+        if period != "snapshot":
+            raise ValueError(f"{org['id']} {metric}: annual snapshot must be dated")
+        org["observations"][-1]["annualSnapshot"] = True
 
 
 def ensure_airline(orgs, slug, name=None):
@@ -213,26 +219,47 @@ def manufacturers(db):
                 "scope": row["scope"], "unit": "aircraft", "value": None,
             })
     finance = read(HISTORY / "manufacturers-finance.json")
-    append_financial_observations(orgs, finance["observations"])
+    append_observations(orgs, finance["observations"])
     for missing in finance.get("missing", []):
         orgs[missing["slug"]].setdefault("missing", []).append(missing)
     return orgs
 
 
-def append_financial_observations(orgs, rows):
+def append_observations(orgs, rows, priority=5):
     for row in rows:
         for metric, value in row["values"].items():
             evidence = row.get("metric_sources", {}).get(metric, row["source"])
             add(orgs[row["slug"]], metric, row["start"], row["end"], row.get("period", "year"),
                 value, row.get("currency"), evidence, row["scope"], row["scope_key"],
-                row.get("benchmark_groups", {}).get(metric), row.get("definitions", {}).get(metric), priority=5)
+                row.get("benchmark_groups", {}).get(metric), row.get("definitions", {}).get(metric),
+                priority=priority, family=row.get("family"), annual_snapshot=row.get("annual_snapshot", False))
+            if row.get("related_sources"):
+                orgs[row["slug"]]["observations"][-1]["relatedSources"] = [
+                    source(item["url"], item["title"], item.get("locator")) for item in row["related_sources"]
+                ]
+
+
+def append_accepted_collection(orgs, data):
+    for row in data["organizations"]:
+        slug = row["slug"]
+        if slug in orgs:
+            raise ValueError(f"Collection cannot replace an existing organization: {slug}")
+        org = organization(slug, row["name"], row["category"],
+                           **{key: row[key] for key in ("scope", "aliases", "names") if key in row})
+        org["sources"] = [source(item["url"], item["title"], item.get("locator")) for item in row.get("sources", [])]
+        orgs[slug] = org
+    append_observations(orgs, data["observations"])
+    for row in data.get("plans", []):
+        orgs[row["slug"]]["plans"].append({key: value for key, value in row.items() if key != "slug"})
+    for row in data.get("missing", []):
+        orgs[row["slug"]].setdefault("missing", []).append(row)
 
 
 def other_organizations():
     data = read(HISTORY / "lessors-mro-history.json")
     orgs = {row["slug"]: organization(row["slug"], row["name"], row["category"], scope=row["scope"])
             for row in data["organizations"]}
-    append_financial_observations(orgs, data["observations"])
+    append_observations(orgs, data["observations"])
     return orgs
 
 
@@ -266,6 +293,9 @@ def main():
         db.row_factory = sqlite3.Row
         as_of = db.execute("SELECT value FROM metadata WHERE key='as_of'").fetchone()[0]
         orgs = {**airlines(db, as_of), **manufacturers(db), **other_organizations()}
+    for filename in ("accepted-pilots.json", "new-civil-manufacturers.json"):
+        append_accepted_collection(orgs, read(HISTORY / filename))
+    append_observations(orgs, read(HISTORY / "profile-finance.json")["observations"], priority=6)
     organizations = select_observations(orgs, as_of)
     # Keep a stable line per organization so updates produce readable diffs.
     def encode(item):

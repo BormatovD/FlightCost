@@ -5,14 +5,14 @@ const status = document.querySelector('#arena-status');
 const layout = document.querySelector('#arena-layout');
 
 try {
-  const [{ default: copy }, model, { drawTrend }, response] = await Promise.all([
+  const [{ default: copy }, model, { drawTrend }, { renderProfile }, response] = await Promise.all([
     import('./arena-copy.js' + probe), import('./arena-model.js' + probe), import('./arena-chart.js' + probe),
-    fetch('/arena-data.json' + probe),
+    import('./arena-profile.js' + probe), fetch('/arena-data.json' + probe),
   ]);
   if (!response.ok) throw new Error('Arena data request failed: ' + response.status);
   const data = await response.json();
   if (data.schema !== 1) throw new Error('Unsupported Arena data schema');
-  initialize(copy[lang], model, drawTrend, data);
+  initialize(copy[lang], model, drawTrend, renderProfile, data);
 } catch (error) {
   console.error(error);
   status.textContent = {
@@ -22,7 +22,7 @@ try {
   }[lang];
 }
 
-function initialize(text, { defaults, annualComparison, annualRows, companyReports, trendGroups }, drawTrend, data) {
+function initialize(text, { defaults, annualComparison, annualRows, companyReports, trendGroups }, drawTrend, renderProfile, data) {
   const get = id => base.querySelector('#arena-' + id);
   const orgs = new Map(data.organizations.map(org => [org.id, org]));
   const nameOf = org => org.names?.[lang] || org.name;
@@ -306,117 +306,14 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     chart.append(node('p', 'arena-trend-caption', text.chartGaps));
   }
 
-  function reportSection(parent, heading, reports, focusRow, expandFirst = false) {
-    if (!reports.length) return;
-    if (heading) parent.append(node('h3', '', heading));
-    for (const report of reports) {
-      const details = node('details', 'arena-report');
-      details.open = report.rows.includes(focusRow) || (expandFirst && report === reports[0] && !focusRow);
-      details.append(node('summary', '', text.periodKinds[report.kind] + ' · ' + period(report)));
-      const list = node('ul', 'arena-report-list');
-      for (const row of [...report.rows].sort((a, b) => metricName(a.metric).localeCompare(metricName(b.metric), lang))) {
-        const item = node('li');
-        const fact = node('div');
-        const name = metricName(row.metric) + (row.family ? ' · ' + row.family : '');
-        fact.append(node('strong', '', name), node('span', 'arena-value', format(row.value, row)));
-        item.append(fact);
-        item.append(node('p', 'arena-context', row.scope));
-        if (row.definition) item.append(node('p', 'arena-context', row.definition));
-        item.append(source(row.source));
-        if (row.source.locator) item.append(node('span', 'arena-context', row.source.locator));
-        list.append(item);
-      }
-      details.append(list);
-      parent.append(details);
-    }
-  }
-
-  function planValue(plan) {
-    if (plan.value === null && plan.low == null && plan.high == null) return text.planEvent;
-    const unit = text.units[plan.unit.replace('/', '_per_')] || plan.unit;
-    if (plan.value !== null) return (plan.approximate ? '≈ ' : '') + decimal.format(plan.value) + ' ' + unit;
-    if (plan.low == null) return '≤ ' + decimal.format(plan.high) + ' ' + unit;
-    if (plan.high == null) return '≥ ' + decimal.format(plan.low) + ' ' + unit;
-    const range = plan.low === plan.high ? decimal.format(plan.low)
-      : decimal.format(plan.low) + '–' + decimal.format(plan.high);
-    return (plan.approximate ? '≈ ' : '') + range + ' ' + unit;
-  }
-
   function openCard(org, trigger, focusRow) {
-    const content = get('card-content');
-    const top = node('div', 'arena-card-head');
-    const heading = node('h2', '', nameOf(org));
-    heading.id = 'arena-card-title';
-    const close = button('arena-card-close', '×', () => dialog.close());
-    close.setAttribute('aria-label', text.close);
-    top.append(heading, close);
-    content.replaceChildren(top);
-    if (metadata(org)) content.append(node('p', 'arena-org-meta', metadata(org)));
-    if (org.scope) content.append(node('p', 'arena-context', org.scope));
-    const { annual, interim, all } = companyReports(org);
-    const displayed = new Set([...annual, ...interim]);
-    reportSection(content, text.annual, annual, focusRow, true);
-    reportSection(content, text.moreRecent, interim, focusRow, !annual.length || org.category === 'manufacturers');
-    const otherReports = all.filter(report => !displayed.has(report));
-    if (otherReports.length) {
-      const archive = node('details', 'arena-report');
-      archive.open = otherReports.some(report => report.rows.includes(focusRow));
-      archive.append(node('summary', '', text.records));
-      for (const report of otherReports) {
-        // The enclosing summary already supplies the archive heading.
-        reportSection(archive, '', [report], focusRow);
-      }
-      content.append(archive);
-    }
-    if (!all.length) content.append(node('p', 'arena-empty', text.noReports));
-    if (org.plans.length) {
-      const plans = node('details', 'arena-report');
-      plans.append(node('summary', '', text.plans));
-      const list = node('ul', 'arena-report-list');
-      for (const plan of org.plans) {
-        const item = node('li');
-        const family = plan.family === 'total' ? '' : ' · ' + plan.family;
-        const fact = node('div');
-        fact.append(node('strong', '', metricName(plan.metric) + family), node('span', 'arena-value', planValue(plan)));
-        item.append(fact);
-        const issued = text.planIssue + ' ' + date(plan.issued);
-        // A December boundary is the encoded horizon when an issuer names only a year.
-        const target = plan.end ? ' · ' + text.planTarget + ' ' + (
-          plan.end.endsWith('-12-31') ? plan.end.slice(0, 4) : date(plan.end)
-        ) : '';
-        item.append(node('p', 'arena-context', issued + target));
-        if (plan.qualification) item.append(node('p', 'arena-context', plan.qualification));
-        item.append(source(plan.source));
-        if (plan.source.locator) item.append(node('span', 'arena-context', plan.source.locator));
-        list.append(item);
-      }
-      plans.append(list);
-      content.append(plans);
-    }
-    for (const gap of org.missing || []) {
-      const note = node('details', 'arena-report');
-      note.append(node('summary', '', text.segmentMetricMissing), node('p', 'arena-context', gap.reason));
-      const links = node('ul', 'arena-report-list');
-      for (const evidence of gap.sources) {
-        const item = node('li');
-        item.append(source(evidence), node('span', 'arena-context', evidence.locator));
-        links.append(item);
-      }
-      note.append(links);
-      content.append(note);
-    }
-    if (org.sources.length) {
-      content.append(node('h3', '', text.sources));
-      const sources = node('ul', 'arena-report-list');
-      for (const evidence of org.sources) {
-        const row = node('li');
-        row.append(source(evidence));
-        sources.append(row);
-      }
-      content.append(sources);
-    }
+    const close = renderProfile(get('card-content'), org, {
+      title: nameOf(org), close: () => dialog.close(), text, lang, metricName, format,
+      period, date, companyReports, source, focusRow,
+    });
     setUrl(org);
     dialog.showModal();
+    dialog.scrollTop = 0;
     close.focus();
     dialog.addEventListener('close', () => {
       setUrl();

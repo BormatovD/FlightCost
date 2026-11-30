@@ -19,6 +19,7 @@ def page(lang: str, *, probe: bool = False) -> str:
     query = "?probe=dev" if probe else ""
     head = seo.head(lang, f"{title} | FlightCost", desc, f"{seo.site()}/{lang}{PATH}", seo.alternates(PATH))
     head += f'<link rel="stylesheet" href="/arena.css{query}">'
+    head += f'<link rel="stylesheet" href="/arena-profile.css{query}">'
     body = f"""
 <div class="arena" id="arena" data-testid="arena">
   <div class="arena-title"><h1>{title}</h1><span id="arena-as-of"></span></div>

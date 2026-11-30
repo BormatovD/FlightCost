@@ -61,6 +61,8 @@ ARENA_ASSETS = {
     "/arena-chart.js": "text/javascript; charset=utf-8",
     "/arena-model.js": "text/javascript; charset=utf-8",
     "/arena-copy.js": "text/javascript; charset=utf-8",
+    "/arena-profile.js": "text/javascript; charset=utf-8",
+    "/arena-profile.css": "text/css; charset=utf-8",
     "/arena-data.json": "application/json; charset=utf-8",
 }
 FORECAST_OUTPUTS = forecast_site.OUTPUTS

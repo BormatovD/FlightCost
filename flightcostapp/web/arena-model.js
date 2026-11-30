@@ -8,15 +8,19 @@ export const defaults = {
     'deliveries', 'backlog', 'revenue', 'external_revenue', 'operating_margin', 'operating_income',
     'ebitda', 'adjusted_operating_margin', 'adjusted_operating_income',
   ] },
-  lessors: { ids: ['aercap', 'boc-aviation'], metrics: ['owned_aircraft', 'managed_aircraft', 'aircraft_on_order'] },
+  lessors: { ids: ['aercap', 'boc-aviation'], metrics: ['owned_aircraft', 'managed_aircraft', 'aircraft_on_order', 'new_aircraft_commitments'] },
   mro: { ids: ['lufthansa-technik', 'afi-klm-em'], metrics: [
     'revenue', 'external_revenue', 'operating_margin', 'operating_income',
-    'adjusted_operating_margin', 'adjusted_operating_income',
+    'adjusted_operating_margin', 'adjusted_operating_income', 'base_maintenance_checks', 'line_maintenance_events',
   ] },
 };
 
+function isAnnual(row) {
+  return (row.period === 'year' && Boolean(row.start)) || row.annualSnapshot;
+}
+
 export function annualRows(org, metric) {
-  return (org?.observations || []).filter(row => row.metric === metric && row.period === 'year' && row.start && !row.family);
+  return (org?.observations || []).filter(row => row.metric === metric && isAnnual(row) && !row.family);
 }
 
 function byYear(rows, year) {
@@ -106,15 +110,17 @@ export function companyReports(org) {
   const periods = new Map();
   for (const row of org.observations) {
     const key = [row.period, row.start, row.end].join('|');
-    if (!periods.has(key)) periods.set(key, { kind: row.period, start: row.start, end: row.end, rows: [] });
+    if (!periods.has(key)) periods.set(key, { kind: row.period, start: row.start, end: row.end, rows: [], annual: false });
+    if (isAnnual(row)) periods.get(key).annual = true;
     periods.get(key).rows.push(row);
   }
   const ordered = [...periods.values()].sort((a, b) => b.end.localeCompare(a.end));
-  const annual = ordered.filter(period => period.kind === 'year').slice(0, 3);
+  const annualEnds = [...new Set(ordered.filter(period => period.annual).map(period => period.end))].slice(0, 3);
+  const annual = ordered.filter(period => period.annual && annualEnds.includes(period.end));
   const latestAnnual = annual[0]?.end || '';
   const modernKinds = new Set();
   const interim = ordered.filter(period => {
-    if (period.kind === 'year' || period.end < latestAnnual || modernKinds.has(period.kind)) return false;
+    if (period.annual || period.end < latestAnnual || modernKinds.has(period.kind)) return false;
     modernKinds.add(period.kind);
     return true;
   });

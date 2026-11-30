@@ -106,3 +106,33 @@ test('commercial manufacturer segment finance keeps currency and EBITDA scope vi
   assert.equal(trendGroups(peers, 'revenue', 2025).groups.length, 2);
   assert.ok(peers[2].missing[0].metrics.includes('ebitda'));
 });
+
+test('accepted drafts and new manufacturers keep period, scope and program facts', async () => {
+  const { annualRows } = await model;
+  const [atr, avolon, sia, comac, uac] = find('atr', 'avolon', 'sia-engineering', 'comac', 'uac');
+  assert.deepEqual(annualRows(atr, 'deliveries').map(row => row.value), [32, 35, 36]);
+  assert.deepEqual(annualRows(atr, 'backlog').map(row => row.value), [134, 95, 111]);
+  assert.equal(atr.plans[0].unit, 'percent');
+  assert.equal(annualRows(avolon, 'owned_aircraft')[0].value, 596);
+  assert.equal(annualRows(avolon, 'managed_aircraft')[0].value, 36);
+  assert.equal(annualRows(avolon, 'new_aircraft_commitments')[0].value, 500);
+  assert.equal(annualRows(avolon, 'aircraft_on_order').length, 0);
+  assert.equal(annualRows(sia, 'revenue')[0].value, 1422850000);
+  assert.equal(annualRows(sia, 'revenue')[0].end, '2026-03-31');
+  assert.deepEqual(annualRows(comac, 'deliveries').map(row => row.value), [47, 25]);
+  const c919 = comac.observations.find(row => row.family === 'C919' && row.metric === 'deliveries' && row.end === '2025-12-31');
+  assert.equal(c919.value, 15);
+  assert.equal(c919.relatedSources.length, 2);
+  assert.equal(annualRows(uac, 'deliveries').length, 0);
+  assert.equal(uac.plans.filter(plan => plan.target_precision === 'month').reduce((n, plan) => n + plan.value, 0), 11);
+});
+
+test('profile headline financials include comparable-length series and calculation evidence', async () => {
+  const { annualRows } = await model;
+  const [ryanair, wizz] = find('ryanair', 'wizz-air');
+  assert.deepEqual(annualRows(ryanair, 'ebitda').map(row => row.value), [3747600000, 2772400000, 3120200000]);
+  assert.match(annualRows(ryanair, 'ebitda')[0].definition, /^Calculated EBITDA/);
+  assert.equal(annualRows(ryanair, 'net_profit')[0].value, 2173700000);
+  assert.equal(annualRows(wizz, 'ebitda')[0].value, 1318300000);
+  assert.doesNotMatch(annualRows(wizz, 'ebitda')[0].definition, /^Calculated EBITDA/);
+});
