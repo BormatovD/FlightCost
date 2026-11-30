@@ -339,6 +339,36 @@ class RouteChargeTests(unittest.TestCase):
             "set": "charge_context.KLAS.carrier_type=cargo"})["ticket_fees"])
         self.assertEqual(self.route("MCO", "LAS")["ticket_fees"]["airport"], "KMCO")
 
+    def test_arlanda_state_security_waits_for_explicit_return_and_count(self):
+        self.store.commit_facts([
+            Fact("airport", "ARN", "2024-01-01", value_text="59.652,17.919|ESSA|SE|Arlanda"),
+            Fact("fx", "SEK", "2026-11-30", value=10),
+        ])
+        catalog = Path(__file__).resolve().parents[1] / "data" / "charges"
+        for name in ("ESSA-2026.json", "ESSA-2027-03-01-security-state.json"):
+            self.store.commit_facts(airport_charges.parse((catalog / name).read_bytes(),
+                                                         {"source_id": "test", "node": "src_airport_tariff"}))
+
+        prefix = "charge_context.ESSA."
+        article = "ESSA/security_state"
+
+        def example(day, **conditions):
+            branch = {"carrier_type": "passenger", "pax_type": "local", **conditions}
+            fields = "~".join(f"{prefix}{k}={v}" for k, v in branch.items())
+            return self.route("ARN", "FRA", as_of=day, **{"set": fields})
+
+        self.assertEqual(example("2027-02-28")["charge_lines"][article], 145 * 46 / 10)
+        first_day = "2027-03-01"
+        estimate = example(first_day, pfc_pax=100)
+        self.assertNotIn(article, estimate["charge_lines"])
+        self.assertIn("return_technical", estimate["charge_gaps"]["ESSA"]["missing_input"])
+        exact = example(first_day, pfc_pax=100, return_technical="false")
+        self.assertEqual(exact["charge_lines"][article], 100 * 77 / 10)
+        for alternatives in ({"return_technical": "true"}, {"pax_type": "transfer"}):
+            exempt = example(first_day, **alternatives)
+            self.assertNotIn(article, exempt["charge_lines"])
+            self.assertNotIn("security_state", exempt["charge_gaps"]["ESSA"]["lost_codes"])
+
     def test_malta_retains_only_applicable_regional_components(self):
         from flightcostapp.econ import regional_charge_k
         from flightcostapp.charge_components import component_estimates

@@ -1,0 +1,30 @@
+{
+  "icao": "VABB",
+  "valid_from": "2025-05-16",
+  "source": "AERA 01/2025-26, CSMIA, Annexure 1A B, pp. 501–502, Remote Stands",
+  "source_url": "https://aera.gov.in/uploads/airports/17466350622028.pdf",
+  "partial": true,
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 13.5,
+      "base": "per_tonne_hour_above",
+      "events": "turnaround",
+      "currency": "INR",
+      "when": {
+        "parking_area": "remote",
+        "stand": "apron",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Платная удалённая позиция, время on/off-block. Первые 2 ч бесплатно, начатые тонны и часы округляются вверх.",
+      "threshold": 2,
+      "round_mtow": "ceil_tonne",
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    }
+  ]
+}

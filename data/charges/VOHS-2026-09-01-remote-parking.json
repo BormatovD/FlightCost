@@ -1,0 +1,30 @@
+{
+  "icao": "VOHS",
+  "valid_from": "2026-09-01",
+  "source": "AERA 15/2026-27, Hyderabad, Annexure I B, p. 541, Remote Stand, first column",
+  "source_url": "https://aera.gov.in/uploads/airports/17875898143972.pdf",
+  "partial": true,
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 17,
+      "base": "per_tonne_hour_above",
+      "events": "turnaround",
+      "currency": "INR",
+      "when": {
+        "parking_area": "remote",
+        "stand": "apron",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "Первый утверждённый период. Явно указанная платная удалённая позиция, время без руления. Первые 2 ч бесплатно, ближайшая MTOW и начатый платный час.",
+      "threshold": 2,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-04-01"
+    }
+  ]
+}

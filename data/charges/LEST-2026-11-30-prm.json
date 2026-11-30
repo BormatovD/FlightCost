@@ -1,0 +1,37 @@
+{
+  "icao": "LEST",
+  "publisher": "Aena SME S.A.",
+  "valid_from": "2026-11-30",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "source": "Aena, Guía de Tarifas 2026, edición agosto, §§2 y 2.2.1, pp. 13,18",
+  "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf#page=18",
+  "icao_note": "Только PRM пассажирского коммерческого EEA/INTL при подтверждённом числе облагаемых местных и трансферных пассажиров.",
+  "rules": [
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.871044,
+      "currency": "EUR",
+      "events": "takeoff",
+      "valid_to": "2027-01-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "Aena, Guía de Tarifas 2026, §§2 и 2.2.1, с. 13 и 18. 0,87 EUR × 1,0012. Эту статью оплачивает перевозчик."
+    }
+  ],
+  "doubts": [
+    "Дата начала — срез подтверждения августовской редакции, совпадает с действующим ограниченным каноном посадки. Период заканчивается перед 01.01.2027."
+  ]
+}
