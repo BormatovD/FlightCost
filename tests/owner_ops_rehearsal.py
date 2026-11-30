@@ -293,8 +293,8 @@ def stage(work, name, price):
                         ignore=shutil.ignore_patterns("__pycache__"))
     arena = Path("data/industry-arena")
     (source / arena).mkdir()
-    for name in ("collection-queue.json", "collection-known.json"):
-        shutil.copy2(ROOT / arena / name, source / arena / name)
+    for filename in ("collection-queue.json", "collection-known.json"):
+        shutil.copy2(ROOT / arena / filename, source / arena / filename)
     (source / OBSERVER).mkdir(parents=True)
     shutil.copy2(ROOT / "research/index.yaml", source / "research/index.yaml")
     for path in (ROOT / OBSERVER).glob("*.py"):
@@ -316,8 +316,8 @@ def stage(work, name, price):
         stream.write(f"\n// Rehearsal release {name}\n")
     result = release("stage", source, work / "queue.json.gz", capture=True).strip()
     assert re.fullmatch("[0-9a-f]{64}", result), f"unexpected stage output: {result!r}"
-    for name in ("collection-queue.json", "collection-known.json"):
-        relative = arena / name
+    for filename in ("collection-queue.json", "collection-known.json"):
+        relative = arena / filename
         assert (OPS / "releases" / result / relative).read_bytes() == (ROOT / relative).read_bytes()
     return result
 
