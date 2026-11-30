@@ -1,0 +1,424 @@
+{
+  "observations": [
+    {
+      "slug": "airbus",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Airbus segment under IFRS. Includes commercial aircraft and associated services, ATR activities where reflected in the segment, and Airbus SE holding and bank activities. Airbus Helicopters and Airbus Defence and Space are separate segments.",
+      "scope_key": "airbus_ifrs_reportable_airbus_segment",
+      "values": {
+        "revenue": 47763000000,
+        "external_revenue": 46976000000,
+        "operating_income": 3610000000,
+        "operating_margin": 7.558151707388564,
+        "ebitda": 5207000000,
+        "adjusted_operating_income": 4818000000,
+        "adjusted_operating_margin": 10.087306073739088
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "title": "Airbus FY 2024 Financial Statements",
+        "locator": "Note 11, business segment table for FY 2023, Airbus column."
+      },
+      "metric_sources": {
+        "adjusted_operating_income": {
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2025-02-airbus-reports-full-year-fy-2024-results",
+          "title": "Airbus FY 2024 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2023, Airbus row."
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.airbus.com/en/newsroom/press-releases/2025-02-airbus-reports-full-year-fy-2024-results",
+          "title": "Airbus FY 2024 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2023, Airbus row."
+        },
+        "ebitda": {
+          "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+          "title": "Airbus FY 2024 Financial Statements",
+          "locator": "Note 11, Airbus segment, FY 2023: operating profit 3,610 plus the 1,597 depreciation and amortisation line, in EUR millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Airbus segment EBIT before financial result and income taxes, including the segment's share of equity-accounted investment results.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: reported segment EBIT plus the segment depreciation and amortisation line as presented in Note 11. Airbus does not publish segment EBITDA as a KPI. The add-back follows the issuer's aggregate line, which does not provide a separate segment breakdown of impairment.",
+        "adjusted_operating_income": "Issuer's EBIT Adjusted, an alternative performance measure that excludes specified programme, restructuring, foreign exchange and disposal or acquisition effects.",
+        "adjusted_operating_margin": "Calculated as issuer's segment EBIT Adjusted divided by total reported segment revenue, expressed as a percentage."
+      }
+    },
+    {
+      "slug": "airbus",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Airbus segment under IFRS. Includes commercial aircraft and associated services, ATR activities where reflected in the segment, and Airbus SE holding and bank activities. Airbus Helicopters and Airbus Defence and Space are separate segments.",
+      "scope_key": "airbus_ifrs_reportable_airbus_segment",
+      "values": {
+        "revenue": 50646000000,
+        "external_revenue": 49639000000,
+        "operating_income": 5133000000,
+        "operating_margin": 10.135055088259685,
+        "ebitda": 6773000000,
+        "adjusted_operating_income": 5093000000,
+        "adjusted_operating_margin": 10.056075504482092
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "title": "Airbus FY 2025 Financial Statements",
+        "locator": "Note 11, business segment table for FY 2024, Airbus column."
+      },
+      "metric_sources": {
+        "adjusted_operating_income": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/press-release-airbus-fy2025-results_hm0612.pdf",
+          "title": "Airbus FY 2025 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2024, Airbus row."
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/press-release-airbus-fy2025-results_hm0612.pdf",
+          "title": "Airbus FY 2025 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2024, Airbus row."
+        },
+        "ebitda": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+          "title": "Airbus FY 2025 Financial Statements",
+          "locator": "Note 11, Airbus segment, FY 2024: operating profit 5,133 plus the 1,640 depreciation and amortisation line, in EUR millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Airbus segment EBIT before financial result and income taxes, including the segment's share of equity-accounted investment results.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: reported segment EBIT plus the segment depreciation and amortisation line as presented in Note 11. Airbus does not publish segment EBITDA as a KPI. The add-back follows the issuer's aggregate line, which does not provide a separate segment breakdown of impairment.",
+        "adjusted_operating_income": "Issuer's EBIT Adjusted, an alternative performance measure that excludes specified programme, restructuring, foreign exchange and disposal or acquisition effects.",
+        "adjusted_operating_margin": "Calculated as issuer's segment EBIT Adjusted divided by total reported segment revenue, expressed as a percentage."
+      }
+    },
+    {
+      "slug": "airbus",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Airbus segment under IFRS. Includes commercial aircraft and associated services, ATR activities where reflected in the segment, and Airbus SE holding and bank activities. Airbus Helicopters and Airbus Defence and Space are separate segments.",
+      "scope_key": "airbus_ifrs_reportable_airbus_segment",
+      "values": {
+        "revenue": 52577000000,
+        "external_revenue": 51466000000,
+        "operating_income": 4555000000,
+        "operating_margin": 8.663484032942161,
+        "ebitda": 6998000000,
+        "adjusted_operating_income": 5470000000,
+        "adjusted_operating_margin": 10.403788728911882
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "title": "Airbus FY 2025 Financial Statements",
+        "locator": "Note 11, business segment table for FY 2025, Airbus column."
+      },
+      "metric_sources": {
+        "adjusted_operating_income": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/press-release-airbus-fy2025-results_hm0612.pdf",
+          "title": "Airbus FY 2025 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2025, Airbus row."
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/press-release-airbus-fy2025-results_hm0612.pdf",
+          "title": "Airbus FY 2025 Results",
+          "locator": "EBIT Adjusted by business segment, FY 2025, Airbus row."
+        },
+        "ebitda": {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+          "title": "Airbus FY 2025 Financial Statements",
+          "locator": "Note 11, Airbus segment, FY 2025: operating profit 4,555 plus the 2,443 depreciation and amortisation line, in EUR millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Airbus segment EBIT before financial result and income taxes, including the segment's share of equity-accounted investment results.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: reported segment EBIT plus the segment depreciation and amortisation line as presented in Note 11. Airbus does not publish segment EBITDA as a KPI. The add-back follows the issuer's aggregate line, which does not provide a separate segment breakdown of impairment.",
+        "adjusted_operating_income": "Issuer's EBIT Adjusted, an alternative performance measure that excludes specified programme, restructuring, foreign exchange and disposal or acquisition effects.",
+        "adjusted_operating_margin": "Calculated as issuer's segment EBIT Adjusted divided by total reported segment revenue, expressed as a percentage."
+      }
+    },
+    {
+      "slug": "boeing",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Boeing Commercial Airplanes (BCA) reportable segment. Defense, Space & Security and Global Services are separate segments. Total BCA revenue includes inter-segment sales, and group unallocated costs are not a BCA result.",
+      "scope_key": "boeing_us_gaap_bca_reportable_segment",
+      "values": {
+        "revenue": 33901000000,
+        "external_revenue": 33770000000,
+        "operating_income": -1635000000,
+        "operating_margin": -4.822866582106722,
+        "ebitda": -860000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "title": "Boeing FY 2025 Form 10-K",
+        "locator": "Summary of Business Segment Data, p. 59, FY 2023 column, Commercial Airplanes."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Note 24, p. 117, BCA revenue disaggregation, total revenues from contracts with customers, FY 2023."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Summary of Business Segment Data, p. 59, and Note 24, p. 120, FY 2023: segment result -1,635 plus BCA-recorded depreciation and amortization 464 plus allocated centrally managed depreciation and amortization 311, in USD millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Reported BCA segment operating loss under Boeing's US GAAP segment reporting, including commercial aircraft program accounting and the issuer's allocation of common costs.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: BCA segment operating result plus BCA-recorded depreciation and amortization and the disclosed BCA allocation of centrally managed depreciation and amortization. Boeing does not publish BCA EBITDA as a KPI."
+      }
+    },
+    {
+      "slug": "boeing",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Boeing Commercial Airplanes (BCA) reportable segment. Defense, Space & Security and Global Services are separate segments. Total BCA revenue includes inter-segment sales, and group unallocated costs are not a BCA result.",
+      "scope_key": "boeing_us_gaap_bca_reportable_segment",
+      "values": {
+        "revenue": 22861000000,
+        "external_revenue": 22726000000,
+        "operating_income": -7969000000,
+        "operating_margin": -34.8584926293688,
+        "ebitda": -7230000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "title": "Boeing FY 2025 Form 10-K",
+        "locator": "Summary of Business Segment Data, p. 59, FY 2024 column, Commercial Airplanes."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Note 24, p. 117, BCA revenue disaggregation, total revenues from contracts with customers, FY 2024."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Summary of Business Segment Data, p. 59, and Note 24, p. 120, FY 2024: segment result -7,969 plus BCA-recorded depreciation and amortization 400 plus allocated centrally managed depreciation and amortization 339, in USD millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Reported BCA segment operating loss under Boeing's US GAAP segment reporting, including commercial aircraft program accounting and the issuer's allocation of common costs.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: BCA segment operating result plus BCA-recorded depreciation and amortization and the disclosed BCA allocation of centrally managed depreciation and amortization. Boeing does not publish BCA EBITDA as a KPI."
+      }
+    },
+    {
+      "slug": "boeing",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Boeing Commercial Airplanes (BCA) reportable segment. Defense, Space & Security and Global Services are separate segments. Total BCA revenue includes inter-segment sales, and group unallocated costs are not a BCA result.",
+      "scope_key": "boeing_us_gaap_bca_reportable_segment",
+      "values": {
+        "revenue": 41494000000,
+        "external_revenue": 41332000000,
+        "operating_income": -7079000000,
+        "operating_margin": -17.060297874391477,
+        "ebitda": -6263000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+        "title": "Boeing FY 2025 Form 10-K",
+        "locator": "Summary of Business Segment Data, p. 59, FY 2025 column, Commercial Airplanes."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Note 24, p. 117, BCA revenue disaggregation, total revenues from contracts with customers, FY 2025."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+          "title": "Boeing FY 2025 Form 10-K",
+          "locator": "Summary of Business Segment Data, p. 59, and Note 24, p. 120, FY 2025: segment result -7,079 plus BCA-recorded depreciation and amortization 455 plus allocated centrally managed depreciation and amortization 361, in USD millions."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_revenue_before_eliminations",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Total segment revenue as reported, including inter-segment sales.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Reported BCA segment operating loss under Boeing's US GAAP segment reporting, including commercial aircraft program accounting and the issuer's allocation of common costs.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage.",
+        "ebitda": "Analytical calculation: BCA segment operating result plus BCA-recorded depreciation and amortization and the disclosed BCA allocation of centrally managed depreciation and amortization. Boeing does not publish BCA EBITDA as a KPI."
+      }
+    },
+    {
+      "slug": "embraer",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Embraer Commercial Aviation reportable segment under IFRS. Executive Aviation, Defense & Security, Services & Support and unallocated items are reported separately.",
+      "scope_key": "embraer_ifrs_commercial_aviation_segment",
+      "values": {
+        "revenue": 1846800000,
+        "external_revenue": 1846800000,
+        "operating_income": 23900000,
+        "operating_margin": 1.294130387697639
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+        "title": "Embraer FY 2025 Form 20-F",
+        "locator": "Note 35, segment results, p. F-78, FY 2023, Commercial Aviation."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+          "title": "Embraer FY 2025 Form 20-F",
+          "locator": "Note 35, segment revenue by geography and product, pp. F-78–F-79, FY 2023, Commercial Aviation."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_external_revenue",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Commercial Aviation segment revenue as presented in the consolidated segment table.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Commercial Aviation operating profit before financial result. Embraer allocates certain shared operating costs using segment revenue and shows other corporate items separately.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage."
+      }
+    },
+    {
+      "slug": "embraer",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Embraer Commercial Aviation reportable segment under IFRS. Executive Aviation, Defense & Security, Services & Support and unallocated items are reported separately.",
+      "scope_key": "embraer_ifrs_commercial_aviation_segment",
+      "values": {
+        "revenue": 2208600000,
+        "external_revenue": 2208600000,
+        "operating_income": 55200000,
+        "operating_margin": 2.4993208367291495
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+        "title": "Embraer FY 2025 Form 20-F",
+        "locator": "Note 35, segment results, p. F-77, FY 2024, Commercial Aviation."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+          "title": "Embraer FY 2025 Form 20-F",
+          "locator": "Note 35, segment revenue by geography and product, pp. F-78–F-79, FY 2024, Commercial Aviation."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_external_revenue",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Commercial Aviation segment revenue as presented in the consolidated segment table.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Commercial Aviation operating profit before financial result. Embraer allocates certain shared operating costs using segment revenue and shows other corporate items separately.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage."
+      }
+    },
+    {
+      "slug": "embraer",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Embraer Commercial Aviation reportable segment under IFRS. Executive Aviation, Defense & Security, Services & Support and unallocated items are reported separately.",
+      "scope_key": "embraer_ifrs_commercial_aviation_segment",
+      "values": {
+        "revenue": 2369800000,
+        "external_revenue": 2369800000,
+        "operating_income": 62900000,
+        "operating_margin": 2.654232424677188
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+        "title": "Embraer FY 2025 Form 20-F",
+        "locator": "Note 35, segment results, p. F-77, FY 2025, Commercial Aviation."
+      },
+      "metric_sources": {
+        "external_revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+          "title": "Embraer FY 2025 Form 20-F",
+          "locator": "Note 35, segment revenue by geography and product, pp. F-78–F-79, FY 2025, Commercial Aviation."
+        }
+      },
+      "benchmark_groups": {
+        "revenue": "oem_segment_external_revenue",
+        "external_revenue": "oem_segment_external_revenue"
+      },
+      "definitions": {
+        "revenue": "Commercial Aviation segment revenue as presented in the consolidated segment table.",
+        "external_revenue": "Revenue from external customers attributed to the reported segment.",
+        "operating_income": "Commercial Aviation operating profit before financial result. Embraer allocates certain shared operating costs using segment revenue and shows other corporate items separately.",
+        "operating_margin": "Calculated as reported segment operating income divided by reported segment revenue, expressed as a percentage."
+      }
+    }
+  ],
+  "missing": [
+    {
+      "slug": "embraer",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "metrics": [
+        "ebitda",
+        "adjusted_ebitda"
+      ],
+      "reason": "The audited segment note provides revenue and operating income, with no Commercial Aviation depreciation or amortization line. The official EBITDA reconciliation is for Embraer consolidated. Neither consolidated EBITDA nor consolidated depreciation and amortization can stand in for the segment.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000162828026021824/erj-20251231.htm",
+          "title": "Embraer FY 2025 Form 20-F",
+          "locator": "Note 35, segment results"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426000704/embjpr4q25_6k.htm",
+          "title": "Embraer FY 2025 Earnings Release",
+          "locator": "EBITDA reconciliations, pp. 22–23"
+        }
+      ]
+    }
+  ]
+}

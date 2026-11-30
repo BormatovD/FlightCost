@@ -1,0 +1,1524 @@
+[
+  {
+    "slug": "aeroflot-group",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидированные данные; финансовые показатели по МСФО.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 47330776,
+      "traffic_rpk": 123391271186,
+      "capacity_ask": 141007672318,
+      "load_factor": 87.5067782891476,
+      "flights": 313998,
+      "block_hours": 893693.7254809369,
+      "fleet_size": 349,
+      "revenue": 612194000000,
+      "operating_income": 182253000000,
+      "net_profit": -14021000000,
+      "adjusted_net_profit": -1025000000,
+      "ebitda": 318347000000,
+      "ebitda_margin": 52.00099968310698,
+      "adjusted_ebitda": 200597739008.65375,
+      "adjusted_ebitda_margin": 32.76702140312609,
+      "rask": 4.230826523074554,
+      "cask": 3.0490610399581564
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента.",
+      "operating_income": "Операционная прибыль как раскрыто в МСФО, после зачёта прочих операционных доходов/расходов нетто.",
+      "adjusted_net_profit": "Чистая прибыль, скорректированная эмитентом, в отдельной строке справочника.",
+      "ebitda": "Опубликованная EBITDA в определении эмитента. С 2025 года учитывает расходы на таможенные пошлины.",
+      "ebitda_margin": "Опубликованная EBITDA / выручка × 100. С 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+      "adjusted_ebitda": "EBITDA без страхового урегулирования и резервов по определению эмитента.",
+      "adjusted_ebitda_margin": "EBITDA без страхового урегулирования и резервов / выручка × 100.",
+      "rask": "Выручка от перевозок (включая пассажирскую и грузовую) / общие ASK. RUB на кресло-километр; методика эмитента.",
+      "cask": "Все операционные расходы после зачёта прочих операционных доходов / ASK. RUB на кресло-километр; методика эмитента."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_income": "airline-group",
+      "operating_margin": "airline-group",
+      "net_profit": "airline-group",
+      "passengers": "aeroflot-group-passengers",
+      "capacity_ask": "aeroflot-group-capacity_ask",
+      "traffic_rpk": "aeroflot-group-traffic_rpk",
+      "load_factor": "aeroflot-group-load_factor"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q9: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q12: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q15: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q18: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q33: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q36: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», Q59: Итого. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», Q10: Выручка",
+        "metrics": [
+          "revenue"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», Q18: Операционная прибыль",
+        "metrics": [
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», Q29: Прибыль/(убыток) за период",
+        "metrics": [
+          "net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», Q56: Скорректированная прибыль/(убыток)",
+        "metrics": [
+          "adjusted_net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», Q11: EBITDA. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», Q17: EBITDA маржа. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», Q21: EBITDA без страхового урегулирования и резервов. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», Q22: EBITDA маржа скорректированная. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», Q51: Выручка от перевозок. Выручка от перевозок / общие ASK, руб. на кресло-километр.",
+        "metrics": [
+          "rask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», Q120: Всего операционные расходы. Все операционные расходы с зачётом прочих операционных доходов (включая страховое урегулирование) / ASK. Показан положительный размер расходов.",
+        "metrics": [
+          "cask"
+        ]
+      }
+    ],
+    "series_keys": {
+      "ebitda": "aeroflot-group-ebitda-excludes-duties",
+      "ebitda_margin": "aeroflot-group-ebitda-excludes-duties",
+      "adjusted_ebitda": "aeroflot-group-ebitda-excludes-duties",
+      "adjusted_ebitda_margin": "aeroflot-group-ebitda-excludes-duties"
+    }
+  },
+  {
+    "slug": "aeroflot",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Авиакомпания «Аэрофлот», операционные показатели собственных рейсов и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 25207450,
+      "traffic_rpk": 75498897800,
+      "capacity_ask": 88100101300,
+      "load_factor": 85.6967207596162,
+      "flights": 156627,
+      "block_hours": 502763.85,
+      "fleet_size": 171
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q39: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q42: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q45: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q48: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q63: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q66: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», Q55: Аэрофлот. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rossiya-airlines",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Авиакомпания «Россия», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 9082399,
+      "traffic_rpk": 21942309047,
+      "capacity_ask": 25403731200,
+      "load_factor": 86.37435530336586,
+      "flights": 84111,
+      "block_hours": 204738.56666393697,
+      "fleet_size": 136
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q69: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q72: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q75: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q78: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q93: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q96: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», Q56: Россия (вкл. Дон, Орен). На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pobeda",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Авиакомпания «Победа», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 13040927,
+      "traffic_rpk": 25950064339,
+      "capacity_ask": 27503839818,
+      "load_factor": 94.35069615994814,
+      "flights": 73260,
+      "block_hours": 186191.308817,
+      "fleet_size": 42
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q131: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q134: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q137: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q140: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q155: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», Q158: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», Q57: Победа. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "aeroflot-group",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидированные данные; финансовые показатели по МСФО.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 55289072,
+      "traffic_rpk": 149073421864,
+      "capacity_ask": 166332305951,
+      "load_factor": 89.62385329276665,
+      "flights": 360471,
+      "block_hours": 1028237.9604624871,
+      "fleet_size": 352,
+      "revenue": 856785000000,
+      "operating_income": 99537000000,
+      "net_profit": 55020000000,
+      "adjusted_net_profit": 64235000000,
+      "ebitda": 214075000000,
+      "ebitda_margin": 24.985848258314512,
+      "adjusted_ebitda": 237592915000.0,
+      "adjusted_ebitda_margin": 27.730751005211346,
+      "rask": 5.043999090875082,
+      "cask": 4.55262130630882
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента.",
+      "operating_income": "Операционная прибыль как раскрыто в МСФО, после зачёта прочих операционных доходов/расходов нетто.",
+      "adjusted_net_profit": "Чистая прибыль, скорректированная эмитентом, в отдельной строке справочника.",
+      "ebitda": "Опубликованная EBITDA в определении эмитента. С 2025 года учитывает расходы на таможенные пошлины.",
+      "ebitda_margin": "Опубликованная EBITDA / выручка × 100. С 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+      "adjusted_ebitda": "EBITDA без страхового урегулирования и резервов по определению эмитента.",
+      "adjusted_ebitda_margin": "EBITDA без страхового урегулирования и резервов / выручка × 100.",
+      "rask": "Выручка от перевозок (включая пассажирскую и грузовую) / общие ASK. RUB на кресло-километр; методика эмитента.",
+      "cask": "Все операционные расходы после зачёта прочих операционных доходов / ASK. RUB на кресло-километр; методика эмитента."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_income": "airline-group",
+      "operating_margin": "airline-group",
+      "net_profit": "airline-group",
+      "passengers": "aeroflot-group-passengers",
+      "capacity_ask": "aeroflot-group-capacity_ask",
+      "traffic_rpk": "aeroflot-group-traffic_rpk",
+      "load_factor": "aeroflot-group-load_factor"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R9: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R12: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R15: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R18: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R33: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R36: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», R59: Итого. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», R10: Выручка",
+        "metrics": [
+          "revenue"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», R18: Операционная прибыль",
+        "metrics": [
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», R29: Прибыль/(убыток) за период",
+        "metrics": [
+          "net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», R56: Скорректированная прибыль/(убыток)",
+        "metrics": [
+          "adjusted_net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», R11: EBITDA. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», R17: EBITDA маржа. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», R21: EBITDA без страхового урегулирования и резервов. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», R22: EBITDA маржа скорректированная. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», R51: Выручка от перевозок. Выручка от перевозок / общие ASK, руб. на кресло-километр.",
+        "metrics": [
+          "rask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», R120: Всего операционные расходы. Все операционные расходы с зачётом прочих операционных доходов (включая страховое урегулирование) / ASK. Показан положительный размер расходов.",
+        "metrics": [
+          "cask"
+        ]
+      }
+    ],
+    "series_keys": {
+      "ebitda": "aeroflot-group-ebitda-excludes-duties",
+      "ebitda_margin": "aeroflot-group-ebitda-excludes-duties",
+      "adjusted_ebitda": "aeroflot-group-ebitda-excludes-duties",
+      "adjusted_ebitda_margin": "aeroflot-group-ebitda-excludes-duties"
+    }
+  },
+  {
+    "slug": "aeroflot",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Авиакомпания «Аэрофлот», операционные показатели собственных рейсов и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 30080042,
+      "traffic_rpk": 94284956500,
+      "capacity_ask": 106758147900,
+      "load_factor": 88.31640334217526,
+      "flights": 178479,
+      "block_hours": 593872.16,
+      "fleet_size": 174
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R39: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R42: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R45: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R48: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R63: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R66: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», R55: Аэрофлот. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rossiya-airlines",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Авиакомпания «Россия», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 11512164,
+      "traffic_rpk": 27144917193,
+      "capacity_ask": 30503269526,
+      "load_factor": 88.99018896929245,
+      "flights": 105752,
+      "block_hours": 240153.499992487,
+      "fleet_size": 136
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R69: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R72: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R75: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R78: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R93: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R96: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», R56: Россия (вкл. Дон, Орен). На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pobeda",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Авиакомпания «Победа», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 13696866,
+      "traffic_rpk": 27643548171,
+      "capacity_ask": 29070888525,
+      "load_factor": 95.09013853232408,
+      "flights": 76240,
+      "block_hours": 194212.30047,
+      "fleet_size": 42
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R131: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R134: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R137: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R140: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R155: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», R158: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», R57: Победа. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "aeroflot-group",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидированные данные; финансовые показатели по МСФО.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 55340330,
+      "traffic_rpk": 154089150410,
+      "capacity_ask": 170875246750,
+      "load_factor": 90.17640257482175,
+      "flights": 361081,
+      "block_hours": 1061913.7432983988,
+      "fleet_size": 352,
+      "revenue": 902261000000,
+      "operating_income": 138638000000,
+      "net_profit": 105505000000,
+      "adjusted_net_profit": 22610000000,
+      "ebitda": 253650000000,
+      "ebitda_margin": 28.11270796366018,
+      "adjusted_ebitda": 185035774220.33,
+      "adjusted_ebitda_margin": 20.508009790995064,
+      "rask": 5.1577335908075295,
+      "cask": 4.468891864233695
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента.",
+      "operating_income": "Операционная прибыль как раскрыто в МСФО, после зачёта прочих операционных доходов/расходов нетто.",
+      "adjusted_net_profit": "Чистая прибыль, скорректированная эмитентом, в отдельной строке справочника.",
+      "ebitda": "Опубликованная EBITDA в определении эмитента. С 2025 года учитывает расходы на таможенные пошлины.",
+      "ebitda_margin": "Опубликованная EBITDA / выручка × 100. С 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+      "adjusted_ebitda": "EBITDA без страхового урегулирования и резервов по определению эмитента.",
+      "adjusted_ebitda_margin": "EBITDA без страхового урегулирования и резервов / выручка × 100.",
+      "rask": "Выручка от перевозок (включая пассажирскую и грузовую) / общие ASK. RUB на кресло-километр; методика эмитента.",
+      "cask": "Все операционные расходы после зачёта прочих операционных доходов / ASK. RUB на кресло-километр; методика эмитента."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_income": "airline-group",
+      "operating_margin": "airline-group",
+      "net_profit": "airline-group",
+      "passengers": "aeroflot-group-passengers",
+      "capacity_ask": "aeroflot-group-capacity_ask",
+      "traffic_rpk": "aeroflot-group-traffic_rpk",
+      "load_factor": "aeroflot-group-load_factor"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S9: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S12: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S15: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S18: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S33: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S36: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», S59: Итого. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», S10: Выручка",
+        "metrics": [
+          "revenue"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», S18: Операционная прибыль",
+        "metrics": [
+          "operating_income"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», S29: Прибыль/(убыток) за период",
+        "metrics": [
+          "net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Profit and Loss, OCI», S56: Скорректированная прибыль/(убыток)",
+        "metrics": [
+          "adjusted_net_profit"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», S11: EBITDA. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», S17: EBITDA маржа. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», S21: EBITDA без страхового урегулирования и резервов. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «EBITDA», S22: EBITDA маржа скорректированная. Строка 24: с 2025 года EBITDA учитывает расходы на таможенные пошлины.",
+        "metrics": [
+          "adjusted_ebitda_margin"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», S51: Выручка от перевозок. Выручка от перевозок / общие ASK, руб. на кресло-километр.",
+        "metrics": [
+          "rask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «RASK-CASK», S120: Всего операционные расходы. Все операционные расходы с зачётом прочих операционных доходов (включая страховое урегулирование) / ASK. Показан положительный размер расходов.",
+        "metrics": [
+          "cask"
+        ]
+      }
+    ],
+    "series_keys": {
+      "ebitda": "aeroflot-group-ebitda-includes-duties",
+      "ebitda_margin": "aeroflot-group-ebitda-includes-duties",
+      "adjusted_ebitda": "aeroflot-group-ebitda-includes-duties",
+      "adjusted_ebitda_margin": "aeroflot-group-ebitda-includes-duties"
+    }
+  },
+  {
+    "slug": "aeroflot",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Авиакомпания «Аэрофлот», операционные показатели собственных рейсов и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 29547310,
+      "traffic_rpk": 99915551600,
+      "capacity_ask": 111944126700,
+      "load_factor": 89.25484037922286,
+      "flights": 172720,
+      "block_hours": 622084.6599999999,
+      "fleet_size": 174
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S39: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S42: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S45: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S48: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S63: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S66: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», S55: Аэрофлот. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rossiya-airlines",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Авиакомпания «Россия», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 12022212,
+      "traffic_rpk": 26767280114,
+      "capacity_ask": 30017780980,
+      "load_factor": 89.17141520832031,
+      "flights": 111513,
+      "block_hours": 245263.48332839893,
+      "fleet_size": 136
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S69: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S72: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S75: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S78: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S93: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S96: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», S56: Россия (вкл. Дон, Орен). На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pobeda",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Авиакомпания «Победа», операционные показатели и парк перевозчика.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 13770808,
+      "traffic_rpk": 27406318696,
+      "capacity_ask": 28913339070,
+      "load_factor": 94.78780236917132,
+      "flights": 76848,
+      "block_hours": 194565.59996999998,
+      "fleet_size": 42
+    },
+    "metric_definitions": {
+      "load_factor": "Выполненный пассажирооборот (RPK) / предельный пассажирооборот (ASK) × 100.",
+      "fleet_size": "Количество самолётов на конец года по таблице состава парка.",
+      "block_hours": "Налёт часов в определении эмитента."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "capacity_ask": "seat-distance-operator",
+      "load_factor": "passenger-distance-load-operator"
+    },
+    "documents": [
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S131: Пассажиропоток, тыс.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S134: Пассажирооборот, млн пкм",
+        "metrics": [
+          "traffic_rpk"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S137: Предельный пассажирооборот, млн ккм",
+        "metrics": [
+          "capacity_ask"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S140: Занятость кресел, %",
+        "metrics": [
+          "load_factor"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S155: Количество рейсов",
+        "metrics": [
+          "flights"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «AFLT - Operating - abs», S158: Налет часов",
+        "metrics": [
+          "block_hours"
+        ]
+      },
+      {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "label": "Аэрофлот, Справочник аналитика, август 2026",
+        "evidence": "Лист «Fleet», S57: Победа. На конец года. Справочник для 2025 года отдельно уточняет охват пассажирских ВС.",
+        "metrics": [
+          "fleet_size"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "s7-airlines",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "S7 Airlines, операционные показатели перевозчика из ESG-отчёта S7 Group; выручка АО «Авиакомпания „Сибирь“» по РСБУ.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 15900000,
+      "capacity_ask": 41986000000,
+      "traffic_rpk": 38816000000,
+      "load_factor": 92.5,
+      "flights": 114202,
+      "fuel_energy": 37069228.43
+    },
+    "metric_definitions": {
+      "passengers": "Пассажиры S7 Airlines по отдельному графику эмитента, округлено до 0,1 млн. Операционные показатели SASB раскрыты в отдельной таблице.",
+      "load_factor": "Занятость пассажирских кресел по таблице SASB (RPK/ASK).",
+      "flights": "Количество вылетов по таблице SASB. Границы показателя могут отличаться от пассажиропотока."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "capacity_ask": "seat-distance-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "load_factor": "passenger-distance-load-operator",
+      "revenue": "airline-ras-entity"
+    },
+    "documents": [
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Раздел «Забота о клиентах и местных сообществах», стр. 93–94, график пассажиров за 2023–2025 годы.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 158, таблица SASB, колонка 2023, показатели TR-AL-000.A/B/C/E.",
+        "metrics": [
+          "capacity_ask",
+          "traffic_rpk",
+          "load_factor",
+          "flights"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 157, таблица SASB, строка TR-AL-110a.3",
+        "metrics": [
+          "fuel_energy"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "s7-airlines",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "S7 Airlines, операционные показатели перевозчика из ESG-отчёта S7 Group; выручка АО «Авиакомпания „Сибирь“» по РСБУ.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 12900000,
+      "capacity_ask": 35920000000,
+      "traffic_rpk": 33623000000,
+      "load_factor": 93.6,
+      "flights": 98760,
+      "fuel_energy": 32007008.52
+    },
+    "metric_definitions": {
+      "passengers": "Пассажиры S7 Airlines по отдельному графику эмитента, округлено до 0,1 млн. Операционные показатели SASB раскрыты в отдельной таблице.",
+      "load_factor": "Занятость пассажирских кресел по таблице SASB (RPK/ASK).",
+      "flights": "Количество вылетов по таблице SASB. Границы показателя могут отличаться от пассажиропотока."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "capacity_ask": "seat-distance-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "load_factor": "passenger-distance-load-operator",
+      "revenue": "airline-ras-entity"
+    },
+    "documents": [
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Раздел «Забота о клиентах и местных сообществах», стр. 93–94, график пассажиров за 2023–2025 годы.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 158, таблица SASB, колонка 2024, показатели TR-AL-000.A/B/C/E.",
+        "metrics": [
+          "capacity_ask",
+          "traffic_rpk",
+          "load_factor",
+          "flights"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 157, таблица SASB, строка TR-AL-110a.3",
+        "metrics": [
+          "fuel_energy"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "s7-airlines",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "S7 Airlines, операционные показатели перевозчика из ESG-отчёта S7 Group; выручка АО «Авиакомпания „Сибирь“» по РСБУ.",
+    "currency": "RUB",
+    "values": {
+      "passengers": 12800000,
+      "capacity_ask": 35883000000,
+      "traffic_rpk": 33819000000,
+      "load_factor": 94.2,
+      "flights": 98826,
+      "revenue": 208286653000,
+      "fuel_energy": 34055190.23
+    },
+    "metric_definitions": {
+      "passengers": "Пассажиры S7 Airlines по отдельному графику эмитента, округлено до 0,1 млн. Операционные показатели SASB раскрыты в отдельной таблице.",
+      "load_factor": "Занятость пассажирских кресел по таблице SASB (RPK/ASK).",
+      "flights": "Количество вылетов по таблице SASB. Границы показателя могут отличаться от пассажиропотока.",
+      "revenue": "Выручка АО «Авиакомпания „Сибирь“» по РСБУ; включает все виды выручки юридического лица."
+    },
+    "benchmark_groups": {
+      "passengers": "passengers-carried-operator",
+      "capacity_ask": "seat-distance-operator",
+      "traffic_rpk": "passenger-distance-operator",
+      "load_factor": "passenger-distance-load-operator",
+      "revenue": "airline-ras-entity"
+    },
+    "documents": [
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Раздел «Забота о клиентах и местных сообществах», стр. 93–94, график пассажиров за 2023–2025 годы.",
+        "metrics": [
+          "passengers"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, Отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 158, таблица SASB, колонка 2025, показатели TR-AL-000.A/B/C/E.",
+        "metrics": [
+          "capacity_ask",
+          "traffic_rpk",
+          "load_factor",
+          "flights"
+        ]
+      },
+      {
+        "url": "https://bo.nalog.ru/",
+        "label": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025 год",
+        "evidence": "ИНН 5448100656. Отчёт о финансовых результатах, стр. 4, строка 2110 (тыс. руб.). Сверено с принятой выпиской FlightCost от 17 сентября 2026.",
+        "metrics": [
+          "revenue"
+        ]
+      },
+      {
+        "url": "https://rspp.ru/upload/uf/1dd/h5k44mg5bd4u0f3a1ujhfpggwglq3h7q/s7-ESG_2025.pdf",
+        "label": "S7 Group, отчёт об устойчивом развитии за 2025 год",
+        "evidence": "Стр. 157, таблица SASB, строка TR-AL-110a.3",
+        "metrics": [
+          "fuel_energy"
+        ]
+      }
+    ]
+  }
+]

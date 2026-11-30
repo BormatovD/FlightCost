@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "norse-atlantic",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Norse Atlantic ASA and its consolidated subsidiaries. Group IFRS financial statements cover the reported group as one operating segment, including scheduled own-network services and charter/ACMI activities.",
+    "currency": "USD",
+    "values": {
+      "revenue": 439436000,
+      "operating_income": -135223000
+    },
+    "metric_definitions": {
+      "revenue": "Total operating revenue as reported in the consolidated income statement.",
+      "operating_income": "Reported group operating loss after variable aircraft rentals and depreciation and amortization, before interest, other financial result and tax."
+    },
+    "documents": [
+      {
+        "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2025/04/30/644831_Norse_2024_Annual_Report.pdf",
+        "label": "Norse Atlantic ASA Annual Report 2024",
+        "evidence": "p. 84, consolidated statement of comprehensive income, 2023 column, revenue and operating profit/(loss), in USD thousands.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "norse-atlantic",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Norse Atlantic ASA and its consolidated subsidiaries. Group IFRS financial statements cover the reported group as one operating segment, including scheduled own-network services and charter/ACMI activities.",
+    "currency": "USD",
+    "values": {
+      "revenue": 588106000,
+      "operating_income": -97017000
+    },
+    "metric_definitions": {
+      "revenue": "Total operating revenue as reported in the consolidated income statement.",
+      "operating_income": "Reported group operating loss after variable aircraft rentals and depreciation and amortization, before interest, other financial result and tax."
+    },
+    "documents": [
+      {
+        "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/04/30/671967_Norse_2025_Annual_Report.pdf",
+        "label": "Norse Atlantic ASA Annual Report 2025",
+        "evidence": "p. 90, consolidated statement of comprehensive income, 2024 column, revenue and operating profit/(loss), in USD thousands.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "norse-atlantic",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Norse Atlantic ASA and its consolidated subsidiaries. Group IFRS financial statements cover the reported group as one operating segment, including scheduled own-network services and charter/ACMI activities.",
+    "currency": "USD",
+    "values": {
+      "revenue": 734042000,
+      "operating_income": -20094000
+    },
+    "metric_definitions": {
+      "revenue": "Total operating revenue as reported in the consolidated income statement. The 2025 revenue includes a USD 28.7 million gain on lease modifications (Note 4.1, p. 103).",
+      "operating_income": "Reported group operating loss after variable aircraft rentals and depreciation and amortization, before interest, other financial result and tax."
+    },
+    "documents": [
+      {
+        "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/04/30/671967_Norse_2025_Annual_Report.pdf",
+        "label": "Norse Atlantic ASA Annual Report 2025",
+        "evidence": "p. 90, consolidated statement of comprehensive income, 2025 column, revenue and operating profit/(loss), in USD thousands.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  }
+]

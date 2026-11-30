@@ -12,6 +12,8 @@ from pathlib import Path
 import sqlite3
 from urllib.parse import urlsplit
 
+from arena_benchmarks import AMOUNTS, CARDS, catalog_rows
+
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "data/industry-arena"
 OUTPUT = ROOT / "flightcostapp/web/arena-data.json"
@@ -21,11 +23,13 @@ AIRLINE_METRICS = {
     "capacity_ask", "traffic_rpk", "net_profit",
     "a320neo_fleet", "a321neo_order_size", "a330neo_fleet", "aircraft_deliveries",
 }
-MONEY = {"revenue", "external_revenue", "operating_profit", "net_profit",
-         "operating_income", "adjusted_operating_income"}
-PERCENT = {"operating_margin", "adjusted_operating_margin", "load_factor"}
+MONEY = {"revenue", "external_revenue", "operating_profit", "net_profit", *AMOUNTS.values(),
+         "operating_expense_before_other_income", "operating_income", "adjusted_operating_income",
+         "ebitda", "adjusted_ebitda", "adjusted_net_profit"}
+PERCENT = {"operating_margin", "adjusted_operating_margin", "load_factor", "ebitda_margin",
+           "adjusted_ebitda_margin"}
 AIRCRAFT = {"deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_aircraft", "aircraft_on_order",
-            "a320neo_fleet", "a321neo_order_size", "a330neo_fleet", "aircraft_deliveries"}
+            "a320neo_fleet", "a321neo_order_size", "a330neo_fleet", "aircraft_deliveries", "fleet_average"}
 SCALE = {"million": 1_000_000, "million passengers": 1_000_000, "million ASK": 1_000_000, "million RPK": 1_000_000}
 AIRCRAFT_MAKERS = {"airbus": "Airbus", "boeing": "Boeing", "embraer": "Embraer"}
 
@@ -56,7 +60,10 @@ def unit_for(metric):
         return "percent"
     if metric in AIRCRAFT:
         return "aircraft"
-    return {"passengers": "passengers", "capacity_ask": "ASK", "traffic_rpk": "RPK"}[metric]
+    return {"passengers": "passengers", "capacity_ask": "ASK", "traffic_rpk": "RPK",
+            "block_hours": "hours", "flight_hours": "hours", "flights": "flights", "employees": "people",
+            "fuel_mass": "tonnes", "fuel_energy": "gigajoules", "rask": "currency_per_ask",
+            "cask": "currency_per_ask", "cask_ex_fuel": "currency_per_ask"}[metric]
 
 
 def add(org, metric, start, end, period, value, currency, evidence, scope, series,
@@ -66,10 +73,11 @@ def add(org, metric, start, end, period, value, currency, evidence, scope, serie
         raise ValueError((org["id"], metric, end, value, scope, evidence))
     if start and date.fromisoformat(start) > date.fromisoformat(end):
         raise ValueError(f"Backwards period for {org['id']}: {start}–{end}")
-    if unit == "currency" and (not currency or len(currency) != 3):
+    monetary = unit in {"currency", "currency_per_ask"}
+    if monetary and (not currency or len(currency) != 3):
         raise ValueError(f"Currency missing for {org['id']} {metric}")
     org["observations"].append({
-        "metric": metric, "value": value, "unit": unit, "currency": currency if unit == "currency" else None,
+        "metric": metric, "value": value, "unit": unit, "currency": currency if monetary else None,
         "start": start, "end": end, "period": period, "scope": scope, "series": series, "bench": bench,
         "definition": definition, "source": evidence, "priority": priority,
     })
@@ -77,7 +85,19 @@ def add(org, metric, start, end, period, value, currency, evidence, scope, serie
         org["observations"][-1]["family"] = family
 
 
-def airlines(db):
+def ensure_airline(orgs, slug, name=None):
+    if slug not in orgs:
+        metadata = {**CARDS.get(slug, {})}
+        display = metadata.pop("name", name)
+        if "aliases" in metadata:
+            metadata["aliases"] = list(metadata["aliases"])
+        if not display:
+            raise ValueError(f"No catalog name for {slug}")
+        orgs[slug] = organization(slug, display, "airlines", **metadata)
+    return orgs[slug]
+
+
+def airlines(db, as_of):
     orgs = {}
     for row in db.execute("SELECT * FROM airline_roster ORDER BY slug"):
         card = json.loads(row["card_json"])
@@ -89,7 +109,7 @@ def airlines(db):
         SELECT p.roster_slug,p.period_start,p.period_end,p.months,p.label,p.scope,p.series, p.source_url AS report_url,
                m.metric,m.value,m.unit,m.currency,m.definition,m.basis,m.source_url,m.detail_json
         FROM airline_periods p JOIN airline_metrics m ON m.period_id=p.id
-        WHERE p.roster_slug IS NOT NULL AND p.period_end >= '2023-01-01'
+        WHERE p.roster_slug IS NOT NULL AND p.period_end >= '2023-01-01' AND p.series != 'accepted_flightcost'
         ORDER BY p.roster_slug,p.period_end,p.id,m.metric
     """):
         detail = json.loads(row["detail_json"])
@@ -111,27 +131,47 @@ def airlines(db):
         add(orgs[row["roster_slug"]], metric, row["period_start"], row["period_end"], period,
             row["value"] * SCALE.get(row["unit"], 1), row["currency"], evidence, scope, scope, bench,
             row["definition"], priority=2 if row["series"] == "primary_extract" else 1)
-    history = [*read(HISTORY / "airlines-history.json"), *read(HISTORY / "airlines-expanded-history.json")]
+    for row in catalog_rows(ROOT / "data/benchmarks", as_of):
+        if not is_public_link(row["url"]):
+            continue
+        org = ensure_airline(orgs, row["slug"], row["name"])
+        if row["code"] not in org.setdefault("aliases", []):
+            org["aliases"].append(row["code"])
+        evidence = source(row["url"], " ".join(row["title"].split()), row["locator"])
+        add(org, row["metric"], row["start"], row["end"], "year", row["value"], row["currency"],
+            evidence, row["scope"], row["slug"], definition=row["basis"], priority=1)
+
+    files = (
+        "airlines-history.json", "airlines-expanded-history.json",
+        "airlines-flightcost-history.json", "norse-history.json",
+    )
+    history = [row for filename in files for row in read(HISTORY / filename)]
     for row in history:
         slug = row["slug"]
-        values = row["values"]
-        definitions = row["metric_definitions"]
+        org = ensure_airline(orgs, slug, row.get("name"))
+        values = {**row["values"]}
+        definitions = row.get("metric_definitions", {})
         mapping = {metric: ("operating_profit" if metric == "operating_income" else metric) for metric in values}
-        if values["revenue"] > 0:
+        if values.get("revenue", 0) > 0 and "operating_income" in values and "operating_margin" not in values:
             values["operating_margin"] = 100 * values["operating_income"] / values["revenue"]
             mapping["operating_margin"] = "operating_margin"
         for raw_key, key in mapping.items():
-            doc_key = "operating_income" if raw_key == "operating_margin" else raw_key
+            doc_key = "operating_income" if raw_key == "operating_margin" and raw_key not in row["values"] else raw_key
             document = next(d for d in row["documents"] if doc_key in d["metrics"])
+            default_bench = None
             if key == "load_factor":
-                bench = "passenger-distance-load" if slug == "delta-air-lines" else "seat-count-load"
+                default_bench = {"ryanair": "seat-count-load", "wizz-air": "seat-count-load",
+                                 "delta-air-lines": "passenger-distance-load"}.get(slug)
             elif key == "passengers":
-                bench = "passenger-bookings"
-            else:
-                bench = "airline-group"
-            add(orgs[slug], key, row["fiscal_year_start"], row["fiscal_year_end"], "year", values[raw_key],
-                row["currency"], source(document["url"], document["label"], document["evidence"]),
-                row["scope"], slug, bench, definitions.get(raw_key) or ("Operating profit / revenue × 100" if key == "operating_margin" else None), priority=5)
+                default_bench = "passenger-bookings" if slug in {"ryanair", "wizz-air"} else None
+            elif key in {"revenue", "operating_profit", "operating_margin", "net_profit"}:
+                default_bench = "airline-group"
+            bench = row.get("benchmark_groups", {}).get(raw_key, default_bench)
+            add(org, key, row["fiscal_year_start"], row["fiscal_year_end"], "year", values[raw_key],
+                row.get("currency"), source(document["url"], document["label"], document["evidence"]),
+                row["scope"], row.get("series_keys", {}).get(raw_key, row.get("scope_key", slug)), bench,
+                definitions.get(raw_key) or ("Operating profit / revenue × 100" if key == "operating_margin" else None),
+                priority=5)
     return orgs
 
 
@@ -170,18 +210,27 @@ def manufacturers(db):
                 **guidance, "metric": "delivery_guidance", "family": "total", "end": row["end"],
                 "scope": row["scope"], "unit": "aircraft", "value": None,
             })
+    finance = read(HISTORY / "manufacturers-finance.json")
+    append_financial_observations(orgs, finance["observations"])
+    for missing in finance.get("missing", []):
+        orgs[missing["slug"]].setdefault("missing", []).append(missing)
     return orgs
+
+
+def append_financial_observations(orgs, rows):
+    for row in rows:
+        for metric, value in row["values"].items():
+            evidence = row.get("metric_sources", {}).get(metric, row["source"])
+            add(orgs[row["slug"]], metric, row["start"], row["end"], row.get("period", "year"),
+                value, row.get("currency"), evidence, row["scope"], row["scope_key"],
+                row.get("benchmark_groups", {}).get(metric), row.get("definitions", {}).get(metric), priority=5)
 
 
 def other_organizations():
     data = read(HISTORY / "lessors-mro-history.json")
     orgs = {row["slug"]: organization(row["slug"], row["name"], row["category"], scope=row["scope"])
             for row in data["organizations"]}
-    for row in data["observations"]:
-        for metric, value in row["values"].items():
-            evidence = row.get("metric_sources", {}).get(metric, row["source"])
-            add(orgs[row["slug"]], metric, row["start"], row["end"], "year", value, row.get("currency"), evidence,
-                row["scope"], row["scope_key"], row.get("benchmark_groups", {}).get(metric), priority=5)
+    append_financial_observations(orgs, data["observations"])
     return orgs
 
 
@@ -214,7 +263,7 @@ def main():
     with sqlite3.connect(f"{args.database.resolve().as_uri()}?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
         as_of = db.execute("SELECT value FROM metadata WHERE key='as_of'").fetchone()[0]
-        orgs = {**airlines(db), **manufacturers(db), **other_organizations()}
+        orgs = {**airlines(db, as_of), **manufacturers(db), **other_organizations()}
     organizations = select_observations(orgs, as_of)
     # Keep a stable line per organization so updates produce readable diffs.
     def encode(item):

@@ -1,9 +1,13 @@
 export const defaults = {
   airlines: { ids: ['ryanair', 'wizz-air'], metrics: [
     'operating_margin', 'passengers', 'load_factor', 'revenue', 'operating_profit',
-    'fleet_size', 'capacity_ask', 'traffic_rpk', 'net_profit',
+    'fleet_size', 'capacity_ask', 'traffic_rpk', 'net_profit', 'rask', 'cask', 'cask_ex_fuel',
+    'flights', 'block_hours', 'ebitda', 'operating_expense',
   ] },
-  manufacturers: { ids: ['airbus', 'boeing', 'embraer'], metrics: ['deliveries', 'backlog'] },
+  manufacturers: { ids: ['airbus', 'boeing', 'embraer'], metrics: [
+    'deliveries', 'backlog', 'revenue', 'external_revenue', 'operating_margin', 'operating_income',
+    'ebitda', 'adjusted_operating_margin', 'adjusted_operating_income',
+  ] },
   lessors: { ids: ['aercap', 'boc-aviation'], metrics: ['owned_aircraft', 'managed_aircraft', 'aircraft_on_order'] },
   mro: { ids: ['lufthansa-technik', 'afi-klm-em'], metrics: [
     'revenue', 'external_revenue', 'operating_margin', 'operating_income',
@@ -66,9 +70,12 @@ export function annualComparison(organizations, metric, reference) {
   const exactPeriod = rows.every(row => row && row.start === rows[0].start && row.end === rows[0].end)
     ? { start: rows[0].start, end: rows[0].end } : null;
   const items = organizations.map((org, index) => {
-    const row = latestAvailable ? series[index][0] : rows[index];
-    const delta = baseline && row && comparableKey(row) === baseline.key ? row.value - baseline.value : null;
-    return { org, row, delta };
+    const reported = rows[index];
+    const row = reported || series[index][0];
+    const outsideWindow = Boolean(row && !reported);
+    const delta = baseline && reported && comparableKey(reported) === baseline.key
+      ? reported.value - baseline.value : null;
+    return { org, row, delta, outsideWindow };
   });
   return { year, items, baseline, exactPeriod, latestAvailable };
 }

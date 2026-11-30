@@ -25,9 +25,10 @@ try {
 function initialize(text, { defaults, annualComparison, annualRows, companyReports, trendGroups }, drawTrend, data) {
   const get = id => base.querySelector('#arena-' + id);
   const orgs = new Map(data.organizations.map(org => [org.id, org]));
+  const nameOf = org => org.names?.[lang] || org.name;
   const categoryKeys = Object.keys(defaults);
   const categories = new Map(categoryKeys.map(key => [key,
-    data.organizations.filter(org => org.category === key).sort((a, b) => a.name.localeCompare(b.name, lang)),
+    data.organizations.filter(org => org.category === key).sort((a, b) => nameOf(a).localeCompare(nameOf(b), lang)),
   ]));
   const views = Object.fromEntries(categoryKeys.map(key => [key, {
     selected: new Set(defaults[key].ids.filter(id => orgs.has(id))),
@@ -44,11 +45,14 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
   const decimal = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
   const date = iso => iso ? dateFormat.format(new Date(iso + 'T00:00:00Z')) : '';
   const interpolate = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
-  const metricName = key => text.metrics[key] || key;
+  const metricName = key => section === 'manufacturers' && key === 'ebitda'
+    ? text.calculatedEbitda : text.metrics[key] || key;
+  const unitOf = row => row.unit === 'currency_per_ask'
+    ? row.currency + text.units.perAsk : row.currency || text.units[row.unit] || '';
   const format = (value, row, delta = false) => {
     const result = Math.abs(value) >= 1e6 ? abbreviated.format(value) : decimal.format(value);
     const sign = delta && value > 0 ? '+' : '';
-    const unit = row.currency || text.units[delta && row.unit === 'percent' ? 'percentagePoints' : row.unit] || '';
+    const unit = delta && row.unit === 'percent' ? text.units.percentagePoints : unitOf(row);
     return [sign + result, unit].filter(Boolean).join('\u00a0');
   };
   const period = row => row.start && row.start !== row.end
@@ -137,7 +141,7 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
   function renderRoster() {
     const all = categories.get(section);
     const query = view().search.normalize('NFKD').toLocaleLowerCase(lang).trim();
-    const visible = all.filter(org => [org.name, org.id, metadata(org)].some(value =>
+    const visible = all.filter(org => [nameOf(org), org.name, org.id, metadata(org), ...(org.aliases || [])].some(value =>
       value.normalize('NFKD').toLocaleLowerCase(lang).includes(query)));
     get('count').textContent = query
       ? interpolate(text.shown, { count: visible.length, total: all.length }) : all.length;
@@ -150,13 +154,13 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     for (const org of [...visible].sort((a, b) => Number(view().selected.has(b.id)) - Number(view().selected.has(a.id)))) {
       const row = node('li', 'arena-roster-row');
       const info = node('div');
-      info.append(button('arena-org', org.name, event => openCard(org, event.currentTarget)));
+      info.append(button('arena-org', nameOf(org), event => openCard(org, event.currentTarget)));
       if (metadata(org)) info.append(node('span', 'arena-org-meta', metadata(org)));
       const pick = node('label', 'arena-pick');
       const control = node('input');
       control.type = 'checkbox';
       control.checked = view().selected.has(org.id);
-      control.setAttribute('aria-label', interpolate(text.comparePick, { name: org.name }));
+      control.setAttribute('aria-label', interpolate(text.comparePick, { name: nameOf(org) }));
       control.addEventListener('change', () => {
         if (control.checked && view().selected.size < 4) view().selected.add(org.id);
         if (!control.checked) view().selected.delete(org.id);
@@ -191,7 +195,8 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
 
   function renderControls() {
     const orgList = selection();
-    const metrics = defaults[section].metrics;
+    const metrics = defaults[section].metrics.filter(metric =>
+      categories.get(section).some(org => annualRows(org, metric).length));
     if (!orgList.some(org => annualRows(org, view().metric).length)) {
       view().metric = metrics.find(metric => orgList.some(org => annualRows(org, metric).length)) || view().metric;
     }
@@ -199,14 +204,18 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     const measure = selectField(text.metricLabel, metrics.map(key => [key, metricName(key)]),
       view().metric, value => { view().metric = value; });
     const benchmark = selectField(text.referenceLabel, [
-      ['median', text.medianLabel], ...orgList.map(org => [org.id, org.name]),
+      ['median', text.medianLabel], ...orgList.map(org => [org.id, nameOf(org)]),
     ], view().reference, value => { view().reference = value; });
     benchmark.querySelector('select').disabled = orgList.length < 2;
     get('controls').replaceChildren(measure, benchmark);
   }
 
   function metricCaveat(metric) {
-    if (section === 'manufacturers') return metric === 'deliveries' ? text.oemDeliveryCaveat : text.backlogCaveat;
+    if (section === 'manufacturers') {
+      if (metric === 'deliveries') return text.oemDeliveryCaveat;
+      if (metric === 'backlog') return text.backlogCaveat;
+      return metric === 'ebitda' ? text.oemEbitdaCaveat : text.oemFinanceCaveat;
+    }
     if (metric === 'load_factor') return text.loadFactorDefinition;
     if (metric === 'operating_margin' && section === 'airlines') return text.operatingMarginDefinition;
     return '';
@@ -235,22 +244,30 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     }
 
     const grid = node('div', 'arena-comparison-grid');
-    for (const { org, row, delta } of comparison.items) {
+    for (const { org, row, delta, outsideWindow } of comparison.items) {
       const card = node('article', 'arena-comparison-item');
-      card.append(button('arena-org', org.name, event => openCard(org, event.currentTarget, row)));
+      card.append(button('arena-org', nameOf(org), event => openCard(org, event.currentTarget, row)));
       if (row) {
         card.append(node('strong', 'arena-value fc-kpi-number', format(row.value, row)));
         if (delta !== null) card.append(node('span', 'arena-delta', format(delta, row, true)));
-        else if (comparison.items.length >= 2) card.append(node('span', 'arena-context', text.notComparable));
+        else if (comparison.items.length >= 2) {
+          const note = outsideWindow && !comparison.latestAvailable ? text.outsideYear : text.notComparable;
+          card.append(node('span', 'arena-context', note));
+        }
         if (!comparison.exactPeriod) card.append(node('span', 'arena-context', period(row)));
         card.append(source(row.source));
-      } else card.append(node('span', 'arena-context', text.missing));
+      } else {
+        const gap = org.missing?.find(item => item.metrics.includes(metric) && item.years.includes(comparison.year));
+        const label = gap ? text.segmentMetricMissing : text.missing;
+        card.append(node('span', 'arena-context', label));
+        if (gap?.sources.length) card.append(source(gap.sources[0]));
+      }
       grid.append(card);
     }
     panel.replaceChildren(grid);
     if (comparison.baseline) {
       const isMedian = view().reference === 'median';
-      const name = isMedian ? '' : orgs.get(view().reference).name;
+      const name = isMedian ? '' : nameOf(orgs.get(view().reference));
       const row = comparison.items.find(item => item.delta !== null).row;
       const values = { name, count: comparison.baseline.count, value: format(comparison.baseline.value, row) };
       panel.append(node('p', 'arena-caption', interpolate(isMedian ? text.medianBasis : text.basis, values)));
@@ -273,14 +290,14 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     for (const group of groups) {
       const plot = node('div', 'arena-chart-panel');
       const series = group.series.map(({ org, points }) => ({
-        name: org.name,
+        name: nameOf(org),
         points: points.map(({ year: pointYear, row }) => ({
           year: pointYear, value: row.value, label: format(row.value, row) + ' · ' + period(row),
           series: row.series,
         })),
       }));
       drawTrend(plot, {
-        title: metricName(metric), unit: group.currency || text.units[group.unit] || '',
+        title: metricName(metric), unit: unitOf(group),
         years, series, formatTick: value => Math.abs(value) >= 1e6 ? abbreviated.format(value) : decimal.format(value),
         legendLabel: text.trendLegend,
       });
@@ -328,7 +345,7 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
   function openCard(org, trigger, focusRow) {
     const content = get('card-content');
     const top = node('div', 'arena-card-head');
-    const heading = node('h2', '', org.name);
+    const heading = node('h2', '', nameOf(org));
     heading.id = 'arena-card-title';
     const close = button('arena-card-close', '×', () => dialog.close());
     close.setAttribute('aria-label', text.close);
@@ -375,6 +392,18 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
       }
       plans.append(list);
       content.append(plans);
+    }
+    for (const gap of org.missing || []) {
+      const note = node('details', 'arena-report');
+      note.append(node('summary', '', text.segmentMetricMissing), node('p', 'arena-context', gap.reason));
+      const links = node('ul', 'arena-report-list');
+      for (const evidence of gap.sources) {
+        const item = node('li');
+        item.append(source(evidence), node('span', 'arena-context', evidence.locator));
+        links.append(item);
+      }
+      note.append(links);
+      content.append(note);
     }
     if (org.sources.length) {
       content.append(node('h3', '', text.sources));

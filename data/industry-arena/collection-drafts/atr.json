@@ -1,0 +1,553 @@
+{
+  "assignment_id": "manufacturers-new",
+  "organizations": [
+    {
+      "slug": "atr",
+      "name": "ATR",
+      "category": "manufacturers",
+      "status": "partial",
+      "site": "https://www.atr-aircraft.com/",
+      "scope": "ATR GIE joint venture (Airbus 50%, Leonardo 50%), commercial ATR 42 and 72 regional turboprops."
+    }
+  ],
+  "records": [
+    {
+      "slug": "atr",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "observations": [
+        {
+          "metric": "deliveries",
+          "value": 36,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery.",
+          "comparability_group": "reported-commercial-deliveries",
+          "source": {
+            "url": "https://www.atr-aircraft.com/wp-content/uploads/2024/02/2024.02.14-ATR-Results-2023-EN.pdf",
+            "title": "ATR achieves robust growth in 2023",
+            "published_at": "2024-02-14",
+            "locator": "p. 1, lead and deliveries paragraph",
+            "evidence": "36 aircraft delivered"
+          },
+          "original_value": 36,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "observations": [
+        {
+          "metric": "deliveries",
+          "value": 35,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery.",
+          "comparability_group": "reported-commercial-deliveries",
+          "source": {
+            "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+            "title": "ATR reports full-year 2024 results",
+            "published_at": "2025-02-12",
+            "locator": "Deliveries paragraph",
+            "evidence": "35 aircraft delivered"
+          },
+          "original_value": 35,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "observations": [
+        {
+          "metric": "deliveries",
+          "value": 32,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery.",
+          "comparability_group": "reported-commercial-deliveries",
+          "source": {
+            "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+            "title": "ATR reports full-year 2025 results",
+            "published_at": "2026-02-18",
+            "locator": "Deliveries paragraph",
+            "evidence": "32 aircraft delivered"
+          },
+          "original_value": 32,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-09-30",
+      "period_kind": "ytd",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "observations": [
+        {
+          "metric": "deliveries",
+          "value": 11,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Completed ATR aircraft deliveries in the first nine months. Leonardo discloses fuselage deliveries separately.",
+          "comparability_group": "reported-commercial-deliveries",
+          "source": {
+            "url": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf",
+            "title": "Leonardo Board approves 9M2026 results",
+            "published_at": "2026-11-05",
+            "locator": "Aeronautics, Revenues and industrial performance, GIE ATR paragraph",
+            "evidence": "11 GIE ATR deliveries in 9M2025"
+          },
+          "original_value": 11,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "period_kind": "ytd",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "observations": [
+        {
+          "metric": "deliveries",
+          "value": 16,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Completed ATR aircraft deliveries in the first nine months. Leonardo discloses fuselage deliveries separately.",
+          "comparability_group": "reported-commercial-deliveries",
+          "source": {
+            "url": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf",
+            "title": "Leonardo Board approves 9M2026 results",
+            "published_at": "2026-11-05",
+            "locator": "Aeronautics, Revenues and industrial performance, GIE ATR paragraph",
+            "evidence": "16 GIE ATR deliveries in 9M2026"
+          },
+          "original_value": 16,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2023-12-31",
+      "end": "2023-12-31",
+      "period_kind": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "observations": [
+        {
+          "metric": "backlog",
+          "value": 111,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Shareholder-reported year-end ATR backlog. Airbus's 2024 report calls the 2023 and 2024 counts secured backlog.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf",
+            "title": "Airbus Report of the Board of Directors 2024",
+            "published_at": "2025-02-20",
+            "locator": "Section 1.2, ATR, p. 18",
+            "evidence": "111 aircraft at year-end 2023"
+          },
+          "original_value": 111,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2024-12-31",
+      "end": "2024-12-31",
+      "period_kind": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "observations": [
+        {
+          "metric": "backlog",
+          "value": 95,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Shareholder-reported year-end ATR backlog. Airbus's 2024 report calls the 2023 and 2024 counts secured backlog.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf",
+            "title": "Airbus Report of the Board of Directors 2024",
+            "published_at": "2025-02-20",
+            "locator": "Section 1.2, ATR, p. 18",
+            "evidence": "95 aircraft at year-end 2024"
+          },
+          "original_value": 95,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2025-12-31",
+      "end": "2025-12-31",
+      "period_kind": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "observations": [
+        {
+          "metric": "backlog",
+          "value": 134,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Shareholder-reported year-end ATR backlog. Airbus's 2025 report uses the same 95-aircraft 2024 comparative but does not repeat the qualifier secured.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf",
+            "title": "Airbus Report of the Board of Directors 2025",
+            "published_at": "2026-02-19",
+            "locator": "Section 1.2, ATR, p. 19",
+            "evidence": "134 aircraft at year-end 2025"
+          },
+          "original_value": 134,
+          "original_unit": "aircraft",
+          "family": "total"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2024-12-31",
+      "end": "2024-12-31",
+      "period_kind": "snapshot",
+      "scope": "ATR year-end headline backlog in the manufacturer's full-year release.",
+      "scope_key": "atr_manufacturer_headline_backlog_lower_bound",
+      "observations": [
+        {
+          "metric": "backlog",
+          "value": 150,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Strict lower bound for headline backlog. No firm-only scope or reconciliation to Airbus shareholder backlog is specified.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+            "title": "ATR reports full-year 2024 results",
+            "published_at": "2025-02-12",
+            "locator": "Order intake and backlog paragraph",
+            "evidence": "more than 150 aircraft"
+          },
+          "original_value": ">150",
+          "original_unit": "aircraft",
+          "family": "total",
+          "qualifier": "gt"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2025-12-31",
+      "end": "2025-12-31",
+      "period_kind": "snapshot",
+      "scope": "ATR year-end headline backlog in the manufacturer's full-year release.",
+      "scope_key": "atr_manufacturer_headline_backlog_lower_bound",
+      "observations": [
+        {
+          "metric": "backlog",
+          "value": 160,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Strict lower bound for headline backlog. No firm-only scope or reconciliation to Airbus shareholder backlog is specified.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+            "title": "ATR reports full-year 2025 results",
+            "published_at": "2026-02-18",
+            "locator": "Order intake and backlog paragraph",
+            "evidence": "more than 160 aircraft"
+          },
+          "original_value": ">160",
+          "original_unit": "aircraft",
+          "family": "total",
+          "qualifier": "gt"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1033000000,
+          "unit": "currency",
+          "currency": "EUR",
+          "definition": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+            "title": "Airbus FY2024 Financial Statements",
+            "published_at": "2025-02-20",
+            "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2023 column, Revenue",
+            "evidence": "ATR GIE revenue EUR 1,033 million"
+          },
+          "original_value": 1033,
+          "original_unit": "EUR million"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1101000000,
+          "unit": "currency",
+          "currency": "EUR",
+          "definition": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+            "title": "Airbus FY2024 Financial Statements",
+            "published_at": "2025-02-20",
+            "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2024 column, Revenue",
+            "evidence": "ATR GIE revenue EUR 1,101 million"
+          },
+          "original_value": 1101,
+          "original_unit": "EUR million"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period_kind": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "observations": [
+        {
+          "metric": "revenue",
+          "value": 1077000000,
+          "unit": "currency",
+          "currency": "EUR",
+          "definition": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+            "title": "Airbus FY2025 Financial Statements",
+            "published_at": "2026-02-19",
+            "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2025 column, Revenue",
+            "evidence": "ATR GIE revenue EUR 1,077 million"
+          },
+          "original_value": 1077,
+          "original_unit": "EUR million"
+        }
+      ]
+    },
+    {
+      "slug": "atr",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "period_kind": "plan",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_delivery_target_growth",
+      "observations": [
+        {
+          "metric": "delivery_guidance",
+          "value": 20,
+          "unit": "percent",
+          "currency": null,
+          "definition": "ATR management delivery target: 20% growth in full-year 2026 versus the 32 aircraft delivered in 2025. Kept in original percentage units.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+            "title": "ATR reports full-year 2025 results",
+            "published_at": "2026-02-18",
+            "locator": "Industrial ramp-up paragraph, statement by SVP Operations & Procurement",
+            "evidence": "20% increase in deliveries"
+          },
+          "original_value": 20,
+          "original_unit": "percent",
+          "family": "total",
+          "baseline_value": 32,
+          "baseline_unit": "aircraft",
+          "baseline_period_end": "2025-12-31"
+        }
+      ],
+      "target_start": "2026-01-01",
+      "target_end": "2026-12-31"
+    }
+  ],
+  "missing": [
+    {
+      "slug": "atr",
+      "metric": "backlog",
+      "reason": "conflicting_sources",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2024-03/Airbus-Annual-Report-2023.pdf",
+        "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "The original 2023 shareholder report labels 141 aircraft backlog. The 2024 edition labels 111 for 2023 as secured, with 95 for 2024. The 2025 edition shows 134 and repeats the same 95 baseline but drops the word secured. ATR's own releases use over 150 and over 160 for 2024 and 2025 respectively. No disclosure was found to reconcile these perimeters or certify a consistent firm-only definition for all three years. Historical point 111 uses the 2024 comparatives, with the original 141 retained here as evidence."
+    },
+    {
+      "slug": "atr",
+      "metric": "production_rate",
+      "reason": "not_disclosed",
+      "attempted_sources": [
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf"
+      ],
+      "detail": "The manufacturer publicly gave annual delivery growth guidance and discussed assembly ramp-up without verifying a dated monthly production rate."
+    },
+    {
+      "slug": "atr",
+      "metric": "external_revenue",
+      "reason": "not_disclosed",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf"
+      ],
+      "detail": "The joint-venture financial summary gives consolidated revenue but no distinct external-sales split from affiliated customers and counterparties."
+    },
+    {
+      "slug": "atr",
+      "metric": "operating_income",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    },
+    {
+      "slug": "atr",
+      "metric": "operating_margin",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    },
+    {
+      "slug": "atr",
+      "metric": "adjusted_operating_income",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    },
+    {
+      "slug": "atr",
+      "metric": "adjusted_operating_margin",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    },
+    {
+      "slug": "atr",
+      "metric": "ebitda",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    },
+    {
+      "slug": "atr",
+      "metric": "adjusted_ebitda",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "detail": "Audited Airbus note 9.1 provides ATR GIE revenue, continuing net profit, tax, net interest lines and D&A but no full operating-profit reconciliation. Leonardo's GIE ATR EBITA is an equity-accounted contribution within its own Aeronautics results. The owner-level figure and the issuer's revenue cannot be joined to compute a full ATR margin or operating EBITDA."
+    }
+  ],
+  "search_log": [
+    {
+      "source": "research/demand-2026-11/RESEARCH-REGISTER.ru.md and research/industry-intelligence-2026-11",
+      "finding": "Project sources identify the ATR family and use it in fleet scenarios. No separate ATR-GIE manufacturer financial or delivery history was located."
+    },
+    {
+      "source": [
+        "https://www.atr-aircraft.com/wp-content/uploads/2024/02/2024.02.14-ATR-Results-2023-EN.pdf",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+        "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/"
+      ],
+      "finding": "Issuer reports confirm annual deliveries. The 2024 release distinguishes 35 delivered and one ready to deliver. 2025 management guidance is percentage growth. ATR public results report approximately USD 1.2bn for FY2023 and USD 1.2bn for FY2024–25. The report's rounded USD figures are not merged into the audited EUR series."
+    },
+    {
+      "source": [
+        "https://www.airbus.com/sites/default/files/2024-03/Airbus-Annual-Report-2023.pdf",
+        "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf"
+      ],
+      "finding": "Shareholder reports corroborate output and identify backlog perimeter ambiguity. Commercial Airbus order totals cover jet families and do not include ATR's standalone delivery totals."
+    },
+    {
+      "source": [
+        "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf",
+        "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "https://www.leonardo.com/documents/15646808/30043445/Integrated%2BReport%2B2025.pdf?t=1773421399076"
+      ],
+      "finding": "Compared Airbus audited full-JV financial summary with Leonardo's investor contribution in the Aeronautics table. Kept ATR GIE audited revenue and no profitability estimates."
+    },
+    {
+      "source": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf",
+      "finding": "The owner's official regulated release reports 16 complete ATR aircraft delivered in 9M2026 versus 11 in 9M2025 and reports fuselages separately."
+    }
+  ]
+}
