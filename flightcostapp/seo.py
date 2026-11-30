@@ -1113,6 +1113,7 @@ ABOUT = {
         "who": ("Сетевым планировщикам и аналитикам авиакомпаний для первой оценки маршрута; лизингодателям и "
                 "консультантам; студентам и преподавателям авиационной экономики; игрокам авиасимуляторов, "
                 "которым нужна реалистичная экономика рейса."),
+        "contact_h": "Связаться со мной",
         "faq_h": "Вопросы и ответы",
         "faq": [
             ("Это бесплатно?", "Да. Сайт бесплатный, без регистрации и рекламы; код открыт под лицензией Apache 2.0."),
@@ -1155,6 +1156,7 @@ ABOUT = {
         "who_h": "Who it is for",
         "who": ("Airline network planners and analysts for a first look at a route; lessors and consultants; students "
                 "and teachers of air transport economics; airline simulator players who want realistic flight economics."),
+        "contact_h": "Contact me",
         "faq_h": "FAQ",
         "faq": [
             ("Is it free?", "Yes. The site is free, with no sign-up and no ads; the code is open source under Apache 2.0."),
@@ -1199,6 +1201,7 @@ ABOUT = {
         "who": ("Netzplaner und Analysten von Airlines für eine erste Streckenbewertung; Leasinggeber und Berater; "
                 "Studierende und Lehrende der Luftverkehrsökonomie; Spieler von Airline-Simulationen, die realistische "
                 "Flugkosten wollen."),
+        "contact_h": "Kontakt",
         "faq_h": "Häufige Fragen",
         "faq": [
             ("Ist es kostenlos?", "Ja. Ohne Anmeldung und ohne Werbung; der Code ist Open Source unter Apache 2.0."),
@@ -1216,7 +1219,7 @@ ABOUT = {
 }
 
 
-def about_page(lang: str) -> str:
+def about_page(lang: str, *, email: str | None = None) -> str:
     t, a = T[lang], ABOUT[lang]
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › {esc(t["nav_about"])}</div>',
             f"<h1>{esc(a['h1'])}</h1>", f'<p class="lead">{esc(a["lead"])}</p>',
@@ -1225,6 +1228,10 @@ def about_page(lang: str) -> str:
         body.append(f"<h2>{esc(h)}</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>")
     body.append(f"<h2>{esc(a['how_h'])}</h2><p>{esc(a['how'])}</p>")
     body.append(f"<h2>{esc(a['who_h'])}</h2><p>{esc(a['who'])}</p>")
+    if email:
+        address = esc(email)
+        body.append(f'<section id="contact"><h2>{esc(a["contact_h"])}</h2>'
+                    f'<p><a href="mailto:{address}">{address}</a></p></section>')
     body.append(f"<h2>{esc(a['faq_h'])}</h2>" + "".join(
         f"<details open><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>" for q, ans in a["faq"]))
     body.append(f'<p class="dim"><a href="/{lang}/types">{esc(t["nav_types"])}</a> · '

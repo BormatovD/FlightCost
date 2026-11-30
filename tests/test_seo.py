@@ -349,6 +349,21 @@ class SeoHttp(unittest.TestCase):
         faq = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body)]
         self.assertIn("FAQPage", [x["@type"] for x in faq])
 
+    def test_public_contact_email(self):
+        email = S._legal_values()["email"]
+        link = f'<a href="mailto:{email}">{email}</a>'
+        for lang, heading in (("ru", "Связаться со мной"), ("en", "Contact me"), ("de", "Kontakt")):
+            with self.subTest(lang=lang):
+                st, body, _ = self.get(f"/{lang}/about")
+                self.assertEqual(st, 200)
+                self.assertIn(f'<section id="contact"><h2>{heading}</h2>', body)
+                self.assertIn(link, body)
+        for path in ("/impressum", "/datenschutz"):
+            with self.subTest(path=path):
+                st, body, _ = self.get(path)
+                self.assertEqual(st, 200)
+                self.assertEqual(body.count(link), 3)
+
     def test_type_pages(self):
         st, body, _ = self.get("/en/type/A320")
         self.assertEqual(st, 200)
