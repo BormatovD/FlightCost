@@ -1,0 +1,296 @@
+{
+  "icao": "FIMP",
+  "valid_from": "2026-07-23",
+  "checked_at": "2026-11-30",
+  "publisher": "Department of Civil Aviation, Mauritius",
+  "source": "AIP Mauritius AMDT 1-26, GEN 4.1 §§2(a), 10.1; GN 42/1999, First Schedule",
+  "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "certainty": "exact",
+  "rules": [
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          0,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_mass",
+      "rate": 35,
+      "threshold": 0,
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_movement",
+      "rate": 3500,
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_mass",
+      "rate": 39,
+      "threshold": 50,
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          100,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_movement",
+      "rate": 7400,
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          100,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_mass",
+      "rate": 42,
+      "threshold": 100,
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          150,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_movement",
+      "rate": 11600,
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          150,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_mass",
+      "rate": 46,
+      "threshold": 150,
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          200,
+          10000
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_movement",
+      "rate": 16200,
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "MUR",
+      "when": {
+        "mtow_t": [
+          200,
+          10000
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.1 §2(a) и GN 42/1999 First Schedule §1. Базовая посадка, последовательные начатые блоки 500 кг MTOW; возможная надбавка вынесена отдельно.",
+      "base": "per_mass",
+      "rate": 50,
+      "threshold": 200,
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "valid_from": "2026-07-23",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html",
+      "date_evidence": {
+        "date": "2026-07-23",
+        "url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+        "where": "Non-AIRAC AMDT 1-26, колонка Effective date",
+        "quote": "23 JUL 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление для этого компонента недоступно."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "GEN 4.1 §§3.1(a), 10.2. Первые 6 ч непрерывной стоянки бесплатны. После льготного окна 0,36 MUR/м² за начатые 24 ч; учитываются площадь размах × длина и освобождения, в том числе по решению оператора о потребности в площади. Региональная оценка сохраняется."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление для этого компонента недоступно."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление для этого компонента недоступно."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка сохраняется, пока подтверждённое начисление для этого компонента недоступно."
+    },
+    {
+      "code": "landing_night",
+      "reason": "GEN 4.1 §10.1, GN 42/1999 First Schedule §2. Дополнительно 25% при применимой посадке или взлёте с 15:00 до 02:00 UTC. Для начисления нужно время фактического события.",
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://aml.mru.aero/index.php/downloads/category/2-legislations?download=13%3Acivil-aviation-ssr-international-airport-fees-and-charges-regulations-1999-as-updated",
+      "where": "First Schedule §§1–2, landing and surcharge; Second Schedule §1, parking"
+    },
+    {
+      "source_url": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html",
+      "where": "Non-AIRAC AMDT 1-26, колонка Effective date"
+    }
+  ],
+  "doubts": [
+    "Неподтверждённая стандартная посадка или отсутствующий курс сохраняют региональные оценки.",
+    "Возможная надбавка отделена от базовой посадки; времени фактических движений в штатном расчёте нет."
+  ]
+}
