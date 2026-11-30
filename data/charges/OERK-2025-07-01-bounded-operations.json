@@ -1,0 +1,122 @@
+{
+  "icao": "OERK",
+  "source": "Riyadh Airports, Charges for Aeronautical Services, стр. 4",
+  "source_url": "https://www.riyadhairports.com/media/1731/updated-aeronautical-non-aeronautical-charges.pdf",
+  "partial": true,
+  "review_scope": "Стандартная платная посадка по паспортной MTOW. Требуется подтверждение применимости обычной операторской ставки.",
+  "valid_from": "2025-07-01",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 13,
+      "currency": "SAR",
+      "events": "landing",
+      "source_note": "Riyadh Airports, Landing. Целая ставка по полосе сертифицированного MTOW, масса округляется до ближайшей тонны, ровно 500 кг вверх.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "when": {
+        "mtow_t": [
+          0,
+          5
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 14,
+      "currency": "SAR",
+      "events": "landing",
+      "source_note": "Riyadh Airports, Landing. Целая ставка по полосе сертифицированного MTOW, масса округляется до ближайшей тонны, ровно 500 кг вверх.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "when": {
+        "mtow_t": [
+          5,
+          45
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 15,
+      "currency": "SAR",
+      "events": "landing",
+      "source_note": "Riyadh Airports, Landing. Целая ставка по полосе сертифицированного MTOW, масса округляется до ближайшей тонны, ровно 500 кг вверх.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "when": {
+        "mtow_t": [
+          45,
+          136
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 17,
+      "currency": "SAR",
+      "events": "landing",
+      "source_note": "Riyadh Airports, Landing. Целая ставка по полосе сертифицированного MTOW, масса округляется до ближайшей тонны, ровно 500 кг вверх.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "when": {
+        "mtow_t": [
+          136,
+          1000000.0
+        ],
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "valid_from": "2025-07-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Для непроверенной области или неизвестной применимости сохраняется региональная посадка.",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Без подтверждённого времени, позиции или применимости сохраняется региональная стоянка.",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "В оценке остаётся обслуживание пассажиров. Платёж с путешественника хранится отдельно.",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Без подтверждённых условий и фактической облагаемой группы сохраняется оценка досмотра.",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Подтверждённая применимая ставка PRM в этой подвыборке отсутствует.",
+      "valid_from": "2025-07-01"
+    }
+  ]
+}
