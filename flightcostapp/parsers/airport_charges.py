@@ -118,7 +118,7 @@ def _split(blob: bytes) -> list[dict]:
 
 # Поля записи, а не правила: в Rule они не идут.
 RECORD_FIELDS = ("variant", "certainty", "valid_from", "valid_to", "error_cost", "confirm_by",
-                 "source", "source_url")
+                 "source", "source_url", "date_evidence")
 
 
 def _bare(raw: dict) -> dict:
@@ -243,7 +243,17 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
         conf_by = raw.pop("confirm_by", d.get("confirm_by"))
         vfrom = raw.pop("valid_from", d["valid_from"])
         vto = raw.pop("valid_to", None)
+        date_evidence = raw.pop("date_evidence", None)
+        source_note = d.get("icao_note")
         first_day = _tariff_date(vfrom, "rules.valid_from")
+        if date_evidence is not None:
+            if (not isinstance(date_evidence, dict) or date_evidence.get("date") != vfrom
+                    or not all(isinstance(date_evidence.get(k), str) and date_evidence[k].strip()
+                               for k in ("url", "where", "quote"))):
+                raise ValueError("date_evidence должен подтверждать rules.valid_from и содержать url, where и quote")
+            _, effective_url = _record_source({"source_url": date_evidence["url"]}, d)
+            resolved = f"Дата действия {vfrom} по {date_evidence['where']} ({effective_url})"
+            source_note = " · ".join(filter(None, (source_note, resolved)))
         if vto is not None and _tariff_date(vto, "rules.valid_to") <= first_day:
             raise ValueError("rules.valid_to должен быть датой после valid_from")
         if certainty not in CERTAINTY:
@@ -272,7 +282,7 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                     source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
                     extracted_by=ctx.get("extracted_by", "parser:airport_charges@2"),
                     certainty=certainty, node=d.get("map_node") or ctx.get("node"),
-                    source_note=d.get("icao_note"),
+                    source_note=source_note,
                     error_cost=err, confirm_by=conf_by,
                     # Три сегмента, всегда в этом порядке: пункт документа
                     # для правила | название документа с редакцией | адрес.
