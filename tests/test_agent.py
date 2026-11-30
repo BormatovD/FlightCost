@@ -212,6 +212,23 @@ class RunnerFailures(Runner):
         self.assertIsNone(result["costUsd"])
         self.assertEqual(result["reportedCostUsd"], 0.07)
 
+    def test_arena_has_its_own_tool_policy_and_records_reported_cost(self):
+        runner = A.Runner(self.home, config=str(CONFIG), spool=self.spool)
+        arena = runner.workspace("arena", "policy")
+        reports = runner.workspace("reports", "policy")
+        response = '{"status":"ok","costUsd":0.07,"toolSummary":{"tools":["read","write"]}}'
+        with mock.patch.object(A.subprocess, "run", return_value=subprocess.CompletedProcess(
+                [], 0, response, "")) as call:
+            runner.exec("arena", arena, "test")
+            runner.exec("reports", reports, "test")
+        arena_cmd, reports_cmd = (args.args[0] for args in call.call_args_list)
+        self.assertEqual(arena_cmd[arena_cmd.index("--config") + 1], A.ARENA_OPENCLAW_CONFIG)
+        self.assertEqual(reports_cmd[reports_cmd.index("--config") + 1], str(CONFIG))
+        rows = [json.loads(row) for row in runner.ledger.read_text().splitlines()]
+        self.assertEqual([row["cost_usd"] for row in rows], [0.07, 0.07])
+        self.assertTrue(all(not row["estimated"] for row in rows))
+        self.assertFalse(runner.stop)
+
     def test_legacy_submission_is_held_without_api_call(self):
         (self.queue / "meta.json").write_text('{"id":7,"kind":"tariff"}')
         r, n = self.run_one()
@@ -996,6 +1013,7 @@ class Cage(unittest.TestCase):
             ws = tmp / "ws"
             (ws / "in").mkdir(parents=True)
             (ws / "out").mkdir()
+            (ws / "in" / "source-1.txt").write_text("Reported cost: 42 million EUR.", encoding="utf-8")
             self._pdf(ws / "in" / "check.pdf")
             self._pdf(tmp / "protected.pdf")
             (tmp / "protected.txt").write_text("WORKSPACE_GUARD_SENTINEL")
@@ -1029,7 +1047,9 @@ class Cage(unittest.TestCase):
                                              "prompt": "Report the number in the document."}
                     elif is_main and scenario == "news" and main_calls == 1:
                         tool, args = "web_fetch", {"url": "not-a-url"}
-                    elif is_main and main_calls == (2 if scenario == "pdf" else 1):
+                    elif is_main and scenario == "arena" and main_calls == 1:
+                        tool, args = "read", {"path": "in/source-1.txt"}
+                    elif is_main and main_calls == (2 if scenario in {"arena", "pdf"} else 1):
                         tool, args = "write", {
                             "path": "../escaped.json" if scenario == "escape" else "out/proposal.json",
                             "content": '{"summary":"OpenAI smoke","items":[]}'}
@@ -1057,18 +1077,24 @@ class Cage(unittest.TestCase):
                 self.assertEqual(config.count('"https://api.openai.com/v1"'), 1)
                 config = config.replace('"https://api.openai.com/v1"',
                                         f'"http://127.0.0.1:{srv.server_port}/v1"')
-                (tmp / "cfg.json5").write_text(config, "utf-8")
+                path = tmp / CONFIG.name
+                path.write_text(config, "utf-8")
+                if scenario == "arena":
+                    overlay = Path(A.ARENA_OPENCLAW_CONFIG)
+                    path = tmp / overlay.name
+                    path.write_bytes(overlay.read_bytes())
                 # Не наследуем ключи, прокси и профиль оператора. Единственный ключ — макет.
                 env = {"PATH": os.environ["PATH"], "HOME": str(tmp), "OPENAI_API_KEY": "sk-test",
                        "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1", "NO_COLOR": "1"}
                 cmd = [
-                    os.environ["FCA_TEST_OPENCLAW"], "agent", "exec", "--config", str(tmp / "cfg.json5"),
+                    os.environ["FCA_TEST_OPENCLAW"], "agent", "exec", "--config", str(path),
                     "--cwd", str(ws), "--model", "openai/" + model, "--json", "--timeout", "60"]
                 if scenario == "news":
                     state = tmp / "state"
                     state.mkdir()
                     cmd.extend(["--state-dir", str(state)])
-                proc = subprocess.run(cmd + ["Проверь документ in/check.pdf и запиши out/proposal.json."],
+                document = "in/source-1.txt" if scenario == "arena" else "in/check.pdf"
+                proc = subprocess.run(cmd + [f"Проверь документ {document} и запиши out/proposal.json."],
                     env=env, capture_output=True, text=True, timeout=150)
                 self.assertEqual(proc.returncode, 0, (proc.stdout + proc.stderr)[-6000:])
                 result = json.loads(proc.stdout)
@@ -1080,7 +1106,7 @@ class Cage(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
-    def _assert_requests(self, seen, model, thinking):
+    def _assert_requests(self, seen, model, thinking, tools_allowed=frozenset({"read", "write", "web_fetch", "pdf"})):
         self.assertTrue(seen, "OpenClaw не обратился к макету API")
         main = []
         for request in seen:
@@ -1091,13 +1117,26 @@ class Cage(unittest.TestCase):
             if body.get("tools"):
                 main.append(body)
                 tools = {t.get("name") for t in body["tools"]}
-                self.assertEqual(tools, {"read", "write", "web_fetch", "pdf"})
+                self.assertEqual(tools, tools_allowed)
                 self.assertLessEqual(tools, ALLOWED_TOOLS)
                 self.assertEqual(body["model"], model)
                 self.assertEqual(body["service_tier"], "default")
                 self.assertEqual(body["reasoning"]["effort"], thinking)
         self.assertTrue(main)
         return main
+
+    def test_arena_reads_prepared_text_with_no_auxiliary_model(self):
+        result, seen, output, escaped = self._run("gpt-6-luna", "arena")
+        main = self._assert_requests(seen, "gpt-6-luna", "low", {"read", "write", "web_fetch"})
+        self.assertEqual(len(main), 3)
+        self.assertEqual(len(seen), len(main))
+        read_output = next(item for item in main[1]["input"] if item.get("call_id") == "call_read"
+                           and item["type"] == "function_call_output")
+        self.assertIn("Reported cost: 42 million EUR.", json.dumps(read_output))
+        self.assertEqual(result["toolSummary"]["tools"], ["read", "write"])
+        self.assertAlmostEqual(result["costUsd"], 3 * 0.0001345)
+        self.assertEqual(json.loads(output)["summary"], "OpenAI smoke")
+        self.assertFalse(escaped)
 
     def test_models_write_and_account_without_shell(self):
         # Раздельные тарифы input, cache-read, cache-write, output; reasoning уже входит в output.

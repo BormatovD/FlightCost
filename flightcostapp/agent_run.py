@@ -52,6 +52,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("FCA_AGENT_HOME", "/srv/fca/agent"))
 OPENCLAW = os.environ.get("FCA_OPENCLAW", "/srv/fca/openclaw/node_modules/.bin/openclaw")
 CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", str(ROOT / "deploy" / "agent" / "openclaw.json5"))
+ARENA_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw-arena.json5")
 RUN_USD = float(os.environ.get("FCA_AGENT_RUN_USD", "2"))
 KEEP_DAYS = 30
 UA = "FlightCostApp/1.0 (+https://flightcost.app)"
@@ -882,7 +883,8 @@ class Runner:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(self.home / "home"),
                "OPENAI_API_KEY": key, "DO_NOT_TRACK": "1", "NO_COLOR": "1", "LANG": "C.UTF-8",
                "TZ": "UTC"}
-        cmd = [self.openclaw, "agent", "exec", "--config", self.config, "--cwd", str(ws),
+        config = ARENA_OPENCLAW_CONFIG if job == "arena" else self.config
+        cmd = [self.openclaw, "agent", "exec", "--config", config, "--cwd", str(ws),
                "--model", selected_model, "--json", "--timeout", str(spec["timeout"]),
                "--message-file", str(task_path)]
         now = _now()

@@ -15,7 +15,7 @@ _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 _PRIORITIES = ("P0", "P1", "P2")
 _PERIODS = {"year", "half", "quarter", "ytd", "month", "snapshot", "event", "plan"}
-_KNOWN_METRICS_PER_ORG = 28
+_KNOWN_METRICS_PER_ORG = 48
 _MAX_DRAFT_BYTES = 1_000_000
 _PRIVATE_SUFFIXES = {"arpa", "example", "internal", "invalid", "lan", "local", "localhost", "onion", "test"}
 _AUTH_QUERY_KEYS = {"access_token", "api_key", "apikey", "auth", "authorization", "password",
@@ -204,7 +204,15 @@ def prepare_batches(queue, snapshot):
             known = {target["slug"]: _known_observations(snapshot_orgs.get(target["slug"]), as_of, metrics)
                      for target in targets}
             assignment = {**batch, "organizations": targets, "as_of": as_of, "instructions": instructions,
-                          "profile": profile, "acceptance": acceptance, "known": known}
+                          "profile": profile, "acceptance": acceptance, "known": known,
+                          "schema_rules": {
+                              "period_kinds": sorted(_PERIODS),
+                              "units": sorted(_UNITS),
+                              "units_by_metric": {
+                                  metric: sorted(_EXPECTED_UNITS[metric])
+                                  for metric in metrics if metric in _EXPECTED_UNITS
+                              },
+                          }}
             if len(json.dumps(assignment, ensure_ascii=False).encode("utf-8")) > 65_536:
                 raise ValueError(f"assignment is too large: {batch_id}")
             ready.append(assignment)
