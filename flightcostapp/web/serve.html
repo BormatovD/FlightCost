@@ -2125,7 +2125,10 @@ async function boot(){
   });
   drawCtx();
   const forecastNetwork = location.hash.startsWith("#network=");
-  if (!forecastRoute && !forecastNetwork) draw();
+  if (!forecastRoute && !forecastNetwork) {
+    readTicketLink(QP);
+    draw();
+  }
   await bootGlobe().catch(() => {
     $("#gnote").textContent = _t("Сервер не ответил");
   });
@@ -2270,6 +2273,33 @@ function drawCtx(){
   $("#ctxwho").textContent = n ? ` · ${_t("задано")} ${n}` : "";
 }
 
+let linkedTicket = null;
+
+function readTicketLink(query){
+  const o = (query.get("o") || "").toUpperCase();
+  const d = (query.get("d") || "").toUpperCase();
+  const final = (query.get("ticket_final") || "").toUpperCase();
+  const connection = (query.get("ticket_connection_from") || "").toUpperCase();
+  const issued = query.get("ticket_initial_issue") || "";
+  const day = query.get("as_of") || "";
+  const event = query.get("ticket_fee_event") || "";
+  const pax = query.get("ticket_fee_pax") || "";
+  const seats = seatsParam();
+  const capacity = Number(seats || ACS.find(x => x.icao === CHOSEN.ac)?.seats_typical);
+  const airport = /^[A-Z]{3,4}$/;
+  const isoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  if (o !== CHOSEN_ICAO("o") || d !== CHOSEN_ICAO("d") || !airport.test(final) ||
+      !isoDate(issued) || (day && !isoDate(day)) || !/^\d{1,4}$/.test(pax) ||
+      !Number.isInteger(capacity) || Number(pax) > capacity ||
+      !["local_departure", "arrival", "international_connection"].includes(event) ||
+      (event === "international_connection" && !airport.test(connection))) return;
+  linkedTicket = {o, d, aircraft: CHOSEN.ac, layout: CHOSEN.op, seats, load: $("#lf").value, month: $("#month").value,
+    values: {ticket_final: final, ticket_initial_issue: issued, ticket_fee_event: event,
+      ticket_fee_pax: pax, ...(event === "international_connection" ? {ticket_connection_from: connection} : {}),
+      ...(day ? {as_of: day} : {})}};
+}
+
 function params(){
   const sets = [];
   for (const [ap, box] of Object.entries(ctxVal))
@@ -2297,6 +2327,11 @@ function params(){
     `fleet_economics.${CHOSEN.ac}.maint_eur_per_fc=${Math.round(toEur($("#mfc").value))}`);
   if (sets.length) p.set = sets.join("~");
   if (leaseObservationId()) p.lease_observation = leaseObservationId();
+  if (linkedTicket && linkedTicket.o === CHOSEN_ICAO("o") && linkedTicket.d === CHOSEN_ICAO("d") &&
+      linkedTicket.aircraft === CHOSEN.ac && linkedTicket.layout === CHOSEN.op &&
+      linkedTicket.seats === p.seats && linkedTicket.load === $("#lf").value && linkedTicket.month === p.month) {
+    Object.assign(p, linkedTicket.values);
+  }
   return new URLSearchParams(p);
 }
 
@@ -2645,18 +2680,31 @@ function flowBlock(r){
 }
 function ticketFeeBlock(fees){
   if (!fees?.lines?.length) return "";
+  const format = fees.event
+    ? n => Number(n).toLocaleString(LOCALE, {maximumFractionDigits: 2})
+    : fUpTo1;
+  const heading = fees.event === "arrival" ? _t("Билетные сборы за прилёт")
+    : fees.event === "international_connection" ? _t("Пассажирский сбор на пересадке")
+    : _t("Билетные сборы за вылет");
+  const payment = fees.collection === "direct_to_airport"
+    ? _t("Пассажир платит напрямую аэропорту")
+    : _t("Платёж пассажира в составе билета");
   const rows = fees.lines.map(line => {
     const name = esc(line.name);
     const title = /^https:\/\//i.test(line.source)
       ? `<a href="${escA(line.source)}" target="_blank" rel="noopener noreferrer">${name}</a>`
       : name;
     const basis = line.estimated ? _t("оценка по загрузке") : _t("по числу облагаемых пассажиров");
+    const taxLabel = line.tax_basis === "before_iva" ? _t("без IVA")
+      : line.tax_basis === "published_xr_includes_iva" ? _t("включая IVA")
+      : line.tax_basis === "includes_igv" ? _t("включая IGV") : "";
+    const tax = taxLabel ? ` · ${taxLabel}` : "";
     return `<tr><td>${title}<br><span class="s">${esc(fees.airport)} · ${basis} ·
-      ${f0(line.quantity)}&nbsp;×&nbsp;${fUpTo1(line.rate)}&nbsp;${esc(line.currency)}</span></td>
-      <td class="v">${fUpTo1(line.amount)} ${esc(line.currency)}</td></tr>`;
+      ${f0(line.quantity)}&nbsp;×&nbsp;${format(line.rate)}&nbsp;${esc(line.currency)}${tax}</span></td>
+      <td class="v">${format(line.amount)} ${esc(line.currency)}</td></tr>`;
   });
-  return `<section id="ticket-fees"><h3>${_t("Билетные сборы за вылет")}</h3>
-    <p class="lede">${_t("Платёж пассажира в составе билета")}</p>
+  return `<section id="ticket-fees"><h3>${heading}</h3>
+    <p class="lede">${payment}</p>
     <table><tbody>${rows.join("")}</tbody></table></section>`;
 }
 

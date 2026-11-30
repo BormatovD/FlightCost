@@ -1,5 +1,11 @@
 {
  "de": {
+  "Билетные сборы за прилёт": "Ticketgebühren für die Ankunft",
+  "Пассажирский сбор на пересадке": "Fluggastgebühr beim Umsteigen",
+  "Пассажир платит напрямую аэропорту": "Fluggäste zahlen direkt an den Flughafen",
+  "без IVA": "ohne IVA",
+  "включая IVA": "einschließlich IVA",
+  "включая IGV": "einschließlich IGV",
   "Билетные сборы за вылет": "Ticketgebühren pro Abflug",
   "Платёж пассажира в составе билета": "Zahlung des Fluggasts mit dem Ticket",
   "оценка по загрузке": "Schätzung anhand der Auslastung",
@@ -1417,6 +1423,12 @@
   "maint_eur_per_fc": "Wartungskosten je Flugzyklus"
  },
  "en": {
+  "Билетные сборы за прилёт": "Ticket fees on arrival",
+  "Пассажирский сбор на пересадке": "Passenger fee on connection",
+  "Пассажир платит напрямую аэропорту": "Passengers pay the airport directly",
+  "без IVA": "excluding IVA",
+  "включая IVA": "including IVA",
+  "включая IGV": "including IGV",
   "Билетные сборы за вылет": "Ticket fees per departure",
   "Платёж пассажира в составе билета": "Passenger payment collected with the ticket",
   "оценка по загрузке": "estimate from load factor",

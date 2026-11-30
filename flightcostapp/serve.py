@@ -1540,6 +1540,9 @@ class Context:
         kw = self._kwargs(q)
         if q.get("ticket_fee_pax") not in (None, ""):
             kw["ticket_fee_pax"] = int(str(q["ticket_fee_pax"]))
+        for name in ("ticket_final", "ticket_initial_issue", "ticket_fee_event", "ticket_connection_from"):
+            if q.get(name):
+                kw[name] = str(q[name]).strip()
         # Разрешение кодов ДО замка. Прежде `resolve` стоял аргументом
         # внутри `with self.lock`, звал `airports`, который берёт тот же
         # замок, — а `Lock` не реентрантный, и сервер вставал намертво,

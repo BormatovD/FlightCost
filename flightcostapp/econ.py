@@ -30,7 +30,7 @@ from . import categories as _cat
 from .overrides import Resolver, split_context
 from .fuel import (Airframe, BurnRef, ReserveSpec, airframe_from_openap, fit_burn,
                    required_runway_m, trip_fuel)
-from .passenger_fees import estimate_ticket_fees, legacy_ticket_code
+from .passenger_fees import EXACT_TICKET_EVENTS, estimate_ticket_fees, legacy_ticket_code
 from .store import Store
 
 R_EARTH_NM = 3440.065
@@ -988,7 +988,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     aircraft_age: float | None = None,
                     lease_observation: dict | None = None,
                     _ctx_scope: bool = True,
-                    ticket_fee_pax: int | None = None) -> Result:
+                    ticket_fee_pax: int | None = None,
+                    ticket_final: str | None = None,
+                    ticket_initial_issue: str | None = None,
+                    ticket_fee_event: str | None = None,
+                    ticket_connection_from: str | None = None) -> Result:
     as_of = as_of or date.today().isoformat()
     # Один ключ `--set` на входе, два механизма внутри: переопределения
     # фактов идут в слой сценария, условия начисления — в контекст.
@@ -2167,6 +2171,17 @@ def route_economics(store: Store, origin: str, destination: str, *,
             f"{base:.0f} / ({fare_eur} · 0.93 · {seats})", be_lf, "доля", "derived", node="t_lf")
 
     departure_ctx = cctx.get(a["icao"], {})
+    final_ticket_airport = None
+    incoming_ticket_airport = None
+    if (ticket_fee_pax is not None and ticket_final and ticket_initial_issue
+            and ticket_fee_event in EXACT_TICKET_EVENTS):
+        try:
+            final_ticket_airport = _airport(store, ticket_final, as_of)
+            if (ticket_fee_event == "international_connection" and ticket_connection_from
+                    and departure_ctx.get("pax_type") != "transit"):
+                incoming_ticket_airport = _airport(store, ticket_connection_from, as_of)
+        except KeyError:
+            pass
     if ticket_fee_pax is None and legacy_ticket_code(a["icao"]):
         ticket_fee_pax = departure_ctx.get("pfc_pax")
         if type(ticket_fee_pax) is float and ticket_fee_pax.is_integer():
@@ -2178,6 +2193,9 @@ def route_economics(store: Store, origin: str, destination: str, *,
         store, a, b, day=as_of, passengers=pax, eligible=ticket_fee_pax,
         cargo=departure_ctx.get("carrier_type") == "cargo",
         transit=departure_ctx.get("pax_type") in {"transfer", "transit"},
+        final=final_ticket_airport, issue=ticket_initial_issue, event=ticket_fee_event,
+        inbound=incoming_ticket_airport,
+        arrival_cargo=cctx.get(b["icao"], {}).get("carrier_type") == "cargo",
     )
 
     res = Result(origin.upper(), destination.upper(), ac.icao, dist, block_h,
