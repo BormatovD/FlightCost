@@ -172,6 +172,13 @@
   color: var(--dim);
 }
 
+.arena-aircraft-route-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+
 .arena-aircraft-metrics > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, max-content);

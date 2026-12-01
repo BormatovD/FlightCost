@@ -110,6 +110,8 @@ header #hdr{color:var(--dim);font-size:12.5px}
    вкладки и обнаруживалась только колёсиком. Что не влезает — переносится
    (первый столбец) или укладывается в карточку (сравнение). */
 .tabbody{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 18px 60px;min-height:0}
+#arenalink{align-self:flex-start;display:inline-flex;align-items:center;margin:0 18px;min-height:36px;font-size:13px}
+.net #arenalink,#arenalink[hidden]{display:none}
 .tabbody table{width:100%;max-width:100%}
 /* Таблица с примечаниями: третий столбец — текст, он переносится, а не
    обрезается. Общее правило nowrap — для чисел, не для прозы. */
@@ -631,6 +633,7 @@ tr.sel td,tr:hover td.v{background:var(--select)}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{padding:12px 10px 10px;font-size:14.5px}
   .tabbody{overflow:visible;overflow-x:auto;padding:14px 12px 36px}
+  #arenalink{margin:0 12px;min-height:44px}
   .big{font-size:34px}
   .hero{gap:18px}
   #wspanel{padding:10px 8px}
@@ -949,6 +952,7 @@ tr.sel td,tr:hover td.v{background:var(--select)}
       <button data-tab="type" title="Лётно-технические характеристики">ЛТХ</button>
       <button data-tab="data">Данные</button>
     </nav>
+    <a href="/arena?tab=aircraft" id="arenalink" hidden>Сравнить ВС в Арене</a>
     <div class="tabbody" id="main"><p class="lede">считаю…</p></div>
   </aside>
   <footer class="mfoot"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://play.flightcost.app/" title="Игра-симулятор авиакомпании на тех же данных; её доход поддерживает открытый FlightCost">SkyBoss ↗</a></footer>
@@ -1804,6 +1808,10 @@ let GEO = null, G = null, PROJ = null;
 
 async function bootGlobe(){
   GEO = await (await pageFetch("/api/geo")).json();
+  for (const key of [CHOSEN.o, CHOSEN.d]) {
+    const airport = APTS.find(a => a.key === key);
+    if (airport) addGlobeAirport(airport);
+  }
   PROJ = orthographic({cx: 310, cy: 310, radius: 284, lat: 45, lon: 10});
   G = createGlobe({svg: $("#globe"), proj: PROJ, data: {
     zones: GEO.zones, land: GEO.land,
@@ -2025,6 +2033,7 @@ const CODE_RU = {
 const CHOSEN_ICAO = id => (APTS.find(x => x.key === CHOSEN[id]) || {}).icao;
 
 function routePts(){
+  if (!GEO) return null;
   const a = GEO.airports[CHOSEN_ICAO("o")], b = GEO.airports[CHOSEN_ICAO("d")];
   return (a && b && a.lat != null && b.lat != null)
     ? [[a.lat, a.lon], [b.lat, b.lon]] : null;
@@ -2097,6 +2106,21 @@ async function boot(){
   const QP = new URLSearchParams(location.search);
   const qa = (k, ok, dflt) => { const v = (QP.get(k) || "").toUpperCase(); return v && ok(v) ? v : dflt; };
   const forecastRoute = location.hash.startsWith("#route=");
+  const arena = new URLSearchParams(location.hash.slice(1)).get("arena");
+  if (arena) {
+    arenaScenario = new URLSearchParams(arena);
+    $("#arenalink").textContent = _t("Вернуться в Арену");
+    setArenaLink();
+    const codes = [QP.get("o"), QP.get("d")].map(code => (code || "").toUpperCase());
+    const type = (QP.get("ac") || "").toUpperCase();
+    await loadNetworkAirports(codes);
+    const missing = codes.filter(code => !APTS.some(x => x.icao === code));
+    if (!ACS.some(x => x.icao === type && x.usable)) missing.push(type);
+    if (missing.length) {
+      $("#main").textContent = _t("В расчётном справочнике отсутствуют") + " · " + missing.filter(Boolean).join(", ");
+      return;
+    }
+  }
   if (!forecastRoute) {
     setPick("o", qa("o", v => APTS.some(x => x.icao === v), "EDDF"));
     setPick("d", qa("d", v => APTS.some(x => x.icao === v), "LEBL"));
@@ -2108,6 +2132,20 @@ async function boot(){
   if (!forecastRoute && /^(?:[1-9]|1[0-2])$/.test(month)) {
     $("#month").value = month;
     psum();
+  }
+  const age = QP.get("age");
+  if (!forecastRoute && age && Number.isFinite(Number(age)) && Number(age) >= 0 && Number(age) <= 40) {
+    setAircraftAge(age);
+  }
+  if (arena) {
+    const pax = Number(QP.get("arena_pax"));
+    const seats = routeLayoutSeats();
+    if (Number.isSafeInteger(pax) && pax > 0 && pax <= seats) {
+      $("#lf").min = pax / seats < 0.4 ? "0" : "40";
+      $("#lf").step = "0.01";
+      setRouteInput("lf", pax / seats, +(100 * pax / seats).toFixed(2));
+    }
+    arenaInitialRoute = arenaRouteFields();
   }
   if (QP.get("lease_observation")) setLeaseObservation(QP.get("lease_observation"));
   $("#layout").addEventListener("change", () => {
@@ -2162,6 +2200,61 @@ function setRouteInput(id, value, display) {
 }
 for (const id of ["lf", "fare", "lease"]) {
   $("#" + id).addEventListener("input", () => exactRouteInputs.delete(id));
+}
+
+let arenaScenario = null;
+let arenaInitialRoute = null;
+const arenaFields = ["origin", "destination", "types", "pax", "annual_hours", "prices", "month", "age"];
+
+function routeLayoutSeats() {
+  const aircraft = ACS.find(x => x.icao === CHOSEN.ac);
+  return Number(seatsParam() || aircraft?.layouts?.find(x => x.operator === CHOSEN.op)?.seats ||
+    aircraft?.layout_default?.seats || aircraft?.seats_typical || aircraft?.seats_max || 0);
+}
+
+function arenaRouteFields() {
+  const seats = routeLayoutSeats();
+  const load = routeInput("lf", Number($("#lf").value) / 100);
+  const age = $("#acage").value;
+  return {
+    origin: CHOSEN_ICAO("o"), destination: CHOSEN_ICAO("d"), types: CHOSEN.ac,
+    pax: Math.floor(seats * load + 0.5 + 1e-9), month: $("#month").value,
+    age: age === "" ? "" : String(Math.min(40, Math.max(0, Number(age)))),
+  };
+}
+
+function setArenaLink() {
+  const link = $("#arenalink");
+  const route = arenaRouteFields();
+  const complete = route.origin && route.destination && route.origin !== route.destination &&
+    route.types && Number.isSafeInteger(route.pax) && route.pax > 0;
+  link.hidden = !arenaScenario && !complete;
+  if (link.hidden) return;
+  const scenario = new URLSearchParams();
+  if (arenaScenario) {
+    for (const key of arenaFields) {
+      if (arenaScenario.has(key)) scenario.set(key, arenaScenario.get(key));
+    }
+  }
+  if (complete && (!arenaScenario || arenaInitialRoute)) {
+    for (const [key, value] of Object.entries(route)) {
+      if (value === arenaInitialRoute?.[key]) continue;
+      if (key === "types" && arenaInitialRoute) {
+        const types = (scenario.get(key) || "").split(",").filter(Boolean);
+        if (types.includes(value)) continue;
+        const previous = arenaInitialRoute.types;
+        scenario.set(key, types.map(type => type === previous ? value : type).join(",") || value);
+        if (scenario.has("prices")) {
+          const prices = scenario.get("prices").split(",")
+            .filter(price => price && !price.startsWith(previous + ":"));
+          scenario.set("prices", prices.join(","));
+        }
+      } else if (value) scenario.set(key, value);
+      else scenario.delete(key);
+    }
+  }
+  const fragment = scenario.size ? "#" + new URLSearchParams({aircraft: scenario.toString()}) : "";
+  link.href = probeUrl(`/${LANG}/arena?tab=aircraft${fragment}`);
 }
 
 async function importForecastRoute() {
@@ -2345,6 +2438,7 @@ $("#maplink").addEventListener("click", ev => {
 
 let timer = null, seq = 0, routePending = false;
 function draw(){
+  setArenaLink();
   const my = ++seq;
   clearTimeout(timer);
   timer = setTimeout(async () => {
@@ -5153,6 +5247,10 @@ function netApply(st){
 const FORECAST_NET = {groups: [], active: null, year: null, savedName: ""};
 const isAirportCode = value => typeof value === "string" && /^[A-Z0-9]{3,4}$/.test(value);
 
+function addGlobeAirport(airport) {
+  if (GEO) GEO.airports[airport.icao] ??= {...airport, name: airport.tr?.ru || airport.name, iata: airport.key};
+}
+
 async function loadNetworkAirports(codes){
   const known = new Set(APTS.flatMap(a => [a.key, a.icao]));
   const missing = [...new Set(codes.filter(code => isAirportCode(code) && !known.has(code)))];
@@ -5165,7 +5263,7 @@ async function loadNetworkAirports(codes){
       for (const a of rows) {
         if (known.has(a.icao)) continue;
         APTS.push(a); known.add(a.icao); known.add(a.key);
-        GEO.airports[a.icao] ??= {...a, name: a.tr?.ru || a.name, iata: a.key};
+        addGlobeAirport(a);
       }
     } catch (_) {}
   }
