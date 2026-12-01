@@ -232,6 +232,10 @@ main:has(> .arena) {
   font-size: .875rem;
 }
 
+.arena-field[hidden] {
+  display: none;
+}
+
 .arena .arena-field select {
   width: 100%;
   font-size: .9375rem;

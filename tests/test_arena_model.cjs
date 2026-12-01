@@ -5,7 +5,7 @@ const { test } = require('node:test');
 
 const web = join(__dirname, '../flightcostapp/web');
 const model = import('data:text/javascript;base64,' + readFileSync(join(web, 'arena-model.js')).toString('base64'));
-const { organizations } = JSON.parse(readFileSync(join(web, 'arena-data.json')));
+const { organizations, exchangeRates } = JSON.parse(readFileSync(join(web, 'arena-data.json')));
 const find = (...ids) => ids.map(id => organizations.find(org => org.id === id));
 
 test('latest common financial year, exact dates and participant benchmark', async () => {
@@ -28,6 +28,45 @@ test('distinct reporting currencies get separate plots and no shared benchmark',
   const trend = trendGroups(peers, 'revenue', 2026);
   assert.deepEqual(trend.years, [2024, 2025, 2026]);
   assert.deepEqual(trend.groups.map(group => group.currency).sort(), ['EUR', 'SGD']);
+});
+
+test('annual profit in EUR uses the exact period mean and keeps the original disclosure', async () => {
+  const { annualComparison, euroConverter, trendGroups } = await model;
+  const convert = euroConverter(exchangeRates);
+  const peers = find('ryanair', 'wizz-air', 'aeroflot-group');
+  const comparison = annualComparison(peers, 'net_profit', 'median', convert);
+  const [ryanair, wizz, aeroflot] = comparison.items;
+  assert.equal(ryanair.row.start, '2025-04-01');
+  assert.equal(wizz.row.end, '2026-03-31');
+  assert.equal(aeroflot.row.value, 105505000000);
+  assert.equal(aeroflot.row.currency, 'RUB');
+  assert.equal(aeroflot.display.value, 105505000000 / 94.31);
+  assert.equal(aeroflot.display.currency, 'EUR');
+  assert.match(aeroflot.display.fx.source.locator, /average for 2025/);
+  assert.equal(aeroflot.delta, null);
+  assert.equal(comparison.baseline, null);
+  const { groups } = trendGroups(peers, 'net_profit', 2026, convert);
+  assert.deepEqual(groups.map(group => group.currency), ['EUR']);
+  const points = groups[0].series[2].points;
+  assert.deepEqual(points.map(point => point.year), [2025, 2024]);
+  assert.equal(points[1].row.value, 55020000000 / 100.22);
+  for (const unsupported of [{ ...aeroflot.row, start: '2024-04-01' }, { ...aeroflot.row, period: 'snapshot' }]) {
+    assert.equal(convert(unsupported), unsupported);
+  }
+});
+
+test('EUR enables a benchmark only for matching dates and definitions', async () => {
+  const { annualComparison, euroConverter } = await model;
+  const period = { metric: 'revenue', unit: 'currency', period: 'year', start: '2025-01-01', end: '2025-12-31', bench: 'airline-group' };
+  const euro = { id: 'eur', observations: [{ ...period, value: 10, currency: 'EUR' }] };
+  const ruble = { id: 'rub', observations: [{ ...period, value: 20 * 94.31, currency: 'RUB' }] };
+  const convert = euroConverter(exchangeRates);
+  assert.equal(annualComparison([euro, ruble], 'revenue', 'median').baseline, null);
+  const comparison = annualComparison([euro, ruble], 'revenue', 'median', convert);
+  assert.equal(comparison.baseline.value, 15);
+  assert.deepEqual(comparison.items.map(item => item.delta), [-5, 5]);
+  ruble.observations[0].bench = 'standalone';
+  assert.equal(annualComparison([euro, ruble], 'revenue', 'median', convert).baseline, null);
 });
 
 test('manufacturer annual facts exclude interim figures, family rows and plans', async () => {
