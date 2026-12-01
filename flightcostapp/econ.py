@@ -827,7 +827,7 @@ _PUBLIC_REGULAR_DEFAULTS = {
     **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
     **dict.fromkeys(("ENAT", "ENBN", "ENBS", "ENBV", "UDYZ"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("ENFL", "ENHF", "ENHV", "ENKB", "ENKR", "ENLK", "ENMH"), {"carrier_type": "passenger"}),
-    **dict.fromkeys(("ENDU", "ENML", "ENMS", "ENNA"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("ENDU", "ENML", "ENMS", "ENNA", "ENOV", "ENRA"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("OJAI", "RCTP", "VCBI", "VVNB", "VVTS", "WMKK", "YSSY"), _PUBLIC_REGULAR_OPERATION),
     "FIMP": {"revenue_landing": True},
     "VRMM": {"carrier_type": "passenger", "revenue_landing": True},
