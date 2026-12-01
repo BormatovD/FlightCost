@@ -4,8 +4,8 @@ const copy = {
     origin: 'Аэропорт вылета', destination: 'Аэропорт прилёта',
     airportHint: 'Выберите аэропорт из списка или введите код IATA либо ICAO.',
     pax: 'Пассажиров на рейс', hours: 'Блок-часов в год на одно ВС',
-    types: 'Сравниваемые ВС', type: 'Тип ВС', choose: 'Выберите тип', price: 'Цена одного ВС, млн €',
-    priceHint: 'В примере заданы условные цены покупки. Для своего сценария укажите цену, чтобы рассчитать выработку на капитал.',
+    types: 'Сравниваемые ВС', type: 'Тип ВС', choose: 'Выберите тип', price: 'Цена ВС, млн €',
+    priceHint: 'Цены покупки в примере условные.',
     add: 'Добавить тип', remove: 'Убрать', removeType: 'Убрать тип {number}',
     settings: 'Параметры расчёта', month: 'Месяц вылета для сезонных тарифов', auto: 'По умолчанию',
     age: 'Возраст ВС для оценки ТОиР, лет',
@@ -22,7 +22,8 @@ const copy = {
       prices: 'Укажите цену больше нуля и не более 1 000 000 млн € либо оставьте поле пустым.',
       month: 'Выберите месяц из списка.', age: 'Укажите возраст от 0 до 40 лет.',
     },
-    results: 'Результат сравнения', resultMeta: '{distance} км по ортодромии · {pax} пасс./рейс · {hours} блок-ч/год',
+    results: 'Результат сравнения', metric: 'Показатель',
+    resultMeta: '{distance} км по ортодромии · {pax} пасс./рейс · {hours} блок-ч/год',
     annual: 'Годовые RPK на €1 млн капитала', annualUnit: 'пасс.-км/год на €1 млн',
     noPrice: 'Цена не указана', noResult: 'Выработка недоступна',
     status: 'Выполнимость', statuses: {
@@ -35,7 +36,7 @@ const copy = {
     flightCost: 'Себестоимость рейса', paxCost: 'Себестоимость на пассажира',
     cask: 'CASK', caskUnit: 'евроцентов/кресло-км',
     rpk: 'RPK за рейс', rpkUnit: 'пасс.-км', ask: 'ASK за рейс', askUnit: 'кресло-км',
-    provenance: 'Основа расчёта', seatsSource: 'Число кресел', fuelModel: 'Модель расхода',
+    provenance: 'Основа расчёта', seatsSource: 'Источник числа кресел', fuelModel: 'Модель расхода',
     defaults: 'Доля расходов с параметрами по умолчанию',
     seatSources: {'компоновка по умолчанию': 'Компоновка по умолчанию', 'типовая из справочника': 'Типовая из справочника'},
     tiers: ['Параметрическая ставка', 'OpenAP', 'Данные эксплуатанта', 'Сертифицированный CO₂', 'Аналог с калибровкой'],
@@ -49,9 +50,9 @@ const copy = {
     origin: 'Departure airport', destination: 'Arrival airport',
     airportHint: 'Choose an airport from the list or enter its IATA or ICAO code.',
     pax: 'Passengers per flight', hours: 'Annual block hours per aircraft',
-    types: 'Aircraft to compare', type: 'Aircraft type', choose: 'Select a type', price: 'Price per aircraft, €m',
-    priceHint: 'The example uses illustrative purchase prices. Enter a price for your own scenario to calculate capital productivity.',
-    add: 'Add aircraft type', remove: 'Remove', removeType: 'Remove aircraft type {number}',
+    types: 'Aircraft to compare', type: 'Aircraft type', choose: 'Select a type', price: 'Aircraft price, €m',
+    priceHint: 'Example purchase prices are illustrative.',
+    add: 'Add type', remove: 'Remove', removeType: 'Remove aircraft type {number}',
     settings: 'Calculation settings', month: 'Departure month for seasonal charges', auto: 'Default',
     age: 'Aircraft age for maintenance estimate, years',
     submit: 'Compare aircraft', working: 'Calculating the route…', loading: 'Loading airport and aircraft data…',
@@ -67,7 +68,8 @@ const copy = {
       prices: 'Enter a price above zero and up to €1,000,000m, or leave the field blank.',
       month: 'Select a month from the list.', age: 'Enter an aircraft age from 0 to 40 years.',
     },
-    results: 'Comparison results', resultMeta: '{distance} km great-circle distance · {pax} passengers/flight · {hours} block hours/year',
+    results: 'Comparison results', metric: 'Metric',
+    resultMeta: '{distance} km great-circle distance · {pax} passengers/flight · {hours} block hours/year',
     annual: 'Annual RPK per €1m of capital', annualUnit: 'passenger-km/year per €1m',
     noPrice: 'Price missing', noResult: 'Productivity unavailable',
     status: 'Feasibility', statuses: {
@@ -94,9 +96,9 @@ const copy = {
     origin: 'Abflughafen', destination: 'Zielflughafen',
     airportHint: 'Wählen Sie einen Flughafen aus der Liste oder geben Sie seinen IATA- oder ICAO-Code ein.',
     pax: 'Passagiere je Flug', hours: 'Blockstunden je Flugzeug und Jahr',
-    types: 'Flugzeuge im Vergleich', type: 'Flugzeugtyp', choose: 'Typ auswählen', price: 'Preis je Flugzeug, Mio. €',
-    priceHint: 'Das Beispiel verwendet angenommene Kaufpreise. Geben Sie für Ihr Szenario einen Preis ein, um die Kapitalproduktivität zu berechnen.',
-    add: 'Flugzeugtyp hinzufügen', remove: 'Entfernen', removeType: 'Flugzeugtyp {number} entfernen',
+    types: 'Flugzeuge im Vergleich', type: 'Flugzeugtyp', choose: 'Typ auswählen', price: 'Kaufpreis, Mio. €',
+    priceHint: 'Die Kaufpreise im Beispiel sind Annahmen.',
+    add: 'Typ hinzufügen', remove: 'Entfernen', removeType: 'Flugzeugtyp {number} entfernen',
     settings: 'Berechnungseinstellungen', month: 'Abflugmonat für saisonale Gebühren', auto: 'Standard',
     age: 'Flugzeugalter für die Wartungsschätzung, Jahre',
     submit: 'Flugzeuge vergleichen', working: 'Strecke wird berechnet…', loading: 'Flughafen- und Flugzeugdaten werden geladen…',
@@ -112,7 +114,8 @@ const copy = {
       prices: 'Geben Sie einen Preis über null und bis zu 1.000.000 Mio. € ein oder lassen Sie das Feld leer.',
       month: 'Wählen Sie einen Monat aus der Liste.', age: 'Geben Sie ein Flugzeugalter zwischen 0 und 40 Jahren ein.',
     },
-    results: 'Vergleichsergebnis', resultMeta: '{distance} km Großkreisdistanz · {pax} Passagiere/Flug · {hours} Blockstunden/Jahr',
+    results: 'Vergleichsergebnis', metric: 'Kennzahl',
+    resultMeta: '{distance} km Großkreisdistanz · {pax} Passagiere/Flug · {hours} Blockstunden/Jahr',
     annual: 'Jährliche RPK je 1 Mio. € Kapital', annualUnit: 'Passagier-km/Jahr je 1 Mio. €',
     noPrice: 'Kaufpreis fehlt', noResult: 'Produktivität nicht verfügbar',
     status: 'Durchführbarkeit', statuses: {
@@ -181,7 +184,6 @@ function formatResult(data, lang, t, scenario, probe) {
   const number = new Intl.NumberFormat(lang, {maximumFractionDigits: 1});
   const percent = new Intl.NumberFormat(lang, {style: 'percent', maximumFractionDigits: 1});
   const decimal = value => Number.isFinite(value) ? number.format(value) : '—';
-  const unit = (value, units) => Number.isFinite(value) ? number.format(value) + '\u00a0' + units : '—';
   const ratio = value => Number.isFinite(value) ? percent.format(value) : '—';
   const result = document.createDocumentFragment();
   const heading = node('h2', '', t.results);
@@ -191,14 +193,29 @@ function formatResult(data, lang, t, scenario, probe) {
   route.append(codes, document.createTextNode(' · ' + fill(t.resultMeta, {
     distance: decimal(data.route.distance_km), pax: decimal(data.pax), hours: decimal(data.annual_hours),
   })));
-  const cards = node('div', 'arena-aircraft-results-grid');
-  result.append(heading, route, cards);
+  const scroll = node('div', 'arena-aircraft-table-scroll');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-labelledby', heading.id);
+  const table = node('table', 'arena-aircraft-table');
+  table.style.setProperty('--aircraft-count', data.rows.length);
+  const columns = node('colgroup');
+  columns.append(node('col', 'arena-aircraft-label-column'));
+  const head = node('thead');
+  const header = node('tr');
+  const metric = node('th', '', t.metric);
+  metric.scope = 'col';
+  header.append(metric);
+  head.append(header);
+  scroll.append(table);
+  result.append(heading, route, scroll);
 
   for (const row of data.rows) {
-    const card = node('article', 'arena-aircraft-result');
-    const name = node('h3', '', row.name || row.icao);
-    if (row.name && row.name !== row.icao) name.append(node('small', 'arena-aircraft-code', row.icao));
-    card.append(name);
+    columns.append(node('col'));
+    const type = node('th', 'arena-aircraft-type-heading');
+    type.scope = 'col';
+    type.append(node('span', 'arena-aircraft-type-name', row.name || row.icao));
+    if (row.name && row.name !== row.icao) type.append(node('small', 'arena-aircraft-code', row.icao));
     if (Number.isFinite(row.seats) && data.pax <= row.seats) {
       const query = new URLSearchParams({
         o: data.route.origin_icao, d: data.route.destination_icao, ac: row.icao, arena_pax: data.pax,
@@ -207,63 +224,65 @@ function formatResult(data, lang, t, scenario, probe) {
       if (data.age != null) query.set('age', data.age);
       if (probe) query.set('probe', 'dev');
       const link = node('a', 'arena-aircraft-route-link', t.openRoute);
+      link.setAttribute('aria-label', `${t.openRoute} · ${row.icao}`);
       link.href = `/${lang}/calc?${query}#${new URLSearchParams({arena: scenario.toString()})}`;
-      card.append(link);
+      type.append(link);
     }
-    const metrics = node('dl', 'arena-aircraft-metrics');
-    const add = (label, value, metric, modifier) => {
-      const pair = node('div', modifier);
-      pair.dataset.metric = metric;
-      pair.append(node('dt', '', label), typeof value === 'string' ? node('dd', '', value) : value);
-      metrics.append(pair);
-    };
+    header.append(type);
+  }
 
-    const mainValue = node('dd');
+  function metricRow(key, label, valueFor, units, modifier) {
+    const row = node('tr', modifier);
+    row.dataset.metric = key;
+    const labelCell = node('th', '', label);
+    labelCell.scope = 'row';
+    if (units) labelCell.append(' ', node('small', 'fc-value-unit arena-aircraft-unit', units));
+    row.append(labelCell);
+    for (const aircraft of data.rows) {
+      const cell = node('td');
+      cell.append(valueFor(aircraft));
+      row.append(cell);
+    }
+    return row;
+  }
+
+  const metrics = node('tbody');
+  metrics.append(metricRow('annual_rpk_per_million_eur', t.annual, row => {
     if (Number.isFinite(row.annual_rpk_per_million_eur)) {
-      mainValue.append(node('span', 'fc-kpi-number', decimal(row.annual_rpk_per_million_eur)),
-        node('span', 'fc-value-unit', t.annualUnit));
-    } else {
-      mainValue.append(node('span', 'arena-aircraft-quiet', row.status === 'ok' ? t.noPrice : t.noResult));
+      return node('span', 'fc-kpi-number arena-aircraft-primary-value', decimal(row.annual_rpk_per_million_eur));
     }
-    add(t.annual, mainValue, 'annual_rpk_per_million_eur', 'arena-aircraft-primary');
+    return node('span', 'arena-aircraft-quiet', row.status === 'ok' ? t.noPrice : t.noResult);
+  }, t.annualUnit, 'arena-aircraft-primary'));
 
-    const status = node('dd', row.status === 'ok' ? '' : 'arena-aircraft-warning', t.statuses[row.status] || t.statuses.failed);
+  metrics.append(metricRow('status', t.status, row => {
+    const status = node('span', row.status === 'ok' ? '' : 'arena-aircraft-warning', t.statuses[row.status] || t.statuses.failed);
     const limits = [...new Set((row.limits || []).map(key => t.limit[key]).filter(Boolean))];
     if (limits.length) status.append(node('small', 'arena-aircraft-quiet', limits.join(' · ')));
-    add(t.status, status, 'status', 'arena-aircraft-feasibility');
-    add(t.seats, decimal(row.seats), 'seats');
-    add(t.load, ratio(row.lf ?? (row.seats > 0 ? data.pax / row.seats : null)), 'lf');
-    add(t.maxPax, decimal(row.max_pax), 'max_pax');
-    add(t.priceResult, Number.isFinite(row.price_eur) ? unit(row.price_eur / 1e6, t.millionEur) : '—', 'price_eur');
-    add(t.block, unit(row.block_h, t.hour), 'block_h');
-    add(t.fuel, unit(row.fuel_kg, t.kg), 'fuel_kg');
-    add(t.flightCost, unit(row.cost_total, '€'), 'cost_total');
-    add(t.paxCost, unit(row.cost_per_pax, '€'), 'cost_per_pax');
-    add(t.cask, unit(row.cask, t.caskUnit), 'cask');
-    add(t.rpk, unit(row.rpk, t.rpkUnit), 'rpk');
-    add(t.ask, unit(row.ask, t.askUnit), 'ask');
-    card.append(metrics);
+    return status;
+  }, null, 'arena-aircraft-feasibility'));
 
-    const fuelModel = row.tier === 1 && row.tier_note?.startsWith('Aircraft Designer')
-      ? 'Aircraft Designer' : t.tiers[row.tier];
-    const model = node('dl', 'arena-aircraft-metrics');
-    for (const [label, value] of [
-      [t.seatsSource, t.seatSources[row.seats_source]],
-      [t.fuelModel, fuelModel],
-      [t.defaults, Number.isFinite(row.default_share) ? ratio(row.default_share) : null],
-    ]) {
-      if (value == null) continue;
-      const pair = node('div');
-      pair.append(node('dt', '', label), node('dd', '', value));
-      model.append(pair);
-    }
-    if (model.childElementCount) {
-      const provenance = node('details', 'arena-aircraft-details');
-      provenance.append(node('summary', '', t.provenance), model);
-      card.append(provenance);
-    }
-    cards.append(card);
+  metrics.append(
+    metricRow('seats', t.seats, row => decimal(row.seats)),
+    metricRow('lf', t.load, row => ratio(row.lf ?? (row.seats > 0 ? data.pax / row.seats : null))),
+    metricRow('max_pax', t.maxPax, row => decimal(row.max_pax)),
+    metricRow('price_eur', t.priceResult, row => Number.isFinite(row.price_eur) ? decimal(row.price_eur / 1e6) : '—', t.millionEur),
+  );
+  for (const [key, label, units] of [
+    ['block_h', t.block, t.hour], ['fuel_kg', t.fuel, t.kg], ['cost_total', t.flightCost, '€'],
+    ['cost_per_pax', t.paxCost, '€'], ['cask', t.cask, t.caskUnit], ['rpk', t.rpk, t.rpkUnit], ['ask', t.ask, t.askUnit],
+  ]) {
+    metrics.append(metricRow(key, label, row => decimal(row[key]), units));
   }
+  const provenance = node('tbody', 'arena-aircraft-provenance');
+  provenance.setAttribute('aria-label', t.provenance);
+  provenance.append(
+    metricRow('seats_source', t.seatsSource, row => t.seatSources[row.seats_source] || '—'),
+    metricRow('fuel_model', t.fuelModel, row => row.tier === 1 && row.tier_note?.startsWith('Aircraft Designer')
+      ? 'Aircraft Designer' : t.tiers[row.tier] || '—'),
+    metricRow('default_share', t.defaults, row => ratio(row.default_share)),
+  );
+  table.append(columns, head, metrics, provenance);
+
   const method = node('div', 'arena-aircraft-method');
   method.append(node('p', 'arena-aircraft-formula', t.formula),
     node('p', '', t.distance), node('p', '', t.method));
@@ -290,14 +309,15 @@ export function mountAircraftArena(container, {lang, probe}) {
   const fields = node('fieldset', 'arena-aircraft-fields');
   const airportList = node('datalist');
   airportList.id = 'arena-aircraft-airports';
-  const airportHint = node('p', 'arena-aircraft-quiet', t.airportHint);
+  const airportHint = node('span', '', t.airportHint);
   airportHint.id = 'arena-aircraft-airport-hint';
+  airportHint.hidden = true;
   const priceHint = node('p', 'arena-aircraft-quiet', t.priceHint);
   priceHint.id = 'arena-aircraft-price-hint';
-  const route = node('div', 'arena-aircraft-fields-grid');
+  const route = node('div', 'arena-aircraft-fields-grid arena-aircraft-route-fields');
   const airportField = (name, label) => {
     const input = node('input');
-    Object.assign(input, {name, type: 'text', required: true, autocomplete: 'off', spellcheck: false});
+    Object.assign(input, {name, type: 'text', required: true, autocomplete: 'off', spellcheck: false, placeholder: 'IATA / ICAO'});
     input.setAttribute('list', airportList.id);
     input.setAttribute('aria-describedby', airportHint.id);
     route.append(field(label, input));
@@ -305,13 +325,15 @@ export function mountAircraftArena(container, {lang, probe}) {
   };
   const origin = airportField('origin', t.origin);
   const destination = airportField('destination', t.destination);
-  const inputs = node('div', 'arena-aircraft-fields-grid');
   const pax = numberInput('pax', {required: true, min: '1', step: '1'});
   const hours = numberInput('annual_hours', {required: true, max: '8784'});
-  inputs.append(field(t.pax, pax), field(t.hours, hours));
+  route.append(field(t.pax, pax), field(t.hours, hours));
+  const compare = node('div', 'arena-aircraft-compare-fields');
   const types = node('fieldset', 'arena-aircraft-types');
-  types.append(node('legend', '', t.types));
+  types.setAttribute('aria-label', t.types);
   const entries = node('div', 'arena-aircraft-entries');
+  const actions = node('div', 'arena-aircraft-actions');
+  const options = node('div', 'arena-aircraft-options');
   const advanced = node('details', 'arena-aircraft-details');
   const advancedInputs = node('div', 'arena-aircraft-fields-grid');
   const month = node('select');
@@ -340,8 +362,11 @@ export function mountAircraftArena(container, {lang, probe}) {
   const add = controlButton(t.add, () => addRow(true));
   const retry = controlButton(t.retry, load);
   retry.hidden = true;
-  types.append(entries, add, priceHint);
-  fields.append(route, airportList, airportHint, inputs, types, advanced, submit);
+  types.append(entries);
+  actions.append(add, submit);
+  compare.append(types, actions);
+  options.append(advanced, priceHint);
+  fields.append(route, airportList, airportHint, compare, options);
   form.append(h2, fields, live, error, retry);
   fields.disabled = true;
   container.classList.add('arena-aircraft');
