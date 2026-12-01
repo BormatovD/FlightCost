@@ -63,6 +63,8 @@ SEO_WEB_ASSETS = {
     "/arena-copy.js": "text/javascript; charset=utf-8",
     "/arena-profile.js": "text/javascript; charset=utf-8",
     "/arena-profile.css": "text/css; charset=utf-8",
+    "/arena-aircraft.js": "text/javascript; charset=utf-8",
+    "/arena-aircraft.css": "text/css; charset=utf-8",
     "/arena-data.json": "application/json; charset=utf-8",
     "/research-catalogue.css": "text/css; charset=utf-8",
     "/research-catalogue.js": "text/javascript; charset=utf-8",
@@ -1004,7 +1006,7 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(self.server.ctx.health())
             if self._seo(u):
                 return
-            if u.path in ("/api/solve", "/api/compare") and not self.server.ctx.allow(
+            if u.path in ("/api/solve", "/api/compare", "/api/arena-aircraft") and not self.server.ctx.allow(
                     self._client_ip()):
                 return self._json({"error": "слишком часто: тяжёлые расчёты — не чаще "
                                             f"{self.server.ctx.HEAVY_PER_MIN} в минуту с адреса"},
@@ -1131,6 +1133,13 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(ctx.solve(q))
             if u.path == "/api/compare":
                 return self._json(ctx.compare(q))
+            if u.path == "/api/arena-aircraft":
+                from .arena_aircraft import BadRequest, compare_aircraft
+                try:
+                    result = compare_aircraft(ctx, q)
+                except BadRequest as exc:
+                    return self._json({"error": str(exc), "kind": "bad_request", "field": exc.field}, 400)
+                return self._json(result)
             if u.path == "/api/aircraft/type":
                 return self._json(ctx.aircraft_type(q))
             if u.path == "/api/aircraft/draft":

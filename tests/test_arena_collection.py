@@ -1,5 +1,6 @@
 """Arena collection uses the existing agent budget and saves drafts only."""
 
+from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -132,6 +133,19 @@ class ArenaCollection(unittest.TestCase):
         assignments = prepare_batches(queue, json.loads(snapshot))
         self.assertTrue(assignments)
         self.assertTrue(all(org.get("source_hints") for batch in assignments for org in batch["organizations"]))
+        nearest = [batch for batch in assignments if not batch["id"].startswith("history-")]
+        history = assignments[len(nearest):]
+        self.assertEqual(assignments[:len(nearest)], nearest)
+        self.assertEqual(len(nearest), 27)
+        self.assertEqual(sum(len(org["gaps"]) for batch in nearest for org in batch["organizations"]), 776)
+        self.assertTrue(history)
+        categories = {
+            batch["category"] for batch in history for org in batch["organizations"]
+            if any(gap["end"].startswith("2021-") for gap in org["gaps"])
+        }
+        self.assertEqual(categories, {"airlines", "manufacturers", "lessors", "mro"})
+        self.assertLessEqual(QUEUE.stat().st_size, 256 * 1024)
+        self.assertLessEqual(SNAPSHOT.stat().st_size, 256 * 1024)
 
     def test_legacy_queue_skips_accepted_pilot(self):
         work = self.assignments()
@@ -191,11 +205,85 @@ class ArenaCollection(unittest.TestCase):
             [gap(family=[])],
             [gap(famliy="B737")],
             [gap("operating_expenses"), gap("operating_expense", family=None)],
+            [gap(period_kind="quarter", end="2025-09-30", start="2025-01-01")],
+            [gap(period_kind="quarter", fourth_quarter=True)],
         ):
             with self.subTest(gaps=gaps):
                 self.queue["batches"] = [self.batch("explicit", [target("carrier", gaps=gaps)])]
                 with self.assertRaisesRegex(ValueError, "gap"):
                     self.assignments()
+
+    def test_multiple_batches_share_an_issuer_only_for_disjoint_keys(self):
+        quarter = gap(period_kind="quarter", end="2021-09-30", start="2021-07-01")
+        previous = gap(end="2021-12-31", start="2021-01-01")
+        first = self.batch("first", [target("carrier", gaps=[quarter])])
+        second = self.batch("second", [target("carrier", gaps=[previous])])
+        self.queue["batches"] = [first, second]
+        self.assertEqual([assignment["id"] for assignment in self.assignments()], ["first", "second"])
+        second["organizations"][0]["gaps"] = [{**quarter, "start": "2021-07-02"}]
+        with self.assertRaisesRegex(ValueError, "overlapping assignments"):
+            self.assignments()
+        second["organizations"][0].pop("gaps")
+        with self.assertRaisesRegex(ValueError, "overlapping assignments"):
+            self.assignments()
+
+    def test_historical_quarter_rejects_cumulative_or_different_dates(self):
+        quarter = gap(period_kind="quarter", end="2021-09-30", start="2021-07-01")
+        self.queue["batches"] = [self.batch("explicit", [target("carrier", gaps=[quarter])])]
+        assignment, = self.assignments()
+        draft = disclosed_values(assignment)
+        record = draft["records"][0]
+        record.update(period_kind="quarter", end="2021-09-30", start="2021-01-01")
+        with self.assertRaisesRegex(ValueError, "quarterly record"):
+            validate_draft(draft, assignment)
+        record["start"] = "2021-07-02"
+        with self.assertRaisesRegex(ValueError, "assigned start date"):
+            validate_draft(draft, assignment)
+        record["start"] = quarter["start"]
+        self.assertEqual(validate_draft(draft, assignment), draft)
+
+    def test_calculated_fourth_quarter_requires_comparable_full_year_and_nine_months(self):
+        quarter = gap(period_kind="quarter", end="2021-03-31", start="2021-01-01", fourth_quarter=True)
+        self.queue["batches"] = [self.batch("explicit", [target("carrier", gaps=[quarter])])]
+        assignment, = self.assignments()
+        draft = disclosed_values(assignment)
+        record = draft["records"][0]
+        record.update(period_kind="quarter", end=quarter["end"], start=quarter["start"])
+        observation = record["observations"][0]
+        self.assertEqual(validate_draft(draft, assignment), draft)
+        operand = {key: observation[key] for key in ("metric", "unit", "currency", "source")}
+        operand.update(start="2020-04-01", scope_key=record["scope_key"])
+        observation.update(calculated=True, formula="FY revenue minus first nine months", inputs=[
+            {**operand, "period_kind": "year", "end": "2021-03-31", "value": 20_000_000},
+            {**operand, "period_kind": "ytd", "end": "2020-12-31", "value": 8_000_000},
+        ])
+        self.assertEqual(validate_draft(draft, assignment), draft)
+        for field, value, error in (
+            ("period_kind", "half", "full-year and nine-month inputs"),
+            ("end", "2020-09-30", "first nine months"),
+            ("scope_key", "subsidiary", "share metric, reporting scope"),
+            ("currency", "CAD", "share metric, reporting scope"),
+            ("value", 9_000_000, "full year minus nine months"),
+        ):
+            with self.subTest(field=field):
+                invalid = deepcopy(draft)
+                invalid["records"][0]["observations"][0]["inputs"][1][field] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    validate_draft(invalid, assignment)
+        for flag, error in (("true", "calculated must be a boolean"), (1, "calculated must be a boolean"),
+                            (False, "must be marked calculated")):
+            with self.subTest(calculated=flag):
+                invalid = deepcopy(draft)
+                invalid["records"][0]["observations"][0]["calculated"] = flag
+                with self.assertRaisesRegex(ValueError, error):
+                    validate_draft(invalid, assignment)
+        self.queue["batches"][0]["organizations"][0]["gaps"][0]["metric"] = "fleet_size"
+        assignment, = self.assignments()
+        observation.update(metric="fleet_size", unit="aircraft", currency=None)
+        for item in observation["inputs"]:
+            item.update(metric="fleet_size", unit="aircraft", currency=None)
+        with self.assertRaisesRegex(ValueError, "requires an additive metric"):
+            validate_draft(draft, assignment)
 
     def test_draft_rejects_wrong_metric_date_kind_family_and_repeated_pending_key(self):
         self.queue["batches"] = [self.batch("explicit", [target("carrier", gaps=[gap()])])]

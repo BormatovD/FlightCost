@@ -1,6 +1,6 @@
 """Prepare and check bounded, draft-only research assignments for the Arena agent."""
 
-from datetime import date
+from datetime import date, timedelta
 import ipaddress
 import json
 import math
@@ -24,6 +24,11 @@ _AUTH_QUERY_KEYS = {"access_token", "api_key", "apikey", "auth", "authorization"
                     "x-amz-signature", "x-goog-credential", "x-goog-signature"}
 _MONEY = {"currency", "currency_per_ask", "currency_per_rpk"}
 _COUNT_UNITS = {"aircraft", "count", "checks", "flights", "passengers", "events", "engines", "visits"}
+_ADDITIVE_METRICS = {
+    "revenue", "external_revenue", "operating_profit", "operating_income", "adjusted_operating_income",
+    "operating_expenses", "fuel_expense", "lease_revenue", "revenue_and_other_income", "net_profit",
+    "passengers", "deliveries", "capacity_ask", "traffic_rpk", "flights",
+}
 _UNITS = _MONEY | _COUNT_UNITS | {
     "ASK", "RPK", "aircraft/month", "aircraft_per_month", "hours", "gigajoules", "tonnes",
     "kilometers", "percent", "percentage_points", "years", "months", "ratio", "people",
@@ -179,7 +184,7 @@ def _target_gaps(target, metrics, as_of, org):
     pending, seen = [], set()
     for gap in _items(target["gaps"], _MAX_GAPS_PER_ORG, label):
         _mapping(gap, ("metric", "period_kind", "end"), label)
-        if gap.keys() - {"metric", "period_kind", "end", "family"}:
+        if gap.keys() - {"metric", "period_kind", "start", "end", "family", "fourth_quarter"}:
             raise ValueError(f"{label}: unexpected fields")
         metric = _text(gap["metric"], "gap metric", limit=85, pattern=_METRIC)
         if _canonical_metric(metric) not in relevant:
@@ -192,13 +197,21 @@ def _target_gaps(target, metrics, as_of, org):
         if (period not in _PERIODS or (period != "plan" and end > as_of)
                 or not 1900 <= end.year <= as_of.year + 50):
             raise ValueError(f"{label}: period outside its permitted date bounds")
+        if "start" in gap:
+            start = _date(gap["start"], "gap start")
+            days = (end - start).days + 1
+            if days < 1 or (period == "quarter" and not 84 <= days <= 98):
+                raise ValueError(f"{label}: invalid period length")
+        if "fourth_quarter" in gap and (
+                gap["fourth_quarter"] is not True or period != "quarter" or "start" not in gap):
+            raise ValueError(f"{label}: fourth quarter requires exact quarter dates")
         key = _gap_key(metric, period, gap["end"], family)
         if key in seen:
             raise ValueError(f"{label}: duplicate gap")
         seen.add(key)
         if key not in accepted:
             pending.append(gap)
-    return pending
+    return pending, seen
 
 
 def prepare_batches(queue, snapshot):
@@ -231,7 +244,7 @@ def prepare_batches(queue, snapshot):
         for rule in _items(rules, 24, f"acceptance {label}"):
             _text(rule, f"acceptance {label}", limit=1200)
 
-    ready, seen_ids, seen_orgs = [], set(), set()
+    ready, seen_ids, seen_orgs = [], set(), {}
     for batch in _items(queue["batches"], 64, "queue batches"):
         _mapping(batch, ("id", "category", "status", "priority", "organizations", "objective"), "batch")
         batch_id = _text(batch["id"], "batch id", limit=85, pattern=_SLUG)
@@ -253,20 +266,29 @@ def prepare_batches(queue, snapshot):
             _text(line, "profile instruction")
 
         targets = []
+        batch_orgs = set()
         for target in _items(batch["organizations"], 12, f"{batch_id} organizations", required=True):
             _mapping(target, ("slug", "name"), "target organization")
             slug = _text(target["slug"], "target slug", limit=85, pattern=_SLUG)
-            if slug in seen_orgs:
+            if slug in batch_orgs:
                 raise ValueError(f"duplicate target organization: {slug}")
-            seen_orgs.add(slug)
+            batch_orgs.add(slug)
             _text(target["name"], "target name", limit=220)
             _source_hints(target)
+            keys = None
             if "gaps" in target:
-                pending = _target_gaps(target, metrics, cutoff, snapshot_orgs.get(slug))
+                pending, keys = _target_gaps(target, metrics, cutoff, snapshot_orgs.get(slug))
                 if pending:
                     targets.append({**target, "gaps": pending})
             elif slug not in accepted:
                 targets.append(target)
+            if slug not in seen_orgs:
+                seen_orgs[slug] = keys
+            else:
+                earlier = seen_orgs[slug]
+                if keys is None or earlier is None or keys & earlier:
+                    raise ValueError(f"overlapping assignments for target organization: {slug}")
+                earlier.update(keys)
         if batch["status"] == "ready" and targets:
             known = {target["slug"]: _known_observations(snapshot_orgs.get(target["slug"]), as_of, metrics)
                      for target in targets}
@@ -280,7 +302,8 @@ def prepare_batches(queue, snapshot):
                                   for metric in metrics if metric in _EXPECTED_UNITS
                               },
                           }}
-            if len(json.dumps(assignment, ensure_ascii=False).encode("utf-8")) > 65_536:
+            serialized = json.dumps(assignment, ensure_ascii=False, indent=2) + "\n"
+            if len(serialized.encode("utf-8")) > 65_536:
                 raise ValueError(f"assignment is too large: {batch_id}")
             ready.append(assignment)
     return sorted(ready, key=lambda row: (row["priority"], row["id"]))
@@ -327,6 +350,28 @@ def _measure(observation, *, plan=False):
         raise ValueError("load_factor must be a percentage from 0 to 100")
 
 
+def _validate_fourth_quarter(observation, start, end, scope):
+    inputs = observation["inputs"]
+    if len(inputs) != 2 or [item.get("period_kind") for item in inputs] != ["year", "ytd"]:
+        raise ValueError("calculated fourth quarter requires full-year and nine-month inputs in that order")
+    annual, interim = inputs
+    annual_start = _date(annual.get("start"), "full-year input start")
+    if (not 350 <= (end - annual_start).days + 1 <= 380 or annual.get("end") != end.isoformat()
+            or not 266 <= (start - annual_start).days <= 287
+            or interim.get("start") != annual["start"] or interim.get("end") != (start - timedelta(days=1)).isoformat()):
+        raise ValueError("fourth-quarter inputs must cover that fiscal year and its first nine months")
+    for item in inputs:
+        if (item.get("scope_key") != scope
+                or _canonical_metric(item["metric"]) != _canonical_metric(observation["metric"])
+                or item.get("family") != observation.get("family")
+                or item["unit"] != observation["unit"] or item["currency"] != observation["currency"]):
+            raise ValueError("fourth-quarter inputs must share metric, reporting scope, units and currency")
+    if _canonical_metric(observation["metric"]) not in _ADDITIVE_METRICS:
+        raise ValueError("fourth-quarter subtraction requires an additive metric")
+    if not math.isclose(observation["value"], annual["value"] - interim["value"], rel_tol=1e-12, abs_tol=1e-8):
+        raise ValueError("fourth-quarter value must equal the full year minus nine months")
+
+
 def validate_draft(payload, assignment, *, snapshot=None):
     """Keep only assigned observations and check the draft before human review."""
     required = assignment["acceptance"]
@@ -344,7 +389,7 @@ def validate_draft(payload, assignment, *, snapshot=None):
     as_of = _date(assignment["as_of"], "assignment cut-off")
     allowed = {org["slug"]: org for org in assignment["organizations"]}
     pending = {
-        slug: {_gap_key(gap["metric"], gap["period_kind"], gap["end"], gap.get("family"))
+        slug: {_gap_key(gap["metric"], gap["period_kind"], gap["end"], gap.get("family")): gap
                for gap in org["gaps"]}
         for slug, org in allowed.items() if "gaps" in org
     }
@@ -390,6 +435,8 @@ def validate_draft(payload, assignment, *, snapshot=None):
             raise ValueError("record period outside its permitted date bounds")
         if period == "year" and not 350 <= (end - start).days + 1 <= 380:
             raise ValueError("annual record must cover a full fiscal year")
+        if period == "quarter" and not 84 <= (end - start).days + 1 <= 98:
+            raise ValueError("quarterly record must cover three months or the issuer's fiscal quarter")
         _text(row.get("scope"), "reporting scope")
         scope = _text(row.get("scope_key"), "scope key", limit=100, pattern=_KEY)
         record_key = (slug, scope, period, start, end)
@@ -402,13 +449,17 @@ def validate_draft(payload, assignment, *, snapshot=None):
             family = observation.get("family")
             if family is not None:
                 _text(family, "aircraft family", limit=100)
+            gap = None
             if slug in pending:
                 gap_key = _gap_key(metric, period, row["end"], family)
                 if gap_key in accepted.get(slug, ()):
                     discarded.add(slug)
                     continue
-                if gap_key not in pending[slug]:
+                gap = pending[slug].get(gap_key)
+                if gap is None:
                     raise ValueError(f"{slug}: observation outside assigned gaps: {gap_key}")
+                if "start" in gap and gap["start"] != start_value:
+                    raise ValueError(f"{slug}: observation does not match the assigned start date")
                 key = (slug, *gap_key)
             else:
                 key = (*record_key, metric, family)
@@ -421,12 +472,19 @@ def validate_draft(payload, assignment, *, snapshot=None):
             if group is not None:
                 _text(group, "comparison group", limit=100, pattern=_KEY)
             _source(observation.get("source"), as_of, required["required_source_fields"])
-            if observation.get("calculated") is True:
+            calculated = observation.get("calculated", False)
+            if type(calculated) is not bool:
+                raise ValueError("calculated must be a boolean")
+            if gap and gap.get("fourth_quarter") and not calculated and {"formula", "inputs"} & observation.keys():
+                raise ValueError("fourth-quarter calculations must be marked calculated")
+            if calculated:
                 _text(observation.get("formula"), "calculation formula")
                 for operand in _items(observation.get("inputs"), 12, "calculation inputs", required=True):
                     _mapping(operand, ("metric", "value", "unit", "currency", "source"), "calculation input")
                     _measure(operand)
                     _source(operand["source"], as_of, required["required_source_fields"])
+                if gap and gap.get("fourth_quarter"):
+                    _validate_fourth_quarter(observation, start, end, scope)
             observations.append(observation)
         if observations:
             if record_key in seen_records:

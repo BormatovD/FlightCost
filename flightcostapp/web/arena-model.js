@@ -23,9 +23,16 @@ export function annualRows(org, metric) {
   return (org?.observations || []).filter(row => row.metric === metric && isAnnual(row) && !row.family);
 }
 
-function byYear(rows, year) {
-  return rows.find(row => Number(row.end.slice(0, 4)) === year);
+export function quarterRows(org, metric) {
+  return (org?.observations || []).filter(row => {
+    if (row.metric !== metric || row.period !== 'quarter' || row.family || !row.start) return false;
+    const days = (Date.parse(row.end) - Date.parse(row.start)) / 86400000 + 1;
+    return days >= 77 && days <= 108;
+  });
 }
+
+const endYear = end => Number(end.slice(0, 4));
+export const quarterIndex = end => endYear(end) * 4 + Math.floor((Number(end.slice(5, 7)) - 1) / 3);
 
 export function euroConverter(periodRates) {
   const rates = new Map(periodRates.map(rate => [[rate.currency, rate.start, rate.end].join('|'), rate]));
@@ -53,13 +60,12 @@ function matchedGroup(rows) {
   return [...groups.values()].sort((a, b) => b.length - a.length)[0] || [];
 }
 
-export function annualComparison(organizations, metric, reference, convert = row => row) {
-  const series = organizations.map(org => annualRows(org, metric));
-  const years = [...new Set(series.flat().map(row => Number(row.end.slice(0, 4))))].sort((a, b) => b - a);
-  const windows = years.map(year => {
-    const rows = series.map(records => byYear(records, year));
+function comparePeriods(organizations, series, periodIndex, reference, convert) {
+  const slots = [...new Set(series.flat().map(row => periodIndex(row.end)))].sort((a, b) => b - a);
+  const windows = slots.map(slot => {
+    const rows = series.map(records => records.find(row => periodIndex(row.end) === slot));
     const displayed = rows.map(row => row && convert(row));
-    return { year, rows, displayed, group: matchedGroup(displayed) };
+    return { slot, rows, displayed, group: matchedGroup(displayed) };
   });
   // Prefer shared exact dates (and definitions) at the newest feasible year.
   // If no eligible benchmark exists, show the most recent year with at least
@@ -67,8 +73,8 @@ export function annualComparison(organizations, metric, reference, convert = row
   const window = windows.find(({ group }) => group.length >= 2)
     || windows.find(({ rows }) => rows.filter(Boolean).length >= 2)
     || windows[0];
-  if (!window) return { year: null, items: [], baseline: null, exactPeriod: null, latestAvailable: false };
-  const { year, rows, displayed, group } = window;
+  if (!window) return { slot: null, items: [], baseline: null, exactPeriod: null, latestAvailable: false };
+  const { slot, rows, displayed, group } = window;
   const latestAvailable = organizations.length >= 2 && rows.filter(Boolean).length < 2;
   const picked = displayed[organizations.findIndex(org => org.id === reference)];
   let baseline = null;
@@ -93,17 +99,36 @@ export function annualComparison(organizations, metric, reference, convert = row
       ? display.value - baseline.value : null;
     return { org, row, display, delta, outsideWindow };
   });
-  return { year, items, baseline, exactPeriod, latestAvailable };
+  return { slot, items, baseline, exactPeriod, latestAvailable };
 }
 
-export function trendGroups(organizations, metric, year, convert = row => row) {
-  if (!year) return { years: [], groups: [] };
-  const years = [year - 2, year - 1, year];
+export function annualComparison(organizations, metric, reference, convert = row => row) {
+  const series = organizations.map(org => annualRows(org, metric));
+  const { slot, ...comparison } = comparePeriods(organizations, series, endYear, reference, convert);
+  return { year: slot, ...comparison };
+}
+
+export function quarterComparison(organizations, metric, reference, convert = row => row) {
+  const series = organizations.map(org => quarterRows(org, metric));
+  const { slot, ...comparison } = comparePeriods(organizations, series, quarterIndex, reference, convert);
+  if (!slot) return { quarter: null, ...comparison };
+  const items = comparison.items.map(item => {
+    if (item.row) return item;
+    const row = annualRows(item.org, metric)[0];
+    return row ? { ...item, row, display: convert(row), annualFallback: true } : item;
+  });
+  return { ...comparison, quarter: slot, items };
+}
+
+function groupTrend(organizations, metric, periods, rowsFor, periodIndex, convert) {
   const groups = new Map();
+  const timeline = new Set(periods);
   for (const org of organizations) {
-    for (const reported of annualRows(org, metric)) {
-      const pointYear = Number(reported.end.slice(0, 4));
-      if (!years.includes(pointYear)) continue;
+    const plotted = new Set();
+    for (const reported of rowsFor(org, metric)) {
+      const period = periodIndex(reported.end);
+      if (!timeline.has(period) || plotted.has(period)) continue;
+      plotted.add(period);
       const row = convert(reported);
       // Financial amounts and ratios with different metric definitions get
       // separate axes. Published totals without a common method (OEM backlog,
@@ -113,10 +138,23 @@ export function trendGroups(organizations, metric, year, convert = row => row) {
       if (!groups.has(key)) groups.set(key, { unit: row.unit, currency: row.currency, definition, series: new Map() });
       const series = groups.get(key).series;
       if (!series.has(org.id)) series.set(org.id, { org, points: [] });
-      series.get(org.id).points.push({ year: pointYear, row });
+      series.get(org.id).points.push({ year: period, row });
     }
   }
-  return { years, groups: [...groups.values()].map(group => ({ ...group, series: [...group.series.values()] })) };
+  return { years: periods, groups: [...groups.values()].map(group => ({ ...group, series: [...group.series.values()] })) };
+}
+
+export function historyTrend(organizations, metric, cadence, convert = row => row) {
+  const quarterly = cadence === 'quarter';
+  const rowsFor = quarterly ? quarterRows : annualRows;
+  const periodIndex = quarterly ? quarterIndex : endYear;
+  const start = periodIndex('2021-01-01');
+  const slots = organizations.flatMap(org => rowsFor(org, metric).map(row => periodIndex(row.end)))
+    .filter(slot => slot >= start);
+  if (!slots.length) return { years: [], groups: [] };
+  const first = Math.min(...slots);
+  const periods = Array.from({ length: Math.max(...slots) - first + 1 }, (_, index) => first + index);
+  return groupTrend(organizations, metric, periods, rowsFor, periodIndex, convert);
 }
 
 export function companyReports(org) {

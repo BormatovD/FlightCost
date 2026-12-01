@@ -52,7 +52,7 @@ function addLegend(series, label) {
   return list;
 }
 
-export function drawTrend(container, { title, unit, years, series, formatTick, legendLabel }) {
+export function drawTrend(container, { title, unit, years, series, formatTick, legendLabel, formatPeriod = String }) {
   const plotted = series.map(({ name, points }) => ({
     name,
     points: new Map(points.filter(point => Number.isFinite(point.value)).map(point => [point.year, point])),
@@ -74,7 +74,7 @@ export function drawTrend(container, { title, unit, years, series, formatTick, l
   const y = value => bottom - (value - min) * (bottom - top) / (max - min);
   const svg = svgElement('svg', { class: 'arena-chart__plot', viewBox: '0 0 640 250', width: '100%', role: 'img' });
   const summary = plotted
-    .map(({ name, points }) => [name, ...years.flatMap(year => points.has(year) ? [`${year} · ${points.get(year).label}`] : [])].join('. '))
+    .map(({ name, points }) => [name, ...years.flatMap(year => points.has(year) ? [`${formatPeriod(year)} · ${points.get(year).label}`] : [])].join('. '))
     .join('. ');
   svg.append(svgElement('title', {}, title), svgElement('desc', {}, summary));
   if (unit) svg.append(svgElement('text', { class: 'arena-chart__label', x: left, y: 19, fill: 'var(--dim, currentColor)' }, unit));
@@ -96,10 +96,12 @@ export function drawTrend(container, { title, unit, years, series, formatTick, l
       }, formatTick(value)),
     );
   }
+  const step = Math.ceil(years.length / 7);
   years.forEach((year, index) => {
+    if (index !== years.length - 1 && (index % step || (index > 0 && years.length - 1 - index < step))) return;
     svg.append(svgElement('text', {
       class: 'arena-chart__label', x: x(index), y: 240, 'text-anchor': 'middle', fill: 'var(--dim, currentColor)',
-    }, year));
+    }, formatPeriod(year)));
   });
 
   for (const [index, { name, points }] of plotted.entries()) {
@@ -115,7 +117,7 @@ export function drawTrend(container, { title, unit, years, series, formatTick, l
         const connected = previous && year === previous.year + 1 && point.series === previous.series;
         line.push(`${connected ? 'L' : 'M'} ${cx} ${cy}`);
         const dot = svgElement('circle', { cx, cy, r: 4, fill: color, stroke: 'var(--panel, transparent)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' });
-        dot.append(svgElement('title', {}, `${name} · ${year} · ${point.label}`));
+        dot.append(svgElement('title', {}, `${name} · ${formatPeriod(year)} · ${point.label}`));
         markers.push(dot);
       }
       previous = point;

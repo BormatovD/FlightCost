@@ -62,7 +62,7 @@ def _candidates(assignment):
             key = canonical_url(url)
             parts = urlsplit(key)
             document = {"url": url, "pages": pages}
-            if _DOCUMENT_ROUTE.search(parts.path) or _DOCUMENT_QUERY.search(parts.query):
+            if kind in {"pdf", "xlsx"} or _DOCUMENT_ROUTE.search(parts.path) or _DOCUMENT_QUERY.search(parts.query):
                 direct.setdefault(key, document)
             elif kind in {"document", "known"} and not parts.path.lower().endswith((".htm", ".html")):
                 # Some publisher document IDs have no filename extension.

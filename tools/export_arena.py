@@ -38,6 +38,7 @@ AIRCRAFT = {"deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_ai
             "cumulative_deliveries", "reported_orders", "confirmed_deliveries", "active_fleet"}
 SCALE = {"million": 1_000_000, "million passengers": 1_000_000, "million ASK": 1_000_000, "million RPK": 1_000_000}
 AIRCRAFT_MAKERS = {"airbus": "Airbus", "boeing": "Boeing", "embraer": "Embraer"}
+INTERIM_AIRLINE_GROUPS = {"ryanair": "Ryanair Holdings plc and subsidiaries", "wizz-air": "Wizz Air Holdings Plc group"}
 
 
 def read(path):
@@ -147,7 +148,7 @@ def airlines(db, as_of):
         SELECT p.roster_slug,p.period_start,p.period_end,p.months,p.label,p.scope,p.series, p.source_url AS report_url,
                m.metric,m.value,m.unit,m.currency,m.definition,m.basis,m.source_url,m.detail_json
         FROM airline_periods p JOIN airline_metrics m ON m.period_id=p.id
-        WHERE p.roster_slug IS NOT NULL AND p.period_end >= '2023-01-01' AND p.series != 'accepted_flightcost'
+        WHERE p.roster_slug IS NOT NULL AND p.period_end >= '2021-01-01' AND p.series != 'accepted_flightcost'
         ORDER BY p.roster_slug,p.period_end,p.id,m.metric
     """):
         detail = json.loads(row["detail_json"])
@@ -166,8 +167,12 @@ def airlines(db, as_of):
         official_finance = row["series"] in {"verified", "primary_extract"}
         group_finance = official_finance and "consolidated" in scope.lower()
         bench = "airline-group" if group_finance and metric in MONEY | {"operating_margin"} else None
-        add(orgs[row["roster_slug"]], metric, row["period_start"], row["period_end"], period,
-            row["value"] * SCALE.get(row["unit"], 1), row["currency"], evidence, scope, scope, bench,
+        slug = row["roster_slug"]
+        same_group = official_finance and period in {"quarter", "half"} and scope == INTERIM_AIRLINE_GROUPS.get(slug)
+        if same_group and metric in {"revenue", "operating_profit", "operating_margin"}:
+            bench = "airline-group"
+        add(orgs[slug], metric, row["period_start"], row["period_end"], period,
+            row["value"] * SCALE.get(row["unit"], 1), row["currency"], evidence, scope, slug if same_group else scope, bench,
             row["definition"], priority=2 if row["series"] == "primary_extract" else 1)
     for row in catalog_rows(ROOT / "data/benchmarks", as_of):
         if not is_public_link(row["url"]):
@@ -326,6 +331,7 @@ def main():
     for filename in ("accepted-pilots.json", "new-civil-manufacturers.json",
                      "accepted-collection-2026-11-30.json", "accepted-collection-2026-12-01.json"):
         append_accepted_collection(orgs, read(HISTORY / filename))
+    append_observations(orgs, read(HISTORY / "airline-history-2021-2022.json"))
     append_observations(orgs, read(HISTORY / "profile-finance.json")["observations"], priority=6)
     organizations = select_observations(orgs, as_of)
     # Keep a stable line per organization so updates produce readable diffs.

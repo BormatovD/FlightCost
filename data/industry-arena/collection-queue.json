@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-01",
-  "purpose": "Устранение проверенных пробелов «Арены» и первая волна расширения каталога авиакомпаний",
+  "purpose": "Устранение проверенных пробелов «Арены», расширение каталога авиакомпаний и исторический сбор с 2021 года",
   "handoff": {
     "route": "fca-agent@arena.service",
     "output_state": "draft",
@@ -24,9 +24,10 @@
   },
   "instructions": [
     "Проверить принятый ряд и источник в проекте. Сохранить ссылку на локальный файл, показатель, период и периметр. Повторно проверять только пробелы, иное определение и новые публикации.",
-    "Работай только с ключами из organizations[].gaps. Ключ задаёт показатель, вид периода, точную дату окончания и, если указано, семейство. Уже принятые ключи исключены из задания. Известные значения и ссылки используй для проверки охвата и как входы для расчёта недостающих показателей.",
+    "Работай только с ключами из organizations[].gaps. Ключ задаёт показатель, вид периода, точную дату окончания и, если указано, начало периода и семейство. Уже принятые ключи исключены из задания. Известные значения и ссылки используй для проверки охвата и как входы для расчёта недостающих показателей.",
     "Открывай в первую очередь указанные отчёты и таблицы. Извлекай сравнительные колонки того же отчёта, чтобы закрывать сразу несколько назначенных дат. При недоступной таблице используй годовой отчёт эмитента, официальный реестр или опубликованные сравнительные колонки. Не трать время на поиск заведомо отсутствующих полей за пределами списка.",
-    "Выбрать три последних завершённых финансовых года по календарю эмитента на дату отсечения. Совпадающие периоды и сравнительные колонки могут быть в одном отчёте. Даты периода хранить в ISO, относить к году окончания. Текущий неполный год хранить отдельно.",
+    "Для организации без gaps выбрать три последних завершённых финансовых года по календарю эмитента на дату отсечения. Совпадающие периоды и сравнительные колонки могут быть в одном отчёте. Даты периода хранить в ISO, относить к году окончания. Текущий неполный год хранить отдельно.",
+    "В исторических пакетах используйте только отчётные даты из gaps. Квартал — отдельные три месяца по календарю эмитента. Если Q4 не раскрыт отдельно, вычисляйте только аддитивные показатели из FY и 9m одного финансового года при совпадении периметра, единиц, валюты и методики. Если квартальные цифры недоступны, используйте годовой ключ при наличии в назначении.",
     "Первичный документ эмитента, биржи или официального реестра имеет приоритет. Поиски и агрегаторы годятся для навигации. Показания складывать и масштабировать только после сверки единиц, валюты, дат и периметра. Сохранить исходное опубликованное значение.",
     "Для каждого значения нужен URL точного публичного документа, отчётная строка/таблица/страница, дата публикации, короткая цитата или название строки, исходные число/единица и нормализованное значение. В вычисленном наблюдении приложить формулу и источники всех исходных строк.",
     "При смене периметра и restatement сохранить даты, версию и отдельный scope_key. Для равнозначных рядов выбрать последний пересчитанный ряд с отметкой, а не соединять несовместимые наблюдения.",
@@ -2520,6 +2521,1179 @@
         }
       ],
       "output": "drafts/industry-arena/2026-12-01/airlines-expansion-fiji-airways.json"
+    },
+    {
+      "id": "history-2021-airline-north-america",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать квартальные финансовые итоги 2021 из консолидированных форм и релизов.",
+      "organizations": [
+        {
+          "slug": "american-airlines",
+          "name": "American Airlines",
+          "scope_note": "American Airlines Group Inc.; опираться на консолидированную, а не отдельную отчётность American Airlines Inc.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/6201/000000620122000014/a8kerexhibit991q4-21.htm","hint":"Отдельный Q4 и FY 2021."},
+            {"kind":"primary_lead","url":"https://americanairlines.gcs-web.com/financial-results/financial-aal","hint":"Выбрать 2021: квартальные релизы и 10-Q."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"}
+          ]
+        },
+        {
+          "slug": "delta-air-lines",
+          "name": "Delta Air Lines",
+          "scope_note": "Delta Air Lines Inc., консолидированная отчётность. Сохранять показатели GAAP.",
+          "source_hints": [
+            {"kind":"document","url":"https://ir.delta.com/news/news-details/2022/Delta-Air-Lines-Announces-December-Quarter-and-Full-Year-2021-Financial-Results/default.aspx","hint":"Отдельный Q4 и FY 2021; GAAP statement."},
+            {"kind":"primary_lead","url":"https://ir.delta.com/financials/default.aspx","hint":"Выбрать 2021: 10-Q или квартальные релизы, GAAP."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"}
+          ]
+        },
+        {
+          "slug": "air-canada",
+          "name": "Air Canada",
+          "scope_note": "Air Canada consolidated, прибыль из GAAP/IFRS P&L, EBITDA отдельным ключом не назначена.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.aircanada.com/content/dam/aircanada/portal/documents/PDF/en/quarterly-result/2021/2021_q1_release.pdf","hint":"Q1 2021, P&L и операционные показатели."},
+            {"kind":"document","url":"https://www.aircanada.com/content/dam/aircanada/portal/documents/PDF/en/quarterly-result/2021/2021_q3_release.pdf","hint":"Q3 2021, отдельные three months и cumulative nine months."},
+            {"kind":"document","url":"https://www.aircanada.com/media/air-canada-reports-second-quarter-2021-results/","hint":"Q2 2021, отдельные три месяца."},
+            {"kind":"document","url":"https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2021-financial-results/","hint":"Отдельный Q4 и FY 2021."},
+            {"kind":"primary_lead","url":"https://www.aircanada.com/media/quarterly-results","hint":"Выбрать 2022 для FY2022."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-north-america.json"
+    },
+    {
+      "id": "history-2021-airline-us-central",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать квартальные GAAP-результаты 2021 двух американских групп.",
+      "organizations": [
+        {
+          "slug": "united-airlines",
+          "name": "United Airlines",
+          "scope_note": "United Airlines Holdings, Inc. consolidated; исключить скорректированные результаты.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/100517/000010051722000004/ual_12312021erex991.htm","hint":"GAAP, отдельный Q4 и FY 2021."},
+            {"kind":"primary_lead","url":"https://ir.united.com/financial-information/quarterly-results","hint":"Квартальные финансовые результаты 2021."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"}
+          ]
+        },
+        {
+          "slug": "southwest-airlines",
+          "name": "Southwest Airlines",
+          "scope_note": "Southwest Airlines Co. consolidated, GAAP.",
+          "source_hints": [
+            {"kind":"document","url":"https://investors.southwest.com/sec-filings/all-sec-filings/content/0000092380-22-000003/er-12312021xerdoc.htm","hint":"GAAP, отдельный Q4 и FY 2021."},
+            {"kind":"primary_lead","url":"https://investors.southwest.com/financial-results","hint":"Квартальные документы с группировкой по годам."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-us-central.json"
+    },
+    {
+      "id": "history-2021-airline-china",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Из таблиц четырёх кварталов собрать выручку и прибыль, относящуюся к акционерам каждой компании.",
+      "organizations": [
+        {
+          "slug": "air-china",
+          "name": "Air China",
+          "scope_note": "Air China Limited consolidated, CAS; чистая прибыль, относящаяся к акционерам, с указанием определения.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2022/0330/2022033002652_c.pdf","hint":"Годовой отчёт CAS, физические стр. 10–11, раздел 九、2021 年分季度主要财务数据. CNY thousands.","pages":[10,11]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "china-eastern-airlines",
+          "name": "China Eastern Airlines",
+          "scope_note": "China Eastern Airlines Corporation Limited consolidated, CAS; прибыль, относящаяся к акционерам.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2022-04-29/155618_20220429_1_CpTecuyw.pdf","hint":"Годовой отчёт CAS, физическая стр. 14, таблица всех четырёх кварталов. CNY millions.","pages":[14]},
+            {"kind":"document","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1029/2021102902072.pdf","hint":"Английское раскрытие CAS, 3Q и 9m 2021 вынесены раздельно.","pages":[2,3]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "china-southern-airlines",
+          "name": "China Southern Airlines",
+          "scope_note": "China Southern Airlines Company Limited consolidated, CAS; прибыль, относящаяся к акционерам.",
+          "source_hints": [
+            {"kind":"document","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0330/2022033003148_c.pdf","hint":"Годовой отчёт CAS 2021, физическая стр. 25, таблица четырёх кварталов.","pages":[25]},
+            {"kind":"document","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032801845_c.pdf","hint":"Годовой отчёт CAS 2022, физическая стр. 24, таблица четырёх кварталов.","pages":[24]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-china.json"
+    },
+    {
+      "id": "history-2021-airline-europe",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать отдельные квартальные колонки и годовые отчётные ряды 2021–2022, где год назначен.",
+      "organizations": [
+        {
+          "slug": "finnair",
+          "name": "Finnair",
+          "scope_note": "Finnair Group consolidated; показатель reported operating profit, comparable EBIT отдельно.",
+          "source_hints": [
+            {"kind":"document","url":"https://company.finnair.com/en/media-centre/all-releases/news?id=6DF25BBA0BC6F191","hint":"Q4 отдельно от FY2021, сверить reported EBIT."},
+            {"kind":"document","url":"https://company.finnair.com/en/media-centre/all-releases/news?id=FBF1F2712A28EA80","hint":"Отдельные Q1 2022 и Q1 2021."},
+            {"kind":"document","url":"https://company.finnair.com/en/media-centre/all-releases/news?id=51726C13AB33306C","hint":"Отдельные Q2 2022 и Q2 2021."},
+            {"kind":"document","url":"https://news.cision.com/finnair/r/finnair-group-interim-report-1-january---30-september-2021%2Cc3439945","hint":"Выпуск Finnair с отдельным июлем–сентябрём 2021."},
+            {"kind":"primary_lead","url":"https://investors.finnair.com/en/reports_and_presentations","hint":"Квартальные и годовые выпуски Finnair 2021–2022."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "lufthansa",
+          "name": "Lufthansa Group",
+          "scope_note": "Lufthansa Group consolidated; чистая прибыль акционеров, финансовая строка без смешивания с сегментной.",
+          "source_hints": [
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-reduces-operating-loss-compared-to-prior-year-through-significant-cost-savings/","hint":"Q1 2021."},
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-generates-positive-cash-inflows-again-in-the-second-quarter---adjusted-free-cash-flow-at-340-million-euros/","hint":"Q2 и H1 2021."},
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-returns-to-profits-in-the-third-quarter-and-generates-positive-cash-flows-again/","hint":"Q3 и 9m 2021."},
+            {"kind":"document","url":"https://investor-relations.lufthansagroup.com/fileadmin/downloads/en/financial-reports/annual-reports/LH-AR-2021-e.pdf","hint":"FY 2021, раздел MRO, также внешние продажи. Физические страницы 69–73.","pages":[69,70,71,72,73]},
+            {"kind":"primary_lead","url":"https://investor-relations.lufthansagroup.com/en/financial-reports-publications/financial-reports.html","hint":"Консолидированные результаты, раздел Aviation Services / MRO."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-europe.json"
+    },
+    {
+      "id": "history-2021-airline-japan",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать отдельные кварталы JAL и ANA, точно соблюдая финансовый год до 31 марта.",
+      "organizations": [
+        {
+          "slug": "japan-airlines",
+          "name": "Japan Airlines",
+          "scope_note": "JAL Group IFRS. FY2020 у эмитента закончен 31.03.2021, FY2021 — 31.03.2022.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.jal.com/en/investor/library/finance/pdf/fy2020q4_en0331.pdf","hint":"FY2020 JAL закончен 31.03.2021."},
+            {"kind":"document","url":"https://www.jal.com/en/investor/library/finance/pdf/fy2021q4_en0331.pdf","hint":"FY2021 JAL закончен 31.03.2022."},
+            {"kind":"document","url":"https://www.jal.com/en/investor/library/results_briefing/pdf/fy2021q2_1031en.pdf","hint":"H1 FY2021 JAL, искать отдельный Q2 на слайдах."},
+            {"kind":"document","url":"https://www.jal.com/cms/en/2021-08-03_financial-results-announcement--august-3-2021--.html","hint":"Первый квартал до 30 июня 2021."},
+            {"kind":"document","url":"https://www.jal.com/cms/en/20220202-Financial-Results-Announcement.html","hint":"Отчётное окно до 31.12.2021, искать опубликованные отдельные три месяца."},
+            {"kind":"primary_lead","url":"https://www.jal.com/en-jp/investor/library/results_briefing/","hint":"Выбрать FY2020–FY2021; сверить колонки трёх и девяти месяцев."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"}
+          ]
+        },
+        {
+          "slug": "ana-holdings",
+          "name": "ANA Holdings",
+          "scope_note": "ANA Holdings Group consolidated. Год заканчивается 31 марта; ANA airline segment не заменяет группу.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.anahd.co.jp/group/en/pr/202104/20210430.html","hint":"FY до 31.03.2021."},
+            {"kind":"document","url":"https://www.anahd.co.jp/group/en/pr/202101/20210129.html","hint":"9m до 31.12.2020: база для Q4 2021-03 при сопоставимости."},
+            {"kind":"document","url":"https://www.anahd.co.jp/group/en/pr/202107/20210730.html","hint":"Три месяца до 30.06.2021."},
+            {"kind":"document","url":"https://www.anahd.co.jp/group/en/pr/202110/20211029.html","hint":"H1 до 30.09.2021, использовать только отдельные колонки."},
+            {"kind":"document","url":"https://www.anahd.co.jp/group/en/pr/202202/20220201.html","hint":"9m до 31.12.2021, использовать отдельные октябрь–декабрь, если раскрыты."},
+            {"kind":"primary_lead","url":"https://www.ana.co.jp/group/en/investors/irdata/supplement/","hint":"Слайды с поквартальными данными."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-japan.json"
+    },
+    {
+      "id": "history-2021-airline-cathay-qatar",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать подтверждённые годовые финансовые ряды там, где квартальные финансовые колонки не подтверждены.",
+      "organizations": [
+        {
+          "slug": "cathay-pacific",
+          "name": "Cathay Pacific",
+          "scope_note": "Консолидированные финансовые показатели Cathay Group, чистый результат владельцев материнской компании.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2021_cx_annual_report_en.pdf","hint":"Cathay Pacific 2021 Financial and Operational Highlights, физическая стр. 5: финансовые показатели группы и отдельно Cathay traffic.","pages":[5,25]},
+            {"kind":"document","url":"https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/announcements/en/20230308_cxannual_result_en.pdf","hint":"Годовые результаты Cathay Pacific 2022, включая сравнительную колонку 2021.","pages":[2,3]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "qatar-airways",
+          "name": "Qatar Airways",
+          "scope_note": "Qatar Airways Group Q.C.S.C. consolidated, мартовский финансовый год.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.qatarairways.com/press-releases/en-WW/215412-qatar-airways-group-releases-its-2020-21-annual-report/","hint":"Год 2020/21 консолидированной группы."},
+            {"kind":"document","url":"https://www.qatarairways.com/content/dam/documents/annual-reports/2022/financial-statement-en.pdf","hint":"Консолидированная отчётность за год до 31.03.2022 и сравнительный 2021.","pages":[5,6]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-cathay-qatar.json"
+    },
+    {
+      "id": "history-2021-airline-annual-oceania-gulf",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Извлечь годовые результаты финансовых лет 2021–2022 в сопоставимых периметрах.",
+      "organizations": [
+        {
+          "slug": "emirates",
+          "name": "Emirates",
+          "scope_note": "Emirates airline, включая SkyCargo, без dnata. Выручка и прибыль одного периметра.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.emirates.com/media-centre/emirates-group-announces-2020-21-results/","hint":"Год до марта 2021, блок Emirates airline отдельно от dnata и группы."},
+            {"kind":"document","url":"https://www.emirates.com/media-centre/emirates-group-announces-2021-22-results/","hint":"Год 2021/22, блок Emirates airline, отдельно от группы."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"passengers","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"passengers","period_kind":"year","start":"2021-04-01","end":"2022-03-31"}
+          ]
+        },
+        {
+          "slug": "qantas",
+          "name": "Qantas",
+          "scope_note": "Qantas Group consolidated, включая Jetstar, Loyalty и Freight. Год заканчивается 30 июня.",
+          "source_hints": [
+            {"kind":"document","url":"https://investor.qantas.com/FormBuilder/_Resource/_module/doLLG5ufYkCyEPjF1tpgyw/file/annual-reports/2021-Annual-Report.pdf","hint":"Год до июня 2021; statutory total revenue и net loss, не underlying."},
+            {"kind":"document","url":"https://investor.qantas.com/FormBuilder/_Resource/_module/doLLG5ufYkCyEPjF1tpgyw/file/annual-reports/2022-Annual-Report.pdf","hint":"Отчёт Qantas Group до июня 2022, физ. стр. 68–69: consolidated income statement.","pages":[68,69]}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2020-07-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-07-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"year","start":"2021-07-01","end":"2022-06-30"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-07-01","end":"2022-06-30"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-annual-oceania-gulf.json"
+    },
+    {
+      "id": "history-2021-airline-singapore",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Прочитать строки отдельных кварталов SIA Group из годовых отчётов и финансовых результатов.",
+      "organizations": [
+        {
+          "slug": "singapore-airlines",
+          "name": "Singapore Airlines",
+          "scope_note": "SIA Group consolidated, включая Scoot. Финансовый год до 31 марта.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/annual-report/annualreport2021.pdf","hint":"FY2020/21: физ. стр. 214, Quarterly results of the Group.","pages":[214,215]},
+            {"kind":"document","url":"https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/annual-report/annualreport2022.pdf","hint":"FY2021/22: физ. стр. 218–219, Quarterly results of the Group.","pages":[218,219]},
+            {"kind":"primary_lead","url":"https://www.singaporeair.com/en_UK/dk/about-us/information-for-investors/financial-results-and-briefings/","hint":"Поквартальные финансовые результаты группы."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-04-01","end":"2022-03-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-singapore.json"
+    },
+    {
+      "id": "history-2021-airline-low-cost-q4",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Закрыть Q4 финансового года до 31.03.2021 и до 31.03.2022 по двум бюджетным группам.",
+      "organizations": [
+        {
+          "slug": "ryanair",
+          "name": "Ryanair",
+          "scope_note": "Консолидированная группа, финансовый год до 31 марта. Q2 только из отдельной колонки; FY и 9m допустимы только для Q4. Ryanair Holdings plc.",
+          "source_hints": [
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2021/05/Ryanair-FY21-Results.pdf","hint":"FY21 до 31.03.2021, искать опубликованный March quarter или вход для FY - 9m."},
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2022/05/FY22-Ryanair-Results.pdf","hint":"FY22 до 31.03.2022."},
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2022/01/Q3-FY22-Ryanair-Results.pdf","hint":"Q3 FY22 и 9m FY22; сверить наличие сопоставимой колонки 9m FY21."},
+            {"kind":"primary_lead","url":"https://investor.ryanair.com/results-centre/","hint":"Отчёты и презентации Ryanair FY21–FY27."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "wizz-air",
+          "name": "Wizz Air",
+          "scope_note": "Консолидированная группа, финансовый год до 31 марта. Q2 только из отдельной колонки; FY и 9m допустимы только для Q4. Wizz Air Holdings Plc; reported результат.",
+          "source_hints": [
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/41aba212-7e2f-48be-bc65-1cbca460b4fa?origin=2","hint":"FY22 и сравнительный FY21."},
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/1e49a0c2-e90c-4edb-a424-355769a9295d?origin=2","hint":"Q3/9m FY22; сверить 9m и сравнение FY21."},
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/e4db02a2-869a-41f8-aafa-7d4f023033f7e?origin=2","hint":"Q3 FY21, даты и наличие сопоставимой 9m колонки."},
+            {"kind":"primary_lead","url":"https://corporate.wizzair.com/investors/business-results-calendar/","hint":"Архив отчётов Wizz Air FY21–FY27."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31","fourth_quarter":true}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-low-cost-q4.json"
+    },
+    {
+      "id": "history-2021-airline-low-cost-q1-q3",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Собрать отдельные кварталы с июня по декабрь 2021, соответствующие FY2022.",
+      "organizations": [
+        {
+          "slug": "ryanair",
+          "name": "Ryanair",
+          "scope_note": "Консолидированная группа, финансовый год до 31 марта. Q2 только из отдельной колонки; FY и 9m допустимы только для Q4. Ryanair Holdings plc.",
+          "source_hints": [
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2021/07/Ryanair-Q1-FY22-Results.pdf","hint":"Q1 FY22 (апрель–июнь 2021)."},
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2021/11/Ryanair-H1-FY22-Results.pdf","hint":"Искать отдельный Q2 FY22, июль–сентябрь 2021."},
+            {"kind":"document","url":"https://investor.ryanair.com/wp-content/uploads/2022/01/Q3-FY22-Ryanair-Results.pdf","hint":"Q3 FY22, октябрь–декабрь 2021."},
+            {"kind":"primary_lead","url":"https://investor.ryanair.com/results-centre/","hint":"Отчёты и презентации Ryanair FY21–FY27."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31"}
+          ]
+        },
+        {
+          "slug": "wizz-air",
+          "name": "Wizz Air",
+          "scope_note": "Консолидированная группа, финансовый год до 31 марта. Q2 только из отдельной колонки; FY и 9m допустимы только для Q4. Wizz Air Holdings Plc; reported результат.",
+          "source_hints": [
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2","hint":"Q1 FY22 (апрель–июнь 2021)."},
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/d623751f-faa2-46b8-aa6a-338355945431?origin=2","hint":"Искать отдельный Q2 FY22, июль–сентябрь 2021."},
+            {"kind":"pdf","url":"https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/1e49a0c2-e90c-4edb-a424-355769a9295d?origin=2","hint":"Q3 FY22, октябрь–декабрь 2021."},
+            {"kind":"primary_lead","url":"https://corporate.wizzair.com/investors/business-results-calendar/","hint":"Архив отчётов Wizz Air FY21–FY27."}
+          ],
+          "gaps": [
+            {"metric":"operating_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-airline-low-cost-q1-q3.json"
+    },
+    {
+      "id": "history-2021-oem-commercial",
+      "priority": "P2",
+      "category": "manufacturers",
+      "status": "ready",
+      "objective": "Извлечь опубликованные квартальные показатели гражданских сегментов за 2021. Квартальные поставки только в пределах назначенного окна.",
+      "organizations": [
+        {
+          "slug": "airbus",
+          "name": "Airbus",
+          "scope_note": "Airbus (Commercial Aircraft), без Helicopters и Defence and Space. EBIT reported и adjusted разные метрики.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.airbus.com/sites/default/files/2023-02/Airbus%20FY%202022%20Results%20Presentation_0.pdf","hint":"FY2022 и сравнение FY2021. Физ. стр. 31–33: Q1 и накопленные H1, 9m и FY; H1 и 9m не выдавать за отдельные кварталы.","pages":[31,32,33]},
+            {"kind":"document","url":"https://www.airbus.com/sites/default/files/2022-07/EN-Press-Release-Airbus-H1-2022-Results.pdf","hint":"Физ. стр. 7–8: отдельные Q2 2022 и Q2 2021 в дополнение к H1.","pages":[7,8]},
+            {"kind":"document","url":"https://www.airbus.com/sites/default/files/2025-01/en-press-release-airbus-9m2022-results_0.pdf","hint":"Искать отдельные Q3 2022 и Q3 2021 в сравнительных квартальных колонках."},
+            {"kind":"document","url":"https://www.airbus.com/en/newsroom/press-releases/2022-01-airbus-achieves-2021-commercial-aircraft-delivery-target","hint":"Подтверждённые поставки коммерческих самолётов за 2021."},
+            {"kind":"document","url":"https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-reports-2022-commercial-aircraft-orders-and-deliveries","hint":"Подтверждённые поставки коммерческих самолётов за 2022."},
+            {"kind":"primary_lead","url":"https://www.airbus.com/en/investors/financial-results","hint":"Архив результатов FY2021–FY2022; для 2022 финансовые таблицы по сегментам."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"adjusted_operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"adjusted_operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "boeing",
+          "name": "Boeing",
+          "scope_note": "Boeing Commercial Airplanes. Определение поставок сверить с примечаниями о производных.",
+          "source_hints": [
+            {"kind":"document","url":"https://investors.boeing.com/investors/news/press-release-details/2021/Boeing-Reports-First-Quarter-Results/default.aspx","hint":"Q1 2021, Commercial Airplanes и поставки."},
+            {"kind":"document","url":"https://investors.boeing.com/investors/news/press-release-details/2021/Boeing-Reports-Second-Quarter-Results/default.aspx","hint":"Отдельный Q2 2021."},
+            {"kind":"document","url":"https://investors.boeing.com/investors/news/press-release-details/2021/Boeing-Reports-Third-Quarter-Results/default.aspx","hint":"Отдельный Q3 2021."},
+            {"kind":"document","url":"https://investors.boeing.com/investors/news/press-release-details/2022/Boeing-Reports-Fourth-Quarter-Results/default.aspx","hint":"Отдельный Q4 и FY2021."},
+            {"kind":"primary_lead","url":"https://investors.boeing.com/investors/reports/default.aspx","hint":"Результаты 2022, 10-K и квартальные релизы."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "embraer",
+          "name": "Embraer",
+          "scope_note": "Embraer Commercial Aviation; не включать Executive Aviation и Defence.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000119312521138432/d125765d6k.htm","hint":"Отдельный Q1 2021: сегмент и поставки."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000119312521245430/d216331d6k.htm","hint":"Отдельный Q2 2021, не H1."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000129281421004221/embraerpr3q21_6k.htm","hint":"Отдельный Q3 2021 и 9m."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000119312522091513/d82032d20f.htm","hint":"FY2021, 20-F, Commercial Aviation."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000129281423000840/embraerpr4q22_6k.htm","hint":"FY2022 и сравнительный Q4 2021, сверить точное определение."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"deliveries","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"deliveries","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-oem-commercial.json"
+    },
+    {
+      "id": "history-2021-lessors-quarterly",
+      "priority": "P2",
+      "category": "lessors",
+      "status": "ready",
+      "objective": "Извлечь отдельные квартальные финансовые результаты и годовые ключи лизингодателей.",
+      "organizations": [
+        {
+          "slug": "aercap",
+          "name": "AerCap",
+          "scope_note": "AerCap Holdings N.V.; ноябрьская консолидация GECAS меняет периметр. Держать отдельный scope_key при смене.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.aercap.com/news-media/press-releases/detail/440/aercap-holdings-n-v-reports-financial-results-for-the","hint":"Q1 2021."},
+            {"kind":"document","url":"https://www.aercap.com/investors/news-events/news/detail/434/aercap-holdings-n-v-reports-financial-results-for-the","hint":"Отдельный Q2 2021."},
+            {"kind":"document","url":"https://www.aercap.com/investors/news-events/news/detail/426/aercap-holdings-n-v-reports-financial-results-for-the","hint":"Отдельный Q3 2021, до GECAS."},
+            {"kind":"document","url":"https://www.aercap.com/news-media/press-releases/detail/420/aercap-holdings-n-v-reports-financial-results-for-the","hint":"Отдельный Q4 и год 2021, с изменением периметра при покупке GECAS."},
+            {"kind":"document","url":"https://www.aercap.com/investors/shareholder-services/sec-filings/content/0001378789-23-000006/aer-20221231.htm","hint":"FY2022, GAAP и сравнительная колонка 2021."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"lease_revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"lease_revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "air-lease",
+          "name": "Air Lease Corporation",
+          "scope_note": "Air Lease Corporation consolidated; GAAP. Арендная выручка отдельно от продаж и прочей выручки.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1487712/000162828021021774/al-20210930.htm","hint":"Отдельный Q3 и 9m 2021."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1487712/000162828022003015/q420218-kexhibit991.htm","hint":"Отдельный Q4 и FY2021."},
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1487712/000162828022003016/al-20211231.htm","hint":"FY2021, statement of income."},
+            {"kind":"primary_lead","url":"https://www.sec.gov/edgar/browse/?CIK=1487712","hint":"Формы 10-Q и 10-K за нужные даты."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"lease_revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"lease_revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"lease_revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-lessors-quarterly.json"
+    },
+    {
+      "id": "history-2021-lessors-avolon-boc",
+      "priority": "P2",
+      "category": "lessors",
+      "status": "ready",
+      "objective": "Добавить историю лизинга Avolon и BOC Aviation; финансовые итоги BOC публикуются за полугодие и год.",
+      "organizations": [
+        {
+          "slug": "avolon",
+          "name": "Avolon",
+          "scope_note": "Avolon Holdings Limited and subsidiaries. Исторический периметр до Castlelake.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.avolon.aero/news/2021-first-quarter-results","hint":"Q1 2021."},
+            {"kind":"document","url":"https://www.avolon.aero/news/2021-second-quarter-results","hint":"Q2 2021, сверить отдельную колонку."},
+            {"kind":"document","url":"https://www.avolon.aero/news/avolon-2021-q3-results","hint":"Q3 2021."},
+            {"kind":"document","url":"https://www.avolon.aero/news/2021-full-year-results","hint":"FY2021 и отдельный Q4 при наличии строки, не переносить full-year сумму."},
+            {"kind":"primary_lead","url":"https://avolon.aero/quarterly-updates","hint":"Архив Avolon, FY2022."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "boc-aviation",
+          "name": "BOC Aviation",
+          "scope_note": "BOC Aviation Limited consolidated; показатели парка из Operations Data не подставлять в финансовые строки.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.bocaviation.com/-/media/2022-IR/Anncmts-and-Circs/20220426-1-2021-Annual-Report-EN-260422.pdf","hint":"FY2021 consolidated. Доход с прочими доходами сохранять под точным названием."},
+            {"kind":"primary_lead","url":"https://www.bocaviation.com/en/Investors/Financial-Results","hint":"Каждый FY; за 2022 использовать отчёт и сравнительные колонки."}
+          ],
+          "gaps": [
+            {"metric":"revenue_and_other_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-lessors-avolon-boc.json"
+    },
+    {
+      "id": "history-2021-mro-afkl-q1-q2",
+      "priority": "P2",
+      "category": "mro",
+      "status": "ready",
+      "objective": "Отдельные Q1 и Q2 2021 сегмента Maintenance из релизов группы.",
+      "organizations": [
+        {
+          "slug": "afi-klm-em",
+          "name": "AFI KLM E&M",
+          "scope_note": "Air France-KLM Maintenance. Различать total и third-party revenue и применять общую операционную прибыль.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.airfranceklm.com/sites/default/files/2022-09/q1_2021_press_release_en.pdf","hint":"Q1 2021, таблицы Group и Maintenance."},
+            {"kind":"document","url":"https://www.airfranceklm.com/sites/default/files/2022-09/q2_2021_press_release_en_0.pdf","hint":"Отдельные Q2 2021 и Q2 2020; полугодие имеет отдельные колонки."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"external_revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"external_revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-mro-afkl-q1-q2.json"
+    },
+    {
+      "id": "history-2021-mro-afkl-q3-q4",
+      "priority": "P2",
+      "category": "mro",
+      "status": "ready",
+      "objective": "Отдельные Q3 и Q4 2021 и пробелы годового ряда сегмента Maintenance.",
+      "organizations": [
+        {
+          "slug": "afi-klm-em",
+          "name": "AFI KLM E&M",
+          "scope_note": "Air France-KLM Maintenance. Общий сегмент и продажи внешним клиентам — разные строки.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.airfranceklm.com/sites/default/files/2022-09/q3_2021_press_release_en.pdf","hint":"Отдельный Q3 2021, таблицы Group и Maintenance."},
+            {"kind":"document","url":"https://www.airfranceklm.com/sites/default/files/2022-09/q4_2021_press_release_en_1.pdf","hint":"Отдельный Q4 и FY 2021, раздел Maintenance на физической странице 6.","pages":[5,6,7]},
+            {"kind":"primary_lead","url":"https://www.airfranceklm.com/en/finance/publications/annual-semi-annual-documents","hint":"FY2022, сегмент Maintenance."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"external_revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"external_revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"operating_income","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"external_revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"external_revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-mro-afkl-q3-q4.json"
+    },
+    {
+      "id": "history-2021-mro-lufthansa-sia",
+      "priority": "P2",
+      "category": "mro",
+      "status": "ready",
+      "objective": "История сегмента Lufthansa Technik и годовые результаты SIA Engineering по установленному охвату.",
+      "organizations": [
+        {
+          "slug": "lufthansa-technik",
+          "name": "Lufthansa Technik",
+          "scope_note": "Сегмент Lufthansa Group MRO. Отдельно указать наличие/исключение Lufthansa Industry Solutions и definition adjusted EBIT.",
+          "source_hints": [
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-reduces-operating-loss-compared-to-prior-year-through-significant-cost-savings/","hint":"Q1 2021."},
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-generates-positive-cash-inflows-again-in-the-second-quarter---adjusted-free-cash-flow-at-340-million-euros/","hint":"Q2 и H1 2021."},
+            {"kind":"document","url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-returns-to-profits-in-the-third-quarter-and-generates-positive-cash-flows-again/","hint":"Q3 и 9m 2021."},
+            {"kind":"document","url":"https://investor-relations.lufthansagroup.com/fileadmin/downloads/en/financial-reports/annual-reports/LH-AR-2021-e.pdf","hint":"FY 2021, раздел MRO, также внешние продажи. Физические страницы 69–73.","pages":[69,70,71,72,73]},
+            {"kind":"primary_lead","url":"https://investor-relations.lufthansagroup.com/en/financial-reports-publications/financial-reports.html","hint":"Консолидированные результаты, раздел Aviation Services / MRO."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-01-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-04-01","end":"2021-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-07-01","end":"2021-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"adjusted_operating_income","period_kind":"quarter","start":"2021-10-01","end":"2021-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"external_revenue","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"adjusted_operating_income","period_kind":"year","start":"2021-01-01","end":"2021-12-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"external_revenue","period_kind":"year","start":"2022-01-01","end":"2022-12-31"},
+            {"metric":"adjusted_operating_income","period_kind":"year","start":"2022-01-01","end":"2022-12-31"}
+          ]
+        },
+        {
+          "slug": "sia-engineering",
+          "name": "SIA Engineering Company",
+          "scope_note": "SIA Engineering Company Limited consolidated, без материнской Singapore Airlines, ассоциированные компании по equity method.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/financial-results/04May2021.pdf","hint":"FY2020/21, год и отдельное второе полугодие."},
+            {"kind":"document","url":"https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2023.pdf","hint":"Пятилетний финансовый ряд, физическая стр. 103; сверка финансовых лет 2021–2023.","pages":[103]},
+            {"kind":"primary_lead","url":"https://www.siaec.com.sg/our_company/investor_relations/financial_results.html","hint":"Финансовая отчётность SIA Engineering."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2020-04-01","end":"2021-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2021-04-01","end":"2022-03-31"},
+            {"metric":"revenue","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"operating_income","period_kind":"year","start":"2022-04-01","end":"2023-03-31"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2021-mro-lufthansa-sia.json"
+    },
+    {
+      "id": "history-2022-2025-airline-us-q4-east",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Заполнить оставшиеся Q4 2022–2025. У эмитентов искать годовой релиз с самостоятельной колонкой Q4 и сравнением предыдущего года.",
+      "organizations": [
+        {
+          "slug": "american-airlines",
+          "name": "American Airlines",
+          "scope_note": "American Airlines Group Inc. consolidated, GAAP.",
+          "source_hints": [
+            {"kind":"document","url":"https://news.aa.com/news/news-details/2023/American-Airlines-Reports-Fourth-Quarter-and-Full-Year-2022-Financial-Results-CORP-FI-01/default.aspx","hint":"Отдельный Q4 2022 и сравнение Q4 2021."},
+            {"kind":"primary_lead","url":"https://americanairlines.gcs-web.com/financial-results/financial-aal","hint":"Архив раскрытий эмитента."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "delta-air-lines",
+          "name": "Delta Air Lines",
+          "scope_note": "Delta Air Lines Inc., консолидированные показатели GAAP.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://ir.delta.com/financials/default.aspx","hint":"Отчёты и релизы за December quarter 2022–2025, statement of operations GAAP."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2022-2025-airline-us-q4-east.json"
+    },
+    {
+      "id": "history-2022-2025-airline-us-q4-central",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Заполнить оставшиеся Q4 2022–2025. У эмитентов искать годовой релиз с самостоятельной колонкой Q4 и сравнением предыдущего года.",
+      "organizations": [
+        {
+          "slug": "southwest-airlines",
+          "name": "Southwest Airlines",
+          "scope_note": "Southwest Airlines Co. consolidated, GAAP.",
+          "source_hints": [
+            {"kind":"document","url":"https://investors.southwest.com/news-events/press-releases/detail/184/southwest-airlines-reports-fourth-quarter-and-full-year-2022-results","hint":"Отдельный Q4 и FY2022."},
+            {"kind":"primary_lead","url":"https://investors.southwest.com/financial-results","hint":"Архив раскрытий эмитента."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "united-airlines",
+          "name": "United Airlines",
+          "scope_note": "United Airlines Holdings, Inc. consolidated, GAAP.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://ir.united.com/financial-information/quarterly-results","hint":"Релизы на 31 декабря, не путать Holdings с дочерней авиакомпанией."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2023-10-01","end":"2023-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2024-10-01","end":"2024-12-31","fourth_quarter":true},
+            {"metric":"revenue","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"operating_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true},
+            {"metric":"net_profit","period_kind":"quarter","start":"2025-10-01","end":"2025-12-31","fourth_quarter":true}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2022-2025-airline-us-q4-central.json"
+    },
+    {
+      "id": "history-2022-2026-airline-annual-oceania-gulf",
+      "priority": "P2",
+      "category": "airlines",
+      "status": "ready",
+      "objective": "Продолжить годовые финансовые ряды для полугодовых эмитентов от первых закрытых лет до последнего опубликованного года.",
+      "organizations": [
+        {
+          "slug": "qatar-airways",
+          "name": "Qatar Airways",
+          "scope_note": "Qatar Airways Group Q.C.S.C. consolidated, мартовский финансовый год.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://www.qatarairways.com/press-releases/en-WW/assets/categories/2596/","hint":"Комплекты Annual Report 2023–2026."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"operating_profit","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-04-01","end":"2023-03-31"}
+          ]
+        },
+        {
+          "slug": "emirates",
+          "name": "Emirates",
+          "scope_note": "Emirates airline, включая SkyCargo, без dnata. Выручка и прибыль одного периметра.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://www.emirates.com/english/about-us/financial-transparency/annual-reports/","hint":"Годовые результаты Emirates airline отдельно от группы."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"passengers","period_kind":"year","start":"2022-04-01","end":"2023-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2023-04-01","end":"2024-03-31"},
+            {"metric":"passengers","period_kind":"year","start":"2023-04-01","end":"2024-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2024-04-01","end":"2025-03-31"},
+            {"metric":"passengers","period_kind":"year","start":"2024-04-01","end":"2025-03-31"},
+            {"metric":"net_profit","period_kind":"year","start":"2025-04-01","end":"2026-03-31"}
+          ]
+        },
+        {
+          "slug": "qantas",
+          "name": "Qantas",
+          "scope_note": "Qantas Group consolidated, включая Jetstar, Loyalty и Freight. Год заканчивается 30 июня.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://investor.qantas.com/investors/?page=annual-reports","hint":"Qantas Group Annual Reports 2023–2026."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"year","start":"2022-07-01","end":"2023-06-30"},
+            {"metric":"net_profit","period_kind":"year","start":"2022-07-01","end":"2023-06-30"},
+            {"metric":"revenue","period_kind":"year","start":"2023-07-01","end":"2024-06-30"},
+            {"metric":"net_profit","period_kind":"year","start":"2023-07-01","end":"2024-06-30"},
+            {"metric":"revenue","period_kind":"year","start":"2024-07-01","end":"2025-06-30"},
+            {"metric":"net_profit","period_kind":"year","start":"2024-07-01","end":"2025-06-30"}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2022-2026-airline-annual-oceania-gulf.json"
+    },
+    {
+      "id": "history-2022-oem-commercial",
+      "priority": "P2",
+      "category": "manufacturers",
+      "status": "ready",
+      "objective": "Продолжить квартальные ряды Boeing и Embraer за 2022.",
+      "organizations": [
+        {
+          "slug": "boeing",
+          "name": "Boeing",
+          "scope_note": "Boeing Commercial Airplanes. Определение поставок сверить с примечаниями о производных.",
+          "source_hints": [
+            {"kind":"primary_lead","url":"https://investors.boeing.com/investors/reports/default.aspx","hint":"Выбрать нужный квартал; quarterly earnings release / 10-Q, таблицы Commercial Airplanes и deliveries."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"operating_income","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true}
+          ]
+        },
+        {
+          "slug": "embraer",
+          "name": "Embraer",
+          "scope_note": "Embraer Commercial Aviation; не включать Executive Aviation и Defence.",
+          "source_hints": [
+            {"kind":"document","url":"https://www.sec.gov/Archives/edgar/data/1355444/000129281423000840/embraerpr4q22_6k.htm","hint":"Отдельные Q4 и FY2022, сравнительные колонки."},
+            {"kind":"primary_lead","url":"https://www.sec.gov/edgar/browse/?CIK=1355444","hint":"В 6-K искать квартальные earnings releases и deliveries по Commercial Aviation."}
+          ],
+          "gaps": [
+            {"metric":"revenue","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-01-01","end":"2022-03-31"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-04-01","end":"2022-06-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-07-01","end":"2022-09-30"},
+            {"metric":"revenue","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true},
+            {"metric":"deliveries","period_kind":"quarter","start":"2022-10-01","end":"2022-12-31","fourth_quarter":true}
+          ]
+        }
+      ],
+      "output": "data/industry-arena/collection-drafts/history-2022-oem-commercial.json"
     }
   ],
   "pilots": [

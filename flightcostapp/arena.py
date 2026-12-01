@@ -5,11 +5,11 @@ from . import seo
 PATH = "/arena"
 
 COPY = {
-    "ru": ("Арена", "Авиакомпании, производители, лизинг и ТОиР. Карточки с отчётами, сравнение за год и тренды.",
+    "ru": ("Арена", "Сравнение ВС на маршруте. Карточки авиакомпаний, производителей, лизингодателей и ТОиР с отчётами и трендами.",
            "Каталог", "Сравнение за последний год", "Тренд", "Загружаем данные…", "Для каталога требуется JavaScript."),
-    "en": ("Arena", "Airlines, manufacturers, lessors and MRO. Company profiles, annual benchmarks and trends.",
+    "en": ("Arena", "Compare aircraft on a route. Explore reports and trends for airlines, manufacturers, lessors and MRO.",
            "Catalog", "Latest annual comparison", "Trend", "Loading data…", "The catalog requires JavaScript."),
-    "de": ("Arena", "Fluggesellschaften, Hersteller, Leasing und MRO. Firmenprofile, Jahresvergleich und Trends.",
+    "de": ("Arena", "Flugzeuge auf einer Strecke vergleichen. Berichte und Trends für Fluggesellschaften, Hersteller, Leasing und MRO.",
            "Katalog", "Aktueller Jahresvergleich", "Trend", "Daten werden geladen…", "Der Katalog benötigt JavaScript."),
 }
 
@@ -20,6 +20,7 @@ def page(lang: str, *, probe: bool = False) -> str:
     head = seo.head(lang, f"{title} | FlightCost", desc, f"{seo.site()}/{lang}{PATH}", seo.alternates(PATH))
     head += f'<link rel="stylesheet" href="/arena.css{query}">'
     head += f'<link rel="stylesheet" href="/arena-profile.css{query}">'
+    head += f'<link rel="stylesheet" href="/arena-aircraft.css{query}">'
     body = f"""
 <div class="arena" id="arena" data-testid="arena">
   <div class="arena-title"><h1>{title}</h1><span id="arena-as-of"></span></div>
@@ -44,6 +45,7 @@ def page(lang: str, *, probe: bool = False) -> str:
       </section>
     </div>
   </div>
+  <div id="arena-aircraft" hidden></div>
   <dialog id="arena-card" class="arena-dialog" aria-labelledby="arena-card-title">
     <div id="arena-card-content"></div>
   </dialog>

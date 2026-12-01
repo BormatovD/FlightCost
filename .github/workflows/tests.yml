@@ -70,7 +70,7 @@ jobs:
       - name: Панель владельца, очереди и прогноз
         run: >-
           python3 -m unittest
-          tests.test_admin_app tests.test_admin_status tests.test_arena_admin_status tests.test_airport_queue
+          tests.test_admin_app tests.test_admin_status tests.test_arena_admin_status tests.test_arena_aircraft tests.test_airport_queue
           tests.test_ticket_admin tests.test_fare_observer tests.test_editorial_review
           tests.test_forecast_site -v
       - name: Проверка обмена с конструктором и бенчмарков Арены
