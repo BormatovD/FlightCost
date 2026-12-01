@@ -131,6 +131,35 @@ class TariffMetadataTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "valid_to"):
                     self.parse(doc)
 
+    def test_adjacent_editions_in_one_document_keep_the_same_key(self):
+        doc = self.document()
+        older = dict(doc["rules"][0], valid_to="2027-01-01", minimum=30)
+        newer = dict(doc["rules"][0], rate=33, valid_from="2027-01-01", valid_to="2028-01-01")
+        for editions in ([older, newer], [newer, older]):
+            with self.subTest(first=editions[0]["rate"]):
+                doc["rules"] = editions
+                facts = self.parse(doc)
+                rates = [f for f in facts if f.value_text]
+                self.assertEqual(len({f.key for f in rates}), 1)
+                store = Store(":memory:")
+                self.addCleanup(store.db.close)
+                self.assertEqual(store.commit_facts(facts)["superseded"], 0)
+                before, = charges.load_rules(store, "KLAX", "2026-12-31")
+                after, = charges.load_rules(store, "KLAX", "2027-01-01")
+                self.assertEqual((before.rate, before.minimum), (25, 30))
+                self.assertEqual((after.rate, after.minimum), (33, None))
+                self.assertFalse(charges.load_rules(store, "KLAX", "2028-01-01"))
+
+    def test_same_rule_with_overlapping_or_duplicate_dates_is_rejected(self):
+        doc = self.document()
+        rule = doc["rules"][0]
+        for earlier_end, later_start in ((None, "2027-01-01"), ("2027-02-01", "2027-01-01"),
+                                         ("2027-01-01", "2026-07-01")):
+            with self.subTest(earlier_end=earlier_end, later_start=later_start):
+                doc["rules"] = [dict(rule, valid_to=earlier_end), dict(rule, valid_from=later_start)]
+                with self.assertRaisesRegex(ValueError, "действуют одновременно"):
+                    self.parse(doc)
+
     def test_unpriced_round_trip_provenance_and_date_without_zero_rule(self):
         doc = self.document()
         doc["unpriced"] = [self.unpriced()]

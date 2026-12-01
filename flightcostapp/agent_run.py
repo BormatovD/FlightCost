@@ -51,8 +51,10 @@ from .agent_budget import Budget, BudgetError, MONTH_USD
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("FCA_AGENT_HOME", "/srv/fca/agent"))
 OPENCLAW = os.environ.get("FCA_OPENCLAW", "/srv/fca/openclaw/node_modules/.bin/openclaw")
-CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", str(ROOT / "deploy" / "agent" / "openclaw.json5"))
+DEFAULT_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw.json5")
+CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", DEFAULT_OPENCLAW_CONFIG)
 ARENA_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw-arena.json5")
+CHARGES_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw-charges.json5")
 RUN_USD = float(os.environ.get("FCA_AGENT_RUN_USD", "2"))
 KEEP_DAYS = 30
 UA = "FlightCostApp/1.0 (+https://flightcost.app)"
@@ -300,6 +302,8 @@ CHARGES_TASK = """# Задание: тариф аэропорта {icao} ({city}
 {have_doc}
 
 Открой in/charge-sources.json. В списке sources есть локальные копии и официальные адреса.
+Для PDF читай подготовленные in/charge-source-*.txt. Если текста нет, ищи официальную
+текстовую версию или укажи недоступность текста в doubts.
 Если действующая редакция не называет день, ищи его на официальной странице оператора,
 в действующем решении регулятора, AIP GEN 4.1 или AIC. Используй web_fetch и ссылки с
 официальной страницы. Поле official_hosts перечисляет подтверждённые в плане домены.
@@ -328,6 +332,10 @@ code="*" годится для общей даты всего документа
 взял документ; без него файл отвергается целиком, и вся работа пропадёт. У каждого правила —
 `source_url` и `source_note` с разделом документа со ставкой. Если date_ref отсутствует,
 добавь date_evidence с полями date, url, where и quote. Для частичного покрытия задай partial=true.
+Редакции одной ставки с одинаковыми условиями укажи с непересекающимися датами, без variant.
+valid_to — первый день, когда старая ставка уже не действует. При смене ставки это valid_from
+следующей редакции. variant используй только для отдельных суммируемых начислений из источника.
+В unpriced каждую пару code и when записывай один раз. date_ref относится только к rules.
 Если дату подтвердить не удалось, сохрани найденные данные в отчёте с rules=[], valid_from=null,
 report_reason="date_unconfirmed" и пояснением в doubts. Если в официальном источнике нет
 применимых денежных правил, сохрани проблему в doubts. Отчёт не заменяет тариф.
@@ -701,9 +709,10 @@ def charges_schema() -> str:
              "Если установлены только месяц редакции или дата просмотра, сохрани ставки и "
              "доказательства в отчёте о пробеле. Не подставляй условную дату в расчётный файл.",
              "Даты отдельных строк rules и unpriced используют тот же формат. "
+             "valid_to — первый день вне периода действия. "
              "Если документ оставляет срок открытым, valid_to можно опустить.",
              "У каждого расчётного правила укажи source_url, source_note и date_evidence "
-             "с ключами date, url, where и quote. Для проверенной общей даты можно указать date_ref.",
+             "с ключами date, url, where и quote. Для проверенной общей даты правила можно указать date_ref.",
              "rules — непустой массив расчётных правил. `rules: []` — отчёт о поиске, не тариф.",
              "Сомнения — doubts (массив строк). Доказательства — evidence верхнего уровня:",
              '`"evidence": [{"code": "landing", "when": {}, "quote": "дословная цитата", '
@@ -822,7 +831,8 @@ class Runner:
         except OSError:
             pass
         note = ("Учёт расходов недоступен" if unavailable else
-                f"За месяц потрачено {state.spent:.2f} USD, ещё {state.reserved:.2f} USD в резерве. "
+                f"В местном журнале за месяц учтено {state.spent:.2f} USD с оценками, "
+                f"ещё {state.reserved:.2f} USD в активном резерве. "
                 f"Доступно {state.available:.2f} USD из {state.limit:.2f} USD, на следующий запуск "
                 f"нужно {self.run_usd:.2f} USD")
         self.say(f"Агент «{job}» остановлен. {note}.", "warn")
@@ -883,7 +893,11 @@ class Runner:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(self.home / "home"),
                "OPENAI_API_KEY": key, "DO_NOT_TRACK": "1", "NO_COLOR": "1", "LANG": "C.UTF-8",
                "TZ": "UTC"}
-        config = ARENA_OPENCLAW_CONFIG if job == "arena" else self.config
+        config = self.config
+        if job == "arena":
+            config = ARENA_OPENCLAW_CONFIG
+        elif job == "charges" and config == DEFAULT_OPENCLAW_CONFIG:
+            config = CHARGES_OPENCLAW_CONFIG
         cmd = [self.openclaw, "agent", "exec", "--config", config, "--cwd", str(ws),
                "--model", selected_model, "--json", "--timeout", str(spec["timeout"]),
                "--message-file", str(task_path)]
@@ -1919,6 +1933,8 @@ class Runner:
         outs = sorted((ws / "out").glob(f"{icao}-*.json"))
         if not outs:
             provenance.learn_network()
+            if self.charges_reason == "missing_cost":
+                return 0
             rec = state.setdefault(icao, {})
             rec["tries"] = int(rec.get("tries", 0)) + 1
             rec["at"] = _now().date().isoformat()
@@ -1989,11 +2005,23 @@ class Runner:
             valid, verdict = preflight()
         elif not valid:
             self.charges_reason = self._charges_execution_reason(res) or ("run_error" if self.stop else "budget")
-            repair_note = "Исправление не запущено: остановка агента или исчерпан бюджет."
+            blocker = {
+                "missing_cost": "OpenClaw не передал полную стоимость прогона",
+                "budget": "в местном лимите агента не хватает суммы на следующий вызов",
+                "budget_unavailable": "местный журнал расходов недоступен",
+                "quota": "OpenAI API остановил запросы по лимиту или балансу",
+                "auth": "OpenAI API не принял ключ или отклонил доступ",
+                "run_timeout": "прогон остановлен по времени",
+            }.get(self.charges_reason, "выполнение агента прервано")
+            if (self.charges_reason == "missing_cost"
+                    and res.get("costIncompleteReason") == "pdf_auxiliary_usage_not_reported"):
+                blocker = "OpenClaw не учёл вспомогательную обработку PDF в стоимости прогона"
+            repair_note = f"Исправление отложено. Причина — {blocker}."
         (ws / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), "utf-8")
+        interrupted = not valid and not unresolved and self.charges_reason == "missing_cost"
         if valid:
             state[icao] = {"status": "draft", "at": _now().date().isoformat(), "region": rid}
-        else:
+        elif not interrupted:
             tries = int((state.get(icao) or {}).get("tries", 0)) + 1
             reason = checks[-1].get("reason")
             disposition = "not_found" if reason or tries >= CHARGES_MAX_TRIES else "rejected"
@@ -2002,12 +2030,14 @@ class Runner:
                            "error": verdict}
             if reason:
                 state[icao]["reason"] = reason
-            verdict = "парсер отверг: " + verdict
             if manual_request:
                 state[icao]["admin_request"] = request_identity(manual_request)
                 if refresh_url:
                     state[icao]["admin_refresh_url"] = refresh_url
-        self.save_charges_state(state)
+        if not valid:
+            verdict = "Черновик не прошёл предварительную проверку.\n" + verdict
+        if not interrupted:
+            self.save_charges_state(state)
         self.out.mkdir(parents=True, exist_ok=True)
         dst = self.out / f"charges-{draft.name}"
         # copyfile, не copy2: права файла агента (OpenClaw пишет 0600) не
@@ -2028,7 +2058,7 @@ class Runner:
                  + "\nДома: fca master drafts — скачает, проверит парсером и оборотом A320; "
                    "чистые — fca master drafts --accept-clean.",
                  "info" if valid else "warn", attach=str(dst))
-        if manual_request and state[icao]["status"] in ("draft", "not_found"):
+        if manual_request and not interrupted and state[icao]["status"] in ("draft", "not_found"):
             consume_airport(manual_queue, manual_request)
         return int(valid)
 

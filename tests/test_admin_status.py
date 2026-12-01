@@ -8,13 +8,38 @@ from unittest.mock import patch
 
 from flightcostapp import agent_run
 from flightcostapp.admin_status import (
-    _agent, _airport_queue, _charge_review, _charges_outcome, _charges_timer, _work,
+    _agent, _airport_queue, _airports, _charge_review, _charges_outcome, _charges_timer, _work,
 )
 from flightcostapp.parsers.airport_charges import parse
 from flightcostapp.store import Store
 
 
 class AdminSnapshot(unittest.TestCase):
+    def test_airports_counts_agent_drafts_and_acceptance_packages_separately(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            catalog, out = home / "catalog", home / "out"
+            catalog.mkdir()
+            out.mkdir()
+            (home / "charges_state.json").write_text('{"EDDF":{"status":"draft"}}')
+            (out / "charges-EDDF-2027.json").write_text('{"rules":[{"code":"landing"}]}')
+            master = home / "master.db"
+            unavailable = _airports(home, catalog, master)
+            self.assertEqual((unavailable["waiting_review"], unavailable["pending_acceptance"]), (None, None))
+            self.assertEqual(unavailable["drafts"], [])
+            store = Store(master)
+            self.addCleanup(store.db.close)
+            with store.db:
+                store.db.executemany("INSERT INTO proposals (source_id,status,created_at,payload) VALUES (?,?,'','{}')", [
+                    ("airport_charges_tier1", "accepted"), ("other", "pending"),
+                ])
+            first = _airports(home, catalog, master)
+            self.assertEqual((first["waiting_review"], first["pending_acceptance"]), (1, 0))
+            with store.db:
+                store.db.execute("UPDATE proposals SET status='pending' WHERE source_id='airport_charges_tier1'")
+            second = _airports(home, catalog, master)
+            self.assertEqual((second["waiting_review"], second["pending_acceptance"]), (1, 1))
+
     def test_charge_review_compares_future_rates_and_leaves_inputs_untouched(self):
         now = datetime(2026, 11, 29, 17, tzinfo=timezone.utc)
         with tempfile.TemporaryDirectory() as directory:
@@ -177,6 +202,42 @@ class AdminSnapshot(unittest.TestCase):
 
 
 class ChargesRunOutcome(unittest.TestCase):
+    def test_incomplete_cost_does_not_consume_a_search_attempt(self):
+        candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"
+        for wrote_draft in (False, True):
+            with self.subTest(wrote_draft=wrote_draft), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory)
+                runner = agent_run.Runner(home)
+                runner.save_charges_state({"TEST": {"tries": agent_run.CHARGES_MAX_TRIES - 1}})
+                original = runner.charges_state()
+
+                def execute(_job, workspace, *_args):
+                    if wrote_draft:
+                        (workspace / "out" / "TEST-2026.json").write_text("{}")
+                    runner.stop = True
+                    runner.stop_reason = "missing_cost"
+                    return {"status": "ok", "costUsd": None,
+                            "costIncompleteReason": "pdf_auxiliary_usage_not_reported"}
+
+                with (
+                    patch.object(agent_run, "pick_charges", return_value=candidate),
+                    patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
+                    patch.object(agent_run, "validate_charges_draft", side_effect=ValueError("нужно исправить")),
+                    patch.object(runner, "budget_ok", return_value=True),
+                    patch.object(runner, "say") as say,
+                    patch.object(runner, "exec", side_effect=execute) as run,
+                ):
+                    self.assertEqual(runner.charges(per_run=3), 0)
+                    run.assert_called_once()
+                self.assertEqual(runner.charges_state(), original)
+                self.assertEqual((runner.out / "charges-TEST-2026.json").exists(), wrote_draft)
+                if wrote_draft:
+                    self.assertIn("нужно исправить", say.call_args.args[0])
+                    self.assertIn("OpenClaw не учёл вспомогательную обработку PDF", say.call_args.args[0])
+                    self.assertNotIn("исчерпан бюджет", say.call_args.args[0])
+                outcome = json.loads((home / "charges_outcome.json").read_text())
+                self.assertEqual(outcome["reason"], "missing_cost")
+
     def test_charges_distinguishes_normal_waiting_from_failed_attempts(self):
         candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"
         for pick, result, expected in [

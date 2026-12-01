@@ -287,7 +287,10 @@ function renderAirports(agent, airports, budget) {
   const queue = list(airports.queued);
   const drafts = list(airports.drafts);
   displaySummary("queue-heading", "Очередь аэропортов", airports.total_queued ?? queue.length);
-  displaySummary("drafts-heading", "Черновики на проверку", airports.waiting_review ?? drafts.length);
+  displaySummary("drafts-heading", "Черновики агента", airports.waiting_review);
+  document.getElementById("airport-acceptance-count").textContent =
+    "Пакеты к приёмке · " + (Number.isFinite(airports.pending_acceptance)
+      ? number(airports.pending_acceptance) : "—");
   const deferred = list(airports.deferred).map(row => typeof row === "string" ? { icao: row } : row);
   document.getElementById("deferred-section").hidden = !deferred.length;
   displaySummary("deferred-heading", "Исключённые аэропорты", airports.total_deferred ?? deferred.length);
@@ -315,7 +318,7 @@ function renderAirports(agent, airports, budget) {
     row.icao,
     [date(row.updated_at), Number.isFinite(row.rules) ? "Правил: " + number(row.rules) : ""]
       .filter(Boolean).join(" · "),
-  ], "Черновиков в списке нет.");
+  ], airports.waiting_review === null ? "Статусы черновиков обновляются." : "Черновиков в списке нет.");
 }
 
 function renderTickets(tickets) {

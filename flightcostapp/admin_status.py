@@ -371,9 +371,14 @@ def _airports(home, charges_dir, master):
     have = {name.split("-", 1)[0] for name in names if re.fullmatch(r"[A-Z0-9]{4}-.+\.json", name)}
     queued, manual, deferred = _airport_queue(todo, have, state, home / "queue" / "airport-admin")
 
-    accepted = {}
+    accepted = None
+    pending_acceptance = None
     try:
         with _readonly(master, 1) as db:
+            pending_acceptance = db.execute("""
+                SELECT count(*) FROM proposals WHERE status='pending'
+                  AND source_id IN ('airport_charges_tier1','tkp_charges')
+            """).fetchone()[0]
             accepted = dict(db.execute("""
                 SELECT substr(key,1,4),max(created_at) FROM facts
                 WHERE domain='airport_charge' AND source_id='airport_charges_tier1'
@@ -382,6 +387,10 @@ def _airports(home, charges_dir, master):
             """))
     except (OSError, sqlite3.Error):
         pass
+    result = {"queued": queued, "manual": manual, "deferred": deferred, "drafts": [],
+              "waiting_review": None, "pending_acceptance": pending_acceptance}
+    if accepted is None:
+        return result
     out = home / "out"
     candidates = defaultdict(list)
     for name in _entries(out, 4096):
@@ -404,8 +413,7 @@ def _airports(home, charges_dir, master):
         if isinstance(rules, list) and rules:
             drafts.append({"icao": icao, "updated_at": _iso(datetime.fromtimestamp(mtime, timezone.utc)),
                            "rules": len(rules)})
-    return {"queued": queued, "manual": manual, "deferred": deferred, "drafts": drafts[:LIMIT],
-            "waiting_review": len(drafts)}
+    return result | {"drafts": drafts[:LIMIT], "waiting_review": len(drafts)}
 
 
 @contextmanager

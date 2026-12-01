@@ -225,7 +225,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
 def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]:
     from ..charges import BASES, CONDITION_KEYS, EVENTS, Rule
 
-    facts, keys = [], set()
+    facts, windows = [], {}
     for raw in rules_raw:
         # `variant` не свойство правила, а различитель одинаковых по
         # механике строк: пять законов итальянской надбавки совпадают
@@ -272,12 +272,17 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"никогда не сработает, потому что в контексте расчёта его нет. "
                 f"Допустимые: {sorted(CONDITION_KEYS)}")
         key = _rule_key(prefix, r, variant)
-        if key in keys:
+        # The store versions a tariff by its stable key and effective start.
+        # Adjacent editions can share that key; two simultaneously valid rows cannot.
+        periods = windows.setdefault(key, [])
+        if any((end is None or vfrom < end) and (vto is None or start < vto)
+               for start, end in periods):
             raise ValueError(
                 f"две строки {r.code} с одинаковыми условиями {r.when} и базой "
-                f"{r.base}: одна затрёт другую. Если ставки разные — не хватает "
-                f"условия или различителя `variant`, если одинаковые — строка лишняя")
-        keys.add(key)
+                f"{r.base} действуют одновременно. При смене ставки укажите непересекающиеся "
+                f"периоды. valid_to — первый день после окончания действия. "
+                f"Для отдельных суммируемых сборов нужен подтверждённый различитель variant.")
+        periods.append((vfrom, vto))
         base = dict(domain="airport_charge", valid_from=vfrom, valid_to=vto,
                     source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
                     extracted_by=ctx.get("extracted_by", "parser:airport_charges@2"),
