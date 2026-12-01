@@ -29,7 +29,8 @@ const headlineMetrics = ['revenue', 'net_profit', 'ebitda'];
 
 const groups = {
   finance: [
-    'revenue', 'external_revenue', 'traffic_revenue', 'lease_revenue', 'net_profit', 'adjusted_net_profit',
+    'revenue', 'external_revenue', 'traffic_revenue', 'lease_revenue', 'revenue_and_other_income', 'net_profit',
+    'adjusted_net_profit',
     'ebitda', 'ebitda_margin', 'adjusted_ebitda', 'adjusted_ebitda_margin', 'operating_profit',
     'operating_income', 'operating_margin', 'adjusted_operating_income', 'adjusted_operating_margin',
     'associates_profit', 'joint_ventures_profit', 'operating_expense', 'operating_expense_before_other_income',
@@ -42,7 +43,8 @@ const groups = {
   ],
   fleet: [
     'deliveries', 'confirmed_deliveries', 'cumulative_deliveries', 'aircraft_deliveries', 'backlog', 'reported_orders',
-    'fleet_size', 'active_fleet', 'fleet_average', 'owned_aircraft', 'managed_aircraft', 'aircraft_on_order', 'new_aircraft_commitments',
+    'fleet_size', 'active_fleet', 'fleet_average', 'owned_aircraft', 'managed_aircraft', 'average_age_years',
+    'aircraft_on_order', 'new_aircraft_commitments',
     'a320neo_fleet', 'a321neo_order_size', 'a330neo_fleet',
   ],
 };
