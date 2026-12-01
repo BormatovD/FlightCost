@@ -1,0 +1,78 @@
+{
+  "icao": "VCBI",
+  "valid_from": "2026-11-26",
+  "source": "AIP Sri Lanka, GEN 4.1 Aerodrome/heliport charges, редакция AIRAC от 26 ноября 2026 года",
+  "publisher": "Aeronautical Information Management, Airport & Aviation Services (Sri Lanka) (Private) Limited, от имени Civil Aviation Authority of Sri Lanka",
+  "source_url": "https://www.aimibsrilanka.lk/eaip/AIP_2602/Eurocontrol/SRI%20LANKA/2026-11-26-AIRAC/html/eAIP/EN-VC-GEN-4.1-en-EN.html",
+  "checked_at": "2026-12-01",
+  "partial": true,
+  "icao_note": "Базовая посадка обычного международного пассажирского рейса без договорной скидки. Взлёт входит в плату за посадку. Датированный выпуск подтверждает ставку с 26.11.2026.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 4,
+      "minimum": 250,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "revenue_landing": true,
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "source_note": "GEN 4.1 §2.1.1(1), стандартная платная международная посадка: за каждые 1000 кг MTOW или их часть, минимум 250 USD за посадку. §2.1.3.1 включает взлёт в уплату за посадку; §2.1.4 перечисляет освобождения. Признак платной посадки должен учитывать освобождения, а не выводиться из направления рейса. Договорную скидку §2.1.2.1 правило не рассчитывает.",
+      "valid_from": "2026-11-26",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://www.aimibsrilanka.lk/eaip/AIP_2602/Eurocontrol/SRI%20LANKA/2026-11-26-AIRAC/html/eAIP/EN-menu-en-EN.html",
+        "where": "Sri Lanka AIP, AMDT 02/26, effective issue index",
+        "quote": "Effective 26 NOV 2026"
+      },
+      "source_url": "https://www.aimibsrilanka.lk/eaip/AIP_2602/Eurocontrol/SRI%20LANKA/2026-11-26-AIRAC/html/eAIP/EN-VC-GEN-4.1-en-EN.html"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "security",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "prm",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "landing_contract",
+      "when": {
+        "flight": "INTL"
+      },
+      "reason": "GEN 4.1 §2.1.2.1: скидка по действующему соглашению не рассчитывается по публичному номиналу. "
+    }
+  ]
+}

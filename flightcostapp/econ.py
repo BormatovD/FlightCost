@@ -824,6 +824,9 @@ _PUBLIC_REGULAR_OPERATION = {
     "ferry": False, "revenue_landing": True,
 }
 _PUBLIC_REGULAR_DEFAULTS = {
+    **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
+    **dict.fromkeys(("ENAT", "ENBN", "ENBS", "ENBV", "UDYZ"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("OJAI", "VCBI", "VVNB", "VVTS", "WMKK", "YSSY"), _PUBLIC_REGULAR_OPERATION),
     "FIMP": {"revenue_landing": True},
     "VRMM": {"carrier_type": "passenger", "revenue_landing": True},
     "YBBN": {**_PUBLIC_REGULAR_OPERATION, "terminal": "1"},

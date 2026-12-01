@@ -1,0 +1,514 @@
+{
+  "icao": "FKKD",
+  "valid_from": "2026-11-26",
+  "partial": true,
+  "source": "ASECNA eAIP 03 GEN 4.3, Douala, colonne (1), Atterrissage",
+  "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+  "publisher": "ASECNA",
+  "checked_at": "2026-12-01",
+  "icao_note": "Douala (FKKD). Сбор за выполненную оплачиваемую посадку, в валюте счёта XAF; MTOW по сертификату с округлением вверх. Иные аэродромные и билетные статьи оставлены резервами.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 13055,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          5,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (5; 25] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 2357,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          5,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (5; 25] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 5,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 60195,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          25,
+          75
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (25; 75] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 4693,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          25,
+          75
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (25; 75] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 25,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 294845,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          75,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (75; 150] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 6639,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          75,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (75; 150] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 75,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 792770,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          150,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (150; 650] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 6255,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          150,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), international, полоса (150; 650] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 150,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 4229,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          5,
+          14
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (5; 14] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 510,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          5,
+          14
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (5; 14] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 5,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 8819,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          14,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (14; 25] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 1970,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          14,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (14; 25] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 14,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 30489,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          25,
+          75
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (25; 75] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 3839,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          25,
+          75
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (25; 75] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 25,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 222439,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          75,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (75; 150] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 4810,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          75,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (75; 150] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 75,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 583189,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          150,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (150; 650] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Сумма предыдущих полос. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 4503,
+      "currency": "XAF",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          150,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "GEN 4.3, Atterrissage, Douala (1), national, полоса (150; 650] т. Вводный абзац GEN 4.1 требует MTOW с округлением вверх. Публичная полная ставка для оплачиваемой посадки, GEN 4.1 I; ценовые доли ASECNA отдельно не прибавляются.",
+      "threshold": 150,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html",
+        "where": "03 GEN 4.3, заголовок электронной редакции",
+        "quote": "valide à partir du 26 NOV 2026"
+      },
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка, если отсутствует курс валюты счёта или неизвестно, подлежит ли посадка оплате по GEN 4.1 I. Полёт с MTOW не более 5 т оставлен за пределами расчёта.",
+      "estimate": true,
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "parking",
+      "reason": "Стоянка и её условия хранятся отдельно, установленная посадка не заменяет региональную стоянку.",
+      "estimate": true,
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "passenger",
+      "reason": "Пассажирская статья требует отдельной сверки даты, состава и льгот.",
+      "estimate": true,
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "prm",
+      "reason": "Отдельная применимая надбавка PRM не установлена.",
+      "estimate": true,
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    },
+    {
+      "code": "security",
+      "reason": "Статья безопасности требует отдельной сверки даты, состава и льгот.",
+      "estimate": true,
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_00GEN-4.1-01-fr-FR.html",
+      "where": "GEN 4.1 I.2–I.5, масса и исключения"
+    },
+    {
+      "source_url": "https://aim.asecna.aero/html/FR-cover-fr-FR.html",
+      "where": "eAIP AMDT 12/26 (26.11.2026), действующая библиотека"
+    },
+    {
+      "source_url": "https://acpr.banque-france.fr/en/banque-de-france/africa-france-partnerships",
+      "where": "Паритет XAF для независимого теста, 655.957 за EUR"
+    }
+  ]
+}
