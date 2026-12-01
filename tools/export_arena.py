@@ -27,7 +27,8 @@ AIRLINE_METRICS = {
 }
 MONEY = {"revenue", "external_revenue", "operating_profit", "net_profit", *AMOUNTS.values(),
          "operating_expense_before_other_income", "operating_income", "adjusted_operating_income",
-         "ebitda", "adjusted_ebitda", "adjusted_net_profit", "associates_profit", "joint_ventures_profit"}
+         "ebitda", "adjusted_ebitda", "adjusted_net_profit", "associates_profit", "joint_ventures_profit",
+         "lease_revenue", "revenue_and_other_income"}
 PERCENT = {"operating_margin", "adjusted_operating_margin", "load_factor", "ebitda_margin",
            "adjusted_ebitda_margin"}
 AIRCRAFT = {"deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_aircraft", "aircraft_on_order",
@@ -67,6 +68,7 @@ def unit_for(metric):
             "block_hours": "hours", "flight_hours": "hours", "flights": "flights", "employees": "people",
             "fuel_mass": "tonnes", "fuel_energy": "gigajoules", "rask": "currency_per_ask",
             "cask": "currency_per_ask", "cask_ex_fuel": "currency_per_ask",
+            "average_age_years": "years",
             "base_maintenance_checks": "checks", "line_maintenance_events": "flights"}[metric]
 
 
@@ -294,7 +296,7 @@ def main():
         as_of = db.execute("SELECT value FROM metadata WHERE key='as_of'").fetchone()[0]
         orgs = {**airlines(db, as_of), **manufacturers(db), **other_organizations()}
     for filename in ("accepted-pilots.json", "new-civil-manufacturers.json",
-                     "accepted-collection-2026-11-30.json"):
+                     "accepted-collection-2026-11-30.json", "accepted-collection-2026-12-01.json"):
         append_accepted_collection(orgs, read(HISTORY / filename))
     append_observations(orgs, read(HISTORY / "profile-finance.json")["observations"], priority=6)
     organizations = select_observations(orgs, as_of)

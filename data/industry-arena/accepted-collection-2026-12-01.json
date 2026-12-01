@@ -1,0 +1,204 @@
+{
+  "organizations": [
+    {
+      "slug": "air-lease",
+      "name": "Air Lease Corporation",
+      "category": "lessors",
+      "aliases": [
+        "Air Lease",
+        "ALC"
+      ],
+      "scope": "Air Lease Corporation и дочерние компании до сделки 8 апреля 2026 года."
+    },
+    {
+      "slug": "smbc-aviation-capital",
+      "name": "SMBC Aviation Capital",
+      "category": "lessors",
+      "scope": "SMBC Aviation Capital Limited (Ирландия) и дочерние компании, консолидированные данные."
+    }
+  ],
+  "observations": [
+    {
+      "slug": "air-china",
+      "period": "ytd",
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "scope": "Air China Limited and the airlines covered by its operating statistics (Shenzhen Airlines including Kunming Airlines, Shandong Airlines, Beijing Airlines, Dalian Airlines, Air China Inner Mongolia and Air Macau)",
+      "scope_key": "air-china-reported-traffic",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901657.pdf#page=11",
+        "title": "Air China Limited — Third Quarterly Report of 2026",
+        "locator": "PDF page 11, operating data, Cumulative amount completed from January to September 2026 column, ASK and RPK rows"
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901657.pdf#page=12",
+          "title": "Air China Limited — Third Quarterly Report of 2026",
+          "locator": "PDF page 12, operating data, Cumulative amount completed from January to September 2026 column, Number of Passengers Carried (in thousand) row"
+        }
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers."
+      },
+      "values": {
+        "capacity_ask": 283919200000,
+        "traffic_rpk": 241897900000,
+        "passengers": 125575500
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "half",
+      "start": "2026-01-01",
+      "end": "2026-06-30",
+      "scope": "Cathay Pacific passenger airline operation, excluding HK Express and other Cathay Group businesses",
+      "scope_key": "cathay-pacific-operator",
+      "source": {
+        "url": "https://news.cathaypacific.com/the-cathay-group-releases-traffic-figures-for-june-2026-and-an-update-on-first-half-2026-financial-performance-fqimg9",
+        "title": "Cathay Group — June 2026 traffic figures, 23 July 2026",
+        "locator": "Cathay Pacific traffic table, Cumulative June 2026 column, Available Seat Kilometers (000) and Passengers carried rows"
+      },
+      "definitions": {
+        "capacity_ask": "Available passenger seat kilometres, reported in thousands and converted to individual seat kilometres.",
+        "passengers": "Passengers carried by the Cathay Pacific passenger airline."
+      },
+      "values": {
+        "capacity_ask": 74661818000,
+        "passengers": 16005648
+      }
+    },
+    {
+      "slug": "qatar-airways",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "Consolidated group, including cargo and other activities",
+      "scope_key": "Consolidated group, including cargo and other activities",
+      "currency": "QAR",
+      "source": {
+        "url": "https://d21buns5ku92am.cloudfront.net/69647/documents/62698-1779203702-Qatar%20Airways%20Group%20Q.C.S.C%20-%20English%20-%20Consolidated%20-%20March%202026-9c5f47.pdf#page=6",
+        "title": "Qatar Airways Group consolidated financial statements for year ended 31 March 2026",
+        "locator": "PDF p. 6 (printed p. 4), Consolidated Statement of Profit or Loss, 2026 column, Revenue, QR'000.",
+        "published_at": "2026-05-20"
+      },
+      "values": {
+        "revenue": 83394444000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue excluding separately presented other operating income (QAR 356.458 million)."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group"
+      },
+      "related_sources": [
+        {
+          "url": "https://www.qatarairways.com/press-releases/en-WW/265838-qatar-airways-group-delivers-robust-financial-performance-despite-global-economic-instability/",
+          "title": "Qatar Airways Group FY2025/26 results announcement",
+          "locator": "20 May 2026. Link to the official annual and financial reports."
+        }
+      ]
+    },
+    {
+      "slug": "air-lease",
+      "start": null,
+      "end": "2025-12-31",
+      "period": "snapshot",
+      "annual_snapshot": true,
+      "scope": "Собственный парк Air Lease Corporation на отчётную дату.",
+      "scope_key": "air-lease-owned-fleet",
+      "values": {
+        "owned_aircraft": 490
+      },
+      "definitions": {
+        "owned_aircraft": "В собственном парке учтены 12 самолётов, классифицированных как предназначенные для продажи, и 16 самолётов, отражённых как чистая инвестиция в лизинг с признанием продажи. Управляемый парк и заказы раскрыты отдельно."
+      },
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1487712/000162828026007707/al-20251231.htm",
+        "title": "Air Lease Corporation Form 10-K, year ended December 31, 2025",
+        "locator": "Part II, Item 7, Our Fleet, p. 43, Owned fleet and footnote 2"
+      }
+    },
+    {
+      "slug": "air-lease",
+      "start": null,
+      "end": "2025-12-31",
+      "period": "snapshot",
+      "annual_snapshot": true,
+      "scope": "Парк Air Lease Corporation в операционном лизинге на отчётную дату.",
+      "scope_key": "air-lease-operating-lease-fleet",
+      "values": {
+        "average_age_years": 4.9
+      },
+      "definitions": {
+        "average_age_years": "Средний возраст взвешен по чистой балансовой стоимости самолётов в операционном лизинге. Самолёты, предназначенные для продажи или отражённые как чистая инвестиция в лизинг с признанием продажи, исключены."
+      },
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1487712/000162828026007707/al-20251231.htm",
+        "title": "Air Lease Corporation Form 10-K, year ended December 31, 2025",
+        "locator": "Part II, Item 7, Our Fleet, p. 43, Weighted-average fleet age and footnote 1"
+      }
+    },
+    {
+      "slug": "boc-aviation",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "period": "year",
+      "scope": "BOC Aviation Limited и дочерние компании, консолидированные данные.",
+      "scope_key": "boc-aviation-group",
+      "values": {
+        "revenue_and_other_income": 2307052000
+      },
+      "currency": "USD",
+      "definitions": {
+        "revenue_and_other_income": "Итог по выручке и прочим доходам в отчёте о прибыли и убытках. Включает лизинговую выручку, процентные и комиссионные доходы, чистую прибыль от продажи самолётов, поступления от расторжения договоров лизинга и прочие доходы."
+      },
+      "source": {
+        "url": "https://www.bocaviation.com/-/media/2024-IR/Anncmts-and-Circs/2023-Final-Results-EN-14Mar24.pdf#page=97",
+        "title": "BOC Aviation Final Results Announcement, financial year ended 31 December 2023",
+        "locator": "Consolidated Statement of Profit or Loss, p. A10, Revenues and other income total, 2022 comparative, (US$ ’000)"
+      }
+    },
+    {
+      "slug": "boc-aviation",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "BOC Aviation Limited и дочерние компании, консолидированные данные.",
+      "scope_key": "boc-aviation-group",
+      "values": {
+        "revenue_and_other_income": 2461270000
+      },
+      "currency": "USD",
+      "definitions": {
+        "revenue_and_other_income": "Итог по выручке и прочим доходам в отчёте о прибыли и убытках. Включает лизинговую выручку, процентные и комиссионные доходы, чистую прибыль от продажи самолётов и прочие доходы."
+      },
+      "source": {
+        "url": "https://www.bocaviation.com/-/media/2024-IR/Anncmts-and-Circs/2023-Final-Results-EN-14Mar24.pdf#page=97",
+        "title": "BOC Aviation Final Results Announcement, financial year ended 31 December 2023",
+        "locator": "Consolidated Statement of Profit or Loss, p. A10, Revenues and other income total, 2023 column (US$ ’000)"
+      }
+    },
+    {
+      "slug": "smbc-aviation-capital",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SMBC Aviation Capital Limited (Ирландия) и дочерние компании. Сделка по приобретению Air Lease закрылась 8 апреля 2026 года, после отчётного периода.",
+      "scope_key": "smbc-aviation-capital-consolidated",
+      "values": {
+        "lease_revenue": 2003259000
+      },
+      "currency": "USD",
+      "definitions": {
+        "lease_revenue": "Арендные платежи за вычетом амортизации лизинговых стимулов плюс доходы, связанные с техническим обслуживанием. Доходы от управления самолётами раскрыты отдельно."
+      },
+      "source": {
+        "url": "https://www.smbc.aero/sites/smbc.aero/files/2026-10/SMBC_AC_AR_Directors_26_FINAL.pdf#page=43",
+        "title": "SMBC Aviation Capital Annual Report 2026",
+        "locator": "Notes to the Financial Statements, note 2 Revenue, p. 43, Lease revenue, 2026 column (US$ ’000); audit signed 26 May 2026"
+      }
+    }
+  ]
+}
