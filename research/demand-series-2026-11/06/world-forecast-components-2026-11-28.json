@@ -1,0 +1,65 @@
+{
+  "issued_on": "2026-11-28",
+  "data_through": "2026-09",
+  "icao_anchor": {
+    "year": 2025,
+    "segments": 4950000000,
+    "published_on": "2026-07-23",
+    "scope": "Scheduled commercial operations, aircraft above 5,700 kg, ICAO big data",
+    "source_url": "https://www.icao.int/sites/default/files/sp-files/safety/Documents/ICAO_SR_2026.pdf#page=5"
+  },
+  "iata_inputs": [
+    {
+      "period": "2026-09",
+      "published_on": "2026-10-30",
+      "captured_on": "2026-11-28",
+      "source_url": "https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-september-2026/",
+      "rpk_yoy_pct": -0.5,
+      "rpk_ytd_yoy_pct": 0.3,
+      "rpk_billion": 788.0
+    }
+  ],
+  "forecast_year": 2026,
+  "forecast_year_segments": 4964850000.0,
+  "annual_structural_growth_fraction": 0.030365232864160374,
+  "growth_endpoints": {
+    "startYear": 2015,
+    "endYear": 2024,
+    "first": 3567000000,
+    "last": 4669000000,
+    "source_url": "https://www.icao.int/sites/default/files/annual-report-2024/World%20of%20Air%20Transport/ARC_2024_Tables_final_EN.pdf#page=1"
+  },
+  "route_weight_fraction": 0.23223948485689,
+  "horizons": {
+    "2029": {
+      "global_structural_segments": 5430998966.544373,
+      "covered_structural_segments": 1865910279.6303954,
+      "covered_route_history_segments": 1860951838.8392,
+      "uncovered_structural_segments": 3565088686.9140477,
+      "route_adjustment_segments": -1151545.735040608,
+      "updated_global_segments": 5429847420.809353
+    },
+    "2031": {
+      "global_structural_segments": 5765833701.44935,
+      "covered_structural_segments": 1980948337.5797782,
+      "covered_route_history_segments": 1996132348.9386,
+      "uncovered_structural_segments": 3784885363.8695006,
+      "route_adjustment_segments": 3526326.976033957,
+      "updated_global_segments": 5769360028.425364
+    },
+    "2036": {
+      "global_structural_segments": 6696040821.52915,
+      "covered_structural_segments": 2300536508.7863264,
+      "covered_route_history_segments": 2279317026.3364,
+      "uncovered_structural_segments": 4395504312.742882,
+      "route_adjustment_segments": -4928001.67310072,
+      "updated_global_segments": 6691112819.85604
+    }
+  },
+  "route_coverage_2029": {
+    "input_cutoff": "2026-11-21",
+    "pair_count": 13619,
+    "covered_segments": 1864758733.8953543
+  },
+  "kilometres_per_segment": 1923.2323232323233
+}
