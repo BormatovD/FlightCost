@@ -40,21 +40,21 @@ TXT = {
     "ru": {"h": "Исследования", "title": "Исследования — FlightCost",
            "lead": ("Что мы выяснили, пока собирали данные для калькулятора: каждая цифра — с источником и "
                     "проверенной цитатой, журналы поиска и данные — в открытом репозитории."),
-           "read": "Читать отчёт →", "journal": "журнал и данные", "lang_note": "",
+           "read": "Читать статью", "journal": "журнал и данные", "lang_note": "",
            "sources": "Источники", "empty": "Пока ничего не опубликовано.", "feed": "Лента (Atom)",
-           "topics": "Темы исследований"},
+           "topics": "Категории", "topic": "Категория", "all": "Все статьи", "articles": "Статьи"},
     "en": {"h": "Research", "title": "Research — FlightCost",
            "lead": ("What we found while collecting data for the calculator: every number comes with a source and a "
                     "verified quote; search logs and data are in the open repository."),
-           "read": "Read the report →", "journal": "log and data", "lang_note": "report in Russian",
+           "read": "Read article", "journal": "log and data", "lang_note": "report in Russian",
            "sources": "Sources", "empty": "Nothing published yet.", "feed": "Feed (Atom)",
-           "topics": "Research topics"},
+           "topics": "Categories", "topic": "Category", "all": "All articles", "articles": "Articles"},
     "de": {"h": "Recherchen", "title": "Recherchen — FlightCost",
            "lead": ("Was wir beim Sammeln der Daten für den Rechner herausgefunden haben: jede Zahl mit Quelle und "
                     "geprüftem Zitat; Suchprotokolle und Daten liegen im offenen Repository."),
-           "read": "Bericht lesen →", "journal": "Protokoll und Daten", "lang_note": "Bericht auf Russisch",
+           "read": "Artikel lesen", "journal": "Protokoll und Daten", "lang_note": "Bericht auf Russisch",
            "sources": "Quellen", "empty": "Noch nichts veröffentlicht.", "feed": "Feed (Atom)",
-           "topics": "Recherchethemen"},
+           "topics": "Kategorien", "topic": "Kategorie", "all": "Alle Artikel", "articles": "Artikel"},
 }
 CATEGORIES = {
     "forecast-series": {"ru": "Прогноз пассажирского спроса", "en": "Passenger demand forecast",
@@ -257,58 +257,92 @@ def human_date(d: str, lang: str) -> str:
     return f"{m} {x.day}, {x.year}" if lang == "en" else f"{x.day}{'.' if lang == 'de' else ''} {m} {x.year}"
 
 
-STYLE = """<style>
-.rtopics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.rtopics a{display:flex;align-items:center;min-height:36px;border:1px solid var(--line);border-radius:999px;
-  padding:4px 12px;color:var(--ink);font-size:13px;text-decoration:none}
-.rtopics a:is(:hover,:focus-visible){border-color:var(--accent);color:var(--ink2)}
-.rgroup{margin:26px 0;scroll-margin-top:16px}
-.rgroup h2{margin:0 0 10px;font-size:22px}
-.rlist{display:grid;gap:14px}
-.rcard{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel);
-  text-decoration:none;color:var(--ink)}
-.rcard:hover{border-color:var(--accent)}
-.rcard time{font-size:12.5px;color:var(--dim)}
-.rcard h3{margin:4px 0 6px;font-size:19px}
-.rcard p{margin:0 0 8px;color:var(--ink)}
-.rcard .tg span{display:inline-block;font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:10px;
-  padding:1px 8px;margin:0 6px 4px 0}
-.rcard .go{font-weight:600;color:var(--ink2)}.rcard .ln{font-size:12px;color:var(--dim);margin-left:8px}
-.rfoot{font-size:13px;color:var(--dim)}
-.cm{display:inline-block;font-weight:600;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:1px 9px;
-  margin-left:8px;vertical-align:1px}
-.rleg{font-size:12.5px;color:var(--dim);margin:-6px 0 4px}.rleg span{margin-right:14px}
-</style>"""
+CATALOGUE_HEAD = ('<link rel="stylesheet" href="/research-catalogue.css">'
+                  '<script defer src="/research-catalogue.js"></script>')
+
+
+def _catalogue_preview(it: dict, category: str, lang: str, href: str, date_label: str) -> str:
+    x = TXT[lang]
+    tags = "".join(f"<span>{esc(tag)}</span>" for tag in (_tr(it, "tags", lang) or []))
+    lang_note = (f'<span class="research-lang-note">{esc(x["lang_note"])}</span>'
+                 if lang not in it.get("langs", [it.get("lang")]) and x["lang_note"] else "")
+    return (
+        f'<div class="research-preview-meta"><span class="research-preview-topic">{esc(CATEGORIES[category][lang])}</span>'
+        f'{date_label}</div><h2 id="research-preview-title">{esc(_tr(it, "title", lang))}</h2>'
+        f'<p>{esc(_tr(it, "lede", lang))}</p>'
+        f'<div class="research-preview-actions"><a class="research-read" href="{href}">'
+        f'{esc(x["read"])} <span aria-hidden="true">→</span></a>{calc_mark(it, lang)}{lang_note}</div>'
+        + (f'<div class="research-tags">{tags}</div>' if tags else "")
+    )
+
+
+def _catalogue(lang: str, articles: list[dict]) -> str:
+    x = TXT[lang]
+    if not articles:
+        return f'<p>{esc(x["empty"])}</p>'
+
+    counts = {}
+    rows = []
+    previews = []
+    first_preview = ""
+    for it in articles:
+        category = str(it.get("category") or "other")
+        if category not in CATEGORIES:
+            category = "other"
+        anchor = f' id="topic-{category}"' if category not in counts else ""
+        counts[category] = counts.get(category, 0) + 1
+        slug = it["slug"]
+        href = f"/{lang}/research/{slug}"
+        date_label = f'<time datetime="{esc(it["date"])}">{esc(human_date(it["date"], lang))}</time>'
+        preview = _catalogue_preview(it, category, lang, href, date_label)
+        current = ' aria-current="true"' if not rows else ""
+        if not rows:
+            first_preview = preview
+        rows.append(f'<li data-topic="{category}" data-preview="{slug}"{anchor}>'
+                    f'<a class="research-headline" href="{href}"{current}>'
+                    f'<span>{esc(_tr(it, "title", lang))}</span>{date_label}</a></li>')
+        previews.append(f'<template id="research-preview-{slug}">{preview}</template>')
+
+    categories = [("all", x["all"], len(articles)),
+                  *((key, CATEGORIES[key][lang], count) for key, count in counts.items())]
+    filters = []
+    options = []
+    for key, label, count in categories:
+        href = "#research-articles" if key == "all" else f"#topic-{key}"
+        current = ' aria-current="true"' if key == "all" else ""
+        filters.append(f'<a data-topic="{key}" href="{href}"{current}>'
+                       f'<span>{esc(label)}</span><span class="research-topic-count">{count}</span></a>')
+        options.append(f'<option value="{key}">{esc(label)}</option>')
+
+    return (
+        '<div class="research-catalogue"><aside>'
+        '<nav class="rtopics" aria-labelledby="research-topics-title">'
+        f'<h2 id="research-topics-title">{esc(x["topics"])}</h2>{"".join(filters)}</nav>'
+        f'<div class="research-topic-picker"><label for="research-topic">{esc(x["topic"])}</label>'
+        f'<select id="research-topic" aria-controls="research-articles research-preview">{"".join(options)}</select></div>'
+        '</aside><div>'
+        '<article class="research-preview" id="research-preview" aria-labelledby="research-preview-title"'
+        f' aria-live="polite">{first_preview}</article>'
+        '<section id="research-articles" aria-labelledby="research-articles-title">'
+        f'<h2 id="research-articles-title">{esc(x["articles"])}</h2>'
+        f'<ol class="research-headlines">{"".join(rows)}</ol></section>'
+        f'{"".join(previews)}</div></div>'
+    )
 
 
 def index_page(lang: str) -> str:
     x = TXT[lang]
-    groups = {}
-    for it in items():
-        category = str(it.get("category") or "other")
-        cards = groups.setdefault(category if category in CATEGORIES else "other", [])
-        tags = "".join(f"<span>{esc(g)}</span>" for g in (_tr(it, "tags", lang) or []))
-        note = (f'<span class="ln">{esc(x["lang_note"])}</span>'
-                if lang not in it.get("langs", [it.get("lang")]) and x["lang_note"] else "")
-        cards.append(f'<a class="rcard" href="/{lang}/research/{it["slug"]}">'
-                     f'<time datetime="{esc(it["date"])}">{esc(human_date(it["date"], lang))}</time>{calc_mark(it, lang)}'
-                     f'<h3>{esc(_tr(it, "title", lang))}</h3><p>{esc(_tr(it, "lede", lang))}</p>'
-                     f'<div class="tg">{tags}</div><span class="go">{esc(x["read"])}</span>{note}</a>')
-    topics = [f'<a href="#topic-{key}">{esc(CATEGORIES[key][lang])}</a>' for key in groups]
-    sections = [f'<section class="rgroup" id="topic-{key}" aria-labelledby="topic-{key}-label">'
-                f'<h2 id="topic-{key}-label">{esc(CATEGORIES[key][lang])}</h2>'
-                f'<div class="rlist">{"".join(cards)}</div></section>' for key, cards in groups.items()]
+    articles = items()
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › {esc(x["h"])}</div>',
-            f"<h1>{esc(x['h'])}</h1>", f'<p class="lead">{esc(x["lead"])}</p>',
-            f'<nav class="rtopics" aria-label="{esc(x["topics"])}">{"".join(topics)}</nav>' if topics else "",
+            f"<h1>{esc(x['h'])}</h1>",
+            _catalogue(lang, articles),
             '<p class="rleg">' + "".join(f'<span style="color:{CALC[k][1]}">{CALC[k][0]} {esc(t)}</span>'
-                                        for k, t in zip(CALC, LEGEND[lang])) + "</p>",
-            "".join(sections) or f'<p>{esc(x["empty"])}</p>',
+                                        for k, t in zip(CALC, LEGEND[lang])) + "</p>" if articles else "",
             f'<p class="rfoot"><a href="/research/feed.xml">{esc(x["feed"])}</a> · '
             f'<a href="{seo.REPO}/tree/main/research">GitHub — {esc(x["journal"])}</a></p>']
     h = seo.head(lang, x["title"], x["lead"], f"{site()}/{lang}/research", seo.alternates("/research"),
                  [seo.crumbs_ld([("FlightCost", f"{site()}/{lang}/"), (x["h"], f"{site()}/{lang}/research")])])
-    return seo.shell(lang, "/research", h + STYLE, "\n".join(body), on="research")
+    return seo.shell(lang, "/research", h + CATALOGUE_HEAD, "\n".join(body), on="research")
 
 
 def report_page(lang: str, it: dict, *, lease_markets=()) -> str:

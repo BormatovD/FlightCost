@@ -55,7 +55,7 @@ from .probe import PROBE_PARAM, PROBE_VALUE
 from . import forecast_site
 
 WEB = Path(__file__).resolve().parent / "web"
-ARENA_ASSETS = {
+SEO_WEB_ASSETS = {
     "/arena.css": "text/css; charset=utf-8",
     "/arena.js": "text/javascript; charset=utf-8",
     "/arena-chart.js": "text/javascript; charset=utf-8",
@@ -64,6 +64,8 @@ ARENA_ASSETS = {
     "/arena-profile.js": "text/javascript; charset=utf-8",
     "/arena-profile.css": "text/css; charset=utf-8",
     "/arena-data.json": "application/json; charset=utf-8",
+    "/research-catalogue.css": "text/css; charset=utf-8",
+    "/research-catalogue.js": "text/javascript; charset=utf-8",
 }
 FORECAST_OUTPUTS = forecast_site.OUTPUTS
 FORECAST_INDEX = forecast_site.INDEX
@@ -601,8 +603,8 @@ class _Handler(BaseHTTPRequestHandler):
                 path, content_type = asset
                 self._public(path.read_bytes(), content_type, revalidate=True)
             return True
-        if u.path in ARENA_ASSETS:
-            self._public((WEB / u.path[1:]).read_bytes(), ARENA_ASSETS[u.path], revalidate=True)
+        if u.path in SEO_WEB_ASSETS:
+            self._public((WEB / u.path[1:]).read_bytes(), SEO_WEB_ASSETS[u.path], revalidate=True)
             return True
         if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/arena", "/research",
                       "/monitor", "/forecast", forecast_site.MAP_PATH):

@@ -5,6 +5,56 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: demand-series-06-2026-11
+    category: forecast-series
+    date: '2026-12-01'
+    report: demand-series-2026-11/06/report.html
+    lang: ru
+    title:
+      ru: № 6 · Как сверять прогноз после шока
+      en: No. 6 · How do we check a forecast after a shock?
+      de: Nr. 6 · Wie prüfen wir eine Prognose nach einem Schock?
+    lede:
+      ru: В проверке после пандемии сценарий восстановления дал 4,11 млрд перевезённых пассажиров за 2023 год при наблюдаемых
+        4,27 млрд по ряду Всемирного банка. В мировом прогнозе от 28 ноября 2026 года мы берём другой исходный ряд —
+        годовые сегменты ИКАО — и обновляем его по пассажирообороту IATA. Разбираем, где какой источник используется
+        и с чем можно сверить прогноз.
+      en: In a post-pandemic test, the recovery scenario gave 4.11 billion passengers carried in 2023, against 4.27 billion
+        in the World Bank series. Our global forecast dated 28 November 2026 starts from ICAO’s annual segment counts
+        and is updated using IATA passenger-kilometres. We show where each source is used and which observations can
+        check the forecast.
+      de: In der Prüfung nach der Pandemie ergab das Erholungsszenario für 2023 rund 4,11 Milliarden beförderte Passagiere.
+        Die Weltbankreihe weist 4,27 Milliarden aus. Unsere Weltprognose vom 28. November 2026 setzt bei den jährlichen
+        Segmentzahlen der ICAO an und nutzt für die Aktualisierung die Passagierkilometer der IATA. Wir zeigen, welche
+        Quelle wofür eingesetzt wird und welche Ist-Daten zur Prüfung dienen.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    calc: planned
+    calc_note:
+      ru: Проверка точности для прогноза пассажирского спроса.
+      en: Accuracy checks for the passenger demand forecast.
+      de: Genauigkeitsprüfung der Passagiernachfrageprognose.
+    site_chrome: true
+    assets:
+    - archive-2020-2023-regions.csv
+    - archive-history-scores.csv
+    - decision-weights.csv
+    - fixed-holdout.csv
+    - holdout-by-scale.csv
+    - iata-monthly-seed.csv
+    - iata-seasonality-2025.csv
+    - quarterly-rpk.csv
+    - recovery-method.json
+    - world-forecast-components-2026-11-28.json
+    - world-outlook-2005-2036-icao-iata.csv
   - slug: demand-series-05-2026-11
     category: forecast-series
     date: '2026-11-29'
@@ -234,33 +284,6 @@ items:
       - macro-backtest.csv
       - route-entry-by-history.csv
       - verification.csv
-  - slug: demand-series-06-2026-11
-    category: forecast-series
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №6 · Шоки и сравнение прогнозов
-      en: No. 6 · Shocks and forecast comparisons
-      de: Nr. 6 · Schocks und Prognosevergleiche
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-07-2026-11
     category: forecast-series
     date: '2026-11-17'
