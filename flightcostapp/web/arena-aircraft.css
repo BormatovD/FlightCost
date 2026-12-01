@@ -333,11 +333,15 @@
 @media (max-width: 540px) {
   .arena-aircraft-table {
     --arena-aircraft-label-width: 6.75rem;
-    --arena-aircraft-column-width: 6.25rem;
+    --arena-aircraft-column-width: 6.875rem;
   }
 
   .arena-aircraft-table :is(th, td) {
     padding-inline: 5px;
+  }
+
+  .arena-aircraft-table .arena-aircraft-primary td {
+    padding-inline: 3px;
   }
 
   .arena-aircraft-unit {
