@@ -5,6 +5,48 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: demand-series-07-2026-11
+    category: forecast-series
+    date: '2026-12-01'
+    report: demand-series-2026-11/07/report.html
+    lang: ru
+    title:
+      ru: № 7 · Как доход связан с возможностью полететь
+      en: No. 7 · How is income linked to who can afford to fly?
+      de: Nr. 7 · Wie hängt das Einkommen mit der Möglichkeit zu fliegen zusammen?
+    lede:
+      ru: При месячном доходе 5–10 тыс. реалов на человека получилось 33,5 личной авиапоездки внутри Бразилии на 100
+        жителей в пересчёте на год по опросу 2019 года и 20,9 по опросу 2024-го. Сравниваем интервью июля–сентября среди
+        жителей от 16 лет, выражаем доходы в ценах 2024 года и умножаем частоту поездок за три месяца на четыре.
+      en: For Brazilian residents aged 16 and over with monthly income of BRL 5,000–10,000 per person, the annualised
+        rate was 33.5 personal domestic air trips per 100 residents in the 2019 survey and 20.9 in the 2024 survey. We
+        compare July–September interviews, express income in 2024 prices and multiply the three-month trip rate by four.
+      de: Bei einem monatlichen Einkommen von 5.000 bis 10.000 Real pro Kopf ergeben sich für die Befragung 2019 hochgerechnet
+        33,5 private Inlandsflugreisen je 100 Einwohner ab 16 Jahren und Jahr. Für 2024 sind es 20,9. Wir vergleichen
+        Interviews von Juli bis September, rechnen Einkommen in Preise von 2024 um und multiplizieren die Reisehäufigkeit
+        der drei Monate vor dem Interview mit vier.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    calc: planned
+    calc_note:
+      ru: Данные для проверки связи дохода с частотой авиапоездок в прогнозе спроса.
+      en: Evidence for testing the link between income and trip frequency in the demand forecast.
+      de: Grundlage zur Prüfung des Zusammenhangs von Einkommen und Reisehäufigkeit in der Nachfrageprognose.
+    site_chrome: true
+    assets:
+    - anac-fares-by-state.csv
+    - income-and-trips.csv
+    - income-bands-processing.json
+    - source-audit.json
+    - survey-fare-processing.json
   - slug: demand-series-06-2026-11
     category: forecast-series
     date: '2026-12-01'
@@ -284,33 +326,6 @@ items:
       - macro-backtest.csv
       - route-entry-by-history.csv
       - verification.csv
-  - slug: demand-series-07-2026-11
-    category: forecast-series
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №7 · Доступность авиапоездки
-      en: No. 7 · Air travel affordability
-      de: Nr. 7 · Erschwinglichkeit von Flugreisen
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-08-2026-11
     category: forecast-series
     date: '2026-11-17'
