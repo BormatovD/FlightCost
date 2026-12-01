@@ -27,6 +27,16 @@ function byYear(rows, year) {
   return rows.find(row => Number(row.end.slice(0, 4)) === year);
 }
 
+export function euroConverter(periodRates) {
+  const rates = new Map(periodRates.map(rate => [[rate.currency, rate.start, rate.end].join('|'), rate]));
+  return row => {
+    if (row.period !== 'year' || !row.currency || row.currency === 'EUR') return row;
+    const fx = rates.get([row.currency, row.start, row.end].join('|'));
+    if (!fx || !Number.isFinite(fx.perEur) || fx.perEur <= 0) return row;
+    return { ...row, value: row.value / fx.perEur, currency: 'EUR', fx, reported: row };
+  };
+}
+
 export function comparableKey(row) {
   if (!row?.bench) return null;
   return [row.start, row.end, row.unit, row.currency, row.bench].join('|');
@@ -43,12 +53,13 @@ function matchedGroup(rows) {
   return [...groups.values()].sort((a, b) => b.length - a.length)[0] || [];
 }
 
-export function annualComparison(organizations, metric, reference) {
+export function annualComparison(organizations, metric, reference, convert = row => row) {
   const series = organizations.map(org => annualRows(org, metric));
   const years = [...new Set(series.flat().map(row => Number(row.end.slice(0, 4))))].sort((a, b) => b - a);
   const windows = years.map(year => {
     const rows = series.map(records => byYear(records, year));
-    return { year, rows, group: matchedGroup(rows) };
+    const displayed = rows.map(row => row && convert(row));
+    return { year, rows, displayed, group: matchedGroup(displayed) };
   });
   // Prefer shared exact dates (and definitions) at the newest feasible year.
   // If no eligible benchmark exists, show the most recent year with at least
@@ -57,9 +68,9 @@ export function annualComparison(organizations, metric, reference) {
     || windows.find(({ rows }) => rows.filter(Boolean).length >= 2)
     || windows[0];
   if (!window) return { year: null, items: [], baseline: null, exactPeriod: null, latestAvailable: false };
-  const { year, rows, group } = window;
+  const { year, rows, displayed, group } = window;
   const latestAvailable = organizations.length >= 2 && rows.filter(Boolean).length < 2;
-  const picked = rows[organizations.findIndex(org => org.id === reference)];
+  const picked = displayed[organizations.findIndex(org => org.id === reference)];
   let baseline = null;
   if (reference === 'median' && group.length >= 2) {
     const values = group.map(row => row.value).sort((a, b) => a - b);
@@ -68,7 +79,7 @@ export function annualComparison(organizations, metric, reference) {
     baseline = { key: comparableKey(group[0]), value, count: group.length };
   } else if (reference !== 'median' && comparableKey(picked)) {
     const key = comparableKey(picked);
-    const count = rows.filter(row => comparableKey(row) === key).length;
+    const count = displayed.filter(row => comparableKey(row) === key).length;
     if (count >= 2) baseline = { key, value: picked.value, count };
   }
   const exactPeriod = rows.every(row => row && row.start === rows[0].start && row.end === rows[0].end)
@@ -76,22 +87,24 @@ export function annualComparison(organizations, metric, reference) {
   const items = organizations.map((org, index) => {
     const reported = rows[index];
     const row = reported || series[index][0];
+    const display = reported ? displayed[index] : row && convert(row);
     const outsideWindow = Boolean(row && !reported);
-    const delta = baseline && reported && comparableKey(reported) === baseline.key
-      ? reported.value - baseline.value : null;
-    return { org, row, delta, outsideWindow };
+    const delta = baseline && reported && comparableKey(display) === baseline.key
+      ? display.value - baseline.value : null;
+    return { org, row, display, delta, outsideWindow };
   });
   return { year, items, baseline, exactPeriod, latestAvailable };
 }
 
-export function trendGroups(organizations, metric, year) {
+export function trendGroups(organizations, metric, year, convert = row => row) {
   if (!year) return { years: [], groups: [] };
   const years = [year - 2, year - 1, year];
   const groups = new Map();
   for (const org of organizations) {
-    for (const row of annualRows(org, metric)) {
-      const pointYear = Number(row.end.slice(0, 4));
+    for (const reported of annualRows(org, metric)) {
+      const pointYear = Number(reported.end.slice(0, 4));
       if (!years.includes(pointYear)) continue;
+      const row = convert(reported);
       // Financial amounts and ratios with different metric definitions get
       // separate axes. Published totals without a common method (OEM backlog,
       // for example) still have like units and can show their own trajectories.

@@ -1,0 +1,35 @@
+[
+  {
+    "currency": "RUB",
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "perEur": 92.24,
+    "source": {
+      "url": "https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=1869437",
+      "title": "Aeroflot Group consolidated IFRS statements 2024",
+      "locator": "PDF p. 21, official exchange rates, average for 2023"
+    }
+  },
+  {
+    "currency": "RUB",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "perEur": 100.22,
+    "source": {
+      "url": "https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=1869437",
+      "title": "Aeroflot Group consolidated IFRS statements 2024",
+      "locator": "PDF p. 21, official exchange rates, average for 2024"
+    }
+  },
+  {
+    "currency": "RUB",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "perEur": 94.31,
+    "source": {
+      "url": "https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=1915102",
+      "title": "Aeroflot Group consolidated IFRS statements 2025",
+      "locator": "PDF p. 20, official exchange rates, average for 2025"
+    }
+  }
+]
