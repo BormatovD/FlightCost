@@ -332,6 +332,10 @@ code="*" годится для общей даты всего документа
 взял документ; без него файл отвергается целиком, и вся работа пропадёт. У каждого правила —
 `source_url` и `source_note` с разделом документа со ставкой. Если date_ref отсутствует,
 добавь date_evidence с полями date, url, where и quote. Для частичного покрытия задай partial=true.
+Редакции одной ставки с одинаковыми условиями укажи с непересекающимися датами, без variant.
+valid_to — первый день, когда старая ставка уже не действует. При смене ставки это valid_from
+следующей редакции. variant используй только для отдельных суммируемых начислений из источника.
+В unpriced каждую пару code и when записывай один раз. date_ref относится только к rules.
 Если дату подтвердить не удалось, сохрани найденные данные в отчёте с rules=[], valid_from=null,
 report_reason="date_unconfirmed" и пояснением в doubts. Если в официальном источнике нет
 применимых денежных правил, сохрани проблему в doubts. Отчёт не заменяет тариф.
@@ -705,9 +709,10 @@ def charges_schema() -> str:
              "Если установлены только месяц редакции или дата просмотра, сохрани ставки и "
              "доказательства в отчёте о пробеле. Не подставляй условную дату в расчётный файл.",
              "Даты отдельных строк rules и unpriced используют тот же формат. "
+             "valid_to — первый день вне периода действия. "
              "Если документ оставляет срок открытым, valid_to можно опустить.",
              "У каждого расчётного правила укажи source_url, source_note и date_evidence "
-             "с ключами date, url, where и quote. Для проверенной общей даты можно указать date_ref.",
+             "с ключами date, url, where и quote. Для проверенной общей даты правила можно указать date_ref.",
              "rules — непустой массив расчётных правил. `rules: []` — отчёт о поиске, не тариф.",
              "Сомнения — doubts (массив строк). Доказательства — evidence верхнего уровня:",
              '`"evidence": [{"code": "landing", "when": {}, "quote": "дословная цитата", '
@@ -826,7 +831,8 @@ class Runner:
         except OSError:
             pass
         note = ("Учёт расходов недоступен" if unavailable else
-                f"За месяц потрачено {state.spent:.2f} USD, ещё {state.reserved:.2f} USD в резерве. "
+                f"В местном журнале за месяц учтено {state.spent:.2f} USD с оценками, "
+                f"ещё {state.reserved:.2f} USD в активном резерве. "
                 f"Доступно {state.available:.2f} USD из {state.limit:.2f} USD, на следующий запуск "
                 f"нужно {self.run_usd:.2f} USD")
         self.say(f"Агент «{job}» остановлен. {note}.", "warn")
@@ -1999,7 +2005,18 @@ class Runner:
             valid, verdict = preflight()
         elif not valid:
             self.charges_reason = self._charges_execution_reason(res) or ("run_error" if self.stop else "budget")
-            repair_note = "Исправление не запущено: остановка агента или исчерпан бюджет."
+            blocker = {
+                "missing_cost": "OpenClaw не передал полную стоимость прогона",
+                "budget": "в местном лимите агента не хватает суммы на следующий вызов",
+                "budget_unavailable": "местный журнал расходов недоступен",
+                "quota": "OpenAI API остановил запросы по лимиту или балансу",
+                "auth": "OpenAI API не принял ключ или отклонил доступ",
+                "run_timeout": "прогон остановлен по времени",
+            }.get(self.charges_reason, "выполнение агента прервано")
+            if (self.charges_reason == "missing_cost"
+                    and res.get("costIncompleteReason") == "pdf_auxiliary_usage_not_reported"):
+                blocker = "OpenClaw не учёл вспомогательную обработку PDF в стоимости прогона"
+            repair_note = f"Исправление отложено. Причина — {blocker}."
         (ws / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), "utf-8")
         interrupted = not valid and not unresolved and self.charges_reason == "missing_cost"
         if valid:
@@ -2018,7 +2035,7 @@ class Runner:
                 if refresh_url:
                     state[icao]["admin_refresh_url"] = refresh_url
         if not valid:
-            verdict = "парсер отверг: " + verdict
+            verdict = "Черновик не прошёл предварительную проверку.\n" + verdict
         if not interrupted:
             self.save_charges_state(state)
         self.out.mkdir(parents=True, exist_ok=True)

@@ -216,20 +216,25 @@ class ChargesRunOutcome(unittest.TestCase):
                         (workspace / "out" / "TEST-2026.json").write_text("{}")
                     runner.stop = True
                     runner.stop_reason = "missing_cost"
-                    return {"status": "ok", "costUsd": None}
+                    return {"status": "ok", "costUsd": None,
+                            "costIncompleteReason": "pdf_auxiliary_usage_not_reported"}
 
                 with (
                     patch.object(agent_run, "pick_charges", return_value=candidate),
                     patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                     patch.object(agent_run, "validate_charges_draft", side_effect=ValueError("нужно исправить")),
                     patch.object(runner, "budget_ok", return_value=True),
-                    patch.object(runner, "say"),
+                    patch.object(runner, "say") as say,
                     patch.object(runner, "exec", side_effect=execute) as run,
                 ):
                     self.assertEqual(runner.charges(per_run=3), 0)
                     run.assert_called_once()
                 self.assertEqual(runner.charges_state(), original)
                 self.assertEqual((runner.out / "charges-TEST-2026.json").exists(), wrote_draft)
+                if wrote_draft:
+                    self.assertIn("нужно исправить", say.call_args.args[0])
+                    self.assertIn("OpenClaw не учёл вспомогательную обработку PDF", say.call_args.args[0])
+                    self.assertNotIn("исчерпан бюджет", say.call_args.args[0])
                 outcome = json.loads((home / "charges_outcome.json").read_text())
                 self.assertEqual(outcome["reason"], "missing_cost")
 

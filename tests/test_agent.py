@@ -122,7 +122,7 @@ class Runner(unittest.TestCase):
         r, n = self.run_one(month=20.0)
         self.assertEqual(n, 0)
         self.assertTrue(self.queue.exists(), "при исчерпанном бюджете очередь не трогаем")
-        self.assertTrue(any("потрачено" in t for t in self.spool_texts()))
+        self.assertTrue(any("В местном журнале за месяц учтено" in t for t in self.spool_texts()))
 
     def test_retry_reserves_again_after_settlement(self):
         runner = A.Runner(self.home, spool=self.spool)

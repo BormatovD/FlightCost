@@ -205,7 +205,7 @@ class ChargesPreflight(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertEqual(run.call_count, 1)
         self.assertEqual(self.runner.charges_state()['TEST']['status'], 'rejected')
-        self.assertIn('исчерпан бюджет', self.say.call_args.args[0])
+        self.assertIn('в местном лимите агента не хватает суммы', self.say.call_args.args[0])
 
     def test_empty_rules_is_not_a_successful_draft(self):
         self.valid['rules'] = []
