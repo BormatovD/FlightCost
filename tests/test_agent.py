@@ -229,6 +229,19 @@ class RunnerFailures(Runner):
         self.assertTrue(all(not row["estimated"] for row in rows))
         self.assertFalse(runner.stop)
 
+    def test_charges_uses_its_own_tool_policy_with_the_default_config(self):
+        runner = A.Runner(self.home, config=A.DEFAULT_OPENCLAW_CONFIG, spool=self.spool)
+        response = '{"status":"ok","costUsd":0.07,"toolSummary":{"tools":["read","write"]}}'
+        with mock.patch.object(A.subprocess, "run", return_value=subprocess.CompletedProcess(
+                [], 0, response, "")) as call:
+            runner.exec("charges", runner.workspace("charges", "default"), "test")
+            runner.config = str(self.tmp / "custom.json5")
+            runner.exec("charges", runner.workspace("charges", "custom"), "test")
+        configs = [item.args[0][item.args[0].index("--config") + 1] for item in call.call_args_list]
+        self.assertEqual(configs, [A.CHARGES_OPENCLAW_CONFIG, runner.config])
+        self.assertIn('deny: ["pdf"]', Path(configs[0]).read_text("utf-8"))
+        self.assertFalse(runner.stop)
+
     def test_legacy_submission_is_held_without_api_call(self):
         (self.queue / "meta.json").write_text('{"id":7,"kind":"tariff"}')
         r, n = self.run_one()

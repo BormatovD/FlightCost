@@ -225,13 +225,15 @@ class OwnerAdmin(BotFlowFixture, unittest.TestCase):
                 "as_of": "2026-11-23T07:00:00Z",
                 "agent": {"active": True},
                 "updates": {"airport_rules": 828, "enroute_rates": 93},
-                "airports": {"waiting_review": 2},
+                "airports": {"waiting_review": 2, "pending_acceptance": 0},
                 "tickets": {"checked": 17},
             }), "utf-8")
             self.owner_message("Статус")
         text = self.tg.to(OWNER)[-1]
         for value in ("2026-11-23", "работает", "828", "93", "17"):
             self.assertIn(value, text)
+        self.assertIn("Черновики агента: 2", text)
+        self.assertIn("Пакеты аэропортовых сборов к приёмке: 0", text)
         self.assertEqual(self.tg.sent[-1][2][0][0]["web_app"]["url"], self.url)
 
     def test_buttons_preserve_pending_rejection(self):

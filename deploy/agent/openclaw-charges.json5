@@ -1,0 +1,5 @@
+{
+  $include: "./openclaw.json5",
+  // The runner supplies PDF text and OpenClaw does not report auxiliary PDF model usage.
+  tools: { deny: ["pdf"] },
+}

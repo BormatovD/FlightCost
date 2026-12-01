@@ -676,7 +676,8 @@ class FcaBot:
         for section, field, label in (
             ("updates", "airport_rules", "Правила аэропортовых сборов"),
             ("updates", "enroute_rates", "Маршрутные ставки"),
-            ("airports", "waiting_review", "Черновики на проверку"),
+            ("airports", "waiting_review", "Черновики агента"),
+            ("airports", "pending_acceptance", "Пакеты аэропортовых сборов к приёмке"),
             ("tickets", "checked", "Маршруты с проверенными ценами"),
         ):
             group = snapshot.get(section)
@@ -816,7 +817,8 @@ class FcaBot:
         finally:
             db.close()
         if not rows:
-            return self.bot.send(self.owner, "предложений на приёмке нет")
+            return self.bot.send(self.owner, "Пакетов к приёмке пока нет. Черновики агента появятся здесь "
+                                             "после сверки источников и формирования пакета.")
         seen: dict[str, int] = {}
         for r in rows[:15]:
             p = json.loads(r["payload"])
