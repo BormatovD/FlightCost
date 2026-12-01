@@ -1,0 +1,71 @@
+{
+  "icao": "WMKK",
+  "valid_from": "2026-07-01",
+  "source": "P.U. (A) 136/2024, II Schedule, pp. 7–9, replacing paragraph 3 of P.U. (A) 115/2024",
+  "publisher": "Malaysian Aviation Commission / CAAM",
+  "source_url": "https://corporate.malaysiaairports.com.my/document/conditions-of-use-kl-international-airport-2026.pdf",
+  "checked_at": "2026-12-01",
+  "partial": true,
+  "icao_note": "Одна подтверждённая услуга телетрапа в открытом режиме T1/T2 и весь оборот до 3 часов. Последующие часы требуют фактической длительности телетрапа.",
+  "rules": [
+    {
+      "code": "pbb",
+      "base": "per_movement",
+      "rate": 161,
+      "currency": "MYR",
+      "events": "turnaround",
+      "when": {
+        "separate_bridge": true,
+        "park_h": [
+          0,
+          3
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "source_note": "KLIA Conditions of Use, rev. 4.1, Schedule 3, стр. 56. При подтверждённом пользовании телетрапом и общей стоянке ≤3 ч действует один начальный блок 161 MYR. За пределами известного интервала нужно фактическое время телетрапа.",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "source": "Malaysia Airports KLIA CoU, Schedule 3, row 5",
+      "source_url": "https://corporate.malaysiaairports.com.my/document/conditions-of-use-kl-international-airport-2026.pdf",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Malaysia Airports, Conditions of Use, KL International Airport heading",
+        "quote": "Effective 1st July 2026, the Conditions of Use for KL International Airport"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "security",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "prm",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    }
+  ]
+}

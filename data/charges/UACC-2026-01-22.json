@@ -1,0 +1,109 @@
+{
+  "icao": "UACC",
+  "partial": true,
+  "publisher": "Kazaeronavigatsia",
+  "checked_at": "2026-12-01",
+  "source": "Kazakhstan AIP GEN 4.1, Astana Table 1, AIRAC AMDT 001/2026",
+  "source_url": "https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/eAIP/UA-GEN-4.1-en-GB.html",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2026-01-22",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 7.05,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ]
+      },
+      "source_note": "§1 и Table 1, связанный взлёт и посадка, одна ставка за тонну сертифицированной MTOW при посадке. НДС не включён.",
+      "certainty": "exact",
+      "source_url": "https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/eAIP/UA-GEN-4.1-en-GB.html",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://www.ans.kz/AIP/eAIP/2026-01-22-AIRAC/html/UA_cover_en.pdf",
+        "where": "с. 1, effective date; с. 24, GEN 4.1-2 Astana",
+        "quote": "Effective Date: 22 Jan 2026"
+      }
+    },
+    {
+      "code": "marshalling",
+      "base": "per_tonne_mtow",
+      "rate": 1.15,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ]
+      },
+      "source_note": "§5 и Table 1, одна услуга встреча-выпуск на обслуженный оборот, ставка за тонну сертифицированной MTOW. НДС не включён.",
+      "certainty": "exact",
+      "source_url": "https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/eAIP/UA-GEN-4.1-en-GB.html",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://www.ans.kz/AIP/eAIP/2026-01-22-AIRAC/html/UA_cover_en.pdf",
+        "where": "с. 1, effective date; с. 24, GEN 4.1-2 Astana",
+        "quote": "Effective Date: 22 Jan 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.ans.kz/AIP/eAIP/2026-01-22-AIRAC/html/UA_cover_en.pdf#page=24",
+      "where": "Лист GEN 4.1-2, Table 1, первоначальная редакция ставки в AIRAC AMDT 001/2026"
+    }
+  ],
+  "doubts": [
+    "Обычный международный коммерческий рейс, ставки приведены в USD без НДС. Ставки авиационной безопасности и пассажирской услуги не включены до сверки облагаемых категорий и схемы оплаты. Стоянка для пассажирского борта до 3 часов бесплатна по §2, начисление после 3 часов требует сверки единицы и базы. Коммерческие соглашения и скидки не моделируются."
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "icao": "VVNB",
+  "valid_from": "2026-07-01",
+  "source": "ACV Decision 590/QĐ-TCTCHKVN (2026–2027), Decision 1722/QĐ-BGTVT, 1060/QĐ-BXD, Circular 23/2026/TT-BXD",
+  "publisher": "Airports Corporation of Vietnam, Ministry of Construction, Civil Aviation Authority of Vietnam",
+  "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+  "checked_at": "2026-12-01",
+  "partial": true,
+  "icao_note": "Одна стандартная международная коммерческая посадка обычного пассажирского ВС в группе B. Подтверждённое штатное движение по расписанию без диверсии, обучения, перегона, технической посадки или иных специальных скидок. Номинал без VAT.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 84,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          20
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 84,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          20,
+          50
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 3.7,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          20,
+          50
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "threshold": 20,
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 195,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          150
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 5.3,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          150
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "threshold": 50,
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 725,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          150,
+          250
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 5.7,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          150,
+          250
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "threshold": 150,
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1295,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          250,
+          650
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 6.3,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          250,
+          650
+        ],
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "return_technical": false
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+      "source_note": "MOT Decision 1722/QĐ-BGTVT, приложение ст. 1; 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и доплата за тонну MTOW сверх нижнего порога.",
+      "threshold": 250,
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://caa.gov.vn/hoat-dong-nganh/quy-dinh-gia-dich-vu-cat-canh-ha-canh-tau-bay-tu-ngay-01-7-2026-20260528160306714.htm",
+        "where": "CAAV, Circular 23/2026/TT-BXD, scope and effective date announcement",
+        "quote": "từ ngày 01/7/2026, giá dịch vụ cất cánh, hạ cánh tàu bay quy định cụ thể như sau:"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "security",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "prm",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    }
+  ]
+}
