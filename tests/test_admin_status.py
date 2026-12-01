@@ -200,29 +200,36 @@ class AdminSnapshot(unittest.TestCase):
 
 
 class ChargesRunOutcome(unittest.TestCase):
-    def test_incomplete_cost_with_no_draft_does_not_consume_a_search_attempt(self):
+    def test_incomplete_cost_does_not_consume_a_search_attempt(self):
         candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)
-            runner = agent_run.Runner(home)
-            runner.save_charges_state({"TEST": {"tries": agent_run.CHARGES_MAX_TRIES - 1}})
-            original = runner.charges_state()
+        for wrote_draft in (False, True):
+            with self.subTest(wrote_draft=wrote_draft), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory)
+                runner = agent_run.Runner(home)
+                runner.save_charges_state({"TEST": {"tries": agent_run.CHARGES_MAX_TRIES - 1}})
+                original = runner.charges_state()
 
-            def execute(*_args):
-                runner.stop_reason = "missing_cost"
-                return {"status": "ok", "costUsd": None}
+                def execute(_job, workspace, *_args):
+                    if wrote_draft:
+                        (workspace / "out" / "TEST-2026.json").write_text("{}")
+                    runner.stop = True
+                    runner.stop_reason = "missing_cost"
+                    return {"status": "ok", "costUsd": None}
 
-            with (
-                patch.object(agent_run, "pick_charges", return_value=candidate),
-                patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
-                patch.object(runner, "budget_ok", return_value=True),
-                patch.object(runner, "exec", side_effect=execute) as run,
-            ):
-                self.assertEqual(runner.charges(per_run=3), 0)
-                run.assert_called_once()
-            self.assertEqual(runner.charges_state(), original)
-            outcome = json.loads((home / "charges_outcome.json").read_text())
-            self.assertEqual(outcome["reason"], "missing_cost")
+                with (
+                    patch.object(agent_run, "pick_charges", return_value=candidate),
+                    patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
+                    patch.object(agent_run, "validate_charges_draft", side_effect=ValueError("нужно исправить")),
+                    patch.object(runner, "budget_ok", return_value=True),
+                    patch.object(runner, "say"),
+                    patch.object(runner, "exec", side_effect=execute) as run,
+                ):
+                    self.assertEqual(runner.charges(per_run=3), 0)
+                    run.assert_called_once()
+                self.assertEqual(runner.charges_state(), original)
+                self.assertEqual((runner.out / "charges-TEST-2026.json").exists(), wrote_draft)
+                outcome = json.loads((home / "charges_outcome.json").read_text())
+                self.assertEqual(outcome["reason"], "missing_cost")
 
     def test_charges_distinguishes_normal_waiting_from_failed_attempts(self):
         candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"

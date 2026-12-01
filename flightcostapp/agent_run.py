@@ -2001,9 +2001,10 @@ class Runner:
             self.charges_reason = self._charges_execution_reason(res) or ("run_error" if self.stop else "budget")
             repair_note = "Исправление не запущено: остановка агента или исчерпан бюджет."
         (ws / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), "utf-8")
+        interrupted = not valid and not unresolved and self.charges_reason == "missing_cost"
         if valid:
             state[icao] = {"status": "draft", "at": _now().date().isoformat(), "region": rid}
-        else:
+        elif not interrupted:
             tries = int((state.get(icao) or {}).get("tries", 0)) + 1
             reason = checks[-1].get("reason")
             disposition = "not_found" if reason or tries >= CHARGES_MAX_TRIES else "rejected"
@@ -2012,12 +2013,14 @@ class Runner:
                            "error": verdict}
             if reason:
                 state[icao]["reason"] = reason
-            verdict = "парсер отверг: " + verdict
             if manual_request:
                 state[icao]["admin_request"] = request_identity(manual_request)
                 if refresh_url:
                     state[icao]["admin_refresh_url"] = refresh_url
-        self.save_charges_state(state)
+        if not valid:
+            verdict = "парсер отверг: " + verdict
+        if not interrupted:
+            self.save_charges_state(state)
         self.out.mkdir(parents=True, exist_ok=True)
         dst = self.out / f"charges-{draft.name}"
         # copyfile, не copy2: права файла агента (OpenClaw пишет 0600) не
@@ -2038,7 +2041,7 @@ class Runner:
                  + "\nДома: fca master drafts — скачает, проверит парсером и оборотом A320; "
                    "чистые — fca master drafts --accept-clean.",
                  "info" if valid else "warn", attach=str(dst))
-        if manual_request and state[icao]["status"] in ("draft", "not_found"):
+        if manual_request and not interrupted and state[icao]["status"] in ("draft", "not_found"):
             consume_airport(manual_queue, manual_request)
         return int(valid)
 
