@@ -35,14 +35,14 @@ def page(lang: str, *, probe: bool = False) -> str:
       <div id="arena-roster"></div>
     </section>
     <div class="arena-workbench">
-      <section class="arena-panel" aria-labelledby="arena-compare-title">
-        <div class="arena-panel-head"><h2 id="arena-compare-title">{comparison}</h2></div>
-        <div id="arena-controls" class="arena-controls"></div>
-        <div id="arena-comparison"></div>
-      </section>
       <section class="arena-panel" aria-labelledby="arena-trend-title">
         <div class="arena-panel-head"><h2 id="arena-trend-title">{trend}</h2><span id="arena-years"></span></div>
+        <div id="arena-controls" class="arena-controls"></div>
         <div id="arena-trend" class="arena-chart"></div>
+      </section>
+      <section class="arena-panel" aria-labelledby="arena-compare-title">
+        <div class="arena-panel-head"><h2 id="arena-compare-title">{comparison}</h2><div id="arena-export"></div></div>
+        <div id="arena-comparison"></div>
       </section>
     </div>
   </div>

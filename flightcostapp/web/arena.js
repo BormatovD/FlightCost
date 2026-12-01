@@ -35,7 +35,6 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
   const views = Object.fromEntries(categoryKeys.map(key => [key, {
     selected: new Set(defaults[key].ids.filter(id => orgs.has(id))),
     search: '', metric: defaults[key].metrics[0], reference: 'median', currency: 'eur', cadence: 'year',
-    scrollLeft: 0, scrollTop: 0,
   }]));
   const params = new URL(location.href).searchParams;
   const requested = orgs.get(params.get('org'));
@@ -52,7 +51,7 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
   const convertToEur = euroConverter(data.exchangeRates || []);
   const date = iso => iso ? dateFormat.format(new Date(iso + 'T00:00:00Z')) : '';
   const interpolate = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
-  const metricName = key => section === 'manufacturers' && key === 'ebitda'
+  const metricName = (key, category = section) => category === 'manufacturers' && key === 'ebitda'
     ? text.calculatedEbitda : text.metrics[key] || key;
   const unitOf = row => row.unit === 'currency_per_ask'
     ? row.currency + text.units.perAsk : row.currency || text.units[row.unit] || '';
@@ -256,6 +255,37 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     return '';
   }
 
+  function renderDownload(orgList, reports) {
+    const category = section;
+    const currentView = view();
+    const status = node('span', 'arena-context');
+    status.setAttribute('role', 'status');
+    const download = button('arena-download', text.downloadXlsx, async () => {
+      const { metric, cadence, currency, reference } = currentView;
+      download.disabled = true;
+      status.textContent = text.exportWorking;
+      try {
+        const [{ industryExportSheets }, { downloadArenaXlsx }] = await Promise.all([
+          import('./arena-export-data.js' + probe), import('./arena-export.js' + probe),
+        ]);
+        const sheets = industryExportSheets({
+          lang, text, data, organizations: categories.get(category), selected: orgList, reports,
+          activeMetric: metric, cadence, currency,
+          reference: reference === 'median' ? text.medianLabel : nameOf(orgs.get(reference)),
+          nameOf, metricName: key => metricName(key, category), historyTrend,
+        });
+        await downloadArenaXlsx(category, sheets, probe);
+        status.textContent = '';
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.code === 'compression_unavailable' ? text.exportCompression : text.exportFailed;
+      } finally {
+        download.disabled = false;
+      }
+    });
+    get('export').replaceChildren(download, status);
+  }
+
   function renderComparison() {
     const orgList = selection();
     const panel = get('comparison');
@@ -273,6 +303,7 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
       return { metric, slot, comparison, quarterly, annualOnly, canConvert, convert, annualFallback: wantsQuarters && !quarterly };
     }).filter(report => report.slot);
     get('currency').hidden = !reports.some(report => report.canConvert);
+    renderDownload(orgList, reports);
     if (!reports.length) {
       panel.replaceChildren(node('p', 'arena-empty', orgList.length ? text.noMetric : text.pickTwo));
       get('trend-title').textContent = trendTitle;
@@ -281,22 +312,24 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
       return;
     }
 
-    const scroll = node('div', 'arena-industry-scroll');
-    scroll.tabIndex = 0;
-    scroll.setAttribute('role', 'region');
-    scroll.setAttribute('aria-labelledby', 'arena-compare-title');
+    const frame = node('div', 'arena-industry-comparison');
     const table = node('table', 'arena-industry-table');
-    table.style.setProperty('--arena-organization-count', orgList.length);
+    table.setAttribute('aria-labelledby', 'arena-compare-title');
+    table.setAttribute('role', 'table');
     const columns = node('colgroup');
     columns.append(node('col', 'arena-industry-label-column'), ...orgList.map(() => node('col')));
     const head = node('thead');
+    head.setAttribute('role', 'rowgroup');
     const header = node('tr');
+    header.setAttribute('role', 'row');
     const corner = node('th', '', text.metricLabel);
     corner.scope = 'col';
+    corner.setAttribute('role', 'columnheader');
     header.append(corner);
     for (const org of orgList) {
       const heading = node('th');
       heading.scope = 'col';
+      heading.setAttribute('role', 'columnheader');
       heading.append(button('arena-org', nameOf(org), event => {
         const row = active.comparison.items.find(item => item.org === org)?.row;
         openCard(org, event.currentTarget, row);
@@ -306,6 +339,7 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     head.append(header);
 
     const body = node('tbody');
+    body.setAttribute('role', 'rowgroup');
     const rows = new Map();
     const context = node('div', 'arena-industry-context');
     const notes = node('details', 'arena-industry-sources');
@@ -316,9 +350,11 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
     for (const report of reports) {
       const { metric, comparison } = report;
       const row = node('tr');
+      row.setAttribute('role', 'row');
       row.dataset.metric = metric;
       const heading = node('th');
       heading.scope = 'row';
+      heading.setAttribute('role', 'rowheader');
       const metricButton = button('arena-industry-metric', metricName(metric), () => choose(report));
       metricButton.setAttribute('aria-controls', 'arena-trend');
       if (comparison.exactPeriod) {
@@ -327,8 +363,12 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
       }
       heading.append(metricButton);
       row.append(heading);
-      for (const { row: observed, display, delta, annualFallback } of comparison.items) {
+      for (const { org, row: observed, display, delta, annualFallback } of comparison.items) {
         const cell = node('td');
+        cell.setAttribute('role', 'cell');
+        const organization = node('span', 'arena-industry-mobile-org', nameOf(org));
+        organization.setAttribute('aria-hidden', 'true');
+        cell.append(organization);
         if (observed) {
           cell.append(node('strong', 'arena-industry-value', format(display.value, display, false, ' ')));
           if (annualFallback || !comparison.exactPeriod) {
@@ -350,14 +390,8 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
       rows.set(metric, { row, metricButton });
     }
     table.append(columns, head, body);
-    scroll.append(table);
-    panel.replaceChildren(scroll, context, notes);
-    scroll.scrollLeft = currentView.scrollLeft;
-    scroll.scrollTop = active.metric === currentView.metric ? currentView.scrollTop : 0;
-    scroll.addEventListener('scroll', () => {
-      currentView.scrollLeft = scroll.scrollLeft;
-      currentView.scrollTop = scroll.scrollTop;
-    });
+    frame.append(table);
+    panel.replaceChildren(frame, context, notes);
     choose(active);
 
     function choose(report) {

@@ -80,6 +80,7 @@ def _scenario_row(ctx, code: str, legs: list[dict], kwargs: dict, aircraft: dict
         row.update(status="failed", why="расчёт не дал корректных показателей рейса")
         return row
     row.update({field: result[field] for field in metrics})
+    row["cost_items"] = result["items"]
     row["ask"] = row["seats"] * distance_km
     row["rpk"] = legs[0]["pax"] * distance_km
     if price is not None:
@@ -132,7 +133,7 @@ def compare_aircraft(ctx, q: dict[str, str]) -> dict:
     return {
         "route": {"origin": origin, "destination": destination, "origin_icao": a["icao"],
                   "destination_icao": b["icao"], "distance_km": distance_km, "distance_basis": "great_circle"},
-        "pax": pax, "annual_hours": hours, "month": month, "age": age,
+        "pax": pax, "annual_hours": hours, "month": month, "age": age, "as_of": as_of,
         "rows": [_scenario_row(ctx, code, legs, kwargs, catalog[code], prices.get(code), hours, distance_km)
                  for code in types],
     }

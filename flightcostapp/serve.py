@@ -45,6 +45,7 @@ import time
 import traceback
 import sqlite3
 import urllib.parse
+import zlib
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -55,6 +56,7 @@ from .probe import PROBE_PARAM, PROBE_VALUE
 from . import forecast_site
 
 WEB = Path(__file__).resolve().parent / "web"
+ARENA_XLSX_MAX_DECODED_BYTES = 4_000_000
 SEO_WEB_ASSETS = {
     "/arena.css": "text/css; charset=utf-8",
     "/arena-comparison.css": "text/css; charset=utf-8",
@@ -62,6 +64,8 @@ SEO_WEB_ASSETS = {
     "/arena-chart.js": "text/javascript; charset=utf-8",
     "/arena-model.js": "text/javascript; charset=utf-8",
     "/arena-copy.js": "text/javascript; charset=utf-8",
+    "/arena-export.js": "text/javascript; charset=utf-8",
+    "/arena-export-data.js": "text/javascript; charset=utf-8",
     "/arena-profile.js": "text/javascript; charset=utf-8",
     "/arena-profile.css": "text/css; charset=utf-8",
     "/arena-aircraft.js": "text/javascript; charset=utf-8",
@@ -814,11 +818,24 @@ class _Handler(BaseHTTPRequestHandler):
         него. У гостя то же разбор ложится в его слой (решение 148).
         """
         u = urllib.parse.urlparse(self.path)
+        arena_export = u.path == "/api/arena.xlsx"
         try:
+            if arena_export:
+                if self.headers.get_content_type() != "application/json":
+                    return self._json({"error": "JSON required"}, 415)
+                if not self.server.ctx.allow(self._client_ip()):
+                    return self._json({"error": "Too many calculation or export requests"}, 429)
             n = int(self.headers.get("Content-Length") or 0)
+            if n < 0:
+                return self._json({"error": "Invalid content length"}, 400)
             if n > 1_000_000:
                 return self._json({"error": "тело запроса больше 1 МБ"}, 413)
-            body = json.loads(self.rfile.read(n) or b"{}")
+            request = self.rfile.read(n)
+            if arena_export:
+                if len(request) != n:
+                    return self._json({"error": "Incomplete request body"}, 400)
+                return self._arena_xlsx(request)
+            body = json.loads(request or b"{}")
             ctx = self._ctx()
             if u.path in ("/api/network", "/api/netcompare"):
                 if self.headers.get_content_type() != "application/json":
@@ -851,8 +868,38 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._ws_post(u.path, body, ctx)
             return self._send(404, b"not found", "text/plain")
         except Exception as exc:                          # noqa: BLE001
+            if arena_export:
+                if isinstance(exc, (ValueError, RecursionError)):
+                    return self._json({"error": "Invalid JSON request"}, 400)
+                self.log_error("Arena workbook could not be generated: %s", type(exc).__name__)
+                return self._json({"error": "Workbook generation failed"}, 500)
             return self._json({"error": f"{type(exc).__name__}: {exc}",
                                "trace": traceback.format_exc()}, 400)
+
+    def _arena_xlsx(self, request: bytes) -> None:
+        from .arena_xlsx import CONTENT_TYPE, InvalidExport, build_xlsx
+
+        encoding = self.headers.get("Content-Encoding", "").strip().lower()
+        if encoding == "gzip":
+            decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            try:
+                request = decoder.decompress(request, ARENA_XLSX_MAX_DECODED_BYTES + 1)
+            except zlib.error:
+                return self._json({"error": "Invalid gzip request"}, 400)
+            if len(request) > ARENA_XLSX_MAX_DECODED_BYTES:
+                return self._json({"error": "Export request exceeds 4 MB after decompression"}, 413)
+            if not decoder.eof or decoder.unused_data:
+                return self._json({"error": "Invalid gzip request"}, 400)
+        elif encoding not in ("", "identity"):
+            return self._json({"error": "Unsupported content encoding"}, 415)
+
+        try:
+            name, xlsx = build_xlsx(json.loads(request))
+        except InvalidExport as exc:
+            return self._json({"error": str(exc)}, 400)
+        return self._send(200, xlsx, CONTENT_TYPE, headers=(
+            ("Content-Disposition", f'attachment; filename="{name}"'),
+        ))
 
     def _ws_post(self, path: str, body: dict, ctx):
         gdb = self.server.ctx.gdb

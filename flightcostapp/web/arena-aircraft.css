@@ -106,6 +106,10 @@
   gap: 6px 8px;
 }
 
+.arena-aircraft-export {
+  margin-top: 8px;
+}
+
 .arena-aircraft .arena-aircraft-action {
   min-height: var(--arena-aircraft-control-height);
   padding: 4px 10px;
@@ -280,9 +284,9 @@
   display: block;
 }
 
-.arena-aircraft-table tr > .arena-aircraft-advantage {
-  background: var(--green-f);
-  color: var(--ink2);
+.arena-aircraft-table .arena-aircraft-advantage,
+.arena-aircraft-table .arena-aircraft-advantage .arena-aircraft-primary-value {
+  color: var(--calc);
   font-weight: 600;
 }
 

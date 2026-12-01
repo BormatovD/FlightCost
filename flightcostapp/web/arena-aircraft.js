@@ -10,6 +10,13 @@ const copy = {
     settings: 'Параметры расчёта', month: 'Месяц вылета для сезонных тарифов', auto: 'По умолчанию',
     age: 'Возраст ВС для оценки ТОиР, лет',
     submit: 'Сравнить ВС', working: 'Считаем маршрут…', loading: 'Загружаем справочники…',
+    export: 'Последний расчёт в XLSX', exportError: 'Не удалось скачать XLSX. Попробуйте ещё раз.',
+    exportCompression: 'Для этой выгрузки нужна поддержка сжатия в браузере.',
+    sheets: ['Сравнение', 'Сценарий', 'Статьи расходов'],
+    unit: 'Единица', value: 'Значение', note: 'Примечание', code: 'Код', basis: 'Происхождение',
+    asOf: 'Дата расчёта', greatCircle: 'Расстояние по ортодромии', constraints: 'Ограничения',
+    loadUnit: '%', sourceNote: 'Примечание модели расхода', limitsNote: 'Комментарий модели по выполнимости',
+    scenarioLink: 'Открыть сравнение со сценарием', costItem: 'Статья расходов', costItems: {},
     openRoute: 'Открыть расчёт маршрута',
     loadError: 'Не удалось загрузить справочники.', retry: 'Повторить',
     requestError: 'Не удалось рассчитать сравнение. Попробуйте ещё раз.',
@@ -56,6 +63,18 @@ const copy = {
     settings: 'Calculation settings', month: 'Departure month for seasonal charges', auto: 'Default',
     age: 'Aircraft age for maintenance estimate, years',
     submit: 'Compare aircraft', working: 'Calculating the route…', loading: 'Loading airport and aircraft data…',
+    export: 'Download latest result (XLSX)', exportError: 'Could not download the XLSX file. Try again.',
+    exportCompression: 'This export requires compression support in the browser.',
+    sheets: ['Comparison', 'Scenario', 'Cost breakdown'],
+    unit: 'Unit', value: 'Value', note: 'Note', code: 'Code', basis: 'Provenance',
+    asOf: 'Calculation date', greatCircle: 'Great-circle distance', constraints: 'Constraints',
+    loadUnit: '%', sourceNote: 'Fuel model note', limitsNote: 'Model feasibility note',
+    scenarioLink: 'Open comparison with this scenario', costItem: 'Cost item',
+    costItems: {
+      fuel: 'Fuel', enroute: 'En-route navigation', terminal: 'Terminal navigation', airport_charges: 'Airport charges',
+      ownership: 'Aircraft ownership', maintenance: 'Maintenance', crew: 'Crew',
+      ground_handling: 'Ground handling', distribution: 'Distribution and sales',
+    },
     openRoute: 'Open route calculator',
     loadError: 'Could not load airport and aircraft data.', retry: 'Try again',
     requestError: 'Could not calculate the comparison. Try again.',
@@ -102,6 +121,18 @@ const copy = {
     settings: 'Berechnungseinstellungen', month: 'Abflugmonat für saisonale Gebühren', auto: 'Standard',
     age: 'Flugzeugalter für die Wartungsschätzung, Jahre',
     submit: 'Flugzeuge vergleichen', working: 'Strecke wird berechnet…', loading: 'Flughafen- und Flugzeugdaten werden geladen…',
+    export: 'Letztes Ergebnis herunterladen (XLSX)', exportError: 'Die XLSX-Datei konnte nicht heruntergeladen werden. Versuchen Sie es erneut.',
+    exportCompression: 'Für diesen Export muss der Browser Komprimierung unterstützen.',
+    sheets: ['Vergleich', 'Szenario', 'Kostenaufstellung'],
+    unit: 'Einheit', value: 'Wert', note: 'Hinweis', code: 'Code', basis: 'Herkunft',
+    asOf: 'Berechnungsdatum', greatCircle: 'Großkreisdistanz', constraints: 'Einschränkungen',
+    loadUnit: '%', sourceNote: 'Hinweis zum Verbrauchsmodell', limitsNote: 'Modellhinweis zur Durchführbarkeit',
+    scenarioLink: 'Vergleich mit diesem Szenario öffnen', costItem: 'Kostenposition',
+    costItems: {
+      fuel: 'Treibstoff', enroute: 'Streckenflugsicherung', terminal: 'An- und Abfluggebühren', airport_charges: 'Flughafengebühren',
+      ownership: 'Flugzeugbesitz', maintenance: 'Wartung', crew: 'Besatzung',
+      ground_handling: 'Bodenabfertigung', distribution: 'Vertrieb und Verkauf',
+    },
     openRoute: 'Streckenberechnung öffnen',
     loadError: 'Flughafen- und Flugzeugdaten konnten nicht geladen werden.', retry: 'Erneut versuchen',
     requestError: 'Der Vergleich konnte nicht berechnet werden. Versuchen Sie es erneut.',
@@ -185,6 +216,103 @@ function fill(template, values) {
   return template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 }
 
+function statusLabel(row, t) {
+  return t.statuses[row.status] || t.statuses.failed;
+}
+
+function routeLimits(row, t) {
+  return [...new Set((row.limits || []).map(key => (key ? t.limit[key] || key : '')).filter(Boolean))];
+}
+
+function loadFactor(row, data) {
+  return row.lf ?? (row.seats > 0 ? data.pax / row.seats : null);
+}
+
+function fuelModel(row, t) {
+  return row.tier === 1 && row.tier_note?.startsWith('Aircraft Designer')
+    ? 'Aircraft Designer' : t.tiers[row.tier];
+}
+
+function flightMetrics(t) {
+  return [
+    ['block_h', t.block, t.hour], ['fuel_kg', t.fuel, t.kg], ['cost_total', t.flightCost, '€'],
+    ['cost_per_pax', t.paxCost, '€'], ['cask', t.cask, t.caskUnit], ['rpk', t.rpk, t.rpkUnit], ['ask', t.ask, t.askUnit],
+  ];
+}
+
+function routeLink(data, row, lang, scenario, probe) {
+  if (!Number.isFinite(row.seats) || data.pax > row.seats) return null;
+  const query = new URLSearchParams({
+    o: data.route.origin_icao, d: data.route.destination_icao, ac: row.icao, arena_pax: data.pax,
+  });
+  if (data.month != null) query.set('month', data.month);
+  if (data.age != null) query.set('age', data.age);
+  if (probe) query.set('probe', 'dev');
+  return `/${lang}/calc?${query}#${new URLSearchParams({arena: scenario.toString()})}`;
+}
+
+function aircraftSheets(data, lang, t, scenario, probe) {
+  const numeric = value => Number.isFinite(value) ? value : null;
+  const scaled = (value, factor) => Number.isFinite(value) ? value * factor : null;
+  const rowFor = (label, unit, valueFor) => [label, unit, ...data.rows.map(valueFor)];
+  const compare = {
+    name: t.sheets[0],
+    headers: [t.metric, t.unit, ...data.rows.map(row => row.name && row.name !== row.icao ?
+      `${row.name} (${row.icao})` : row.icao)],
+    rows: [
+      rowFor(t.annual, t.annualUnit, row => numeric(row.annual_rpk_per_million_eur)),
+      rowFor(t.status, null, row => statusLabel(row, t)),
+      rowFor(t.constraints, null, row => routeLimits(row, t).join(' · ') || null),
+      rowFor(t.limitsNote, null, row => row.why || null),
+      rowFor(t.seats, null, row => numeric(row.seats)),
+      rowFor(t.load, t.loadUnit, row => scaled(loadFactor(row, data), 100)),
+      rowFor(t.maxPax, null, row => numeric(row.max_pax)),
+      rowFor(t.priceResult, t.millionEur, row => Number.isFinite(row.price_eur) ? row.price_eur / 1e6 : null),
+      ...flightMetrics(t).map(([key, label, unit]) => rowFor(label, unit, row => numeric(row[key]))),
+      rowFor(t.seatsSource, null, row => t.seatSources[row.seats_source] || row.seats_source || null),
+      rowFor(t.fuelModel, null, row => fuelModel(row, t) || null),
+      rowFor(t.sourceNote, null, row => row.tier_note || null),
+      rowFor(t.defaults, t.loadUnit, row => scaled(row.default_share, 100)),
+    ],
+  };
+  const scenarioUrl = new URL(location.href);
+  scenarioUrl.searchParams.set('tab', 'aircraft');
+  scenarioUrl.searchParams.delete('org');
+  scenarioUrl.hash = new URLSearchParams({aircraft: scenario.toString()});
+  const inputs = {
+    name: t.sheets[1],
+    headers: [t.metric, t.value, t.unit, t.note],
+    url_columns: [3],
+    rows: [
+      [t.asOf, data.as_of, null, null],
+      [t.origin, data.route.origin_icao, null, data.route.origin],
+      [t.destination, data.route.destination_icao, null, data.route.destination],
+      [t.greatCircle, data.route.distance_km, 'km', null],
+      [t.pax, data.pax, null, null],
+      [t.hours, data.annual_hours, null, null],
+      [t.month, data.month ?? t.auto, null, null],
+      [t.age, data.age ?? t.auto, null, null],
+      ...data.rows.map(row => [`${t.priceResult} (${row.icao})`, numeric(row.price_eur), '€',
+        Number.isFinite(row.price_eur) ? null : t.noPrice]),
+      [t.scenarioLink, null, null, scenarioUrl.href],
+      ...data.rows.flatMap(row => {
+        const href = routeLink(data, row, lang, scenario, probe);
+        return href ? [[`${t.openRoute} (${row.icao})`, null, null, new URL(href, location.origin).href]] : [];
+      }),
+      [t.annual, t.formula, null, null],
+      ['RPK / ASK / CASK', t.distance, null, null],
+      [t.provenance, t.method, null, null],
+    ],
+  };
+  const costs = {
+    name: t.sheets[2],
+    headers: [t.type, t.code, t.costItem, t.flightCost + ' (€)', t.basis],
+    rows: data.rows.flatMap(row => (row.cost_items || []).map(item =>
+      [row.icao, item.item, t.costItems[item.item] || item.label, numeric(item.eur), item.prov])),
+  };
+  return costs.rows.length ? [compare, inputs, costs] : [compare, inputs];
+}
+
 function formatResult(data, lang, t, scenario, probe) {
   const number = new Intl.NumberFormat(lang, {maximumFractionDigits: 1});
   const percent = new Intl.NumberFormat(lang, {style: 'percent', maximumFractionDigits: 1});
@@ -221,16 +349,11 @@ function formatResult(data, lang, t, scenario, probe) {
     type.scope = 'col';
     type.append(node('span', 'arena-aircraft-type-name', row.name || row.icao));
     if (row.name && row.name !== row.icao) type.append(node('small', 'arena-aircraft-code', row.icao));
-    if (Number.isFinite(row.seats) && data.pax <= row.seats) {
-      const query = new URLSearchParams({
-        o: data.route.origin_icao, d: data.route.destination_icao, ac: row.icao, arena_pax: data.pax,
-      });
-      if (data.month != null) query.set('month', data.month);
-      if (data.age != null) query.set('age', data.age);
-      if (probe) query.set('probe', 'dev');
+    const href = routeLink(data, row, lang, scenario, probe);
+    if (href) {
       const link = node('a', 'arena-aircraft-route-link', t.openRoute);
       link.setAttribute('aria-label', `${t.openRoute} · ${row.icao}`);
-      link.href = `/${lang}/calc?${query}#${new URLSearchParams({arena: scenario.toString()})}`;
+      link.href = href;
       type.append(link);
     }
     header.append(type);
@@ -275,30 +398,26 @@ function formatResult(data, lang, t, scenario, probe) {
   }, t.annualUnit, 'arena-aircraft-primary'));
 
   metrics.append(metricRow('status', t.status, row => {
-    const status = node('span', row.status === 'ok' ? '' : 'arena-aircraft-warning', t.statuses[row.status] || t.statuses.failed);
-    const limits = [...new Set((row.limits || []).map(key => t.limit[key]).filter(Boolean))];
+    const status = node('span', row.status === 'ok' ? '' : 'arena-aircraft-warning', statusLabel(row, t));
+    const limits = routeLimits(row, t);
     if (limits.length) status.append(node('small', 'arena-aircraft-quiet', limits.join(' · ')));
     return status;
   }, null, 'arena-aircraft-feasibility'));
 
   metrics.append(
     metricRow('seats', t.seats, row => decimal(row.seats)),
-    metricRow('lf', t.load, row => ratio(row.lf ?? (row.seats > 0 ? data.pax / row.seats : null))),
+    metricRow('lf', t.load, row => ratio(loadFactor(row, data))),
     metricRow('max_pax', t.maxPax, row => decimal(row.max_pax)),
     metricRow('price_eur', t.priceResult, row => Number.isFinite(row.price_eur) ? decimal(row.price_eur / 1e6) : '—', t.millionEur),
   );
-  for (const [key, label, units] of [
-    ['block_h', t.block, t.hour], ['fuel_kg', t.fuel, t.kg], ['cost_total', t.flightCost, '€'],
-    ['cost_per_pax', t.paxCost, '€'], ['cask', t.cask, t.caskUnit], ['rpk', t.rpk, t.rpkUnit], ['ask', t.ask, t.askUnit],
-  ]) {
+  for (const [key, label, units] of flightMetrics(t)) {
     metrics.append(metricRow(key, label, row => decimal(row[key]), units));
   }
   const provenance = node('tbody', 'arena-aircraft-provenance');
   provenance.setAttribute('aria-label', t.provenance);
   provenance.append(
     metricRow('seats_source', t.seatsSource, row => t.seatSources[row.seats_source] || '—'),
-    metricRow('fuel_model', t.fuelModel, row => row.tier === 1 && row.tier_note?.startsWith('Aircraft Designer')
-      ? 'Aircraft Designer' : t.tiers[row.tier] || '—'),
+    metricRow('fuel_model', t.fuelModel, row => fuelModel(row, t) || '—'),
     metricRow('default_share', t.defaults, row => ratio(row.default_share)),
   );
   table.append(columns, head, metrics, provenance);
@@ -372,6 +491,25 @@ export function mountAircraftArena(container, {lang, probe}) {
   live.setAttribute('role', 'status');
   const error = node('p', 'arena-aircraft-warning');
   error.setAttribute('role', 'alert');
+  const exportActions = node('div', 'arena-aircraft-actions arena-aircraft-export');
+  exportActions.hidden = true;
+  const exportStatus = node('span', 'arena-aircraft-warning');
+  exportStatus.setAttribute('role', 'status');
+  const download = controlButton(t.export, async () => {
+    download.disabled = true;
+    exportStatus.textContent = '';
+    const snapshot = lastCalculation;
+    try {
+      const {downloadArenaXlsx} = await import('./arena-export.js' + probe);
+      await downloadArenaXlsx('aircraft', aircraftSheets(snapshot.data, lang, t, snapshot.scenario, probe), probe);
+    } catch (failure) {
+      console.error(failure);
+      exportStatus.textContent = failure.code === 'compression_unavailable' ? t.exportCompression : t.exportError;
+    } finally {
+      download.disabled = false;
+    }
+  });
+  exportActions.append(download, exportStatus);
   const results = node('section', 'arena-panel arena-aircraft-results');
   results.setAttribute('aria-labelledby', 'arena-aircraft-results-title');
   results.tabIndex = -1;
@@ -381,6 +519,7 @@ export function mountAircraftArena(container, {lang, probe}) {
   let airports = new Map();
   let ready = false;
   let busy = false;
+  let lastCalculation;
   const rows = [];
   const add = controlButton(t.add, () => addRow(true));
   const retry = controlButton(t.retry, load);
@@ -390,7 +529,7 @@ export function mountAircraftArena(container, {lang, probe}) {
   compare.append(types, actions);
   options.append(advanced, priceHint);
   fields.append(route, airportList, airportHint, compare, options);
-  form.append(h2, fields, live, error, retry);
+  form.append(h2, fields, live, error, retry, exportActions);
   fields.disabled = true;
   container.classList.add('arena-aircraft');
   container.replaceChildren(form, results);
@@ -543,6 +682,9 @@ export function mountAircraftArena(container, {lang, probe}) {
     try {
       const data = await request('/api/arena-aircraft', params);
       results.replaceChildren(formatResult(data, lang, t, scenario, probe));
+      lastCalculation = {data, scenario};
+      exportActions.hidden = false;
+      exportStatus.textContent = '';
       results.hidden = false;
       live.textContent = '';
       if (focus) {
