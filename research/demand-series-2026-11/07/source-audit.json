@@ -1,0 +1,107 @@
+{
+  "inputs": {
+    "anac-202401.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202401.csv",
+      "sha256": "7d214a250b521c2fb41f8d05360922946c027281895b591e7d9d3f82da552cf7"
+    },
+    "anac-202402.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202402.csv",
+      "sha256": "ef8c1301dcf48380a10ea239345df5c1c8ac2f3977803e4e69b5ff8b53c40acb"
+    },
+    "anac-202403.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202403.csv",
+      "sha256": "b3f789f448c02891db5feaa5607c10cff7a2863346aaead9bdb974b47dc89e44"
+    },
+    "anac-202404.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202404.csv",
+      "sha256": "d30bcb56ab1e3d789290440051d8575e911bbcf1ccec2480e94743ee363421ae"
+    },
+    "anac-202405.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202405.csv",
+      "sha256": "35c17be4aa3299ff1f4bdb800866ffedb600a5b21f9f261d48ec5d720ace8cad"
+    },
+    "anac-202406.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202406.csv",
+      "sha256": "2a967f9237e3bfdd415e0ce4905f088d65a9498faf529879d1cc510482557c4f"
+    },
+    "anac-202407.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202407.csv",
+      "sha256": "beeeaa3d44e285ddabb1ef34fef8fa9ef78e5a92299406931a1a1cc57b90e41b"
+    },
+    "anac-202408.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202408.csv",
+      "sha256": "00687ef78e68bc51f20c9d2edc8d5d79bdaee50592fe8771a3f10734c05838b2"
+    },
+    "anac-202409.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202409.csv",
+      "sha256": "6a76b9b9e7187f96dc1eceb40d37e87868fca9f6bfb70f99a2a85b422ced6025"
+    },
+    "anac-202410.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202410.csv",
+      "sha256": "93b871a86aa14323c1af9dec8f1373752c4f88cfaa70c4401d74dfa8a3e1a52b"
+    },
+    "anac-202411.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202411.csv",
+      "sha256": "14db532d43113bed1afd32dfce531ae54a09ab7c5192b8d95885e8986bc8f62f"
+    },
+    "anac-202412.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202412.csv",
+      "sha256": "a0b43b20229a3b592ac753c4705e24fb06e9ddc98dcf08fa53cf3281d76bc382"
+    },
+    "br-visit.zip": {
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Dados/PNADC_2024_visita2_20260406.zip",
+      "sha256": "87b314f46183fb623dd78c44fb2f635cffe3a35caa682ccf07c41cff2491bde6"
+    },
+    "br-visit.txt": {
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/input_PNADC_2024_visita2_20260406.txt",
+      "sha256": "43bb6b2c748cba291e41ead900eb14217638eb2fbd0d203bd7361dbd87057a70"
+    },
+    "br-visit.xls": {
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/dicionario_PNADC_microdados_2024_visita2_20260406.xls",
+      "sha256": "48ed8e39e991f64473b6ea983fa59aa858b6a853ddc5673fad0eb0af5dbdd9a5"
+    },
+    "br-airports.csv": {
+      "url": "https://sistemas.anac.gov.br/dadosabertos/Aerodromos/Aer%C3%B3dromos%20P%C3%BAblicos/Lista%20de%20aer%C3%B3dromos%20p%C3%BAblicos/AerodromosPublicos.csv",
+      "sha256": "8763ccae0eef6f590264b946687e5eab6bc5f60b104bbc12cf0c531082578b89"
+    },
+    "br-siros.csv": {
+      "url": "https://siros.anac.gov.br/siros/registros/aerodromo/aerodromos.csv",
+      "sha256": "0f29a73bf481d6e00fc3164474bc8b1f3fd779d5651c89dd62073b7a6652c0c6"
+    },
+    "historical/br-2019.zip": {
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Trimestre/Trimestre_3/Dados/PNADC_2019_trimestre3_20260904.zip",
+      "sha256": "dca38f5515163aa38f716b3f6279965de2268bd3f5b156abbf8ea8c7ca417060"
+    },
+    "historical/br-2019.txt": {
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Trimestre/Trimestre_3/Documentacao/input_PNADC_trimestre3_20260904.txt",
+      "sha256": "378c7c43b22ca3df788e882d4f12aa0f2ace26bedfdcbc605117a92a03def194"
+    },
+    "historical/ipca.json": {
+      "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/1/v/2266/p/201901-202412",
+      "sha256": "fc164498f273348d03f0a1c05dee05e973a7ae8211ae043b66f08fbd7d960a71"
+    }
+  },
+  "anac_2024": {
+    "national_round_trip": 1259.758557586915,
+    "seats": 30660967,
+    "matched_seats": 30657925,
+    "unknown_origin_seats": {
+      "SBFC": 37,
+      "SBNT": 1282
+    }
+  },
+  "ibge_annual_2024_validation": {
+    "households": 140900,
+    "weighted_hh": 77781772.83267939,
+    "weighted_travelling_hh": 15028695.874611031,
+    "weighted_detailed_trips": 20575567.89713503,
+    "weighted_detailed_air": 3025131.7527676173
+  },
+  "interview_quarter": 3,
+  "recall_period_months": 3,
+  "annualisation_multiplier": 4,
+  "chart_records_age_16_plus_with_income": {
+    "2019": 427829,
+    "2024": 75662
+  }
+}
