@@ -13,6 +13,8 @@ import sqlite3
 import sys
 from urllib.parse import urlsplit
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -50,6 +52,32 @@ def source(url, title, locator=""):
     if not is_public_link(url):
         raise ValueError(f"Expected a public source URL: {url!r}")
     return {"url": url, "title": title, "locator": locator or ""}
+
+
+def exchange_rates():
+    rates = read(HISTORY / "fx-period-averages.json")
+    # These accepted benchmarks carry an evidenced mean over their exact annual window.
+    benchmark_currencies = {"6E-2026": "INR", "AC-2025": "CAD", "AD-2025": "BRL", "DY-2025": "NOK",
+                            "F9-2025": "USD", "NZ-2026": "NZD", "QF-2026": "AUD", "U2-2025": "GBP"}
+    for report, currency in benchmark_currencies.items():
+        path = ROOT / "data/benchmarks" / f"{report}.yaml"
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        fx = document["values"]["fx_per_eur"]
+        start, end = document["period_start"], document["period_end"]
+        if (fx.get("period_start", start), fx.get("period_end", end)) != (start, end):
+            raise ValueError(f"FX dates differ from the financial year in {report}")
+        url = fx["source_url"]
+        title = "ECB reference exchange rates" if urlsplit(url).hostname == "data-api.ecb.europa.eu" else "Bank of Finland annual exchange rates"
+        rates.append({"currency": currency, "start": start, "end": end, "perEur": fx["value"],
+                      "source": source(url, title, fx["page"])})
+    seen = set()
+    for rate in rates:
+        key = (rate["currency"], rate["start"], rate["end"])
+        days = (date.fromisoformat(rate["end"]) - date.fromisoformat(rate["start"])).days + 1
+        if key in seen or not isfinite(rate["perEur"]) or rate["perEur"] <= 0 or not 350 <= days <= 380:
+            raise ValueError(f"Invalid or duplicate annual exchange rate: {key}")
+        seen.add(key)
+    return sorted(rates, key=lambda row: (row["currency"], row["start"]))
 
 
 def organization(slug, name, category, **metadata):
@@ -305,7 +333,7 @@ def main():
         return json.dumps(item, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
     rows = ",\n".join(f"  {encode(org)}" for org in organizations)
-    content = f'{{"schema":1,"asOf":{encode(as_of)},"organizations":[\n{rows}\n]}}\n'
+    content = f'{{"schema":1,"asOf":{encode(as_of)},"exchangeRates":{encode(exchange_rates())},"organizations":[\n{rows}\n]}}\n'
     args.output.write_text(content, encoding="utf-8")
     print(f'{len(organizations)} organizations, {sum(len(org["observations"]) for org in organizations)} observations')
 
