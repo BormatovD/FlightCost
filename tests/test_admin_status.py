@@ -24,7 +24,9 @@ class AdminSnapshot(unittest.TestCase):
             (home / "charges_state.json").write_text('{"EDDF":{"status":"draft"}}')
             (out / "charges-EDDF-2027.json").write_text('{"rules":[{"code":"landing"}]}')
             master = home / "master.db"
-            self.assertIsNone(_airports(home, catalog, master)["pending_acceptance"])
+            unavailable = _airports(home, catalog, master)
+            self.assertEqual((unavailable["waiting_review"], unavailable["pending_acceptance"]), (None, None))
+            self.assertEqual(unavailable["drafts"], [])
             store = Store(master)
             self.addCleanup(store.db.close)
             with store.db:
