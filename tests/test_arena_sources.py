@@ -5,9 +5,11 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
+import time
 import unittest
 from unittest.mock import patch
 
@@ -75,6 +77,30 @@ class SourcePreparationTests(unittest.TestCase):
         table = evidence["text"].split("=== PDF стр. 12 ===", 1)[1].split("===", 1)[0]
         self.assertRegex(table, r"2025\s+2024")
         self.assertRegex(table, r"Operating revenues\s+22,372\s+22,255")
+
+    def test_selected_pdf_pages_keep_original_numbers_and_cover(self):
+        body = pdf_fixture()
+        url = "https://publisher.aircanada.com/annual-report.pdf"
+        target = {"slug": "canada", "source_hints": [{"url": url, "kind": "document", "pages": [12]}]}
+        options, = sources._candidates({"organizations": [target], "known": {}})
+        with patch.object(sources, "_fetch", return_value=(url, body)):
+            evidence = sources._document(options)
+        self.assertIn("=== PDF стр. 1 ===", evidence["text"])
+        self.assertIn("=== PDF стр. 12 ===", evidence["text"])
+        self.assertNotIn("=== PDF стр. 2 ===", evidence["text"])
+        self.assertIn("22,372", evidence["text"])
+
+    def test_worker_clamps_blas_and_drops_model_credentials(self):
+        with (patch.dict(os.environ, {"OPENBLAS_NUM_THREADS": "64", "OPENAI_API_KEY": "test-key"}),
+              patch.object(sources.subprocess, "Popen") as start):
+            process = start.return_value.__enter__.return_value
+            process.communicate.return_value = ('{"status":"ready"}', "")
+            process.returncode = 0
+            self.assertEqual(sources._run_document({}, time.monotonic() + 10), {"status": "ready"})
+        env = start.call_args.kwargs["env"]
+        self.assertEqual(env["OPENBLAS_NUM_THREADS"], "1")
+        self.assertEqual(env["OMP_NUM_THREADS"], "1")
+        self.assertNotIn("OPENAI_API_KEY", env)
 
     def test_layout_empty_pdf_preserves_form_object_rows_and_empty_columns(self):
         class FormPage:
