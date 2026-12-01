@@ -6,11 +6,11 @@ PATH = "/arena"
 
 COPY = {
     "ru": ("Арена", "Сравнение ВС на маршруте. Карточки авиакомпаний, производителей, лизингодателей и ТОиР с отчётами и трендами.",
-           "Каталог", "Сравнение за последний год", "Тренд", "Загружаем данные…", "Для каталога требуется JavaScript."),
+           "Каталог", "Сравнение показателей", "Тренд", "Загружаем данные…", "Для каталога требуется JavaScript."),
     "en": ("Arena", "Compare aircraft on a route. Explore reports and trends for airlines, manufacturers, lessors and MRO.",
-           "Catalog", "Latest annual comparison", "Trend", "Loading data…", "The catalog requires JavaScript."),
+           "Catalog", "Metric comparison", "Trend", "Loading data…", "The catalog requires JavaScript."),
     "de": ("Arena", "Flugzeuge auf einer Strecke vergleichen. Berichte und Trends für Fluggesellschaften, Hersteller, Leasing und MRO.",
-           "Katalog", "Aktueller Jahresvergleich", "Trend", "Daten werden geladen…", "Der Katalog benötigt JavaScript."),
+           "Katalog", "Kennzahlenvergleich", "Trend", "Daten werden geladen…", "Der Katalog benötigt JavaScript."),
 }
 
 
@@ -19,6 +19,7 @@ def page(lang: str, *, probe: bool = False) -> str:
     query = "?probe=dev" if probe else ""
     head = seo.head(lang, f"{title} | FlightCost", desc, f"{seo.site()}/{lang}{PATH}", seo.alternates(PATH))
     head += f'<link rel="stylesheet" href="/arena.css{query}">'
+    head += f'<link rel="stylesheet" href="/arena-comparison.css{query}">'
     head += f'<link rel="stylesheet" href="/arena-profile.css{query}">'
     head += f'<link rel="stylesheet" href="/arena-aircraft.css{query}">'
     body = f"""
@@ -35,9 +36,9 @@ def page(lang: str, *, probe: bool = False) -> str:
     </section>
     <div class="arena-workbench">
       <section class="arena-panel" aria-labelledby="arena-compare-title">
-        <div class="arena-panel-head"><h2 id="arena-compare-title">{comparison}</h2><span id="arena-period"></span></div>
+        <div class="arena-panel-head"><h2 id="arena-compare-title">{comparison}</h2></div>
         <div id="arena-controls" class="arena-controls"></div>
-        <div id="arena-comparison" aria-live="polite"></div>
+        <div id="arena-comparison"></div>
       </section>
       <section class="arena-panel" aria-labelledby="arena-trend-title">
         <div class="arena-panel-head"><h2 id="arena-trend-title">{trend}</h2><span id="arena-years"></span></div>

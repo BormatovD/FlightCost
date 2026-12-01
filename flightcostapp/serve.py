@@ -57,6 +57,7 @@ from . import forecast_site
 WEB = Path(__file__).resolve().parent / "web"
 SEO_WEB_ASSETS = {
     "/arena.css": "text/css; charset=utf-8",
+    "/arena-comparison.css": "text/css; charset=utf-8",
     "/arena.js": "text/javascript; charset=utf-8",
     "/arena-chart.js": "text/javascript; charset=utf-8",
     "/arena-model.js": "text/javascript; charset=utf-8",

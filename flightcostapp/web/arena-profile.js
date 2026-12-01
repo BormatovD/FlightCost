@@ -133,13 +133,13 @@ function trendCards(columns, opts, copy) {
     const latest = present.at(-1)?.row;
     if (!latest) {
       card.classList.add('arena-profile-kpi-empty');
-      card.append(node('p', 'arena-profile-kpi-missing', '—'), node('p', 'arena-profile-note', opts.text.missing));
+      card.append(node('p', 'arena-profile-kpi-missing fc-kpi-number', '—'), node('p', 'arena-profile-note', opts.text.missing));
       grid.append(card);
       continue;
     }
 
     card.append(
-      node('p', 'arena-profile-kpi-number', opts.format(latest.value, latest)),
+      node('p', 'arena-profile-kpi-number fc-kpi-number', opts.format(latest.value, latest)),
       node('p', 'arena-profile-note', copy.fiscalYear + ' ' + opts.date(latest.end)),
     );
     if (metric === 'ebitda' && /^(calculated ebitda|analytical calculation)/i.test(latest.definition?.trim() || '')) {

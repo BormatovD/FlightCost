@@ -3,9 +3,16 @@ main:has(> .arena) {
 }
 
 .arena {
+  --arena-text-size: .875rem;
+  --arena-caption-size: .8125rem;
   color-scheme: dark;
   min-width: 0;
   font-family: var(--sans);
+  font-size: var(--arena-text-size);
+}
+
+.arena h3 {
+  font-size: 1rem;
 }
 
 .arena [hidden] {
@@ -48,9 +55,8 @@ main:has(> .arena) {
   margin: 0;
 }
 
-.arena :is(#arena-as-of, #arena-count, #arena-period, #arena-years) {
+.arena :is(#arena-as-of, #arena-count, #arena-years) {
   color: var(--dim);
-  font-size: .875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -184,7 +190,6 @@ main:has(> .arena) {
 .arena .arena-org-meta {
   display: block;
   color: var(--dim);
-  font-size: .8125rem;
   font-weight: 400;
 }
 
@@ -197,7 +202,6 @@ main:has(> .arena) {
   min-height: 44px;
   padding: 0 4px;
   color: var(--dim);
-  font-size: .875rem;
   cursor: pointer;
 }
 
@@ -229,7 +233,6 @@ main:has(> .arena) {
   min-width: 0;
   gap: 3px;
   color: var(--dim);
-  font-size: .875rem;
 }
 
 .arena-field[hidden] {
@@ -238,44 +241,11 @@ main:has(> .arena) {
 
 .arena .arena-field select {
   width: 100%;
-  font-size: .9375rem;
-}
-
-.arena-comparison-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.arena-comparison-item {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  min-width: 0;
-  max-width: none;
-  padding: 8px 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg);
-  overflow-wrap: anywhere;
-}
-
-.arena .arena-comparison-item .arena-org {
-  min-height: 34px;
-}
-
-.arena-value {
-  font: 600 1.25rem/1.2 var(--sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
 }
 
 .arena :is(.arena-delta, .arena-context, .arena-caption, .arena-empty, .arena-trend-caption, .arena-status) {
   color: var(--dim);
-  font-size: .875rem;
+  font-size: var(--arena-text-size);
   line-height: 1.45;
 }
 
@@ -312,16 +282,50 @@ main:has(> .arena) {
   border-top: 1px solid var(--line);
 }
 
+.arena-chart__frame {
+  height: clamp(185px, 39cqw, 300px);
+  padding: 40px 36px 36px 78px;
+}
+
 .arena-chart__plot {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  overflow: visible;
 }
 
 .arena-chart__label {
-  font: 14px var(--sans);
   fill: var(--dim);
   font-variant-numeric: tabular-nums;
+}
+
+.arena-chart__label:not(.fc-value-unit) {
+  font-size: var(--arena-caption-size);
+}
+
+.arena-chart__ticks--medium,
+.arena-chart__ticks--wide {
+  display: none;
+}
+
+@container (min-width: 430px) {
+  .arena-chart__ticks--narrow {
+    display: none;
+  }
+
+  .arena-chart__ticks--medium {
+    display: inline;
+  }
+}
+
+@container (min-width: 580px) {
+  .arena-chart__ticks--medium {
+    display: none;
+  }
+
+  .arena-chart__ticks--wide {
+    display: inline;
+  }
 }
 
 .arena-chart__axis {
@@ -341,7 +345,6 @@ main:has(> .arena) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: .875rem;
   overflow-wrap: anywhere;
 }
 
@@ -420,12 +423,6 @@ main:has(> .arena) {
   margin: 4px 0;
 }
 
-@media (max-width: 900px) {
-  .arena-value {
-    font-size: 1.125rem;
-  }
-}
-
 @media (min-width: 781px) {
   .arena-catalog {
     position: sticky;
@@ -457,27 +454,10 @@ main:has(> .arena) {
   .arena-tabs :is(a, button) {
     padding-inline: 5px;
   }
-
-  .arena-comparison-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (pointer: coarse) {
-  .arena .arena-comparison-item .arena-org,
   .arena-report summary {
     min-height: 44px;
-  }
-}
-
-@container (max-width: 580px) {
-  .arena-chart__label {
-    font-size: 18px;
-  }
-}
-
-@container (max-width: 400px) {
-  .arena-chart__label {
-    font-size: 25px;
   }
 }

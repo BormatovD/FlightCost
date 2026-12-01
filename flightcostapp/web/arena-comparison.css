@@ -1,0 +1,178 @@
+.arena-industry-scroll {
+  max-height: clamp(15rem, 42vh, 23rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  scrollbar-color: var(--dim) var(--panel);
+}
+
+.arena-industry-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.arena-industry-table {
+  --arena-industry-label-width: 12rem;
+  --arena-industry-column-width: 8rem;
+
+  width: 100%;
+  min-width: calc(var(--arena-industry-label-width) + var(--arena-organization-count) * var(--arena-industry-column-width));
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: var(--arena-text-size);
+  line-height: 1.35;
+}
+
+.arena-industry-label-column {
+  width: var(--arena-industry-label-width);
+}
+
+.arena-industry-table :is(th, td) {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  text-align: end;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.arena-industry-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--raise);
+}
+
+.arena-industry-table tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  border-inline-end: 1px solid var(--line);
+  text-align: start;
+}
+
+.arena-industry-table thead tr > :first-child {
+  z-index: 3;
+  color: var(--dim);
+}
+
+.arena-industry-table tbody th {
+  z-index: 1;
+  padding: 0;
+  background-color: var(--panel);
+}
+
+.arena-industry-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.arena-industry-table tbody tr {
+  cursor: pointer;
+}
+
+.arena-industry-table tbody tr:not(.is-selected):hover > * {
+  background-color: var(--raise);
+}
+
+.arena-industry-table tr.is-selected > * {
+  background-image: linear-gradient(var(--select), var(--select));
+}
+
+.arena-industry-table tr.is-selected > th {
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.arena .arena-industry-table .arena-industry-metric {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 400;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.arena .arena-industry-metric[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.arena .arena-industry-table .arena-org {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.arena-industry-metric:focus-visible {
+  outline-offset: -3px;
+}
+
+.arena-industry-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-industry-period {
+  display: block;
+  font-weight: 400;
+}
+
+.arena-industry-delta {
+  display: none;
+}
+
+.arena-industry-table tr.is-selected .arena-industry-delta {
+  display: block;
+}
+
+.arena-industry-sources {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--arena-text-size);
+}
+
+.arena-industry-sources > summary {
+  min-height: 34px;
+  padding: 6px 0;
+  color: var(--doc);
+}
+
+.arena-industry-sources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-industry-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .arena-industry-table {
+    --arena-industry-label-width: 7rem;
+    --arena-industry-column-width: 6.75rem;
+  }
+
+  .arena-industry-table :is(th, td),
+  .arena .arena-industry-table .arena-industry-metric {
+    padding-inline: 6px;
+  }
+
+  .arena-industry-table tbody th {
+    padding: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .arena .arena-industry-table :is(.arena-org, .arena-industry-metric),
+  .arena-industry-sources > summary {
+    min-height: 44px;
+  }
+}

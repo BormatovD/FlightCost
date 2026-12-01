@@ -22,7 +22,7 @@ const copy = {
       prices: 'Укажите цену больше нуля и не более 1 000 000 млн € либо оставьте поле пустым.',
       month: 'Выберите месяц из списка.', age: 'Укажите возраст от 0 до 40 лет.',
     },
-    results: 'Результат сравнения', metric: 'Показатель',
+    results: 'Результат сравнения', metric: 'Показатель', advantage: 'Преимущество по этому показателю',
     resultMeta: '{distance} км по ортодромии · {pax} пасс./рейс · {hours} блок-ч/год',
     annual: 'Годовые RPK на €1 млн капитала', annualUnit: 'пасс.-км/год на €1 млн',
     noPrice: 'Цена не указана', noResult: 'Выработка недоступна',
@@ -68,7 +68,7 @@ const copy = {
       prices: 'Enter a price above zero and up to €1,000,000m, or leave the field blank.',
       month: 'Select a month from the list.', age: 'Enter an aircraft age from 0 to 40 years.',
     },
-    results: 'Comparison results', metric: 'Metric',
+    results: 'Comparison results', metric: 'Metric', advantage: 'Advantage on this metric',
     resultMeta: '{distance} km great-circle distance · {pax} passengers/flight · {hours} block hours/year',
     annual: 'Annual RPK per €1m of capital', annualUnit: 'passenger-km/year per €1m',
     noPrice: 'Price missing', noResult: 'Productivity unavailable',
@@ -114,7 +114,7 @@ const copy = {
       prices: 'Geben Sie einen Preis über null und bis zu 1.000.000 Mio. € ein oder lassen Sie das Feld leer.',
       month: 'Wählen Sie einen Monat aus der Liste.', age: 'Geben Sie ein Flugzeugalter zwischen 0 und 40 Jahren ein.',
     },
-    results: 'Vergleichsergebnis', metric: 'Kennzahl',
+    results: 'Vergleichsergebnis', metric: 'Kennzahl', advantage: 'Vorteil bei dieser Kennzahl',
     resultMeta: '{distance} km Großkreisdistanz · {pax} Passagiere/Flug · {hours} Blockstunden/Jahr',
     annual: 'Jährliche RPK je 1 Mio. € Kapital', annualUnit: 'Passagier-km/Jahr je 1 Mio. €',
     noPrice: 'Kaufpreis fehlt', noResult: 'Produktivität nicht verfügbar',
@@ -143,6 +143,11 @@ const EXAMPLE_SCENARIO = {
   origin: 'FRA', destination: 'BCN', pax: '140', annual_hours: '3000',
   types: 'A320,A21N', prices: 'A320:50000000,A21N:65000000', month: '6', age: '8',
 };
+
+const ADVANTAGE_ORDER = new Map([
+  ['annual_rpk_per_million_eur', -1],
+  ['block_h', 1], ['fuel_kg', 1], ['cost_total', 1], ['cost_per_pax', 1], ['cask', 1],
+]);
 
 function node(tag, className, value) {
   const element = document.createElement(tag);
@@ -232,6 +237,16 @@ function formatResult(data, lang, t, scenario, probe) {
   }
 
   function metricRow(key, label, valueFor, units, modifier) {
+    let winner;
+    const order = ADVANTAGE_ORDER.get(key);
+    if (order) {
+      const candidates = data.rows.filter(aircraft => aircraft.status === 'ok' && Number.isFinite(aircraft[key]));
+      if (candidates.length > 1) {
+        const [best, next] = candidates.sort((a, b) => order * (a[key] - b[key]));
+        if (decimal(best[key]) !== decimal(next[key])) winner = best;
+      }
+    }
+
     const row = node('tr', modifier);
     row.dataset.metric = key;
     const labelCell = node('th', '', label);
@@ -241,6 +256,11 @@ function formatResult(data, lang, t, scenario, probe) {
     for (const aircraft of data.rows) {
       const cell = node('td');
       cell.append(valueFor(aircraft));
+      if (aircraft === winner) {
+        cell.classList.add('arena-aircraft-advantage');
+        cell.title = t.advantage;
+        cell.append(node('span', 'arena-aircraft-advantage-label', ' ' + t.advantage));
+      }
       row.append(cell);
     }
     return row;
@@ -282,6 +302,9 @@ function formatResult(data, lang, t, scenario, probe) {
     metricRow('default_share', t.defaults, row => ratio(row.default_share)),
   );
   table.append(columns, head, metrics, provenance);
+  if (table.querySelector('.arena-aircraft-advantage')) {
+    scroll.before(node('p', 'arena-aircraft-quiet arena-aircraft-advantage-key', t.advantage));
+  }
 
   const method = node('div', 'arena-aircraft-method');
   method.append(node('p', 'arena-aircraft-formula', t.formula),
