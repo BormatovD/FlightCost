@@ -2243,6 +2243,11 @@ const CTX = [
   {k:"terminal",    n:_t("Терминал"),              t:"text",   hint:_t("буква или цифра")},
   {k:"park_h",      n:_t("Стоянка, ч"),            t:"number", hint:_t("часы")},
 ];
+const AVINOR_MOVEMENT_TIME = [
+  {k:"arrival_local_minute", n:_t("Местное время посадки"), t:"time"},
+  {k:"departure_local_minute", n:_t("Местное время взлёта"), t:"time"},
+];
+const AVINOR_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR"]);
 const ctxVal = {};
 let ctxAt = null;
 
@@ -2257,15 +2262,16 @@ function drawCtx(){
   $("#ctxtabs").querySelectorAll("button").forEach(b =>
     b.onclick = () => { ctxAt = b.dataset.ap; drawCtx(); });
   const cur = ctxVal[ctxAt] || {};
-  $("#ctxfields").innerHTML = CTX.map(f => f.t === "select"
+  const fields = AVINOR_MOVEMENT_AIRPORTS.has(ctxAt) ? [...CTX, ...AVINOR_MOVEMENT_TIME] : CTX;
+  $("#ctxfields").innerHTML = fields.map(f => f.t === "select"
     ? `<div class="field"><label>${esc(f.n)}</label>
         <select data-ctx="${f.k}">${f.opts.map(o =>
           `<option value="${o}" ${cur[f.k] === o ? "selected" : ""}>${
             (f.lbl && f.lbl[o]) || o || _t("не задано")}</option>`).join("")}</select></div>`
-    : `<div class="field"><label>${esc(f.n)}</label>
-        <input data-ctx="${f.k}" type="${f.t === "text" ? "text" : "number"}"
+    : `<div class="field"><label for="ctx-${f.k}">${esc(f.n)}</label>
+        <input id="ctx-${f.k}" data-ctx="${f.k}" type="${f.t}"
           placeholder="${esc(f.hint || "")}" maxlength="${f.t === "text" ? 1 : 6}"
-          value="${cur[f.k] ?? ""}"></div>`).join("");
+          value="${esc(cur[f.k] ?? "")}"></div>`).join("");
   $("#ctxfields").querySelectorAll("[data-ctx]").forEach(el =>
     el.addEventListener("input", () => {
       const box = ctxVal[ctxAt] || (ctxVal[ctxAt] = {});
