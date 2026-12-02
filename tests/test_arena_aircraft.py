@@ -1,5 +1,6 @@
 """One-leg aircraft comparisons through the public HTTP handler."""
 
+from contextlib import nullcontext
 import http.client
 from http.server import ThreadingHTTPServer
 import json
@@ -7,9 +8,12 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 from urllib.parse import urlencode
 
+from flightcostapp.arena_aircraft import _reference_flight
 from flightcostapp.econ import great_circle_nm
 from flightcostapp.probe import probe_url
 from flightcostapp.serve import Context, _Handler
@@ -19,6 +23,29 @@ from flightcostapp.store import Fact, Store
 def fact(domain, key, *, value=None, text=None):
     return Fact(domain=domain, key=key, valid_from="2000-01-01", value=value, value_text=text,
                 unit="", source_id="test", extracted_by="test")
+
+
+class ArenaAircraftPayloadLimit(unittest.TestCase):
+    def test_passenger_mode_uses_lower_model_limit_after_successful_recalculation(self):
+        infeasible = {"status": "infeasible", "max_pax": 125}
+        feasible = {"status": "ok", "cost_total": 10_000, "cost_per_pax": 80,
+                    "fuel_kg": 4_000, "block_h": 2.1, "cask": 8}
+        leg = {"o": "FRA", "d": "BCN", "pax": None}
+        kwargs = {"as_of": "2026-01-01"}
+        ctx = SimpleNamespace(lock=nullcontext(), store=None)
+        for mode, alternate, expected_pax in (("passengers", feasible, 125),
+                                               ("passengers", infeasible, 165),
+                                               ("flights", feasible, 165)):
+            with self.subTest(mode=mode, alternate=alternate["status"]):
+                ctx._compare_type = Mock(side_effect=(infeasible, alternate))
+                with patch("flightcostapp.arena_aircraft.load_aircraft", return_value=SimpleNamespace(seats=200)):
+                    actual_leg, result, target = _reference_flight(ctx, "A320", leg, kwargs,
+                                                                  {"load_pct": 82.5, "annual_mode": mode})
+                self.assertEqual(target, 165)
+                self.assertEqual(actual_leg["pax"], expected_pax)
+                self.assertIs(result, feasible if expected_pax == 125 else infeasible)
+                self.assertEqual([call.args[1][0]["pax"] for call in ctx._compare_type.call_args_list],
+                                 [165, 125] if mode == "passengers" else [165])
 
 
 class ArenaAircraftHttp(unittest.TestCase):
@@ -179,6 +206,64 @@ class ArenaAircraftHttp(unittest.TestCase):
             self.assertAlmostEqual(row["annual_rpk"], 1001 * result["route"]["distance_km"])
         self.assertNotEqual(result["rows"][0]["annual_block_h"], result["rows"][1]["annual_block_h"])
 
+    def test_equal_flights_use_each_cabins_target_seat_load(self):
+        status, result = self.get(ip="192.0.2.50", annual_mode="flights", annual_flights=1200,
+                                  annual_hours="", pax="", load_pct="82.5", fare_eur="150")
+        self.assertEqual(status, 200, result)
+        self.assertEqual((result["annual_mode"], result["annual_flights"], result["load_pct"]),
+                         ("flights", 1200, 82.5))
+        self.assertIsNone(result["pax"])
+        self.assertIsNone(result["annual_hours"])
+        for row, pax_per_flight in zip(result["rows"], (155, 140)):
+            with self.subTest(type=row["icao"]):
+                self.assertEqual(row["annual_status"], "ok", row)
+                self.assertEqual(row["annual_flights"], 1200)
+                self.assertEqual(row["pax_per_flight"], pax_per_flight)
+                self.assertEqual(row["target_pax_per_flight"], pax_per_flight)
+                self.assertEqual(row["annual_pax"], pax_per_flight * 1200)
+                self.assertAlmostEqual(row["annual_lf"], pax_per_flight / row["seats"])
+                self.assertLessEqual(row["annual_lf"], 0.825)
+                self.assertAlmostEqual(row["annual_block_h"], row["block_h"] * 1200)
+                self.assertEqual(row["annual_revenue_eur"], row["annual_pax"] * 150)
+                self.assertAlmostEqual(row["annual_cost_eur"], sum(item["eur"] for item in row["annual_cost_items"]))
+                self.assertAlmostEqual(row["annual_margin"], row["annual_profit_eur"] / row["annual_revenue_eur"])
+
+    def test_equal_passenger_target_uses_minimum_flights_for_each_type(self):
+        volume = 200001
+        status, result = self.get(ip="192.0.2.51", annual_mode="passengers", annual_pax=volume,
+                                  annual_hours="", pax="", load_pct="82.5", fare_eur="150")
+        self.assertEqual(status, 200, result)
+        self.assertEqual(result["annual_pax"], volume)
+        self.assertIsNone(result["annual_flights"])
+        first, second = result["rows"]
+        self.assertEqual([first["annual_flights"], second["annual_flights"]], [1291, 1429])
+        self.assertNotEqual(first["annual_block_h"], second["annual_block_h"])
+        for index, (row, remainder) in enumerate(zip(result["rows"], (51, 81))):
+            with self.subTest(type=row["icao"]):
+                self.assertEqual(row["annual_status"], "ok", row)
+                full_flights = row["annual_flights"] - 1
+                self.assertEqual(row["annual_last_flight_pax"], remainder)
+                self.assertEqual(full_flights * row["pax_per_flight"] + remainder, volume)
+                self.assertEqual(row["annual_pax"], volume)
+                self.assertEqual(row["annual_revenue_eur"], volume * 150)
+                self.assertAlmostEqual(row["annual_lf"], volume / (row["annual_flights"] * row["seats"]))
+                status, partial = self.get(ip="192.0.2.51", pax=remainder)
+                self.assertEqual(status, 200, partial)
+                self.assertAlmostEqual(row["annual_fuel_kg"],
+                                       full_flights * row["fuel_kg"] + partial["rows"][index]["fuel_kg"])
+
+    def test_equal_flights_reports_required_hours_when_one_aircraft_cannot_fly_them(self):
+        status, result = self.get(ip="192.0.2.52", annual_mode="flights", annual_flights="10000",
+                                  pax="", load_pct="82.5", fare_eur="150")
+        self.assertEqual(status, 200, result)
+        for row in result["rows"]:
+            self.assertEqual(row["status"], "ok", row)
+            self.assertEqual(row["annual_status"], "capacity", row)
+            self.assertEqual(row["annual_flights"], 10_000)
+            self.assertGreater(row["annual_block_h"], 8784)
+            for key in ("annual_pax", "annual_lf", "annual_cost_eur", "annual_revenue_eur", "annual_margin"):
+                self.assertIsNone(row[key])
+
     def test_small_annual_target_can_fly_a_partial_leg_despite_nominal_seat_limit(self):
         status, result = self.get(ip="192.0.2.8", types="A320,E190", prices="A320:50000000", annual_mode="passengers",
                                   annual_pax=80)
@@ -231,6 +316,11 @@ class ArenaAircraftHttp(unittest.TestCase):
                  ("prices", {"prices": "A320:inf"}), ("prices", {"prices": "A320:0"}),
                  ("prices", {"prices": "A320:10,a320:100"}), ("prices", {"prices": "E190:1"}),
                  ("annual_mode", {"annual_mode": "days"}),
+                 ("annual_flights", {"annual_mode": "flights", "load_pct": "82.5", "annual_flights": "12.5"}),
+                 ("annual_flights", {"annual_mode": "flights", "load_pct": "82.5", "annual_flights": "1000000001"}),
+                 ("load_pct", {"annual_mode": "flights", "annual_flights": "1200"}),
+                 ("load_pct", {"annual_mode": "flights", "annual_flights": "1200", "load_pct": "101"}),
+                 ("load_pct", {"annual_mode": "passengers", "annual_pax": "200", "load_pct": "NaN"}),
                  ("annual_pax", {"annual_mode": "passengers", "annual_pax": "200.5"}),
                  ("annual_pax", {"annual_mode": "passengers", "annual_pax": "1000000001"}),
                  ("fare_eur", {"annual_mode": "hours", "fare_eur": "-1"}),

@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 import math
 import re
 
-from .econ import _airport, great_circle_nm
+from .econ import _airport, great_circle_nm, load_aircraft
 
 
 MAX_ANNUAL_HOURS = 8784
 MAX_ANNUAL_PAX = 1_000_000_000
+MAX_ANNUAL_FLIGHTS = 1_000_000_000
 FLIGHT_METRICS = ("cost_total", "cost_per_pax", "fuel_kg", "block_h", "cask")
 ANNUAL_METRICS = (
-    "annual_flights", "annual_block_h", "annual_idle_hours", "annual_pax", "annual_last_flight_pax",
+    "annual_flights", "annual_block_h", "annual_idle_hours", "annual_pax", "annual_lf", "annual_last_flight_pax",
     "annual_rpk", "annual_ask", "annual_fuel_kg", "annual_revenue_eur", "annual_cost_eur",
     "annual_profit_eur", "annual_margin", "annual_ownership_cost_eur", "annual_cost_items",
     "annual_distribution_rate",
@@ -76,10 +78,18 @@ def _route_airport(ctx, raw: str, field: str, as_of: str) -> tuple[str, dict]:
 
 def _annual_inputs(q: dict[str, str]) -> dict:
     mode = q.get("annual_mode", "").strip()
-    if mode and mode not in {"hours", "passengers"}:
-        raise BadRequest("annual_mode", "выберите одинаковый годовой налёт или пассажиропоток")
-    hours, pax, fare = None, None, None
-    if mode == "passengers":
+    if mode and mode not in {"hours", "flights", "passengers"}:
+        raise BadRequest("annual_mode", "выберите одинаковое число рейсов или пассажиропоток")
+    hours, pax, fare, flights, load = None, None, None, None, None
+    raw_load = q.get("load_pct", "").strip()
+    if mode == "flights" or (mode == "passengers" and raw_load):
+        load = _number(raw_load, "load_pct", "загрузка кресел должна быть от 1 до 100 %", 1, 100)
+    if mode == "flights":
+        message = f"годовое число рейсов должно быть целым числом от 1 до {MAX_ANNUAL_FLIGHTS}"
+        flights = _integer(q.get("annual_flights", "").strip(), "annual_flights", message)
+        if not 1 <= flights <= MAX_ANNUAL_FLIGHTS:
+            raise BadRequest("annual_flights", message)
+    elif mode == "passengers":
         message = f"годовой пассажиропоток должен быть целым числом от 1 до {MAX_ANNUAL_PAX}"
         pax = _integer(q.get("annual_pax", "").strip(), "annual_pax", message)
         if not 1 <= pax <= MAX_ANNUAL_PAX:
@@ -92,7 +102,8 @@ def _annual_inputs(q: dict[str, str]) -> dict:
     if mode and q.get("fare_eur", "").strip():
         fare = _number(q["fare_eur"], "fare_eur", "тариф должен быть от 0 до 1 000 000 EUR на пассажира",
                        0, 1_000_000)
-    return {"annual_mode": mode or "legacy", "annual_hours": hours, "annual_pax": pax, "fare_eur": fare,
+    return {"annual_mode": mode or "legacy", "annual_hours": hours, "annual_pax": pax,
+            "annual_flights": flights, "load_pct": load, "fare_eur": fare,
             "annual_model": "single_aircraft_route" if mode else None,
             "annual_distribution_basis": ("fare" if fare is not None else "break_even") if mode else None,
             "annual_hours_limit": MAX_ANNUAL_HOURS}
@@ -142,9 +153,14 @@ def _project_year(ctx, code: str, leg: dict, kwargs: dict, reference: dict, annu
                   price: float | None, distance_km: float) -> dict:
     result = dict.fromkeys(ANNUAL_METRICS)
     pax_per_flight = leg["pax"]
+    if pax_per_flight <= 0:
+        status = "infeasible" if reference["status"] == "infeasible" else "failed"
+        return {**result, "annual_status": status, "annual_why": reference.get("why") or ""}
     remainder = 0
     if annual["annual_mode"] == "passengers":
         full_flights, remainder = divmod(annual["annual_pax"], pax_per_flight)
+    elif annual["annual_mode"] == "flights":
+        full_flights = annual["annual_flights"]
     elif _flight_ok(reference):
         full_flights = math.floor(math.nextafter(annual["annual_hours"] / reference["block_h"], math.inf))
     else:
@@ -173,8 +189,10 @@ def _project_year(ctx, code: str, leg: dict, kwargs: dict, reference: dict, annu
     fare = annual["fare_eur"]
     revenue = fare * pax if fare is not None else None
     budget = annual["annual_hours"]
+    seats = variants[0][0]["seats"]
     result.update(annual_status="ok", annual_why="", annual_pax=pax, annual_rpk=rpk,
-                  annual_ask=variants[0][0]["seats"] * distance_km * flights,
+                  annual_ask=seats * distance_km * flights,
+                  annual_lf=pax / (seats * flights) if flights else None,
                   annual_fuel_kg=math.fsum(variant["fuel_kg"] * count for variant, count in variants),
                   annual_idle_hours=max(0, budget - flown_hours) if budget is not None else None,
                   annual_revenue_eur=revenue,
@@ -183,15 +201,44 @@ def _project_year(ctx, code: str, leg: dict, kwargs: dict, reference: dict, annu
     return result
 
 
+def _reference_flight(ctx, code: str, leg: dict, kwargs: dict, annual: dict) -> tuple[dict, dict, int | None]:
+    """Use the route model's cabin to turn a seat-load ceiling into whole passengers."""
+    load = annual["load_pct"]
+    if load is None:
+        return leg, ctx._compare_type(code, [leg], kwargs), leg["pax"]
+    try:
+        with ctx.lock:
+            ac = load_aircraft(ctx.store, code, kwargs["as_of"])
+    except KeyError as exc:
+        return {**leg, "pax": 0}, {"icao": code, "status": "failed", "why": str(exc).strip("'")}, None
+    except Exception as exc:  # noqa: BLE001
+        return {**leg, "pax": 0}, {"icao": code, "status": "failed", "why": f"{type(exc).__name__}: {exc}"}, None
+    target = int(Decimal(str(load)) * ac.seats / 100)
+    leg = {**leg, "pax": target}
+    if not target:
+        return leg, {"icao": code, "name": ac.name, "seats": ac.seats, "seats_source": ac.seats_source,
+                     "status": "infeasible", "why": "при заданной загрузке на рейс приходится менее одного пассажира"}, target
+    reference = ctx._compare_type(code, [leg], kwargs)
+    max_pax = reference.get("max_pax")
+    if (annual["annual_mode"] == "passengers" and reference["status"] == "infeasible"
+            and isinstance(max_pax, int) and 0 < max_pax < target):
+        limited_leg = {**leg, "pax": max_pax}
+        limited = ctx._compare_type(code, [limited_leg], kwargs)
+        if _flight_ok(limited):
+            return limited_leg, limited, target
+    return leg, reference, target
+
+
 def _scenario_row(ctx, code: str, leg: dict, kwargs: dict, aircraft: dict,
                   price: float | None, annual: dict, distance_km: float) -> dict:
-    result = ctx._compare_type(code, [leg], kwargs)
+    leg, result, target_pax = _reference_flight(ctx, code, leg, kwargs, annual)
     fields = ("icao", "seats", "seats_source", "status", "why", "limits", "max_pax", "lf",
               "tier", "tier_note", "default_share")
     row = {field: result.get(field) for field in fields}
     row.update(name=result.get("name") or aircraft.get("name") or code,
                price_eur=price, price_source="manual" if price is not None else None,
-               annual_rpk_per_million_eur=None)
+               annual_rpk_per_million_eur=None, pax_per_flight=leg["pax"] if target_pax is not None else None,
+               target_pax_per_flight=target_pax)
     row.update(dict.fromkeys((*FLIGHT_METRICS, "ask", "rpk")))
     if _flight_ok(result):
         row.update({field: result[field] for field in FLIGHT_METRICS})
@@ -207,15 +254,17 @@ def _scenario_row(ctx, code: str, leg: dict, kwargs: dict, aircraft: dict,
 
 
 def compare_aircraft(ctx, q: dict[str, str]) -> dict:
-    """Use equal passenger counts, the route model and a separate capital denominator."""
+    """Compare single-aircraft schedules and route economics under common assumptions."""
     types = [code.strip().upper() for code in q.get("types", "").split(",")]
     if not 2 <= len(types) <= 4 or not all(types) or len(set(types)) != len(types):
         raise BadRequest("types", "выберите от двух до четырёх разных типов ВС")
-    pax_message = "число пассажиров должно быть целым и положительным"
-    pax = _integer(q.get("pax", "").strip(), "pax", pax_message)
-    if pax <= 0:
-        raise BadRequest("pax", pax_message)
     annual = _annual_inputs(q)
+    pax = None
+    if annual["load_pct"] is None:
+        pax_message = "число пассажиров должно быть целым и положительным"
+        pax = _integer(q.get("pax", "").strip(), "pax", pax_message)
+        if pax <= 0:
+            raise BadRequest("pax", pax_message)
     prices = _prices(q.get("prices", ""), types)
     month = None
     if q.get("month"):
