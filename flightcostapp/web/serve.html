@@ -2828,7 +2828,8 @@ function ticketFeeBlock(fees){
     const basis = line.estimated ? _t("оценка по загрузке") : _t("по числу облагаемых пассажиров");
     const taxLabel = line.tax_basis === "before_iva" ? _t("без IVA")
       : line.tax_basis === "published_xr_includes_iva" ? _t("включая IVA")
-      : line.tax_basis === "includes_igv" ? _t("включая IGV") : "";
+      : line.tax_basis === "includes_igv" ? _t("включая IGV")
+      : line.tax_basis === "before_gst" ? _t("без GST") : "";
     const tax = taxLabel ? ` · ${taxLabel}` : "";
     return `<tr><td>${title}<br><span class="s">${esc(fees.airport)} · ${basis} ·
       ${f0(line.quantity)}&nbsp;×&nbsp;${format(line.rate)}&nbsp;${esc(line.currency)}${tax}</span></td>

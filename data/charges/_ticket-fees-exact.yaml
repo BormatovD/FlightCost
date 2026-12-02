@@ -430,3 +430,551 @@ FAUP:
   event: local_departure
   collection: ticket
   source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+VIDP:
+- id: vidp_udf_domestic_departure
+  code: udf
+  name: Delhi Airport User Development Fee
+  rate: '129'
+  currency: INR
+  valid_from: '2025-04-16'
+  valid_to: '2029-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_gst
+  conditions:
+    direct: true
+    domestic_segment: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  source: https://aera.gov.in/uploads/airports/17431676123962.pdf#page=421
+  legacy_airport_charge: passenger
+- id: vidp_udf_domestic_arrival
+  code: udf
+  name: Delhi Airport User Development Fee
+  rate: '56'
+  currency: INR
+  valid_from: '2025-04-16'
+  valid_to: '2029-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_gst
+  conditions:
+    direct: true
+    domestic_segment: true
+    final_country: IN
+  event: arrival
+  collection: ticket
+  source: https://aera.gov.in/uploads/airports/17431676123962.pdf#page=421
+
+# Stable AAI airports, FY 2026–27. Ticket issuance cut-off: https://www.aai.aero/sites/default/files/corrigendum_to_AIC09_2023.pdf
+VAAU:
+- id: vaau_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABO:
+- id: vabo_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABP:
+- id: vabp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABV:
+- id: vabv_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VADU:
+- id: vadu_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAHS:
+- id: vahs_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAJB:
+- id: vajb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAKP:
+- id: vakp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VASU:
+- id: vasu_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAUD:
+- id: vaud_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEAT:
+- id: veat_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEGY:
+- id: vegy_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEHO:
+- id: veho_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEIM:
+- id: veim_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEJH:
+- id: vejh_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEKO:
+- id: veko_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEMN:
+- id: vemn_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEMR:
+- id: vemr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VERC:
+- id: verc_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VERW:
+- id: verw_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VIGG:
+- id: vigg_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOAT:
+- id: voat_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOBM:
+- id: vobm_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOBZ:
+- id: vobz_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOCP:
+- id: vocp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOGB:
+- id: vogb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOHB:
+- id: vohb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOMD:
+- id: vomd_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOMY:
+- id: vomy_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VORY:
+- id: vory_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOSM:
+- id: vosm_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOTK:
+- id: votk_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
