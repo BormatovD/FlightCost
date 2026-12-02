@@ -1,0 +1,127 @@
+{
+ "icao": "LEAB",
+ "publisher": "Aena SME S.A.",
+ "map_node": "src_airport_tariff",
+ "source": "Aena Guía de Tarifas 2026, мартовская и августовская редакции",
+ "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf",
+ "checked_at": "2026-12-02",
+ "valid_from": "2026-03-01",
+ "partial": true,
+ "icao_note": "Albacete. Частичный операторский тариф обычного коммерческого EEA/INTL по §§2.1.1 и 2.2.1. Суммы до индивидуальных выплат, компенсаций и косвенных налогов.",
+ "rules": [
+  {
+   "code": "landing",
+   "events": "landing",
+   "base": "per_mass",
+   "mass_basis": "mtow",
+   "rate_unit": "tonne",
+   "rate": 3.3056099776,
+   "minimum": 6.397668,
+   "currency": "EUR",
+   "valid_to": "2027-01-01",
+   "when": {
+    "flight": [
+     "EEA",
+     "INTL"
+    ],
+    "carrier_type": "passenger",
+    "off_hours_use": false,
+    "revenue_landing": true
+   },
+   "source_note": "Albacete, §§2 и 2.1.1, с. 13. Посадочная ставка 3,301648 EUR/т MTOW, минимум 6,39 EUR за посадку до 0,12% общих PPP. Плательщик — получатель услуги. Для явно оплачиваемого обычного коммерческого пассажирского EEA/INTL в опубликованные часы, без оплаты отдельного STA, шума, обучения и режима вне рабочего времени. Фактическое начало 2026 подтверждает Aena 9M 2026, PDF с. 12: https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576875361402&ssbinary=true",
+   "valid_from": "2026-03-01",
+   "source": "Aena Guía de Tarifas 2026, август, §2.1.1, с. 13",
+   "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf",
+   "date_evidence": {
+    "date": "2026-03-01",
+    "url": "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872523590&ssbinary=true",
+    "where": "Aena 9M 2025, PDF p. 10 (impresa 9); entrada efectiva Aena 9M 2026, PDF p. 12 (impresa 11)",
+    "quote": "aplicable a partir del 1 de marzo de 2026",
+    "sha256": "5aa2268ac87517b7523e0f75fa4ba01fbcc48de5539aea59f6f50b0467186a75"
+   }
+  },
+  {
+   "code": "prm",
+   "base": "per_quantity",
+   "quantity_key": "pfc_pax",
+   "quantity_unit": 1,
+   "rate": 0.871044,
+   "currency": "EUR",
+   "events": "takeoff",
+   "valid_to": "2027-01-01",
+   "when": {
+    "flight": [
+     "EEA",
+     "INTL"
+    ],
+    "carrier_type": "passenger",
+    "pax_type": [
+     "local",
+     "transfer"
+    ],
+    "mtow_t": [
+     5,
+     650
+    ]
+   },
+   "source_note": "Albacete, §§2 и 2.2.1, с. 13, 17–18. 0,87 EUR за вылетающего облагаемого пассажира до 0,12% PPP. Коммерческие EEA/INTL, MTOW более 5 т, платит перевозчик. Используется явно заданное число облагаемых пассажиров. Номинальная ставка до условных компенсаций; скидка пассажирской статьи и безопасности PRM не уменьшает.",
+   "valid_from": "2026-03-01",
+   "source": "Aena Guía de Tarifas 2026, август, §2.2.1, с. 18",
+   "source_url": "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf",
+   "date_evidence": {
+    "date": "2026-03-01",
+    "url": "https://www.aena.es/sites/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1576872523590&ssbinary=true",
+    "where": "Aena 9M 2025, PDF p. 10 (impresa 9); entrada efectiva Aena 9M 2026, PDF p. 12 (impresa 11)",
+    "quote": "aplicable a partir del 1 de marzo de 2026",
+    "sha256": "5aa2268ac87517b7523e0f75fa4ba01fbcc48de5539aea59f6f50b0467186a75"
+   }
+  }
+ ],
+ "unpriced": [
+  {
+   "code": "landing",
+   "estimate": true,
+   "valid_to": "2027-01-01",
+   "reason": "§§2.1.1–2.1.6. Сохранена полная старая оценка компонента там, где режим §2.1.1 не подтверждён. При точной посадке оценка этой же статьи отключается."
+  },
+  {
+   "code": "parking",
+   "estimate": true,
+   "valid_to": "2027-01-01",
+   "reason": "§2.3, с. 19–20. Площадка, период, ночная остановка счёта и пределы требуют точного описания."
+  },
+  {
+   "code": "passenger",
+   "estimate": true,
+   "valid_to": "2027-01-01",
+   "reason": "§2.2, с. 18–19. Отдельные коммерческие, географические, сезонные и трансферные режимы в этой вставке не рассчитаны."
+  },
+  {
+   "code": "security",
+   "estimate": true,
+   "valid_to": "2027-01-01",
+   "reason": "§2.2, с. 18–19. Отдельные пассажирские категории и сезонность не посчитаны как точные."
+  },
+  {
+   "code": "prm",
+   "estimate": true,
+   "valid_to": "2027-01-01",
+   "reason": "§2.2, с. 18–19. Сохранена оценка отдельной статьи до подтверждения применимого числа пассажиров и режима."
+  },
+  {
+   "code": "aerodrome_ats",
+   "valid_to": "2027-01-01",
+   "reason": "§2.1.1, с. 13. Во второй колонке иной сбор, минимум и снижение AFIS. Отдельная статья описана, в денежную часть пока не входит."
+  },
+  {
+   "code": "noise",
+   "valid_to": "2027-01-01",
+   "reason": "§2.1.4, с. 14–15. Нужен акустический класс и режим движения."
+  }
+ ],
+ "doubts": [
+  "Отдельная AESA (§7.1) относится к пассажиру и исключена как в ранее принятом пакете.",
+  "Область 2026 заканчивается перед 01.01.2027 по принятой границе проекта. 2027 требует утверждённого прейскуранта.",
+  "Внутренние и специальные режимы, а также условные скидки §6 остаются на отдельной проверке."
+ ]
+}

@@ -214,7 +214,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
             "pct_of": r.pct_of, "round_mtow": r.round_mtow,
             "variant": variant}
     # Оценка количества не меняет идентификатор ставки.
-    for f in ("mass_basis", "rate_unit", "round_mass", "quantity_key",
+    for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
               "quantity_unit", "round_quantity"):
         if getattr(r, f) is not None:
             keys[f] = getattr(r, f)

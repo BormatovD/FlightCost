@@ -58,6 +58,7 @@ CODE_RU = {
     "landing_pax":    "посадка, пассажирская часть",
     "landing_invest": "посадка, инвестиционная составляющая",
     "landing_night":  "посадка, ночная надбавка",
+    "night_movement": "ночная надбавка за движение",
     "pbb":            "телетрап",
     "bhs":            "багажная система",
     "passenger":      "пассажирский сбор",
@@ -158,6 +159,11 @@ def _per_mass(c, r):
         units = math.floor(units + 0.5 + 1e-10)
     elif r.round_mass == "floor_unit":
         units = math.floor(units + 1e-10)
+    if r.mass_bands is not None:
+        # Каждая доля действует только между этим и следующим порогом.
+        upper = [edge for edge, _ in r.mass_bands[1:]] + [units]
+        units = sum(max(0.0, min(units, end) - start) * share
+                    for (start, share), end in zip(r.mass_bands, upper, strict=True))
     return units * c["n"]
 
 
@@ -293,6 +299,11 @@ CONDITION_KEYS = {
                      # по полосам кресел, а не по массе
 }
 
+LOCAL_MOVEMENT_TIMES = {
+    "arrival_local_minute": "местное время посадки",
+    "departure_local_minute": "местное время взлёта",
+}
+
 # Входы использования услуг. Словарь общий для валидатора, CLI и
 # построителя контекста: добавление услуги не создаёт третью схему.
 SERVICE_INPUT_DOMAINS = {
@@ -322,6 +333,7 @@ SERVICE_INPUT_DOMAINS = {
     "joint_use": {True, False},
     "customs_facility_use": {True, False},
     "fuel_flowage_separate": {True, False},
+    **dict.fromkeys(LOCAL_MOVEMENT_TIMES, (0, 1439)),
     **{k: (0.0, 1e9) for k in QUANTITY_KEYS},
 }
 CONDITION_KEYS |= set(SERVICE_INPUT_DOMAINS)
@@ -392,7 +404,7 @@ def check_context(ctx: dict) -> None:
     keys = set(ctx)
     # Вызов оценщика только с поштучными или массовыми правилами
     # мог обходиться без числа пассажиров. Маршрут передаёт его всегда.
-    missing = CONDITION_KEYS - keys - {"pax"}
+    missing = CONDITION_KEYS - keys - {"pax"} - LOCAL_MOVEMENT_TIMES.keys()
     extra = keys - CONDITION_KEYS - CONTEXT_VALUES - {"n"}
     if missing or extra:
         raise KeyError(
@@ -420,6 +432,18 @@ def parse_context_value(key: str, raw):
                        f"допустимы: {sorted(CONDITION_KEYS)}")
     if key == "pax":
         raise ValueError("pax для тарифных условий вычисляется по загрузке рейса")
+    if key in LOCAL_MOVEMENT_TIMES:
+        text = str(raw).strip()
+        clock = re.fullmatch(r"([01][0-9]|2[0-3]):([0-5][0-9])", text)
+        if clock:
+            return 60 * int(clock[1]) + int(clock[2])
+        try:
+            minute = float(text)
+        except ValueError:
+            minute = -1
+        if 0 <= minute <= 1439 and minute.is_integer():
+            return int(minute)
+        raise ValueError(f"{LOCAL_MOVEMENT_TIMES[key]}: ожидается ЧЧ:ММ или целая минута от 0 до 1439")
     dom = DOMAINS.get(key)
     if dom == "icao":                                # открытая область
         v = str(raw).strip().upper()
@@ -520,6 +544,8 @@ class Rule:
     mass_basis: str | None = None
     rate_unit: str | None = None
     round_mass: str | None = None
+    mass_bands: list[list[float]] | None = None  # [порог в единицах ставки, доля]
+    round_amount: str | None = None            # денежная сумма за одно событие
     quantity_key: str | None = None
     quantity_unit: float | None = None
     round_quantity: str | None = None
@@ -574,7 +600,7 @@ class Rule:
         d.pop("rate")                 # ставка живёт в числовом поле факта
         d.pop("node")                 # узел — свойство факта, не правила
         # Старые правила сохраняют прежнее представление.
-        for f in ("mass_basis", "rate_unit", "round_mass", "quantity_key",
+        for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
                   "quantity_unit", "round_quantity", "quantity_fallback"):
             if d.get(f) is None:
                 d.pop(f, None)
@@ -726,7 +752,7 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
     for r in out:
         sig = (r.code, r.base, r.rate, r.events, r.currency,
                repr(sorted((r.when or {}).items())), r.minimum, r.threshold,
-               r.mass_basis, r.rate_unit, r.round_mass,
+               r.mass_basis, r.rate_unit, r.round_mass, repr(r.mass_bands), r.round_amount,
                r.quantity_key, r.quantity_unit, r.round_quantity)
         if sig in seen:
             twins.append(f"{r.code} ({BASE_RU.get(r.base, r.base)}, "
@@ -815,7 +841,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     евро публикуются в национальной валюте. Без него правило в чужой
     валюте пропускается, а не пересчитывается по выдуманному курсу.
     """
-    ctx = {**EVENT_COUNTS, **{"cargo_kg": 0.0, "park_h": 0.0}, **ctx}
+    ctx = {**EVENT_COUNTS, "cargo_kg": 0.0, "park_h": 0.0,
+           **dict.fromkeys(LOCAL_MOVEMENT_TIMES), **ctx}
     check_context(ctx)
     out: dict[str, float] = {}
     mins: dict[str, float] = {}
@@ -835,7 +862,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
 
     # Нет события — нет и требования указать количество для этого
     # события (например, PFC при одном прибытии без вылета).
-    candidates = [r for r in rules if r.base != "per_quantity"
+    candidates = [r for r in rules
+                  if (r.base != "per_quantity" and not r.when.keys() & LOCAL_MOVEMENT_TIMES.keys())
                   or ctx[EVENT_COUNT_KEY[r.events]] != 0]
     active = [r for r in candidates if r.matches(ctx)]
 
@@ -876,9 +904,16 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
             continue
         if r.round_mtow:
             c["mtow_t"] = ROUND[r.round_mtow](c["mtow_t"])
-        amount = to_eur(r.rate, r.currency)
+        if r.round_amount == "nearest_unit":
+            # Округление расчёта за движение в валюте публикации, до FX.
+            native = r.rate * BASES[r.base]({**c, "n": 1}, r)
+            amount = to_eur(math.floor(native + 0.5 + 1e-10), r.currency)
+            quantity = n
+        else:
+            amount = to_eur(r.rate, r.currency)
+            quantity = BASES[r.base](c, r) if amount is not None else 0
         if amount is not None:
-            out[r.code] = out.get(r.code, 0.0) + amount * BASES[r.base](c, r)
+            out[r.code] = out.get(r.code, 0.0) + amount * quantity
             calculated.add(r.code)
             if estimated_quantity:
                 pax_from_load.add(r.code)
@@ -931,7 +966,11 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     if skipped:
         out["_нет курса"] = 0.0
     for k, codes in sorted(unknown.items()):
-        out[f"_нет значения {k}: пропущены {', '.join(sorted(codes))}"] = 0.0
+        if k not in LOCAL_MOVEMENT_TIMES:
+            out[f"_нет значения {k}: пропущены {', '.join(sorted(codes))}"] = 0.0
+    missing_times = [label for key, label in LOCAL_MOVEMENT_TIMES.items() if key in unknown]
+    if missing_times:
+        out[f"_для ночной надбавки нужно {' и '.join(missing_times)}"] = 0.0
     for k, codes in sorted(missing_basis.items()):
         out[f"_нет паспортной {k} для сборов: пропущены {', '.join(sorted(codes))}"] = 0.0
     for entry in unresolved:
@@ -946,6 +985,10 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     # статьи неизвестна, иначе она не была бы пропущена. Считается доля
     # статей, и это единственное, что здесь можно утверждать честно.
     if report is not None:
+        report.pop("takeoff_base", None)
+        if "landing" in calculated and any(
+                r.code == "landing" and r.events == "takeoff" and r.mass_bands is not None for r in active):
+            report["takeoff_base"] = True
         priced = {c for c, v in out.items()
                   if not c.startswith("_") and abs(v) > 1e-9}
         touched = {c for codes in (*unknown.values(), *missing_basis.values()) for c in codes}
@@ -1188,6 +1231,18 @@ def season_check(rules: list[Rule]) -> list[str]:
     return out
 
 
+def _valid_mass_bands(bands) -> bool:
+    if not isinstance(bands, (list, tuple)) or not bands:
+        return False
+    if not all(isinstance(band, (list, tuple)) and len(band) == 2 and
+               all(isinstance(v, (int, float)) and not isinstance(v, bool) and
+                   math.isfinite(v) and v >= 0 for v in band)
+               for band in bands):
+        return False
+    starts = [start for start, _ in bands]
+    return all(left < right for left, right in zip(starts, starts[1:]))
+
+
 def self_check(rules: list[Rule]) -> list[str]:
     """Правила, не сработавшие ни в одном эталонном контексте.
 
@@ -1230,8 +1285,14 @@ def self_check(rules: list[Rule]) -> list[str]:
                 dead.append(f"{r.code}: round_mtow несовместимо с per_mass; используйте round_mass")
             if r.pct_of is not None:
                 dead.append(f"{r.code}: per_mass не используется с pct_of")
-        elif any(getattr(r, f) is not None for f in ("mass_basis", "rate_unit", "round_mass")):
-            dead.append(f"{r.code}: поля mass_basis/rate_unit/round_mass допустимы только с per_mass")
+            if r.mass_bands is not None and (r.threshold != 0 or not _valid_mass_bands(r.mass_bands)):
+                dead.append(f"{r.code}: mass_bands требует возрастающие неотрицательные пороги, "
+                            f"неотрицательные доли и threshold=0")
+        elif any(getattr(r, f) is not None for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands")):
+            dead.append(f"{r.code}: поля массовой шкалы допустимы только с per_mass")
+        if r.round_amount is not None and (
+                r.round_amount != "nearest_unit" or r.base != "per_mass" or r.minimum is not None or r.rate < 0):
+            dead.append(f"{r.code}: round_amount=nearest_unit требует неотрицательную ставку per_mass без минимума")
         for k, want in r.when.items():
             dom = DOMAINS.get(k)
             if dom is None:
