@@ -287,6 +287,71 @@ class SeoHttp(unittest.TestCase):
         self.assertEqual({row["category"] for row in payload["organizations"]},
                          {"airlines", "manufacturers", "lessors", "mro"})
 
+    def test_arena_section_guides_are_discoverable_without_javascript(self):
+        examples = {
+            "airlines": ("ryanair", "revenue", "Ryanair"),
+            "manufacturers": ("airbus", "deliveries", "Airbus"),
+            "lessors": ("aercap", "owned_aircraft", "AerCap"),
+            "mro": ("lufthansa-technik", "revenue", "Lufthansa Technik"),
+        }
+        sections = (*examples, "aircraft")
+        organizations = json.loads(self.get("/arena-data.json")[1])["organizations"]
+        urls = set()
+        titles = set()
+        for lang in seo.LANGS:
+            home = self.get(f"/{lang}/arena", probe=False)[1]
+            for section in sections:
+                with self.subTest(lang=lang, section=section):
+                    tail = f"/arena/{section}"
+                    path = f"/{lang}{tail}"
+                    canonical = seo.site() + path
+                    urls.add(canonical)
+                    self.assertIn(f'href="{path}"', home)
+                    status, body, _ = self.get(f"{path}?utm_source=test")
+                    self.assertEqual(status, 200)
+                    head = self.head_of(body)
+                    self.assertIn(f'<html lang="{lang}">', head)
+                    self.assertIn(f'<link rel="canonical" href="{canonical}">', head)
+                    self.assertCountEqual(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head), seo.alternates(tail))
+                    self.assertNotIn("noindex", head)
+                    self.assertNotIn('src="/arena.js', body)
+                    self.assertIn(f'href="/{lang}/arena?tab={section}&amp;probe=dev"', body)
+                    title = re.search(r"<title>([^<]+)</title>", head).group(1)
+                    headings = re.findall(r"<h1>([^<]+)</h1>", body)
+                    self.assertEqual(len(headings), 1)
+                    self.assertIn(headings[0], title)
+                    self.assertNotIn(title, titles)
+                    titles.add(title)
+                    if section == "aircraft":
+                        for aircraft in ("A320", "A21N", "T204"):
+                            self.assertIn(f'href="/{lang}/type/{aircraft}?probe=dev"', body)
+                    else:
+                        key, metric, name = examples[section]
+                        org = next(org for org in organizations if org["id"] == key)
+                        row = max((row for row in org["observations"]
+                                   if row["metric"] == metric and row["period"] == "year" and not row.get("family")),
+                                  key=lambda row: row["end"])
+                        self.assertIn(name, body)
+                        self.assertIn(f'<time datetime="{row["end"]}">', body)
+                        self.assertIn(f'href="{seo.esc(row["source"]["url"])}"', body)
+                        self.assertIn(seo.num(row["value"], lang, 0), body)
+                        if row["currency"]:
+                            self.assertIn(f'&nbsp;{row["currency"]}', body)
+
+        entries = self.sitemap_entries()
+        matching = [entry for entry in entries if "/arena/" in entry.findtext("sm:loc", namespaces=SITEMAP_NS)]
+        self.assertCountEqual([entry.findtext("sm:loc", namespaces=SITEMAP_NS) for entry in matching], urls)
+        for entry in matching:
+            section = entry.findtext("sm:loc", namespaces=SITEMAP_NS).rsplit("/", 1)[-1]
+            links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
+            self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links],
+                                  seo.alternates(f"/arena/{section}"))
+        self.assertCountEqual([url for url in seo.urls([]) if "/arena/" in url], urls)
+        self.assertEqual(self.get("/arena/aircraft", "de")[::2], (302, "/de/arena/aircraft?probe=dev"))
+        self.assertEqual(self.get("/en/arena/mro/")[::2], (301, "/en/arena/mro?probe=dev"))
+        for path in ("/ru/arena/unknown", "/en/arena/mro/overview", "/de/arena/aircraft//"):
+            self.assertEqual(self.get(path)[0], 404, path)
+
     def test_network_example_is_indexable_and_linked_in_each_language(self):
         urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
         alternates = [*urls.items(), ("x-default", urls["en"])]

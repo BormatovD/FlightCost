@@ -66,6 +66,18 @@ class SourcePreparationTests(unittest.TestCase):
         self.assertEqual(manifest[1]["url"], year)
         self.assertEqual(manifest[0]["hosts"], ["aeroflot.ru"])
 
+    def test_named_pdf_and_xlsx_hints_precede_known_documents(self):
+        pdf = "https://documents.airline.org/attachment/19"
+        workbook = "https://documents.airline.org/attachment/27"
+        accepted = "https://www.airline.org/results-2025.pdf"
+        target = {"slug": "carrier", "source_hints": [
+            {"url": pdf, "kind": "pdf"},
+            {"url": workbook, "kind": "xlsx"},
+        ]}
+        known = {"carrier": [{"source_url": accepted}, {"source_url": "https://www.airline.org/results-2024.pdf"}]}
+        candidates = sources._candidates({"organizations": [target], "known": known})
+        self.assertEqual([item["url"] for item in candidates], [pdf, workbook, accepted])
+
     def test_pdf_signature_retains_middle_report_page_and_columns(self):
         body = pdf_fixture()
         url = "https://airport.example.com/attachment/dom255"

@@ -1,5 +1,7 @@
 {
  "de": {
+  "Сравнить ВС в Арене": "Flugzeuge in der Arena vergleichen",
+  "Вернуться в Арену": "Zurück zur Arena",
   "Билетные сборы за прилёт": "Ticketgebühren für die Ankunft",
   "Пассажирский сбор на пересадке": "Fluggastgebühr beim Umsteigen",
   "Пассажир платит напрямую аэропорту": "Fluggäste zahlen direkt an den Flughafen",
@@ -1428,6 +1430,8 @@
   "maint_eur_per_fc": "Wartungskosten je Flugzyklus"
  },
  "en": {
+  "Сравнить ВС в Арене": "Compare aircraft in the Arena",
+  "Вернуться в Арену": "Back to the Arena",
   "Билетные сборы за прилёт": "Ticket fees on arrival",
   "Пассажирский сбор на пересадке": "Passenger fee on connection",
   "Пассажир платит напрямую аэропорту": "Passengers pay the airport directly",

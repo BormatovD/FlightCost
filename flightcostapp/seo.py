@@ -2499,9 +2499,14 @@ def _research_tails() -> list[str]:
     return [f"/research/{it['slug']}" for it in items() if sitemap_ready(it)]
 
 
+def _arena_tails() -> tuple[str, ...]:
+    from .arena_seo import PATHS
+    return PATHS
+
+
 def sitemap(types: list[dict], *, public: bool = False) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor", *_arena_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2520,7 +2525,7 @@ def sitemap(types: list[dict], *, public: bool = False) -> str:
 
 def urls(types: list[dict], *, public: bool = False) -> list[str]:
     """Все адреса сайта для IndexNow."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor", *_arena_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     return [f"{site()}/{lg}{tl}" for tl in tails + _forecast_search_tails(public) for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 

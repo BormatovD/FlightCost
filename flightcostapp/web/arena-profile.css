@@ -15,7 +15,6 @@
 
 .arena-profile-head h2 {
   color: var(--ink2);
-  font-size: clamp(1.25rem, 3vw, 1.625rem);
   line-height: 1.2;
 }
 
@@ -24,7 +23,6 @@
 }
 
 .arena-profile-head .arena-card-close {
-  font-size: 1.2rem;
   line-height: 1;
 }
 
@@ -42,7 +40,6 @@
 .arena-profile-heading {
   margin: 0 0 10px;
   color: var(--ink2);
-  font-size: 1.05rem;
   line-height: 1.35;
 }
 
@@ -67,7 +64,7 @@
 .arena-profile-kpi .arena-profile-kpi-label {
   margin: 0 0 3px;
   color: var(--ink);
-  font-size: .87rem;
+  font-size: var(--arena-text-size);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -75,8 +72,6 @@
 .arena-profile-kpi-number,
 .arena-profile-kpi-missing {
   margin: 0;
-  font: 600 clamp(1.25rem, 2.45vw, 1.7rem)/1.28 var(--sans);
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
@@ -87,7 +82,7 @@
 .arena-profile-note {
   margin: 0;
   color: var(--dim);
-  font-size: .78rem;
+  font-size: var(--arena-text-size);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -132,7 +127,7 @@
   gap: 6px;
   margin: 4px 0 0;
   color: var(--ink);
-  font-size: .76rem;
+  font-size: var(--arena-text-size);
   font-variant-numeric: tabular-nums;
 }
 
@@ -167,7 +162,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: .85rem;
+  font-size: var(--arena-text-size);
   font-variant-numeric: tabular-nums;
 }
 
@@ -186,7 +181,7 @@
 .arena-profile-table thead small {
   display: block;
   color: var(--dim);
-  font-size: .74rem;
+  font-size: var(--arena-text-size);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -218,7 +213,6 @@
 .arena-profile-table-group th {
   background: var(--raise);
   color: var(--dim);
-  font-size: .8rem;
   font-weight: 600;
   text-align: start;
 }
@@ -269,7 +263,6 @@
   gap: 4px;
   padding-block: 2px;
   color: var(--dim);
-  font-size: .79rem;
   overflow-wrap: anywhere;
 }
 

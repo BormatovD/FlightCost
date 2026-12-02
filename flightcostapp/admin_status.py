@@ -124,8 +124,8 @@ def _next_timer(unit):
     return _iso(_systemd_timestamp(value))
 
 
-def _charges_timer(now):
-    timer = _properties("fca-agent-charges.timer", "ActiveState", "NextElapseUSecRealtime")
+def _timer_state(unit, now):
+    timer = _properties(unit, "ActiveState", "NextElapseUSecRealtime")
     if timer.get("ActiveState") in {"inactive", "failed"}:
         return None, "inactive"
     if timer.get("ActiveState") != "active":
@@ -137,6 +137,10 @@ def _charges_timer(now):
     if next_at or value in {"", "n/a"}:
         return None, "unscheduled"
     return None, "unavailable"
+
+
+def _charges_timer(now):
+    return _timer_state("fca-agent-charges.timer", now)
 
 
 _CHARGES_REASONS = {
@@ -210,7 +214,7 @@ def _agent(home, now):
 
 _ARENA_STOP_REASONS = {"budget", "budget_unavailable", "time_limit", "auth", "quota", "missing_cost", "provider"}
 _ARENA_SERVICE_STATES = {"active", "activating", "deactivating", "inactive", "failed"}
-_ARENA_UNIT = "fca-agent@arena.service"
+_ARENA_UNITS = ("fca-agent@arena.service", "fca-agent@arena-scheduled.service")
 
 
 def _arena_batches(queue_file):
@@ -245,17 +249,30 @@ def _arena_state(home, edition, now):
     return state, updated, False
 
 
+def _arena_service():
+    def priority(service):
+        native = service.get("ActiveState")
+        changed = _systemd_timestamp(service.get("StateChangeTimestamp", ""))
+        started = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
+        return (native in _ACTIVE_SERVICE_STATES, changed or started or datetime.min.replace(tzinfo=timezone.utc),
+                native == "failed", native in _ARENA_SERVICE_STATES)
+
+    properties = ("ActiveState", "Result", "StateChangeTimestamp", "ExecMainStartTimestamp")
+    return max((_properties(unit, *properties) for unit in _ARENA_UNITS), key=priority)
+
+
 def _arena_collector(home, now, queue_file=ARENA_QUEUE):
-    service = _properties(_ARENA_UNIT, "ActiveState", "Result", "StateChangeTimestamp", "ExecMainStartTimestamp")
+    service = _arena_service()
     native = service.get("ActiveState")
     service_state = native if native in _ARENA_SERVICE_STATES else "unknown"
     active = service_state in {"active", "activating", "deactivating"}
     start = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
     changed = _systemd_timestamp(service.get("StateChangeTimestamp", ""))
     counts = dict.fromkeys(("total", "pending", "finished", "failed", "running"), 0)
+    next_at, timer_state = _timer_state("fca-agent-arena.timer", now)
     result = {"status": "unavailable", "reason": "queue_unavailable", "service_state": service_state,
               "queue_date": None, "updated_at": None, "batches": counts.copy(),
-              "organizations": counts.copy(), "current": None}
+              "organizations": counts.copy(), "current": None, "next": next_at, "timer_state": timer_state}
     try:
         edition, batches = _arena_batches(queue_file)
     except (OSError, ValueError, KeyError, TypeError):

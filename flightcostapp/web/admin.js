@@ -475,6 +475,8 @@ function renderArenaCollector(collector) {
   if (updated) facts.push(["Последнее изменение", updated]);
   const queueDate = date(collector.queue_date, calendarDateFormat);
   if (queueDate) facts.push(["Дата очереди", queueDate]);
+  const next = date(collector.next);
+  if (next) facts.push(["Следующий запуск", next]);
   const factsList = document.getElementById("arena-collector-facts");
   factsList.hidden = !facts.length;
   renderMetrics("arena-collector-facts", facts, "fact");

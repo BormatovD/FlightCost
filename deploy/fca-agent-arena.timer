@@ -1,0 +1,10 @@
+[Unit]
+Description=FlightCostApp — сбор данных Арены по проверенной очереди
+
+[Timer]
+OnCalendar=Thu *-*-* 03:40:00 UTC
+Persistent=true
+Unit=fca-agent@arena-scheduled.service
+
+[Install]
+WantedBy=timers.target
