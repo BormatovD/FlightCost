@@ -368,6 +368,10 @@
   font-size: var(--arena-text-size);
 }
 
+.arena-aircraft-method > p {
+  max-inline-size: none;
+}
+
 .arena-aircraft-formula {
   color: var(--ink);
   font-size: 1rem;

@@ -379,7 +379,6 @@ function aircraftSheets(data, lang, t, scenario, probe) {
     rows: [
       ...headlineMetrics(t).map(numericRow),
       ...financeMetrics(t).map(numericRow),
-      rowFor(t.year.status, null, row => yearStatus(row, t)),
       ...yearMetrics(t, data.annual_mode).map(numericRow),
       rowFor(t.annual, t.annualUnit, row => numeric(row.annual_rpk_per_million_eur)),
       rowFor(t.pax, null, row => numeric(row.pax_per_flight ?? data.pax)),
@@ -396,6 +395,7 @@ function aircraftSheets(data, lang, t, scenario, probe) {
       rowFor(t.fuelModel, null, row => fuelModel(row, t) || null),
       rowFor(t.sourceNote, null, row => row.tier_note || null),
       rowFor(t.defaults, t.loadUnit, row => scaled(row.default_share, 100)),
+      rowFor(t.year.status, null, row => yearStatus(row, t)),
     ],
   };
   const scenarioUrl = new URL(location.href);
@@ -542,17 +542,9 @@ function formatResult(data, lang, t, scenario, probe) {
   for (const [key, label, units] of financeMetrics(t)) {
     metrics.append(metricRow(key, label, row => decimal(row[key]), units));
   }
-  metrics.append(metricRow('annual_status', t.year.status, row => {
-    const value = node('span', row.annual_status === 'ok' ? '' : 'arena-aircraft-warning', yearStatus(row, t));
-    if (row.annual_status !== 'ok') {
-      const limits = routeLimits(row, t);
-      if (limits.length) value.append(node('small', 'arena-aircraft-quiet', limits.join(' · ')));
-      if (row.annual_why) value.title = row.annual_why;
-    }
-    return value;
-  }, null, 'arena-aircraft-feasibility arena-aircraft-group-start'));
   for (const [key, label, units] of yearMetrics(t, data.annual_mode)) {
-    metrics.append(metricRow(key, label, row => numericValue(row, key), units));
+    metrics.append(metricRow(key, label, row => numericValue(row, key), units,
+      key === 'annual_flights' ? 'arena-aircraft-group-start' : undefined));
   }
   metrics.append(metricRow('annual_rpk_per_million_eur', t.annual, row => Number.isFinite(row.annual_rpk_per_million_eur)
     ? decimal(row.annual_rpk_per_million_eur)
@@ -581,6 +573,15 @@ function formatResult(data, lang, t, scenario, probe) {
       'arena-aircraft-provenance arena-aircraft-group-start'),
     metricRow('fuel_model', t.fuelModel, row => fuelModel(row, t) || '—', null, 'arena-aircraft-provenance'),
     metricRow('default_share', t.defaults, row => ratio(row.default_share), null, 'arena-aircraft-provenance'),
+    metricRow('annual_status', t.year.status, row => {
+      const value = node('span', row.annual_status === 'ok' ? '' : 'arena-aircraft-warning', yearStatus(row, t));
+      if (row.annual_status !== 'ok') {
+        const limits = routeLimits(row, t);
+        if (limits.length) value.append(node('small', 'arena-aircraft-quiet', limits.join(' · ')));
+        if (row.annual_why) value.title = row.annual_why;
+      }
+      return value;
+    }, null, 'arena-aircraft-feasibility arena-aircraft-group-start'),
   );
   table.append(columns, head, metrics);
   if (data.rows.some(approximate)) scroll.before(node('p', 'arena-aircraft-quiet', t.year.estimatedHint));
