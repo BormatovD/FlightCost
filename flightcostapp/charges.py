@@ -131,7 +131,7 @@ EVENT_COUNTS = {"movements": 2, "landings": 1, "turnarounds": 1,
 # аэропорт, вид массы или единицу (решение 0066).
 KG_PER_LB = 0.45359237                # международный фунт, точно
 MASS_BASIS = {"mtow": "mtow_t", "mlw": "mlw_t"}
-MASS_UNITS_T = {"tonne": 1.0, "1000lb": KG_PER_LB, "100kg": 0.1, "500kg": 0.5}
+MASS_UNITS_T = {"tonne": 1.0, "1000lb": KG_PER_LB, "100kg": 0.1, "500kg": 0.5, "2000kg": 2.0}
 MASS_ROUND = {None, "ceil_unit", "nearest_unit", "floor_unit"}
 
 

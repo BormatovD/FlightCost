@@ -2,6 +2,7 @@
 import hashlib
 import json
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from flightcostapp import charges, drafts
@@ -47,6 +48,37 @@ class MassChargeTests(unittest.TestCase):
                 out = charges.evaluate([rule], self.context(mtow=mtow))
                 self.assertAlmostEqual(out.get("landing", 0), units * 1.89)
         self.assertTrue(charges.self_check([self.rule(rate_unit="500kg", threshold=-1)]))
+
+    def test_acsa_landing_and_parking_have_independent_fallbacks(self):
+        source = Path(__file__).resolve().parents[1] / "data/charges/FAPE-2026-04-01-acsa.json"
+        facts = airport_charges.parse(source.read_bytes(), {
+            "source_id": "airport_charges_tier1", "node": "src_airport_tariff",
+        })
+        rules = [charges.Rule(**json.loads(fact.value_text), rate=fact.value)
+                 for fact in facts if fact.currency]
+        unpriced = [json.loads(fact.note) for fact in facts if fact.unit == "unpriced_charge"]
+        common = dict(flight="domestic", revenue_landing=True, parking_chargeable=True, parking_area="remote")
+        for mtow, expected in ((10, 952.45), (10.001, 1091.85), (12, 1091.85), (12.001, 1231.25),
+                               (78, 5692.05), (78.001, 5831.45), (650, 45560.45)):
+            with self.subTest(mtow=mtow):
+                result = charges.evaluate(rules, self.context(mtow=mtow) | common, fx=lambda _: 1)
+                self.assertAlmostEqual(result["landing"], expected, places=2)
+        for hours, expected in ((4, 0), (4.01, 1429.60), (28, 1429.60), (28.01, 2859.20)):
+            with self.subTest(hours=hours):
+                report = {}
+                result = charges.evaluate(rules, self.context() | common | {"park_h": hours},
+                                          fx=lambda _: 1, report=report, unpriced=unpriced)
+                self.assertAlmostEqual(result.get("parking", 0), expected, places=2)
+                self.assertIn("parking", report["calculated_codes"])
+                self.assertNotIn("parking", {row["code"] for row in report["unpriced"]})
+        report = {}
+        result = charges.evaluate(rules, self.context() | common | {"flight": "INTL"},
+                                  fx=lambda _: 1, report=report, unpriced=unpriced)
+        self.assertNotIn("landing", result)
+        self.assertNotIn("parking", result)
+        self.assertEqual({row["code"] for row in report["unpriced"]},
+                         {"landing", "parking", "security", "prm"})
+        self.assertIn("FAPE/_na/passenger", {fact.key for fact in facts})
 
     def test_universal_types_and_units(self):
         for unit, units in (('tonne', 78), ('100kg', 780),
