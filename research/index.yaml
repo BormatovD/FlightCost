@@ -5,6 +5,55 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: demand-series-09-2026-11
+    category: forecast-series
+    date: '2026-12-02'
+    report: demand-series-2026-11/09/report.html
+    lang: ru
+    title:
+      ru: № 9 · Как мы проверили бразильские опросы о поездках
+      en: No. 9 · How we checked Brazil’s travel surveys
+      de: Nr. 9 · Wie wir die brasilianischen Reisebefragungen geprüft haben
+    lede:
+      ru: В Бразилии можно сопоставить три открытых источника. Опрос семей показывает, кто летал и какой у семьи доход.
+        В реестре продаж видно, сколько стоили билеты. Статистика рейсов показывает, сколько пассажиров действительно
+        перевезли. На примере Федерального округа и рейсов Бразилиа → Конгоньяс разбираем, как эти данные помогают проверить
+        прогноз спроса.
+      en: Brazil has three open sources we can use together. A household survey tells us who flew and what their household
+        earned. The fare register records what tickets cost. Flight statistics show how many passengers airlines actually
+        carried. Using the Federal District and the Brasília–Congonhas route, we show how these data help test a demand
+        forecast.
+      de: Für Brasilien lassen sich drei offene Datenquellen zusammenführen. Eine Haushaltsbefragung zeigt, wer geflogen
+        ist und wie hoch das Haushaltseinkommen war. Die Verkaufsstatistik erfasst die Ticketpreise. Die Flugstatistik
+        zeigt, wie viele Reisende tatsächlich befördert wurden. Am Bundesdistrikt und an der Strecke Brasília–Congonhas
+        zeigen wir, wie sich damit eine Nachfrageprognose prüfen lässt.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    calc: planned
+    calc_note:
+      ru: Данные для проверки прогноза по доходам, тарифам и выполненным рейсам в Бразилии.
+      en: Brazilian data for testing forecasts against income, fares and operated flights.
+      de: Brasilianische Daten zur Prüfung von Prognosen mit Einkommen, Tarifen und durchgeführten Flügen.
+    site_chrome: true
+    assets:
+    - anac-fare-calculation-2024.csv
+    - anac-fare-sources.json
+    - anac-fares-by-state-year.csv
+    - brazil-bsb-cgh-2024.csv
+    - brazil-coverage-by-wave.csv
+    - domestic-segments-by-state.csv
+    - pnad-survey-sources.json
+    - pnad-survey-states-2024.csv
+    - pnad-survey-waves.csv
+    - traffic-sources.json
   - slug: demand-series-08-2026-11
     category: forecast-series
     date: '2026-12-02'
@@ -369,33 +418,6 @@ items:
       - macro-backtest.csv
       - route-entry-by-history.csv
       - verification.csv
-  - slug: demand-series-09-2026-11
-    category: forecast-series
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №9 · Проверка бразильских опросов
-      en: No. 9 · Validating Brazilian surveys
-      de: Nr. 9 · Validierung brasilianischer Erhebungen
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-10-2026-11
     category: forecast-series
     date: '2026-11-17'
