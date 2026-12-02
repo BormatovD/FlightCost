@@ -58,7 +58,6 @@ sources:
   - VIDN
   valid_from: '2026-10-01'
   valid_to: '2027-04-01'
-  prefetch: true
   date_only: true
   scope: Cochin, Ahmedabad, Lucknow, Mangaluru, Chandigarh, Chennai, Kolkata, Pune, Goa Dabolim, Calicut, Srinagar,
     Dehradun. В документе названы аэропорты, ICAO сопоставлены по их идентификации.
@@ -69,8 +68,10 @@ sources:
     30.09.2026 продолжаются 01.10.2026–31.03.2027 либо до вступления более раннего нового решения.
   monitoring_url: https://aera.gov.in/tariff-orders
   monitoring: По каждому аэропорту сверять финальное решение AERA и AIC. Контрольная дата 31.03.2027.
-  limitations: Числа берутся из действовавшей тарифной карты и её поправок. Из ордера исключены BLR, HYD, Navi Mumbai,
-    Noida и Tiruchirappalli, для которых вышли свои решения. Сборы стороннего военного поставщика требуют его документов.
+  limitations: Числа берутся из действовавшей тарифной карты и её поправок. Для VISR промежуточный период закончился
+    16.11.2026 с введением Order 22/2026-27. BLR, HYD, Navi Mumbai, Noida и Tiruchirappalli получили свои решения.
+    Сборы стороннего военного поставщика требуют его документов.
+  access: Официальный PDF прочитан в веб-индексе. С рабочего сервера AERA не отвечает штатному загрузчику.
   related_urls:
   - https://aera.gov.in/uploads/airports/17900810069466.pdf#page=3
   - https://aera.gov.in/uploads/airports/17900808611262.pdf#page=3
@@ -85,7 +86,6 @@ sources:
   - VIDP
   valid_from: '2025-04-16'
   valid_to: '2029-04-01'
-  prefetch: true
   scope: Indira Gandhi International Airport, Delhi (DEL), DIAL.
   section: DGCA AIC 07/2025 §2; AERA 20/2024-25 Annexures 1A–1B, pp. 419–423
   articles:
@@ -103,6 +103,7 @@ sources:
   limitations: TDSAT 2026-09-18 удовлетворил апелляцию DIAL и обязал AERA исполнить решение в течение трёх месяцев
     с получения копии. Проверять акт исполнения и stay перед применением сетки. Дата valid_to отражает исходный
     контрольный период, который может быть изменён. Отдельная карта DIAL не получена.
+  access: Официальный PDF открыт через веб-индекс. Полная копия AIC превышает предел штатного загрузчика 30 МБ.
   related_urls:
   - https://nsearchives.nseindia.com/corporate/GMRINFRA_20092026204537_20092026-DIALTDSATORDER.pdf#page=1
   - https://aera.gov.in/uploads/airports/17431676123962.pdf
@@ -221,12 +222,65 @@ sources:
   monitoring_url: https://aim-india.aai.aero.in/airport-charges
   monitoring: Проверять актуальный список DGCA с кластерами и свежие addenda/corrigenda, переход в AERA major по
     отдельному акту, годовую колонку с 1 апреля.
-  limitations: Актуальный подписанный список кластеров и тексты двух поправок отдельно не удалось открыть. До сопоставления
-    не присваивать эту сетку конкретному ICAO по одному лишь трафику. Сборник также содержит отдельный interim order
-    по major airports.
+  limitations: Для AAI использовать опубликованный список FY 2026–27 и сверять ICAO по eAIP. Тексты двух поправок
+    ещё требуют сверки. Сборник также содержит отдельный interim order по major airports.
   related_urls:
   - https://origin0605-civilaviation.nic.in/aai-division
   - https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2026/AIC_01_2026.pdf#page=12
+  - https://www.aai.aero/sites/default/files/List%20of%20AAI%20Non-Major%20apts.pdf
+- id: in-aai-cluster-list-2026-27
+  market: IN
+  country: Индия
+  role: scope
+  publisher: Airports Authority of India
+  url: https://www.aai.aero/sites/default/files/List%20of%20AAI%20Non-Major%20apts.pdf
+  status: verified
+  prefixes: *id001
+  scope: 88 аэропортов AAI по трафику FY 2025–26. В FY 2026–27 в кластере C1 — 18, C2 — 34, C3 — 36.
+  section: List of AAI Airports Cluster wise for FY 2026–27, pp. 1–3
+  date_evidence: В списке указан финансовый год. Примечания указывают прежний и новый кластер для
+    переведённых аэропортов, включая Tirupati, Hindon, Gorakhpur, Ayodhya, Prayagraj и Shillong.
+  monitoring_url: https://www.aai.aero/en/services/airport-charges
+  limitations: Аэропорты перечислены по названию. Перед применением сверять ICAO, статус AERA major, гражданский
+    сегмент и допуск регулярных рейсов. Отдельный документ с датой перехода конкретного аэропорта пока не подтверждён.
+  sha256: f0506b763e06aa5a42a2d8f847b4c5cc456f634018157f9ee63e5587c52d5e4b
+- id: in-aai-non-major-2026-rate-card-scan
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: DGCA / AAI
+  url: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf
+  status: verified
+  prefixes: *id001
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  scope: Публичная карта AIC 06/2023 для соответствующих немажорных аэропортов по трём кластерам в FY 2026–27.
+  section: DGCA AIC 06/2023 and FY 2026–27 rate card, PDF pp. 1–9
+  articles: [посадка, стоянка, UDF, продление часов работы]
+  date_evidence: На с. 2 карты напечатан период с 01.04.2026 по 31.03.2027, включительно.
+  monitoring_url: https://www.aai.aero/en/services/airport-charges
+  limitations: Индекс подписывает ссылку как Change of Cluster from 1st June 2026. По ссылке находится сама шкала
+    ставок, а общий пункт о пересмотре в июне не устанавливает даты перевода отдельных аэропортов.
+  access: Оригинал скачан. Скан без текстового слоя, применимость проверяется по отдельному списку и eAIP.
+  sha256: 612ab51119e646bac5d73aa203f8e6ec54f67c83893cad5d66f7a2ba0380e825
+- id: in-visr-2026-order
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: AERA / DGCA / AAI
+  url: https://www.aai.aero/sites/default/files/Srinagar%20Tariff%20Order%20With%20AIC%2017-2026.pdf
+  status: verified
+  airports: [VISR]
+  valid_from: '2026-11-16'
+  valid_to: '2031-04-01'
+  scope: Четвёртый контрольный период Srinagar International Airport (SXR); утверждённые ставки AAI.
+  section: DGCA AIC 17/2026; AERA Order 22/2026-27, Annexure I
+  date_evidence: Ордер издан 30.10.2026; AIC от 05.11.2026 подтверждает применение с 16.11.2026.
+  monitoring_url: https://www.aai.aero/en/services/airport-charges
+  limitations: Дата начала четвёртого контрольного периода 01.04.2026 отличается от вступления ставок. UDF применять
+    отдельно по условиям на билет; ставки услуг иных поставщиков проверять отдельно.
+  related_urls:
+  - https://aera.gov.in/uploads/topics/17933785377039.pdf
 - id: in-cial-voci
   market: IN
   country: Индия
@@ -789,6 +843,7 @@ sources:
   prefetch: true
   scope: Девять аэропортов Airports Company South Africa, перечисленных по ICAO.
   section: General Notice 3720, Gazette 53922, Schedule §§1–8 и Annexures A–C
+  articles: [посадка, стоянка, пассажирское обслуживание PSC]
   date_evidence: 'publication: 2026-01-02, effective: 2026-04-01'
   monitoring_url: https://www.airports.co.za/business/economic-regulation/airport-tariffs
   limitations: Зоны посадки по происхождению, исключения по правам перевозки, MTOW, стоянка свыше 4 ч по начатым
