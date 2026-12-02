@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from flightcostapp.arena_collection import run_queue
-from flightcostapp.arena_collection_contract import prepare_batches, validate_draft
+from flightcostapp.arena_collection_contract import MAX_COLLECTION_INPUT_BYTES, prepare_batches, validate_draft
 from tools.export_arena_collection_known import build_known
 
 
@@ -136,8 +136,8 @@ class ArenaCollection(unittest.TestCase):
         nearest = [batch for batch in assignments if not batch["id"].startswith("history-")]
         history = assignments[len(nearest):]
         self.assertEqual(assignments[:len(nearest)], nearest)
-        self.assertEqual(len(nearest), 25)
-        self.assertEqual(sum(len(org["gaps"]) for batch in nearest for org in batch["organizations"]), 644)
+        self.assertEqual(len(nearest), 35)
+        self.assertEqual(sum(len(org["gaps"]) for batch in nearest for org in batch["organizations"]), 760)
         self.assertTrue({"gaps-airlines-china-north", "gaps-airlines-china-south-cathay"}.isdisjoint(
             batch["id"] for batch in assignments))
         self.assertTrue(history)
@@ -146,8 +146,8 @@ class ArenaCollection(unittest.TestCase):
             if any(gap["end"].startswith("2021-") for gap in org["gaps"])
         }
         self.assertEqual(categories, {"airlines", "manufacturers", "lessors", "mro"})
-        self.assertLessEqual(QUEUE.stat().st_size, 256 * 1024)
-        self.assertLessEqual(SNAPSHOT.stat().st_size, 256 * 1024)
+        self.assertLessEqual(QUEUE.stat().st_size, MAX_COLLECTION_INPUT_BYTES)
+        self.assertLessEqual(SNAPSHOT.stat().st_size, MAX_COLLECTION_INPUT_BYTES)
 
     def test_legacy_queue_skips_accepted_pilot(self):
         work = self.assignments()

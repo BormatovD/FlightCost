@@ -29,7 +29,10 @@ const headlineMetrics = ['revenue', 'net_profit', 'ebitda'];
 
 const groups = {
   finance: [
-    'revenue', 'external_revenue', 'traffic_revenue', 'lease_revenue', 'revenue_and_other_income', 'net_profit',
+    'revenue', 'external_revenue', 'traffic_revenue', 'lease_revenue', 'aircraft_lease_revenue',
+    'revenue_and_other_income', 'net_profit', 'pretax_profit', 'pretax_profit_excluding_insurance',
+    'mro_service_revenue', 'mro_service_gross_profit', 'line_maintenance_revenue', 'base_maintenance_revenue',
+    'component_manufacture_repair_revenue',
     'adjusted_net_profit',
     'ebitda', 'ebitda_margin', 'adjusted_ebitda', 'adjusted_ebitda_margin', 'operating_profit',
     'operating_income', 'operating_margin', 'adjusted_operating_income', 'adjusted_operating_margin',
@@ -40,10 +43,11 @@ const groups = {
   operations: [
     'passengers', 'load_factor', 'capacity_ask', 'traffic_rpk', 'flights', 'block_hours', 'flight_hours',
     'employees', 'fuel_mass', 'fuel_energy', 'base_maintenance_checks', 'line_maintenance_events',
+    'engine_shop_visits', 'engines_overhauled',
   ],
   fleet: [
     'deliveries', 'confirmed_deliveries', 'cumulative_deliveries', 'aircraft_deliveries', 'backlog', 'reported_orders',
-    'fleet_size', 'active_fleet', 'fleet_average', 'owned_aircraft', 'managed_aircraft', 'average_age_years',
+    'fleet_size', 'active_fleet', 'fleet_average', 'owned_aircraft', 'managed_aircraft', 'average_age_years', 'remaining_lease_years',
     'aircraft_on_order', 'new_aircraft_commitments',
     'a320neo_fleet', 'a321neo_order_size', 'a330neo_fleet',
   ],

@@ -3,8 +3,13 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from flightcostapp.arena_collection_contract import MAX_COLLECTION_INPUT_BYTES  # noqa: E402
+
 COLLECTION = ROOT / "data/industry-arena"
 PUBLIC = ROOT / "flightcostapp/web/arena-data.json"
 
@@ -42,7 +47,7 @@ def main():
     arena = json.loads(PUBLIC.read_text(encoding="utf-8"))
     content = build_known(queue, arena)
     output = COLLECTION / "collection-known.json"
-    if len(content.encode("utf-8")) > 256 * 1024:
+    if len(content.encode("utf-8")) > MAX_COLLECTION_INPUT_BYTES:
         raise SystemExit("The accepted snapshot exceeds the Arena admin panel's read limit")
     if args.check:
         if output.read_text(encoding="utf-8") != content:

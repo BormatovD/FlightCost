@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from .arena_collection_contract import prepare_batches, validate_draft
+from .arena_collection_contract import MAX_COLLECTION_INPUT_BYTES, prepare_batches, validate_draft
 from .arena_sources import prepare_sources as _prepare_sources
 
 
@@ -63,8 +63,8 @@ REVIEW_STOPS = frozenset({"auth", "quota", "budget_unavailable", "missing_cost",
 MAX_DRAFT_BYTES = 2 * 1024 * 1024
 
 
-def _read(path):
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_DRAFT_BYTES:
+def _read(path, limit=MAX_DRAFT_BYTES):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
         raise ValueError(f"Недоступный JSON: {path.name}")
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -91,8 +91,8 @@ def _has_observations(path, assignment, snapshot):
 
 def run_queue(runner, queue_file, known_file, *, only=None, model=None, scheduled=False,
               call_seconds=360, clock=time.monotonic):
-    queue = _read(queue_file)
-    snapshot = _read(known_file)
+    queue = _read(queue_file, MAX_COLLECTION_INPUT_BYTES)
+    snapshot = _read(known_file, MAX_COLLECTION_INPUT_BYTES)
     assignments = prepare_batches(queue, snapshot)
     if scheduled and (only is not None or any(not org.get("gaps") for assignment in assignments
                                               for org in assignment["organizations"])):
