@@ -1,0 +1,307 @@
+{
+  "dataset": "ANAC Tarifas Aéreas Domésticas",
+  "reporting_period": "month of sale",
+  "metadata": "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/tarifas-aereas-domesticas/46-tarifas-aereas-domesticas",
+  "files": {
+    "201901.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201901.csv",
+      "bytes": 13075184,
+      "sha256": "c01db65f2ec1aa0262af5d178a4cadbc25af69b242e9bbec48d29ffca8855224"
+    },
+    "201902.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201902.csv",
+      "bytes": 11813492,
+      "sha256": "e12717063df6f0aa717acfa1fbcc1daab55078da35265cb39347e40f0a441b53"
+    },
+    "201903.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201903.csv",
+      "bytes": 11006701,
+      "sha256": "531c8a1536ee8c9f825142aa2f07be63a8fd1ffbd47706b4a5718a785862f508"
+    },
+    "201904.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201904.csv",
+      "bytes": 10662575,
+      "sha256": "3822f107232c7a81219cf7dc406028e250bdaecb5b2715eff9f6b2031f749ac8"
+    },
+    "201905.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201905.csv",
+      "bytes": 9446482,
+      "sha256": "df4345e933473a6ceab6eaebe4ed2a39164775456a46e9773c669a911cb46c0c"
+    },
+    "201906.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201906.csv",
+      "bytes": 9257524,
+      "sha256": "ea648e2b651cb9dfe8b9032a7dc3a5b66dfc767c99623c386eff660e7bb28d5d"
+    },
+    "201907.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201907.csv",
+      "bytes": 10832535,
+      "sha256": "66439f966d090f2e3f077d6f4f1ac1e9d9932894fc54602b69388b969410b868"
+    },
+    "201908.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201908.csv",
+      "bytes": 11631821,
+      "sha256": "6ab5f995a4f49afa1fe4054b57dae437e1bf72ce4a4b883627499a06e990078c"
+    },
+    "201909.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201909.csv",
+      "bytes": 12511850,
+      "sha256": "e2bd07d3217c30cd3a66306c4d0b668cdcedbd085dfa658e9e1c94b51f533e24"
+    },
+    "201910.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201910.csv",
+      "bytes": 12095021,
+      "sha256": "b0ac686127b8499977844d6ccdefe8fb939e9b1061c707830dd76b7559d1dab2"
+    },
+    "201911.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201911.csv",
+      "bytes": 12581290,
+      "sha256": "69ee93ae09f99a99e7c872ba92126d75cc309d1e3da10126cb22afb5dfe757ed"
+    },
+    "201912.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2019/201912.csv",
+      "bytes": 11178585,
+      "sha256": "af963b491d80eb6dda20cec362c5917854453ed5933ed62c9a292be4dc47181a"
+    },
+    "202001.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202001.csv",
+      "bytes": 10095993,
+      "sha256": "a4da9b3e822c5e3ee1bc43c2a29e83e4203e2eaddf3fed4a549255b2736701ce"
+    },
+    "202002.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202002.csv",
+      "bytes": 10869986,
+      "sha256": "d0895364c90a757f81d06b342e9b41258321e6d330b30bb0d9c397cdc1440491"
+    },
+    "202003.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202003.csv",
+      "bytes": 9679865,
+      "sha256": "9cc3c98551cd97bedf8e7e1a827b47f26fbc8d597e1830ca077f9087104dc8f9"
+    },
+    "202004.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202004.csv",
+      "bytes": 3534364,
+      "sha256": "488aa7a2ad51f79f6707dd61e81fe6fbe536aa851956c6df372c1882cc2cc121"
+    },
+    "202005.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202005.csv",
+      "bytes": 3224432,
+      "sha256": "f695971b7197ed48b315cc64aa5d259a50198088d52eaf500ed0445c3dc33ec5"
+    },
+    "202006.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202006.csv",
+      "bytes": 4739569,
+      "sha256": "a72dd1bc9eb9b27cf2862d10feb41692c860204c34458624b7a55a041c1eb413"
+    },
+    "202007.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202007.csv",
+      "bytes": 6424006,
+      "sha256": "3181f637227cd1d02bf58b8dadbe4badb5211f3d51d8d0e0b3dba8f7c50ed435"
+    },
+    "202008.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202008.csv",
+      "bytes": 9705947,
+      "sha256": "63a3dcbd58601dba80ea4b1cd751f8d311558186a3c3f85b823c683a5a1960d0"
+    },
+    "202009.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202009.csv",
+      "bytes": 9636554,
+      "sha256": "c3468da57b8aab6556cde07ade46ea637f7c54c3b5428a56d6504fb760bfca16"
+    },
+    "202010.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202010.csv",
+      "bytes": 12487737,
+      "sha256": "d2dafc967a29bd876af15de320f2f76937561e398a5e4bcb1907abb5e8a8f013"
+    },
+    "202011.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202011.csv",
+      "bytes": 14516345,
+      "sha256": "09c10ce41611a1789927c1d7e43870c0013a0174cfa092617840fe64c8af5e82"
+    },
+    "202012.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2020/202012.csv",
+      "bytes": 11297512,
+      "sha256": "456048496e33fa99efada0ba8a77e9d3e1ae8523375a06417eff4ad7ba531c66"
+    },
+    "202101.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202101.csv",
+      "bytes": 11281104,
+      "sha256": "c9f9e7fbfdb8e9a6004bc8318d0b5a2eaf0c2603c50342c5874df13d3ae0ea25"
+    },
+    "202102.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202102.csv",
+      "bytes": 9773607,
+      "sha256": "39a75cea2091e15ec1e63fb48b7bc23058651eb3a452216c81490a05c69bcd77"
+    },
+    "202103.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202103.csv",
+      "bytes": 9460638,
+      "sha256": "3014292645acd8cd6b82e2384182656d6c58e42372054185ee11ffbcc119496b"
+    },
+    "202104.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202104.csv",
+      "bytes": 8707166,
+      "sha256": "49aaa627960a4f4b5b33fdcc9a4f1fa7a2346c02b8a8c03d7a4a5334f3834472"
+    },
+    "202105.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202105.csv",
+      "bytes": 10564279,
+      "sha256": "c7a45d1e6d98567992c01eed7507c3787a6df03a4cc4399ff496b9bffc5c445d"
+    },
+    "202106.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202106.csv",
+      "bytes": 9405115,
+      "sha256": "b4e293caf0d7abca4eac4b99c50d09a445b8b505b024ef423b8da4331978d2b8"
+    },
+    "202107.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202107.csv",
+      "bytes": 11216720,
+      "sha256": "59851c466e5b9300fa0b07098699254a1dbbfbf8c6fdd492b8c2f8c053cc5e7a"
+    },
+    "202108.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202108.csv",
+      "bytes": 10853284,
+      "sha256": "7e064ec0a8143b804ab74578540826dc64b67c3bb30325ccdcd5e11416c4473e"
+    },
+    "202109.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202109.csv",
+      "bytes": 14595363,
+      "sha256": "545ae4fcb8bd5880747b40a20030500bd9c94d923c803bc6792666352222e687"
+    },
+    "202110.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202110.csv",
+      "bytes": 18287750,
+      "sha256": "8c8b07f5228ba8cbfbf995f0a9050acf1bb6512f06ea40864eedd2ef3485ebc2"
+    },
+    "202111.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202111.csv",
+      "bytes": 18081321,
+      "sha256": "21f0be79e1ac6587c92c63cc7491ef85d585fef0ee7cda8d7d68af1f1ca03a56"
+    },
+    "202112.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2021/202112.csv",
+      "bytes": 19518036,
+      "sha256": "dbb78cecff6d64af73a31e9dc9dab7a6d604c97d322abe5ba3a1718893077fdf"
+    },
+    "202301.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202301.csv",
+      "bytes": 12259488,
+      "sha256": "5023c7da70d292cd62315574d5164b344732fae114bc3023c7942d239885d446"
+    },
+    "202302.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202302.csv",
+      "bytes": 10751598,
+      "sha256": "c0c4a9ec3c2923951a84c1a1a9ebb88b7bb4c74ef48fffa1227ebe3a9f55d7a4"
+    },
+    "202303.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202303.csv",
+      "bytes": 11961800,
+      "sha256": "53963ee401563414b762072686a77091a25dc58e3ebe79d87572ff5f5c1a996c"
+    },
+    "202304.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202304.csv",
+      "bytes": 11873128,
+      "sha256": "c5cfe4854ea4154d7323e636c5676222f6800024724a49a82105faa160c20d83"
+    },
+    "202305.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202305.csv",
+      "bytes": 14348729,
+      "sha256": "b6f6bc00ecba1eb948c8b7cb31adc34f4179a77bec559c331611ec2fb09b5ea7"
+    },
+    "202306.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202306.csv",
+      "bytes": 12808253,
+      "sha256": "03b1fcd5a676a7555c6ee16e77a2b5cfd1da280bdb251b49457707cd65fdc25c"
+    },
+    "202307.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202307.csv",
+      "bytes": 14161401,
+      "sha256": "4025b1ff29ec31008b1d4484903e1e49c789c57c1414ba4ab0b7eb63257405fe"
+    },
+    "202308.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202308.csv",
+      "bytes": 16256198,
+      "sha256": "9d96473227bc580871101ec7a4329c82ee5933c2d290ee47fadc68e381010bfc"
+    },
+    "202309.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202309.csv",
+      "bytes": 13813194,
+      "sha256": "8b017a3695bf81ae8b0a4001d51bc98eb23e490777e26005e849722d96fbdb6d"
+    },
+    "202310.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202310.csv",
+      "bytes": 14980856,
+      "sha256": "4e64563383863473b93ca6fee64a701a02ced36a77cc570ef5229e9b145a333c"
+    },
+    "202311.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202311.csv",
+      "bytes": 13675655,
+      "sha256": "3d8cc22b691958edbe6cfa58320252986270df085db6e9ad2b1ce522b77bb59b"
+    },
+    "202312.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2023/202312.csv",
+      "bytes": 14176840,
+      "sha256": "be1c97b81da2c7fb348a9918b140646936e3a1870f91f000f3c2c94afcb7df5e"
+    },
+    "202401.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202401.csv",
+      "bytes": 14962715,
+      "sha256": "7d214a250b521c2fb41f8d05360922946c027281895b591e7d9d3f82da552cf7"
+    },
+    "202402.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202402.csv",
+      "bytes": 14954080,
+      "sha256": "ef8c1301dcf48380a10ea239345df5c1c8ac2f3977803e4e69b5ff8b53c40acb"
+    },
+    "202403.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202403.csv",
+      "bytes": 17853597,
+      "sha256": "b3f789f448c02891db5feaa5607c10cff7a2863346aaead9bdb974b47dc89e44"
+    },
+    "202404.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202404.csv",
+      "bytes": 19344531,
+      "sha256": "d30bcb56ab1e3d789290440051d8575e911bbcf1ccec2480e94743ee363421ae"
+    },
+    "202405.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202405.csv",
+      "bytes": 19998474,
+      "sha256": "35c17be4aa3299ff1f4bdb800866ffedb600a5b21f9f261d48ec5d720ace8cad"
+    },
+    "202406.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202406.csv",
+      "bytes": 20033673,
+      "sha256": "2a967f9237e3bfdd415e0ce4905f088d65a9498faf529879d1cc510482557c4f"
+    },
+    "202407.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202407.csv",
+      "bytes": 19086003,
+      "sha256": "beeeaa3d44e285ddabb1ef34fef8fa9ef78e5a92299406931a1a1cc57b90e41b"
+    },
+    "202408.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202408.csv",
+      "bytes": 24255610,
+      "sha256": "00687ef78e68bc51f20c9d2edc8d5d79bdaee50592fe8771a3f10734c05838b2"
+    },
+    "202409.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202409.csv",
+      "bytes": 22169620,
+      "sha256": "6a76b9b9e7187f96dc1eceb40d37e87868fca9f6bfb70f99a2a85b422ced6025"
+    },
+    "202410.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202410.csv",
+      "bytes": 24425657,
+      "sha256": "93b871a86aa14323c1af9dec8f1373752c4f88cfaa70c4401d74dfa8a3e1a52b"
+    },
+    "202411.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202411.csv",
+      "bytes": 24275374,
+      "sha256": "14db532d43113bed1afd32dfce531ae54a09ab7c5192b8d95885e8986bc8f62f"
+    },
+    "202412.csv": {
+      "url": "https://sas.anac.gov.br/sas/tarifadomestica/2024/202412.csv",
+      "bytes": 17893279,
+      "sha256": "a0b43b20229a3b592ac753c4705e24fb06e9ddc98dcf08fa53cf3281d76bc382"
+    }
+  }
+}

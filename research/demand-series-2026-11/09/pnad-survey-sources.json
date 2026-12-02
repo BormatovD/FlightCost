@@ -1,0 +1,62 @@
+{
+  "2019": {
+    "microdata": {
+      "cache_path": "historical/br-2019.zip",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Trimestre/Trimestre_3/Dados/PNADC_2019_trimestre3_20260904.zip",
+      "sha256": "dca38f5515163aa38f716b3f6279965de2268bd3f5b156abbf8ea8c7ca417060"
+    },
+    "field_layout": {
+      "cache_path": "historical/br-2019.txt",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Trimestre/Trimestre_3/Documentacao/input_PNADC_trimestre3_20260904.txt",
+      "sha256": "378c7c43b22ca3df788e882d4f12aa0f2ace26bedfdcbc605117a92a03def194"
+    }
+  },
+  "2020": {
+    "microdata": {
+      "cache_path": "historical/br-2020.zip",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Dados/PNADC_2020_visita2_20260406.zip",
+      "sha256": "c60fcd0ef94be3d9e678213b2b1d5ba2ab31ba3a5e96ab53826c7f0d8b886e28"
+    },
+    "field_layout": {
+      "cache_path": "historical/br-2020.txt",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/input_PNADC_2020_visita2_20260406.txt",
+      "sha256": "47aee6537047ef76b7c0092323d3e6c435ab4fad61f5def25ea00d8523b5b329"
+    }
+  },
+  "2021": {
+    "microdata": {
+      "cache_path": "historical/br-2021.zip",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Dados/PNADC_2021_visita2_20260406.zip",
+      "sha256": "081d9ea9abfeb9450f94d885441fdf0b979e20290964b4725724c3bde1d178ec"
+    },
+    "field_layout": {
+      "cache_path": "historical/br-2021.txt",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/input_PNADC_2021_visita2_20260406.txt",
+      "sha256": "47aee6537047ef76b7c0092323d3e6c435ab4fad61f5def25ea00d8523b5b329"
+    }
+  },
+  "2023": {
+    "microdata": {
+      "cache_path": "historical/br-2023.zip",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Dados/PNADC_2023_visita2_20260406.zip",
+      "sha256": "f3991fa61b791db926b6160f318aaa90fb9e3504055cbf048db2d50472dd048a"
+    },
+    "field_layout": {
+      "cache_path": "historical/br-2023.txt",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/input_PNADC_2023_visita2_20260406.txt",
+      "sha256": "47aee6537047ef76b7c0092323d3e6c435ab4fad61f5def25ea00d8523b5b329"
+    }
+  },
+  "2024": {
+    "microdata": {
+      "cache_path": "br-visit.zip",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Dados/PNADC_2024_visita2_20260406.zip",
+      "sha256": "87b314f46183fb623dd78c44fb2f635cffe3a35caa682ccf07c41cff2491bde6"
+    },
+    "field_layout": {
+      "cache_path": "br-visit.txt",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_2/Documentacao/input_PNADC_2024_visita2_20260406.txt",
+      "sha256": "43bb6b2c748cba291e41ead900eb14217638eb2fbd0d203bd7361dbd87057a70"
+    }
+  }
+}

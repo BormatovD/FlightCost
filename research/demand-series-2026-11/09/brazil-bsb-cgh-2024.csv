@@ -1,0 +1,3 @@
+year,origin_icao,destination_icao,origin_iata,destination_iata,registered_seats_sold_2024,sum_of_fare_times_sold_seats_brl,mean_registered_fare_brl,departures_performed_2024,paid_passenger_segments,free_passenger_segments,total_passenger_segments
+2024,SBBR,SBSP,BSB,CGH,346468,142198511.51,410.4232180461110405578581572,9372,1212013,33448,1245461
+2024,SBSP,SBBR,CGH,BSB,333581,139636304.65,418.5978957134848807336149241,9434,1193492,32592,1226084
