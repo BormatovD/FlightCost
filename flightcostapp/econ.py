@@ -832,7 +832,7 @@ _PUBLIC_REGULAR_DEFAULTS = {
                      "ENSD", "ENSG", "ENSH", "ENSK", "ENSR", "ENSS", "ENST", "ENVD"),
                     {"carrier_type": "passenger"}),
     **dict.fromkeys(("GCFV", "GCHI", "GCLA", "GCRR", "GCXO", "GEML", "LEAB", "LEAM",
-                     "LEAS", "LEBA", "LEBG", "LEBZ", "LEGE", "LERS", "LEZG"),
+                     "LEAS", "LEBA", "LEBG", "LEBZ", "LECO", "LEGE", "LEGR", "LEJR", "LERS", "LEZG"),
                     {"carrier_type": "passenger", "revenue_landing": True}),
     **dict.fromkeys(("OJAI", "RCTP", "VCBI", "VVNB", "VVTS", "WMKK", "YSSY"), _PUBLIC_REGULAR_OPERATION),
     "FIMP": {"revenue_landing": True},

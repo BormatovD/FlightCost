@@ -31,13 +31,15 @@ MONTHS = (
 )
 EFFECTIVE = re.compile(
     r"\b(?:from|effective|valid|appl(?:y|ies|icable)|in force|enters? into force|takes? effect|"
-    r"fra|från|gäller|gyldig|gjelder|trer i kraft|voimassa|voimaan|"
+    r"fra|från|gäller|gyldig|gjelder|trer i kraft|voimassa|voimaan|w\.?\s*e\.?\s*f|"
     r"a partir|desde|vigencia|vigente|entrada en vigor|effet|à compter|"
     r"itibaren|yürürlük|geçerli|gültig ab|in kraft|geldig vanaf|in vigore|"
-    r"действует|вступает)\b", re.IGNORECASE,
+    r"mise en vigueur|действует|вступает)\b|"
+    r"(?:自|从|由)\s*(?:19|20)\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日"
+    r"\s*(?:起\s*)?(?:开始\s*)?(?:执行|施行|实施|实行|生效)", re.IGNORECASE,
 )
 PUBLICATION = re.compile(r"\b(?:published|publication date|issued|released|utgitt|kunngjort|"
-                         r"publicado|publicada|publié|publiée)\b", re.IGNORECASE)
+                         r"publicado|publicada|publié|publiée)\b|发布日期|发布时间|印发日期", re.IGNORECASE)
 YEAR = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
 SOURCE_ERRORS = (OSError, ValueError, HTTPException)
 
@@ -60,14 +62,16 @@ def _literal_date(value, quote):
     clean = "".join(c for c in normalize("NFKD", quote.casefold()) if not "\u0300" <= c <= "\u036f")
     named = "|".join(MONTHS[day.month - 1].split())
     d, m, y = (f"0?{n}" if n < 10 else str(n) for n in (day.day, day.month, day.year))
-    natural = (rf"{d}\.?[ ]+(?:de |of )?(?:{named})\.?[ ]+(?:de )?{y}",
-               rf"(?:{named})\.?[ ]+{d},?[ ]+{y}")
+    ordinal = "(?:st|nd|rd|th|er)?" if day.day == 1 else "(?:st|nd|rd|th)?"
+    natural = (rf"{d}{ordinal}\.?[ ]+(?:de |of )?(?:{named})[.,]?[ ]+(?:de )?{y}",
+               rf"(?:{named})\.?[ ]+{d}{ordinal},?[ ]+{y}")
     numeric = [rf"{y}[-./]{m}[-./]{d}", rf"{d}\.{m}\.{y}", rf"{d}-{m}-{y}"]
     # A slash alone leaves common US and international dates ambiguous.
     if day.day > 12 or day.month == day.day:
         numeric.append(rf"{d}/{m}/{y}")
-    return bool(re.search(r"\b(?:" + "|".join([*numeric, *natural]) + r")\b",
-                          " ".join(clean.split())))
+    cjk = rf"(?<!\d){y}\s*年\s*{m}\s*月\s*{d}\s*日"
+    western = r"\b(?:" + "|".join([*numeric, *natural]) + r")\b"
+    return bool(re.search(western + "|" + cjk, " ".join(clean.split())))
 
 
 @dataclass(frozen=True)
@@ -75,20 +79,55 @@ class SourcePlan:
     airports: tuple
     sources: tuple
     shared_sources: tuple
+    references: tuple = ()
 
     @property
     def hosts(self):
         return {official_host(url) for url in self.sources}
 
 
-def source_plan(todo, row, airport, supplements):
+def _registry_refs(registry, airport):
+    if not isinstance(registry, dict) or registry.get("version") != 1:
+        return ()
+    records = registry.get("sources")
+    if not isinstance(records, list):
+        return ()
+    refs = []
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        airports, prefixes = record.get("airports", []), record.get("prefixes", [])
+        if not isinstance(airports, list) or not isinstance(prefixes, list):
+            continue
+        if airport not in airports and not any(
+                isinstance(p, str) and p and airport.startswith(p) for p in prefixes):
+            continue
+        try:
+            canonical_url(record.get("url"))
+        except ValueError:
+            continue
+        refs.append(record)
+    return tuple(refs)
+
+
+def source_plan(todo, row, airport, supplements, registry=None):
+    refs = _registry_refs(registry, airport)
+    today = date.today().isoformat()
+    ready = [{**ref, "url": canonical_url(ref["url"])} for ref in refs if airport in ref.get("airports", ())
+             and ref.get("prefetch") is True
+             and ref.get("status") in {"verified", "future"}
+             and ref.get("role") in {"tariff", "effective_date"}
+             and (not ref.get("valid_to") or str(ref["valid_to"]) > today)]
     try:
         primary = canonical_url(row.get("url"))
     except ValueError:
-        primary = None
-    individual = tuple(canonical_url(url) for url in row.get("date_sources") or ())
+        primary = next((ref["url"] for ref in ready if ref["role"] == "tariff"
+                        and ref["status"] == "verified"
+                        and (not ref.get("valid_from") or str(ref["valid_from"]) <= today)), None)
+    individual = (*tuple(canonical_url(url) for url in row.get("date_sources") or ()),
+                  *(ref["url"] for ref in ready))
     if not primary:
-        return SourcePlan((airport,), individual, ())
+        return SourcePlan((airport,), tuple(dict.fromkeys(individual)), (), refs)
     all_airports = (todo.get("airports") or {}).copy()
     all_airports[airport] = row
     airport_group = []
@@ -98,10 +137,14 @@ def source_plan(todo, row, airport, supplements):
                 airport_group.append(code)
         except ValueError:
             continue
-    airport_group = tuple(sorted(airport_group))
+    for ref in ready:
+        if ref["role"] == "tariff" and ref["url"] == primary:
+            airport_group.extend(code for code in ref["airports"]
+                                 if isinstance(code, str) and re.fullmatch(r"[A-Z0-9]{4}", code))
+    airport_group = tuple(sorted(set(airport_group)))
     shared = (primary, *(canonical_url(url) for url in supplements.get(primary) or ()))
     return SourcePlan(airport_group or (airport,), tuple(dict.fromkeys(shared + individual)),
-                      shared if len(airport_group) > 1 else ())
+                      shared if len(airport_group) > 1 else (), refs)
 
 
 def _read_json(path, limit=2 * 1024 * 1024):
@@ -197,6 +240,8 @@ class Provenance:
                     self.records = stored
         self.manifest = {"sources": sources, "airports": self.plan.airports,
                          "official_hosts": sorted(self.trusted_hosts)}
+        if self.plan.references:
+            self.manifest["source_registry"] = self.plan.references
         self._write_manifest()
 
     def _write_manifest(self):
