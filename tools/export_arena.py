@@ -329,7 +329,8 @@ def main():
         as_of = db.execute("SELECT value FROM metadata WHERE key='as_of'").fetchone()[0]
         orgs = {**airlines(db, as_of), **manufacturers(db), **other_organizations()}
     for filename in ("accepted-pilots.json", "new-civil-manufacturers.json",
-                     "accepted-collection-2026-11-30.json", "accepted-collection-2026-12-01.json"):
+                     "accepted-collection-2026-11-30.json", "accepted-collection-2026-12-01.json",
+                     "accepted-collection-2026-12-02.json"):
         append_accepted_collection(orgs, read(HISTORY / filename))
     append_observations(orgs, read(HISTORY / "airline-history-2021-2022.json"))
     append_observations(orgs, read(HISTORY / "profile-finance.json")["observations"], priority=6)

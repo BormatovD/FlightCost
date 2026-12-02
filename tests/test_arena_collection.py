@@ -136,8 +136,10 @@ class ArenaCollection(unittest.TestCase):
         nearest = [batch for batch in assignments if not batch["id"].startswith("history-")]
         history = assignments[len(nearest):]
         self.assertEqual(assignments[:len(nearest)], nearest)
-        self.assertEqual(len(nearest), 27)
-        self.assertEqual(sum(len(org["gaps"]) for batch in nearest for org in batch["organizations"]), 776)
+        self.assertEqual(len(nearest), 25)
+        self.assertEqual(sum(len(org["gaps"]) for batch in nearest for org in batch["organizations"]), 644)
+        self.assertTrue({"gaps-airlines-china-north", "gaps-airlines-china-south-cathay"}.isdisjoint(
+            batch["id"] for batch in assignments))
         self.assertTrue(history)
         categories = {
             batch["category"] for batch in history for org in batch["organizations"]

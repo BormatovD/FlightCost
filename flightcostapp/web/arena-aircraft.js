@@ -536,8 +536,7 @@ function formatResult(data, lang, t, scenario, probe) {
   const metrics = node('tbody');
   const numericValue = (row, key) => (yearlyPercent(key) ? ratio : decimal)(row[key]);
   for (const [key, label, units] of headlineMetrics(t)) {
-    metrics.append(metricRow(key, label, row => node('span', 'fc-kpi-number arena-aircraft-primary-value',
-      numericValue(row, key)), units, 'arena-aircraft-primary'));
+    metrics.append(metricRow(key, label, row => numericValue(row, key), units, 'arena-aircraft-primary'));
   }
   for (const [key, label, units] of financeMetrics(t)) {
     metrics.append(metricRow(key, label, row => decimal(row[key]), units));
