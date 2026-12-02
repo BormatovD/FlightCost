@@ -110,31 +110,22 @@
   opacity: 1;
 }
 
-.arena-aircraft-compare-fields {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-
-.arena-aircraft-types {
-  flex: 1 1 36rem;
-}
-
 .arena-aircraft-entries {
   display: grid;
   gap: 8px 12px;
 }
 
 .arena-aircraft-entry {
+  --arena-aircraft-entry-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(5.5rem, .7fr);
+
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+  grid-template-columns: var(--arena-aircraft-entry-columns) auto;
   align-items: end;
   gap: 6px;
 }
 
 .arena-aircraft-entry:has(> button[hidden]) {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: var(--arena-aircraft-entry-columns);
 }
 
 .arena-aircraft-actions {
@@ -185,6 +176,10 @@
 
 .arena-aircraft-options > .arena-aircraft-details[open] {
   flex: 1 1 100%;
+}
+
+.arena-aircraft-options > .arena-aircraft-actions {
+  margin-inline-start: auto;
 }
 
 .arena-aircraft-details {
@@ -275,6 +270,10 @@
 
 .arena-aircraft-table tbody:last-child tr:last-child > * {
   border-bottom: 0;
+}
+
+.arena-aircraft-group-start > * {
+  border-top: 1px solid var(--line);
 }
 
 .arena-aircraft-table td {
@@ -427,16 +426,21 @@
     margin-top: 2px;
   }
 
-  .arena-aircraft-entry:has(> button:not([hidden])) {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  .arena-aircraft-entry,
+  .arena-aircraft-entry:has(> button[hidden]) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .arena-aircraft-entry > :is(:first-child, button) {
+    grid-column: 1 / -1;
   }
 
   .arena-aircraft-entry > button {
-    grid-column: 1 / -1;
     justify-self: start;
   }
 
   .arena-aircraft-options {
-    display: block;
+    display: grid;
+    gap: 6px;
   }
 }

@@ -67,6 +67,8 @@ class ArenaAircraftHttp(unittest.TestCase):
                                ("mtow_t", mtow), ("fuel_capacity_t", fuel)):
                 rows.append(fact("aircraft", f"{code}/{key}", value=value))
         rows.append(fact("aircraft", "B738/cruise_mach", value=0.789))
+        rows.append(fact("aircraft", "B738/seats_max", value=199))
+        rows.append(fact("aircraft_layout", "SU/A320", value=158))
         store.commit_facts(rows)
         cls.ctx = Context(store, {"sources": {}}, public=True)
         cls.http = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
@@ -100,7 +102,7 @@ class ArenaAircraftHttp(unittest.TestCase):
         self.assertAlmostEqual(route["distance_km"], km)
         self.assertEqual([row["icao"] for row in result["rows"]], ["B738", "A320"])
 
-        status, compare = self.get("/api/compare")
+        status, compare = self.get("/api/compare", seats=200)
         self.assertEqual(status, 200, compare)
         existing = {row["icao"]: row for row in compare["rows"]}
         self.assertEqual(result["pax"], 125)
@@ -108,6 +110,7 @@ class ArenaAircraftHttp(unittest.TestCase):
         for row in result["rows"]:
             with self.subTest(type=row["icao"]):
                 self.assertEqual(row["status"], "ok", row)
+                self.assertEqual(row["layout"], "*")
                 self.assertEqual(row["price_source"], "manual")
                 self.assertAlmostEqual(row["cost_per_pax"], row["cost_total"] / 125)
                 self.assertAlmostEqual(row["lf"] * row["seats"], 125)
@@ -264,6 +267,36 @@ class ArenaAircraftHttp(unittest.TestCase):
             for key in ("annual_pax", "annual_lf", "annual_cost_eur", "annual_revenue_eur", "annual_margin"):
                 self.assertIsNone(row[key])
 
+    def test_selected_layout_sets_seats_on_full_and_partial_flights(self):
+        volume = 1001
+        status, result = self.get(ip="192.0.2.54", annual_mode="passengers", annual_pax=volume,
+                                  load_pct="82.5", layouts="b738:max,A320:SU")
+        self.assertEqual(status, 200, result)
+        scenarios = (("max", 199, 164, 17, 7, "задано"), ("SU", 158, 130, 91, 8, "компоновка SU"))
+        for row, (layout, seats, full_pax, partial_pax, flights, source) in zip(result["rows"], scenarios):
+            with self.subTest(type=row["icao"]):
+                self.assertEqual((row["layout"], row["seats"], row["seats_source"]), (layout, seats, source))
+                self.assertEqual(row["annual_status"], "ok", row)
+                self.assertEqual((row["pax_per_flight"], row["annual_last_flight_pax"]), (full_pax, partial_pax))
+                self.assertEqual(row["annual_flights"], flights)
+                self.assertAlmostEqual(row["annual_ask"], flights * seats * result["route"]["distance_km"])
+                self.assertAlmostEqual(row["annual_lf"], volume / (seats * flights))
+                route_layout = {"seats": seats} if layout == "max" else {"operator": layout}
+                status, partial = self.get("/api/route", ip="192.0.2.55", ac=row["icao"],
+                                           lf=partial_pax / seats, **route_layout)
+                self.assertEqual(status, 200, partial)
+                self.assertEqual((partial["route"]["seats"], partial["route"]["pax"]), (seats, partial_pax))
+                self.assertAlmostEqual(row["annual_fuel_kg"],
+                                       (flights - 1) * row["fuel_kg"] + partial["route"]["fuel_kg"])
+
+    def test_certificate_layout_accepts_passenger_count_above_typical_cabin(self):
+        status, result = self.get(ip="192.0.2.56", layouts="B738:max,A320:*", pax=195)
+        self.assertEqual(status, 200, result)
+        certificate, typical = result["rows"]
+        self.assertEqual((certificate["layout"], certificate["status"], certificate["seats"]), ("max", "ok", 199))
+        self.assertAlmostEqual(certificate["lf"], 195 / 199)
+        self.assertEqual((typical["layout"], typical["status"], typical["seats"]), ("*", "too_small", 170))
+
     def test_small_annual_target_can_fly_a_partial_leg_despite_nominal_seat_limit(self):
         status, result = self.get(ip="192.0.2.8", types="A320,E190", prices="A320:50000000", annual_mode="passengers",
                                   annual_pax=80)
@@ -315,6 +348,9 @@ class ArenaAircraftHttp(unittest.TestCase):
                  ("annual_hours", {"annual_hours": "NaN"}), ("annual_hours", {"annual_hours": 8785}),
                  ("prices", {"prices": "A320:inf"}), ("prices", {"prices": "A320:0"}),
                  ("prices", {"prices": "A320:10,a320:100"}), ("prices", {"prices": "E190:1"}),
+                 ("layouts", {"layouts": "A320:* ,a320:SU"}), ("layouts", {"layouts": "E190:*"}),
+                 ("layouts", {"layouts": "A320:max"}), ("layouts", {"layouts": "B738:SU"}),
+                 ("layouts", {"layouts": "A320:"}), ("layouts", {"layouts": "A320"}),
                  ("annual_mode", {"annual_mode": "days"}),
                  ("annual_flights", {"annual_mode": "flights", "load_pct": "82.5", "annual_flights": "12.5"}),
                  ("annual_flights", {"annual_mode": "flights", "load_pct": "82.5", "annual_flights": "1000000001"}),

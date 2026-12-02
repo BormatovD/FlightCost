@@ -61,6 +61,26 @@ def _prices(raw: str, types: list[str]) -> dict[str, float]:
     return prices
 
 
+def _layouts(raw: str, catalog: dict[str, dict], types: list[str]) -> dict[str, str]:
+    layouts = {}
+    if not raw.strip():
+        return layouts
+    for pair in raw.split(","):
+        code, sep, layout = pair.partition(":")
+        code, layout = code.strip().upper(), layout.strip()
+        if not sep or not layout or code not in types or code in layouts:
+            raise BadRequest("layouts", "нужна одна компоновка на тип в формате КОД:КОМПОНОВКА для выбранных ВС")
+        aircraft = catalog[code]
+        if layout == "max":
+            available = (aircraft.get("seats_max") or 0) > 0
+        else:
+            available = layout == "*" or any(l["operator"] == layout and l["seats"] > 0 for l in aircraft["layouts"])
+        if not available:
+            raise BadRequest("layouts", f"у {code} нет компоновки {layout} в справочнике")
+        layouts[code] = layout
+    return layouts
+
+
 def _route_airport(ctx, raw: str, field: str, as_of: str) -> tuple[str, dict]:
     code = raw.strip().upper()
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{1,9}", code):
@@ -208,15 +228,17 @@ def _reference_flight(ctx, code: str, leg: dict, kwargs: dict, annual: dict) -> 
         return leg, ctx._compare_type(code, [leg], kwargs), leg["pax"]
     try:
         with ctx.lock:
-            ac = load_aircraft(ctx.store, code, kwargs["as_of"])
+            ac = load_aircraft(ctx.store, code, kwargs["as_of"], kwargs.get("operator", "*"))
     except KeyError as exc:
         return {**leg, "pax": 0}, {"icao": code, "status": "failed", "why": str(exc).strip("'")}, None
     except Exception as exc:  # noqa: BLE001
         return {**leg, "pax": 0}, {"icao": code, "status": "failed", "why": f"{type(exc).__name__}: {exc}"}, None
-    target = int(Decimal(str(load)) * ac.seats / 100)
+    seats = kwargs.get("seats", ac.seats)
+    target = int(Decimal(str(load)) * seats / 100)
     leg = {**leg, "pax": target}
     if not target:
-        return leg, {"icao": code, "name": ac.name, "seats": ac.seats, "seats_source": ac.seats_source,
+        return leg, {"icao": code, "name": ac.name, "seats": seats,
+                     "seats_source": "задано" if "seats" in kwargs else ac.seats_source,
                      "status": "infeasible", "why": "при заданной загрузке на рейс приходится менее одного пассажира"}, target
     reference = ctx._compare_type(code, [leg], kwargs)
     max_pax = reference.get("max_pax")
@@ -229,13 +251,18 @@ def _reference_flight(ctx, code: str, leg: dict, kwargs: dict, annual: dict) -> 
     return leg, reference, target
 
 
-def _scenario_row(ctx, code: str, leg: dict, kwargs: dict, aircraft: dict,
+def _scenario_row(ctx, code: str, leg: dict, kwargs: dict, aircraft: dict, layout: str,
                   price: float | None, annual: dict, distance_km: float) -> dict:
+    if layout == "max":
+        kwargs = {**kwargs, "seats": int(aircraft["seats_max"])}
+    elif layout != "*":
+        kwargs = {**kwargs, "operator": layout}
     leg, result, target_pax = _reference_flight(ctx, code, leg, kwargs, annual)
     fields = ("icao", "seats", "seats_source", "status", "why", "limits", "max_pax", "lf",
               "tier", "tier_note", "default_share")
     row = {field: result.get(field) for field in fields}
     row.update(name=result.get("name") or aircraft.get("name") or code,
+               layout=layout, layout_name=layout if layout not in {"*", "max"} else None,
                price_eur=price, price_source="manual" if price is not None else None,
                annual_rpk_per_million_eur=None, pax_per_flight=leg["pax"] if target_pax is not None else None,
                target_pax_per_flight=target_pax)
@@ -289,6 +316,7 @@ def compare_aircraft(ctx, q: dict[str, str]) -> dict:
     unknown = [code for code in types if code not in catalog]
     if unknown:
         raise BadRequest("types", "нет в каталоге расчётных пассажирских ВС: " + ", ".join(unknown))
+    layouts = _layouts(q.get("layouts", ""), catalog, types)
 
     # Around the great-circle leg, the existing fuel model accounts for the ICAO
     # distance correction. Transport work and CASK use the direct airport distance.
@@ -298,6 +326,7 @@ def compare_aircraft(ctx, q: dict[str, str]) -> dict:
         "route": {"origin": origin, "destination": destination, "origin_icao": a["icao"],
                   "destination_icao": b["icao"], "distance_km": distance_km, "distance_basis": "great_circle"},
         "pax": pax, **annual, "month": month, "age": age, "as_of": as_of,
-        "rows": [_scenario_row(ctx, code, leg, kwargs, catalog[code], prices.get(code), annual, distance_km)
+        "rows": [_scenario_row(ctx, code, leg, kwargs, catalog[code], layouts.get(code, "*"),
+                               prices.get(code), annual, distance_km)
                  for code in types],
     }

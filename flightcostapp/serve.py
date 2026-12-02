@@ -2323,6 +2323,8 @@ class Context:
         try:
             with self.lock:
                 ac = load_aircraft(self.store, t, kw.get("as_of"), kw.get("operator", "*"))
+            if kw.get("seats") is not None:
+                ac.seats, ac.seats_source = int(kw["seats"]), "задано"
             row.update(name=ac.name, seats=ac.seats, seats_source=ac.seats_source)
             if any(lg["pax"] <= 0 for lg in legs):
                 row.update(why="не задано число пассажиров")

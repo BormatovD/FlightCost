@@ -1664,7 +1664,7 @@ function bindAcPick() {
     else if (e.key === "Escape") { box.classList.remove("on"); }
   });
 }
-function setAc(icao) {
+function setAc(icao, arenaLayout) {
   const t = ACS.find(x => x.icao === icao) || ACS.find(x => x.usable) || ACS[0];
   if (!t) return;
   const changed = CHOSEN.ac !== t.icao;
@@ -1674,7 +1674,10 @@ function setAc(icao) {
   $("#ac").value = acLabel(t);
   markClear($("#ac"));
   $("#ac").title = `${t.icao}${t.name ? " — " + t.name : ""} · ${acTier(t)}`;
-  if (changed || !$("#layout").options.length) drawLayouts(t);
+  if (changed || arenaLayout || !$("#layout").options.length) {
+    if (arenaScenario) CHOSEN.op = arenaLayout || arenaLayouts.get(t.icao) || "*";
+    drawLayouts(t);
+  }
   if (changed || !FBENCH || FBENCH.icao !== t.icao) benchLoad();
 }
 // Полоса перевозчиков США рядом с полями «Флот» (M11): чем заготовка
@@ -2109,6 +2112,10 @@ async function boot(){
   const arena = new URLSearchParams(location.hash.slice(1)).get("arena");
   if (arena) {
     arenaScenario = new URLSearchParams(arena);
+    for (const entry of (arenaScenario.get("layouts") || "").split(",")) {
+      const [type, layout] = entry.split(":");
+      if (type && layout && layout !== "own") arenaLayouts.set(type, layout);
+    }
     $("#arenalink").textContent = _t("Вернуться в Арену");
     setArenaLink();
     const codes = [QP.get("o"), QP.get("d")].map(code => (code || "").toUpperCase());
@@ -2124,7 +2131,8 @@ async function boot(){
   if (!forecastRoute) {
     setPick("o", qa("o", v => APTS.some(x => x.icao === v), "EDDF"));
     setPick("d", qa("d", v => APTS.some(x => x.icao === v), "LEBL"));
-    setAc(qa("ac", v => ACS.some(x => x.icao === v && x.usable), "A320"));
+    const layout = arena && QP.get("arena_layout");
+    setAc(qa("ac", v => ACS.some(x => x.icao === v && x.usable), "A320"), layout === "own" ? null : layout);
   }
   const loadPercent = Number(QP.get("load"));
   if (Number.isInteger(loadPercent) && loadPercent >= 40 && loadPercent <= 100) $("#lf").value = loadPercent;
@@ -2151,6 +2159,7 @@ async function boot(){
   $("#layout").addEventListener("change", () => {
     CHOSEN.op = $("#layout").value;
     const own = CHOSEN.op === "own";
+    if (arenaScenario && !own) arenaLayouts.set(CHOSEN.ac, CHOSEN.op);
     $("#seatsv").style.display = own ? "" : "none";
     if (own && !$("#seatsv").value) {
       // Пустое поле «своя» считалось бы по компоновке и выглядело бы
@@ -2199,12 +2208,18 @@ function setRouteInput(id, value, display) {
   markClear(el);
 }
 for (const id of ["lf", "fare", "lease"]) {
-  $("#" + id).addEventListener("input", () => exactRouteInputs.delete(id));
+  $("#" + id).addEventListener("input", () => {
+    exactRouteInputs.delete(id);
+    if (id === "lf" && arenaScenario) arenaLoadEdited = true;
+  });
 }
 
 let arenaScenario = null;
 let arenaInitialRoute = null;
-const arenaFields = ["origin", "destination", "types", "pax", "load_pct", "annual_mode", "annual_flights", "annual_hours", "annual_pax", "fare_eur", "prices", "month", "age"];
+let arenaLoadEdited = false;
+const arenaLayouts = new Map();
+const arenaFields = ["origin", "destination", "types", "pax", "load_pct", "annual_mode", "annual_flights", "annual_hours",
+  "annual_pax", "fare_eur", "prices", "layouts", "month", "age"];
 
 function routeLayoutSeats() {
   const aircraft = ACS.find(x => x.icao === CHOSEN.ac);
@@ -2239,7 +2254,9 @@ function setArenaLink() {
   }
   if (complete && (!arenaScenario || arenaInitialRoute)) {
     for (const [key, value] of Object.entries(route)) {
-      if (value === arenaInitialRoute?.[key]) continue;
+      if (arenaScenario && (key === "load_pct" || key === "pax")) {
+        if (!arenaLoadEdited || (key === "pax" && !arenaScenario.has("pax"))) continue;
+      } else if (value === arenaInitialRoute?.[key]) continue;
       if (key === "types" && arenaInitialRoute) {
         const types = (scenario.get(key) || "").split(",").filter(Boolean);
         if (types.includes(value)) continue;
@@ -2252,6 +2269,14 @@ function setArenaLink() {
         }
       } else if (value) scenario.set(key, value);
       else scenario.delete(key);
+    }
+    if (arenaScenario) {
+      const types = (scenario.get("types") || "").split(",");
+      const layouts = types.filter(type => arenaLayouts.has(type)).map(type => `${type}:${arenaLayouts.get(type)}`);
+      if (layouts.length) scenario.set("layouts", layouts.join(","));
+      else scenario.delete("layouts");
+    } else if (!["*", "own"].includes(CHOSEN.op)) {
+      scenario.set("layouts", `${CHOSEN.ac}:${CHOSEN.op}`);
     }
   }
   const fragment = scenario.size ? "#" + new URLSearchParams({aircraft: scenario.toString()}) : "";
