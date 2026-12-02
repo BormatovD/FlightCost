@@ -313,21 +313,16 @@
   text-underline-offset: .15em;
 }
 
-.arena-aircraft-table .arena-aircraft-primary > * {
+.arena-aircraft-table .arena-aircraft-primary > :is(th, td) {
   background-image: linear-gradient(var(--select), var(--select));
+  font-weight: 600;
 }
 
 .arena-aircraft-table .arena-aircraft-primary > :first-child {
   color: var(--ink);
-  font-weight: 600;
 }
 
-.arena-aircraft-primary-value {
-  display: block;
-}
-
-.arena-aircraft-table .arena-aircraft-advantage,
-.arena-aircraft-table .arena-aircraft-advantage .arena-aircraft-primary-value {
+.arena-aircraft-table .arena-aircraft-advantage {
   color: var(--calc);
   font-weight: 600;
 }
@@ -418,10 +413,6 @@
 
   .arena-aircraft-table :is(th, td) {
     padding-inline: 5px;
-  }
-
-  .arena-aircraft-table .arena-aircraft-primary td {
-    padding-inline: 3px;
   }
 
   .arena-aircraft-unit {

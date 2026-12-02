@@ -279,10 +279,14 @@ def _arena_collector(home, now, queue_file=ARENA_QUEUE):
         return result
 
     state, updated, invalid = _arena_state(home, edition, now)
-    if state is not None and (state.get("queued") != list(batches)
-                              or not isinstance(state.get("finished"), list)
-                              or not isinstance(state.get("failed"), dict)):
-        state, updated, invalid = None, None, True
+    if state is not None:
+        queued = state.get("queued")
+        # Accepting the last gap in a batch can remove it within the same edition.
+        if (not isinstance(queued, list) or not all(isinstance(batch, str) for batch in queued)
+                or len(queued) != len(set(queued))
+                or [batch for batch in queued if batch in batches] != list(batches)
+                or not isinstance(state.get("finished"), list) or not isinstance(state.get("failed"), dict)):
+            state, updated, invalid = None, None, True
     state = state or {}
     stale = bool(updated and start and updated < start)
     finished = {batch for batch in state.get("finished", []) if isinstance(batch, str) and batch in batches}

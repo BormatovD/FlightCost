@@ -130,6 +130,13 @@ class ArenaAdminStatus(unittest.TestCase):
         self.assertEqual((result["status"], result["reason"]), ("failed", "failed_run"))
         self.assertNotIn("secret", json.dumps(result))
 
+    def test_acceptance_can_remove_finished_batches_from_same_edition(self):
+        self.write_state(finished=["asia", "africa"])
+        with patch("flightcostapp.admin_status._arena_batches", return_value=(EDITION, {"europe": 2, "africa": 1})):
+            result = self.status()
+        self.assertEqual((result["status"], result["reason"]), ("ready", None))
+        self.assertEqual(result["batches"], {"total": 2, "pending": 1, "finished": 1, "failed": 0, "running": 0})
+
     def test_unknown_queue_version_and_symlink_are_unavailable(self):
         self.write_state(queued=["changed-edition"], finished=ACTIVE_QUEUE)
         result = self.status()
