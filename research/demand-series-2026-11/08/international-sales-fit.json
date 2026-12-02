@@ -1,0 +1,20 @@
+{
+  "within_carrier_check": {
+    "train_transitions": 207,
+    "test_transitions": 134,
+    "test_airport_pairs": 19,
+    "train_beta": 1.7221608945680311,
+    "train_airport_pairs": 22,
+    "route_bootstrap_beta_interval": [
+      1.1112959454680404,
+      2.1951230031794493
+    ],
+    "holdout_mae_share_pp": {
+      "0": 6.4919965278537575,
+      "0.5": 6.082824959759123,
+      "1": 5.873345585421603,
+      "2": 6.355795329340495
+    },
+    "holdout_fitted_mae_pp": 6.09736493351195
+  }
+}
