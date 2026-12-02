@@ -5,7 +5,7 @@ const copy = {
     airportHint: 'Выберите аэропорт из списка или введите код IATA либо ICAO.',
     pax: 'Пассажиров на рейс',
     types: 'Сравниваемые ВС', type: 'Тип ВС', choose: 'Выберите тип', price: 'Цена ВС, млн €',
-    layout: 'Компоновка', layoutDefault: 'Типовая', layoutMax: 'Справочный максимум',
+    layout: 'Компоновка', layoutDefault: 'Типовая', layoutMax: 'Макс. по каталогу',
     priceHint: 'Тариф и цены покупки в примере условные.',
     year: {
       mode: 'Сравнить по', modes: {flights: 'Числу рейсов', passengers: 'Пассажиропотоку'},
@@ -77,7 +77,7 @@ const copy = {
     airportHint: 'Choose an airport from the list or enter its IATA or ICAO code.',
     pax: 'Passengers per flight',
     types: 'Aircraft to compare', type: 'Aircraft type', choose: 'Select a type', price: 'Aircraft price, €m',
-    layout: 'Seat layout', layoutDefault: 'Typical', layoutMax: 'Catalogue maximum',
+    layout: 'Seat layout', layoutDefault: 'Typical', layoutMax: 'Catalogue max.',
     priceHint: 'Example fares and purchase prices are illustrative.',
     year: {
       mode: 'Compare by', modes: {flights: 'Number of flights', passengers: 'Passenger volume'},
@@ -154,7 +154,7 @@ const copy = {
     airportHint: 'Wählen Sie einen Flughafen aus der Liste oder geben Sie seinen IATA- oder ICAO-Code ein.',
     pax: 'Passagiere je Flug',
     types: 'Flugzeuge im Vergleich', type: 'Flugzeugtyp', choose: 'Typ auswählen', price: 'Kaufpreis, Mio. €',
-    layout: 'Sitzkonfiguration', layoutDefault: 'Typisch', layoutMax: 'Katalogmaximum',
+    layout: 'Sitzkonfiguration', layoutDefault: 'Typisch', layoutMax: 'Max. laut Katalog',
     priceHint: 'Tarif und Kaufpreise im Beispiel sind Annahmen.',
     year: {
       mode: 'Vergleichen nach', modes: {flights: 'Anzahl der Flüge', passengers: 'Passagieraufkommen'},
