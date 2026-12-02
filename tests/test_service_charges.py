@@ -405,6 +405,25 @@ class RouteChargeTests(unittest.TestCase):
         self.assertNotIn("LMML/landing", historical["charge_lines"])
         self.assertEqual(historical["charge_estimates"]["LMML"]["landing"], expected["landing"])
 
+    def test_hindon_ticket_only_keeps_the_other_operating_estimates(self):
+        self.store.commit_facts([
+            Fact("airport", "HDO", "2024-01-01", value_text="28.697,77.359|VIDX|IN|Hindon"),
+            Fact("airport", "BOM", "2024-01-01", value_text="19.090,72.866|VABB|IN|Mumbai"),
+        ])
+        expected = {"landing", "parking", "security", "prm"}
+        active = self.route("HDO", "BOM", as_of="2026-12-02")
+        self.assertEqual(set(active["charge_estimates"]["VIDX"]), expected)
+        self.assertIsNone(active["ticket_fees"])
+        historical = self.route("HDO", "BOM", as_of="2026-05-31")
+        self.assertNotIn("VIDX", historical["charge_estimates"])
+        self.store.commit_facts(airport_charges.parse(json.dumps({
+            "icao": "VIDX", "source_url": "https://example.com/tariff",
+            "valid_from": "2026-12-01",
+            "rules": [{"code": "passenger", "base": "per_departing_pax", "rate": 12}],
+        }).encode(), {"source_id": "test", "node": "src_airport_tariff"}))
+        existing_operating_fee = self.route("HDO", "BOM", as_of="2026-12-02")
+        self.assertEqual(existing_operating_fee["charge_lines"]["VIDX/passenger"], 145 * 12)
+
     def test_malta_first_paid_parking_period_uses_catalog_dimensions(self):
         path = Path(__file__).resolve().parents[1] / "data" / "charges" / "LMML-2026.json"
         self.store.commit_facts(airport_charges.parse(path.read_bytes(),
