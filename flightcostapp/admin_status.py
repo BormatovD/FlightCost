@@ -218,10 +218,10 @@ _ARENA_UNITS = ("fca-agent@arena.service", "fca-agent@arena-scheduled.service")
 
 
 def _arena_batches(queue_file):
-    from .arena_collection_contract import prepare_batches
+    from .arena_collection_contract import MAX_COLLECTION_INPUT_BYTES, prepare_batches
 
-    queue, _ = _document(queue_file, 256 * 1024)
-    known, _ = _document(queue_file.with_name("collection-known.json"), 256 * 1024)
+    queue, _ = _document(queue_file, MAX_COLLECTION_INPUT_BYTES)
+    known, _ = _document(queue_file.with_name("collection-known.json"), MAX_COLLECTION_INPUT_BYTES)
     assignments = prepare_batches(queue, known)
     return queue["as_of"], {job["id"]: len(job["organizations"]) for job in assignments}
 
@@ -261,6 +261,17 @@ def _arena_service():
     return max((_properties(unit, *properties) for unit in _ARENA_UNITS), key=priority)
 
 
+def _arena_queue_matches_checkpoint(queued, batches):
+    if not isinstance(queued, list) or not all(isinstance(batch, str) for batch in queued):
+        return False
+    queued_ids = set(queued)
+    if len(queued_ids) != len(queued):
+        return False
+    # Within one edition, the queue can retire accepted work and add fresh gaps.
+    shared = [batch for batch in queued if batch in batches]
+    return (not batches or bool(shared)) and shared == [batch for batch in batches if batch in queued_ids]
+
+
 def _arena_collector(home, now, queue_file=ARENA_QUEUE):
     service = _arena_service()
     native = service.get("ActiveState")
@@ -279,14 +290,10 @@ def _arena_collector(home, now, queue_file=ARENA_QUEUE):
         return result
 
     state, updated, invalid = _arena_state(home, edition, now)
-    if state is not None:
-        queued = state.get("queued")
-        # Accepting the last gap in a batch can remove it within the same edition.
-        if (not isinstance(queued, list) or not all(isinstance(batch, str) for batch in queued)
-                or len(queued) != len(set(queued))
-                or [batch for batch in queued if batch in batches] != list(batches)
-                or not isinstance(state.get("finished"), list) or not isinstance(state.get("failed"), dict)):
-            state, updated, invalid = None, None, True
+    if state is not None and (not _arena_queue_matches_checkpoint(state.get("queued"), batches)
+                              or not isinstance(state.get("finished"), list)
+                              or not isinstance(state.get("failed"), dict)):
+        state, updated, invalid = None, None, True
     state = state or {}
     stale = bool(updated and start and updated < start)
     finished = {batch for batch in state.get("finished", []) if isinstance(batch, str) and batch in batches}

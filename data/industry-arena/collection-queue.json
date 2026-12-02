@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-01",
-  "purpose": "Устранение проверенных пробелов «Арены», расширение каталога авиакомпаний и исторический сбор с 2021 года",
+  "purpose": "Устранение проверенных пробелов «Арены», расширение каталога организаций и исторический сбор с 2021 года",
   "handoff": {
     "route": "fca-agent@arena.service",
     "output_state": "draft",
@@ -177,7 +177,12 @@
         "line_maintenance_events",
         "adjusted_ebitda",
         "adjusted_ebitda_margin",
-        "engines_overhauled"
+        "engines_overhauled",
+        "mro_service_revenue",
+        "mro_service_gross_profit",
+        "line_maintenance_revenue",
+        "base_maintenance_revenue",
+        "component_manufacture_repair_revenue"
       ],
       "instructions": [
         "Установить границы ТОиР. Выделить техобслуживание двигателей, линейное, базовое и компоненты. Сторонние продажи отделить от внутригрупповых и проверить сторонний периметр маржи.",
@@ -265,280 +270,6 @@
         }
       ],
       "output": "drafts/industry-arena/2026-12-01/gaps-airlines-local.json"
-    },
-    {
-      "id": "gaps-airlines-china-north",
-      "category": "airlines",
-      "priority": "P0",
-      "status": "ready",
-      "objective": "Собрать 2023–2025 из аудированных годовых IFRS-отчётов и согласованных операционных таблиц.",
-      "organizations": [
-        {
-          "slug": "air-china",
-          "name": "Air China",
-          "intent": "fill_existing",
-          "gaps": [
-            {"metric": "revenue", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2025-12-31"}
-          ],
-          "scope_note": "Отделить Air China Group и операционную сводку группы. Проверить включение Shenzhen Airlines, Shandong Airlines и прочих операторов.",
-          "source_hints": [
-            {
-              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf",
-              "kind": "document",
-              "hint": "FY2025/24, Summary of Operating Data и MD&A; за финансами обратиться к Consolidated Income Statement",
-              "pages": [
-                8,
-                9,
-                10,
-                11,
-                28,
-                29,
-                30
-              ]
-            },
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf",
-              "kind": "document",
-              "hint": "FY2024/23: Financial Highlights, Summary of Operating Data и Consolidated Income Statement",
-              "pages": [
-                8,
-                9,
-                10,
-                11,
-                96,
-                97,
-                98,
-                99,
-                100
-              ]
-            },
-            {
-              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402955.pdf",
-              "kind": "document",
-              "hint": "FY2023–25: Key Performance Indicators заполняет сверку числа пассажиров и парка",
-              "pages": [
-                58
-              ]
-            }
-          ]
-        },
-        {
-          "slug": "china-eastern-airlines",
-          "name": "China Eastern Airlines",
-          "intent": "fill_existing",
-          "gaps": [
-            {"metric": "revenue", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2025-12-31"}
-          ],
-          "scope_note": "Consolidated China Eastern Airlines Corporation; проверить прочие доходы и субсидии в операционной прибыли, отдельно зафиксировать состав парка.",
-          "source_hints": [
-            {
-              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf",
-              "kind": "document",
-              "hint": "China Eastern 00670, Annual Results FY2025/24: Operating Data, Fleet Structure, Consolidated Statement of Profit or Loss"
-            },
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf",
-              "kind": "document",
-              "hint": "China Eastern Annual Results FY2024/23: годовые сравнения, использовать согласованный IFRS-периметр"
-            }
-          ]
-        }
-      ],
-      "output": "drafts/industry-arena/2026-12-01/gaps-airlines-china-north.json"
-    },
-    {
-      "id": "gaps-airlines-china-south-cathay",
-      "category": "airlines",
-      "priority": "P0",
-      "status": "ready",
-      "objective": "Заполнить годовые финансовые и операционные ряды. В Cathay сохранить выпускаемые отдельно показатели группы и перевозчика.",
-      "organizations": [
-        {
-          "slug": "china-southern-airlines",
-          "name": "China Southern Airlines",
-          "intent": "fill_existing",
-          "gaps": [
-            {"metric": "revenue", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2025-12-31"}
-          ],
-          "scope_note": "Consolidated China Southern IFRS. Операционный результат включает Other net income; ASK, RPK и парк брать из таблиц группы.",
-          "source_hints": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf",
-              "kind": "document",
-              "hint": "Annual Results 2025/24; Consolidated Income Statement и Operating Data; опубликовано 30.03.2026",
-              "pages": [
-                1,
-                2,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21
-              ]
-            },
-            {
-              "url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=2406",
-              "kind": "primary_lead",
-              "hint": "HKEX 1055, открыть годовой отчёт или annual results за год до 31.12.2024 с колонкой 2023"
-            }
-          ]
-        },
-        {
-          "slug": "cathay-pacific",
-          "name": "Cathay Pacific",
-          "intent": "fill_existing",
-          "gaps": [
-            {"metric": "revenue", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2023-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2024-12-31"},
-            {"metric": "revenue", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_margin", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "net_profit", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "passengers", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "load_factor", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "capacity_ask", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "traffic_rpk", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fleet_size", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "operating_expenses", "period_kind": "year", "end": "2025-12-31"},
-            {"metric": "fuel_expense", "period_kind": "year", "end": "2025-12-31"}
-          ],
-          "scope_note": "Сохранить consolidated Cathay Group для финансов и Cathay Pacific Airways для статистики, если официальный документ даёт эти границы. Не делить групповые финансы на ASK одного оператора.",
-          "source_hints": [
-            {
-              "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf",
-              "kind": "document",
-              "hint": "FY2025–23 в Statistics, Financial Review и Operating Statistics",
-              "pages": [
-                35,
-                36,
-                37,
-                152,
-                153,
-                154,
-                155
-              ]
-            }
-          ]
-        }
-      ],
-      "output": "drafts/industry-arena/2026-12-01/gaps-airlines-china-south-cathay.json"
     },
     {
       "id": "gaps-airlines-japan",
@@ -2521,6 +2252,349 @@
         }
       ],
       "output": "drafts/industry-arena/2026-12-01/airlines-expansion-fiji-airways.json"
+    },
+    {
+      "id": "gaps-manufacturers-uac-2023-2025",
+      "category": "manufacturers",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Сверить годовые итоги гражданских поставок и портфель с прямыми раскрытиями, сохранив статус и периметр.",
+      "organizations": [
+        {
+          "slug": "uac",
+          "name": "ОАК",
+          "intent": "fill_existing",
+          "scope_note": "Только гражданские самолёты ОАК. За полный год нужен подтверждённый итог реальных передач заказчикам и пояснение состава. Испытательный борт, выпуск, сертификат, декларация о намерениях и контракт будущего года имеют другие статусы. Для backlog ищи остаток твёрдых заказов на дату, исключая опционы. Групповое МСФО уже принято. Не повторяй поиск закрытых финансов гражданского сегмента.",
+          "source_hints": [
+            {"url": "https://www.e-disclosure.ru/portal/files.aspx?id=11433&type=2", "kind": "primary_lead", "hint": "Годовые отчёты ОАК. В разделах гражданской авиации проверить полные итоги за 2023–2025 и остаток твёрдых заказов на конец каждого года."},
+            {"url": "https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=1946391", "kind": "document", "hint": "Годовой отчёт за 2025. Условный сценарий до 2030 раскрыт на стр. 16 и не закрывает годовые факты."},
+            {"url": "https://uacrussia.ru/ru/", "kind": "primary_lead", "hint": "Пресс-центр ОАК. Годовой итог передачи гражданских ВС и датированные сообщения о передаче с наименованием заказчика."}
+          ],
+          "gaps": [
+            {"metric": "deliveries", "period_kind": "year", "end": "2023-12-31"},
+            {"metric": "deliveries", "period_kind": "year", "end": "2024-12-31"},
+            {"metric": "deliveries", "period_kind": "year", "end": "2025-12-31"},
+            {"metric": "backlog", "period_kind": "snapshot", "end": "2023-12-31"},
+            {"metric": "backlog", "period_kind": "snapshot", "end": "2024-12-31"},
+            {"metric": "backlog", "period_kind": "snapshot", "end": "2025-12-31"}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-manufacturers-uac-2023-2025.json"
+    },
+    {
+      "id": "gaps-manufacturers-comac-2023-2025",
+      "category": "manufacturers",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Сверить годовые итоги гражданских поставок и портфель с прямыми раскрытиями, сохранив статус и периметр.",
+      "organizations": [
+        {
+          "slug": "comac",
+          "name": "COMAC",
+          "intent": "fill_existing",
+          "scope_note": "Мировые поставки нового гражданского парка COMAC по фактической передаче заказчику. Для 2025 нужны полные годовые итоги по C909, C919 и производителю. Не выводи их из парка CAAC, разовых подтверждений, датированных накопленных поставок или планов. Для backlog нужен полный остаток на конец года с указанным охватом заказов. Подтверждённые итоги 2023–2024 и известный портфель 2024 уже приняты. Текущие финансы конфиденциальны и в это задание не входят.",
+          "source_hints": [
+            {"url": "https://www.comac.cc/xwzx/dzkw/zz/", "kind": "primary_lead", "hint": "Корпоративный журнал COMAC. Искать годовую таблицу мировых поставок и портфеля по семействам за 2025 год и архивные сравнения."},
+            {"url": "https://www.comac.cc/fujian/dzzz/202503_129.pdf#page=14", "kind": "pdf", "pages": [14], "hint": "Сравнительная таблица 2024 года. Сверить методику 年底积压订单. Значения за 2024 повторно не извлекать."},
+            {"url": "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/TJSJ/202604/P020260417665629030648.pdf#page=6", "kind": "pdf", "pages": [6], "hint": "Годовой бюллетень CAAC, для сверки охвата. Данные на стр. 6 относятся к транспортному реестру Китая, а не к мировым поставкам."}
+          ],
+          "gaps": [
+            {"metric": "deliveries", "period_kind": "year", "end": "2025-12-31"},
+            {"metric": "deliveries", "period_kind": "year", "end": "2025-12-31", "family": "C909"},
+            {"metric": "deliveries", "period_kind": "year", "end": "2025-12-31", "family": "C919"},
+            {"metric": "backlog", "period_kind": "snapshot", "end": "2023-12-31"},
+            {"metric": "backlog", "period_kind": "snapshot", "end": "2025-12-31"}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-manufacturers-comac-2023-2025.json"
+    },
+    {
+      "id": "gaps-lessors-dae-capital-2023-2025",
+      "category": "lessors",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Заполнить назначенные годовые пробелы по флоту и финансам в отчётном периметре лизингодателя.",
+      "organizations": [
+        {
+          "slug": "dae-capital",
+          "name": "DAE Capital",
+          "intent": "fill_existing",
+          "gaps": [
+            {"metric": "revenue_and_other_income", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "revenue_and_other_income", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "revenue_and_other_income", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "revenue_and_other_income", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "revenue_and_other_income", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "revenue_and_other_income", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"},
+            {"metric": "revenue_and_other_income", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "revenue_and_other_income", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "revenue_and_other_income", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"}
+          ],
+          "scope_note": "Лизинговый сегмент Aircraft leasing, без Engineering maintenance. Q1: 1 января–31 марта. H1: 1 января–30 июня. 9M: 1 января–30 сентября. При отсутствии точной строки сегмента указывать missing с локатором. С 7 мая 2025 в контуре Nordic Aviation Capital.",
+          "source_hints": [
+            {"url": "https://dubaiaerospace.com/investors/", "kind": "primary_lead", "hint": "У каждой выбранной даты скачать DAE financial results PDF. Колонка Aircraft leasing в Segment reporting для выручки с прочими доходами и прибыли. Note Revenue, строка Lease rental income для лизинговой выручки."}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-lessors-dae-capital-2023-2025.json"
+    },
+    {
+      "id": "gaps-lessors-aircastle-2023-2025",
+      "category": "lessors",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Заполнить назначенные годовые пробелы по флоту и финансам в отчётном периметре лизингодателя.",
+      "organizations": [
+        {
+          "slug": "aircastle",
+          "name": "Aircastle",
+          "intent": "fill_existing",
+          "gaps": [
+            {"metric": "revenue", "period_kind": "quarter", "start": "2023-03-01", "end": "2023-05-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2023-03-01", "end": "2023-05-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2023-03-01", "end": "2023-05-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2023-06-01", "end": "2023-08-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2023-06-01", "end": "2023-08-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2023-06-01", "end": "2023-08-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2023-09-01", "end": "2023-11-30"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2023-09-01", "end": "2023-11-30"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2023-09-01", "end": "2023-11-30"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2024-03-01", "end": "2024-05-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2024-03-01", "end": "2024-05-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2024-03-01", "end": "2024-05-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2024-06-01", "end": "2024-08-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2024-06-01", "end": "2024-08-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2024-06-01", "end": "2024-08-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2024-09-01", "end": "2024-11-30"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2024-09-01", "end": "2024-11-30"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2024-09-01", "end": "2024-11-30"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2025-03-01", "end": "2025-05-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2025-03-01", "end": "2025-05-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2025-03-01", "end": "2025-05-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2025-06-01", "end": "2025-08-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2025-06-01", "end": "2025-08-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2025-06-01", "end": "2025-08-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2025-09-01", "end": "2025-11-30"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2025-09-01", "end": "2025-11-30"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2025-09-01", "end": "2025-11-30"}
+          ],
+          "scope_note": "US GAAP Aircastle Limited и дочерних. Окончания май–ноябрь 2023 относятся к году до 29.02.2024, май–ноябрь 2024 — к году до 28.02.2025, май–ноябрь 2025 — к году до 28.02.2026. Каждый квартал брать по колонке Three Months Ended, без YTD. Лизинговая выручка — Total lease revenue из отчёта.",
+          "source_hints": [
+            {"url": "https://www.sec.gov/edgar/browse/?CIK=1362988", "kind": "primary_lead", "hint": "SEC EDGAR CIK 1362988: 10-Q за май, август и ноябрь 2023–25, Consolidated Statements of Income."},
+            {"url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026001933/ayr-20251130.htm", "kind": "document", "hint": "10-Q за 30.11.2025. Для квартала взять Three Months Ended November 30, а не Nine Months Ended."}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-lessors-aircastle-2023-2025.json"
+    },
+    {
+      "id": "gaps-lessors-calc-2023-2025",
+      "category": "lessors",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Заполнить назначенные годовые пробелы по флоту и финансам в отчётном периметре лизингодателя.",
+      "organizations": [
+        {
+          "slug": "calc",
+          "name": "China Aircraft Leasing Group",
+          "intent": "fill_existing",
+          "gaps": [
+            {"metric": "revenue", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "revenue", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "revenue", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2025-01-01", "end": "2025-06-30"}
+          ],
+          "scope_note": "Консолидированный HKFRS, полугодие 1 января–30 июня. Чистая прибыль до распределения атрибуции, лизинговая выручка — сумма операционных и финансовых лизингов. При изменении представления gross/net trading сохранить определение и отметку о сравнительном ряде.",
+          "source_hints": [
+            {"url": "https://www.calc.aero/?lang=1&route=ir_financial_report", "kind": "primary_lead", "hint": "Скачать Interim Reports 2023, 2024, 2025 из архива, CONSOLIDATED STATEMENT OF PROFIT OR LOSS, столбцы six months ended 30 June."}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-lessors-calc-2023-2025.json"
+    },
+    {
+      "id": "gaps-lessors-aviation-capital-group-2023-2025",
+      "category": "lessors",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Заполнить назначенные годовые пробелы по флоту и финансам в отчётном периметре лизингодателя.",
+      "organizations": [
+        {
+          "slug": "aviation-capital-group",
+          "name": "Aviation Capital Group",
+          "intent": "fill_existing",
+          "gaps": [
+            {"metric": "revenue", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2023-01-01", "end": "2023-03-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2024-01-01", "end": "2024-03-31"},
+            {"metric": "revenue", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "lease_revenue", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "net_profit", "period_kind": "quarter", "start": "2025-01-01", "end": "2025-03-31"},
+            {"metric": "revenue", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2023-01-01", "end": "2023-06-30"},
+            {"metric": "revenue", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "lease_revenue", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "net_profit", "period_kind": "half", "start": "2024-01-01", "end": "2024-06-30"},
+            {"metric": "revenue", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2023-01-01", "end": "2023-09-30"},
+            {"metric": "revenue", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2024-01-01", "end": "2024-09-30"},
+            {"metric": "revenue", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"},
+            {"metric": "lease_revenue", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"},
+            {"metric": "net_profit", "period_kind": "ytd", "start": "2025-01-01", "end": "2025-09-30"}
+          ],
+          "scope_note": "ACG LLC и дочерние, календарный FY заканчивается 31 декабря. Март — самостоятельный Q1, июнь — H1, сентябрь — 9M. Используй только соответствующую длительность отчёта. Для 2025 сверяй пересчёт учётной политики. Лизинговая выручка по строке Operating lease revenue.",
+          "source_hints": [
+            {"url": "https://www.aviationcapitalgroup.com/investors/", "kind": "primary_lead", "hint": "Архив FY2023–25, First/Second/Third Quarter Financial Statements; в FY2026 interim доступны сравнительные периоды FY2025 с пометкой As Adjusted."},
+            {"url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2025/05/3.31.25-ACG-Financial-Statements-Final.pdf", "kind": "document", "hint": "Q1 FY2025, Condensed Consolidated Statements of Income, Three Months Ended March 31."}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-lessors-aviation-capital-group-2023-2025.json"
+    },
+    {
+      "id": "gaps-mro-mtu-commercial-mro-2023-2025",
+      "category": "mro",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Найти назначенные годовые показатели по фактически оказанным услугам гражданского ТОиР и тому же отчётному периметру.",
+      "organizations": [
+        {
+          "slug": "mtu-commercial-mro",
+          "name": "MTU Commercial MRO",
+          "intent": "fill_existing",
+          "scope_note": "Нужны годовые фактические визиты двигателей на ремонт по ясно названному периметру сети. В 2023 раскрыто более 1 300 приёмок по сети с СП, в 2025 около 1 500 обслуженных двигателей в более широком контуре. Сохранить квалификаторы и различие между приёмкой и завершённым визитом. Не выводить фактический годовой выпуск из мощности, справочного показателя p.a. или накопительных вех.",
+          "gaps": [
+            {"metric": "engine_shop_visits", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "engine_shop_visits", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "engine_shop_visits", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"}
+          ],
+          "source_hints": [
+            {"url": "https://www.mtu.de/newsroom/press/press-archive/press-archive-detail/mtu-maintenances-2023-continued-growth-and-record-shop-visits/", "kind": "primary_lead", "hint": "Годовой итог с нижней границей и определением сети"},
+            {"url": "https://www.mtu.de/newsroom/press/latest-press-releases/press-release-detail/mtu-maintenances-2025-growth-readies-mro-network-for-future-success/", "kind": "primary_lead", "hint": "Годовой округлённый результат с СП EME Aero и промышленными турбинами"},
+            {"url": "https://www.mtu.de/fileadmin/EN/5_Investors/9_4_Investor_Analystday/2025_MTU_PAS_Presentation_Internet.pdf", "kind": "document", "hint": "Дополнительная подсказка о периметре сети; поискать фактическую колонку, не целевую мощность", "pages": [20]}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-mro-mtu-commercial-mro-2023-2025.json"
+    },
+    {
+      "id": "gaps-mro-aersale-techops-2023-2025",
+      "category": "mro",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Найти назначенные годовые показатели по фактически оказанным услугам гражданского ТОиР и тому же отчётному периметру.",
+      "organizations": [
+        {
+          "slug": "aersale-techops",
+          "name": "AerSale TechOps",
+          "intent": "fill_existing",
+          "scope_note": "Для объёма — выполненные проверки воздушных судов на базовом ТО, с указанием площадок и даты. Для внешней выручки — граница сторонних клиентов либо явное подтверждение элиминации внутренних операций в полной выручке TechOps. Уже принятое значение по строке MRO services содержит только часть сегмента и не служит заменой.",
+          "gaps": [
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"},
+            {"metric": "external_revenue", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "external_revenue", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "external_revenue", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"}
+          ],
+          "source_hints": [
+            {"url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm", "kind": "primary_lead", "hint": "Form 10-K FY2025, Part I Business, TechOps и Repair Facilities; Part II сегментные данные"},
+            {"url": "https://www.sec.gov/Archives/edgar/data/1754170/000155837025002624/asle-20241231x10k.htm", "kind": "primary_lead", "hint": "Form 10-K FY2024, TechOps и состав площадок, FY2024/23"}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-mro-aersale-techops-2023-2025.json"
+    },
+    {
+      "id": "gaps-mro-storm-aviation-2023-2025",
+      "category": "mro",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Найти назначенные годовые показатели по фактически оказанным услугам гражданского ТОиР и тому же отчётному периметру.",
+      "organizations": [
+        {
+          "slug": "storm-aviation",
+          "name": "Storm Aviation",
+          "intent": "fill_existing",
+          "scope_note": "Для британского юрлица искать выполненные проверки базового ТО на Прествике и обслуженные рейсы линейной сети по году с сопоставимым периметром. Мощность ангара и перечень станций служат контекстом, объём работ подтверждать числом выполненных работ.",
+          "gaps": [
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"},
+            {"metric": "line_maintenance_events", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "line_maintenance_events", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "line_maintenance_events", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"}
+          ],
+          "source_hints": [
+            {"url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document", "kind": "document", "hint": "Strategic Report, классификация деятельности, FY2025/24", "pages": [4, 5, 22]},
+            {"url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzQ4MDUzNDQzOWFkaXF6a2N4/document", "kind": "document", "hint": "Strategic Report, сопоставимый период FY2024/23", "pages": [4, 5, 23]},
+            {"url": "https://www.stormaviation.com/storm-aviation-strengthens-presence-at-glasgow-prestwick-airport/", "kind": "primary_lead", "hint": "Операции базового ТО на Прествике"},
+            {"url": "https://www.stormaviation.com/line-maintenance/", "kind": "primary_lead", "hint": "Сеть линейных станций"}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-mro-storm-aviation-2023-2025.json"
+    },
+    {
+      "id": "gaps-mro-joramco-2023-2025",
+      "category": "mro",
+      "priority": "P1",
+      "status": "ready",
+      "objective": "Найти назначенные годовые показатели по фактически оказанным услугам гражданского ТОиР и тому же отчётному периметру.",
+      "organizations": [
+        {
+          "slug": "joramco",
+          "name": "Joramco",
+          "intent": "fill_existing",
+          "scope_note": "Искать число реально выполненных базовых проверок по каждому из трёх годов на площадке в Аммане. DAE за 2024 год раскрывает более 300 проверок, за 2025 год — более 320 работ с включением парковки и хранения. Нужны отдельно выполненные базовые проверки без этих операций и подтверждённое годовое число. Число линий, часы и отдельные договоры в проверки не пересчитывать.",
+          "gaps": [
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2023-01-01", "end": "2023-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2024-01-01", "end": "2024-12-31"},
+            {"metric": "base_maintenance_checks", "period_kind": "year", "start": "2025-01-01", "end": "2025-12-31"}
+          ],
+          "source_hints": [
+            {"url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf", "kind": "document", "hint": "Коммерческий обзор и сегмент, FY2025/24", "pages": [12, 83]},
+            {"url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf", "kind": "document", "hint": "Коммерческий обзор и сегмент, FY2024/23", "pages": [12, 85]},
+            {"url": "https://icd.gov.ae/wp-content/uploads/2025/05/ICD-AR2024-Full-Report.pdf", "kind": "document", "hint": "Joramco, фактические человеко-часы 2024 и справочный ориентир проверок", "pages": [36]},
+            {"url": "https://dubaiaerospace.com/2025/01/02/dae-announces-full-year-2024-business-and-operational-highlights/", "kind": "primary_lead", "hint": "Более 300 выполненных проверок в 2024"},
+            {"url": "https://dubaiaerospace.com/2026/01/05/dae-announces-full-year-2025-business-and-operational-highlights/", "kind": "primary_lead", "hint": "Более 320 работ в 2025, включая парковку и хранение"},
+            {"url": "https://www.joramco.com.jo/cmsdev/about-us", "kind": "primary_lead", "hint": "Корпоративные раскрытия с возможной статистикой годового объёма"}
+          ]
+        }
+      ],
+      "output": "drafts/industry-arena/2026-12-01/gaps-mro-joramco-2023-2025.json"
     },
     {
       "id": "history-2021-airline-north-america",

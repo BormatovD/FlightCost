@@ -8,10 +8,16 @@ export const defaults = {
     'deliveries', 'backlog', 'revenue', 'external_revenue', 'operating_margin', 'operating_income',
     'ebitda', 'adjusted_operating_margin', 'adjusted_operating_income',
   ] },
-  lessors: { ids: ['aercap', 'boc-aviation'], metrics: ['owned_aircraft', 'managed_aircraft', 'aircraft_on_order', 'new_aircraft_commitments'] },
+  lessors: { ids: ['aercap', 'boc-aviation'], metrics: [
+    'owned_aircraft', 'managed_aircraft', 'aircraft_on_order', 'new_aircraft_commitments',
+    'lease_revenue', 'aircraft_lease_revenue', 'revenue', 'revenue_and_other_income', 'net_profit',
+    'pretax_profit', 'pretax_profit_excluding_insurance', 'average_age_years', 'remaining_lease_years',
+  ] },
   mro: { ids: ['lufthansa-technik', 'afi-klm-em'], metrics: [
     'revenue', 'external_revenue', 'operating_margin', 'operating_income',
-    'adjusted_operating_margin', 'adjusted_operating_income', 'base_maintenance_checks', 'line_maintenance_events',
+    'adjusted_operating_margin', 'adjusted_operating_income', 'adjusted_ebitda', 'adjusted_ebitda_margin', 'net_profit',
+    'mro_service_revenue', 'line_maintenance_revenue', 'base_maintenance_revenue',
+    'base_maintenance_checks', 'line_maintenance_events', 'engine_shop_visits', 'engines_overhauled',
   ] },
 };
 

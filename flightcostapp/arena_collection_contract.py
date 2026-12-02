@@ -15,6 +15,7 @@ _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 _PRIORITIES = ("P0", "P1", "P2")
 _PERIODS = {"year", "half", "quarter", "ytd", "month", "snapshot", "event", "plan"}
+MAX_COLLECTION_INPUT_BYTES = 320 * 1024
 _KNOWN_METRICS_PER_ORG = 48
 _MAX_GAPS_PER_ORG = 160
 _MAX_DRAFT_BYTES = 1_000_000
@@ -38,7 +39,8 @@ _EXPECTED_UNITS = {
         "revenue", "external_revenue", "operating_profit", "operating_income", "operating_expenses",
         "operating_expense", "fuel_expense", "adjusted_operating_income", "ebitda", "adjusted_ebitda",
         "lease_revenue", "net_profit", "average_lease_assets", "revenue_and_other_income",
-        "profit_from_continuing_operations",
+        "profit_from_continuing_operations", "mro_service_revenue", "mro_service_gross_profit",
+        "line_maintenance_revenue", "base_maintenance_revenue", "component_manufacture_repair_revenue",
     )},
     **{metric: {"percent"} for metric in (
         "operating_margin", "adjusted_operating_margin", "adjusted_ebitda_margin", "load_factor",

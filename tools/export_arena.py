@@ -30,7 +30,9 @@ AIRLINE_METRICS = {
 MONEY = {"revenue", "external_revenue", "operating_profit", "net_profit", *AMOUNTS.values(),
          "operating_expense_before_other_income", "operating_income", "adjusted_operating_income",
          "ebitda", "adjusted_ebitda", "adjusted_net_profit", "associates_profit", "joint_ventures_profit",
-         "lease_revenue", "revenue_and_other_income"}
+         "lease_revenue", "revenue_and_other_income", "mro_service_revenue", "mro_service_gross_profit",
+         "line_maintenance_revenue", "base_maintenance_revenue", "component_manufacture_repair_revenue",
+         "aircraft_lease_revenue", "pretax_profit", "pretax_profit_excluding_insurance"}
 PERCENT = {"operating_margin", "adjusted_operating_margin", "load_factor", "ebitda_margin",
            "adjusted_ebitda_margin"}
 AIRCRAFT = {"deliveries", "backlog", "fleet_size", "owned_aircraft", "managed_aircraft", "aircraft_on_order",
@@ -97,7 +99,8 @@ def unit_for(metric):
             "block_hours": "hours", "flight_hours": "hours", "flights": "flights", "employees": "people",
             "fuel_mass": "tonnes", "fuel_energy": "gigajoules", "rask": "currency_per_ask",
             "cask": "currency_per_ask", "cask_ex_fuel": "currency_per_ask",
-            "average_age_years": "years",
+            "average_age_years": "years", "remaining_lease_years": "years", "engine_shop_visits": "visits",
+            "engines_overhauled": "engines",
             "base_maintenance_checks": "checks", "line_maintenance_events": "flights"}[metric]
 
 
@@ -330,7 +333,7 @@ def main():
         orgs = {**airlines(db, as_of), **manufacturers(db), **other_organizations()}
     for filename in ("accepted-pilots.json", "new-civil-manufacturers.json",
                      "accepted-collection-2026-11-30.json", "accepted-collection-2026-12-01.json",
-                     "accepted-collection-2026-12-02.json"):
+                     "accepted-collection-2026-12-02.json", "accepted-manufacturers-services-2026-12-02.json"):
         append_accepted_collection(orgs, read(HISTORY / filename))
     append_observations(orgs, read(HISTORY / "airline-history-2021-2022.json"))
     append_observations(orgs, read(HISTORY / "profile-finance.json")["observations"], priority=6)
