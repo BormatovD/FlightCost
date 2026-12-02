@@ -516,6 +516,8 @@ TICKET_AIRPORTS = {
     "SAME": "AR", "SCTL": "CL", "LEMD": "ES", "VHHH": "HK", "RJTT": "JP",
     "SPJC": "PE", "SKBO": "CO", "SPZO": "PE", "VOGA": "IN", "VIDP": "IN",
     "OMDB": "AE", "DTTA": "TN",
+    "FABL": "ZA", "FAEL": "ZA", "FAGG": "ZA", "FAKM": "ZA", "FAPE": "ZA",
+    "FAUP": "ZA", "FAOR": "ZA", "FYWH": "NA",
 }
 
 
@@ -553,6 +555,20 @@ class ConfirmedTicketFees(unittest.TestCase):
         self.assertEqual(onward["collection"], "ticket")
         self.assertFalse(onward["estimated"])
         self.assertIsNone(_ticket_quote("MMMX", "KLAX", "2026-12-31", issue="2026-04-01", final="MMUN"))
+
+    def test_acsa_psc_is_confirmed_only_for_eligible_domestic_direct_departures(self):
+        for airport in ("FABL", "FAEL", "FAGG", "FAKM", "FAPE", "FAUP"):
+            with self.subTest(airport=airport):
+                issued = "2026-03-15"
+                fee = _ticket_quote(airport, "FAOR", "2026-04-01", final="FAOR", issue=issued)
+                self.assertEqual((fee["payer"], fee["collection"], fee["estimated"]),
+                                 ("passenger", "ticket", False))
+                self.assertEqual((_ticket_line(fee)["code"], _ticket_line(fee)["amount"]),
+                                 ("psc", 17879.88))
+                self.assertIsNone(_ticket_quote(airport, "FAOR", "2026-03-31", final="FAOR", issue=issued))
+                self.assertIsNone(_ticket_quote(airport, "FAOR", "2026-04-01", final="FYWH", issue=issued))
+                self.assertIsNone(_ticket_quote(airport, "FAOR", "2026-04-01", final="FAOR",
+                                                issue=issued, eligible=None))
 
     def test_mexico_city_rejects_either_date_outside_the_notice(self):
         for travel, issue in (("2026-03-31", "2026-03-31"), ("2026-04-01", "2026-03-31"),

@@ -332,3 +332,101 @@ VOGA:
   collection: ticket
   valid_to: '2028-04-01'
   source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+
+# ACSA domestic PSC, Notice 3720 Annexure C, printed VAT-inclusive column.
+FABL:
+- id: fabl_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAEL:
+- id: fael_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAGG:
+- id: fagg_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAKM:
+- id: fakm_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAPE:
+- id: fape_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAUP:
+- id: faup_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
