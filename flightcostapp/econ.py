@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 from .airspace import billing_zones, crossing
-from .charge_components import component_estimates
+from .charge_components import ESTIMATABLE_CODES, component_estimates
 from .charges import (CODE_RU, evaluate, load_rules, rule_nodes, parse_context_sets,
                       charge_caveats)
 from .navcharge import FORMULA_RU, charge as nav_charge
@@ -30,7 +30,8 @@ from . import categories as _cat
 from .overrides import Resolver, split_context
 from .fuel import (Airframe, BurnRef, ReserveSpec, airframe_from_openap, fit_burn,
                    required_runway_m, trip_fuel)
-from .passenger_fees import EXACT_TICKET_EVENTS, estimate_ticket_fees, legacy_ticket_code
+from .passenger_fees import (EXACT_TICKET_EVENTS, estimate_ticket_fees, legacy_ticket_code,
+                             passenger_charge_is_ticket_only)
 from .store import Store
 
 R_EARTH_NM = 3440.065
@@ -833,6 +834,8 @@ _PUBLIC_REGULAR_DEFAULTS = {
                      "VEMN", "VEMR", "VERC", "VERW", "VIGG", "VOAT", "VOBM", "VOBZ",
                      "VOCP", "VOGB", "VOHB", "VOMD", "VOMY", "VORY", "VOSM", "VOTK"),
                     {"revenue_landing": True}),
+    # Verified AAI civilian airports with chargeable scheduled landings.
+    **dict.fromkeys(("VEAY", "VEDO", "VOTP"), {"revenue_landing": True}),
     **dict.fromkeys(("ENAT", "ENBN", "ENBS", "ENBV", "UDYZ"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("ENFL", "ENHF", "ENHV", "ENKB", "ENKR", "ENLK", "ENMH"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("ENDU", "ENML", "ENMS", "ENNA", "ENOV", "ENRA"), {"carrier_type": "passenger"}),
@@ -1641,6 +1644,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
                   "близнецы могут означать только дефект, и расчёт будет "
                   "отказывать (решения 45 и 80)")
         unpriced = load_report.get("unpriced", [])
+        if not rules_ and not unpriced and passenger_charge_is_ticket_only(ap["icao"], as_of):
+            unpriced = [
+                {"code": code, "estimate": True, "reason": "Региональная оценка. UDF взимается через билет."}
+                for code in sorted(ESTIMATABLE_CODES - {"passenger"})
+            ]
         if not rules_ and not any(entry.get("estimate") for entry in unpriced):
             k_r, _, reg = regional_charge_k(ap["icao"])
             est = k_r * (APT_EST_MTOW * ac.mtow_t + APT_EST_PAX * pax)

@@ -134,6 +134,14 @@ def legacy_ticket_code(icao: str) -> str | None:
     )
 
 
+def passenger_charge_is_ticket_only(icao: str, day: str | date) -> bool:
+    """Whether to omit the passenger component of the regional operating estimate."""
+    for rule in _exact_catalog().get(icao, ()):
+        if rule.get("operating_passenger_inapplicable") and _in_period(date.fromisoformat(str(day)), rule):
+            return True
+    return False
+
+
 def estimate_ticket_fees(
     store, origin: dict, destination: dict, *, day, passengers: int,
     eligible: int | None = None, cargo: bool = False, transit: bool = False,

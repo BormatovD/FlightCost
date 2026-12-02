@@ -244,8 +244,25 @@ sources:
     переведённых аэропортов, включая Tirupati, Hindon, Gorakhpur, Ayodhya, Prayagraj и Shillong.
   monitoring_url: https://www.aai.aero/en/services/airport-charges
   limitations: Аэропорты перечислены по названию. Перед применением сверять ICAO, статус AERA major, гражданский
-    сегмент и допуск регулярных рейсов. Отдельный документ с датой перехода конкретного аэропорта пока не подтверждён.
+    сегмент и допуск регулярных рейсов. Это ранний перечень AAI. Для состава кластеров использовать подписанный
+    AIC 07/2026, который уточняет класс Juhu. Дату перехода 1 июня 2026 года публикует указатель оператора.
   sha256: f0506b763e06aa5a42a2d8f847b4c5cc456f634018157f9ee63e5587c52d5e4b
+- id: in-dgca-aic-07-2026-clusters
+  market: IN
+  country: Индия
+  role: scope
+  publisher: Directorate General of Civil Aviation / Ministry of Civil Aviation
+  url: https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf
+  status: verified
+  prefixes: *id001
+  scope: Актуальный подписанный список FY 2026–27. Среди 88 аэропортов AAI 18 относятся к C1, 35 к C2 и 35 к C3.
+  section: AIC 07/2026 от 30 июля 2026 года, PDF с. 2–5
+  date_evidence: Дата выпуска AIC 30 июля. Смена кластеров с 1 июня указана в тарифном индексе AAI.
+  monitoring_url: https://www.aai.aero/en/services/airport-charges
+  limitations: Числа находятся в годовой карте AIC 06/2023. Для билетов, выпущенных до даты смены кластера,
+    порядок переоценки требует отдельных указаний оператора. Для гражданских анклавов принадлежность аэродрома
+    и перрона проверяется по AIP и документам оператора.
+  sha256: 20bc9b0039e66e74d058f6266fe34bff1926a8cbd1eb6b2afa199951b2b3e870
 - id: in-aai-non-major-2026-rate-card-scan
   market: IN
   country: Индия
