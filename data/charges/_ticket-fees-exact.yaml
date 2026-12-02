@@ -1031,7 +1031,7 @@ VAJM:
   event: local_departure
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
-# VAKS: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VAKS: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
 VAKS:
 - id: vaks_aai_udf_departure_2026
   code: udf
@@ -1048,7 +1048,7 @@ VAKS:
   event: local_departure
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
-# VAPR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VAPR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
 VAPR:
 - id: vapr_aai_udf_departure_2026
   code: udf
@@ -1099,7 +1099,7 @@ VEAY:
   event: local_departure
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
-# VECX: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VECX: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
 VECX:
 - id: vecx_aai_udf_departure_2026
   code: udf
@@ -1116,7 +1116,7 @@ VECX:
   event: local_departure
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
-# VEDH: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VEDH: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
 VEDH:
 - id: vedh_aai_udf_departure_2026
   code: udf
@@ -1134,7 +1134,7 @@ VEDH:
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
   operating_passenger_inapplicable: true
-# VEDO: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VEDO: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
 VEDO:
 - id: vedo_aai_udf_departure_2026
   code: udf
@@ -1169,7 +1169,7 @@ VEJT:
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
   operating_passenger_inapplicable: true
-# VEKU: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VEKU: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
 VEKU:
 - id: veku_aai_udf_departure_2026
   code: udf
@@ -1239,6 +1239,24 @@ VIAX:
   event: local_departure
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIBK: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIBK:
+- id: vibk_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
 # VIBY: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
 VIBY:
 - id: viby_aai_udf_departure_2026
@@ -1377,7 +1395,7 @@ VILH:
   collection: ticket
   source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
   operating_passenger_inapplicable: true
-# VISM: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+# VISM: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
 VISM:
 - id: vism_aai_udf_departure_2026
   code: udf

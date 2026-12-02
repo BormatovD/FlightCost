@@ -7,7 +7,7 @@
   "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
   "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf",
   "publisher": "Airports Authority of India",
-  "icao_note": "SHIMLA, C3, DGCA AIC 07/2026 (https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3). Регулярные рейсы: https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=9.",
+  "icao_note": "SHIMLA, C3, DGCA AIC 07/2026 (https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4). Регулярные рейсы: https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=9.",
   "rules": [
     {
       "code": "landing",
