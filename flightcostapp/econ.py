@@ -828,6 +828,12 @@ _PUBLIC_REGULAR_DEFAULTS = {
     **dict.fromkeys(("ENAT", "ENBN", "ENBS", "ENBV", "UDYZ"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("ENFL", "ENHF", "ENHV", "ENKB", "ENKR", "ENLK", "ENMH"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("ENDU", "ENML", "ENMS", "ENNA", "ENOV", "ENRA"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("ENBL", "ENGM", "ENHK", "ENNM", "ENRM", "ENRO", "ENRS", "ENSB",
+                     "ENSD", "ENSG", "ENSH", "ENSK", "ENSR", "ENSS", "ENST", "ENVD"),
+                    {"carrier_type": "passenger"}),
+    **dict.fromkeys(("GCFV", "GCHI", "GCLA", "GCRR", "GCXO", "GEML", "LEAB", "LEAM",
+                     "LEAS", "LEBA", "LEBG", "LEBZ", "LEGE", "LERS", "LEZG"),
+                    {"carrier_type": "passenger", "revenue_landing": True}),
     **dict.fromkeys(("OJAI", "RCTP", "VCBI", "VVNB", "VVTS", "WMKK", "YSSY"), _PUBLIC_REGULAR_OPERATION),
     "FIMP": {"revenue_landing": True},
     "VRMM": {"carrier_type": "passenger", "revenue_landing": True},
@@ -937,13 +943,17 @@ def charge_context(ap: dict, other: dict, ac: Aircraft, *, pax: float,
     `evaluate` теперь называет статьи, потерянные из-за неизвестного
     значения, вместо того чтобы молча их ронять.
     """
-    from .charges import SERVICE_INPUT_DOMAINS
+    from .charges import LOCAL_MOVEMENT_TIMES, SERVICE_INPUT_DOMAINS, parse_context_value
     bad = set(service_inputs) - set(SERVICE_INPUT_DOMAINS)
     if bad:
         raise TypeError(f"неизвестные входы аэропортовых услуг: {sorted(bad)}")
+    inputs = {key: service_inputs.get(key) for key in SERVICE_INPUT_DOMAINS}
+    for key in LOCAL_MOVEMENT_TIMES:
+        if inputs[key] is not None:
+            inputs[key] = parse_context_value(key, inputs[key])
     dest = dest_step(other["country"])
     return {
-        **{k: service_inputs.get(k) for k in SERVICE_INPUT_DOMAINS},
+        **inputs,
         # величины
         "mtow_t": ac.mtow_t, "mlw_t": getattr(ac, "mlw_t", None),
         "pax": pax, "cargo_kg": cargo_kg,
@@ -1806,6 +1816,8 @@ def route_economics(store: Store, origin: str, destination: str, *,
                          fx=lambda cur: store.value("fx", cur, as_of),
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
+        if report.get("takeoff_base") and "parking" in report["calculated_codes"]:
+            lines.setdefault("parking", 0.0)
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
         if fallback_codes:
@@ -1897,9 +1909,14 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 label = "MLW" if r.mass_basis == "mlw" else "MTOW"
                 rounding = f", округление {r.round_mass}" if r.round_mass else ""
                 threshold = f", масса сверх {r.threshold:g} т" if r.threshold else ""
+                bands = (", доли ставки по порогам " + ", ".join(
+                    f"{start:g} → {share:.0%}" for start, share in r.mass_bands) if r.mass_bands else "")
+                money = f", до целой {r.currency} за движение" if r.round_amount else ""
                 mass_notes.append(f"{label} {mass_t:g} т, {r.rate:g} {r.currency}/"
-                                  f"{r.rate_unit}{threshold}{rounding}")
-            rec(G5, f"Сбор {ap['icao']}: {CODE_RU.get(code, code)}",
+                                  f"{r.rate_unit}{threshold}{rounding}{bands}{money}")
+            label = ("базовый взлётный сбор" if code == "landing" and report.get("takeoff_base")
+                     else CODE_RU.get(code, code))
+            rec(G5, f"Сбор {ap['icao']}: {label}",
                 f"правило airport_charge/{ap['icao']}/{code}",
                 "; ".join(mass_notes),
                 amount, "EUR", "store",

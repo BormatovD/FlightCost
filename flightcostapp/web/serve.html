@@ -1982,11 +1982,15 @@ function airportCard(icao){
       const gaps = LAST.charge_gaps?.[icao] || {};
       const projected = gaps.pax_from_load?.codes || [];
       const lost = (gaps.lost_codes || []).filter(code => !Object.hasOwn(estimates, code))
-        .concat(gaps.missing_data || []);
+        .concat(gaps.missing_data || [])
+        .map(code => code === "night_movement" ? CODE_RU[code] : code);
       return head + `<table class="ac-t"><tbody>` + rows.map(([code, amount, estimate]) => {
         const note = estimate ? _t("оценка по региону") : projected.includes(code)
-          ? _t("число пассажиров по загрузке") : "";
-        return `<tr><td>${esc(CODE_RU[code] || code)}${note ? ` <small>· ${note}</small>` : ""}</td>
+          ? _t("число пассажиров по загрузке")
+          : code === "parking" && amount === 0 && gaps.takeoff_base ? _t("входит во взлётный сбор") : "";
+        const label = code === "landing" && !estimate && gaps.takeoff_base
+          ? _t("базовый взлётный сбор") : (CODE_RU[code] || code);
+        return `<tr><td>${esc(label)}${note ? ` <small>· ${note}</small>` : ""}</td>
          <td class="v">${fUpTo1(M(amount))}</td></tr>`;
       }).join("")
         + (lost.length ? `<tr><td class="ac-bad">${esc(
@@ -2013,6 +2017,7 @@ function airportCard(icao){
 const CODE_RU = {
   landing: _t("посадка"), landing_pax: _t("посадка, пасс."), landing_invest: _t("посадка, инвест. часть"),
   landing_night: _t("посадка, ночная надбавка"), pbb: _t("телетрап"), bhs: _t("багажная система"),
+  night_movement: _t("ночная надбавка за движение"),
   passenger: _t("пассажирский"),
   security: _t("безопасность"), prm: _t("маломобильные"), noise: _t("шум"),
   noise_program: _t("программа шума"), parking: _t("стоянка"),
