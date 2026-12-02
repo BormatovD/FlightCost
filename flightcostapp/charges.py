@@ -328,6 +328,7 @@ SERVICE_INPUT_DOMAINS = {
     "souls_on_board": (0.0, 2000.0),
     "parking_area": {"none", "remote", "contact", "tier1", "tier2"},
     "parking_chargeable": {True, False},
+    "rcs_eligible": {True, False},  # подтверждённая льгота UDAN для конкретного рейса
     "parking_credit": {True, False},
     "cargo_apron_use": {True, False},
     "joint_use": {True, False},
