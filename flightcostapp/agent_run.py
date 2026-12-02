@@ -302,8 +302,11 @@ CHARGES_TASK = """# Задание: тариф аэропорта {icao} ({city}
 {have_doc}
 
 Открой in/charge-sources.json. В списке sources есть локальные копии и официальные адреса.
-Для PDF читай подготовленные in/charge-source-*.txt. Если текста нет, ищи официальную
-текстовую версию или укажи недоступность текста в doubts.
+Для PDF читай подготовленные in/charge-source-*.txt. Если в источнике есть pdf_pages,
+файл в рабочей папке содержит только эти страницы оригинала в указанном порядке.
+В source_note ссылайся на номер в оригинале. Для большого PDF пользуйся подготовленным
+текстом и страницами. Если текста нет, ищи официальную текстовую версию или укажи
+недоступность текста в doubts.
 Если действующая редакция не называет день, ищи его на официальной странице оператора,
 в действующем решении регулятора, AIP GEN 4.1 или AIC. Используй web_fetch и ссылки с
 официальной страницы. Поле official_hosts перечисляет подтверждённые в плане домены.
@@ -584,8 +587,10 @@ def extract_text(src: Path) -> str | None:
     try:
         if ext == ".pdf":
             from pypdf import PdfReader
-            r = PdfReader(str(src))
-            return "\n".join(f"=== стр. {i} ===\n{(p.extract_text() or '')}" for i, p in enumerate(r.pages, 1))
+            with src.open("rb") as stream:
+                reader = PdfReader(stream)
+                return "\n".join(f"=== стр. {i} ===\n{(p.extract_text() or '')}"
+                                 for i, p in enumerate(reader.pages, 1))
         if ext == ".xlsx":
             from openpyxl import load_workbook
             wb = load_workbook(str(src), read_only=True, data_only=True)
@@ -613,6 +618,7 @@ QUOTA_ERRORS = ("insufficient_quota", "billing_hard_limit_reached", "project_spe
                 "credit_balance_exhausted")
 EXTRACT_TIMEOUT = 120
 EXTRACT_MEM = 1024 * 1024 * 1024
+MAX_SAMPLE_PDF_PAGES = 12
 
 
 def _limits():                                   # в дочернем процессе, до exec
@@ -639,17 +645,64 @@ def extract_text_safe(src: Path) -> str | None:
     if src.suffix.lower() not in (".pdf", ".xlsx", ".csv"):
         return None
     try:
-        r = subprocess.run([sys.executable, "-m", "flightcostapp.agent_run", "--extract", str(src)],
-                           capture_output=True, timeout=EXTRACT_TIMEOUT + 10, preexec_fn=_limits,
-                           env={k: v for k, v in os.environ.items()
-                                if k not in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY",
-                                             "FCA_OPENAI_KEY_FILE", "CREDENTIALS_DIRECTORY"}},
-                           cwd=str(ROOT))
+        r = _run_extractor("--extract", str(src))
     except subprocess.TimeoutExpired:
         return f"(текст не извлечён: разбор дольше {EXTRACT_TIMEOUT} с)"
     if r.returncode != 0:
         return f"(текст не извлечён: код {r.returncode})"
     return r.stdout.decode("utf-8", "replace")
+
+
+def _run_extractor(*args, limits=_limits):
+    return subprocess.run([sys.executable, "-m", "flightcostapp.agent_run", *args],
+                          capture_output=True, timeout=EXTRACT_TIMEOUT + 10, preexec_fn=limits,
+                          env={k: v for k, v in os.environ.items()
+                               if k not in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY",
+                                            "FCA_OPENAI_KEY_FILE", "CREDENTIALS_DIRECTORY"}},
+                          cwd=str(ROOT))
+
+
+def pdf_sample_pages(values) -> tuple[int, ...]:
+    if (not isinstance(values, (list, tuple)) or not 1 <= len(values) <= MAX_SAMPLE_PDF_PAGES
+            or any(type(page) is not int or page < 1 for page in values)):
+        return ()
+    return tuple(sorted(set(values)))
+
+
+def _pdf_sample_limits():
+    import resource
+
+    _limits()
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_DOC, MAX_DOC))
+
+
+def extract_pdf_pages_safe(src: Path, destination: Path, pages) -> bool:
+    pages = pdf_sample_pages(pages)
+    if not pages:
+        return False
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        sample = Path(temp) / "sample.pdf"
+        try:
+            result = _run_extractor("--extract-pdf-pages", str(src), str(sample),
+                                    ",".join(map(str, pages)), limits=_pdf_sample_limits)
+        except (OSError, subprocess.SubprocessError):
+            return False
+        if result.returncode or not sample.is_file() or not 0 < sample.stat().st_size <= MAX_DOC:
+            return False
+        sample.replace(destination)
+        return True
+
+
+def _extract_pdf_pages(src: Path, destination: Path, pages: tuple[int, ...]) -> None:
+    from pypdf import PdfReader, PdfWriter
+
+    with src.open("rb") as stream:
+        reader = PdfReader(stream)
+        writer = PdfWriter()
+        for page in pages:
+            writer.add_page(reader.pages[page - 1], excluded_keys=("/Annots", "/AA"))
+        with destination.open("wb") as target:
+            writer.write(target)
 
 
 def check_quotes(proposal: dict, corpus: str) -> list[str]:
@@ -2121,9 +2174,11 @@ def main(argv=None) -> int:
     p.add_argument("--finish-run", help="prices: собрать сохранённый прогон без вызова модели")
     p.add_argument("--check", action="store_true")
     p.add_argument("--extract", help=argparse.SUPPRESS)       # служебное: текст файла в stdout
+    p.add_argument("--extract-pdf-pages", nargs=3, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if a.finish_run is not None and (a.job != "prices" or a.only is not None or a.model is not None
-                                     or a.check or a.extract or not PRICE_RUN_NAME.fullmatch(a.finish_run)):
+                                     or a.check or a.extract or a.extract_pdf_pages
+                                     or not PRICE_RUN_NAME.fullmatch(a.finish_run)):
         p.error("--finish-run принимает имя сохранённого прогона prices")
     price_types = None
     if a.job == "prices" and a.only is not None:
@@ -2132,6 +2187,16 @@ def main(argv=None) -> int:
             p.error("prices --only принимает коды типов из списка PRICE_TYPES через запятую")
     if a.extract:
         sys.stdout.write(extract_text(Path(a.extract)) or "")
+        return 0
+    if a.extract_pdf_pages:
+        src, destination, numbers = a.extract_pdf_pages
+        try:
+            pages = pdf_sample_pages([int(page) for page in numbers.split(",")])
+        except ValueError:
+            return 2
+        if not pages:
+            return 2
+        _extract_pdf_pages(Path(src), Path(destination), pages)
         return 0
     r = Runner()
     if a.check or a.job in (None, "check"):

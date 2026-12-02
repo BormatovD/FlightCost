@@ -19,9 +19,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
-MAX_BYTES = 30 * 1024 * 1024
+MIB = 1024 * 1024
+MAX_BYTES = 30 * MIB
+MAX_PDF_BYTES = 160 * MIB
+CHUNK_SIZE = MIB
 MAX_AGE = 24 * 60 * 60
 NETWORK_TIMEOUT = 25
+DOWNLOAD_TIMEOUT = 180
+PDF_DOWNLOAD_TIMEOUT = 480
+PDF_MAGIC = b"%PDF-"
 REDIRECTS = frozenset({301, 302, 303, 307, 308})
 HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
@@ -90,7 +96,39 @@ def _public_https(host: str, context: ssl.SSLContext) -> http.client.HTTPSConnec
     raise OSError("Не удалось подключиться к первоисточнику") from last_error
 
 
-def _fetch(url: str, allowed_hosts: set[str]) -> tuple[str, bytes]:
+def _check_size(size: int, limit: int) -> None:
+    if size > limit:
+        raise ValueError(f"Документ превышает предел {limit // MIB} МиБ")
+
+
+def _save_response(response: http.client.HTTPResponse, destination: Path) -> None:
+    declared = response.length
+    if declared is not None:
+        _check_size(declared, MAX_PDF_BYTES)
+    started = time.monotonic()
+    header = response.read(len(PDF_MAGIC))
+    is_pdf = header == PDF_MAGIC
+    limit = MAX_PDF_BYTES if is_pdf else MAX_BYTES
+    deadline = started + (PDF_DOWNLOAD_TIMEOUT if is_pdf else DOWNLOAD_TIMEOUT)
+    if declared is not None:
+        _check_size(declared, limit)
+    received = len(header)
+    _check_size(received, limit)
+    with destination.open("wb") as stream:
+        stream.write(header)
+        while time.monotonic() < deadline:
+            block = response.read1(min(CHUNK_SIZE, limit - received + 1))
+            if not block:
+                if declared is not None and received != declared:
+                    raise OSError("Первоисточник передал документ не полностью")
+                return
+            received += len(block)
+            _check_size(received, limit)
+            stream.write(block)
+    raise TimeoutError("Загрузка документа превысила допустимое время")
+
+
+def _fetch(url: str, allowed_hosts: set[str], destination: Path | None = None) -> str | tuple[str, bytes]:
     context = ssl.create_default_context()
     for _ in range(6):
         url = _allowed_url(url, allowed_hosts)
@@ -107,9 +145,12 @@ def _fetch(url: str, allowed_hosts: set[str]) -> tuple[str, bytes]:
                     continue
                 if response.status != 200:
                     raise OSError(f"Первоисточник вернул HTTP {response.status}")
-                if response.length is not None and response.length > MAX_BYTES:
-                    raise ValueError("Документ превышает предел 30 МБ")
-                return url, response.read(MAX_BYTES + 1)
+                if destination is None:
+                    if response.length is not None:
+                        _check_size(response.length, MAX_BYTES)
+                    return url, response.read(MAX_BYTES + 1)
+                _save_response(response, destination)
+                return url
     raise ValueError("Слишком много перенаправлений первоисточника")
 
 
@@ -199,17 +240,22 @@ class SourceCache:
             cached = self._cached(record, documents, hosts)
             if cached is not None:
                 return cached
-            final_url, body = self.fetch(url, hosts.copy())
-            final_url = _allowed_url(final_url, hosts)
-            if not body or len(body) > MAX_BYTES:
-                raise ValueError("Первоисточник вернул пустой документ или документ больше 30 МБ")
-            digest = hashlib.sha256(body).hexdigest()
-            name = "source.pdf" if body.startswith(b"%PDF-") else "source.html"
-            artifact = documents / digest
-            if not artifact.exists():
-                with TemporaryDirectory(dir=documents) as temp:
-                    staging = Path(temp)
-                    (staging / name).write_bytes(body)
+            with TemporaryDirectory(dir=documents) as temp:
+                staging = Path(temp)
+                incoming = staging / "download"
+                final_url = _allowed_url(self.fetch(url, hosts.copy(), incoming), hosts)
+                with incoming.open("rb") as stream:
+                    header = stream.read(len(PDF_MAGIC))
+                    if not header:
+                        raise ValueError("Первоисточник вернул пустой документ")
+                    is_pdf = header == PDF_MAGIC
+                    _check_size(incoming.stat().st_size, MAX_PDF_BYTES if is_pdf else MAX_BYTES)
+                    stream.seek(0)
+                    digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                name = "source.pdf" if is_pdf else "source.html"
+                artifact = documents / digest
+                if not artifact.exists():
+                    incoming.rename(staging / name)
                     (staging / "text.txt").write_text(self.extract(staging / name) or "", "utf-8")
                     staging.rename(artifact)
             metadata = {"url": final_url, "sha256": digest, "name": name, "checked_at": self.now()}

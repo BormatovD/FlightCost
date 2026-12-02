@@ -1,8 +1,14 @@
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+from pypdf import PdfReader, PdfWriter
+
+from flightcostapp import tariff_provenance
 from flightcostapp.agent_run import pick_charges, validate_charges_draft
 from flightcostapp.parsers import airport_charges
 from flightcostapp.tariff_provenance import EvidenceNeeded, Provenance, source_plan
@@ -38,9 +44,10 @@ class TariffProvenanceTests(unittest.TestCase):
         self.calls = []
         self.now = 100_000
 
-        def fetch(url, hosts):
+        def fetch(url, hosts, destination):
             self.calls.append(url)
-            return url, self.bodies[url].encode()
+            destination.write_bytes(self.bodies[url].encode())
+            return url
 
         self.cache = SourceCache(self.directory / 'cache', fetch=fetch, now=lambda: self.now)
 
@@ -101,6 +108,55 @@ class TariffProvenanceTests(unittest.TestCase):
         self.assertIn(DECISION, fact.source_note)
         self.assertTrue(fact.note.endswith(RATE))
         self.assertFalse(context.get('parsed_prefixes'))
+
+    def test_large_scanned_pdf_keeps_original_in_cache_and_exposes_only_selected_pages(self):
+        url = 'https://airport.example/tariffs.pdf'
+        output = BytesIO()
+        writer = PdfWriter()
+        for width in (100, 200, 300):
+            writer.add_blank_page(width=width, height=400)
+        writer.write(output)
+        original = output.getvalue()
+        digest = sha256(original).hexdigest()
+
+        def fetch(url, hosts, destination):
+            destination.write_bytes(original)
+            return url
+
+        cache = SourceCache(self.directory / 'pdf-cache', fetch=fetch)
+        for page_selection in ([1, 3], None):
+            with self.subTest(page_selection=page_selection):
+                ws = self.directory / ('selected' if page_selection else 'no-selection')
+                (ws / 'in').mkdir(parents=True)
+                reference = {'airports': ['ENBR'], 'url': url}
+                if page_selection:
+                    reference['pdf_pages'] = page_selection
+                registry = {'version': 1, 'sources': [reference]}
+                plan = source_plan({}, {'url': url}, 'ENBR', {}, registry)
+                process = Provenance(plan, cache, self.directory / 'shared', ws)
+                with patch.object(tariff_provenance, 'MAX_BYTES', len(original) - 1):
+                    process.prepare()
+
+                manifest = json.loads((ws / 'in' / 'charge-sources.json').read_text())
+                entry, = manifest['sources']
+                self.assertEqual(entry['sha256'], digest)
+                self.assertEqual(entry['bytes'], len(original))
+                self.assertTrue(entry['original_cached'])
+                self.assertNotIn('text', entry)
+                self.assertEqual(list((ws / 'in').glob('*.txt')), [])
+                cached = process.document(url)
+                self.assertEqual((cached.sha256, cached.path.read_bytes()), (digest, original))
+                if page_selection:
+                    self.assertEqual(entry['pdf_pages'], page_selection)
+                    self.assertEqual(manifest['source_registry'][0]['pdf_pages'], page_selection)
+                    sample = ws / entry['file']
+                    self.assertEqual(list((ws / 'in').glob('*.pdf')), [sample])
+                    self.assertEqual([int(page.mediabox.width) for page in PdfReader(sample).pages],
+                                     [100, 300])
+                else:
+                    self.assertNotIn('file', entry)
+                    self.assertNotIn('pdf_pages', entry)
+                    self.assertEqual(list((ws / 'in').glob('*.pdf')), [])
 
     def test_network_proof_cannot_cross_article_airport_or_date(self):
         ws, process = self.workspace('ENBR')
