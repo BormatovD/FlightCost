@@ -514,8 +514,8 @@ TICKET_AIRPORTS = {
     "MMMX": "MX", "MMUN": "MX", "MMGL": "MX", "KLAX": "US",
     "SAEZ": "AR", "SACO": "AR", "SAAR": "AR", "SCEL": "CL", "SCIE": "CL",
     "SAME": "AR", "SCTL": "CL", "LEMD": "ES", "VHHH": "HK", "RJTT": "JP",
-    "SPJC": "PE", "SKBO": "CO", "SPZO": "PE", "VOGA": "IN", "VIDP": "IN",
-    "OMDB": "AE", "DTTA": "TN",
+    "SPJC": "PE", "SKBO": "CO", "SPZO": "PE", "VOGA": "IN", "VIDP": "IN", "VABB": "IN",
+    "OMDB": "AE", "DTTA": "TN", "VABP": "IN", "VOSM": "IN", "VOMY": "IN",
     "FABL": "ZA", "FAEL": "ZA", "FAGG": "ZA", "FAKM": "ZA", "FAPE": "ZA",
     "FAUP": "ZA", "FAOR": "ZA", "FYWH": "NA",
 }
@@ -638,6 +638,39 @@ class ConfirmedTicketFees(unittest.TestCase):
         self.assertIsNone(_ticket_quote("OMDB", "VOGA", "2028-04-01", final="VOGA", issue="2028-03-01", event="arrival"))
         self.assertIsNone(_ticket_quote("OMDB", "VOGA", "2027-04-01", final="VOGA", issue="2027-03-01",
                                 event="arrival", arrival_cargo=True))
+
+    def test_delhi_udf_separates_domestic_departure_and_arrival(self):
+        day = "2026-12-02"
+        issue = "2026-10-25"
+        for origin, destination, event, amount in (
+            ("VIDP", "VABB", "local_departure", 19092), ("VABB", "VIDP", "arrival", 8288),
+        ):
+            with self.subTest(event=event):
+                result = _ticket_quote(origin, destination, day, final=destination,
+                                       issue=issue, event=event)
+                self.assertEqual((result["airport"], result["event"], result["estimated"]),
+                                 ("VIDP", event, False))
+                line = _ticket_line(result)
+                self.assertEqual((line["amount"], line["currency"], line["tax_basis"]),
+                                 (amount, "INR", "before_gst"))
+                self.assertIsNone(_ticket_quote(origin, destination, day, final=destination,
+                                                issue="2025-04-15", event=event))
+        self.assertEqual(passenger_fees.legacy_ticket_code("VIDP"), "passenger")
+        self.assertIsNone(_ticket_quote("VIDP", "VABB", day, final="VABB", issue=issue, eligible=None))
+        self.assertIsNone(_ticket_quote("VIDP", "OMDB", day, final="OMDB", issue=issue))
+
+    def test_aai_udf_uses_travel_year_with_separate_initial_issue_cutoff(self):
+        for origin, rate in (("VABP", 782), ("VOSM", 689), ("VOMY", 203)):
+            with self.subTest(origin=origin):
+                result = _ticket_quote(origin, "VIDP", "2026-12-02",
+                                       final="VIDP", issue="2026-03-15")
+                self.assertEqual((_ticket_line(result)["rate"], _ticket_line(result)["amount"]),
+                                 (rate, 148 * rate))
+                for day, issue in (("2026-12-02", "2023-04-28"), ("2026-03-31", "2026-03-15"),
+                                   ("2027-04-01", "2026-12-01")):
+                    self.assertIsNone(_ticket_quote(origin, "VIDP", day, final="VIDP", issue=issue))
+                self.assertIsNone(_ticket_quote(origin, "VIDP", "2026-12-02",
+                                                final="OMDB", issue="2026-11-15"))
 
     def test_exact_zero_missing_inputs_unknown_dates_and_wrong_event(self):
         params = dict(final="MMUN", issue="2026-11-01")

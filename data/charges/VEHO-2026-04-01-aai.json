@@ -1,0 +1,173 @@
+{
+  "icao": "VEHO",
+  "valid_from": "2026-04-01",
+  "next_edition": "2027-04-01",
+  "checked_at": "2026-12-02",
+  "partial": true,
+  "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+  "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf",
+  "publisher": "Airports Authority of India",
+  "icao_note": "ITANAGAR (HOLONGI), кластер 2 в FY 2025–26 и FY 2026–27. Перечень AAI: https://www.aai.aero/sites/default/files/List%20of%20AAI%20Non-Major%20apts.pdf",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 92.17500000000001,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "mass_bands": [
+        [
+          0,
+          1.0
+        ],
+        [
+          10,
+          1.7534580960130186
+        ],
+        [
+          20,
+          3.439381611065907
+        ]
+      ],
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "return_technical": false,
+        "seats": [
+          79,
+          2000
+        ]
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2",
+      "source_note": "§1, кластер 2, внутренняя посадка, до GST. Региональное снижение 25% по примечанию 5 на стр. 26",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2",
+        "where": "Rate Card, печатная стр. 25",
+        "quote": "Effective from 1st April 2026 to 31st March 2027"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 193.64999999999998,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "mass_bands": [
+        [
+          0,
+          1.0
+        ],
+        [
+          10,
+          1.4682416731216112
+        ],
+        [
+          20,
+          2.8996901626646014
+        ],
+        [
+          50,
+          3.38574748257165
+        ],
+        [
+          100,
+          3.86289697908598
+        ]
+      ],
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true,
+        "return_technical": false,
+        "seats": [
+          79,
+          2000
+        ]
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=3",
+      "source_note": "§1, кластер 2, международная посадка, до GST. Региональное снижение 25% по примечанию 5 на стр. 26",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2",
+        "where": "Rate Card, печатная стр. 25",
+        "quote": "Effective from 1st April 2026 to 31st March 2027"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "turnaround",
+      "when": {
+        "park_h": [
+          0,
+          1.5
+        ]
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5",
+      "source_note": "§2, примечание 1. Два часа включая два нормативных интервала руления по 15 минут: до 90 минут на стоянке без начисления.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2",
+        "where": "Rate Card, печатная стр. 25",
+        "quote": "Effective from 1st April 2026 to 31st March 2027"
+      }
+    }
+  ],
+  "not_applicable": {
+    "passenger": "UDF и ASF взимаются через билет (§§3–4, https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5). Отдельной операционной пассажирской статьи в этом прейскуранте нет."
+  },
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Расчёт публичной посадки применим к штатной платной операции. Льготы RCS и исключение по сертифицированной вместимости требуют подтверждения.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=3"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Для стоянки сверх подтверждённого бесплатного окна нужны платная длительность, ночные часы и местная применимость освобождения.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Отдельная числовая ставка PRM перевозчика в опубликованной карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Раздел 4 устанавливает билетный ASF. Цена отдельной услуги безопасности перевозчика в этой карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=6"
+    }
+  ]
+}

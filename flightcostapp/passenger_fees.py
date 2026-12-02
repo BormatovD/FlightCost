@@ -46,6 +46,9 @@ def _matches_ticket(rule, origin, destination, final, issued, travel, inbound):
         return False
     if basis == "issue_and_travel" and not _in_period(travel, rule):
         return False
+    initial_issue_from = rule.get("initial_issue_from")
+    if initial_issue_from and issued < date.fromisoformat(initial_issue_from):
+        return False
 
     condition = rule["conditions"]
     country = final["country"]
@@ -123,7 +126,12 @@ def _confirmed_ticket_fee(
 
 def legacy_ticket_code(icao: str) -> str | None:
     """The confirmed passenger-paid item that was stored in the airport tariff."""
-    return _catalog().get(icao, {}).get("legacy_airport_charge")
+    forecast_code = _catalog().get(icao, {}).get("legacy_airport_charge")
+    return forecast_code or next(
+        (rule["legacy_airport_charge"] for rule in _exact_catalog().get(icao, ())
+         if "legacy_airport_charge" in rule),
+        None,
+    )
 
 
 def estimate_ticket_fees(
