@@ -250,6 +250,35 @@ class ServiceChargeTests(unittest.TestCase):
                 self.assertEqual(report["lost_codes"], ["security"])
                 self.assertEqual(bool(report["pax_from_load"]), estimated)
 
+    def test_aai_rcs_waives_only_covered_landing_and_parking(self):
+        charges_dir = Path(__file__).resolve().parents[1] / "data" / "charges"
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(self.parse(json.loads(
+            (charges_dir / "VIBR-2026-10-27-aai-rcs.json").read_text())))
+        expected = {"landing", "parking", "passenger", "security", "prm"}
+        cases = [
+            ("2026-12-03", "VIJP", 23, True, True),
+            ("2026-12-03", "VIJP", 23, None, False),
+            ("2026-12-03", "VIJP", 78, True, False),
+            ("2026-12-03", "VIDP", 23, True, False),
+            ("2026-10-28", "VIJP", 23, True, False),
+            ("2027-03-24", "VIDN", 23, True, False),
+        ]
+        for day, other, mass, eligible, waived in cases:
+            with self.subTest(day=day, other=other, mass=mass, eligible=eligible):
+                loaded, report = {}, {}
+                rules = charges.load_rules(store, "VIBR", day, report=loaded)
+                result = charges.evaluate(
+                    rules, self.context(flight="domestic", other=other, mtow_t=mass, rcs_eligible=eligible),
+                    fx=lambda _: 1, report=report, unpriced=loaded["unpriced"],
+                )
+                priced = {"landing", "parking"} if waived else set()
+                self.assertEqual(set(report["calculated_codes"]), priced)
+                self.assertEqual({row["code"] for row in report["unpriced"]}, expected - priced)
+                self.assertEqual(result.get("landing", 0), 0)
+                self.assertEqual(result.get("parking", 0), 0)
+
     def test_browse_shows_unpriced_reason_without_zero_price(self):
         from flightcostapp import browse
 
