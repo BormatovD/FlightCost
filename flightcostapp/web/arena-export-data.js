@@ -37,6 +37,7 @@ export function industryExportSheets({
   };
   const category = organizations[0]?.category;
   const active = reports.find(report => report.metric === activeMetric) || reports[0];
+  const activeTrend = active && historyTrend(selected, active.metric, active.quarterly ? 'quarter' : 'year', active.convert);
   const sourceRows = [];
   const sourceNumbers = new Map();
   const sourceNumber = source => {
@@ -101,6 +102,9 @@ export function industryExportSheets({
     [l('Выбранные организации', 'Selected organisations', 'Ausgewählte Organisationen'), selected.map(nameOf).join(', ') || null],
     [l('Показатель графика', 'Chart metric', 'Diagrammkennzahl'), active ? metricName(active.metric) : null],
     [l('Разрывы графика', 'Chart breaks', 'Diagrammunterbrechungen'), text.chartGaps],
+    ...(activeTrend?.mode === 'index' ? [[text.chartIndexLabel, text.chartIndexNote]] : []),
+    ...(activeTrend?.mode === 'reported' ? [[h.currency, text.exchangeTrendUnavailable]] : []),
+    ...(activeTrend?.mixedDefinitions ? [[h.method, text.chartMixedDefinitions]] : []),
     ...(!reports.length ? [[h.note, selected.length ? text.noMetric : text.pickTwo]] : []),
   ].map(([label, value, date]) => [label, value, date]));
 
@@ -144,25 +148,24 @@ export function industryExportSheets({
   ], comparisonRows);
 
   const trendRows = [];
-  if (active) {
-    const { metric, quarterly, annualOnly, convert } = active;
-    const main = historyTrend(selected, metric, quarterly ? 'quarter' : 'year', convert);
-    const trends = [[main, quarterly, quarterly ? text.quarterCadence : text.annualCadence]];
-    if (quarterly && annualOnly.length) trends.push([historyTrend(annualOnly, metric, 'year', convert), false, text.annualOnly]);
-    for (const [{ groups }, quarter, label] of trends) {
-      for (const { definition, series } of groups) {
-        for (const { org, points } of series) {
-          for (const { year, row } of [...points].sort((a, b) => a.year - b.year)) {
-            trendRows.push([metricName(metric), nameOf(org), org.id, label, periodLabel(year, quarter), row.start, row.end,
-              ...displayFields(row), definition, row.series, ...reportedFields(row), ...sourceLink(row.source)]);
-          }
-        }
+  if (activeTrend) {
+    const { metric, quarterly } = active;
+    const axis = activeTrend.mode === 'index' ? text.chartIndexAxis : activeTrend.unit === 'currency_per_ask'
+      ? `${activeTrend.currency}${text.units.perAsk}` : activeTrend.currency || rowUnit(activeTrend);
+    for (const { org, base, points } of activeTrend.series) {
+      for (const { year, row, value } of points) {
+        trendRows.push([metricName(metric), nameOf(org), org.id, quarterly ? text.quarterCadence : text.annualCadence,
+          periodLabel(year, quarterly), row.start, row.end, ...displayFields(row), row.bench, row.series,
+          ...reportedFields(row), ...sourceLink(row.source), value, axis, base?.row.end, base?.row.value]);
       }
     }
   }
   const trend = sheet(l('Данные графика', 'Chart data', 'Diagrammdaten'), [
     h.metric, h.organization, h.id, text.cadence, pointPeriod, h.start, h.end, ...displayed,
     h.method, h.series, ...reported, ...evidence,
+    l('Значение на графике', 'Plotted value', 'Diagrammwert'), l('Шкала графика', 'Chart axis', 'Diagrammachse'),
+    [l('Конец базового периода', 'Base period end', 'Ende des Basiszeitraums'), 'date'],
+    l('Отчётное значение базы', 'Reported base value', 'Berichteter Basiswert'),
   ], trendRows);
 
   const observations = sheet(l('История', 'Observations', 'Beobachtungen'), [

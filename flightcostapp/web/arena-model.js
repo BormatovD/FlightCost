@@ -120,28 +120,30 @@ export function quarterComparison(organizations, metric, reference, convert = ro
   return { ...comparison, quarter: slot, items };
 }
 
-function groupTrend(organizations, metric, periods, rowsFor, periodIndex, convert) {
-  const groups = new Map();
-  const timeline = new Set(periods);
-  for (const org of organizations) {
-    const plotted = new Set();
-    for (const reported of rowsFor(org, metric)) {
-      const period = periodIndex(reported.end);
-      if (!timeline.has(period) || plotted.has(period)) continue;
-      plotted.add(period);
-      const row = convert(reported);
-      // Financial amounts and ratios with different metric definitions get
-      // separate axes. Published totals without a common method (OEM backlog,
-      // for example) still have like units and can show their own trajectories.
-      const definition = ['load_factor', 'operating_margin'].includes(metric) ? row.bench : null;
-      const key = [row.unit, row.currency, definition].join('|');
-      if (!groups.has(key)) groups.set(key, { unit: row.unit, currency: row.currency, definition, series: new Map() });
-      const series = groups.get(key).series;
-      if (!series.has(org.id)) series.set(org.id, { org, points: [] });
-      series.get(org.id).points.push({ year: period, row });
+const axisKey = row => [row.unit, row.currency].join('|');
+const trendContinuity = row => [axisKey(row), row.series || row.scope, row.bench, row.period].join('|');
+
+function indexTrends(series) {
+  // An index follows the original currency and a stable reporting definition.
+  // A conversion gap cannot be treated as a change in the business itself.
+  const traces = series.flatMap(({ org, points }) => {
+    const groups = new Map();
+    for (const { year, reported, continuity } of points) {
+      if (!groups.has(continuity)) groups.set(continuity, []);
+      groups.get(continuity).push({ year, row: reported, continuity });
     }
-  }
-  return { years: periods, groups: [...groups.values()].map(group => ({ ...group, series: [...group.series.values()] })) };
+    return [...groups.values()].map(points => ({ org, points }));
+  });
+  const usable = traces.filter(trace => trace.points.some(point => point.row.value !== 0));
+  const commonBase = usable[0]?.points.find(candidate => usable.every(trace =>
+    trace.points.some(point => point.year === candidate.year && point.row.value !== 0)))?.year;
+  const indexed = usable.map(({ org, points }) => {
+    const base = points.find(point => point.year === commonBase) || points.find(point => point.row.value !== 0);
+    return { org, base, points: points.map(point => ({ ...point,
+      value: 100 + (point.row.value - base.row.value) / Math.abs(base.row.value) * 100,
+    })).filter(point => Number.isFinite(point.value)) };
+  });
+  return { mode: 'index', series: indexed, missingBases: traces.length !== usable.length, commonBase };
 }
 
 export function historyTrend(organizations, metric, cadence, convert = row => row) {
@@ -149,12 +151,33 @@ export function historyTrend(organizations, metric, cadence, convert = row => ro
   const rowsFor = quarterly ? quarterRows : annualRows;
   const periodIndex = quarterly ? quarterIndex : endYear;
   const start = periodIndex('2021-01-01');
-  const slots = organizations.flatMap(org => rowsFor(org, metric).map(row => periodIndex(row.end)))
-    .filter(slot => slot >= start);
-  if (!slots.length) return { years: [], groups: [] };
+  const series = organizations.flatMap(org => {
+    const points = new Map();
+    for (const reported of rowsFor(org, metric)) {
+      const year = periodIndex(reported.end);
+      if (year < start || points.has(year) || !Number.isFinite(reported.value)) continue;
+      points.set(year, { year, reported, row: convert(reported), continuity: trendContinuity(reported) });
+    }
+    return points.size ? [{ org, points: [...points.values()].sort((a, b) => a.year - b.year) }] : [];
+  });
+  const points = series.flatMap(trace => trace.points);
+  if (!points.length) return { years: [], series: [] };
+  const slots = points.map(point => point.year);
   const first = Math.min(...slots);
-  const periods = Array.from({ length: Math.max(...slots) - first + 1 }, (_, index) => first + index);
-  return groupTrend(organizations, metric, periods, rowsFor, periodIndex, convert);
+  const years = Array.from({ length: Math.max(...slots) - first + 1 }, (_, index) => first + index);
+  const definitions = new Set(points.map(point => point.reported.bench));
+  const mixedDefinitions = ['load_factor', 'operating_margin'].includes(metric) && definitions.size > 1;
+  const base = { years, mixedDefinitions };
+  const singleDisplayAxis = new Set(points.map(point => axisKey(point.row))).size === 1;
+  const singleReportedAxis = new Set(points.map(point => axisKey(point.reported))).size === 1;
+  if (!singleDisplayAxis && !singleReportedAxis) return { ...base, ...indexTrends(series) };
+  const axis = singleDisplayAxis ? points[0].row : points[0].reported;
+  return { ...base, mode: singleDisplayAxis ? 'absolute' : 'reported', unit: axis.unit, currency: axis.currency,
+    series: series.map(({ org, points }) => ({ org, points: points.map(point => {
+      const row = singleDisplayAxis ? point.row : point.reported;
+      return { year: point.year, row, value: row.value, continuity: point.continuity };
+    }) })),
+  };
 }
 
 export function companyReports(org) {

@@ -5,7 +5,22 @@ const copy = {
     airportHint: 'Выберите аэропорт из списка или введите код IATA либо ICAO.',
     pax: 'Пассажиров на рейс', hours: 'Блок-часов в год на одно ВС',
     types: 'Сравниваемые ВС', type: 'Тип ВС', choose: 'Выберите тип', price: 'Цена ВС, млн €',
-    priceHint: 'Цены покупки в примере условные.',
+    priceHint: 'Тариф и цены покупки в примере условные.',
+    year: {
+      mode: 'Основа годового сравнения', modes: {hours: 'Одинаковый доступный налёт', passengers: 'Одинаковый пассажиропоток'},
+      inputPassengers: 'Пассажиров в год', fare: 'Средний тариф, €/пасс.',
+      fareHint: 'Тариф без транзитных сборов и до комиссии за продажу. Пустое поле оставляет выручку и маржу без оценки.',
+      scope: 'Годовой сценарий · один борт', flight: 'Показатели рейса',
+      flights: 'Рейсы за год', block: 'Налёт за год', passengers: 'Пассажиры за год',
+      revenue: 'Выручка за год', cost: 'Затраты за год', profit: 'Операционный результат за год', margin: 'Операционная маржа за год',
+      status: 'Выполнимость годового объёма', capacity: 'Требуется больше 8 784 блок-часов',
+      last: 'Пассажиры на неполном рейсе', idle: 'Остаток бюджета налёта', costSheet: 'Годовые статьи расходов',
+      estimated: 'Оценка по упрощённой модели', estimatedHint: 'Для типов с приближённой моделью расхода небольшая разница может зависеть от допущений. В такой группе количественное преимущество не выделяется.',
+      hoursMeta: '{target} блок-ч/год доступно', passengersMeta: '{target} пасс./год',
+      calculation: 'Годовые RPK = перевезённые пассажиры × расстояние. Выработка на капитал = годовые RPK ÷ цена одного ВС в млн €.',
+      resultsNote: 'Годовая выручка равна тарифу × пассажирам. Сценарий учитывает прямые рейсы в одном направлении и 12 месяцев владения одним ВС по модельной ставке. Комиссия считается от выручки по заданному тарифу. При пустом тарифе используется выручка в точке безубыточности.',
+      note: 'При заданном налёте учитываются целые рейсы. При заданном пассажиропотоке последний рейс может быть неполным. График оборота и расписание в модели не проверяются.',
+    },
     add: 'Добавить тип', remove: 'Убрать', removeType: 'Убрать тип {number}',
     settings: 'Параметры расчёта', month: 'Месяц вылета для сезонных тарифов', auto: 'По умолчанию',
     age: 'Возраст ВС для оценки ТОиР, лет',
@@ -26,11 +41,13 @@ const copy = {
       types: 'Выберите от двух до четырёх разных пассажирских типов ВС.',
       pax: 'Укажите целое число пассажиров больше нуля.',
       annual_hours: 'Укажите годовой налёт больше нуля и не более 8 784 блок-часов.',
+      annual_pax: 'Укажите целое число пассажиров в год больше нуля.', fare_eur: 'Укажите тариф от 0 до 1 000 000 €.',
+      annual_mode: 'Выберите основу годового сравнения.',
       prices: 'Укажите цену больше нуля и не более 1 000 000 млн € либо оставьте поле пустым.',
       month: 'Выберите месяц из списка.', age: 'Укажите возраст от 0 до 40 лет.',
     },
     results: 'Результат сравнения', metric: 'Показатель', advantage: 'Преимущество по этому показателю',
-    resultMeta: '{distance} км по ортодромии · {pax} пасс./рейс · {hours} блок-ч/год',
+    resultMeta: '{distance} км по ортодромии · до {pax} пасс./рейс в сценарии',
     annual: 'Годовые RPK на €1 млн капитала', annualUnit: 'пасс.-км/год на €1 млн',
     noPrice: 'Цена не указана', noResult: 'Выработка недоступна',
     status: 'Выполнимость', statuses: {
@@ -48,9 +65,7 @@ const copy = {
     seatSources: {'компоновка по умолчанию': 'Компоновка по умолчанию', 'типовая из справочника': 'Типовая из справочника'},
     tiers: ['Параметрическая ставка', 'OpenAP', 'Данные эксплуатанта', 'Сертифицированный CO₂', 'Аналог с калибровкой'],
     millionEur: 'млн €',
-    formula: 'Годовые RPK на €1 млн капитала = RPK за рейс × (годовой налёт ÷ блок-время рейса) ÷ цена одного ВС в млн €.',
     distance: 'RPK = пассажиры × расстояние. ASK = кресла × расстояние. CASK в евроцентах = себестоимость рейса в евро ÷ ASK × 100.',
-    method: 'Годовая выработка предполагает одинаковые рейсы при заданном налёте и загрузке. Цена покупки учитывается в показателе выработки на капитал. Себестоимость и выполнимость оценивает маршрутная модель FlightCost со своими ставками владения и налёта.',
   },
   en: {
     title: 'Aircraft comparison on a route',
@@ -58,7 +73,22 @@ const copy = {
     airportHint: 'Choose an airport from the list or enter its IATA or ICAO code.',
     pax: 'Passengers per flight', hours: 'Annual block hours per aircraft',
     types: 'Aircraft to compare', type: 'Aircraft type', choose: 'Select a type', price: 'Aircraft price, €m',
-    priceHint: 'Example purchase prices are illustrative.',
+    priceHint: 'Example fares and purchase prices are illustrative.',
+    year: {
+      mode: 'Annual comparison basis', modes: {hours: 'Equal available block hours', passengers: 'Equal passenger volume'},
+      inputPassengers: 'Passengers per year', fare: 'Average fare, €/passenger',
+      fareHint: 'Fare excludes pass-through taxes and is before selling commission. Leave it blank to omit revenue and margin.',
+      scope: 'Annual scenario · one aircraft', flight: 'Per-flight metrics',
+      flights: 'Flights per year', block: 'Block hours per year', passengers: 'Passengers per year',
+      revenue: 'Annual revenue', cost: 'Annual cost', profit: 'Annual operating result', margin: 'Annual operating margin',
+      status: 'Annual volume feasibility', capacity: 'Requires more than 8,784 block hours',
+      last: 'Passengers on partial flight', idle: 'Unused block hours', costSheet: 'Annual cost breakdown',
+      estimated: 'Simplified model estimate', estimatedHint: 'Small differences can depend on assumptions when a type uses an approximate fuel model. Advantages are not highlighted in that group.',
+      hoursMeta: '{target} block hours/year available', passengersMeta: '{target} passengers/year',
+      calculation: 'Annual RPK = passengers carried × distance. Capital productivity = annual RPK ÷ aircraft price in €m.',
+      resultsNote: 'Annual revenue equals the fare × passengers. The scenario models one direction of a nonstop route and 12 months of ownership at the modeled rate. Sales commission uses the entered fare revenue. A blank fare uses break-even revenue for the commission.',
+      note: 'An hours budget counts complete flights. A passenger target can leave a partly occupied last flight. Aircraft rotations and schedules are outside the model.',
+    },
     add: 'Add type', remove: 'Remove', removeType: 'Remove aircraft type {number}',
     settings: 'Calculation settings', month: 'Departure month for seasonal charges', auto: 'Default',
     age: 'Aircraft age for maintenance estimate, years',
@@ -84,11 +114,13 @@ const copy = {
       types: 'Select two to four distinct passenger aircraft types.',
       pax: 'Enter a whole number of passengers greater than zero.',
       annual_hours: 'Enter annual utilisation above zero and up to 8,784 block hours.',
+      annual_pax: 'Enter a positive whole number of passengers per year.', fare_eur: 'Enter a fare from €0 to €1,000,000.',
+      annual_mode: 'Select the annual comparison basis.',
       prices: 'Enter a price above zero and up to €1,000,000m, or leave the field blank.',
       month: 'Select a month from the list.', age: 'Enter an aircraft age from 0 to 40 years.',
     },
     results: 'Comparison results', metric: 'Metric', advantage: 'Advantage on this metric',
-    resultMeta: '{distance} km great-circle distance · {pax} passengers/flight · {hours} block hours/year',
+    resultMeta: '{distance} km great-circle distance · up to {pax} passengers/flight in this scenario',
     annual: 'Annual RPK per €1m of capital', annualUnit: 'passenger-km/year per €1m',
     noPrice: 'Price missing', noResult: 'Productivity unavailable',
     status: 'Feasibility', statuses: {
@@ -106,9 +138,7 @@ const copy = {
     seatSources: {'компоновка по умолчанию': 'Default layout', 'типовая из справочника': 'Typical catalogue capacity'},
     tiers: ['Parametric rate', 'OpenAP', 'Operator data', 'Certified CO₂', 'Calibrated analogue'],
     millionEur: '€m',
-    formula: 'Annual RPK per €1m of capital = RPK per flight × (annual block hours ÷ block time per flight) ÷ aircraft price in €m.',
     distance: 'RPK = passengers × distance. ASK = seats × distance. CASK in euro cents = flight cost in euros ÷ ASK × 100.',
-    method: 'Annual output assumes identical flights at the stated utilisation and load. The purchase price feeds the capital productivity metric. FlightCost estimates cost and feasibility with its route model, which uses its own ownership and utilisation assumptions.',
   },
   de: {
     title: 'Flugzeugvergleich auf einer Strecke',
@@ -116,7 +146,22 @@ const copy = {
     airportHint: 'Wählen Sie einen Flughafen aus der Liste oder geben Sie seinen IATA- oder ICAO-Code ein.',
     pax: 'Passagiere je Flug', hours: 'Blockstunden je Flugzeug und Jahr',
     types: 'Flugzeuge im Vergleich', type: 'Flugzeugtyp', choose: 'Typ auswählen', price: 'Kaufpreis, Mio. €',
-    priceHint: 'Die Kaufpreise im Beispiel sind Annahmen.',
+    priceHint: 'Tarif und Kaufpreise im Beispiel sind Annahmen.',
+    year: {
+      mode: 'Grundlage des Jahresvergleichs', modes: {hours: 'Gleiche verfügbare Blockstunden', passengers: 'Gleiches Passagieraufkommen'},
+      inputPassengers: 'Passagiere pro Jahr', fare: 'Mittlerer Tarif, €/Passagier',
+      fareHint: 'Tarif ohne durchlaufende Abgaben, vor Vertriebsprovision. Ohne Tarif bleiben Umsatz und Marge leer.',
+      scope: 'Jahresszenario · ein Flugzeug', flight: 'Kennzahlen je Flug',
+      flights: 'Flüge pro Jahr', block: 'Blockstunden pro Jahr', passengers: 'Passagiere pro Jahr',
+      revenue: 'Jahresumsatz', cost: 'Jahreskosten', profit: 'Betriebsergebnis pro Jahr', margin: 'Operative Jahresmarge',
+      status: 'Durchführbarkeit des Jahresvolumens', capacity: 'Erfordert mehr als 8.784 Blockstunden',
+      last: 'Passagiere auf teilbesetztem Flug', idle: 'Ungenutzte Blockstunden', costSheet: 'Jährliche Kostenaufstellung',
+      estimated: 'Schätzung mit vereinfachtem Modell', estimatedHint: 'Bei einem vereinfachten Verbrauchsmodell können kleine Unterschiede von den Annahmen abhängen. In dieser Gruppe werden Vorteile nicht hervorgehoben.',
+      hoursMeta: '{target} Blockstunden pro Jahr verfügbar', passengersMeta: '{target} Passagiere pro Jahr',
+      calculation: 'Jährliche RPK = beförderte Passagiere × Distanz. Kapitalproduktivität = jährliche RPK ÷ Flugzeugpreis in Mio. €.',
+      resultsNote: 'Der Jahresumsatz entspricht Tarif × Passagieren. Das Szenario umfasst eine Richtung der Direktstrecke und zwölf Monate Flugzeugbesitz zum modellierten Satz. Die Provision basiert auf dem Umsatz zum eingegebenen Tarif. Ohne Tarif dient der Break-even-Umsatz als Provisionsbasis.',
+      note: 'Ein Stundenbudget zählt ganze Flüge. Bei einer Jahresvorgabe kann der letzte Flug teilweise besetzt sein. Umläufe und Flugpläne werden im Modell nicht geprüft.',
+    },
     add: 'Typ hinzufügen', remove: 'Entfernen', removeType: 'Flugzeugtyp {number} entfernen',
     settings: 'Berechnungseinstellungen', month: 'Abflugmonat für saisonale Gebühren', auto: 'Standard',
     age: 'Flugzeugalter für die Wartungsschätzung, Jahre',
@@ -142,11 +187,13 @@ const copy = {
       types: 'Wählen Sie zwei bis vier verschiedene Passagierflugzeugtypen aus.',
       pax: 'Geben Sie eine ganze Passagierzahl größer als null ein.',
       annual_hours: 'Geben Sie eine Jahresnutzung über null und bis zu 8.784 Blockstunden ein.',
+      annual_pax: 'Geben Sie eine positive ganze Passagierzahl pro Jahr ein.', fare_eur: 'Geben Sie einen Tarif zwischen 0 und 1.000.000 € ein.',
+      annual_mode: 'Wählen Sie die Grundlage für den Jahresvergleich.',
       prices: 'Geben Sie einen Preis über null und bis zu 1.000.000 Mio. € ein oder lassen Sie das Feld leer.',
       month: 'Wählen Sie einen Monat aus der Liste.', age: 'Geben Sie ein Flugzeugalter zwischen 0 und 40 Jahren ein.',
     },
     results: 'Vergleichsergebnis', metric: 'Kennzahl', advantage: 'Vorteil bei dieser Kennzahl',
-    resultMeta: '{distance} km Großkreisdistanz · {pax} Passagiere/Flug · {hours} Blockstunden/Jahr',
+    resultMeta: '{distance} km Großkreisdistanz · bis zu {pax} Passagiere je Flug im Szenario',
     annual: 'Jährliche RPK je 1 Mio. € Kapital', annualUnit: 'Passagier-km/Jahr je 1 Mio. €',
     noPrice: 'Kaufpreis fehlt', noResult: 'Produktivität nicht verfügbar',
     status: 'Durchführbarkeit', statuses: {
@@ -164,19 +211,19 @@ const copy = {
     seatSources: {'компоновка по умолчанию': 'Standardbestuhlung', 'типовая из справочника': 'Typische Kapazität laut Katalog'},
     tiers: ['Pauschaler Verbrauchssatz', 'OpenAP', 'Betreiberdaten', 'Zertifizierte CO₂-Daten', 'Kalibriertes Vergleichsmuster'],
     millionEur: 'Mio. €',
-    formula: 'Jährliche RPK je 1 Mio. € Kapital = RPK je Flug × (Blockstunden pro Jahr ÷ Blockzeit je Flug) ÷ Flugzeugpreis in Mio. €.',
     distance: 'RPK = Passagiere × Distanz. ASK = Sitzplätze × Distanz. CASK in Eurocent = Kosten je Flug in Euro ÷ ASK × 100.',
-    method: 'Die Jahresleistung setzt identische Flüge bei der angegebenen Auslastung und Nutzung voraus. Der Kaufpreis fließt in die Kapitalproduktivität ein. FlightCost schätzt die Kosten und Durchführbarkeit mit seinem Streckenmodell, das eigene Annahmen zu Kapitalkosten und Nutzung verwendet.',
   },
 };
 
 const EXAMPLE_SCENARIO = {
   origin: 'FRA', destination: 'BCN', pax: '140', annual_hours: '3000',
   types: 'A320,A21N', prices: 'A320:50000000,A21N:65000000', month: '6', age: '8',
+  annual_mode: 'hours', annual_pax: '180000', fare_eur: '150',
 };
 
 const ADVANTAGE_ORDER = new Map([
   ['annual_rpk_per_million_eur', -1],
+  ['annual_profit_eur', -1], ['annual_margin', -1],
   ['block_h', 1], ['fuel_kg', 1], ['cost_total', 1], ['cost_per_pax', 1], ['cask', 1],
 ]);
 
@@ -240,6 +287,27 @@ function flightMetrics(t) {
   ];
 }
 
+function yearMetrics(t, mode) {
+  const extra = mode === 'passengers' ? ['annual_last_flight_pax', t.year.last] : ['annual_idle_hours', t.year.idle, t.hour];
+  return [
+    ['annual_flights', t.year.flights], ['annual_block_h', t.year.block, t.hour],
+    ['annual_pax', t.year.passengers], extra,
+    ['annual_rpk', 'RPK', t.rpkUnit], ['annual_ask', 'ASK', t.askUnit],
+    ['annual_revenue_eur', t.year.revenue, '€'], ['annual_cost_eur', t.year.cost, '€'],
+    ['annual_profit_eur', t.year.profit, '€'], ['annual_margin', t.year.margin],
+  ];
+}
+
+function yearStatus(row, t) {
+  if (row.annual_status === 'capacity') return t.year.capacity;
+  if (!row.annual_status) return '—';
+  return t.statuses[row.annual_status] || t.statuses.failed;
+}
+
+function approximate(row) {
+  return row.tier === 0 || row.tier === 4;
+}
+
 function routeLink(data, row, lang, scenario, probe) {
   if (!Number.isFinite(row.seats) || data.pax > row.seats) return null;
   const query = new URLSearchParams({
@@ -261,6 +329,9 @@ function aircraftSheets(data, lang, t, scenario, probe) {
       `${row.name} (${row.icao})` : row.icao)],
     rows: [
       rowFor(t.annual, t.annualUnit, row => numeric(row.annual_rpk_per_million_eur)),
+      rowFor(t.year.status, null, row => yearStatus(row, t)),
+      ...yearMetrics(t, data.annual_mode).map(([key, label, unit]) => [label, unit || (key === 'annual_margin' ? '%' : null),
+        ...data.rows.map(row => key === 'annual_margin' ? scaled(row[key], 100) : numeric(row[key]))]),
       rowFor(t.status, null, row => statusLabel(row, t)),
       rowFor(t.constraints, null, row => routeLimits(row, t).join(' · ') || null),
       rowFor(t.limitsNote, null, row => row.why || null),
@@ -289,7 +360,10 @@ function aircraftSheets(data, lang, t, scenario, probe) {
       [t.destination, data.route.destination_icao, null, data.route.destination],
       [t.greatCircle, data.route.distance_km, 'km', null],
       [t.pax, data.pax, null, null],
-      [t.hours, data.annual_hours, null, null],
+      [t.year.mode, t.year.modes[data.annual_mode] || t.year.modes.hours, null, null],
+      ...(data.annual_mode === 'passengers' ? [[t.year.inputPassengers, data.annual_pax, null, null]]
+        : [[t.hours, data.annual_hours, null, null]]),
+      [t.year.fare, data.fare_eur, '€', t.year.fareHint],
       [t.month, data.month ?? t.auto, null, null],
       [t.age, data.age ?? t.auto, null, null],
       ...data.rows.map(row => [`${t.priceResult} (${row.icao})`, numeric(row.price_eur), '€',
@@ -299,33 +373,44 @@ function aircraftSheets(data, lang, t, scenario, probe) {
         const href = routeLink(data, row, lang, scenario, probe);
         return href ? [[`${t.openRoute} (${row.icao})`, null, null, new URL(href, location.origin).href]] : [];
       }),
-      [t.annual, t.formula, null, null],
+      [t.annual, t.year.calculation, null, null],
       ['RPK / ASK / CASK', t.distance, null, null],
-      [t.provenance, t.method, null, null],
+      [t.year.scope, t.year.resultsNote, null, t.year.note],
     ],
   };
-  const costs = {
-    name: t.sheets[2],
-    headers: [t.type, t.code, t.costItem, t.flightCost + ' (€)', t.basis],
-    rows: data.rows.flatMap(row => (row.cost_items || []).map(item =>
-      [row.icao, item.item, t.costItems[item.item] || item.label, numeric(item.eur), item.prov])),
-  };
-  return costs.rows.length ? [compare, inputs, costs] : [compare, inputs];
+  const costSheet = (name, field, amount) => ({
+    name,
+    headers: [t.type, t.code, t.costItem, amount + ' (€)', t.basis],
+    rows: data.rows.flatMap(row => (row[field] || []).map(item =>
+      [row.icao, item.item, t.costItems[item.item] || item.label || item.item, numeric(item.eur), item.prov])),
+  });
+  return [compare, inputs,
+    costSheet(t.sheets[2], 'cost_items', t.flightCost),
+    costSheet(t.year.costSheet, 'annual_cost_items', t.year.cost),
+  ].filter(sheet => sheet.rows.length);
 }
 
 function formatResult(data, lang, t, scenario, probe) {
   const number = new Intl.NumberFormat(lang, {maximumFractionDigits: 1});
   const percent = new Intl.NumberFormat(lang, {style: 'percent', maximumFractionDigits: 1});
+  const precise = new Intl.NumberFormat(lang, {maximumFractionDigits: 4});
   const decimal = value => Number.isFinite(value) ? number.format(value) : '—';
   const ratio = value => Number.isFinite(value) ? percent.format(value) : '—';
+  const blockTime = value => {
+    if (!Number.isFinite(value)) return '—';
+    const minutes = Math.round(value * 60);
+    return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+  };
   const result = document.createDocumentFragment();
   const heading = node('h2', '', t.results);
   heading.id = 'arena-aircraft-results-title';
   const codes = node('span', 'arena-aircraft-code', data.route.origin + ' → ' + data.route.destination);
   const route = node('p', 'arena-aircraft-route');
-  route.append(codes, document.createTextNode(' · ' + fill(t.resultMeta, {
-    distance: decimal(data.route.distance_km), pax: decimal(data.pax), hours: decimal(data.annual_hours),
-  })));
+  const basis = data.annual_mode === 'passengers' ? t.year.passengersMeta : t.year.hoursMeta;
+  const target = decimal(data.annual_mode === 'passengers' ? data.annual_pax : data.annual_hours);
+  route.append(codes, ' · ' + fill(t.resultMeta, {
+    distance: decimal(data.route.distance_km), pax: decimal(data.pax),
+  }) + ' · ' + fill(basis, {target}));
   const scroll = node('div', 'arena-aircraft-table-scroll');
   scroll.tabIndex = 0;
   scroll.setAttribute('role', 'region');
@@ -356,6 +441,7 @@ function formatResult(data, lang, t, scenario, probe) {
       link.href = href;
       type.append(link);
     }
+    if (approximate(row)) type.append(node('small', 'arena-aircraft-quiet arena-aircraft-estimate', t.year.estimated));
     header.append(type);
   }
 
@@ -363,10 +449,12 @@ function formatResult(data, lang, t, scenario, probe) {
     let winner;
     const order = ADVANTAGE_ORDER.get(key);
     if (order) {
-      const candidates = data.rows.filter(aircraft => aircraft.status === 'ok' && Number.isFinite(aircraft[key]));
-      if (candidates.length > 1) {
+      const eligibility = key.startsWith('annual_') ? 'annual_status' : 'status';
+      const candidates = data.rows.filter(aircraft => aircraft[eligibility] === 'ok' && Number.isFinite(aircraft[key]));
+      if (candidates.length > 1 && candidates.every(aircraft => Number.isFinite(aircraft.tier) && !approximate(aircraft))) {
         const [best, next] = candidates.sort((a, b) => order * (a[key] - b[key]));
-        if (decimal(best[key]) !== decimal(next[key])) winner = best;
+        const format = key === 'annual_margin' ? ratio : key === 'block_h' ? blockTime : decimal;
+        if (format(best[key]) !== format(next[key])) winner = best;
       }
     }
 
@@ -379,9 +467,10 @@ function formatResult(data, lang, t, scenario, probe) {
     for (const aircraft of data.rows) {
       const cell = node('td');
       cell.append(valueFor(aircraft));
+      if (['cask', 'block_h'].includes(key) && Number.isFinite(aircraft[key])) cell.title = precise.format(aircraft[key]) + ' ' + units;
       if (aircraft === winner) {
         cell.classList.add('arena-aircraft-advantage');
-        cell.title = t.advantage;
+        cell.title = [cell.title, t.advantage].filter(Boolean).join(' · ');
         cell.append(node('span', 'arena-aircraft-advantage-label', ' ' + t.advantage));
       }
       row.append(cell);
@@ -389,14 +478,31 @@ function formatResult(data, lang, t, scenario, probe) {
     return row;
   }
 
-  const metrics = node('tbody');
-  metrics.append(metricRow('annual_rpk_per_million_eur', t.annual, row => {
+  function groupTitle(label) {
+    const row = node('tr', 'arena-aircraft-group-title');
+    const cell = node('th', '', label);
+    cell.colSpan = data.rows.length + 1;
+    cell.scope = 'rowgroup';
+    row.append(cell);
+    return row;
+  }
+
+  const annual = node('tbody');
+  annual.append(groupTitle(t.year.scope));
+  annual.append(metricRow('annual_rpk_per_million_eur', t.annual, row => {
     if (Number.isFinite(row.annual_rpk_per_million_eur)) {
       return node('span', 'fc-kpi-number arena-aircraft-primary-value', decimal(row.annual_rpk_per_million_eur));
     }
-    return node('span', 'arena-aircraft-quiet', row.status === 'ok' ? t.noPrice : t.noResult);
+    return node('span', 'arena-aircraft-quiet', row.annual_status === 'ok' ? t.noPrice : t.noResult);
   }, t.annualUnit, 'arena-aircraft-primary'));
+  annual.append(metricRow('annual_status', t.year.status, row =>
+    node('span', row.annual_status === 'ok' ? '' : 'arena-aircraft-warning', yearStatus(row, t))));
+  for (const [key, label, units] of yearMetrics(t, data.annual_mode)) {
+    annual.append(metricRow(key, label, row => key === 'annual_margin' ? ratio(row[key]) : decimal(row[key]), units));
+  }
 
+  const metrics = node('tbody');
+  metrics.append(groupTitle(t.year.flight));
   metrics.append(metricRow('status', t.status, row => {
     const status = node('span', row.status === 'ok' ? '' : 'arena-aircraft-warning', statusLabel(row, t));
     const limits = routeLimits(row, t);
@@ -411,7 +517,7 @@ function formatResult(data, lang, t, scenario, probe) {
     metricRow('price_eur', t.priceResult, row => Number.isFinite(row.price_eur) ? decimal(row.price_eur / 1e6) : '—', t.millionEur),
   );
   for (const [key, label, units] of flightMetrics(t)) {
-    metrics.append(metricRow(key, label, row => decimal(row[key]), units));
+    metrics.append(metricRow(key, label, row => (key === 'block_h' ? blockTime : decimal)(row[key]), units));
   }
   const provenance = node('tbody', 'arena-aircraft-provenance');
   provenance.setAttribute('aria-label', t.provenance);
@@ -420,14 +526,15 @@ function formatResult(data, lang, t, scenario, probe) {
     metricRow('fuel_model', t.fuelModel, row => fuelModel(row, t) || '—'),
     metricRow('default_share', t.defaults, row => ratio(row.default_share)),
   );
-  table.append(columns, head, metrics, provenance);
+  table.append(columns, head, annual, metrics, provenance);
+  if (data.rows.some(approximate)) scroll.before(node('p', 'arena-aircraft-quiet', t.year.estimatedHint));
   if (table.querySelector('.arena-aircraft-advantage')) {
     scroll.before(node('p', 'arena-aircraft-quiet arena-aircraft-advantage-key', t.advantage));
   }
 
   const method = node('div', 'arena-aircraft-method');
-  method.append(node('p', 'arena-aircraft-formula', t.formula),
-    node('p', '', t.distance), node('p', '', t.method));
+  method.append(node('p', 'arena-aircraft-formula', t.year.calculation),
+    node('p', '', t.distance), node('p', '', t.year.resultsNote), node('p', '', t.year.note));
   result.append(method);
   return result;
 }
@@ -468,8 +575,30 @@ export function mountAircraftArena(container, {lang, probe}) {
   const origin = airportField('origin', t.origin);
   const destination = airportField('destination', t.destination);
   const pax = numberInput('pax', {required: true, min: '1', step: '1'});
+  route.append(field(t.pax, pax));
+
+  const yearFields = node('div', 'arena-aircraft-fields-grid arena-aircraft-year-fields');
+  const annualMode = node('select');
+  annualMode.name = 'annual_mode';
+  annualMode.append(...Object.entries(t.year.modes).map(([key, label]) => option(key, label)));
   const hours = numberInput('annual_hours', {required: true, max: '8784'});
-  route.append(field(t.pax, pax), field(t.hours, hours));
+  const annualPax = numberInput('annual_pax', {required: true, min: '1', max: '1000000000', step: '1'});
+  const fare = numberInput('fare_eur', {max: '1000000'});
+  const fareHint = node('span', '', t.year.fareHint);
+  fareHint.id = 'arena-aircraft-fare-hint';
+  fareHint.hidden = true;
+  fare.setAttribute('aria-describedby', fareHint.id);
+  fare.title = t.year.fareHint;
+  const hoursField = field(t.hours, hours);
+  const annualPaxField = field(t.year.inputPassengers, annualPax);
+  yearFields.append(field(t.year.mode, annualMode), hoursField, annualPaxField, field(t.year.fare, fare));
+
+  function syncYearMode() {
+    const equalPassengers = annualMode.value === 'passengers';
+    hours.disabled = hoursField.hidden = equalPassengers;
+    annualPax.disabled = annualPaxField.hidden = !equalPassengers;
+  }
+  annualMode.addEventListener('change', syncYearMode);
   const compare = node('div', 'arena-aircraft-compare-fields');
   const types = node('fieldset', 'arena-aircraft-types');
   types.setAttribute('aria-label', t.types);
@@ -528,7 +657,7 @@ export function mountAircraftArena(container, {lang, probe}) {
   actions.append(add, submit);
   compare.append(types, actions);
   options.append(advanced, priceHint);
-  fields.append(route, airportList, airportHint, compare, options);
+  fields.append(route, yearFields, airportList, airportHint, fareHint, compare, options);
   form.append(h2, fields, live, error, retry, exportActions);
   fields.disabled = true;
   container.classList.add('arena-aircraft');
@@ -616,7 +745,11 @@ export function mountAircraftArena(container, {lang, probe}) {
       origin.value = initial.get('origin') || EXAMPLE_SCENARIO.origin;
       destination.value = initial.get('destination') || EXAMPLE_SCENARIO.destination;
       pax.value = initial.get('pax') || EXAMPLE_SCENARIO.pax;
+      annualMode.value = initial.get('annual_mode') === 'passengers' ? 'passengers' : 'hours';
       hours.value = initial.get('annual_hours') || EXAMPLE_SCENARIO.annual_hours;
+      annualPax.value = initial.get('annual_pax') || EXAMPLE_SCENARIO.annual_pax;
+      fare.value = initial.get('fare_eur') || '';
+      syncYearMode();
       month.value = initial.get('month') || '';
       age.value = initial.get('age') || '';
       ready = true;
@@ -656,7 +789,7 @@ export function mountAircraftArena(container, {lang, probe}) {
       [!airportCode.test(from), origin],
       [!airportCode.test(to) || from === to, destination],
       [!Number.isSafeInteger(pax.valueAsNumber), pax],
-      [hours.valueAsNumber <= 0, hours],
+      [annualMode.value === 'hours' && hours.valueAsNumber <= 0, hours],
     ].find(([invalid]) => invalid);
     if (invalid) {
       const [, control] = invalid;
@@ -666,8 +799,11 @@ export function mountAircraftArena(container, {lang, probe}) {
     }
 
     const params = new URLSearchParams({
-      origin: from, destination: to, types: types.join(','), pax: pax.valueAsNumber, annual_hours: hours.value,
+      origin: from, destination: to, types: types.join(','), pax: pax.valueAsNumber, annual_mode: annualMode.value,
     });
+    if (annualMode.value === 'hours') params.set('annual_hours', hours.value);
+    else params.set('annual_pax', annualPax.value);
+    if (fare.value !== '') params.set('fare_eur', fare.value);
     if (prices.length) params.set('prices', prices.map(([code, price]) => code + ':' + price).join(','));
     if (month.value) params.set('month', month.value);
     if (age.value) params.set('age', age.value);

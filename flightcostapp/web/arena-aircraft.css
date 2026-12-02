@@ -243,6 +243,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+.arena-aircraft-table .arena-aircraft-group-title th {
+  position: static;
+  border-inline-end: 0;
+  background-color: var(--raise);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.arena-aircraft-estimate {
+  display: block;
+  font-weight: 400;
+}
+
 .arena-aircraft-type-name {
   display: block;
   color: var(--ink);
@@ -336,8 +349,8 @@
 }
 
 @container (min-width: 41rem) {
-  .arena-aircraft-route-fields {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .arena-aircraft :is(.arena-aircraft-route-fields, .arena-aircraft-year-fields) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

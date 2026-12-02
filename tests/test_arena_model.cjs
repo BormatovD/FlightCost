@@ -21,13 +21,16 @@ test('latest common financial year, exact dates and participant benchmark', asyn
   assert.equal(comparison.items[2].outsideWindow, true);
 });
 
-test('distinct reporting currencies get separate plots and no shared benchmark', async () => {
+test('distinct reporting currencies share an indexed plot and have no shared benchmark', async () => {
   const { annualComparison, historyTrend } = await model;
   const peers = find('ryanair', 'singapore-airlines');
   assert.equal(annualComparison(peers, 'revenue', 'median').baseline, null);
   const trend = historyTrend(peers, 'revenue', 'year');
   assert.deepEqual(trend.years, [2021, 2022, 2023, 2024, 2025, 2026]);
-  assert.deepEqual(trend.groups.map(group => group.currency).sort(), ['EUR', 'SGD']);
+  assert.equal(trend.mode, 'index');
+  assert.deepEqual([...new Set(trend.series.map(trace => trace.points[0].row.currency))].sort(), ['EUR', 'SGD']);
+  assert.equal(trend.commonBase, undefined);
+  assert.ok(trend.series.every(trace => trace.points.find(point => point.year === trace.base.year).value === 100));
 });
 
 test('annual profit in EUR uses the exact period mean and keeps the original disclosure', async () => {
@@ -45,12 +48,13 @@ test('annual profit in EUR uses the exact period mean and keeps the original dis
   assert.match(aeroflot.display.fx.source.locator, /average for 2025/);
   assert.equal(aeroflot.delta, null);
   assert.equal(comparison.baseline, null);
-  const { groups } = historyTrend(peers, 'net_profit', 'year', convert);
-  assert.deepEqual(groups.map(group => group.currency), ['EUR']);
-  const points = groups[0].series[2].points;
-  assert.deepEqual(points.map(point => point.year), [2025, 2024, 2023]);
+  const trend = historyTrend(peers, 'net_profit', 'year', convert);
+  assert.equal(trend.mode, 'absolute');
+  assert.equal(trend.currency, 'EUR');
+  const points = trend.series[2].points;
+  assert.deepEqual(points.map(point => point.year), [2023, 2024, 2025]);
   assert.equal(points[1].row.value, 55020000000 / 100.22);
-  assert.equal(points[2].row.value, -14021000000 / 92.24);
+  assert.equal(points[0].row.value, -14021000000 / 92.24);
   for (const unsupported of [{ ...aeroflot.row, start: '2024-04-01' }, { ...aeroflot.row, period: 'snapshot' }]) {
     assert.equal(convert(unsupported), unsupported);
   }
@@ -92,10 +96,17 @@ test('MRO has common latest revenue and flags the restated segment boundary', as
   assert.ok(revenue.baseline);
   assert.equal(revenue.year, 2025);
   assert.equal(annualComparison(peers, 'operating_margin', 'median').baseline, null);
-  const points = historyTrend(peers, 'revenue', 'year').groups[0].series[0].points;
+  const margin = historyTrend(peers, 'operating_margin', 'year');
+  assert.equal(margin.mode, 'absolute');
+  assert.equal(margin.unit, 'percent');
+  assert.equal(margin.series.length, 2);
+  assert.equal(margin.mixedDefinitions, true);
+  const points = historyTrend(peers, 'revenue', 'year').series[0].points;
   const scope = year => points.find(point => point.year === year).row.series;
   assert.equal(scope(2024), scope(2025));
   assert.notEqual(scope(2023), scope(2024));
+  assert.equal(margin.series[0].points[1].continuity, margin.series[0].points[2].continuity);
+  assert.notEqual(margin.series[0].points[0].continuity, margin.series[0].points[1].continuity);
 });
 
 test('without a shared annual year, show each available disclosure without a delta', async () => {
@@ -130,7 +141,7 @@ test('quarterly view excludes cumulative values and keeps annual-only reporters 
   assert.equal(comparison.items[2].delta, null);
   const trend = historyTrend(peers, 'revenue', 'quarter');
   assert.deepEqual(trend.years, [quarterIndex(quarter.end)]);
-  assert.deepEqual(trend.groups[0].series.map(series => series.points.map(point => point.row.value)), [[10], [20]]);
+  assert.deepEqual(trend.series.map(series => series.points.map(point => point.row.value)), [[10], [20]]);
   assert.equal(quarterComparison([peers[2]], 'revenue', 'median').quarter, null);
 });
 
@@ -142,7 +153,7 @@ test('already sourced quarter history is visible in 2022 with gaps left on the t
   const trend = historyTrend(peers, 'revenue', 'quarter');
   assert.equal(trend.years[0], quarterIndex('2022-03-31'));
   assert.ok(trend.years.includes(quarterIndex('2022-12-31')));
-  assert.ok(!trend.groups[0].series[0].points.some(point => point.year === quarterIndex('2022-12-31')));
+  assert.ok(!trend.series[0].points.some(point => point.year === quarterIndex('2022-12-31')));
   const [wizz] = find('wizz-air');
   assert.deepEqual(quarterRows(wizz, 'revenue').filter(row => row.end.startsWith('2021'))
     .map(row => row.value), [408400000, 681300000, 199000000]);
@@ -179,7 +190,7 @@ test('existing FlightCost carrier data preserve group and standalone operator sc
 });
 
 test('commercial manufacturer segment finance keeps currency and EBITDA scope visible', async () => {
-  const { annualComparison, annualRows, historyTrend } = await model;
+  const { annualComparison, annualRows, euroConverter, historyTrend } = await model;
   const peers = find('airbus', 'boeing', 'embraer');
   assert.deepEqual(peers.map(org => annualRows(org, 'revenue').length), [3, 3, 3]);
   const margin = annualComparison(peers, 'operating_margin', 'median');
@@ -189,8 +200,39 @@ test('commercial manufacturer segment finance keeps currency and EBITDA scope vi
   const ebitda = annualComparison(peers, 'ebitda', 'median');
   assert.deepEqual(ebitda.items.map(({ row }) => row?.value), [6998000000, -6263000000, undefined]);
   assert.equal(ebitda.baseline, null);
-  assert.equal(historyTrend(peers, 'revenue', 'year').groups.length, 2);
+  const trend = historyTrend(peers, 'revenue', 'year', euroConverter(exchangeRates));
+  assert.equal(trend.mode, 'absolute');
+  assert.equal(trend.currency, 'EUR');
+  assert.deepEqual(trend.series.map(trace => trace.points.length), [3, 3, 3]);
+  assert.equal(trend.series[1].points[0].row.value, 33901000000 / 1.081268627451);
+  assert.equal(trend.series[2].points[1].row.value, 2208600000 / 1.08238046875);
+  assert.deepEqual(trend.series[1].points.map(point => point.row.reported.currency), ['USD', 'USD', 'USD']);
   assert.ok(peers[2].missing[0].metrics.includes('ebitda'));
+});
+
+test('a chart in one reporting currency avoids artificial changes from incomplete conversion', async () => {
+  const { annualRows, euroConverter, historyTrend } = await model;
+  const peers = find('boeing', 'embraer');
+  const rates = exchangeRates.filter(rate => rate.start >= '2025-01-01');
+  const trend = historyTrend(peers, 'revenue', 'year', euroConverter(rates));
+  assert.equal(trend.mode, 'reported');
+  assert.equal(trend.currency, 'USD');
+  assert.deepEqual(trend.series[0].points.map(point => point.row), annualRows(peers[0], 'revenue').slice().reverse());
+});
+
+test('an index retains direction for loss recovery and flags series without a nonzero base', async () => {
+  const { historyTrend } = await model;
+  const row = (year, currency, value) => ({ metric: 'net_profit', period: 'year', unit: 'currency', currency, value,
+    start: `${year}-01-01`, end: `${year}-12-31` });
+  const trend = historyTrend([
+    { id: 'eur', observations: [row(2023, 'EUR', -10), row(2024, 'EUR', 5)] },
+    { id: 'usd', observations: [row(2023, 'USD', 10), row(2024, 'USD', 20)] },
+    { id: 'rub', observations: [row(2023, 'RUB', 0), row(2024, 'RUB', 0)] },
+  ], 'net_profit', 'year');
+  assert.equal(trend.mode, 'index');
+  assert.equal(trend.commonBase, 2023);
+  assert.equal(trend.missingBases, true);
+  assert.deepEqual(trend.series.map(trace => trace.points.map(point => point.value)), [[100, 250], [100, 200]]);
 });
 
 test('accepted drafts and new manufacturers keep period, scope and program facts', async () => {

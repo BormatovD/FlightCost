@@ -2204,7 +2204,7 @@ for (const id of ["lf", "fare", "lease"]) {
 
 let arenaScenario = null;
 let arenaInitialRoute = null;
-const arenaFields = ["origin", "destination", "types", "pax", "annual_hours", "prices", "month", "age"];
+const arenaFields = ["origin", "destination", "types", "pax", "annual_mode", "annual_hours", "annual_pax", "fare_eur", "prices", "month", "age"];
 
 function routeLayoutSeats() {
   const aircraft = ACS.find(x => x.icao === CHOSEN.ac);

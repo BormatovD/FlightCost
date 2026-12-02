@@ -1,6 +1,7 @@
 """FlightCost's public industry catalog and its packaged read-only snapshot."""
 
 from . import seo
+from .arena_seo import COPY as GUIDE_COPY, section_links
 
 PATH = "/arena"
 
@@ -17,7 +18,7 @@ COPY = {
 def page(lang: str, *, probe: bool = False) -> str:
     title, desc, catalog, comparison, trend, loading, noscript = COPY[lang]
     query = "?probe=dev" if probe else ""
-    head = seo.head(lang, f"{title} | FlightCost", desc, f"{seo.site()}/{lang}{PATH}", seo.alternates(PATH))
+    head = seo.head(lang, GUIDE_COPY[lang]["hub"], desc, f"{seo.site()}/{lang}{PATH}", seo.alternates(PATH))
     head += f'<link rel="stylesheet" href="/arena.css{query}">'
     head += f'<link rel="stylesheet" href="/arena-comparison.css{query}">'
     head += f'<link rel="stylesheet" href="/arena-profile.css{query}">'
@@ -50,6 +51,10 @@ def page(lang: str, *, probe: bool = False) -> str:
   <dialog id="arena-card" class="arena-dialog" aria-labelledby="arena-card-title">
     <div id="arena-card-content"></div>
   </dialog>
+  <section>
+    <h2>{seo.esc(GUIDE_COPY[lang]["sections"])}</h2>
+    {section_links(lang, probe=probe)}
+  </section>
   <noscript>{noscript}</noscript>
 </div>
 <script type="module" src="/arena.js{query}"></script>

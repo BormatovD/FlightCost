@@ -14,14 +14,14 @@ function svgElement(name, attributes = {}, content) {
   return element;
 }
 
-function tickRange(values) {
-  const low = Math.min(0, ...values);
-  const high = Math.max(0, ...values);
+function tickRange(values, baseline) {
+  const low = Math.min(baseline, ...values);
+  const high = Math.max(baseline, ...values);
   const rawStep = (high - low || 1) / 4;
   const magnitude = 10 ** Math.floor(Math.log10(rawStep));
   const step = ([1, 2, 2.5, 5, 10].find(size => size >= rawStep / magnitude) ?? 10) * magnitude;
   const first = Math.floor(low / step);
-  const last = Math.ceil((high || (low === 0 ? 1 : 0)) / step);
+  const last = Math.max(first + 1, Math.ceil(high / step));
   return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
 }
 
@@ -64,7 +64,7 @@ function axisLabels(years, x, formatPeriod, density, limit) {
   return group;
 }
 
-export function drawTrend(container, { title, unit, years, series, formatTick, legendLabel, formatPeriod = String }) {
+export function drawTrend(container, { title, unit, years, series, formatTick, legendLabel, formatPeriod = String, baseline = 0 }) {
   const plotted = series.map(({ name, points }) => ({
     name,
     points: new Map(points.filter(point => Number.isFinite(point.value)).map(point => [point.year, point])),
@@ -75,7 +75,7 @@ export function drawTrend(container, { title, unit, years, series, formatTick, l
     return;
   }
 
-  const ticks = tickRange(values);
+  const ticks = tickRange(values, baseline);
   const min = ticks[0];
   const max = ticks.at(-1);
   const x = index => years.length === 1 ? 50 : index * 100 / (years.length - 1);
@@ -92,12 +92,12 @@ export function drawTrend(container, { title, unit, years, series, formatTick, l
     const position = y(value) + '%';
     svg.append(
       svgElement('line', {
-        class: value === 0 ? 'arena-chart__axis' : 'arena-chart__grid',
+        class: value === baseline ? 'arena-chart__axis' : 'arena-chart__grid',
         x1: 0,
         y1: position,
         x2: '100%',
         y2: position,
-        stroke: value === 0 ? 'var(--dim, currentColor)' : 'var(--line, currentColor)',
+        stroke: value === baseline ? 'var(--dim, currentColor)' : 'var(--line, currentColor)',
         'vector-effect': 'non-scaling-stroke',
       }),
       svgElement('text', {

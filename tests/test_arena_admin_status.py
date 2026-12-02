@@ -86,6 +86,23 @@ class ArenaAdminStatus(unittest.TestCase):
                 self.assertEqual(result["organizations"]["finished"], 2)
                 self.assertEqual(result["batches"]["pending"], 2)
 
+    def test_scheduled_worker_and_timer_are_visible(self):
+        self.write_state(running="europe")
+        units = {
+            "fca-agent@arena.service": {"ActiveState": "failed", "Result": "timeout",
+                                        "StateChangeTimestamp": "Mon 2026-11-30 17:00:00 UTC"},
+            "fca-agent@arena-scheduled.service": {"ActiveState": "activating",
+                                                  "ExecMainStartTimestamp": "Mon 2026-11-30 19:00:00 UTC"},
+            "fca-agent-arena.timer": {"ActiveState": "active",
+                                      "NextElapseUSecRealtime": "Thu 2026-12-03 03:40:00 UTC"},
+        }
+        with patch("flightcostapp.admin_status._properties", side_effect=lambda unit, *_: units[unit]):
+            result = _arena_collector(self.home, NOW, self.queue)
+        self.assertEqual(result["status"], "running")
+        self.assertEqual(result["current"], {"id": "europe", "organizations": 2})
+        self.assertEqual(result["timer_state"], "scheduled")
+        self.assertEqual(result["next"], "2026-12-03T03:40:00+00:00")
+
     def test_crash_and_new_launch_do_not_show_old_current_batch(self):
         self.write_state(finished=["asia"], running="europe")
         result = self.status("failed", Result="timeout", StateChangeTimestamp="Mon 2026-11-30 21:00:00 UTC")

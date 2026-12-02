@@ -1,5 +1,27 @@
 [
   {
+    "currency": "USD",
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "perEur": 1.081268627451,
+    "source": {
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?startPeriod=2023&endPeriod=2024&format=csvdata",
+      "title": "ECB reference exchange rates",
+      "locator": "EXR.A.USD.EUR.SP00.A, TIME_PERIOD=2023, OBS_VALUE"
+    }
+  },
+  {
+    "currency": "USD",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "perEur": 1.08238046875,
+    "source": {
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?startPeriod=2023&endPeriod=2024&format=csvdata",
+      "title": "ECB reference exchange rates",
+      "locator": "EXR.A.USD.EUR.SP00.A, TIME_PERIOD=2024, OBS_VALUE"
+    }
+  },
+  {
     "currency": "RUB",
     "start": "2023-01-01",
     "end": "2023-12-31",

@@ -2077,7 +2077,7 @@ def fill_source_url(path: Path, known: str | None, res: dict, ws: Path) -> str:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m flightcostapp.agent_run")
-    p.add_argument("job", nargs="?", choices=sorted(JOBS) + ["check"])
+    p.add_argument("job", nargs="?", choices=sorted(JOBS) + ["arena-scheduled", "check"])
     p.add_argument("--model", help="модель OpenAI на один прогон, напр. openai/gpt-6-astra")
     p.add_argument("--only", help="charges: ИКАО; reports и prices: коды через запятую; arena: id пакета")
     p.add_argument("--finish-run", help="prices: собрать сохранённый прогон без вызова модели")
@@ -2130,12 +2130,13 @@ def main(argv=None) -> int:
             print(f"бюджет:   {budget.spent:.2f} учтено, {budget.reserved:.2f} зарезервировано, "
                   f"{budget.available:.2f} доступно из {budget.limit:.2f} USD за месяц")
         return 0 if ok and valid_config and _api_key() else 2
-    if a.job == "arena":
+    if a.job in {"arena", "arena-scheduled"}:
         from .arena_collection import run_queue
         directory = ROOT / "data" / "industry-arena"
         try:
             run_queue(r, directory / "collection-queue.json", directory / "collection-known.json", only=a.only,
-                      model=a.model, call_seconds=JOBS["arena"]["timeout"] + 420)
+                      model=a.model, scheduled=a.job == "arena-scheduled",
+                      call_seconds=JOBS["arena"]["timeout"] + 420)
         except (OSError, ValueError) as error:
             print(f"Очередь Арены: {error}", file=sys.stderr)
             return 2

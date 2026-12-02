@@ -470,6 +470,57 @@ class ArenaCollection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unassigned"):
             validate_draft(draft, assignment)
 
+    @patch("flightcostapp.arena_collection._prepare_sources")
+    def test_scheduled_runs_attempt_two_fresh_batches_and_preserve_manual_retry(self, prefetch):
+        self.queue["batches"] = [self.batch(bid, [target(bid, gaps=[gap()])])
+                                 for bid in ("alpha", "beta", "gamma", "delta")]
+        self.write_inputs()
+        with TemporaryDirectory() as work:
+            runner = AgentFixture(work)
+            runner.outcome.update(alpha="empty", beta="error")
+            root = runner.home / "drafts" / "industry-arena" / self.queue["as_of"]
+            self.assertEqual(run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True), 0)
+            self.assertEqual(runner.started, ["alpha", "beta"])
+            empty = (root / "alpha.json").read_bytes()
+            self.assertEqual(run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True), 2)
+            self.assertEqual(runner.started, ["alpha", "beta", "delta", "gamma"])
+            self.assertEqual(run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True), 0)
+            self.assertEqual(len(runner.started), 4)
+            state = json.loads((root / "_state.json").read_text())
+            self.assertEqual(state["attempted"], ["alpha", "beta", "delta", "gamma"])
+            self.assertEqual(state["finished"], ["delta", "gamma"])
+            self.assertIn("beta", state["failed"])
+            self.assertEqual((root / "alpha.json").read_bytes(), empty)
+
+            del runner.outcome["alpha"]
+            self.assertEqual(run_queue(runner, self.queue_path, self.snapshot_path, only="alpha"), 1)
+            self.assertEqual(runner.started[-1], "alpha")
+            self.assertEqual([path.read_bytes() for path in (root / "history").glob("*.json")], [empty])
+
+    def test_scheduled_run_rejects_broad_legacy_queue(self):
+        with TemporaryDirectory() as work:
+            runner = AgentFixture(work)
+            with self.assertRaisesRegex(ValueError, "явно проверенными пробелами"):
+                run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True)
+            self.assertEqual(runner.started, [])
+
+    def test_scheduled_run_waits_for_review_of_missing_cost(self):
+        self.queue["batches"] = [self.batch("explicit", [target("carrier", gaps=[gap()])])]
+        self.write_inputs()
+        with TemporaryDirectory() as work:
+            runner = AgentFixture(work)
+            root = runner.home / "drafts" / "industry-arena" / self.queue["as_of"]
+            root.mkdir(parents=True)
+            status = root / "_state.json"
+            status.write_text(json.dumps({"stop": "missing_cost", "attempted": []}))
+            self.assertEqual(run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True), 0)
+            self.assertEqual(json.loads(status.read_text())["stop"], "missing_cost")
+            self.assertEqual(runner.started, [])
+            status.write_text("malformed")
+            with self.assertRaisesRegex(ValueError, "до проверки контрольного файла"):
+                run_queue(runner, self.queue_path, self.snapshot_path, scheduled=True)
+            self.assertEqual(runner.started, [])
+
 
 if __name__ == "__main__":
     unittest.main()

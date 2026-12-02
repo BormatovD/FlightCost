@@ -459,48 +459,54 @@ function initialize(text, { defaults, annualComparison, annualRows, companyRepor
 
   function renderHistory(metric, orgList, quarterly, annualOnly, convert) {
     const chart = get('trend');
-    const main = historyTrend(orgList, metric, quarterly ? 'quarter' : 'year', convert);
+    const trend = historyTrend(orgList, metric, quarterly ? 'quarter' : 'year', convert);
     const formatPeriod = quarterly ? quarterLabel : String;
-    if (main.years.length) {
+    if (trend.years.length) {
       get('years').textContent = interpolate(quarterly ? text.quarterChartWindow : text.chartWindow,
-        { start: formatPeriod(main.years[0]), end: formatPeriod(main.years.at(-1)) });
+        { start: formatPeriod(trend.years[0]), end: formatPeriod(trend.years.at(-1)) });
     }
-    renderTrend(chart, metric, main, convert, formatPeriod);
-    if (quarterly && annualOnly.length) {
-      const annual = historyTrend(annualOnly, metric, 'year', convert);
-      if (annual.groups.length) {
-        chart.append(node('h3', 'arena-fallback-title', text.annualOnly));
-        renderTrend(chart, metric, annual, convert, String);
-      }
-    }
-    chart.append(node('p', 'arena-trend-caption', text.chartGaps));
+    renderTrend(chart, metric, trend, formatPeriod);
+    const annualNames = annualOnly.filter(org => annualRows(org, metric).length).map(nameOf);
+    if (quarterly && annualNames.length) chart.append(node('p', 'arena-trend-caption',
+      interpolate(text.chartAnnualOnly, { names: annualNames.join(', ') })));
+    if (trend.series.length) chart.append(node('p', 'arena-trend-caption', text.chartGaps));
   }
 
-  function renderTrend(chart, metric, { years, groups }, convert, formatPeriod) {
-    const allSeries = groups.flatMap(group => group.series);
-    if (!allSeries.some(series => series.points.length >= 2)) {
-      chart.append(node('p', 'arena-empty', text.insufficientTrend));
-    }
-    for (const group of groups) {
+  function renderTrend(chart, metric, trend, formatPeriod) {
+    const { years, series, mode, mixedDefinitions, missingBases, commonBase } = trend;
+    const indexed = mode === 'index';
+    if (series.length) {
       const plot = node('div', 'arena-chart-panel');
-      const series = group.series.map(({ org, points }) => ({
-        name: nameOf(org),
-        points: points.map(({ year: pointYear, row }) => ({
-          year: pointYear, value: row.value,
-          label: [format(row.value, row), reportPeriod(row), row.fx && exchangeNote(row)].filter(Boolean).join(' · '),
-          series: row.series,
+      const traces = series.map(({ org, points, base }) => ({
+        name: base && commonBase === undefined
+          ? interpolate(text.chartSeriesBase, { name: nameOf(org), period: formatPeriod(base.year) }) : nameOf(org),
+        points: points.map(({ year, value, row, continuity }) => ({
+          year, value, series: continuity,
+          label: [indexed && `${text.chartIndexLabel} ${decimal.format(value)}`, format(row.value, row),
+            reportPeriod(row), row.fx && exchangeNote(row), mixedDefinitions && row.definition, mixedDefinitions && row.scope]
+            .filter(Boolean).join(' · '),
         })),
       }));
       drawTrend(plot, {
-        title: metricName(metric), unit: unitOf(group),
-        years, series, formatTick: value => Math.abs(value) >= 1e6 ? abbreviated.format(value) : decimal.format(value),
+        title: metricName(metric), unit: indexed ? text.chartIndexAxis : unitOf(trend), baseline: indexed ? 100 : 0,
+        years, series: traces, formatTick: value => Math.abs(value) >= 1e6 ? abbreviated.format(value) : decimal.format(value),
         legendLabel: text.trendLegend, formatPeriod,
       });
       chart.append(plot);
     }
-    if (convert && groups.some(group => group.currency && group.currency !== 'EUR')) {
+    if (!series.some(({ points }) => points.length >= 2)) {
+      chart.append(node('p', 'arena-empty', text.insufficientTrend));
+    }
+    if (indexed) {
+      const detail = commonBase === undefined ? text.chartIndexSeparateBases
+        : interpolate(text.chartIndexCommonBase, { period: formatPeriod(commonBase) });
+      chart.append(node('p', 'arena-trend-caption', `${text.chartIndexNote} ${detail}`));
+    }
+    if (mode === 'reported') {
       chart.append(node('p', 'arena-trend-caption', text.exchangeTrendUnavailable));
     }
+    if (mixedDefinitions) chart.append(node('p', 'arena-trend-caption', text.chartMixedDefinitions));
+    if (missingBases) chart.append(node('p', 'arena-trend-caption', text.chartIndexMissingBase));
   }
 
   function openCard(org, trigger, focusRow) {

@@ -3,6 +3,7 @@
 import http.client
 from http.server import ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
@@ -38,6 +39,7 @@ class ArenaAircraftHttp(unittest.TestCase):
             for key, value in (("seats_typical", seats), ("oew_t", oew),
                                ("mtow_t", mtow), ("fuel_capacity_t", fuel)):
                 rows.append(fact("aircraft", f"{code}/{key}", value=value))
+        rows.append(fact("aircraft", "B738/cruise_mach", value=0.789))
         store.commit_facts(rows)
         cls.ctx = Context(store, {"sources": {}}, public=True)
         cls.http = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
@@ -129,6 +131,96 @@ class ArenaAircraftHttp(unittest.TestCase):
         self.assertEqual(old["rpk"], new["rpk"])
         self.assertAlmostEqual(new["annual_rpk_per_million_eur"], old["annual_rpk_per_million_eur"] / 4)
 
+    def test_equal_block_hour_ceiling_scales_whole_flights_and_annual_financials(self):
+        status, result = self.get(ip="192.0.2.6", annual_mode="hours", fare_eur="180.50")
+        self.assertEqual(status, 200, result)
+        self.assertEqual((result["annual_mode"], result["annual_hours"], result["annual_pax"]), ("hours", 3200, None))
+        self.assertEqual(result["fare_eur"], 180.5)
+        self.assertEqual(result["annual_distribution_basis"], "fare")
+        distance = result["route"]["distance_km"]
+        for row in result["rows"]:
+            with self.subTest(type=row["icao"]):
+                self.assertEqual(row["annual_status"], "ok")
+                n = math.floor(3200 / row["block_h"])
+                pax = 125 * n
+                self.assertEqual(row["annual_flights"], n)
+                self.assertEqual(row["annual_pax"], pax)
+                self.assertAlmostEqual(row["annual_block_h"], row["block_h"] * n)
+                self.assertGreaterEqual(row["annual_idle_hours"], 0)
+                self.assertLess(row["annual_idle_hours"], row["block_h"])
+                self.assertAlmostEqual(row["annual_rpk"], pax * distance)
+                self.assertAlmostEqual(row["annual_ask"], row["seats"] * distance * n)
+                self.assertAlmostEqual(row["annual_fuel_kg"], row["fuel_kg"] * n)
+                self.assertAlmostEqual(row["annual_rpk_per_million_eur"], pax * distance / (row["price_eur"] / 1e6))
+                self.assertAlmostEqual(row["annual_revenue_eur"], 180.5 * pax)
+                per_flight = {item["item"]: item["eur"] for item in row["cost_items"]}
+                per_year = {item["item"]: item["eur"] for item in row["annual_cost_items"]}
+                self.assertAlmostEqual(per_year["ownership"], row["lease_eur_month"] * 12)
+                self.assertAlmostEqual(per_year["distribution"], row["annual_revenue_eur"] * 0.07)
+                self.assertAlmostEqual(per_year["maintenance"], per_flight["maintenance"] * n)
+                self.assertAlmostEqual(row["annual_cost_eur"], sum(per_year.values()))
+                self.assertAlmostEqual(row["annual_profit_eur"], row["annual_revenue_eur"] - row["annual_cost_eur"])
+                self.assertAlmostEqual(row["annual_margin"], row["annual_profit_eur"] / row["annual_revenue_eur"])
+
+    def test_equal_annual_passengers_model_last_partially_loaded_flight(self):
+        status, result = self.get(ip="192.0.2.7", annual_mode="passengers", annual_hours="", annual_pax="1001",
+                                  fare_eur="210")
+        self.assertEqual(status, 200, result)
+        self.assertIsNone(result["annual_hours"])
+        _, part = self.get(ip="192.0.2.7", pax=1)
+        for row, partial in zip(result["rows"], part["rows"]):
+            self.assertEqual(row["annual_status"], "ok", row)
+            self.assertEqual(row["annual_last_flight_pax"], 1)
+            self.assertEqual(row["annual_flights"], 9)
+            self.assertEqual(row["annual_pax"], 1001)
+            self.assertAlmostEqual(row["annual_fuel_kg"], 8 * row["fuel_kg"] + partial["fuel_kg"])
+            self.assertAlmostEqual(row["annual_block_h"], 8 * row["block_h"] + partial["block_h"])
+            self.assertEqual(row["annual_revenue_eur"], 1001 * 210)
+            self.assertAlmostEqual(row["annual_rpk"], 1001 * result["route"]["distance_km"])
+        self.assertNotEqual(result["rows"][0]["annual_block_h"], result["rows"][1]["annual_block_h"])
+
+    def test_small_annual_target_can_fly_a_partial_leg_despite_nominal_seat_limit(self):
+        status, result = self.get(ip="192.0.2.8", types="A320,E190", prices="A320:50000000", annual_mode="passengers",
+                                  annual_pax=80)
+        self.assertEqual(status, 200, result)
+        e190 = result["rows"][1]
+        self.assertEqual((e190["status"], e190["annual_status"]), ("too_small", "ok"))
+        self.assertEqual((e190["annual_pax"], e190["annual_flights"], e190["annual_last_flight_pax"]), (80, 1, 80))
+        self.assertGreater(e190["annual_cost_eur"], 0)
+        self.assertIsNone(e190["annual_revenue_eur"])
+        self.assertIsNone(e190["annual_profit_eur"])
+
+    def test_annual_calendar_capacity_reports_required_hours_without_realized_economics(self):
+        status, result = self.get(ip="192.0.2.9", annual_mode="passengers", annual_pax="1000000", fare_eur="150")
+        self.assertEqual(status, 200, result)
+        for row in result["rows"]:
+            self.assertEqual(row["status"], "ok")
+            self.assertEqual(row["annual_status"], "capacity")
+            self.assertEqual(row["annual_flights"], 8000)
+            self.assertGreater(row["annual_block_h"], 8784)
+            for key in ("annual_pax", "annual_cost_eur", "annual_revenue_eur", "annual_margin", "annual_rpk_per_million_eur"):
+                self.assertIsNone(row[key])
+
+    def test_annual_cost_at_break_even_and_zero_fare_are_distinct(self):
+        status, no_fare = self.get(ip="192.0.2.40", annual_mode="hours")
+        self.assertEqual(status, 200, no_fare)
+        self.assertEqual(no_fare["annual_distribution_basis"], "break_even")
+        status, zero_fare = self.get(ip="192.0.2.40", annual_mode="hours", fare_eur="0")
+        self.assertEqual(status, 200, zero_fare)
+        self.assertEqual(zero_fare["annual_distribution_basis"], "fare")
+        status, no_departures = self.get(ip="192.0.2.40", annual_mode="hours", annual_hours="0.01")
+        self.assertEqual(status, 200, no_departures)
+        for absent, zero, grounded in zip(no_fare["rows"], zero_fare["rows"], no_departures["rows"]):
+            self.assertIsNone(absent["annual_revenue_eur"])
+            self.assertIsNone(absent["annual_profit_eur"])
+            self.assertEqual(zero["annual_revenue_eur"], 0)
+            self.assertAlmostEqual(zero["annual_profit_eur"], -zero["annual_cost_eur"])
+            self.assertIsNone(zero["annual_margin"])
+            self.assertAlmostEqual(absent["annual_cost_eur"] * 0.93, zero["annual_cost_eur"])
+            self.assertEqual(grounded["annual_flights"], 0)
+            self.assertEqual(grounded["annual_rpk"], 0)
+            self.assertAlmostEqual(grounded["annual_cost_eur"], grounded["annual_ownership_cost_eur"])
+
     def test_validation(self):
         cases = (("origin", {"origin": "ZZZZ"}), ("destination", {"destination": "FRA"}),
                  ("types", {"types": "A320"}), ("types", {"types": "A320,a320"}),
@@ -138,6 +230,11 @@ class ArenaAircraftHttp(unittest.TestCase):
                  ("annual_hours", {"annual_hours": "NaN"}), ("annual_hours", {"annual_hours": 8785}),
                  ("prices", {"prices": "A320:inf"}), ("prices", {"prices": "A320:0"}),
                  ("prices", {"prices": "A320:10,a320:100"}), ("prices", {"prices": "E190:1"}),
+                 ("annual_mode", {"annual_mode": "days"}),
+                 ("annual_pax", {"annual_mode": "passengers", "annual_pax": "200.5"}),
+                 ("annual_pax", {"annual_mode": "passengers", "annual_pax": "1000000001"}),
+                 ("fare_eur", {"annual_mode": "hours", "fare_eur": "-1"}),
+                 ("fare_eur", {"annual_mode": "hours", "fare_eur": "NaN"}),
                  ("age", {"age": "-1"}), ("month", {"month": "13"}))
         for i, (field, values) in enumerate(cases, 10):
             with self.subTest(values=values):

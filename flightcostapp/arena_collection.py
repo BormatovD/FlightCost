@@ -58,6 +58,8 @@ start, end и scope_key. Сверь метрику, периметр, метод
 # The installed sandbox unit has a one-hour start limit. Leave time for the
 # current call, its cleanup, and a durable checkpoint before that limit.
 WORKER_SECONDS = 51 * 60
+SCHEDULED_BATCHES = 2
+REVIEW_STOPS = frozenset({"auth", "quota", "budget_unavailable", "missing_cost", "provider"})
 MAX_DRAFT_BYTES = 2 * 1024 * 1024
 
 
@@ -87,10 +89,14 @@ def _has_observations(path, assignment, snapshot):
     return bool(draft["records"])
 
 
-def run_queue(runner, queue_file, known_file, *, only=None, model=None, call_seconds=360, clock=time.monotonic):
+def run_queue(runner, queue_file, known_file, *, only=None, model=None, scheduled=False,
+              call_seconds=360, clock=time.monotonic):
     queue = _read(queue_file)
     snapshot = _read(known_file)
     assignments = prepare_batches(queue, snapshot)
+    if scheduled and (only is not None or any(not org.get("gaps") for assignment in assignments
+                                              for org in assignment["organizations"])):
+        raise ValueError("Регулярный сбор требует очереди с явно проверенными пробелами (gaps)")
     if only is not None and not any(item["id"] == only for item in assignments):
         raise ValueError(f"В очереди нет активного задания {only!r}")
     root = runner.home / "drafts" / "industry-arena" / queue["as_of"]
@@ -103,7 +109,7 @@ def run_queue(runner, queue_file, known_file, *, only=None, model=None, call_sec
         except BlockingIOError:
             print("Очередь Арены уже выполняется", flush=True)
             return 0
-        return _run_batches(runner, assignments, snapshot, root, only, model, call_seconds, clock)
+        return _run_batches(runner, assignments, snapshot, root, only, model, call_seconds, clock, scheduled)
 
 
 def _wait_for_slot(lock, deadline, clock):
@@ -149,16 +155,52 @@ def _collect(runner, assignment, snapshot, root, model):
     return False
 
 
-def _run_batches(runner, assignments, snapshot, root, only, model, call_seconds, clock):
+def _attempt_state(state_file, ids, scheduled):
+    if not state_file.exists() and not state_file.is_symlink():
+        return {}, {}
+    try:
+        previous = _read(state_file)
+        attempted, finished, failed = (previous.get(key, default) for key, default in
+                                       (("attempted", []), ("finished", []), ("failed", {})))
+        stopped = previous.get("stop")
+        running = previous.get("running")
+        if (not all(isinstance(value, list) for value in (attempted, finished)) or not isinstance(failed, dict)
+                or not all(isinstance(value, str) for value in [*attempted, *finished, *failed, *failed.values()])
+                or (stopped is not None and not isinstance(stopped, str))
+                or (running is not None and not isinstance(running, str))):
+            raise ValueError("Неверный формат контрольного файла Арены")
+    except (OSError, ValueError, AttributeError, RecursionError) as error:
+        if scheduled:
+            raise ValueError("Регулярный сбор остановлен до проверки контрольного файла Арены") from error
+        return {}, {}
+    activity = set(attempted) | set(finished) | failed.keys() | {running}
+    return previous, {bid: failed.get(bid) for bid in ids if bid in activity}
+
+
+def _run_batches(runner, assignments, snapshot, root, only, model, call_seconds, clock, scheduled):
     deadline = clock() + WORKER_SECONDS
     ids = [item["id"] for item in assignments]
     prior = {item["id"] for item in assignments
              if _has_observations(root / (item["id"] + ".json"), item, snapshot)}
-    pending = [item for item in assignments if item["id"] not in prior and (only is None or item["id"] == only)]
-    state = {"queued": ids, "finished": sorted(prior), "failed": {}, "running": None, "stop": None}
     state_file = root / "_state.json"
+    previous, activity = _attempt_state(state_file, ids, scheduled)
+    attempts = set(activity) | {bid for bid in ids if (root / f"{bid}.json").exists()
+                               or (root / f"{bid}.json").is_symlink()}
+    failed = {bid: problem for bid, problem in activity.items() if scheduled and problem and bid not in prior}
+    stop = previous.get("stop") if scheduled and previous.get("stop") in REVIEW_STOPS else None
+    pending = [item for item in assignments if item["id"] not in prior
+               and (only is None or item["id"] == only) and (not scheduled or item["id"] not in attempts)]
+    if scheduled:
+        pending = pending[:SCHEDULED_BATCHES]
+    state = {"queued": ids, "finished": sorted(prior), "failed": failed, "running": None,
+             "stop": stop, "attempted": sorted(attempts)}
     _write(state_file, state)
     print(f"Арена: в очереди {len(assignments)}, готово {len(prior)}", flush=True)
+    if stop:
+        print(f"Арена: регулярный сбор приостановлен до ручной проверки ({stop})", flush=True)
+        return 0
+    if scheduled:
+        print(f"Арена: новых пакетов к запуску {len(pending)}", flush=True)
     processed = 0
     for assignment in pending:
         batch_id = assignment["id"]
@@ -170,6 +212,8 @@ def _run_batches(runner, assignments, snapshot, root, only, model, call_seconds,
                 state["stop"] = runner.stop_reason or "budget"
                 break
             state["running"] = batch_id
+            attempts.add(batch_id)
+            state["attempted"] = sorted(attempts)
             _write(state_file, state)
             try:
                 if _collect(runner, assignment, snapshot, root, model):

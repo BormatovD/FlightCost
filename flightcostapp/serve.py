@@ -617,6 +617,12 @@ class _Handler(BaseHTTPRequestHandler):
                       "/monitor", "/forecast", forecast_site.MAP_PATH):
             self._redirect(f"/{self._pref_lang()}{u.path}" + (f"?{u.query}" if u.query else ""), 302)
             return True
+        if u.path.startswith("/arena/"):
+            from .arena_seo import PATHS
+            path = u.path.removesuffix("/")
+            if path in PATHS:
+                self._redirect(f"/{self._pref_lang()}{path}" + (f"?{u.query}" if u.query else ""), 302)
+                return True
         m = seo.LANG_PATH.match(u.path)
         if not m:
             return False
@@ -638,6 +644,17 @@ class _Handler(BaseHTTPRequestHandler):
             from .arena import page
             probe = PROBE_VALUE in urllib.parse.parse_qs(u.query).get(PROBE_PARAM, ())
             self._public(page(lang, probe=probe).encode("utf-8"), html_t, revalidate=True)
+            return True
+        if tail.startswith("/arena/"):
+            from .arena_seo import PATHS, page
+            path = tail.removesuffix("/")
+            if path not in PATHS:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            elif tail != path:
+                self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
+            else:
+                probe = PROBE_VALUE in urllib.parse.parse_qs(u.query).get(PROBE_PARAM, ())
+                self._public(page(lang, path.rsplit("/", 1)[-1], probe=probe).encode("utf-8"), html_t, revalidate=True)
             return True
         if tail in ("/forecast", "/forecast/"):
             if forecast_site.forecast_available():
@@ -999,6 +1016,10 @@ class _Handler(BaseHTTPRequestHandler):
                 kind = "/type"
             if kind is None and tail.startswith("/research/"):
                 kind = "/research/item"
+            if kind is None and tail.startswith("/arena/"):
+                from .arena_seo import PATHS
+                if tail in PATHS:
+                    kind = tail
             page = f"/{m.group(1)}{kind}".replace("//", "/") if kind else None
         v = getattr(self.server.ctx, "visits", None)
         if page and v is not None:
@@ -2369,6 +2390,7 @@ class Context:
                 cask=cost / seat_km * 100 if seat_km else None,
                 fuel_kg=fuel, fuel_per_pax=fuel / pax_sum,
                 block_h=sum(p["res"].block_h for p in per),
+                lease_eur_month=first["res"].inputs.get("fleet", {}).get("lease_eur_month"),
                 max_pax=first["res"].max_pax if len(per) == 1 else (
                     tight["res"].max_pax if tight else None),
                 headroom=tight["head"] if tight else None,
