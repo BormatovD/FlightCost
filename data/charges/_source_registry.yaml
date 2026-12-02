@@ -80,7 +80,7 @@ sources:
   country: Индия
   role: tariff
   publisher: AERA, подписанный ордер с републикацией DGCA AIC в AIM AAI; оператор DIAL (GMR)
-  url: https://aim-india.aai.aero.in/eaip/eaip-v2-01-2026/pdf/Official%20AIC/AIC2025/AIC_07_2025.pdf#page=1
+  url: https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2025/AIC_07_2025.pdf#page=1
   status: verified
   airports:
   - VIDP
@@ -88,6 +88,7 @@ sources:
   valid_to: '2029-04-01'
   scope: Indira Gandhi International Airport, Delhi (DEL), DIAL.
   section: DGCA AIC 07/2025 §2; AERA 20/2024-25 Annexures 1A–1B, pp. 419–423
+  pdf_pages: [1, 419, 420, 421, 422, 423, 424]
   articles:
   - посадка
   - стоянка
@@ -103,7 +104,8 @@ sources:
   limitations: TDSAT 2026-09-18 удовлетворил апелляцию DIAL и обязал AERA исполнить решение в течение трёх месяцев
     с получения копии. Проверять акт исполнения и stay перед применением сетки. Дата valid_to отражает исходный
     контрольный период, который может быть изменён. Отдельная карта DIAL не получена.
-  access: Официальный PDF открыт через веб-индекс. Полная копия AIC превышает предел штатного загрузчика 30 МБ.
+  access: Полный AIC весит 126 105 662 байта. Для просмотра подготовлены номера листов PDF с извещением,
+    подписанным разделом о дате и утверждёнными таблицами.
   related_urls:
   - https://nsearchives.nseindia.com/corporate/GMRINFRA_20092026204537_20092026-DIALTDSATORDER.pdf#page=1
   - https://aera.gov.in/uploads/airports/17431676123962.pdf

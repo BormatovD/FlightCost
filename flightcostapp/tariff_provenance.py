@@ -12,7 +12,7 @@ import shutil
 from tempfile import NamedTemporaryFile
 from unicodedata import normalize
 
-from .tariff_sources import canonical_url, official_host, quote_matches
+from .tariff_sources import MAX_BYTES, canonical_url, official_host, quote_matches
 
 
 MONTHS = (
@@ -206,6 +206,10 @@ class Provenance:
         return self.documents[url]
 
     def prepare(self):
+        from .agent_run import extract_pdf_pages_safe, pdf_sample_pages
+
+        review_pages = {canonical_url(ref["url"]): pdf_sample_pages(ref.get("pdf_pages"))
+                        for ref in self.plan.references if ref.get("pdf_pages") is not None}
         sources = []
         for index, url in enumerate(self.plan.sources, 1):
             entry = {"url": url}
@@ -218,10 +222,23 @@ class Provenance:
                 continue
             stem = f"charge-source-{index}"
             name = stem + cached.path.suffix
-            shutil.copyfile(cached.path, self.workspace / "in" / name)
-            entry.update(url=cached.url, file=f"in/{name}", downloaded=True, sha256=cached.sha256)
-            if cached.text:
-                (self.workspace / "in" / (stem + ".txt")).write_text(cached.text, "utf-8")
+            destination = self.workspace / "in" / name
+            size = cached.path.stat().st_size
+            entry.update(url=cached.url, downloaded=True, sha256=cached.sha256, bytes=size)
+            large_pdf = cached.path.suffix == ".pdf" and size > MAX_BYTES
+            if not large_pdf:
+                shutil.copyfile(cached.path, destination)
+                entry["file"] = f"in/{name}"
+            else:
+                pages = review_pages.get(url, ())
+                if pages and extract_pdf_pages_safe(cached.path, destination, pages):
+                    entry.update(file=f"in/{name}", pdf_pages=pages)
+                entry["original_cached"] = True
+            text = cached.text
+            if large_pdf and not re.sub(r"^=== стр\. \d+ ===[ \t]*$", "", text, flags=re.MULTILINE).strip():
+                text = ""
+            if text:
+                (self.workspace / "in" / (stem + ".txt")).write_text(text, "utf-8")
                 entry["text"] = f"in/{stem}.txt"
         if self.plan.shared_sources:
             origin = [(url, self.documents[canonical_url(url)].sha256
