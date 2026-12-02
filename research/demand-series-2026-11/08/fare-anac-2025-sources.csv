@@ -1,0 +1,13 @@
+sale_month,source_url,bytes,sha256,rows,reported_tickets,excluded_nonpositive_fare_tickets
+2025-01,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-01.csv,2119794,ccd7d4758bd0b5a803cca4846247b780864a97feb812727b57e0d510b0385fb5,55158,210541,0
+2025-02,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-02.csv,1978219,16fc0874e014b9eb3cb9c693ba6d235401f2b11232e792832174c2c5542779c7,51391,184649,0
+2025-03,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-03.csv,2421118,922fc8e60f03718d3fe8d0f3654b6fa3d4bb10d289d6f883a150121e2a6ccf60,62855,237627,0
+2025-04,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-04.csv,2335174,8f96905535849dc1a20f9802de2e5ba57ff280a41fdb3eebf2a59ed44ec721b3,60599,200139,0
+2025-05,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-05.csv,2467198,bdc1937fffcc8965f58a55e6ddee727eada4cfb67fe431c2570b412f923a4415,63959,217899,0
+2025-06,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-06.csv,2280501,160412a3812c2c8a02ccb6861a174f990a2df7aab2d5015085af44c8b6202ba9,59150,223682,0
+2025-07,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-07.csv,2341901,4c0b2d4f5656fc2b47f6ab34d01661ef390f9432c9f4e4e9850aa8bb90570f3d,60751,217221,0
+2025-08,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-08.csv,2361759,31c5995937081de5efbe534e982bf0d5d7d81d5ca7ce22b82f800e34d3380869,59738,220989,0
+2025-09,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-09.csv,2415427,015d9381a57bb10a4def27c911bff218d771bb69526fddd431ed6c42490deae5,61074,204032,0
+2025-10,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-10.csv,2434973,dd5d7abbc53ef31b7d2f08251fba054eecf1101c10fc379f352ddc0f7fe8cd37,60100,230669,0
+2025-11,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-11.csv,2597403,f59da1b827672339f60979d50fb7b717e61c7a9915e25329a63eaca34168bed7,64061,261923,0
+2025-12,https://sas.anac.gov.br/sas/tarifainternacional/2025/INTERNACIONAL_2025-12.csv,2172053,d5ea0cb91cd9de958ae8d0e3ae951caf34480a4aa40d4525b0a63f10a82c10a2,53602,205356,0

@@ -1,0 +1,5 @@
+sale_year,origin_icao,origin_iata,origin_country,destination_icao,destination_iata,destination_country,destination_continent,reporting_carrier_icao,itinerary_type,outbound_cabin,return_cabin,months_with_sales,reported_tickets,reported_fare_total_usd,mean_ticket_fare_usd,p10_ticket_fare_usd,p50_ticket_fare_usd,p90_ticket_fare_usd
+2025,SBGR,GRU,BR,KJFK,JFK,US,NA,AAL,one_way,Y,,12,688,411866.00,598.64,420.00,530.00,891.00
+2025,SBGR,GRU,BR,KJFK,JFK,US,NA,ALL,one_way,Y,,12,4367,2922379.44,669.20,397.70,566.40,1068.55
+2025,SBGR,GRU,BR,KJFK,JFK,US,NA,DAL,one_way,Y,,12,1523,1131686.22,743.06,400.00,591.00,1277.00
+2025,SBGR,GRU,BR,KJFK,JFK,US,NA,TAM,one_way,Y,,12,2156,1378827.22,639.53,394.13,560.66,989.98

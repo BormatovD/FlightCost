@@ -5,6 +5,49 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: demand-series-08-2026-11
+    category: forecast-series
+    date: '2026-12-02'
+    report: demand-series-2026-11/08/report.html
+    lang: ru
+    title:
+      ru: № 8 · Как авиакомпания управляет ценой билета
+      en: No. 8 · How airlines manage ticket prices
+      de: Nr. 8 · Wie Fluggesellschaften ihre Ticketpreise steuern
+    lede:
+      ru: Что произойдёт, если LATAM поднимет тариф из Сан‑Паулу в Нью‑Йорк с 640 до 800 долларов, а Delta и American
+        оставят цены прежними? В нашем сценарии спрос на LATAM падает примерно на четверть. На том же маршруте покажем,
+        когда авиакомпании выгоднее продать последнее кресло сегодня, а когда оставить его для более дорогой брони.
+      en: What happens if LATAM raises its São Paulo–New York fare from $640 to $800 while Delta and American hold theirs
+        steady? In our scenario, demand for LATAM falls by about a quarter. On the same route, we show when an airline
+        is better off selling the last seat today and when it pays to save it for a higher-fare booking.
+      de: Was passiert, wenn LATAM den Tarif von São Paulo nach New York von 640 auf 800 US-Dollar anhebt und Delta und
+        American ihre Preise beibehalten? In unserem Szenario sinkt die Nachfrage bei LATAM um etwa ein Viertel. Auf
+        derselben Strecke zeigen wir, wann sich der sofortige Verkauf des letzten Sitzplatzes lohnt und wann man ihn
+        besser für eine teurere Buchung freihält.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    calc: planned
+    calc_note:
+      ru: Учебный сценарий чувствительности спроса к тарифам на одном направлении.
+      en: Illustrative scenario for demand sensitivity to fares on one route.
+      de: Beispielszenario zur Preisempfindlichkeit der Nachfrage auf einer Strecke.
+    site_chrome: true
+    assets:
+    - anac-gru-jfk-fares-2025.csv
+    - anac-gru-jfk-flights-2025.csv
+    - anac-monthly-international-sales-2025.csv
+    - fare-anac-2025-sources.csv
+    - fare-scenario.csv
+    - international-sales-fit.json
   - slug: demand-series-07-2026-11
     category: forecast-series
     date: '2026-12-01'
@@ -326,33 +369,6 @@ items:
       - macro-backtest.csv
       - route-entry-by-history.csv
       - verification.csv
-  - slug: demand-series-08-2026-11
-    category: forecast-series
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №8 · Цена билета в Бразилии
-      en: No. 8 · Airfares in Brazil
-      de: Nr. 8 · Flugpreise in Brasilien
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-09-2026-11
     category: forecast-series
     date: '2026-11-17'
