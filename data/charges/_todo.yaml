@@ -709,11 +709,6 @@ airports:
     publisher: "Aena"
     url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
     note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
-  LECU:
-    city: "Madrid"
-    publisher: "Aena"
-    url: "https://www.aena.es/doc/detalleprensa/260801-guia-tarifas-aena-agosto-2026.pdf"
-    note: "Редакция августа 2026. Проверить группу аэропорта, тип рейса и сезонность."
   LEGR:
     city: "Granada"
     publisher: "Aena"
@@ -1330,6 +1325,9 @@ wave_2026_10_29:
     url: https://www.aai.aero/sites/default/files/AIC05_2022_Chennai_for_Station.pdf
     status: заведён, VOMM-2026.json, 26 правил
     note: "ордер AERA 38/2021-22 истёк 31.03.2026, последние ставки приняты продлёнными (stale_edition)"
+
+not_found_outside_regular_passenger:
+  LECU: "Madrid Cuatro Vientos, ENAIRE AIP AD 1.3, AIRAC 11/26: VFR, NR-P. Регулярные пассажирские рейсы вне разрешённого охвата. https://aip.enaire.es/AIP/contenido_AMDT/LE_Amdt_A_2026_11_AD_1_3_es.html"
 
 not_found_2026_10_29:
   # где документ не нашёлся или не читается — что нужно человеку

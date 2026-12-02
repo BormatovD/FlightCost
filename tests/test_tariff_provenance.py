@@ -147,6 +147,72 @@ class TariffProvenanceTests(unittest.TestCase):
                 process.verify_draft(self.draft('ENBR', day, date_evidence=self.proof(day, DECISION, quote)),
                                      'ENBR')
 
+    def test_local_effective_date_clauses_are_verified_against_source(self):
+        accepted = (
+            (JAN, '本办法自2026年1月1日起施行。'),
+            ('2026-04-16', 'Revised tariff w.e.f. 16.04.2026.'),
+            (FEB, 'Les nouveaux tarifs sont applicables à compter du 1er février 2026.'),
+        )
+        publication = '本办法自2026年1月1日起施行。发布日期见封面。'
+        self.bodies[DECISION] = ''.join(f'<p>{quote}</p>' for _, quote in accepted)
+        self.bodies[DECISION] += f'<p>{publication}</p>'
+        _, process = self.workspace('ENBR')
+
+        for day, quote in accepted:
+            with self.subTest(quote=quote):
+                result = process.verify_draft(
+                    self.draft('ENBR', day, date_evidence=self.proof(day, DECISION, quote)), 'ENBR')
+                self.assertEqual(result['rules'][0]['date_evidence']['date'], day)
+
+        with self.assertRaises(EvidenceNeeded):
+            process.verify_draft(
+                self.draft('ENBR', JAN, date_evidence=self.proof(JAN, DECISION, publication)), 'ENBR')
+
+    def test_registry_preserves_todo_and_prefetches_only_exact_eligible_documents(self):
+        registry_rate = 'https://registry.example/rates.pdf'
+        registry_date = 'https://registry.example/effective.pdf'
+        expired = 'https://registry.example/expired.pdf'
+        prefix = 'https://registry.example/prefix.pdf'
+        benchmark = 'https://registry.example/benchmark.pdf'
+        candidate = 'https://registry.example/candidate.pdf'
+        manual = 'https://registry.example/manual.pdf'
+        exact = {'airports': ['ENBR'], 'prefetch': True, 'status': 'verified', 'role': 'tariff'}
+        registry = {'version': 1, 'sources': [
+            {**exact, 'url': registry_rate},
+            {**exact, 'url': registry_date, 'role': 'effective_date'},
+            {**exact, 'url': expired, 'valid_to': '2000-01-01'},
+            {**exact, 'url': prefix, 'airports': [], 'prefixes': ['EN']},
+            {**exact, 'url': benchmark, 'role': 'benchmark'},
+            {**exact, 'url': candidate, 'status': 'unverified'},
+            {**exact, 'url': manual, 'prefetch': False},
+        ]}
+        row = {**self.todo['airports']['ENBR'], 'date_sources': [OTHER]}
+        plan = source_plan(self.todo, row, 'ENBR', self.supplements, registry=registry)
+        self.assertEqual(plan.airports, ('ENBO', 'ENBR'))
+        self.assertEqual(plan.shared_sources, (RATE, DECISION, FUTURE))
+        self.assertEqual(plan.sources, (RATE, DECISION, FUTURE, OTHER, registry_rate, registry_date))
+        self.assertEqual({ref['url'] for ref in plan.references},
+                         {registry_rate, registry_date, expired, prefix, benchmark, candidate, manual})
+
+    def test_registry_tariff_is_fallback_primary_and_groups_exact_airports(self):
+        registry = {'version': 1, 'sources': [
+            {'url': OTHER, 'airports': ['EFHK', 'EFTP'], 'prefixes': ['EF'],
+             'prefetch': True, 'status': 'verified', 'role': 'tariff'},
+        ]}
+        supplements = {OTHER: [DECISION]}
+        for icao in ('EFHK', 'EFTP'):
+            with self.subTest(icao=icao):
+                plan = source_plan(self.todo, {}, icao, supplements, registry=registry)
+                self.assertEqual(plan.airports, ('EFHK', 'EFTP'))
+                self.assertEqual(plan.shared_sources, (OTHER, DECISION))
+                self.assertEqual(plan.sources, (OTHER, DECISION))
+
+        prefix_only = source_plan(self.todo, {}, 'EFRO', supplements, registry=registry)
+        self.assertEqual(prefix_only.airports, ('EFRO',))
+        self.assertEqual(prefix_only.sources, ())
+        self.assertEqual(prefix_only.shared_sources, ())
+        self.assertEqual([ref['url'] for ref in prefix_only.references], [OTHER])
+
     def test_discovered_domain_is_flagged_for_manual_review(self):
         _, process = self.workspace('EFHK', row={})
         draft = self.draft('EFHK', JAN, date_evidence=self.proof(JAN, OTHER, 'Applicable from 1.1.2026.'))

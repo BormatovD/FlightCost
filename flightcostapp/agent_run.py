@@ -309,6 +309,9 @@ CHARGES_TASK = """# Задание: тариф аэропорта {icao} ({city}
 официальной страницы. Поле official_hosts перечисляет подтверждённые в плане домены.
 Для нового домена укажи, почему он принадлежит оператору или регулятору. Такой черновик
 будет отмечен для ручной проверки источника.
+Если в in/charge-sources.json есть source_registry, начни с его ссылок и области применения.
+Для ставки используй первичный тарифный лист, для даты — норму о вступлении или продлении.
+Каталог, предельная ставка и дата публикации сами по себе не подтверждают действующий тариф.
 Дата публикации, год в имени файла и дата скачивания хранятся отдельно от даты действия.
 Цитируй только фрагмент о начале действия с одним точным днём.
 
@@ -1907,7 +1910,12 @@ class Runner:
         ws = self.workspace("charges", icao)
         support = ROOT / "data" / "charges" / "_date_sources.yaml"
         supplements = yaml.safe_load(support.read_text("utf-8")) if support.is_file() else {}
-        plan = source_plan(doc, a, icao, supplements or {})
+        registry_path = support.with_name("_source_registry.yaml")
+        try:
+            registry = yaml.safe_load(registry_path.read_text("utf-8"))
+        except (OSError, yaml.YAMLError):
+            registry = None
+        plan = source_plan(doc, a, icao, supplements or {}, registry)
         provenance = Provenance(plan, SourceCache(self.home / "tariff-source-cache"),
                                 self.home / "tariff-network-dates", ws)
         provenance.prepare()

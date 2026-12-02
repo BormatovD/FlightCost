@@ -1,0 +1,1467 @@
+# Реестр первичных источников и указателей для проверки тарифов.
+# valid_to исключает указанную дату. Признак prefetch действует только для явно перечисленных ICAO.
+# У effective_date с date_only числовые ставки устанавливает отдельный документ.
+# Общий документ или ICAO-префикс помогает вести поиск; применимость проверяется по строке источника.
+version: 1
+checked_on: '2026-12-02'
+sources:
+- id: in-aera-orders
+  market: IN
+  country: Индия
+  role: locator
+  publisher: AERA, регулятор аэропортовых тарифов
+  url: https://aera.gov.in/tariff-orders
+  status: locator
+  prefixes: &id001
+  - VA
+  - VE
+  - VI
+  - VO
+  scope: Реестр major airports и отдельных поставщиков услуг в Индии. Строки Airport Operators / Aeronautical Charges
+    выделяют решения по оператору.
+  articles:
+  - посадка
+  - стоянка
+  - мост
+  - UDF
+  - отдельные решения по ISP
+  date_evidence: Проверено содержимое зеркала реестра, фильтры Financial Year, Airport Name, Tariff Cycle, Category/Sub
+    Category, подписанные решения и связанные consultation papers. Канонический индекс и некоторые PDF недоступны
+    при текущей проверке.
+  monitoring_url: https://aera.gov.in/tariff-orders
+  monitoring: Сверять номер подписанного решения, его дату, дату вступления, Annexure, addendum/corrigendum, interim
+    extension и судебные акты. Искать свежую публикацию также в DGCA AIC и у оператора.
+  limitations: Зеркало неполно, в нём встречаются одностраничные Dummy PDF, в том числе вместо AERA 07/2026-27 по
+    Navi Mumbai. Consultation Paper и MYTP служат указателями.
+  related_urls:
+  - https://aera.adgstaging.in/tariff-orders
+  - https://aera.adgstaging.in/tariff-orders?page=2
+- id: in-aera-interim-19-2026-27
+  market: IN
+  country: Индия
+  role: effective_date
+  publisher: AERA, подписанный временный ордер
+  url: https://aera.gov.in/uploads/airports/17900812158367.pdf#page=3
+  status: verified
+  airports:
+  - VOCI
+  - VAAH
+  - VILK
+  - VOML
+  - VICG
+  - VOMM
+  - VECC
+  - VAPO
+  - VOGO
+  - VOCL
+  - VISR
+  - VIDN
+  valid_from: '2026-10-01'
+  valid_to: '2027-04-01'
+  prefetch: true
+  date_only: true
+  scope: Cochin, Ahmedabad, Lucknow, Mangaluru, Chandigarh, Chennai, Kolkata, Pune, Goa Dabolim, Calicut, Srinagar,
+    Dehradun. В документе названы аэропорты, ICAO сопоставлены по их идентификации.
+  section: §3 Table II and Order (iii), pp. 2–3
+  articles:
+  - продление тарифов перечисленных операторов
+  date_evidence: Order 19/2026-27 от 22.09.2026, §3 Table II на печатных с. 2–3 и operative order с. 3. Ставки на
+    30.09.2026 продолжаются 01.10.2026–31.03.2027 либо до вступления более раннего нового решения.
+  monitoring_url: https://aera.gov.in/tariff-orders
+  monitoring: По каждому аэропорту сверять финальное решение AERA и AIC. Контрольная дата 31.03.2027.
+  limitations: Числа берутся из действовавшей тарифной карты и её поправок. Из ордера исключены BLR, HYD, Navi Mumbai,
+    Noida и Tiruchirappalli, для которых вышли свои решения. Сборы стороннего военного поставщика требуют его документов.
+  related_urls:
+  - https://aera.gov.in/uploads/airports/17900810069466.pdf#page=3
+  - https://aera.gov.in/uploads/airports/17900808611262.pdf#page=3
+- id: in-dial-vidp
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: AERA, подписанный ордер с републикацией DGCA AIC в AIM AAI; оператор DIAL (GMR)
+  url: https://aim-india.aai.aero.in/eaip/eaip-v2-01-2026/pdf/Official%20AIC/AIC2025/AIC_07_2025.pdf#page=1
+  status: verified
+  airports:
+  - VIDP
+  valid_from: '2025-04-16'
+  valid_to: '2029-04-01'
+  prefetch: true
+  scope: Indira Gandhi International Airport, Delhi (DEL), DIAL.
+  section: DGCA AIC 07/2025 §2; AERA 20/2024-25 Annexures 1A–1B, pp. 419–423
+  articles:
+  - посадка
+  - стоянка
+  - тарифные статьи Annexure 1A
+  - UDF
+  - Variable Tariff Plan Annexure 1B
+  date_evidence: AERA Order 20/2024-25 от 28.03.2025, AIC 07/2025 от 16.04.2025 подтверждает вступление 16.04.2025.
+    Четвёртый контрольный период 01.04.2024–31.03.2029. Оглавление фиксирует §15 с. 418, §16 Annexure 1A с. 419–422
+    и 1B с. 423. В PDF AIC сдвиг на один лист.
+  monitoring_url: https://aera.gov.in/tariff-orders
+  monitoring: По названию и номеру искать поправки в AERA и DGCA AIC и учитывать апелляцию DIAL от 26.06.2025, о
+    которой GMR сообщил в отчётности.
+  limitations: TDSAT 2026-09-18 удовлетворил апелляцию DIAL и обязал AERA исполнить решение в течение трёх месяцев
+    с получения копии. Проверять акт исполнения и stay перед применением сетки. Дата valid_to отражает исходный
+    контрольный период, который может быть изменён. Отдельная карта DIAL не получена.
+  related_urls:
+  - https://nsearchives.nseindia.com/corporate/GMRINFRA_20092026204537_20092026-DIALTDSATORDER.pdf#page=1
+  - https://aera.gov.in/uploads/airports/17431676123962.pdf
+  - https://investor.gmraero.com/pdf/Annexure%202_GAL%20Standalone%20Financial%20Q1FY26.pdf#page=6
+- id: in-mial-vabb
+  market: IN
+  country: Индия
+  role: locator
+  publisher: Mumbai International Airport Ltd (MIAL), сайт оператора; AERA и DGCA
+  url: https://csmia-mumbai.adaniairports.com/Report
+  status: locator
+  airports:
+  - VABB
+  scope: Chhatrapati Shivaji Maharaj International Airport (BOM).
+  articles:
+  - посадка Annexure 1A A
+  - контактная и удалённая стоянка Annexure 1A B с. 501–502
+  - UDF
+  - Variable Tariff Plan
+  date_evidence: Раздел Aeronautical Tariffs даёт пятистраничный PDF Rate Card MIAL. Реестр AERA подтверждает Order
+    01/2025-26 от 07.05.2025 с четвёртым контрольным периодом 01.04.2024–31.03.2029. DGCA индекс подтверждает AIC
+    09/2025 от 15.05.2025. База проекта указывает вступление с 16.05.2025.
+  monitoring_url: https://csmia-mumbai.adaniairports.com/Report
+  monitoring: Сверять номер и даты на самом PDF, приложения 1A/1B и addenda AERA. Проверять изменения ссылки Rate
+    Card MIAL при каждом обновлении.
+  limitations: Операторский PDF открывается как скан без текста, его редакция в этом сеансе не удостоверена визуально.
+    Рядом оператор всё ещё показывает исторический AIC 08/2021; прямой PDF AERA в этом сеансе недоступен.
+  related_urls:
+  - https://csmia-mumbai.adaniairports.com/-/media/Images/AdaniAirMumbai/Latest-Images/Reports/Rate-Card-MIAL.pdf
+  - https://aera.gov.in/uploads/airports/17466350622028.pdf
+  - https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2026/AIC_01_2026.pdf#page=13
+- id: in-aera-vobl-vohs
+  market: IN
+  country: Индия
+  role: locator
+  publisher: AERA, регулятор; BIAL и GHIAL, операторы
+  url: https://aera.adgstaging.in/tariff-orders
+  status: locator
+  airports:
+  - VOBL
+  - VOHS
+  scope: Kempegowda International Airport (BLR), Rajiv Gandhi International Airport (HYD).
+  articles:
+  - посадка
+  - стоянка, включая конфигурацию места
+  - UDF
+  date_evidence: Реестр AERA подтверждает Order 14/2026-27 от 20.08.2026 для Bengaluru и 15/2026-27 от 24.08.2026
+    для Hyderabad, оба CP4 01.04.2026–31.03.2031. Локальные VOBL-2026.json и VOHS-2026-09-01*.json содержат Annexure
+    I с. 618–620 (VOBL) и A–B с. 540–541 (VOHS). На ставках проекта для обоих начало 01.09.2026.
+  monitoring_url: https://aera.gov.in/tariff-orders
+  monitoring: Проверять AERA, каталог AIC и официальные каналы операторов для подписанной редакции или новых применимых
+    условий. Для BIAL контакт аэродромного оператора есть в AD 2.2, для GHIAL — на официальном сайте.
+  limitations: В этом сеансе прямые PDF AERA и зеркала недоступны. У операторов подтверждены контактные маршруты,
+    публичные актуальные тарифные карты не найдены. Публикации AIC 18/2025 и поправка к 12/2021-22 относятся к предыдущему
+    CP.
+  related_urls:
+  - https://aera.gov.in/uploads/airports/17872763073873.pdf
+  - https://aera.gov.in/uploads/airports/17875898143972.pdf
+  - https://aim-india.aai.aero.in/eaip/eaip-v2-06-2026/eAIP/IN-AD%202.1VOBL-en-GB.html
+  - https://www.hyderabad.aero/about-us/our-company
+  - https://www.hyderabad.aero/contact
+- id: in-aai-aim
+  market: IN
+  country: Индия
+  role: locator
+  publisher: AAI, оператор и провайдер AIS/ANS; DGCA выпускает AIC; тариф major airports определяет AERA
+  url: https://aim-india.aai.aero.in/airport-charges
+  status: locator
+  airports:
+  - VIDP
+  - VABB
+  - VECC
+  - VOMM
+  - VOCI
+  prefixes: *id001
+  scope: Каталог аэропортовых документов и национальная аэронавигационная публикация; указанные ICAO — примеры проверенных
+    путей.
+  articles:
+  - посадка, стоянка, мост и UDF по приложенным решениям
+  - RNFC и TNLC в самостоятельной группе навигационных сборов
+  date_evidence: DGCA AIC 01/2026, с. 12–14, даёт свод действующих AIC, включая 07/2025 DEL, 09/2025 BOM, 20/2025
+    COK, 03/2025 RNFC (24.03.2025, ставки USD с 01.04.2025 по 31.03.2030). Для VECC читается подписанный Order 43/2021-22
+    в AIC 07/2022, Annexure I с. 202–206. Для VOMM ранее проверены Order 38/2021-22 и AIC 05/2022.
+  monitoring_url: https://aim-india.aai.aero.in/airport-charges
+  monitoring: Искать номер AIC и версии AIRAC в текущем eAIP и архиве, затем сверять приложение с AERA. GEN 3.1
+    объясняет издателей; GEN 4.1 направляет к аэродромным сборам, GEN 4.2 — к навигации; GEN 2.4 и AD 2.2 проверяют
+    ICAO и оператора.
+  limitations: Веб-выдача открывает отдельные AIC и индекс лучше, чем страницу Airport Charges. Тарифную ставку
+    брать из подписанного приложения и применимой версии, а дату страницы каталога сверять с документом.
+  related_urls:
+  - https://www.aai.aero/en/services/airport-charges
+  - https://www.aai.aero/en/services/airport-charges-archive
+  - https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2026/AIC_01_2026.pdf#page=13
+  - https://www.aai.aero/sites/default/files/AIC05_2022_Chennai_for_Station.pdf
+  - https://aim-india.aai.aero.in/eAIP_Archive/07-08-2025/eAIP/IN-GEN%204.2-en-GB.html
+- id: in-moca-non-major
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: MoCA AAI Division определяет режим, DGCA выпускает AIC, AAI публикует сборник
+  url: https://www.aai.aero/sites/default/files/TARIFF%20CHARGES%20APPLICABLE%20FROM%2001.04.2026.pdf
+  status: verified
+  prefixes: *id001
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  scope: Non-major airports, три кластера по пассажиропотоку. AAI brownfield и greenfield, и non-AAI brownfield
+    — по присвоенному кластеру; non-AAI greenfield — кластер 1.
+  section: AIC 06/2023, приложение, FY 2026–27
+  articles:
+  - посадка domestic/international по весу
+  - стоянка
+  - UDF на каждого облагаемого вылетающего пассажира
+  date_evidence: AIC 06/2023 от 29.04.2023, письмо MoCA от 26.04.2023, годовые сетки с 01.05.2023 по 31.03.2028.
+    Годовой блок FY 2026–27 подтверждён в подписанном приложении. Индекс DGCA отдельно показывает Addendum AIC 07/2023
+    от 16.06.2023 и Corrigendum AIC 09/2023 от 01.09.2023.
+  monitoring_url: https://aim-india.aai.aero.in/airport-charges
+  monitoring: Проверять актуальный список DGCA с кластерами и свежие addenda/corrigenda, переход в AERA major по
+    отдельному акту, годовую колонку с 1 апреля.
+  limitations: Актуальный подписанный список кластеров и тексты двух поправок отдельно не удалось открыть. До сопоставления
+    не присваивать эту сетку конкретному ICAO по одному лишь трафику. Сборник также содержит отдельный interim order
+    по major airports.
+  related_urls:
+  - https://origin0605-civilaviation.nic.in/aai-division
+  - https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2026/AIC_01_2026.pdf#page=12
+- id: in-cial-voci
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: AERA и DGCA, тариф и извещение; CIAL, оператор
+  url: https://aim-india.aai.aero.in/eAIP_Archive/01-10-2026/pdf/Official%20AIC/AIC2025/AIC_20_2025.pdf
+  status: verified
+  airports:
+  - VOCI
+  valid_from: '2026-10-01'
+  valid_to: '2027-04-01'
+  scope: Cochin International Airport, Kochi (COK).
+  section: AIC 20/2025 и Order 08/2021-22 Annexure I, с продлениями 26/2025-26 и 19/2026-27
+  articles:
+  - посадка
+  - стоянка
+  - мост
+  - UDF (INR или USD по валюте международного тарифа билета)
+  - системы и рентген по условиям
+  date_evidence: Order 08/2021-22 от 24.08.2021, оператор публикует Annexure 1 с. 203 и далее. Поправка AERA от
+    28.11.2025 и AIC 20/2025 от 18.12.2025 сохраняют колонку 01.04–31.12.2025 в январе–марте 2026, затем interim
+    orders 26/2025-26 и 19/2026-27. Локально подписанная копия AIC и Annexure I с. 7 визуально проверены в india-wave6.ru.md.
+  monitoring_url: https://aera.gov.in/tariff-orders
+  monitoring: Следить за финальным решением CP4 (CP 07/2026-27 от 12.10.2026 указывает дело), новым подписанным
+    AIC и операторским PDF.
+  limitations: Первоначальный операторский PDF содержит и условную колонку января 2026. Применяется подтверждённая
+    и продлённая колонка апреля–декабря 2025.
+  related_urls:
+  - https://www.cial.aero/UserFiles/CIAL/file/airportCharges.pdf#page=1
+  - https://aera.adgstaging.in/uploads/airports/17643508012994.pdf
+  - https://aera.gov.in/uploads/airports/17900812158367.pdf#page=3
+  - https://aera.gov.in/uploads/topics/17918193556370.pdf
+- id: in-goi-gox-pune
+  market: IN
+  country: Индия
+  role: locator
+  publisher: GMR Goa, оператор; AAI и AERA; Indian Navy/IAF для своих посадочных услуг; TDSAT и Верховный суд для
+    действия оспоренных норм
+  url: https://www.miagoaairport.com/reports
+  status: locator
+  airports:
+  - VOGO
+  - VOGA
+  - VAPO
+  scope: VOGO Dabolim, VOGA Manohar Mopa и VAPO Pune; два аэропорта Goa имеют разных операторов и применимость.
+  articles:
+  - 'AAI у VAPO/VOGO: стоянка и UDF'
+  - 'AIC у VOGA: стоянка, UDF и специальные услуги'
+  - 'посадка VAPO/VOGO: военный поставщик'
+  - 'посадка VOGA: отдельная судебная проверка'
+  date_evidence: 'VOGO Dabolim GOI: AERA 04/2022-23, Annexure I, табл. 79–81 с. 152–154. VAPO Pune: AERA 45/2021-22
+    от 17.03.2022, §1.1.2 и Annexure I с. 189–191. VOGA Mopa GOX: AERA 27/2023-24, §13 и Annexure I-A с. 259–261
+    в AIC 14/2023 от 29.12.2023. Оператор Mopa публикует раздел Reports с собственным rate card. Верховный суд включил
+    C.A. 3123/2026 в Cause List 02.12.2026.'
+  monitoring_url: https://www.miagoaairport.com/reports
+  monitoring: VOGO уточнять у INS Hansa и AAI, VAPO у IAF и AAI, VOGA проверять AERA, GGIAL и подписанные судебные
+    акты C.A. 3123/2026, IA 41345/2026.
+  limitations: TDSAT §260 отменил посадочную часть ордера VOGA и привязал её к сетке Даболима до пересмотра. Из
+    cause list нельзя вывести решение либо stay. Для стандартного рейса сетки Navy/IAF не подтверждены. AERA 19/2026-27
+    продлевает позиции AAI для VOGO и VAPO, VOGA в этом продлении отсутствует.
+  related_urls:
+  - https://www.aai.aero/sites/default/files/16542485834827_.pdf
+  - https://www.aera.gov.in/uploads/airports/16479573287193.pdf
+  - https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+  - https://investor.gmraero.com/pdf/20250912GALGoaTDSATOrder.pdf
+  - https://api.sci.gov.in/jonew/cl/2026-12-02/M_J_1.pdf#page=112
+- id: in-ticket-udf-psf-asf
+  market: IN
+  country: Индия
+  role: tax
+  publisher: MoCA для Aviation Security Fee; AERA по UDF major airport, MoCA/DGCA по non-major; перевозчик собирает
+    билетную строку
+  url: https://www.civilaviation.gov.in/aviation-security-division
+  status: locator
+  prefixes: *id001
+  scope: Национальная логика ASF; UDF — аэропорт, тип пассажира и дата по конкретному акту.
+  articles:
+  - UDF местный/трансферный, вылет/прилёт по сетке
+  - PSF/ASF только в редакции применимого акта
+  - льготы, GST и валюта по подпунктам
+  date_evidence: MoCA указывает, что Aviation Security Fee входит в пассажирский тариф и связан с прежним PSF. Ордер
+    AERA 13/2024-25, Annexure §18.1.5, отсылает ставки и льготы ASF к MoCA; UDF в подписанных тарифных приложениях.
+  monitoring_url: https://www.civilaviation.gov.in/aviation-security-division
+  monitoring: Хранить UDF и ASF отдельными билетными строками, отдельно проверять MoCA AIC для текущей ASF, дату
+    оформления и события вылета/прилёта, исключения и налоги.
+  limitations: Действующая национальная числовая ставка ASF в этом поиске не подтверждена первичным тарифным актом.
+    Не выводить её из RTI-заявления и не начислять PSF/ASF дважды по историческим наименованиям.
+  related_urls:
+  - https://www.civilaviation.gov.in/sites/default/files/migration/100_Days_Achievements_of_Ministry_of_Civil_Aviation.pdf#page=5
+  - https://aim-india.aai.aero.in/eAIP_Archive/03-09-2026/pdf/Official%20AIC/AIC2024/AIC_2024_15.pdf#page=192
+- id: in-vecc-q4
+  market: IN
+  country: Индия
+  role: tariff
+  publisher: AERA / DGCA / AAI
+  url: https://aim-india.aai.aero.in/eaip/eaip-v2-06-2026/pdf/Official%20AIC/AIC2022/AIC_2022_07.pdf
+  status: verified
+  airports:
+  - VECC
+  valid_from: '2026-10-01'
+  valid_to: '2027-04-01'
+  scope: Netaji Subhas Chandra Bose International Airport, Kolkata. Действует историческая колонка Q4.
+  section: AERA 43/2021-22, AIC 07/2022, Annexure I, pp. 202–206, Tables 130–135
+  articles:
+  - посадка
+  - стоянка
+  - телетрап
+  - UDF
+  date_evidence: AERA 26/2025-26 продлил ставки с 01.04 по 30.09.2026; AERA 19/2026-27 Table II продлил уровень
+    на 30.09.2026 с 01.10.2026 по 31.03.2027 или до вступления более раннего нового решения.
+  monitoring_url: https://www.aai.aero/en/services/airport-charges-archive
+  limitations: AIC подтверждён в каталоге AAI и листы визуально сверены в материалах FlightCost. Продление подтверждает
+    даты, размер определяется по AIC. Скидка на три месяца с 07.04.2026 не применяется как постоянная. Проверять
+    новое решение.
+  related_urls:
+  - https://aera.gov.in/uploads/public-notice/16485539172112.pdf
+  - https://www.aai.aero/sites/default/files/TARIFF%20CHARGES%20APPLICABLE%20FROM%2001.04.2026.pdf
+  - https://aera.gov.in/uploads/airports/17900812158367.pdf#page=3
+  - https://aera.gov.in/uploads/airports/17755772403312.pdf
+- id: in-dial-tdsat-2026
+  market: IN
+  country: Индия
+  role: legal_update
+  publisher: GMR Airports / NSE
+  url: https://nsearchives.nseindia.com/corporate/GMRINFRA_20092026204537_20092026-DIALTDSATORDER.pdf#page=1
+  status: disclosure
+  airports:
+  - VIDP
+  published_on: '2026-09-20'
+  scope: Апелляция DIAL по Order 20/2024-25 для VIDP.
+  date_evidence: TDSAT решение от 18.09.2026, GMR раскрытие 20.09.2026.
+  monitoring_url: https://tdsat.gov.in/Delhi/services/judgment.php
+  limitations: Раскрытие описывает решение и срок исполнения. Проверять постановление и применение AERA; отдельной
+    таблицы ставок в раскрытии нет.
+- id: cn-civil-aviation-law
+  market: CN
+  country: Китай, материковая часть
+  role: law
+  publisher: NPC Standing Committee, republished by CAAC
+  url: https://www.caac.gov.cn/XXGK/XXGK/FLFG/202512/t20251227_229597.html
+  status: verified
+  prefixes: &id002
+  - ZB
+  - ZG
+  - ZH
+  - ZJ
+  - ZL
+  - ZP
+  - ZS
+  - ZU
+  - ZW
+  - ZY
+  valid_from: '2026-07-01'
+  scope: Mainland; Art. 63 airport and associated navigation facility charges, Art. 97 ATC facilities
+  section: 中华人民共和国民用航空法, presidential order No. 65
+  date_evidence: Revised 2025-12-27; effective 2026-07-01 in the official title and text
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Search CAAC FLFG and the national NPC law database by title and effective date.
+  limitations: Read public HTML
+- id: cn-ndrc-31
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: NDRC
+  url: https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18564
+  status: verified
+  prefixes: *id002
+  valid_from: '2020-05-01'
+  scope: Mainland; CAAC competence for monopolistic civil and civil/military airport services, flight checks and
+    ATM. Catalogue assigns competence without prices.
+  section: 中央定价目录, 2020 NDRC Order No. 31
+  date_evidence: Promulgation and signature 2020-03-13; effective 2020-05-01
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Search NDRC orders for 中央定价目录 and effective dates.
+  limitations: Official public announcement and government text copy
+  related_urls:
+  - https://drc.xizang.gov.cn/zwgk_1941/fzxx/bmgz/202311/t20231124_390523.html
+- id: cn-caac-158
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC/NDRC
+  url: https://www.caac.gov.cn/XXGK/XXGK/JGGLL/ZCXWJ/JCSFGL/201603/t20160308_29520.html
+  status: verified
+  prefixes: *id002
+  scope: Mainland airport charging architecture
+  section: 民航发〔2007〕158号 民用机场收费改革方案
+  date_evidence: 2007-12-28 per CAAC pricing index
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track CAAC inspection list and pricing/public document indexes.
+  limitations: Read official public HTML
+- id: cn-caac-159
+  market: CN
+  country: Китай, материковая часть
+  role: benchmark
+  publisher: CAAC/NDRC
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/t20180111_48508.html
+  status: benchmark
+  prefixes: *id002
+  valid_from: '2008-03-01'
+  scope: 'Mainland service for foreign/HK/Macao carriers. Mainland carriers subsequently handled under 2013 No.
+    3. Five charges: landing+takeoff, aircraft parking, bridge, passenger service, passenger/cargo security. International
+    benchmark in Annex 4 is consistent across classes.'
+  section: 民航发〔2007〕159号 民用机场收费改革实施方案, Annex 4
+  date_evidence: Issued 2007-12-28, effective 2008-03-01 per the signed act and operative text
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track government documents and confirm conflicts in operator disclosures against the direct Annex
+    4 PDF.
+  limitations: Read official HTML and Annex 4 PDF Источник содержит опубликованные ориентиры. Для счёта требуется
+    применимая редакция прейскуранта аэропорта.
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/P020180111571577750878.pdf
+- id: cn-caac-2013-3
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC/NDRC
+  url: https://www.caac.gov.cn/XXGK/XXGK/JGGLL/ZCXWJ/JCSFGL/201603/t20160308_29514.html
+  status: verified
+  prefixes: *id002
+  valid_from: '2013-04-01'
+  scope: 'Mainland carrier intl/HK/Macao operations incl. actual operation of code shares. Entry/exit airport: all
+    aeronautical items under international benchmark. Other mainland airport: only passenger service and security
+    of internationally destined pax/bags/mail/cargo under international benchmark; read with retained 2007 scheme
+    for runway, parking, bridge and mainland destinations.'
+  section: 民航发〔2013〕3号 关于调整内地航空公司国际及港澳航班民用机场收费标准的通知
+  date_evidence: Signed 2013-01-04, effective 2013-04-01 per operative paragraph
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track amending documents and treatment of operating carrier, border point, and through traffic.
+  limitations: Read public HTML; separate named annex not downloadable at this page in the available reader
+- id: cn-caac-2017-18
+  market: CN
+  country: Китай, материковая часть
+  role: benchmark
+  publisher: CAAC
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/t20180111_48509.html
+  status: benchmark
+  prefixes: *id002
+  valid_from: '2017-04-01'
+  scope: 'Annex 1 tariff classes: PEK ZBAA, PVG ZSPD, CAN ZGGG 1-1; SZX ZGSZ, CTU ZUUU 1-2. PKX ZBAD and TFU ZUTF
+    opened later. Annex 3 mainland-carrier mainland-flight benchmark and 2017 permissible deviations; applied together
+    with later measures.'
+  section: 民航发〔2017〕18号 民用机场收费标准调整方案
+  date_evidence: Signed 2017-01-23, effective 2017-04-01. CAAC card marks valid.
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Search 民用机场收费标准调整方案 and 机场分类目录 and CAAC price management. Monitor separate airport decisions before
+    assigning PKX or TFU.
+  limitations: Official notice read; linked attachment unavailable through browser reader. Existing project reading
+    corroborated by airport issuer disclosures including 2017 PVG and Sichuan 2020 inland numeric tables. Источник
+    содержит опубликованные ориентиры. Для счёта требуется применимая редакция прейскуранта аэропорта.
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/P020180111584768985695.pdf
+  - https://static.cninfo.com.cn/finalpage/2017-04-01/1203245088.PDF
+- id: cn-caac-2019-27
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZCFB/201905/t20190515_196212.html
+  status: verified
+  prefixes: *id002
+  scope: Para. 6 suspend uplifts linked to landing charge, lower cargo carrier airport fees, regulate GA; para.
+    8 PKX airport charges capped at PEK standard for traffic transfer period.
+  section: 民航发〔2019〕27号 关于统筹推进民航降成本工作的实施意见
+  date_evidence: Signed 2019-05-08, public card marks valid
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track subsequent binding measures including No. 33 and No. 297, and seek current airport-specific
+    agreement or tariff before interpreting temporary PKX cap.
+  limitations: Read public HTML Ограничение для PKX относилось к периоду переноса трафика.
+- id: cn-caac-2019-33
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC
+  url: https://www.ndrc.gov.cn/xwdt/gdzt/sqwgsfzxzzxd/zchz/202209/t20220922_1336025.html
+  status: reference
+  prefixes: *id002
+  scope: 'Mainland: suspension of landing-linked uplifts, lowered airport charges for cargo carriers, regulation
+    of GA charges. Shanghai Airport Group reports a cargo aircraft parking schedule.'
+  section: 民航发〔2019〕33号 关于民用机场收费有关问题的通知
+  date_evidence: SZX operator annual report cites issuance 2019-05-28 and effect 2019-07-01
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Search exact number and title in CAAC development/planning and regional administration. Check passenger
+    vs cargo, and affected airport classes.
+  limitations: Full act not found publicly. NDRC and CAAC inspection list confirm citation; SZX operator provides
+    date, and PVG group provides numerical evidence.
+  related_urls:
+  - https://static.cninfo.com.cn/finalpage/2021-04-02/1209626448.PDF#page=43
+- id: cn-caac-2021-46
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC
+  url: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202204/t20220418_212839.html
+  status: verified
+  prefixes: *id002
+  valid_from: '2022-04-01'
+  scope: Arts. 5–11 fee categories and definitions; Arts. 12–16 guidance pricing and airport classes; Arts. 17–21
+    commercial price ceilings and consultation; Art. 27 publish actual set fees and notify airport users 30 days
+    before they go into effect; Art. 38 priority over incompatible earlier policy.
+  section: 民航规〔2021〕46号 民用机场收费行为规则
+  date_evidence: Signed 2021-12-24, effective 2022-04-01 under Art. 38
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track CAAC normative documents and operator's charges notice page.
+  limitations: Read public PDF
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202204/P020220418549430327778.pdf
+- id: cn-caac-inspection-2025
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC
+  url: https://www.caac.gov.cn/PHONE/ZTZL/RDZT/SQXZJCGSZL2025/XZJCBZ/202502/P020250701522842661255.pdf#page=3
+  status: reference
+  prefixes: *id002
+  scope: Airport charges enforcement list explicitly references 2007 Nos. 158/159, 2013 No. 3, 2017 No. 18, 2019
+    No. 33 and 2021 No. 46
+  section: 民航涉企行政检查标准, item 30
+  date_evidence: 2025 series and official PDF July 2025 asset path
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track CAAC 涉企行政检查 and compare listed acts; use as an index, not as a rate sheet or exhaustive validity
+    certificate.
+  limitations: Read official PDF p.3
+- id: cn-ndrc-fee-publication
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: NDRC and other agencies; CAAC
+  url: https://www.ndrc.gov.cn/xxgk/zcfb/tz/202504/t20250430_1397519.html
+  status: reference
+  prefixes: *id002
+  scope: Search each operator site for 综合性涉企收费目录清单. Government-body directory chiefly tracks regulatory agencies'
+    own items, which do not replace operator runway/parking/pax schedules.
+  section: 发改办价格〔2025〕436号 关于健全涉企收费目录清单制度有关工作的通知
+  date_evidence: NDRC publication April 2025; CAAC sector follow-through signed 2026-03-13
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Observe dated operator notice and linked attachment together. Use document number, published date,
+    effective date and attachment content hash.
+  limitations: Read official HTML
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/TZTG/202603/t20260313_230269.html
+- id: cn-ais-gen41
+  market: CN
+  country: Китай, материковая часть
+  role: locator
+  publisher: ATMB CAAC Aeronautical Information Services Center
+  url: https://www.eaipchina.cn/
+  status: locator
+  prefixes: *id002
+  scope: GEN 4.1 airport/helicopter charges, aviation development fund, landing, parking/hangar, bridge, pax, security,
+    exemptions and payment. GEN 4.2 is navigation (approach/en-route).
+  section: AIP China / GEN 4.1 机场/直升机场收费
+  date_evidence: CAAC GEN 4.1 structure available in April 2024 PDF; current edition date not captured
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  monitoring: Track current and next AIRAC AIP AMDT, AIP SUP, AIC and page-level GEN 0.4 checklist and effective
+    date.
+  limitations: Official root confirmed, JS app. Text browsing did not expose current GEN 4.1. AIS legacy order page
+    and CAAC contents table checked. Current effective-cycle pages not verified.
+  related_urls:
+  - https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/ZFGW/202404/P020240416534446934217.pdf#page=147
+  - https://service.aischina.com/index/html/E_index.html
+  - https://www.caac.gov.cn/PHONE/HDJL/XQSF/202507/P020250724369124788769.pdf#page=2
+- id: cn-pek
+  market: CN
+  country: Китай, материковая часть
+  role: locator
+  publisher: Beijing Capital International Airport Co., Ltd.
+  url: https://www.bcia.com.cn/zcjcjyxqy/11558/11558_781d6237c4e04ed98d2a8de9a85640e1.html
+  status: operator_reference
+  airports:
+  - ZBAA
+  scope: PEK/ZBAA class 1-1. Rows 1–6 give five charges and separately publicize a 10% landing uplift referencing
+    2023 No. 297. Most rates refer to relevant policies. GA rows are separate.
+  section: 北京首都国际机场股份有限公司综合性涉企收费目录清单
+  date_evidence: 2025-12-26 printed by operator
+  monitoring_url: https://www.bcia.com.cn/zcjcjyxqy/11558/11558_781d6237c4e04ed98d2a8de9a85640e1.html
+  monitoring: Watch BCIA comprehensive fee list and corporate disclosures; verify effective date and eligible service/flight
+    for uplift.
+  limitations: Operator page indexed with current full text; opening method intermittently failed Указанный оператором
+    документ 2023 No. 297 и дата начала 10% надбавки независимо не подтверждены. К области ZBAD строку PEK не применять.
+- id: cn-pvg
+  market: CN
+  country: Китай, материковая часть
+  role: benchmark
+  publisher: Shanghai Airport (Group) Co., Ltd.
+  url: https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-01-08/244505_20260108_66TY.pdf#page=61
+  status: benchmark
+  airports:
+  - ZSPD
+  - ZSSS
+  scope: PVG/ZSPD and SHA/ZSSS as operated by Group. Issuer tables, printed pp. 61–62, show multiple tariff classes.
+    Class 1-1 for PVG independently confirmed by the operator's 2017 disclosure. Domestic 51–100 t 1200+24×(T−50)
+    = 1872 CNY at 78 t, pax 34, security 8, bridge 200 first hour +100 per further commenced half-hour, parking
+    ≤2 h free >2–6 h 20% >6–24 h 25% of landing and 25% per 24 h above. Cargo aircraft parking shown as 15% per
+    24 h after 2 h free.
+  section: 上海机场（集团）有限公司2026年面向专业投资者公开发行科技创新公司债券（低空经济）（第一期）募集说明书
+  date_evidence: SSE disclosure 2026-01-08; financial fee breakdown through 2025 H1
+  monitoring_url: https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-01-08/244505_20260108_66TY.pdf#page=61
+  monitoring: Track airport investor announcements and annual/bond prospectuses using code 600009 and issuer names.
+    Seek operator fee catalogue on tariff updates.
+  limitations: Public SSE issuer PDF and data tables read Group international table's 51–100 t cell is rendered
+    as 2200+44×(T−100), conflicting with CAAC 2007 Annex 4 (2200+40×(T−50)). Follow the CAAC primary annex for this
+    benchmark. Issuer prospectus is a corroboration and not an airline invoice. Источник содержит опубликованные
+    ориентиры. Для счёта требуется применимая редакция прейскуранта аэропорта.
+- id: cn-can
+  market: CN
+  country: Китай, материковая часть
+  role: locator
+  publisher: Guangzhou Baiyun International Airport Co., Ltd.
+  url: https://dataclouds.cninfo.com.cn/shgonggao/2023/2023-04-19/662efb3cddd411ed8fd8fa163e26e5de.pdf#page=9
+  status: operator_reference
+  airports:
+  - ZGGG
+  scope: CAN/ZGGG class 1-1. Operator confirms nationally set benchmark for runway, parking, bridge and security;
+    notes document actual usage categories for domestic/international charges and an airline-specific allocation.
+    No general numerical operator tariff established.
+  section: 广州白云国际机场股份有限公司年度报告; financial notes disclosed on SSE
+  date_evidence: 2022 annual report published 2023-04-19; later SSE package published 2025-02-10 contains 2023 notes
+  monitoring_url: https://dataclouds.cninfo.com.cn/shgonggao/2023/2023-04-19/662efb3cddd411ed8fd8fa163e26e5de.pdf#page=9
+  monitoring: Monitor code 600004 and the operator website for 综合性涉企收费目录清单 or airport/airline tariff notices.
+  limitations: Read public operator PDFs filed with exchange/disclosure channel
+  related_urls:
+  - https://static.sse.com.cn/stock/disclosure/announcement/c/202502/600004_20250210_YFW8.pdf#page=122
+- id: cn-szx
+  market: CN
+  country: Китай, материковая часть
+  role: locator
+  publisher: Shenzhen Airport Group and Shenzhen Airport Co., Ltd.
+  url: https://www.szairport.com/szairport/jcgg/202601/3d9ed528aa1146c481f889d718377a56.shtml
+  status: operator_reference
+  airports:
+  - ZGSZ
+  scope: SZX/ZGSZ class 1-2. Distinguishes mainland flights from international + HK/Macao/Taiwan flights for aircraft
+    charges. Mainland landing and parking cite No. 18 and No. 33. Public list sends user to underlying acts for
+    numeric standards.
+  section: 深圳机场综合性涉企收费目录清单
+  date_evidence: Official operator publication 2026-01-05, states dynamic update
+  monitoring_url: https://www.szairport.com/szairport/jcgg/202601/3d9ed528aa1146c481f889d718377a56.shtml
+  monitoring: Monitor szairport.com airport announcements and annual statements, including code 000089.
+  limitations: Read public official notice and operator PDF
+  related_urls:
+  - https://www.szairport.com/szairport/jcgg/202601/3d9ed528aa1146c481f889d718377a56/files/77c8d028707d401781be82536aa0af05.pdf
+- id: cn-ctu
+  market: CN
+  country: Китай, материковая часть
+  role: benchmark
+  publisher: Sichuan Province Airport Group
+  url: https://static.cninfo.com.cn/finalpage/2020-11-09/1208707952.PDF#page=57
+  status: historical
+  airports:
+  - ZUUU
+  scope: 'CTU/ZUUU: 2017 成都 is Shuangliu. Issuer prints mainland and international benchmark tables. Class 1-2 mainland
+    51–100 t is 1250+25×(T−50)=1950 CNY at 78 t, pax 40, security 9. Use as dated operator cross-check, not evidence
+    for 2026 contract amounts.'
+  section: 四川省机场集团有限公司2020年公开发行绿色公司债券（面向专业投资者）募集说明书摘要
+  date_evidence: Published by designated disclosure platform 2020-11-09, before TFU started operations
+  monitoring_url: https://static.cninfo.com.cn/finalpage/2020-11-09/1208707952.PDF#page=57
+  monitoring: Monitor Sichuan Airport Group disclosures via Shanghai Clearing and airport commercial notices. CTU
+    not present in the checked local ICAO JSON set.
+  limitations: Read public issuer PDF Источник содержит опубликованные ориентиры. Для счёта требуется применимая
+    редакция прейскуранта аэропорта.
+- id: cn-tfu
+  market: CN
+  country: Китай, материковая часть
+  role: locator
+  publisher: Sichuan Province Airport Group / Shanghai Clearing House
+  url: https://www.shclearing.com.cn/xxpl/fxpl/mtn/202611/t20261118_1907152.html
+  status: unconfirmed
+  airports:
+  - ZUTF
+  scope: TFU/ZUTF. Group's current prospectus is listed on disclosure page. Its contents were unavailable in the
+    text browser. Existing class 3 is a literal fallback. Rating evidence in exchange filings points to 1-2, but
+    official regulator class assignment and operator schedule not independently confirmed.
+  section: 四川省机场集团有限公司2026年度第三期绿色中期票据发行文件
+  date_evidence: Clearing house announcement 2026-11-18
+  monitoring_url: https://www.shclearing.com.cn/xxpl/fxpl/mtn/202611/t20261118_1907152.html
+  monitoring: Read Sichuan Group 2026 prospectus or operator catalogue, search 成都天府国际机场, 一类2级 and 机场收费; request
+    class assignment from CAAC southwest if public evidence remains incomplete.
+  limitations: Public disclosure listing read; prospectus link resolves in a JS interface and was not retrieved
+    in text browser.
+- id: cn-pkx
+  market: CN
+  country: Китай, материковая часть
+  role: scope
+  publisher: CAAC
+  url: https://www.shclearing.com.cn/xxpl/fxpl/scp/202601/t20260116_1711254.html
+  status: historical
+  airports:
+  - ZBAD
+  scope: PKX/ZBAD only, constrained during transfer period by PEK levels. 2017 list predates PKX. Class 1-1 suggested
+    in rating disclosure, current primary classification/rates unconfirmed. PEK's catalogue names the listed PEK
+    operator and cannot be assigned to PKX based on group ownership.
+  section: 民航发〔2019〕27号 关于统筹推进民航降成本工作的实施意见 Art. 8
+  date_evidence: Act signed 2019-05-08; official group 2026 disclosure listing dated 2026-01-16
+  monitoring_url: https://www.shclearing.com.cn/xxpl/fxpl/scp/202601/t20260116_1711254.html
+  monitoring: Track separate Daxing operator tariff or updated CAAC class assignment and check effective period,
+    plus any continuing status of the transfer cap.
+  limitations: Regulator act and operator disclosure listing read; latest prospectus not retrieved in text browser
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/ZCFB/201905/t20190515_196212.html
+- id: cn-caac-159-annex4
+  market: CN
+  country: Китай, материковая часть
+  role: benchmark
+  publisher: CAAC / NDRC
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/P020180111571577750878.pdf
+  status: benchmark
+  prefixes: *id002
+  valid_from: '2008-03-01'
+  scope: Международная базовая шкала по всем классам аэропортов. Для международных рейсов китайского перевозчика
+    проверить 2013 No. 3 и аэропорт входа/выхода.
+  section: CAAC 2007 No.159, приложение 4
+  articles:
+  - посадка и взлёт за оборот
+  - стоянка
+  - мост
+  - пассажирский сбор
+  - досмотр пассажиров и груза
+  date_evidence: Issued 2007-12-28, effective 2008-03-01 per the signed act and operative text
+  monitoring_url: https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/JGGLL/ZCXWJ/JCSFGL/
+  limitations: '51–100 t: 2200 + 40 × (T−50), 3320 CNY at 78 t. One landing and one takeoff count as one turnaround.
+    For MTOW above 1 t the note specifies rounding to nearest tonne (四舍五入); 2 h parking free, then 15% for each
+    24 h rounded up; single bridge 200 CNY first hour, 100 per further commenced half hour; passenger service/security
+    70/12 CNY; cargo security 70 CNY/t. Это контрольный расчёт по нормативному ориентиру. Для строки фактического
+    тарифа требуется источник оператора.'
+  related_urls:
+  - https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/t20180111_48508.html
+  - https://www.caac.gov.cn/XXGK/XXGK/JGGLL/ZCXWJ/JCSFGL/201603/t20160308_29514.html
+- id: cn-ais-gen42
+  market: CN
+  country: Китай, материковая часть
+  role: navigation
+  publisher: CAAC / AIS China
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201601/t20160122_27654.html
+  status: reference
+  prefixes: *id002
+  scope: Подход и маршрут для применимых категорий перевозчика и движения.
+  section: Уведомление CAAC о 进近指挥费 и 航路费; AIP GEN 4.2
+  monitoring_url: https://www.eaipchina.cn/
+  limitations: Официальный документ используется для определения базы и истории. Действующую редакцию и область
+    ставки проверять через GEN 4.2.
+- id: af-za-acsa
+  market: AF
+  country: ЮАР
+  role: tariff
+  publisher: ACSA / Regulating Committee
+  url: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+  status: verified
+  airports:
+  - FAOR
+  - FACT
+  - FALE
+  - FAPE
+  - FAEL
+  - FABL
+  - FAGG
+  - FAKM
+  - FAUP
+  valid_from: '2026-04-01'
+  prefetch: true
+  scope: Девять аэропортов Airports Company South Africa, перечисленных по ICAO.
+  section: General Notice 3720, Gazette 53922, Schedule §§1–8 и Annexures A–C
+  date_evidence: 'publication: 2026-01-02, effective: 2026-04-01'
+  monitoring_url: https://www.airports.co.za/business/economic-regulation/airport-tariffs
+  limitations: Зоны посадки по происхождению, исключения по правам перевозки, MTOW, стоянка свыше 4 ч по начатым
+    суткам и удвоение при работающем мосте, PSC по пункту высадки. Есть две колонки VAT. FALA — отдельный оператор,
+    FADN не заменяет FALE. Профиль ACSA содержит исторические ставки 2019, ставки отслеживать по Gazette.
+  related_urls:
+  - https://www.airports.co.za/airports/
+- id: af-za-fala
+  market: AF
+  country: ЮАР
+  role: tariff
+  publisher: Lanseria International Airport (Pty) Ltd
+  url: https://lanseria.co.za/wp-content/uploads/2026/07/Copy-of-LIA-GA-Airport-Fees-ReviewJUL2026-2027-effective-1-July-2026-UPDATED_ME.pdf
+  status: verified
+  airports:
+  - FALA
+  valid_from: '2026-07-01'
+  valid_to: '2027-07-01'
+  section: Aviation Tariffs pp.1–3
+  date_evidence: 'effective: 2026-07-01, expires: 2027-06-30'
+  monitoring_url: https://lanseria.co.za/corporate/pilot-and-aviation-info/airport-info/
+  limitations: Посадка, approach, стоянка и пассажирский сбор; domestic/regional/international, НДС 15%. Ярлык Notice
+    of Tariff Increase на сайте ведёт к старому уведомлению 2023, брать The Schedule of Fees.
+- id: af-za-atns
+  market: AF
+  country: ЮАР
+  role: navigation
+  publisher: ATNS
+  url: https://www.gov.za/sites/default/files/gcis_document/202602/53981gen3733.pdf
+  status: verified
+  prefixes:
+  - FA
+  valid_from: '2026-04-01'
+  scope: ЮАР, применимые ATM airspace, классы аэропортов и движения по Schedule
+  section: General Notice 3733, Gazette 53981, Schedule и таблицы
+  date_evidence: 'publication: 2026-01-02, effective: 2026-04-01'
+  monitoring_url: https://www.gov.za/documents/notices/air-traffic-and-navigation-services-company-act-air-traffic-service-charges-02
+  limitations: Aerodrome Charge в этом акте относится к ATM. Approach/TMA и en-route — статьи ATNS, не посадка ACSA.
+- id: af-za-sars-apt
+  market: AF
+  country: ЮАР
+  role: tax
+  publisher: SARS
+  url: https://www.sars.gov.za/types-of-tax/air-passenger-tax/
+  status: verified
+  prefixes:
+  - FA
+  scope: Облагаемый вылет из ЮАР за пределы страны, особая группа Botswana, Lesotho, Namibia, Eswatini
+  section: Customs and Excise Act §47B, Air Passenger Tax
+  monitoring_url: https://www.sars.gov.za/tax-rates/other-taxes/
+  limitations: Льготы, в том числе сквозной транзит при условиях. Сбор перечисляется SARS и учитывается отдельно
+    от PSC аэропорта.
+- id: af-asecna-gen41
+  market: AF
+  country: ASECNA
+  role: scope
+  publisher: ASECNA AIM
+  url: https://aim.asecna.aero/html/eAIP/FR-_00GEN-4.1-01-fr-FR.html
+  status: verified
+  prefixes: &id003
+  - DB
+  - DF
+  - DI
+  - DR
+  - DX
+  - FC
+  - FE
+  - FG
+  - FK
+  - FMC
+  - FMM
+  - FMN
+  - FMS
+  - FO
+  - FT
+  - GA
+  - GG
+  - GO
+  - GQ
+  scope: 'Основной eAIP: 17 отдельных национальных GEN 4.3; сеть сборов зависит от строки. Rwanda eAIP издаётся
+    отдельно.'
+  section: 00 GEN 4.1 I–VIII
+  date_evidence: 'edition: 2026-11-26'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Общие определения посадки, стоянки, PSC, безопасности и света, MTOW округляется вверх до тонны. Проверять
+    актуальный национальный GEN 4.3, AD2, AIP SUP и операторские статьи. Конвенция, ст. 2, охватывает делегированную
+    навигацию; по ст. 10 аэропортовое управление обусловлено делегированием.
+- id: af-asecna-gen42
+  market: AF
+  country: ASECNA
+  role: navigation
+  publisher: ASECNA AIM
+  url: https://aim.asecna.aero/html/eAIP/FR-_00GEN-4.2-01-fr-FR.html
+  status: verified
+  prefixes: *id003
+  valid_from: '2026-01-01'
+  scope: Переданные ASECNA районы и контролируемые пролёты по разделу
+  section: 00 GEN 4.2
+  date_evidence: 'edition: 2026-01-22, en_route_rate_effective: 2026-01-01'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: En-route навигация, отдельный расчёт.
+- id: af-asecna-bj
+  market: AF
+  country: Бенин
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_01GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - DBBB
+  - DBBP
+  prefixes:
+  - DB
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 01 GEN 4.3
+  date_evidence: 'first_page_edition: 2026-04-16'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Посадка Cotonou и Parakou. Стоянка Cotonou, 2 ч бесплатно. PSC и часть сборов указаны для aerodromes
+    ouverts à la CAP; разные области по строкам.
+- id: af-asecna-bf
+  market: AF
+  country: Буркина-Фасо
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_02GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - DFFD
+  - DFOO
+  prefixes:
+  - DF
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 02 GEN 4.3
+  date_evidence: 'first_page_edition: 2026-09-03'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Ouagadougou и Bobo-Dioulasso прямо перечислены для посадки; статьи по таблицам имеют собственные
+    условия.
+- id: af-asecna-cm
+  market: AF
+  country: Камерун
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_03GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - FKKD
+  - FKKR
+  - FKYS
+  prefixes:
+  - FK
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 03 GEN 4.3
+  date_evidence: 'first_page_edition: 2026-11-26'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: 'Douala, Garoua, Yaoundé-Nsimalen и категория secondary. SUP 105/A/26FC о временной классификации
+    Maroua/Garoua: https://aim.asecna.aero/supp/brazza/Sup26fc105.pdf'
+- id: af-asecna-cf
+  market: AF
+  country: ЦАР
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_04GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FE
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 04 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт. Разобрать статьи и проверить аэропорты по AD 2 до развёртывания.
+- id: af-asecna-cg
+  market: AF
+  country: Республика Конго
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_05GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FC
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 05 GEN 4.3
+  date_evidence: 'first_page_edition: 2026-05-14'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт. Разобрать статьи и проверить аэропорты по AD 2 до развёртывания.
+- id: af-asecna-ci
+  market: AF
+  country: Кот-д’Ивуар
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_06GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - DIAP
+  prefixes:
+  - DI
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 06 GEN 4.3
+  date_evidence: 'first_page_edition: 2025-09-04'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Abidjan основной, в посадочной таблице есть отдельная категория других аэродромов. С апреля 2026
+    отдельно сверять национальное решение по пассажирским сборам https://www.gouv.ci/publications/conseils-des-ministres/3265
+- id: af-asecna-ga
+  market: AF
+  country: Габон
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_07GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - FOOL
+  - FOOG
+  - FOON
+  prefixes:
+  - FO
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 07 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Libreville, Port-Gentil, Franceville/Mvengué и перечисленные вторичные. Для Libreville в строках
+    фигурируют TVA и CSS.
+- id: af-asecna-gq
+  market: AF
+  country: Экваториальная Гвинея
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_08GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FG
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 08 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-mg
+  market: AF
+  country: Мадагаскар
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_09GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FMM
+  - FMN
+  - FMS
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 09 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-ml
+  market: AF
+  country: Мали
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_10GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - GA
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 10 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-mr
+  market: AF
+  country: Мавритания
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_11GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - GQ
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 11 GEN 4.3
+  date_evidence: 'first_page_edition: 2024-02-22'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-ne
+  market: AF
+  country: Нигер
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_12GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - DR
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 12 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-sn
+  market: AF
+  country: Сенегал
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_13GEN-4.3-01-fr-FR.html
+  status: scope_confirmed
+  airports:
+  - GOBD
+  prefixes:
+  - GO
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 13 GEN 4.3
+  date_evidence: 'first_page_edition: 2024-01-25'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: DAKAR/DIASS выделен собственными строками. Различать доли ASECNA и национальные сборы, ASECNA share
+    входит в объявленную сумму по пометке dont.
+- id: af-asecna-td
+  market: AF
+  country: Чад
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_14GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FT
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 14 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-tg
+  market: AF
+  country: Того
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_15GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - DX
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 15 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-km
+  market: AF
+  country: Коморы
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_16GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - FMC
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 16 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-asecna-gw
+  market: AF
+  country: Гвинея-Бисау
+  role: tariff
+  publisher: ASECNA AIM / органы страны
+  url: https://aim.asecna.aero/html/eAIP/FR-_17GEN-4.3-01-fr-FR.html
+  status: indexed
+  prefixes:
+  - GG
+  scope: Национальная глава, охват каждой статьи по таблице
+  section: 17 GEN 4.3
+  date_evidence: 'first_page_edition: 2023-12-28'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: Прямой национальный GEN 4.3 открыт; проверить получателя и ICAO для каждой строки.
+- id: af-rw-gen41
+  market: AF
+  country: Руанда
+  role: tariff
+  publisher: RCAA / RAC / ASECNA AIM
+  url: https://aim.asecna.aero/eAIP_Rwanda/01-26_2026_08_06/eAIP/HR-GEN%204.1-en-GB.html
+  status: verified
+  airports:
+  - HRYR
+  scope: Kamembe, Gisenyi, Butare, Ruhengeri и Nemba прямо перечислены
+  section: GEN 4.1.1–4.1.4
+  date_evidence: 'edition: 2026-08-06, next_edition: 2027-01-21'
+  monitoring_url: https://aim.asecna.aero/html/FR-cover-fr-FR.html
+  limitations: ASECNA Kigali посадка и свет, отдельно от RAC-пакета пяти аэродромов; стоянка в таблице Kigali, 6
+    ч бесплатно. PSC и безопасность приведены отдельно; перед переносом прочих статей проверить местное применение.
+    GEN 4.2 — подход и маршрут.
+- id: af-ma-onda
+  market: AF
+  country: Марокко
+  role: tariff
+  publisher: ONDA / SIA Maroc
+  url: https://siamaroc.onda.ma/eAIP/GEN/GEN4.1.pdf
+  status: partial
+  airports:
+  - GMMN
+  - GMMX
+  - GMAD
+  prefixes:
+  - GM
+  scope: Публичные аэродромы. Casablanca отдельная группа, вторая группа другие аэропорты, некоторые элементы для
+    отдельных аэропортов.
+  section: GEN 4.1 pp.1–7; AIRAC 06/26 GEN 0.4-1
+  date_evidence: 'aip_page_editions: 2012-07-26, 2017-03-02, checklist_through: 2026-06-11, operator_catalogue_entry:
+    2025-03-21'
+  monitoring_url: https://www.onda.ma/Je-d%C3%A9couvre-ONDA/Documentation/Publications
+  limitations: 'Посадка, стоянка, свет, мост, PSC, безопасность, подход, CUTE по своим условиям. AIRAC 03/26 и 06/26
+    оставляют эти страницы, более поздняя применимость не подтверждена. Книга ONDA 2024: https://www.onda.ma/content/download/11773/107756/version/17/fichier/Plaquette%2BBaremes%2BFR%2B2024.pdf.
+    Карточка 2025 найдена; файл не получен. Следить также https://siamaroc.onda.ma/amdt.html'
+- id: af-ma-dgi
+  market: AF
+  country: Марокко
+  role: tax
+  publisher: Министерство финансов / DGI
+  url: https://www.finances.gov.ma/Publication/dgi/2025/CGI-2026-FR.pdf
+  status: verified
+  prefixes:
+  - GM
+  scope: Облагаемый вылет из Марокко
+  section: CGI 2026 Livre III titre VI art. 288–291
+  date_evidence: 'code_year: 2026'
+  monitoring_url: https://www.tax.gov.ma/wps/portal/DGI/Presse/Communiques-de-presse
+  limitations: Туристический сбор 100 MAD economy / 400 MAD business-first; исключения внутреннего рейса, квалифицируемого
+    транзита, детей до 2 и др. Отдельно от ONDA PSC.
+- id: af-ke-gen41
+  market: AF
+  country: Кения
+  role: tariff
+  publisher: KCAA / Kenya Airports Authority
+  url: https://eaip.kcaa.or.ke/eAIP_01122022/01-12-2022/eAIP/HK-GEN%204.1-en-GB.html
+  status: specimen
+  airports:
+  - HKJK
+  - HKMO
+  - HKEL
+  - HKML
+  - HKKI
+  - HKWJ
+  - HKLK
+  - HKNW
+  prefixes:
+  - HK
+  scope: Все notified Government aerodromes, если не объявлено иначе. Глава называет 14 по трём классам.
+  section: GEN 4.1 §§1–8
+  date_evidence: 'specimen_edition: 2022-12-01'
+  monitoring_url: https://eaip.kcaa.or.ke/Home/index.html
+  limitations: Посадка день/ночь, ночной взлёт и мост, MTOW, стоянка после 6 ч, PSC. Для безопасности отсылает к
+    KAA Tariff Documents. Нужна действующая подписная редакция или прейскурант KAA перед расширением.
+- id: af-ke-kcaa-aic
+  market: AF
+  country: Кения
+  role: navigation
+  publisher: KCAA
+  url: https://kcaa.or.ke/sites/default/files/charges/AIC_08_23%20CHARGES%20FOR%20AIR%20NAVIGATION%20SERVICES%20AND%20REGULATORY%20FEES.pdf
+  status: reference
+  prefixes:
+  - HK
+  scope: Национальные навигационные и регуляторные основания
+  section: AIC 08/23
+  monitoring_url: https://kcaa.or.ke/legislation-publications/charges
+  limitations: Использовать отдельные статьи в пределах подтверждённой последней редакции.
+- id: af-gh-gacl
+  market: AF
+  country: Гана
+  role: tariff
+  publisher: GACL
+  url: https://www.gacl.com.gh/charges/
+  status: undated
+  airports:
+  - DGAA
+  scope: Страница Accra International Airport; GACL управляет также региональными аэропортами, их ставки не подтверждены.
+  section: Aircraft charges, parking, lighting
+  monitoring_url: https://www.gacl.com.gh/charges/
+  limitations: Порог sub-regional до 4 ч nonstop, night/peak, бесплатные часы по категории (1/4/5). Прежний JSON
+    не реализует sub-regional режим, дата загрузки ему не равна дате действия.
+- id: af-gh-gcaa
+  market: AF
+  country: Гана
+  role: regulatory_charge
+  publisher: GCAA / Ghana Gazette (NCA mirror)
+  url: https://nca.org.gh/wp-content/uploads/2026/01/FEES-AND-CHARGES-MISCELLANEOUS-PROVISIONS-REGULATIONS-2025.pdf#page=380
+  status: verified
+  prefixes:
+  - DG
+  valid_from: '2025-11-13'
+  scope: Международные облагаемые пассажиры и грузовые рейсы по нормативу; DGAA проработан подробно.
+  section: L.I. 2512 (xiv) и Act 1080
+  date_evidence: 'regulation_effective: 2025-11-13'
+  monitoring_url: https://www.gcaa.com.gh/web/legislation-policy/scheme-of-charges/
+  limitations: 11,50 USD за пассажира, 23 USD/т груза, возможен эквивалент GHS; формы отражают отчёт по прибытиям/вылетам,
+    но старые суммы. Конечный плательщик по действующему счёту не установлен.
+- id: af-gh-aidc
+  market: AF
+  country: Гана
+  role: ticket_charge
+  publisher: Ghana Gazette (NCA mirror) / GACL
+  url: https://nca.org.gh/wp-content/uploads/2026/01/FEES-AND-CHARGES-MISCELLANEOUS-PROVISIONS-REGULATIONS-2025.pdf#page=378
+  status: scope_unconfirmed
+  prefixes:
+  - DG
+  valid_from: '2025-11-13'
+  scope: Гана, определение применимости по категории пассажирского рейса
+  section: L.I. 2512 (xiii), printed p.376
+  date_evidence: 'regulation_effective: 2025-11-13'
+  monitoring_url: https://www.mot.gov.gh/10/16/1/359/minister-for-transport-inaugurates-national-committee-to-implement-ecowas-common-policy-on-aviation-charges-taxes-and-fees
+  limitations: 15/30/50 USD ECOWAS/прочие региональные/межконтинентальные и 100 GHS внутренние. Реальный порядок
+    начисления двух международных плеч не подтверждён. Отдельно от GCAA Safety Charge и GACL PSC.
+- id: af-ng-faan
+  market: AF
+  country: Нигерия
+  role: tariff
+  publisher: FAAN
+  url: https://faan.gov.ng/aeronautical-charges/
+  status: undated
+  airports:
+  - DNAA
+  - DNMM
+  - DNPO
+  - DNKN
+  - DNEN
+  prefixes:
+  - DN
+  scope: Аэропорты из First Schedule FAAN Act с уточнением оператора и терминала.
+  section: Aeronautical Charges + FAAN Act 2022 First Schedule §1(3)
+  monitoring_url: https://faan.gov.ng/international-airports/
+  limitations: День/ночь, масса кг, domestic/international, PSC passenger group, current BAR rate. Неопределённый
+    бесплатный период на действующей странице; старый официальный тариф PDF https://faan.gov.ng/wp-content/uploads/2020/06/TARIFF-STRUCTURE-FOR-ALL-AIRPORTS.pdf
+    указывает 3 ч для domestic, перенос на текущую редакцию требует сверки. Концессии и отдельные терминалы уточнять
+    по каждой статье.
+  related_urls:
+  - https://faan.gov.ng/wp-content/uploads/2025/11/FAAN-Act-2022-1.pdf#page=19
+- id: af-ng-ncaa
+  market: AF
+  country: Нигерия
+  role: ticket_charge
+  publisher: NCAA / Gazette
+  url: https://ncaa.gov.ng/media/sxxn42yu/civil-aviation-act-2022-publi9cation.pdf#page=19
+  status: verified
+  prefixes:
+  - DN
+  valid_from: '2022-08-16'
+  scope: Международные и внутренние воздушные перевозки, начавшиеся в Нигерии, вне зависимости от места продажи.
+  section: Civil Aviation Act No.30, §23
+  date_evidence: 'effective: 2022-08-16'
+  monitoring_url: https://www.ncaa.gov.ng/media/news/suspension-of-no-pay-no-service-directive-and-clarification-on-statutory-aviation-charges/
+  limitations: 5% от суммы продажи без statutory fees/taxes, авиационные билеты, договоры, чартер, груз. Отдельно
+    от PSC FAAN. NCAA 24.05.2026 подтвердила природу сбора.
+- id: af-ng-nama
+  market: AF
+  country: Нигерия
+  role: navigation
+  publisher: NAMA / AIS
+  url: https://aviation.gov.ng/parastatals/nigerian-airspace-management-agency
+  status: locator
+  prefixes:
+  - DN
+  scope: Навигация в делегированной области и применимые терминальные услуги
+  section: AIP Nigeria GEN 4.2
+  monitoring_url: https://aviation.gov.ng/parastatals/nigerian-airspace-management-agency
+  limitations: 'Каталог ICAO Doc 7383 указывает NAMA AIS HQ как распространителя AIP: https://www.icao.int/sites/default/files/APAC/Meetings/2023/2023%20AAITF18/Flimsies/Flimsy-01-Doc7383-Aeronautical-Information-Services-Provided-by-States.pdf#page=82.
+    Текущая числовая таблица не подтверждена.'
+- id: af-ecowas-2026
+  market: AF
+  country: ECOWAS
+  role: scope
+  publisher: ECOWAS
+  url: https://www.ecowas.int/ecowas-adopts-measures-to-reduce-air-transport-taxes-and-charges-and-lower-the-cost-of-air-travel-in-west-africa/
+  status: policy
+  prefixes:
+  - DB
+  - DG
+  - DI
+  - DN
+  - DX
+  - GB
+  - GF
+  - GG
+  - GL
+  - GO
+  - GV
+  scope: Члены ECOWAS; фактическое исполнение по актам каждой страны
+  section: Supplementary Act on Aviation Charges, Taxes and Fees (official announcement)
+  date_evidence: 'policy_effective: 2026-01-01'
+  monitoring_url: https://www.ecowas.int/
+  limitations: Отмена ряда налогов и снижение пассажирских и security charges на 25% в объявлении. Проверять применение
+    по стране и конкретной статье. Ghana и Nigeria создали отдельные комитеты в 2026.
+- id: af-tz-tcaa
+  market: AF
+  country: Танзания
+  role: locator
+  publisher: TCAA / TAA
+  url: https://tcaa.go.tz/pages/aeronautical-information-publication-aip
+  status: locator
+  airports:
+  - HTDA
+  - HTKJ
+  prefixes:
+  - HT
+  section: GEN 4.1, AIC и SUP
+  date_evidence: 'current_aip_edition: 2026-10-29, next_aip_edition: 2026-12-24'
+  monitoring_url: https://tcaa.go.tz/pages/aeronautical-information-publication-aip
+  limitations: Цифры за посадку/стоянку не подтверждены. AIP по подписке, AIP SUP 30/26 подтверждает порядок курса,
+    а не базовые ставки. TAA приняла HTKJ 09.11.2023, публичные цифры прежнего KADCO проверять отдельно.
+- id: af-tz-psc
+  market: AF
+  country: Танзания
+  role: ticket_charge
+  publisher: OAG / Tanzania Revenue Authority / TCAA
+  url: https://www.tra.go.tz/images/uploads/acts/THE_FINANCE_ACT%2C_2025.pdf
+  status: verified
+  airports:
+  - HTDA
+  - HTKJ
+  prefixes:
+  - HT
+  valid_from: '2025-07-01'
+  scope: Облагаемый пассажир вылета
+  section: Cap. 365 §3 as amended by Finance Act 2025 §§2–4; TCAA AIC 6/26
+  date_evidence: 'psc_effective: 2025-07-01, safety_effective: 2026-07-01'
+  monitoring_url: https://tcaa.go.tz/publications/aip-supplement
+  limitations: PSC 11 000 TZS/40.40 USD внутренний/международный. TCAA safety отдельно 5 000 TZS/12 USD https://tcaa.go.tz/uploads/aim-documents/sw-1781543273-6-26.pdf
+    . Местный security аэропорта проверять отдельным AIC.
+- id: af-eg-nansc
+  market: AF
+  country: Египет
+  role: locator
+  publisher: NANSC AIS / Egyptian Ministry of Civil Aviation
+  url: https://nansceg.net/AIRAC%20AMDT%2005_26.pdf
+  status: locator
+  airports:
+  - HECA
+  - HEGN
+  - HESH
+  scope: Национальный eAIP, базовые тарифы по действующему числовому листу не подтверждены в открытом доступе.
+  section: AIP GEN 0.4-2 records GEN 4.1
+  date_evidence: 'current_airac: 2026-10-29, next_airac: 2026-12-24, current_tariff_sheet_date_in_checklist: 2026-06-11'
+  monitoring_url: https://www.nansceg.net/ais.html
+  limitations: Старые 1223/2023 и 288/2024 в проекте сохранены как исторические. Кабинет отдельно объявлял условные
+    скидки для роста рейсов в HEGN/HESH https://cabinet.gov.eg/Meeting/Details/11890.
+- id: af-eg-eta
+  market: AF
+  country: Египет
+  role: tax
+  publisher: Egyptian Tax Authority
+  url: https://portal.eta.gov.eg/sites/default/files/2026-08/law.no_.148.of_.2026.pdf
+  status: scope_unconfirmed
+  prefixes:
+  - HE
+  valid_from: '2026-07-29'
+  scope: Событие — выезд из Египта; разъяснение ETA прямо называет иностранных выезжающих.
+  section: Law 148/2026 Gazette No.30 bis(A) art. 1–2
+  date_evidence: 'effective: 2026-07-29'
+  monitoring_url: https://portal.eta.gov.eg/ar/news/tdylat-rsm-tnmyt-mward-aldwlt-walrsm-almqrr-ly-mghadrt-arady-aljmhwryt
+  limitations: 100 EGP. Применимость к обычным гражданам Египта требует сверки из-за различия формулировок.
+- id: af-et-ais
+  market: AF
+  country: Эфиопия
+  role: locator
+  publisher: ECAA AIS
+  url: https://www.ecaa.gov.et/services/aeronautical-info
+  status: locator
+  airports:
+  - HAAB
+  scope: Проверенный аэропорт Addis Ababa, национальный канал AIS
+  section: AIP Ethiopia GEN 4.1, AIC; ECAA Aerodrome Manual §3.1.4
+  monitoring_url: https://www.ecaa.gov.et/services/aeronautical-info
+  limitations: Опубликован способ получения изданий; действующий открытый числовой аэропортовый тариф не найден.
+- id: af-mu-dca
+  market: AF
+  country: Маврикий
+  role: tariff
+  publisher: DCA Mauritius
+  url: https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/GEN-4.1-en-GB.html
+  status: verified
+  airports:
+  - FIMP
+  scope: SSR Intl; отдельно в главе Plaine Corail
+  section: GEN 4.1 §§2–4, 9–11
+  date_evidence: 'edition: 2026-07-23'
+  monitoring_url: https://civil-aviation.govmu.org/eAIP/eAIPMauritius/history-en-GB.html
+  limitations: MTOW 500 кг, стоянка по площади и суткам после 6 ч, отдельные PSC/терминальные статьи и возрастные
+    условия.
