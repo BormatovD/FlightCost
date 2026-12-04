@@ -12,6 +12,7 @@
   но canonical у неё — языковая версия; x-default — `/en/`.
 - `/<язык>/about` — что считает сервис, откуда данные, вопросы и ответы.
 - `/<язык>/network` — пример расчёта частот, налёта и экономики сети.
+- `/<язык>/routes/<пара>` — снимки расчёта одного рейса с проверенными входами.
 - `/<язык>/types` и `/<язык>/type/<ИКАО>` — страница каждого типа ВС из
   справочника: паспорт с источником у каждой величины и заготовка
   калькулятора (лизинг, ТОиР, экипаж). Это единственное содержание сайта,
@@ -39,6 +40,7 @@ from . import forecast_site
 
 LANGS = ("ru", "en", "de")
 NETWORK_PATH = "/network"
+ROUTES_PATH = "/routes"
 REPO = "https://github.com/BormatovD/FlightCost"
 OPENAP = "https://github.com/TUDelft-CNS-ATM/openap"
 # Ключ IndexNow — не секрет: по протоколу он и должен лежать открытым файлом
@@ -917,7 +919,7 @@ def site_header(lang: str | None, on: str = "", path_tail: str = "/") -> str:
         subnav = (f'<nav class="section-tabs" aria-label="{esc(T[L][title])}"'
                   f' data-aria="{labels(title)}">{tabs}</nav>')
     if lang:
-        lg = "".join(f'<a href="/{x}{path_tail}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
+        lg = "".join(f'<a href="{esc(f"/{x}{path_tail}")}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
                      for x in LANGS)
     else:
         lg = "".join(f'<a href="?lang={x}" data-x="{x}">{x.upper()}</a>' for x in LANGS)
@@ -995,6 +997,8 @@ def calc_page(lang: str | None, page: str) -> str:
            f'<noscript><div class="nojs"><h1>{esc(t["calc_h1"])}</h1><p>{esc(t["calc_desc"])}</p>'
            f'<p>{esc(t["noscript"])} {links}</p></div></noscript>')
     from .research import find, sitemap_ready
+    from .route_pages import calc_links
+
     case = find("fra-bcn-a320")
     case_link = ""
     if case and sitemap_ready(case):
@@ -1004,7 +1008,7 @@ def calc_page(lang: str | None, page: str) -> str:
             "de": "A320-Rechenbeispiel · Frankfurt–Barcelona",
         }[lg]
         case_link = f'<p class="lede"><a href="/{lg}/research/{case["slug"]}">{esc(case_text)}</a></p>'
-    page = page.replace("<!-- route-cost-case -->", case_link, 1)
+    page = page.replace("<!-- route-cost-case -->", case_link + calc_links(lg), 1)
     return page.replace("<body>", "<body>\n" + seo, 1) if "<body>" in page else page
 
 
@@ -2504,9 +2508,15 @@ def _arena_tails() -> tuple[str, ...]:
     return PATHS
 
 
+def _route_tails() -> tuple[str, ...]:
+    from .route_pages import PATHS
+    return PATHS
+
+
 def sitemap(types: list[dict], *, public: bool = False) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor", *_arena_tails()] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor",
+              *_arena_tails(), *_route_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2525,7 +2535,8 @@ def sitemap(types: list[dict], *, public: bool = False) -> str:
 
 def urls(types: list[dict], *, public: bool = False) -> list[str]:
     """Все адреса сайта для IndexNow."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor", *_arena_tails()] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor",
+              *_arena_tails(), *_route_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     return [f"{site()}/{lg}{tl}" for tl in tails + _forecast_search_tails(public) for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 

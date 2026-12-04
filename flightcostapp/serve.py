@@ -53,7 +53,7 @@ from pathlib import Path
 from .passenger_fees import exact_ticket_airports
 from .probe import PROBE_PARAM, PROBE_VALUE
 
-from . import forecast_site
+from . import forecast_site, fx
 
 WEB = Path(__file__).resolve().parent / "web"
 ARENA_XLSX_MAX_DECODED_BYTES = 4_000_000
@@ -676,6 +676,20 @@ class _Handler(BaseHTTPRequestHandler):
             return True
         if tail in ("/calc", "/calc/"):
             self._send(200, seo.calc_page(lang, _page().decode("utf-8")).encode("utf-8"), html_t)
+            return True
+        if tail.startswith(seo.ROUTES_PATH + "/"):
+            from .route_pages import CASES, page
+            path = tail.removesuffix("/")
+            slug = path.removeprefix(seo.ROUTES_PATH + "/")
+            if slug not in CASES:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            elif tail != path:
+                self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
+            else:
+                query = urllib.parse.parse_qs(u.query)
+                currency = query.get("cur", ("",))[0]
+                probe = PROBE_VALUE in query.get(PROBE_PARAM, ())
+                self._public(page(lang, slug, currency, probe=probe).encode("utf-8"), html_t, revalidate=True)
             return True
         if tail == seo.NETWORK_PATH + "/":
             self._redirect(f"/{lang}{seo.NETWORK_PATH}" + (f"?{u.query}" if u.query else ""))
@@ -1402,13 +1416,12 @@ class Context:
     # пересчёт — только на экране, курсом с датой и провенансом рядом.
     # Нет курса — валюта остаётся в списке выключенной, а не исчезает:
     # «нет курса» — состояние, а не поломка (решение 70).
-    DISPLAY_CURRENCIES = ("EUR", "USD", "RUB", "INR", "CNY")
+    DISPLAY_CURRENCIES = fx.DISPLAY_CURRENCIES
 
     def fx(self, q: dict) -> dict:
-        from .fx import quote
         as_of = q.get("as_of") or date.today().isoformat()
         with self.lock:
-            rates = {c: quote(self.store, c, as_of) for c in self.DISPLAY_CURRENCIES}
+            rates = {c: fx.quote(self.store, c, as_of) for c in self.DISPLAY_CURRENCIES}
         return {"base": "EUR", "as_of": as_of, "rates": rates}
 
     def fleet_bench(self, q: dict) -> dict:
