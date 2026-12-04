@@ -31,7 +31,7 @@ from .overrides import Resolver, split_context
 from .fuel import (Airframe, BurnRef, ReserveSpec, airframe_from_openap, fit_burn,
                    required_runway_m, trip_fuel)
 from .passenger_fees import (EXACT_TICKET_EVENTS, estimate_ticket_fees, legacy_ticket_code,
-                             passenger_charge_is_ticket_only)
+                             passenger_charge_is_ticket_only, ticket_charge_replacement)
 from .store import Store
 
 R_EARTH_NM = 3440.065
@@ -1624,11 +1624,22 @@ def route_economics(store: Store, origin: str, destination: str, *,
     apt_any = False
     apt_est: dict[str, float] = {}       # оценка всех сборов или отдельных статей за оборот, EUR
     apt_est_txt: list[str] = []
+    replaced_ticket_codes: dict[str, str] = {}
     for ap, other in ((a, b), (b, a)):
         load_report: dict = {}
         ticket_code = legacy_ticket_code(ap["icao"])
         rules_ = [rule for rule in load_rules(store, ap["icao"], as_of, report=load_report)
                   if rule.code != ticket_code]
+        replacement = ticket_charge_replacement(ap["icao"], as_of)
+        if replacement:
+            remaining = [rule for rule in rules_ if not (
+                rule.code == replacement["code"] and rule.currency == replacement["currency"]
+                and rule.certainty == "exact"
+                and (rule.source_note or "").startswith(replacement["source_note_prefix"])
+            )]
+            if len(remaining) < len(rules_):
+                replaced_ticket_codes[ap["icao"]] = replacement["code"]
+                rules_ = remaining
         for line in load_report.get("broken", []):
             warnings.append(f"{ap['icao']}: факт не стал правилом — {line}")
         if load_report.get("duplicates"):
@@ -1643,11 +1654,16 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 + ". Предупреждение до установки retire_missing; после неё "
                   "близнецы могут означать только дефект, и расчёт будет "
                   "отказывать (решения 45 и 80)")
-        unpriced = load_report.get("unpriced", [])
-        if not rules_ and not unpriced and passenger_charge_is_ticket_only(ap["icao"], as_of):
+        replaced_code = replaced_ticket_codes.get(ap["icao"])
+        unpriced = [entry for entry in load_report.get("unpriced", ()) if entry["code"] != replaced_code]
+        if not rules_ and not unpriced and (
+            replaced_code or passenger_charge_is_ticket_only(ap["icao"], as_of)
+        ):
+            reason = ("Региональная оценка. Пассажирский сбор взимается через билет." if replaced_code
+                      else "Региональная оценка. UDF взимается через билет.")
             unpriced = [
-                {"code": code, "estimate": True, "reason": "Региональная оценка. UDF взимается через билет."}
-                for code in sorted(ESTIMATABLE_CODES - {"passenger"})
+                {"code": code, "estimate": True, "reason": reason}
+                for code in sorted(ESTIMATABLE_CODES - {replaced_code or "passenger"})
             ]
         if not rules_ and not any(entry.get("estimate") for entry in unpriced):
             k_r, _, reg = regional_charge_k(ap["icao"])
@@ -1791,9 +1807,13 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     f"{best} (из {', '.join(cands)})", 0.0, "", "default",
                     "оценка сверху; задать --set charge_context."
                     f"{ap['icao']}.terminal=<буква>", node="i_charge_ctx")
+        scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
+        context_inputs = {"stand": None, **given} if scoped_finavia else given
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
-                             **given)
+                             **context_inputs)
+        if scoped_finavia and ctx["park_h"] == 0:
+            ctx["park_h"] = None
         # Для государственного сбора ESSA тариф требует явный признак
         # технического или погодного возврата. Старые ставки не используют его.
         if (ap["icao"] == "ESSA" and "return_technical" not in given
@@ -1832,8 +1852,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
                          fx=lambda cur: store.value("fx", cur, as_of),
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
-        if report.get("takeoff_base") and "parking" in report["calculated_codes"]:
-            lines.setdefault("parking", 0.0)
+        if "parking" in report["calculated_codes"]:
+            if report.get("takeoff_base") or (
+                ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
+            ):
+                lines.setdefault("parking", 0.0)
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
         if fallback_codes:
@@ -2262,6 +2285,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         final=final_ticket_airport, issue=ticket_initial_issue, event=ticket_fee_event,
         inbound=incoming_ticket_airport,
         arrival_cargo=cctx.get(b["icao"], {}).get("carrier_type") == "cargo",
+        replaced_operating_code=replaced_ticket_codes.get(a["icao"]),
     )
 
     res = Result(origin.upper(), destination.upper(), ac.icao, dist, block_h,

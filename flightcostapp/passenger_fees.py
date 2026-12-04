@@ -70,12 +70,16 @@ def _matches_ticket(rule, origin, destination, final, issued, travel, inbound):
         return False
     if "final_country_not" in condition and country == condition["final_country_not"]:
         return False
+    if "final_countries" in condition and country not in condition["final_countries"]:
+        return False
+    if country in condition.get("excluded_final_countries", ()):
+        return False
     return "final_airports" not in condition or final["icao"] in condition["final_airports"]
 
 
 def _confirmed_ticket_fee(
     store, origin, destination, *, day, eligible, final, issue, event,
-    transit, inbound,
+    transit, inbound, replaced_operating_code,
 ):
     if (eligible is None or event not in EXACT_TICKET_EVENTS
             or (event == "local_departure" and transit) or not final
@@ -93,26 +97,31 @@ def _confirmed_ticket_fee(
     matches = [
         rule for rule in _exact_catalog().get(airport, [])
         if rule["event"] == event
+        and (not rule.get("replace_operating_charge")
+             or rule["replace_operating_charge"]["code"] == replaced_operating_code)
         and _matches_ticket(rule, origin, destination, final, issued, travel, inbound)
     ]
     if len(matches) != 1:
         return None
     if type(eligible) is not int or eligible < 0:
         raise ValueError("ticket fee passenger count must be a non-negative integer")
-    rule = matches[0]
-    amount = float(Decimal(rule["rate"]) * eligible)
+    return _ticket_fee_result(store, airport, matches[0], travel, eligible)
+
+
+def _ticket_fee_result(store, airport, rule, travel, quantity, *, estimated=False):
+    amount = float(Decimal(rule["rate"]) * quantity)
     currency = rule["currency"]
     exchange_rate, _ = resolve(store, currency, travel) if amount else (None, None)
     return {
         "airport": airport,
-        "event": event,
+        "event": rule["event"],
         "payer": "passenger",
         "collection": rule["collection"],
         "lines": [{
             "code": rule["code"],
             "name": rule["name"],
-            "quantity": eligible,
-            "estimated": False,
+            "quantity": quantity,
+            "estimated": estimated,
             "rate": float(rule["rate"]),
             "currency": currency,
             "amount": amount,
@@ -120,7 +129,7 @@ def _confirmed_ticket_fee(
             "tax_basis": rule["tax_basis"],
         }],
         "amount_eur": amount / exchange_rate if exchange_rate else (None if amount else 0.0),
-        "estimated": False,
+        "estimated": estimated,
     }
 
 
@@ -134,6 +143,15 @@ def legacy_ticket_code(icao: str) -> str | None:
     )
 
 
+def ticket_charge_replacement(icao: str, day: str | date) -> dict | None:
+    """Find the dated catalog instruction for the old operating charge."""
+    for rule in _exact_catalog().get(icao, ()):
+        replacement = rule.get("replace_operating_charge")
+        if replacement and _in_period(date.fromisoformat(str(day)), rule):
+            return replacement
+    return None
+
+
 def passenger_charge_is_ticket_only(icao: str, day: str | date) -> bool:
     """Whether to omit the passenger component of the regional operating estimate."""
     for rule in _exact_catalog().get(icao, ()):
@@ -142,11 +160,45 @@ def passenger_charge_is_ticket_only(icao: str, day: str | date) -> bool:
     return False
 
 
+def _unconfirmed_departure_fee(
+    store, origin, destination, *, day, passengers, eligible, final, issue, event,
+    transit, replaced_operating_code,
+):
+    """Quote an ordinary direct departure separately from the operating budget."""
+    if event == "arrival" or destination.get("stale") or not destination.get("country"):
+        return None
+    travel = date.fromisoformat(str(day))
+    airport = origin["icao"]
+    matches = [
+        rule for rule in _exact_catalog().get(airport, ())
+        if rule.get("replace_operating_charge", {}).get("code") == replaced_operating_code
+        and rule["event"] == "local_departure"
+        and rule["dated_by"] == "travel"
+        and _matches_ticket(rule, origin, destination, destination, travel, travel, None)
+    ]
+    if len(matches) != 1:
+        return None
+    rule = matches[0]
+    if transit or event == "international_connection" or (final and final["icao"] != destination["icao"]):
+        reason = "needs_direct_disembarkation"
+    elif eligible is not None or final or issue:
+        reason = "needs_confirmed_ticket"
+    else:
+        return _ticket_fee_result(store, airport, rule, travel, passengers, estimated=True)
+    return {
+        "airport": airport, "event": rule["event"], "payer": "passenger",
+        "collection": rule["collection"], "lines": [], "amount_eur": None, "estimated": False,
+        "unpriced": {"code": rule["code"], "name": rule["name"],
+                     "reason": reason, "source": rule["source"]},
+    }
+
+
 def estimate_ticket_fees(
     store, origin: dict, destination: dict, *, day, passengers: int,
     eligible: int | None = None, cargo: bool = False, transit: bool = False,
     final: dict | None = None, issue: str | None = None, event: str | None = None,
     inbound: dict | None = None, arrival_cargo: bool = False,
+    replaced_operating_code: str | None = None,
 ) -> dict | None:
     """Return the ticket amount for this departure.
 
@@ -166,9 +218,17 @@ def estimate_ticket_fees(
     if not fee or event in {"arrival", "international_connection"}:
         if event == "arrival" and arrival_cargo:
             return None
-        return _confirmed_ticket_fee(
+        confirmed = _confirmed_ticket_fee(
             store, origin, destination, day=day, eligible=eligible, final=final,
             issue=issue, event=event, transit=transit, inbound=inbound,
+            replaced_operating_code=replaced_operating_code,
+        )
+        if confirmed is not None or not replaced_operating_code:
+            return confirmed
+        return _unconfirmed_departure_fee(
+            store, origin, destination, day=day, passengers=passengers, eligible=eligible,
+            final=final, issue=issue, event=event, transit=transit,
+            replaced_operating_code=replaced_operating_code,
         )
     as_of = date.fromisoformat(str(day))
     if not fee["valid_from"] <= as_of < fee["collection_expiry"]:

@@ -2029,6 +2029,8 @@ const CODE_RU = {
   landing: _t("посадка"), landing_pax: _t("посадка, пасс."), landing_invest: _t("посадка, инвест. часть"),
   landing_night: _t("посадка, ночная надбавка"), pbb: _t("телетрап"), bhs: _t("багажная система"),
   night_movement: _t("ночная надбавка за движение"),
+  slot_coordination: _t("координация слотов"),
+  electricity_infra: _t("электропитание позиции"),
   passenger: _t("пассажирский"),
   security: _t("безопасность"), prm: _t("маломобильные"), noise: _t("шум"),
   noise_program: _t("программа шума"), parking: _t("стоянка"),
@@ -2362,11 +2364,11 @@ const CTX = [
   {k:"terminal",    n:_t("Терминал"),              t:"text",   hint:_t("буква или цифра")},
   {k:"park_h",      n:_t("Стоянка, ч"),            t:"number", hint:_t("часы")},
 ];
-const AVINOR_MOVEMENT_TIME = [
+const LOCAL_MOVEMENT_FIELDS = [
   {k:"arrival_local_minute", n:_t("Местное время посадки"), t:"time"},
   {k:"departure_local_minute", n:_t("Местное время взлёта"), t:"time"},
 ];
-const AVINOR_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR"]);
+const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML"]);
 const ctxVal = {};
 let ctxAt = null;
 
@@ -2381,10 +2383,17 @@ function drawCtx(){
   $("#ctxtabs").querySelectorAll("button").forEach(b =>
     b.onclick = () => { ctxAt = b.dataset.ap; drawCtx(); });
   const cur = ctxVal[ctxAt] || {};
-  const fields = AVINOR_MOVEMENT_AIRPORTS.has(ctxAt) ? [...CTX, ...AVINOR_MOVEMENT_TIME] : CTX;
+  const icao = APTS.find(a => a.key === ctxAt)?.icao;
+  const fields = [...CTX];
+  if (LOCAL_MOVEMENT_AIRPORTS.has(icao)) fields.push(...LOCAL_MOVEMENT_FIELDS);
+  if (icao === "LMML") fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"});
+  if (icao === "EFHK") fields.push({
+    k:"stand_power_fitted", n:_t("Позиция с электропитанием аэропорта"), t:"select",
+    opts:["", "true", "false"], lbl:{true:_t("да"), false:_t("нет")},
+  });
   $("#ctxfields").innerHTML = fields.map(f => f.t === "select"
-    ? `<div class="field"><label>${esc(f.n)}</label>
-        <select data-ctx="${f.k}">${f.opts.map(o =>
+    ? `<div class="field"><label for="ctx-${f.k}">${esc(f.n)}</label>
+        <select id="ctx-${f.k}" data-ctx="${f.k}">${f.opts.map(o =>
           `<option value="${o}" ${cur[f.k] === o ? "selected" : ""}>${
             (f.lbl && f.lbl[o]) || o || _t("не задано")}</option>`).join("")}</select></div>`
     : `<div class="field"><label for="ctx-${f.k}">${esc(f.n)}</label>
@@ -2810,7 +2819,7 @@ function flowBlock(r){
   return h;
 }
 function ticketFeeBlock(fees){
-  if (!fees?.lines?.length) return "";
+  if (!fees?.lines?.length && !fees?.unpriced) return "";
   const format = fees.event
     ? n => Number(n).toLocaleString(LOCALE, {maximumFractionDigits: 2})
     : fUpTo1;
@@ -2820,6 +2829,17 @@ function ticketFeeBlock(fees){
   const payment = fees.collection === "direct_to_airport"
     ? _t("Пассажир платит напрямую аэропорту")
     : _t("Платёж пассажира в составе билета");
+  if (fees.unpriced) {
+    const {name, reason, source} = fees.unpriced;
+    const title = /^https:\/\//i.test(source)
+      ? `<a href="${escA(source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`
+      : esc(name);
+    const detail = reason === "needs_direct_disembarkation"
+      ? _t("Нужно подтвердить аэропорт фактической высадки пассажиров")
+      : _t("Нужно подтвердить условия билета и число облагаемых пассажиров");
+    return `<section id="ticket-fees"><h3>${heading}</h3>
+      <p class="lede">${payment}</p><p>${title} · ${detail}</p></section>`;
+  }
   const rows = fees.lines.map(line => {
     const name = esc(line.name);
     const title = /^https:\/\//i.test(line.source)
@@ -2829,7 +2849,8 @@ function ticketFeeBlock(fees){
     const taxLabel = line.tax_basis === "before_iva" ? _t("без IVA")
       : line.tax_basis === "published_xr_includes_iva" ? _t("включая IVA")
       : line.tax_basis === "includes_igv" ? _t("включая IGV")
-      : line.tax_basis === "before_gst" ? _t("без GST") : "";
+      : line.tax_basis === "before_gst" ? _t("без GST")
+      : line.tax_basis === "published_includes_vat" ? _t("включая НДС") : "";
     const tax = taxLabel ? ` · ${taxLabel}` : "";
     return `<tr><td>${title}<br><span class="s">${esc(fees.airport)} · ${basis} ·
       ${f0(line.quantity)}&nbsp;×&nbsp;${format(line.rate)}&nbsp;${esc(line.currency)}${tax}</span></td>

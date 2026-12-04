@@ -68,6 +68,7 @@ CODE_RU = {
     "noise_program":  "программа снижения шума",
     "parking":        "стоянка",
     "parking_pier":   "стоянка у телетрапа",
+    "slot_coordination": "координация слотов",
     "gh_infra":       "инфраструктура наземного обслуживания",
     "gh_infra_pax":   "инфраструктура, пассажирская часть",
     "gh_infra_dg":    "инфраструктура, опасные грузы",
@@ -328,6 +329,7 @@ SERVICE_INPUT_DOMAINS = {
     "souls_on_board": (0.0, 2000.0),
     "parking_area": {"none", "remote", "contact", "tier1", "tier2"},
     "parking_chargeable": {True, False},
+    "stand_power_fitted": {True, False},
     "rcs_eligible": {True, False},  # подтверждённая льгота UDAN для конкретного рейса
     "parking_credit": {True, False},
     "cargo_apron_use": {True, False},
@@ -551,6 +553,7 @@ class Rule:
     quantity_unit: float | None = None
     round_quantity: str | None = None
     quantity_fallback: str | None = None
+    resolves_unpriced: str | None = None  # подтверждённая замена конкретного пробела
 
     def matches(self, ctx: dict) -> bool:
         for k, want in self.when.items():
@@ -602,7 +605,7 @@ class Rule:
         d.pop("node")                 # узел — свойство факта, не правила
         # Старые правила сохраняют прежнее представление.
         for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
-                  "quantity_unit", "round_quantity", "quantity_fallback"):
+                  "quantity_unit", "round_quantity", "quantity_fallback", "resolves_unpriced"):
             if d.get(f) is None:
                 d.pop(f, None)
         for f in ("key", "certainty", "error_cost", "confirm_by"):
@@ -708,7 +711,7 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
             continue
         if "/_unpriced/" in key:
             try:
-                unpriced.append(json.loads(row["note"]))
+                unpriced.append({**json.loads(row["note"]), "_fact_key": key})
             except (TypeError, ValueError) as e:
                 broken.append(f"{key}: {type(e).__name__}: {e}")
             continue
@@ -738,6 +741,16 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
         # ловить, а не воспроизводить.
         r.node = _row_field(row, "node")
         out.append(r)
+
+    # Finavia §7.3.1 applies the existing positive charge to equipped
+    # stands only. The accepted zero-rate counterpart activates the scope.
+    if icao == "EFHK" and any(
+        r.code == "electricity_infra" and r.when == {"stand_power_fitted": False} and r.rate == 0
+        for r in out
+    ):
+        for r in out:
+            if r.code == "electricity_infra" and not r.when:
+                r.when = {"stand_power_fitted": True}
 
     # Одинаковые правила из разных фактов. Появляются, когда одна и та же
     # строка тарифа заведена дважды под разными ключами — например, после
@@ -851,6 +864,7 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     missing_basis: dict[str, set[str]] = {}
     pax_from_load: set[str] = set()
     calculated: set[str] = set()
+    resolved: set[tuple[str, str]] = set()
 
     def to_eur(v, cur):
         if cur == "EUR":
@@ -866,6 +880,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     candidates = [r for r in rules
                   if (r.base != "per_quantity" and not r.when.keys() & LOCAL_MOVEMENT_TIMES.keys())
                   or ctx[EVENT_COUNT_KEY[r.events]] != 0]
+    candidates = [r for r in candidates if not LOCAL_MOVEMENT_TIMES.keys() <= r.when.keys()
+                  or (ctx["landings"] and ctx["departures"])]
     active = [r for r in candidates if r.matches(ctx)]
 
     # Правила, не сработавшие из-за неизвестного значения условия. Молча
@@ -916,6 +932,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
         if amount is not None:
             out[r.code] = out.get(r.code, 0.0) + amount * quantity
             calculated.add(r.code)
+            if r.resolves_unpriced and n:
+                resolved.add((r.code, r.resolves_unpriced))
             if estimated_quantity:
                 pax_from_load.add(r.code)
         # Минимум — пол над статьёй, а не отдельный сбор, и применяется на
@@ -945,6 +963,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
         out[r.code] = out.get(r.code, 0.0) + r.rate * src * times
         if (r.pct_of == "*" and calculated) or r.pct_of in calculated:
             calculated.add(r.code)
+            if r.resolves_unpriced and ctx[EVENT_COUNT_KEY[r.events]]:
+                resolved.add((r.code, r.resolves_unpriced))
 
     unresolved = []
     estimate_ctx = {**ctx, **dict.fromkeys(unknown_estimate_inputs)}
@@ -952,14 +972,14 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     for entry in unpriced or []:
         code = entry["code"]
         for_estimate = entry.get("estimate", False)
-        if for_estimate and code in covered:
+        if (code, entry.get("_fact_key")) in resolved or (for_estimate and code in covered):
             continue
         scope = Rule(code=code, base="per_turnaround", rate=0, when=entry.get("when") or {})
         inputs = estimate_ctx if for_estimate else ctx
         missing = scope.unknown_keys(inputs)
         if not scope.matches(inputs) and not missing:
             continue
-        unresolved.append(entry)
+        unresolved.append({k: v for k, v in entry.items() if k != "_fact_key"})
         if not for_estimate:
             for key in missing:
                 unknown.setdefault(key, set()).add(code)
