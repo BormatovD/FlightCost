@@ -216,7 +216,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
             "variant": variant}
     # Оценка количества не меняет идентификатор ставки.
     for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
-              "quantity_unit", "round_quantity"):
+              "quantity_unit", "round_quantity", "pct_of_codes"):
         if getattr(r, f) is not None:
             keys[f] = getattr(r, f)
     ident = json.dumps(keys, sort_keys=True, ensure_ascii=False)
@@ -262,6 +262,11 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"достоверность вне словаря: {certainty!r}. "
                 f"Допустимые: {sorted(CERTAINTY)}")
         r = Rule(**raw)
+        if r.replaces_rule is not None and (
+            certainty != "exact" or not isinstance(r.replaces_rule, str)
+            or not re.fullmatch(rf"{re.escape(prefix)}/{re.escape(r.code)}/[a-f0-9]{{8}}", r.replaces_rule)
+        ):
+            raise ValueError(f"{r.code}: replaces_rule требует проверенную запись той же статьи и аэропорта")
         if r.resolves_unpriced is not None:
             if (certainty != "exact" or not r.when or not isinstance(r.resolves_unpriced, str)
                     or not re.fullmatch(rf"{re.escape(prefix)}/_unpriced/[a-f0-9]{{8}}", r.resolves_unpriced)):
@@ -278,6 +283,8 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"никогда не сработает, потому что в контексте расчёта его нет. "
                 f"Допустимые: {sorted(CONDITION_KEYS)}")
         key = _rule_key(prefix, r, variant)
+        if key == r.replaces_rule:
+            raise ValueError(f"{r.code}: укажите отличающийся ключ нового правила при сохранении прежней записи")
         # The store versions a tariff by its stable key and effective start.
         # Adjacent editions can share that key; two simultaneously valid rows cannot.
         periods = windows.setdefault(key, [])
