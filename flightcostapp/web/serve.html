@@ -2369,6 +2369,7 @@ const LOCAL_MOVEMENT_FIELDS = [
   {k:"departure_local_minute", n:_t("Местное время взлёта"), t:"time"},
 ];
 const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML"]);
+const AENA_PARKING_AIRPORTS = new Set(["LEMD", "LEBL", "LEPA", "GCLP", "GCTS"]);
 const ctxVal = {};
 let ctxAt = null;
 
@@ -2384,8 +2385,16 @@ function drawCtx(){
     b.onclick = () => { ctxAt = b.dataset.ap; drawCtx(); });
   const cur = ctxVal[ctxAt] || {};
   const icao = APTS.find(a => a.key === ctxAt)?.icao;
+  const aena = AENA_PARKING_AIRPORTS.has(icao);
   const fields = [...CTX];
-  if (LOCAL_MOVEMENT_AIRPORTS.has(icao)) fields.push(...LOCAL_MOVEMENT_FIELDS);
+  if (aena || LOCAL_MOVEMENT_AIRPORTS.has(icao)) fields.push(...LOCAL_MOVEMENT_FIELDS);
+  if (aena) {
+    fields.push(
+      {k:"parking_start_local_minute", n:_t("Начало удалённой стоянки по местному времени"), t:"time"},
+      {k:"bridge_billable_h", n:_t("Оплачиваемое время у телетрапа, ч"), t:"number",
+       hint:_t("при подтверждённой паузе")},
+    );
+  }
   if (icao === "LMML") fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"});
   if (icao === "EFHK") fields.push({
     k:"stand_power_fitted", n:_t("Позиция с электропитанием аэропорта"), t:"select",

@@ -954,12 +954,12 @@ def charge_context(ap: dict, other: dict, ac: Aircraft, *, pax: float,
     `evaluate` теперь называет статьи, потерянные из-за неизвестного
     значения, вместо того чтобы молча их ронять.
     """
-    from .charges import LOCAL_MOVEMENT_TIMES, SERVICE_INPUT_DOMAINS, parse_context_value
+    from .charges import LOCAL_TIMES, SERVICE_INPUT_DOMAINS, parse_context_value
     bad = set(service_inputs) - set(SERVICE_INPUT_DOMAINS)
     if bad:
         raise TypeError(f"неизвестные входы аэропортовых услуг: {sorted(bad)}")
     inputs = {key: service_inputs.get(key) for key in SERVICE_INPUT_DOMAINS}
-    for key in LOCAL_MOVEMENT_TIMES:
+    for key in LOCAL_TIMES:
         if inputs[key] is not None:
             inputs[key] = parse_context_value(key, inputs[key])
     dest = dest_step(other["country"])
@@ -1808,12 +1808,27 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     "оценка сверху; задать --set charge_context."
                     f"{ap['icao']}.terminal=<буква>", node="i_charge_ctx")
         scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
-        context_inputs = {"stand": None, **given} if scoped_finavia else given
+        scoped_aena = any(rule.base == "per_tonne_15min_parking" for rule in rules_)
+        context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena else given
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
                              **context_inputs)
         if scoped_finavia and ctx["park_h"] == 0:
             ctx["park_h"] = None
+        if scoped_aena:
+            if "park_h" not in given:
+                ctx["park_h"] = None
+            billable = ctx["bridge_billable_h"]
+            if ctx["stand"] == "pier" and billable is not None:
+                if ctx["park_h"] is not None and billable > ctx["park_h"]:
+                    raise ValueError(f"{ap['icao']}: оплачиваемое время у телетрапа больше общей стоянки")
+                ctx["park_h"] = billable
+            # Для шумных категорий нужна известная тарифная полоса движений.
+            times = [ctx[key] for key, event in (("arrival_local_minute", "landings"),
+                                                ("departure_local_minute", "departures"))
+                     if ctx[event]]
+            windows = {tic < 420 or tic >= 1380 for tic in times if tic is not None}
+            ctx["night"] = windows.pop() if times and None not in times and len(windows) == 1 else None
         # Для государственного сбора ESSA тариф требует явный признак
         # технического или погодного возврата. Старые ставки не используют его.
         if (ap["icao"] == "ESSA" and "return_technical" not in given
@@ -1853,10 +1868,12 @@ def route_economics(store: Store, origin: str, destination: str, *,
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         if "parking" in report["calculated_codes"]:
-            if report.get("takeoff_base") or (
+            if report.get("takeoff_base") or scoped_aena or (
                 ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
             ):
                 lines.setdefault("parking", 0.0)
+        if scoped_aena and "parking_pier" in report["calculated_codes"]:
+            lines.setdefault("parking_pier", 0.0)
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
         if fallback_codes:
