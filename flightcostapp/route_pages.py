@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 import yaml
 
 from . import seo
+from .fx import DISPLAY_CURRENCIES
 from .probe import PROBE_PARAM, PROBE_VALUE
 from .research import MONTHS, human_date
 
@@ -14,7 +15,6 @@ ROOT = seo.ROUTES_PATH
 SNAPSHOT = yaml.safe_load(Path(__file__).with_name("route_cases.yaml").read_text(encoding="utf-8"))
 CASES = SNAPSHOT["routes"]
 PATHS = tuple(f"{ROOT}/{slug}" for slug in CASES)
-DISPLAY_CURRENCIES = ("EUR", "USD", "INR")
 
 RU_MONTHS = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 ROUTE_STYLE = """<style>
@@ -43,7 +43,8 @@ COPY = {
         "examples": "Готовые расчёты маршрутов",
         "assumptions": "Источники и допущения",
         "basis_note": "Оценки и типовые ставки составляют около {share}% суммы.",
-        "exchange": "Курс ЕЦБ за {date} · 1 EUR = {rate} {currency}.",
+        "exchange": "{source} за {date} · 1 EUR = {rate} {currency}.",
+        "exchange_sources": {"ecb": "Курс ЕЦБ", "cbr": "Курс Банка России"},
         "method": "Как FlightCost считает себестоимость",
         "fee_notes": {
             "estimated": "Сборы рассчитаны по оценочной модели — {airports}.",
@@ -75,7 +76,8 @@ COPY = {
         "examples": "Worked route calculations",
         "assumptions": "Sources and assumptions",
         "basis_note": "Estimates and default rates account for about {share}% of the total.",
-        "exchange": "ECB rate on {date} · 1 EUR = {rate} {currency}.",
+        "exchange": "{source} on {date} · 1 EUR = {rate} {currency}.",
+        "exchange_sources": {"ecb": "ECB rate", "cbr": "Bank of Russia rate"},
         "method": "How FlightCost calculates operating costs",
         "fee_notes": {
             "estimated": "Airport charges are estimated for {airports}.",
@@ -107,7 +109,8 @@ COPY = {
         "examples": "Berechnete Beispielstrecken",
         "assumptions": "Quellen und Annahmen",
         "basis_note": "Schätzungen und Standardwerte machen rund {share} % der Gesamtkosten aus.",
-        "exchange": "EZB-Kurs vom {date} · 1 EUR = {rate} {currency}.",
+        "exchange": "{source} vom {date} · 1 EUR = {rate} {currency}.",
+        "exchange_sources": {"ecb": "EZB-Kurs", "cbr": "Kurs der Zentralbank Russlands"},
         "method": "So berechnet FlightCost die Betriebskosten",
         "fee_notes": {
             "estimated": "Die Flughafengebühren für {airports} sind geschätzt.",
@@ -236,8 +239,10 @@ def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> st
         for item, amount in amounts.items()
     )
     basis = text["basis_note"].format(share=n(case["assumption_share"] * 100))
-    exchange = (text["exchange"].format(date=human_date(fx["date"], lang), rate=n(rate, 4), currency=currency)
-                if fx else "")
+    exchange = ""
+    if fx:
+        exchange = text["exchange"].format(source=text["exchange_sources"][fx["kind"]],
+                                           date=human_date(fx["date"], lang), rate=n(rate, 4), currency=currency)
 
     body = f"""
 <p class="crumbs"><a href="/{lang}/">FlightCost</a> ›

@@ -436,6 +436,8 @@ class SeoHttp(unittest.TestCase):
                     self.assertNotIn("noindex", head)
                     self.assertRegex(body, r"<h1\b[^>]*>[^<]+</h1>")
                     main = body.partition("<main>")[2].partition("</main>")[0]
+                    currencies = re.findall(r'<button name="cur" value="([A-Z]{3})"', main)
+                    self.assertEqual(currencies, list(S.Context.DISPLAY_CURRENCIES))
                     visible = unescape(re.sub(r"<[^>]*>", " ", main))
                     start, end = slug.upper().split("-")
                     self.assertIn(f"{start} → {end}", visible)
@@ -466,12 +468,14 @@ class SeoHttp(unittest.TestCase):
     def test_route_pilot_currency_updates_snapshot_values_and_repeat_link(self):
         path = "/en/routes/del-bom"
         expected = {
-            "eur": ("EUR", "18,020", "122", "7,658"),
-            "USD": ("USD", "19,510", "132", "8,291"),
-            "INR": ("INR", "1,813,936", "12,256", "770,886"),
-            "invalid": ("INR", "1,813,936", "12,256", "770,886"),
+            "eur": ("EUR", "18,020", "122", "7,658", None),
+            "USD": ("USD", "19,510", "132", "8,291", "ECB rate on December 3, 2026"),
+            "RUB": ("RUB", "1,620,517", "10,949", "688,687", "Bank of Russia rate on December 4, 2026"),
+            "INR": ("INR", "1,813,936", "12,256", "770,886", "ECB rate on December 3, 2026"),
+            "CNY": ("CNY", "129,913", "878", "55,210", "ECB rate on December 3, 2026"),
+            "invalid": ("INR", "1,813,936", "12,256", "770,886", "ECB rate on December 3, 2026"),
         }
-        for requested, (currency, total, fare, fuel) in expected.items():
+        for requested, (currency, total, fare, fuel, quote) in expected.items():
             with self.subTest(currency=requested):
                 status, body, _ = self.get(f"{path}?cur={requested}")
                 self.assertEqual(status, 200)
@@ -485,7 +489,10 @@ class SeoHttp(unittest.TestCase):
                 self.assertIn(f"&amp;cur={currency}&amp;probe=dev", body)
                 if currency != "INR":
                     self.assertIn(f'href="/de/routes/del-bom?cur={currency}&amp;probe=dev" hreflang="de"', body)
-                self.assertEqual("ECB rate on" in body, currency != "EUR")
+                if quote:
+                    self.assertIn(quote, body)
+                else:
+                    self.assertNotIn("1 EUR =", body)
 
     def test_head(self):
         """Роботы превью спрашивают HEAD: тот же код и заголовки, без тела."""

@@ -5,12 +5,22 @@ as_of: '2026-12-04'
 month: 11
 load: 82
 fx:
-  INR:
-    rate: 100.6625
-    date: '2026-12-03'
   USD:
     rate: 1.0827
     date: '2026-12-03'
+    kind: ecb
+  RUB:
+    rate: 89.9289
+    date: '2026-12-04'
+    kind: cbr
+  INR:
+    rate: 100.6625
+    date: '2026-12-03'
+    kind: ecb
+  CNY:
+    rate: 7.2094
+    date: '2026-12-03'
+    kind: ecb
 routes:
   del-bom:
     airports:
