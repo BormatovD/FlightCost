@@ -120,6 +120,7 @@
     const population = core.extras.world.population;
     const joint = core.jointForecast;
     const horizon = joint?.horizons[year];
+    const worldCountUnit = horizon ? 'segments' : 'passengers';
     const releaseLabel = horizon ? t('Мировая база · ИКАО, IATA и маршруты') : t('Перевозки ИКАО · v0.2');
     const regionalMethod = horizon
       ? t('Сохраняем годовые доли субрегионов, принятые в расчёте парка по стране регистрации перевозчика. Долю умножаем на новый мировой итог. Отдельное распределение по стране вылета используется в маршрутной части мирового расчёта.')
@@ -149,7 +150,7 @@
     const yearsApart = (symbol, meaning, end, start) =>
       ({symbol, meaning, value: format(end - start), unit: yearUnit(end - start), period: start + '–' + end});
     const guideValue = (symbol, meaning, value, signed = false) => {
-      const display = quantity(value, 'passengers', {scale: 'million', signed});
+      const display = quantity(value, worldCountUnit, {scale: 'million', signed});
       return {symbol, meaning, value: display.number, unit: display.unit, scale: display.scale};
     };
     const trendLegend = recordedTrend ? [
@@ -321,8 +322,8 @@
           recordedTrend ? {title: t('ИКАО · таблица 1, стр. 1'), url: trend.evidence.url} : undefined, worldTrendGuide),
       rows: [[t('Год'), String(year)], [t('Сценарий спроса'), caseNames[demand]],
         ...parts.filter(([, value], i) => i === 0 || nonzero(value))
-          .map(([label, value], i) => countRow(label, value, 'passengers', {signed: i !== 0})),
-        countRow(t('Итог'), worldValue, 'passengers'),
+          .map(([label, value], i) => countRow(label, value, worldCountUnit, {signed: i !== 0})),
+        countRow(t('Итог'), worldValue, worldCountUnit),
         [t('Что считает ИКАО'), t('На регулярных рейсах пассажира, как правило, учитывают один раз под одним номером рейса. При сочетании внутренних и международных участков его учитывают в обеих категориях.')]],
       inputs: [
         edge('macroReference', releaseLabel, 'input'),

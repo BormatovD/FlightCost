@@ -340,9 +340,14 @@ const graph = window.ForecastMapModel.build(core, state);
 const forecast = window.BriefScenario.create(core).forecast('world', year, state);
 const world = graph.nodes.world;
 const regional = graph.nodes['region:' + region];
+const numbers = window.ForecastMapNumbers.create(lang);
 assert.equal(world.label, {ru: 'Мировой прогноз', en: 'World forecast', de: 'Weltprognose'}[lang]);
 assert.equal(regional.label, {ru: 'Восточная Европа', en: 'Eastern Europe', de: 'Osteuropa'}[lang]);
-assert.equal(world.math.result.number, window.ForecastMapNumbers.create(lang).format(forecast / 1e6));
+assert.equal(world.math.result.number, numbers.format(forecast / 1e6));
+if (core.jointForecast?.horizons[year]) {
+  const total = world.rows.find(([label]) => label === {ru: 'Итог', en: 'Total', de: 'Gesamt'}[lang]);
+  assert.deepEqual(total[2], numbers.quantity(forecast, 'segments', {scale: 'none'}));
+}
 const route = regional.links.find(({routeRanking}) => routeRanking);
 assert.equal(new URL(route.url, window.location).pathname, '/' + lang + '/forecast');
 if (lang !== 'ru') {
