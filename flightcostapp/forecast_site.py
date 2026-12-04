@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import html
 import json
 import math
 import os
@@ -65,9 +66,16 @@ MAP_CHUNK = re.compile(r"forecast-world-networks/map-data/(?:2029|2031|2036)-[A-
 
 MAP_PATH = "/forecast/map"
 MAP_TEMPLATE = Path(__file__).resolve().parent / "web/forecast-map.html"
+_MAP_MESSAGE = re.compile(r"\[\[([^\[\]]+)\]\]")
+_MAP_SHARED_TEXT = (
+    "Пессимистичный", "Базовый", "Оптимистичный", "Война", "Пандемия", "Финансовый кризис",
+    "Год", "Сценарий спроса", "Инвестиции", "Сценарий", "Базовый сценарий",
+    "Оптимистичный сценарий", "Пессимистичный сценарий", "Год прогноза",
+)
 MAP_ASSETS = {
     "/forecast-map.css": "text/css; charset=utf-8",
     "/forecast-map.js": "application/javascript; charset=utf-8",
+    "/forecast-map-locale.js": "application/javascript; charset=utf-8",
     "/forecast-map-numbers.js": "application/javascript; charset=utf-8",
     "/forecast-map-model.js": "application/javascript; charset=utf-8",
     "/forecast-map-evidence.js": "application/javascript; charset=utf-8",
@@ -317,6 +325,20 @@ def _map_model(root: Path, edition: Path, version: tuple) -> tuple[dict, bytes]:
     }, source
 
 
+@lru_cache(maxsize=2)
+def _map_messages(lang: str, regions: tuple[str, ...]) -> dict[str, str]:
+    if lang == "ru":
+        return {}
+    from .forecast_language import catalogue
+
+    shared, _ = catalogue(lang)
+    map_messages = MAP_TEMPLATE.with_name(f"forecast-map-messages-{lang}.json")
+    return {
+        **{name: shared[name] for name in (*_MAP_SHARED_TEXT, *regions) if name in shared},
+        **json.loads(map_messages.read_text(encoding="utf-8")),
+    }
+
+
 def forecast_map_page(lang: str, *, probe: bool = False) -> bytes:
     from .seo import site_header
 
@@ -327,11 +349,15 @@ def forecast_map_page(lang: str, *, probe: bool = False) -> bytes:
     if edition.resolve() != edition:
         raise ValueError("Invalid forecast edition")
     core, scenario = _map_model(root, edition, _version(edition))
-    data = dict(lang=lang, core=core, provenance={} if core["jointForecast"] else historical_provenance(root, core["series"]),
+    regions = tuple(sorted(region["ru"] for region in core["series"]["regions"].values() if region.get("ru")))
+    messages = _map_messages(lang, regions)
+    data = dict(lang=lang, core=core, messages=messages,
+                provenance={} if core["jointForecast"] else historical_provenance(root, core["series"]),
                 forecastUrl=f"/{lang}/forecast", networkUrl=f"/outputs/{NETWORK}")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
     payload = payload.replace(b"<", br"\u003c")
-    page = MAP_TEMPLATE.read_bytes()
+    template = MAP_TEMPLATE.read_text(encoding="utf-8")
+    page = _MAP_MESSAGE.sub(lambda match: html.escape(messages.get(match[1], match[1])), template).encode()
     marker = b"<!--FORECAST_MAP_DATA-->"
     if page.count(marker) != 1:
         raise ValueError("Forecast map template is missing its data marker")

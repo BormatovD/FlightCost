@@ -24,13 +24,14 @@
   const variable = kind => colorVars[kind] || '--doc';
 
   class ForecastScene {
-    constructor(stage, select, formatValue) {
+    constructor(stage, select, formatValue, translate) {
       this.stage = stage;
       this.canvas = stage.querySelector('canvas');
       this.layer = stage.querySelector('#fm-nodes');
       this.ctx = this.canvas.getContext('2d');
       this.select = select;
       this.formatValue = formatValue;
+      this.translate = translate;
       this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.placed = new Map();
       this.entries = [];
@@ -77,7 +78,7 @@
         const x = Math.cos(a), y = Math.sin(a);
         const z = .31 * Math.sin(2 * a + .6);
         this.entries.push({id: item.id, point: [x * .91, y * .92, z], via: selected,
-          relation: item.output ? 'Используется в этом блоке' : item.label});
+          relation: item.output ? this.translate('Используется в этом блоке') : item.label});
         if (this.stage.clientWidth < 525) continue;
         // Show one real dependency behind a neighbour. Its card can be opened directly.
         const deeper = nodes[item.id].inputs?.find(edge => nodes[edge.id] && !seen.has(edge.id));

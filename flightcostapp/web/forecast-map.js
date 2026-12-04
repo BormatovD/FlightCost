@@ -7,16 +7,18 @@
     if (cls) node.className = cls;
     return node;
   };
-  const cases = {base: 'Базовый сценарий', optimistic: 'Оптимистичный сценарий', pessimistic: 'Пессимистичный сценарий'};
-  const kinds = {result: 'Результат расчёта', input: 'Параметр сценария', user: 'Параметр сценария',
-    model: 'Расчёт модели', context: 'Контекст и проверка', group: 'Географическая разбивка',
-    region: 'Прогноз субрегиона', source: 'Первоисточник', assumption: 'Допущение модели'};
+  const page = window.ForecastMapPageData;
+  const t = window.ForecastMapLocale.create(page.lang);
+  const {format} = window.ForecastMapNumbers.create(page.lang);
+  const cases = {base: t('Базовый сценарий'), optimistic: t('Оптимистичный сценарий'), pessimistic: t('Пессимистичный сценарий')};
+  const kinds = {result: t('Результат расчёта'), input: t('Параметр сценария'), user: t('Параметр сценария'),
+    model: t('Расчёт модели'), context: t('Контекст и проверка'), group: t('Географическая разбивка'),
+    region: t('Прогноз субрегиона'), source: t('Первоисточник'), assumption: t('Допущение модели')};
   const mobile = window.matchMedia('(max-width: 820px)');
   const work = document.querySelector('.fm-work');
   const panel = $('fm-inspector');
   const mathBand = $('fm-math');
   const mathModes = $('fm-math-modes');
-  const page = window.ForecastMapPageData;
   const isProbe = new URLSearchParams(location.search).getAll('probe').includes('dev');
   let state, graph, parents, active, path, scene, modelRegion, linkPage = 0, lastAddress;
   let formulaMode = 'symbols';
@@ -63,7 +65,7 @@
     report.searchParams.set('year', state.year);
     report.hash = new URLSearchParams({scenario: JSON.stringify(state)});
     $('fm-report').href = report.href;
-    $('fm-report').title = 'Открыть этот сценарий в прогнозе';
+    $('fm-report').title = t('Открыть этот сценарий в прогнозе');
   }
 
   function pathTo(id, start = graph.root) {
@@ -91,6 +93,15 @@
     return [...neighbours.values()];
   }
 
+  function updateLanguageLinks() {
+    for (const anchor of document.querySelectorAll('.sh .lg a[hreflang]')) {
+      const url = new URL(anchor.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      anchor.href = url.href;
+    }
+  }
+
   function writeAddress() {
     const url = new URL(location.href);
     url.searchParams.set('year', state.year);
@@ -105,6 +116,7 @@
     url.hash = hash.toString();
     if (url.href !== location.href) history.pushState({forecastMapPath: path}, '', url);
     lastAddress = location.href;
+    updateLanguageLinks();
   }
 
   function restore() {
@@ -127,6 +139,7 @@
     if ((regionIn(path) || state.region) !== modelRegion) rebuild();
     linkPage = 0;
     lastAddress = location.href;
+    updateLanguageLinks();
     draw(false);
   }
 
@@ -174,7 +187,7 @@
     scene.show(graph.nodes, active, visible, parent || previous, animate);
     const pager = $('fm-pager'); pager.replaceChildren(); pager.hidden = pages < 2;
     if (pages > 1) {
-      const part = el('span', 'Связи ' + (linkPage * size + 1) + '–' + (linkPage * size + visible.length) + ' из ' + nearest.length);
+      const part = el('span', t`Связи ${format(linkPage * size + 1)}–${format(linkPage * size + visible.length)} из ${format(nearest.length)}`);
       const navigate = (label, step) => {
         const button = el('button', step < 0 ? '‹' : '›');
         button.type = 'button'; button.setAttribute('aria-label', label);
@@ -188,7 +201,7 @@
         };
         return button;
       };
-      pager.append(part, navigate('Предыдущие связи', -1), navigate('Следующие связи', 1));
+      pager.append(part, navigate(t('Предыдущие связи'), -1), navigate(t('Следующие связи'), 1));
     }
     inspector(graph.nodes[active], nearest);
   }
@@ -283,7 +296,7 @@
     legend.replaceChildren();
     legend.hidden = !guide;
     if (!guide) return;
-    legend.setAttribute('aria-label', symbolic ? 'Обозначения в формуле' : 'Значения в формуле');
+    legend.setAttribute('aria-label', symbolic ? t('Обозначения в формуле') : t('Значения в формуле'));
     for (const {symbol, meaning, value, unit, scale, period, status} of guide.legend) {
       const row = el('div'), key = el('dt'), definition = el('dd');
       const label = el('span', meaning, 'fm-variable-meaning');
@@ -307,8 +320,8 @@
     const math = node.math;
     mathBand.hidden = !(math?.expression || math?.substitution || math?.note);
     if (mathBand.hidden) return;
-    const title = math.label || (node.id === 'historyWorld' ? 'Ретропроверка' : node.kind === 'source' ? 'Исходные данные' :
-      node.kind === 'group' ? 'Разбиение' : node.kind === 'assumption' ? 'Допущение' : 'Расчёт');
+    const title = math.label || (node.id === 'historyWorld' ? t('Ретропроверка') : node.kind === 'source' ? t('Исходные данные') :
+      node.kind === 'group' ? t('Разбиение') : node.kind === 'assumption' ? t('Допущение') : t('Расчёт'));
     $('fm-math-title').textContent = title + ' · ' + node.label;
     const source = $('fm-math-source');
     source.replaceChildren();
@@ -334,7 +347,7 @@
     const body = $('fm-panel-body');
     body.replaceChildren();
     panel.style.setProperty('--node-color', 'var(' + window.ForecastMapScene.color(node.kind) + ')');
-    $('fm-kind').textContent = kinds[node.kind] || 'Узел модели';
+    $('fm-kind').textContent = kinds[node.kind] || t('Узел модели');
     const title = el('h2', node.label);
     title.id = 'fm-selected-title'; title.tabIndex = -1; body.append(title);
     const drawerSlot = el('div');
@@ -352,11 +365,11 @@
     if (network) {
       body.append(link(network.label + ' →', network.url, 'fm-route-action'));
       if (state.demand !== 'base' || Object.keys(state.scenarios).length) {
-        body.append(el('p', 'Сетевая карта откроет тот же год и географию. Маршрутные значения взяты из опубликованного расчёта сети.', 'fm-source-detail'));
+        body.append(el('p', t('Сетевая карта откроет тот же год и географию. Маршрутные значения взяты из опубликованного расчёта сети.'), 'fm-source-detail'));
       }
     }
     if (node.rows?.length || node.methodNote || (node.formula && !node.math)) {
-      const method = section(node.kind === 'source' ? 'Как получены данные' : 'Исходные значения');
+      const method = section(node.kind === 'source' ? t('Как получены данные') : t('Исходные значения'));
       if (node.formula && !node.math) method.append(el('p', node.formula, 'fm-formula'));
       const rows = node.rows || [];
       // Short numerical substitutions stay next to the formula. Long filters and notes remain available.
@@ -367,12 +380,12 @@
         const details = el('div');
         if (node.methodNote) details.append(el('p', node.methodNote, 'fm-description'));
         if (rest.length) details.append(values(rest));
-        method.append(extra('Подробности методики', details));
+        method.append(extra(t('Подробности методики'), details));
       }
       body.append(method);
     }
     if (node.sources?.length) {
-      const sources = section(node.sources.length === 1 ? 'Первоисточник' : 'Первоисточники');
+      const sources = section(node.sources.length === 1 ? t('Первоисточник') : t('Первоисточники'));
       for (const record of node.sources) {
         const group = el('div', null, 'fm-source');
         group.append(link(record.title, record.url));
@@ -383,12 +396,12 @@
     }
     const more = (node.links || []).filter(item => item !== network);
     if (more.length) {
-      const files = section(more.some(item => /маршрут/i.test(item.label)) ? 'Продолжить разбор' : 'Проверить расчёт');
+      const files = section(more.some(item => item.routeRanking) ? t('Продолжить разбор') : t('Проверить расчёт'));
       for (const item of more) files.append(link(item.label, item.url, 'fm-action'));
       body.append(files);
     }
     if (nearest.length) {
-      const relations = section('Прямые связи');
+      const relations = section(t('Прямые связи'));
       const list = records => {
         const ul = el('ul', null, 'fm-connections');
         for (const item of records) {
@@ -396,14 +409,14 @@
           button.type = 'button';
           button.dataset.targetNode = item.id;
           button.append(el('span', graph.nodes[item.id].label));
-          button.append(el('small', item.output ? 'Используется в' : item.label));
+          button.append(el('small', item.output ? t('Используется в') : item.label));
           button.onclick = () => choose(item.id);
           li.append(button); ul.append(li);
         }
         return ul;
       };
       relations.append(list(nearest.slice(0, 6)));
-      if (nearest.length > 6) relations.append(extra('Показать остальные связи (' + (nearest.length - 6) + ')', list(nearest.slice(6))));
+      if (nearest.length > 6) relations.append(extra(t`Показать остальные связи (${format(nearest.length - 6)})`, list(nearest.slice(6))));
       body.append(relations);
     }
     panel.scrollTop = 0;
@@ -436,7 +449,7 @@
       };
     }
     scene = new window.ForecastMapScene.ForecastScene($('fm-scene'), choose,
-      display => formattedQuantity(display.number, display.scale, 'fc-kpi-number'));
+      display => formattedQuantity(display.number, display.scale, 'fc-kpi-number'), t);
     const year = $('fm-year');
     for (const y of page.core.series.years) year.append(new Option(y, y));
     year.onchange = () => {
@@ -469,8 +482,8 @@
   try { init(); } catch (error) {
     const notice = $('fm-loading');
     notice.hidden = false; notice.setAttribute('role', 'alert');
-    notice.textContent = 'Не удалось прочитать карту этой редакции. ';
-    notice.append(link('Открыть методику прогноза', (page?.forecastUrl || '../forecast') + '#scenario-methods'));
+    notice.textContent = t('Не удалось прочитать карту этой редакции. ');
+    notice.append(link(t('Открыть методику прогноза'), (page?.forecastUrl || '../forecast') + '#scenario-methods'));
     console.error(error);
   }
 })();

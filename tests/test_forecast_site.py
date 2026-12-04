@@ -4,6 +4,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import tarfile
 import unittest
 from io import BytesIO
@@ -266,15 +268,29 @@ class ForecastSite(unittest.TestCase):
             network.parent.mkdir()
             network.touch()
             with patch.object(forecast_site, "OUTPUTS", root), patch.dict(os.environ, FCA_FORECAST_OUTPUTS=directory):
-                page = forecast_site.forecast_map_page("de", probe=True)
-                self.assertIn(b'<meta name="robots" content="noindex,nofollow">', page)
-                data = json.loads(re.search(rb'window.ForecastMapPageData = (.*?);</script>', page)[1])
-                self.assertEqual(data["core"]["series"], report_core["series"])
-                self.assertEqual(data["core"]["jointForecast"], report_core.get("jointForecast"))
-                self.assertEqual(data["forecastUrl"], "/de/forecast")
-                self.assertIn(b'window.BriefScenario = {create};', page)
-                self.assertIn(b'src="/forecast-map-model.js?probe=dev"', page)
-                self.assertIn(b'href="/de/forecast?probe=dev#scenario-methods"', page)
+                for lang, heading, zoom in (
+                    ("ru", "Как это рассчитано", "Увеличить"),
+                    ("en", "How this is calculated", "Zoom in"),
+                    ("de", "So wurde das berechnet", "Vergrößern"),
+                ):
+                    with self.subTest(map_lang=lang):
+                        page = forecast_site.forecast_map_page(lang, probe=True)
+                        self.assertIn(b'<meta name="robots" content="noindex,nofollow">', page)
+                        self.assertIn(f'<html lang="{lang}">'.encode(), page)
+                        self.assertIn(f"<h1>{heading}</h1>".encode(), page)
+                        self.assertIn(f'aria-label="{zoom}" title="{zoom}"'.encode(), page)
+                        self.assertNotIn(b'<main class="fm-page" lang="ru">', page)
+                        self.assertIn(f'href="/{lang}/forecast?probe=dev#scenario-methods"'.encode(), page)
+                        for target in ("ru", "en", "de"):
+                            self.assertIn(f'href="/{target}/forecast/map" hreflang="{target}"'.encode(), page)
+                        data = json.loads(re.search(rb'window.ForecastMapPageData = (.*?);</script>', page)[1])
+                        self.assertEqual(data["core"]["series"], report_core["series"])
+                        self.assertEqual(data["core"]["jointForecast"], report_core.get("jointForecast"))
+                        self.assertEqual(data["forecastUrl"], f"/{lang}/forecast")
+                        self.assertIn(b'window.BriefScenario = {create};', page)
+                        self.assertIn(b'src="/forecast-map-locale.js?probe=dev"', page)
+                        self.assertIn(b'src="/forecast-map-model.js?probe=dev"', page)
+                        self._check_map_graph_locale(page, lang)
                 for name, source in ((forecast_site.WEB_INDEX, web), (forecast_site.INDEX, offline)):
                     with self.subTest(report=name):
                         report = forecast_site.site_page(source, "de")
@@ -298,6 +314,60 @@ class ForecastSite(unittest.TestCase):
                 fallback = forecast_site.forecast_map_page("ru")
                 data = json.loads(re.search(rb'window.ForecastMapPageData = (.*?);</script>', fallback)[1])
                 self.assertEqual(data["core"]["series"], report_core["series"])
+
+    def _check_map_graph_locale(self, page, lang):
+        node = shutil.which("node")
+        if not node:
+            return
+        assets = forecast_site.MAP_TEMPLATE.parent
+        scripts = re.findall(rb"<script[^>]*>(.*?)</script>", page, re.S)
+        scenario = next(script for script in scripts if b"window.BriefScenario = {create};" in script)
+        payload = next(script for script in scripts if script.startswith(b"window.ForecastMapPageData = "))
+        js = [
+            f"global.window = {{location: new URL('http://localhost/{lang}/forecast/map?probe=dev')}};".encode(),
+            scenario, payload,
+            *(assets.joinpath(f"forecast-map-{name}.js").read_bytes()
+              for name in ("locale", "numbers", "evidence", "model")),
+            r"""
+const assert = require('node:assert/strict');
+const {core, lang} = window.ForecastMapPageData;
+const year = core.series.years[0];
+const region = 'Eastern Europe';
+const state = {year, region, lang, demand: 'optimistic', scenarios: {
+  [year]: {[region]: {investment: 100000, events: {pandemic: {active: true, coverage: 50}}}}
+}};
+const graph = window.ForecastMapModel.build(core, state);
+const forecast = window.BriefScenario.create(core).forecast('world', year, state);
+const world = graph.nodes.world;
+const regional = graph.nodes['region:' + region];
+const numbers = window.ForecastMapNumbers.create(lang);
+assert.equal(world.label, {ru: 'Мировой прогноз', en: 'World forecast', de: 'Weltprognose'}[lang]);
+assert.equal(regional.label, {ru: 'Восточная Европа', en: 'Eastern Europe', de: 'Osteuropa'}[lang]);
+assert.equal(world.math.result.number, numbers.format(forecast / 1e6));
+if (core.jointForecast?.horizons[year]) {
+  const total = world.rows.find(([label]) => label === {ru: 'Итог', en: 'Total', de: 'Gesamt'}[lang]);
+  assert.deepEqual(total[2], numbers.quantity(forecast, 'segments', {scale: 'none'}));
+}
+const route = regional.links.find(({routeRanking}) => routeRanking);
+assert.equal(new URL(route.url, window.location).pathname, '/' + lang + '/forecast');
+if (lang !== 'ru') {
+  for (const graphNode of Object.values(graph.nodes)) {
+    const visible = [
+      graphNode.label, graphNode.description, graphNode.methodNote, graphNode.formula,
+      graphNode.math?.expression, graphNode.math?.substitution, graphNode.math?.note,
+      ...(graphNode.math?.trendGuide?.legend || []).flatMap(item => [item.meaning, item.status]),
+      ...(graphNode.inputs || []).map(item => item.label),
+      ...(graphNode.links || []).map(item => item.label),
+      ...(graphNode.sources || []).flatMap(item => [item.title, item.detail]),
+      ...(graphNode.rows || []).flatMap(([label, value]) => [label, value]),
+    ].filter(Boolean).join(' ').replaceAll('Сценарий потока и парка.zip', '');
+    assert.doesNotMatch(visible, /\p{Script=Cyrillic}/u, graphNode.id);
+  }
+}
+""".encode(),
+        ]
+        result = subprocess.run([node, "-"], input=b"\n".join(js), capture_output=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
 
     def test_web_overlay_requires_matching_manifest_and_revalidates(self):
         def request(root, path, *, lang=None, query="", validator=""):
