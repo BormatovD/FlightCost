@@ -1,0 +1,323 @@
+# Illustrative one-way results from FlightCost /api/route on 2026-12-04.
+# Currency quotes come from /api/fx. Keeping the original EUR amounts preserves precision.
+# Traffic observations are independent of the model inputs. Their periods and sources are below.
+as_of: '2026-12-04'
+month: 11
+load: 82
+fx:
+  INR:
+    rate: 100.6625
+    date: '2026-12-03'
+  USD:
+    rate: 1.0827
+    date: '2026-12-03'
+routes:
+  del-bom:
+    airports:
+    - VIDP
+    - VABB
+    cities:
+      ru:
+      - Дели
+      - Мумбаи
+      en:
+      - Delhi
+      - Mumbai
+      de:
+      - Delhi
+      - Mumbai
+    aircraft: A20N
+    aircraft_name: Airbus A320neo
+    currency: INR
+    seats: 180
+    passengers: 148
+    distance_nm: 613.8310693740577
+    block_hours: 2.175171969097125
+    assumption_share: 0.336298403282261
+    airport_fees:
+      estimated:
+      - BOM
+      partial: []
+      missing: []
+    costs:
+      fuel:
+        eur: 7658.1258488733865
+        basis: derived
+      ownership:
+        eur: 2742.319883455783
+        basis: source
+      crew:
+        eur: 1782.6203783679875
+        basis: default
+      airport_charges:
+        eur: 1433.9322336610553
+        basis: derived
+      maintenance:
+        eur: 1415.8447747496407
+        basis: derived
+      distribution:
+        eur: 1261.3982827403597
+        basis: default
+      ground_handling:
+        eur: 1225.6
+        basis: default
+      enroute:
+        eur: 500.1340658712089
+        basis: default
+      terminal:
+        eur: 0.0
+        basis: default
+    traffic:
+      pax: 602310
+      period: 2025-11
+      scope: cities
+      sources:
+        DGCA: https://github.com/Vonter/india-aviation-traffic#monthly-domestic-city-wise
+  jfk-ams:
+    airports:
+    - KJFK
+    - EHAM
+    cities:
+      ru:
+      - Нью-Йорк
+      - Амстердам
+      en:
+      - New York
+      - Amsterdam
+      de:
+      - New York
+      - Amsterdam
+    aircraft: B789
+    aircraft_name: Boeing 787-9
+    currency: USD
+    seats: 290
+    passengers: 238
+    distance_nm: 3157.438249690641
+    block_hours: 7.464160417071784
+    assumption_share: 0.2958739670786656
+    airport_fees:
+      estimated:
+      - JFK
+      partial:
+      - AMS
+      missing: []
+    costs:
+      fuel:
+        eur: 33028.384422799696
+        basis: derived
+      ownership:
+        eur: 25507.89096071451
+        basis: source
+      crew:
+        eur: 21029.912741624
+        basis: default
+      airport_charges:
+        eur: 8354.9
+        basis: derived
+      distribution:
+        eur: 7773.33657245229
+        basis: default
+      enroute:
+        eur: 6991.200408080649
+        basis: derived
+      maintenance:
+        eur: 6472.506255878753
+        basis: derived
+      ground_handling:
+        eur: 1423.6
+        basis: default
+      terminal:
+        eur: 465.9339591970783
+        basis: default
+    traffic:
+      pax: 59550
+      period: 2025-11
+      scope: airports
+      sources:
+        BTS T-100: https://www.transtats.bts.gov/
+        Eurostat avia_par: https://ec.europa.eu/eurostat/databrowser/view/avia_par/default/table?lang=en
+  bom-dxb:
+    airports:
+    - VABB
+    - OMDB
+    cities:
+      ru:
+      - Мумбаи
+      - Дубай
+      en:
+      - Mumbai
+      - Dubai
+      de:
+      - Mumbai
+      - Dubai
+    aircraft: B77W
+    aircraft_name: Boeing 777-300ER
+    currency: INR
+    seats: 451
+    passengers: 370
+    distance_nm: 1039.648851829774
+    block_hours: 2.984687628999498
+    assumption_share: 0.40783660063252536
+    airport_fees:
+      estimated:
+      - BOM
+      partial: []
+      missing:
+      - DXB
+    costs:
+      fuel:
+        eur: 25547.242803684152
+        basis: derived
+      maintenance:
+        eur: 12500.49364783462
+        basis: derived
+      ownership:
+        eur: 4764.510130957297
+        basis: source
+      distribution:
+        eur: 4095.2980861529463
+        basis: default
+      crew:
+        eur: 4076.406179592605
+        basis: default
+      airport_charges:
+        eur: 4019.5181249999996
+        basis: derived
+      enroute:
+        eur: 1786.7894003918939
+        basis: default
+      ground_handling:
+        eur: 1714.0
+        basis: default
+      terminal:
+        eur: 0.0
+        basis: default
+    traffic:
+      pax: 2390373
+      period: '2025'
+      scope: cities
+      sources:
+        DGCA: https://github.com/Vonter/india-aviation-traffic#quarterly-international-city-wise
+  hnd-cts:
+    airports:
+    - RJTT
+    - RJCC
+    cities:
+      ru:
+      - Токио (Ханэда)
+      - Саппоро
+      en:
+      - Tokyo Haneda
+      - Sapporo
+      de:
+      - Tokio-Haneda
+      - Sapporo
+    aircraft: A21N
+    aircraft_name: Airbus A321neo
+    currency: USD
+    seats: 220
+    passengers: 180
+    distance_nm: 442.719196686635
+    block_hours: 1.7927002421222682
+    assumption_share: 0.448982562646382
+    airport_fees:
+      estimated:
+      - HND
+      - CTS
+      partial: []
+      missing: []
+    costs:
+      fuel:
+        eur: 3959.3669379516396
+        basis: derived
+      maintenance:
+        eur: 2799.6311231846225
+        basis: derived
+      ownership:
+        eur: 2605.075318745453
+        basis: source
+      airport_charges:
+        eur: 2428.5555
+        basis: default
+      crew:
+        eur: 1708.721377251502
+        basis: default
+      ground_handling:
+        eur: 1296.0
+        basis: default
+      distribution:
+        eur: 1143.864281674085
+        basis: default
+      enroute:
+        eur: 399.7037708224835
+        basis: default
+      terminal:
+        eur: 0.0
+        basis: default
+    traffic:
+      pax: 10262367
+      period: '2025'
+      scope: airports
+      sources:
+        MLIT: https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040471584
+  jnb-cpt:
+    airports:
+    - FAOR
+    - FACT
+    cities:
+      ru:
+      - Йоханнесбург
+      - Кейптаун
+      en:
+      - Johannesburg
+      - Cape Town
+      de:
+      - Johannesburg
+      - Kapstadt
+    aircraft: B738
+    aircraft_name: Boeing 737-800
+    currency: USD
+    seats: 189
+    passengers: 155
+    distance_nm: 686.5759237134798
+    block_hours: 2.318556100564466
+    assumption_share: 0.3754941775658764
+    airport_fees:
+      estimated: []
+      partial: []
+      missing: []
+    costs:
+      fuel:
+        eur: 6062.486089488273
+        basis: derived
+      crew:
+        eur: 1938.9268501928686
+        basis: default
+      maintenance:
+        eur: 1820.4975177012357
+        basis: derived
+      ownership:
+        eur: 1666.7678011200483
+        basis: source
+      ground_handling:
+        eur: 1241.0
+        basis: default
+      airport_charges:
+        eur: 1170.3209626752807
+        basis: derived
+      distribution:
+        eur: 1088.3422334517493
+        basis: default
+      enroute:
+        eur: 559.4047375383885
+        basis: default
+      terminal:
+        eur: 0.0
+        basis: default
+    traffic:
+      pax: 3400000
+      period: '2025'
+      scope: airports
+      rounded: true
+      sources:
+        IATA WATS: https://www.iata.org/en/pressroom/2026-releases/07-16-iata-releases-2025-world-air-transport-statistics-report/

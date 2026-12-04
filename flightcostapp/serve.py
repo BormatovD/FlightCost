@@ -677,6 +677,17 @@ class _Handler(BaseHTTPRequestHandler):
         if tail in ("/calc", "/calc/"):
             self._send(200, seo.calc_page(lang, _page().decode("utf-8")).encode("utf-8"), html_t)
             return True
+        if tail.startswith(seo.ROUTES_PATH + "/"):
+            from .route_pages import CASES, page
+            path = tail.removesuffix("/")
+            slug = path.removeprefix(seo.ROUTES_PATH + "/")
+            if slug not in CASES:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            elif tail != path:
+                self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
+            else:
+                self._public(page(lang, slug).encode("utf-8"), html_t)
+            return True
         if tail == seo.NETWORK_PATH + "/":
             self._redirect(f"/{lang}{seo.NETWORK_PATH}" + (f"?{u.query}" if u.query else ""))
             return True

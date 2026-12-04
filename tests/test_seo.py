@@ -397,6 +397,72 @@ class SeoHttp(unittest.TestCase):
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], alternates)
         self.assertCountEqual([url for url in seo.urls([]) if url.endswith("/network")], urls.values())
 
+    def test_route_pilot_pages_are_indexable_and_reproducible(self):
+        from html import unescape
+        from urllib.parse import parse_qs, urlsplit
+
+        cases = {
+            "del-bom": ("VIDP", "VABB", "A20N", "INR"),
+            "jfk-ams": ("KJFK", "EHAM", "B789", "USD"),
+            "bom-dxb": ("VABB", "OMDB", "B77W", "INR"),
+            "hnd-cts": ("RJTT", "RJCC", "A21N", "USD"),
+            "jnb-cpt": ("FAOR", "FACT", "B738", "USD"),
+        }
+        expected_sitemap = {}
+        for slug in cases:
+            alternates = seo.alternates(f"/routes/{slug}")
+            for lang, url in alternates:
+                if lang in seo.LANGS:
+                    expected_sitemap[url] = alternates
+
+        for lang in seo.LANGS:
+            status, calc, _ = self.get(f"/{lang}/calc")
+            self.assertEqual(status, 200)
+            self.assertIn(f'href="/{lang}/research/fra-bcn-a320"', calc)
+            for slug, (origin, destination, aircraft, currency) in cases.items():
+                with self.subTest(lang=lang, slug=slug):
+                    path = f"/{lang}/routes/{slug}"
+                    canonical = f"{seo.site()}{path}"
+                    self.assertIn(f'href="{path}"', calc)
+                    status, body, _ = self.get(path)
+                    self.assertEqual(status, 200)
+                    head = self.head_of(body)
+                    self.assertIn(f'<html lang="{lang}">', head)
+                    self.assertEqual(re.findall(r'rel="canonical" href="([^"]+)"', head), [canonical])
+                    self.assertCountEqual(
+                        re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head),
+                        expected_sitemap[canonical],
+                    )
+                    self.assertNotIn("noindex", head)
+                    self.assertRegex(body, r"<h1\b[^>]*>[^<]+</h1>")
+                    main = body.partition("<main>")[2].partition("</main>")[0]
+                    visible = unescape(re.sub(r"<[^>]*>", " ", main))
+                    start, end = slug.upper().split("-")
+                    self.assertIn(f"{start} → {end}", visible)
+                    link = re.search(rf'<a\b[^>]*href="(/{lang}/calc\?[^"]*\bo=[^"]+)"', main)
+                    self.assertIsNotNone(link)
+                    query = parse_qs(urlsplit(unescape(link[1])).query)
+                    self.assertEqual(query, {"o": [origin], "d": [destination], "ac": [aircraft],
+                                             "load": ["82"], "month": ["11"], "cur": [currency]})
+
+        entries = [(entry.findtext("sm:loc", namespaces=SITEMAP_NS), entry)
+                   for entry in self.sitemap_entries()]
+        routes = [(url, entry) for url, entry in entries if "/routes/" in url]
+        self.assertCountEqual([url for url, _ in routes], list(expected_sitemap))
+        for url, entry in routes:
+            with self.subTest(url=url):
+                links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
+                self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links],
+                                      expected_sitemap[url])
+
+    def test_route_pilot_rejects_unknown_pairs_and_normalizes_slashes(self):
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                path = f"/{lang}/routes/del-bom"
+                status, _, location = self.get(path + "/?source=test")
+                self.assertEqual((status, location), (301, probe_url(path + "?source=test")))
+                self.assertEqual(self.get(f"/{lang}/routes/zzz-yyy")[0], 404)
+
     def test_head(self):
         """Роботы превью спрашивают HEAD: тот же код и заголовки, без тела."""
         for path in ("/", "/en/", "/en/type/A320", "/og.png"):
