@@ -919,7 +919,7 @@ def site_header(lang: str | None, on: str = "", path_tail: str = "/") -> str:
         subnav = (f'<nav class="section-tabs" aria-label="{esc(T[L][title])}"'
                   f' data-aria="{labels(title)}">{tabs}</nav>')
     if lang:
-        lg = "".join(f'<a href="/{x}{path_tail}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
+        lg = "".join(f'<a href="{esc(f"/{x}{path_tail}")}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
                      for x in LANGS)
     else:
         lg = "".join(f'<a href="?lang={x}" data-x="{x}">{x.upper()}</a>' for x in LANGS)

@@ -686,7 +686,10 @@ class _Handler(BaseHTTPRequestHandler):
             elif tail != path:
                 self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
             else:
-                self._public(page(lang, slug).encode("utf-8"), html_t)
+                query = urllib.parse.parse_qs(u.query)
+                currency = query.get("cur", ("",))[0]
+                probe = PROBE_VALUE in query.get(PROBE_PARAM, ())
+                self._public(page(lang, slug, currency, probe=probe).encode("utf-8"), html_t, revalidate=True)
             return True
         if tail == seo.NETWORK_PATH + "/":
             self._redirect(f"/{lang}{seo.NETWORK_PATH}" + (f"?{u.query}" if u.query else ""))

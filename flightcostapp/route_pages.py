@@ -7,15 +7,22 @@ from urllib.parse import urlencode
 import yaml
 
 from . import seo
+from .probe import PROBE_PARAM, PROBE_VALUE
 from .research import MONTHS, human_date
 
 ROOT = seo.ROUTES_PATH
 SNAPSHOT = yaml.safe_load(Path(__file__).with_name("route_cases.yaml").read_text(encoding="utf-8"))
 CASES = SNAPSHOT["routes"]
 PATHS = tuple(f"{ROOT}/{slug}" for slug in CASES)
+DISPLAY_CURRENCIES = ("EUR", "USD", "INR")
 
 RU_MONTHS = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 ROUTE_STYLE = """<style>
+.route-currency{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+.route-currency span{color:var(--dim);margin-right:4px}
+.route-currency button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  border-radius:6px;padding:4px 10px;min-height:36px;cursor:pointer}
+.route-currency button:hover,.route-currency button[aria-pressed=true]{border-color:var(--accent);background:var(--select)}
 @media (max-width: 540px){.route-kpis .kpi:last-child{grid-column:1/-1}}
 </style>"""
 
@@ -27,6 +34,7 @@ COPY = {
         "scenario": "{aircraft} · {load}% загрузки · {passengers} пассажиров · {seats} кресел",
         "inputs": "Модельный месяц — {month}. Расстояние {distance} км, блок-время {hours} ч. Снимок от {date}.",
         "kpis": ("Себестоимость рейса", "Безубыточный тариф на пассажира", "CASK"),
+        "currency": "Валюта",
         "breakdown": "Затраты на одно плечо",
         "columns": ("Статья", "Откуда взято"),
         "repeat": "Повторить расчёт",
@@ -58,6 +66,7 @@ COPY = {
         "scenario": "{aircraft} · {load}% load factor · {passengers} of {seats} seats filled",
         "inputs": "Model month {month}. Distance {distance} km, block time {hours} h. Snapshot from {date}.",
         "kpis": ("Modelled flight cost", "Break-even fare per passenger", "CASK"),
+        "currency": "Currency",
         "breakdown": "One-way flight cost breakdown",
         "columns": ("Cost item", "Basis"),
         "repeat": "Repeat the calculation",
@@ -89,6 +98,7 @@ COPY = {
         "scenario": "{aircraft} · {load} % Sitzplatzauslastung · {passengers} von {seats} Sitzen belegt",
         "inputs": "Modellmonat {month}. Entfernung {distance} km, Blockzeit {hours} Std. Stand {date}.",
         "kpis": ("Berechnete Flugkosten", "Kostendeckender Tarif pro Passagier", "CASK"),
+        "currency": "Währung",
         "breakdown": "Kosten eines einzelnen Fluges",
         "columns": ("Kostenposition", "Grundlage"),
         "repeat": "Berechnung wiederholen",
@@ -163,17 +173,20 @@ def _traffic_html(traffic: dict, lang: str) -> str:
     return f'<h2>{seo.esc(text["traffic"])}</h2><p>{seo.esc(description)}</p><p class="dim">{sources}</p>'
 
 
-def page(lang: str, slug: str) -> str:
+def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> str:
     text = COPY[lang]
     case = CASES[slug]
     direction = slug.upper().replace("-", " → ")
     codes = slug.upper().replace("-", "–")
     pair = route_name(case, lang)
     aircraft = case["aircraft_name"]
-    currency = case["currency"]
-    fx = SNAPSHOT["fx"][currency]
+    currency = currency.upper()
+    if currency not in DISPLAY_CURRENCIES:
+        currency = case["currency"]
+    fx = SNAPSHOT["fx"][currency] if currency != "EUR" else None
+    rate = fx["rate"] if fx else 1.0
     amounts = case["costs"]
-    price = fsum(item["eur"] for item in amounts.values()) * fx["rate"]
+    price = fsum(item["eur"] for item in amounts.values()) * rate
     distance_km = case["distance_nm"] * 1.852
 
     def n(value: float, digits: int = 0) -> str:
@@ -185,9 +198,20 @@ def page(lang: str, slug: str) -> str:
     metadata = seo.head(lang, heading + " | FlightCost", desc,
                         f"{seo.site()}/{lang}{path}", seo.alternates(path)) + ROUTE_STYLE
 
+    page_url = f"/{lang}{path}"
+    probe_args = {PROBE_PARAM: PROBE_VALUE} if probe else {}
+    probe_input = f'<input type="hidden" name="{PROBE_PARAM}" value="{PROBE_VALUE}">' if probe else ""
+    switch_args = {"cur": currency} if currency != case["currency"] else {}
+    switch_query = urlencode(switch_args | probe_args)
+    switch_path = f"{path}?{switch_query}" if switch_query else path
+    currency_buttons = "".join(
+        f'<button name="cur" value="{code}" type="submit" aria-pressed="{str(code == currency).lower()}">{code}</button>'
+        for code in DISPLAY_CURRENCIES
+    )
+
     origin, destination = case["airports"]
     calc_query = urlencode({"o": origin, "d": destination, "ac": case["aircraft"],
-                            "load": SNAPSHOT["load"], "month": SNAPSHOT["month"], "cur": currency})
+                            "load": SNAPSHOT["load"], "month": SNAPSHOT["month"], "cur": currency} | probe_args)
     repeat_href = seo.esc(f"/{lang}/calc?{calc_query}")
     scenario = text["scenario"].format(aircraft=f'{aircraft} ({case["aircraft"]})', load=SNAPSHOT["load"],
                                       passengers=case["passengers"], seats=case["seats"])
@@ -207,13 +231,13 @@ def page(lang: str, slug: str) -> str:
         notes = f'<div class="warn">{notes}</div>'
     rows = "".join(
         f'<tr><td class="tx">{seo.esc(ITEMS[item][seo.LI[lang]])}</td>'
-        f'<td class="r">{n(amount["eur"] * fx["rate"])}</td>'
+        f'<td class="r">{n(amount["eur"] * rate)}</td>'
         f'<td>{seo.esc(BASIS[amount["basis"]][seo.LI[lang]])}</td></tr>'
         for item, amount in amounts.items()
     )
     basis = text["basis_note"].format(share=n(case["assumption_share"] * 100))
-    exchange = text["exchange"].format(date=human_date(fx["date"], lang), rate=n(fx["rate"], 4),
-                                       currency=currency)
+    exchange = (text["exchange"].format(date=human_date(fx["date"], lang), rate=n(rate, 4), currency=currency)
+                if fx else "")
 
     body = f"""
 <p class="crumbs"><a href="/{lang}/">FlightCost</a> ›
@@ -222,6 +246,9 @@ def page(lang: str, slug: str) -> str:
 <p class="lead">{seo.esc(direction)} ({seo.esc(origin)} → {seo.esc(destination)}) · {seo.esc(scenario)}</p>
 <p>{seo.esc(inputs)}</p>
 {notes}
+<form class="route-currency" method="get" action="{seo.esc(page_url)}" aria-label="{seo.esc(text['currency'])}">
+<span>{seo.esc(text['currency'])}</span>{probe_input}{currency_buttons}
+</form>
 <div class="kpis route-kpis">{kpis}</div>
 <a class="cta" href="{repeat_href}">{seo.esc(text["repeat"])}</a>
 <p class="dim">{seo.esc(text["repeat_note"])}</p>
@@ -232,7 +259,7 @@ def page(lang: str, slug: str) -> str:
 </tr></thead><tbody>{rows}</tbody></table></div>
 {_traffic_html(case["traffic"], lang)}
 <h2>{seo.esc(text["assumptions"])}</h2>
-<p>{seo.esc(basis)} {seo.esc(exchange)}</p>
+<p>{seo.esc(' '.join(filter(None, (basis, exchange))))}</p>
 <p><a href="/{lang}/about">{seo.esc(text["method"])}</a></p>
 """
-    return seo.shell(lang, path, metadata, body, on="calc")
+    return seo.shell(lang, switch_path, metadata, body, on="calc")

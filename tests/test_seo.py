@@ -443,7 +443,7 @@ class SeoHttp(unittest.TestCase):
                     self.assertIsNotNone(link)
                     query = parse_qs(urlsplit(unescape(link[1])).query)
                     self.assertEqual(query, {"o": [origin], "d": [destination], "ac": [aircraft],
-                                             "load": ["82"], "month": ["11"], "cur": [currency]})
+                                             "load": ["82"], "month": ["11"], "cur": [currency], "probe": ["dev"]})
 
         entries = [(entry.findtext("sm:loc", namespaces=SITEMAP_NS), entry)
                    for entry in self.sitemap_entries()]
@@ -462,6 +462,30 @@ class SeoHttp(unittest.TestCase):
                 status, _, location = self.get(path + "/?source=test")
                 self.assertEqual((status, location), (301, probe_url(path + "?source=test")))
                 self.assertEqual(self.get(f"/{lang}/routes/zzz-yyy")[0], 404)
+
+    def test_route_pilot_currency_updates_snapshot_values_and_repeat_link(self):
+        path = "/en/routes/del-bom"
+        expected = {
+            "eur": ("EUR", "18,020", "122", "7,658"),
+            "USD": ("USD", "19,510", "132", "8,291"),
+            "INR": ("INR", "1,813,936", "12,256", "770,886"),
+            "invalid": ("INR", "1,813,936", "12,256", "770,886"),
+        }
+        for requested, (currency, total, fare, fuel) in expected.items():
+            with self.subTest(currency=requested):
+                status, body, _ = self.get(f"{path}?cur={requested}")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<link rel="canonical" href="{seo.site()}{path}">', self.head_of(body))
+                self.assertIn(f'value="{currency}" type="submit" aria-pressed="true"', body)
+                self.assertIn('<input type="hidden" name="probe" value="dev">', body)
+                self.assertIn(f"<b>{total} {currency}</b>", body)
+                self.assertIn(f"<b>{fare} {currency}</b>", body)
+                self.assertIn(f'<th scope="col">{currency}</th>', body)
+                self.assertIn(f'<td class="r">{fuel}</td>', body)
+                self.assertIn(f"&amp;cur={currency}&amp;probe=dev", body)
+                if currency != "INR":
+                    self.assertIn(f'href="/de/routes/del-bom?cur={currency}&amp;probe=dev" hreflang="de"', body)
+                self.assertEqual("ECB rate on" in body, currency != "EUR")
 
     def test_head(self):
         """Роботы превью спрашивают HEAD: тот же код и заголовки, без тела."""
