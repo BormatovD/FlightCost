@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import date
 from urllib.parse import urlsplit
 
@@ -261,6 +262,11 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"достоверность вне словаря: {certainty!r}. "
                 f"Допустимые: {sorted(CERTAINTY)}")
         r = Rule(**raw)
+        if r.resolves_unpriced is not None:
+            if (certainty != "exact" or not r.when or not isinstance(r.resolves_unpriced, str)
+                    or not re.fullmatch(rf"{re.escape(prefix)}/_unpriced/[a-f0-9]{{8}}", r.resolves_unpriced)):
+                raise ValueError(f"{r.code}: resolves_unpriced требует точный тариф, условия "
+                                 "и ключ неподтверждённой строки этого аэропорта")
         if r.base not in BASES:
             raise ValueError(f"неизвестная база начисления: {r.base}")
         if r.events not in EVENTS:

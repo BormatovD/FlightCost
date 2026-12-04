@@ -333,7 +333,53 @@ VOGA:
   valid_to: '2028-04-01'
   source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
 
-# ACSA domestic PSC, Notice 3720 Annexure C, printed VAT-inclusive column.
+# Notice 3720, §§1, 6, 8(o) and Annexure C. The airline collects PSC in the ticket.
+# Quote only a direct departure ending where passengers leave this aircraft.
+# The confirmed count excludes crew, children aged two or under, and through
+# passengers who stay on board at the airport. Rates include published VAT.
+FAOR:
+- &acsa_hub_domestic
+  id: faor_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf#page=8
+  replace_operating_charge:
+    code: passenger
+    currency: ZAR
+    source_note_prefix: 'Annexure C '
+- &acsa_hub_regional
+  <<: *acsa_hub_domestic
+  id: faor_acsa_psc_regional
+  rate: '250.47'
+  conditions:
+    direct: true
+    final_countries: [BW, LS, NA, SZ]
+- &acsa_hub_other
+  <<: *acsa_hub_domestic
+  id: faor_acsa_psc_other
+  rate: '330.05'
+  conditions:
+    direct: true
+    excluded_final_countries: [ZA, BW, LS, NA, SZ]
+FACT:
+- <<: *acsa_hub_domestic
+  id: fact_acsa_psc_domestic
+- <<: *acsa_hub_regional
+  id: fact_acsa_psc_regional
+- <<: *acsa_hub_other
+  id: fact_acsa_psc_other
+
+# ACSA domestic PSC previously confirmed at six other airports.
 FABL:
 - id: fabl_acsa_psc_domestic
   code: psc
