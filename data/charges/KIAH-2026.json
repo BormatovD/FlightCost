@@ -1,0 +1,73 @@
+{
+  "icao": "KIAH",
+  "valid_from": "2026-07-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "FY27 Rates and Charges, IAH Landing Fee Rate",
+  "source_url": "https://assets.ctfassets.net/fwldykjthzos/2cWj88zZXfgyJvubn5xih2/9096f60dbdf8dc4d7edaacc3112c4ec5/FY27_Rates_and_Charges_Summary_Sheet.pdf#page=1",
+  "publisher": "Houston Airport System",
+  "icao_note": "George Bush Intercontinental Airport (KIAH)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "rate": 2.461,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic"
+      },
+      "source": "FY27 Rates and Charges, IAH Landing Fee Rate",
+      "source_url": "https://assets.ctfassets.net/fwldykjthzos/2cWj88zZXfgyJvubn5xih2/9096f60dbdf8dc4d7edaacc3112c4ec5/FY27_Rates_and_Charges_Summary_Sheet.pdf#page=1",
+      "source_note": "Maximum gross landed weight. The 15% non-signatory administrative fee specifically excludes landing fees.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://assets.ctfassets.net/fwldykjthzos/2cWj88zZXfgyJvubn5xih2/9096f60dbdf8dc4d7edaacc3112c4ec5/FY27_Rates_and_Charges_Summary_Sheet.pdf#page=1",
+        "where": "FY27 Rates and Charges, IAH Landing Fee Rate",
+        "quote": "Effective: July 1, 2026 through June 30, 2027"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "icao": "LTAS",
+  "valid_from": "2026-01-01",
+  "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff",
+  "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf",
+  "publisher": "DHMİ, PPP Department",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Zonguldak Çaycuma (LTAS); see official aeronautical reference and scheduled services in manifest.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 20.7,
+      "currency": "TRY",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          2,
+          1000
+        ],
+        "flight": "domestic",
+        "operator": "national"
+      },
+      "events": "landing",
+      "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff Domestic Aircraft Charges §2.a, §3.a",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=7",
+      "source_note": "Paid domestic passenger arrivals under a Turkish air carrier. MTOW is rounded up to the next tonne with 20 t minimum for aircraft >2 t.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=2",
+        "where": "Introductory provisions",
+        "quote": "2026 PPP Projects Fee Tariffs will come into force as of 01.01.2026."
+      },
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "minimum": 414.0
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "TRY",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          2,
+          1000
+        ],
+        "flight": "domestic",
+        "operator": "national",
+        "parking_standard_rate": true,
+        "park_h": [
+          0,
+          1.9999999999999998
+        ]
+      },
+      "events": "turnaround",
+      "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff Domestic Aircraft Charges §2.a, §3.a–b",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=7",
+      "source_note": "Free parking strictly below 2 hours. Outside a published chargeable parking scenario this rule does not apply.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=2",
+        "where": "Introductory provisions",
+        "quote": "2026 PPP Projects Fee Tariffs will come into force as of 01.01.2026."
+      },
+      "base": "per_turnaround",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 8.22,
+      "currency": "TRY",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          2,
+          1000
+        ],
+        "flight": "domestic",
+        "operator": "national",
+        "parking_standard_rate": true,
+        "park_h": [
+          2,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff Domestic Aircraft Charges §2.a, §3.a–b",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=7",
+      "source_note": "First 24 hours of normal parking, only when parking exceeds 2 hours. MTOW rounded up to the next tonne, minimum 20 t. No ATC restriction.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=2",
+        "where": "Introductory provisions",
+        "quote": "2026 PPP Projects Fee Tariffs will come into force as of 01.01.2026."
+      },
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "minimum": 164.4,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "EUR",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          2,
+          1000
+        ],
+        "flight": "INTL",
+        "operator": "foreign",
+        "parking_standard_rate": true,
+        "park_h": [
+          0,
+          1.9999999999999998
+        ]
+      },
+      "events": "turnaround",
+      "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff International Aircraft Charges §2.b, §3.a–c",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=4",
+      "source_note": "Free parking strictly below 2 hours. Outside a published chargeable parking scenario this rule does not apply.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=2",
+        "where": "Introductory provisions",
+        "quote": "2026 PPP Projects Fee Tariffs will come into force as of 01.01.2026."
+      },
+      "base": "per_turnaround",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 1.56,
+      "currency": "EUR",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          2,
+          1000
+        ],
+        "flight": "INTL",
+        "operator": "foreign",
+        "parking_standard_rate": true,
+        "park_h": [
+          2,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "source": "Türkiye DHMİ, 2026 PPP Projects Fee Tariff International Aircraft Charges §2.b, §3.a–c",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=4",
+      "source_note": "First 24 hours of normal parking, only when parking exceeds 2 hours. MTOW rounded up to the next tonne, minimum 20 t. No ATC restriction.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/119/2026-PPP-Charges-Tariff.pdf#page=2",
+        "where": "Introductory provisions",
+        "quote": "2026 PPP Projects Fee Tariffs will come into force as of 01.01.2026."
+      },
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "minimum": 31.200000000000003,
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "icao": "WAYK",
+  "valid_from": "2026-12-05",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "PP 15/2016, приложение PNBP C–D, PM 81/2016, Kokonao",
+  "publisher": "Pemerintah Republik Indonesia and Kementerian Perhubungan",
+  "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "currency": "IDR",
+      "certainty": "exact",
+      "valid_to": "2026-12-22",
+      "date_evidence": {
+        "date": "2026-12-05",
+        "url": "https://peraturan.bpk.go.id/Details/5736/pp-no-15-tahun-2016",
+        "where": "Официальная карточка BPK, постановление действует с 27.06.2016. С 05.12.2026 начинается подтверждённое окно расчёта по проверенным карточкам аэропортов. 22.12 начинается временная программа PNBP.",
+        "quote": "Tanggal Berlaku 27 Juni 2016"
+      },
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "rate": 2000,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "source_url": "https://peraturan.bpk.go.id/Download/93949/PM_81_TAHUN_2016.pdf#page=30",
+      "source_note": "PP 15/2016, приложение C.1.a.4, и PM 81/2016, ст. 11, приложение I пример 2. За посадку 2 000 IDR за начатую тонну паспортной MTOW.",
+      "valid_from": "2026-12-05"
+    },
+    {
+      "currency": "IDR",
+      "certainty": "exact",
+      "valid_to": "2026-12-22",
+      "date_evidence": {
+        "date": "2026-12-05",
+        "url": "https://peraturan.bpk.go.id/Details/5736/pp-no-15-tahun-2016",
+        "where": "Официальная карточка BPK, постановление действует с 27.06.2016. С 05.12.2026 начинается подтверждённое окно расчёта по проверенным карточкам аэропортов. 22.12 начинается временная программа PNBP.",
+        "quote": "Tanggal Berlaku 27 Juni 2016"
+      },
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "events": "turnaround",
+      "rate": 275,
+      "threshold": 0,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "stand": "apron",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf#page=183",
+      "source_note": "PP 15/2016, приложение D.1.d, и PM 81/2016 ст. 13. Открытая стоянка от block-on до block-off, 275 IDR за каждую начатую тонну MTOW за каждый начатый час.",
+      "valid_from": "2026-12-05",
+      "requires_parking_duration": true
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Карточка Hubud. ИКАО, оператор UPT Ditjen Hubud, класс III, пассажирские перевозки 2025 и опубликованный внутренний недельный маршрут.",
+      "source_url": "https://hubud.kemenhub.go.id/bandara/127"
+    },
+    {
+      "code": "landing",
+      "where": "PM 26/2024. Строка аэропорта в организационном перечне UPBU класса III",
+      "source_url": "https://peraturan.bpk.go.id/Download/372300/2024pmkemenhub026.pdf#page=12"
+    },
+    {
+      "code": "landing",
+      "where": "PP 15/2016. Нормативная дата 27 июня 2016 и текущий статус Berlaku.",
+      "source_url": "https://peraturan.bpk.go.id/Details/5736/pp-no-15-tahun-2016"
+    },
+    {
+      "code": "landing",
+      "where": "PM 81/2016. Действующий порядок расчёта PNBP у UPBU, статьи 11 и 13.",
+      "source_url": "https://hubud.kemenhub.go.id/regulasi/cari/1852"
+    },
+    {
+      "code": "landing",
+      "where": "PER-9/PB/2025. Установленный список десяти аэропортов BLU, отдельный режим.",
+      "source_url": "https://djpb.kemenkeu.go.id/direktorat/ppkblu/images/Peraturan/Perdirjen/2025/PER-9_PB_2025.pdf#page=5"
+    },
+    {
+      "code": "landing",
+      "where": "Период программы Lebaran 14–29 марта 2026 года.",
+      "source_url": "https://hubud.kemenhub.go.id/berita/4832"
+    },
+    {
+      "code": "landing",
+      "where": "Период летней программы по 5 июля 2026 года.",
+      "source_url": "https://ekon.go.id/publikasi/detail/6951/jaga-efektivitas-tata-kelola-dan-aktivitas-ekonomi-menko-airlangga-pemerintah-lanjutkan-kebijakan-wfh-dan-siapkan-stimulus-semester-ii-2026"
+    },
+    {
+      "code": "landing",
+      "where": "Отдельное окно Nataru 22 декабря 2026 – 10 января 2027 г.",
+      "source_url": "https://hubud.kemenhub.go.id/berita/4911"
+    },
+    {
+      "code": "landing",
+      "where": "KP-DJPU 298/2025. Регулярные субсидируемые пассажирские маршруты 2026 с минимальной частотой в неделю.",
+      "source_url": "https://hubud.kemenhub.go.id/regulasi/cari/12379"
+    },
+    {
+      "code": "landing",
+      "where": "PR 17/2023. Порядок компенсации эксплуатационных расходов на субсидируемых маршрутах.",
+      "source_url": "https://hubud.kemenhub.go.id/regulasi/cari/11889"
+    },
+    {
+      "code": "landing",
+      "where": "PP 15/2016. Приложение C.1.a.4, тариф посадки аэропортов класса III.",
+      "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf#page=182"
+    },
+    {
+      "code": "landing",
+      "where": "ЕЦБ. 19 880,54 IDR за EUR на 4 декабря 2026 года.",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-idr.en.html"
+    }
+  ],
+  "doubts": [
+    "Стандартный внутренний пассажирский рейс национального перевозчика на зарегистрированном в Индонезии самолёте в часы работы аэропорта. Международные рейсы и операции вне опубликованных часов требуют отдельного правила.",
+    "Для отдельного льготного договора, технического возврата, учебного рейса или иных льгот нужен подтверждённый режим операции. Субсидируемый пассажирский маршрут с опубликованной частотой учитывается в охвате аэропортов.",
+    "Берётся проверенное окно применения общей таблицы. Включение только с 6 июля не объявляет новую законодательную дату. Окно Nataru с 22 декабря передано на отдельный разбор.",
+    "Дата проверки ограничивает подтверждённый период в калькуляторе. На 22.12.2026–10.01.2027 объявлен иной режим. Для точного начисления в этот период требуется подтверждение условий KP-DJPU 237/2026. https://hubud.kemenhub.go.id/berita/4911"
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённая строка не применима к сценарию или дате.",
+      "valid_from": "2026-12-05"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённая строка не применима к сценарию или дате.",
+      "valid_from": "2026-12-05"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ],
+  "next_edition": "2026-12-22"
+}
