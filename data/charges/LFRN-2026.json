@@ -1,0 +1,604 @@
+{
+  "icao": "LFRN",
+  "valid_from": "2026-05-01",
+  "map_node": "src_airport_tariff",
+  "source": "SEARD / VINCI Airports – published airport tariff",
+  "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf",
+  "publisher": "SEARD / VINCI Airports",
+  "checked_at": "2026-12-05",
+  "icao_note": "Rennes Bretagne (LFRN)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 57.59,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          10
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 76.787,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          10,
+          14
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 76.787,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.2,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 15,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 252.758,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.119,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 70,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 84.6573,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          10
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.87689,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          10,
+          14
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.87689,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.704,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 15,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 371.55426,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.52493,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 70,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 84.6573,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          10
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.87689,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          10,
+          14
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.87689,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.704,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          14,
+          69
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 15,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 371.55426,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.52493,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          69,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 70,
+      "source": "I. Redevance d’atterrissage, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+      "source_note": "Includes lighting. +47% for arrivals 22:00–05:59 local. Standard tariff without route incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    },
+    {
+      "code": "parking",
+      "rate": 0.3385,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 1.5,
+      "round_mtow": "ceil_tonne",
+      "source": "II. Redevance de stationnement, aéronefs >6 t, grille mai",
+      "source_url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=13",
+      "source_note": "Published current per-tonne rate. 90 min round-free period then bill each started hour. Standard parking without temporary based-aircraft incentives.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.rennes.aeroport.fr/sites/default/files/FR%20RNS%202026%20-%20Guide%20Tarifaire%20A%C3%A9ronautique%202026_%20%C3%A0%20compter%20du%2001%20avril%2026.pdf#page=11",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables au 1er mai 2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

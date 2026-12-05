@@ -1,0 +1,120 @@
+{
+  "icao": "SCCI",
+  "valid_from": "2026-10-10",
+  "source": "DGAC Chile, Resolución Exenta 2406, DAR-50 (Carlos Ibáñez del Campo, SCCI)",
+  "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733",
+  "publisher": "Dirección General de Aeronáutica Civil (Chile)",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Carlos Ibáñez del Campo, PUQ, SCCI. Категория 1 для DAR-50 по №0344.",
+  "doubts": [
+    "Рассчитаны сборы DGAC для внутреннего рейса при подтверждённой обычной платной посадке, не являющейся перегоном. Учебные, испытательные, поисково-спасательные, аварийные и подпадающие под освобождение технические рейсы выходят за эту область.",
+    "Для максимальной взлётной массы до 5,7 т включительно действует отдельный порядок. Для обычной ставки нужно знать паспортную MTOW.",
+    "Полная точность опубликованных ставок сохранена в CLP. Для пересчёта требуется курс CLP/EUR на дату сценария.",
+    "Право на посадку пассажира оплачивает пассажир. Для международной эксплуатации опубликован отдельный тариф в USD.",
+    "Аэропорт фигурирует в актуальном списке концессий. Для стоянки требуется сверить, кто начисляет плату за конкретную площадку или услугу."
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 905.0,
+      "minimum": 4438.0,
+      "currency": "CLP",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          5.7,
+          49
+        ]
+      },
+      "source": "DGAC Chile, Resolución Exenta 2406, DAR-50 (Carlos Ibáñez del Campo, SCCI), art. 15, categoría 1",
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+      "source_note": "Максимальная сертифицированная взлётная масса в тоннах. Посадка включает первые два часа стоянки DGAC.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "Resolución Exenta 2406, resuelvo 1",
+        "quote": "período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 2316.0,
+      "minimum": 4438.0,
+      "currency": "CLP",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          650
+        ]
+      },
+      "source": "DGAC Chile, Resolución Exenta 2406, DAR-50 (Carlos Ibáñez del Campo, SCCI), art. 15, categoría 1",
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+      "source_note": "Максимальная сертифицированная взлётная масса в тоннах. Посадка включает первые два часа стоянки DGAC.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "Resolución Exenta 2406, resuelvo 1",
+        "quote": "período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      }
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.dgac.gob.cl/wp-content/uploads/2025/02/0344-10-02-2025-Resolucion-Categorias-Pto-Williams-1.pdf#page=2",
+      "where": "Resolución Exenta 0344, resuelvo 1, 3 y 4"
+    },
+    {
+      "source_url": "https://www.dgac.gob.cl/preguntas-frecuentes/comercial",
+      "where": "Tasas por operación en aeródromos públicos fiscales o con servicios DGAC"
+    },
+    {
+      "source_url": "https://finconcesiones.dgac.gob.cl/materialis/concesiones-vigentes/",
+      "where": "Contratos vigentes"
+    },
+    {
+      "source_url": "https://www.dgac.gob.cl/wp-content/uploads/2018/10/DAR_50.pdf",
+      "where": "Arts. 13–25, 30, 35 y 60"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для этого сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для этого сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для этого сценария."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для этого сценария."
+    }
+  ]
+}

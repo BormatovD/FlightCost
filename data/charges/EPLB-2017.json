@@ -1,0 +1,137 @@
+{
+  "icao": "EPLB",
+  "valid_from": "2017-12-07",
+  "map_node": "src_airport_tariff",
+  "source": "Lublin Airport aeronautical tariffs",
+  "publisher": "Lublin Airport",
+  "source_url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf",
+  "checked_at": "2026-12-05",
+  "icao_note": "Lublin Airport (EPLB), eAIP Poland AD 2 and GEN 4.1.5.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 36,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "GEN 4.1.5 §2.1 Landing charge",
+      "source_url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=2",
+      "source_note": "Payable per started tonne, landing and takeoff included; cross-checked against current operator and PANSA AIP.",
+      "date_evidence": {
+        "date": "2017-12-07",
+        "url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AIRAC effective date 07 DEC 2017"
+      }
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          0,
+          4
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "source": "GEN 4.1.5 §2.3 Parking charge",
+      "source_url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=3",
+      "source_note": "Per tonne without started-tonne wording, first 4 h inclusive free and effective first day. Current airport web page confirms same posted charge.",
+      "date_evidence": {
+        "date": "2017-12-07",
+        "url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AIRAC effective date 07 DEC 2017"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 15,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          4,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "source": "GEN 4.1.5 §2.3 Parking charge",
+      "source_url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=3",
+      "source_note": "Per tonne without started-tonne wording, first 4 h inclusive free and effective first day. Current airport web page confirms same posted charge.",
+      "date_evidence": {
+        "date": "2017-12-07",
+        "url": "https://www.airport.lublin.pl/wp-content/uploads/2026/01/EP_GEN_4_1_en-strony-25-29-1.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AIRAC effective date 07 DEC 2017"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

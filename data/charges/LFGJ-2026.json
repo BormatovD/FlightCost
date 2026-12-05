@@ -1,0 +1,76 @@
+{
+  "icao": "LFGJ",
+  "valid_from": "2026-06-01",
+  "map_node": "src_airport_tariff",
+  "source": "Edeis Aéroport Dole Jura – published airport tariff",
+  "source_url": "https://dole.aeroport.fr/wp-content/uploads/sites/14/2026/04/Dole-Jura-Redevance-atterrissage-Taxes-aeroportuaire_airport_fees_2026.pdf",
+  "publisher": "Edeis Aéroport Dole Jura",
+  "checked_at": "2026-12-05",
+  "icao_note": "Dole Jura (LFGJ)",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0.92,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 2,
+      "round_mtow": "ceil_tonne",
+      "source": "§3.3.3 Redevance de stationnement",
+      "source_url": "https://dole.aeroport.fr/wp-content/uploads/sites/14/2026/04/Dole-Jura-Redevance-atterrissage-Taxes-aeroportuaire_airport_fees_2026.pdf#page=16",
+      "source_note": "First two hours free. MTOW to next tonne, each subsequent started hour billed.",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://dole.aeroport.fr/wp-content/uploads/sites/14/2026/04/Dole-Jura-Redevance-atterrissage-Taxes-aeroportuaire_airport_fees_2026.pdf#page=2",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicable au 01/06/2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
