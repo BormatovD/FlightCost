@@ -11,8 +11,12 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from flightcostapp import prices, seo  # noqa: E402
+
 ORIGIN = "https://flightcost.app"
 SLUG = "aircraft-prices-2026-11"
 LANGS = {"ru": "report.html", "en": "report.en.html", "de": "report.de.html"}
@@ -20,20 +24,19 @@ LANGS = {"ru": "report.html", "en": "report.en.html", "de": "report.de.html"}
 COPY = {
     "ru": {
         "title": "Ставки лизинга самолётов, рыночные цены и стоимость рейса | FlightCost",
-        "description": "Сравните ставки лизинга Airbus A320neo и A321neo, исторические ряды цен Airbus и Boeing и расчёт лизинговой части себестоимости рейса.",
-        "heading": "Сколько стоит самолёт — краткий ответ",
-        "subtitle": "Ориентиры I квартала 2026 года, не цены конкретных сделок. Валюты и периоды не смешиваются.",
-        "appraisal": "A320neo, рыночная оценка нового ВС",
-        "a320": "A320neo, лизинг нового ВС в месяц",
-        "a321": "A321neo, лизинг нового ВС в месяц",
-        "flight": "A320neo, часть стоимости условного рейса за счёт лизинга",
-        "units_m": "≈ 56,3 млн USD",
-        "units_a320": "395–424 тыс. USD",
-        "units_a321": "456–488 тыс. USD",
-        "units_flight": "2 508–2 692 EUR",
-        "context": "Пример: Франкфурт — Барселона, 2,12 ч, 300 ч налёта в месяц. Это только владение, а не полная себестоимость рейса.",
-        "source": "Опубликованные оценки IBA, I квартал 2026",
-        "atr_lease": "ATR 72-600 · историческая оценка лизинга",
+        "description": "Ставки лизинга новых A320neo и A321neo за I квартал 2026 года по IBA, историческая оценка ATR 72-600 от TrueNoord и расчёт лизинга на рейс.",
+        "heading": "Месячные ставки лизинга самолётов",
+        "subtitle": "Опубликованные рыночные оценки для новых самолётов. Ставка A321-200NX у IBA зависит от кредитоспособности арендатора.",
+        "columns": ("Тип самолёта", "USD в месяц", "Период оценки", "Источник"),
+        "quarter": "I квартал 2026",
+        "atr_period": "декабрь 2019",
+        "atr_source": "TrueNoord, с. 10",
+        "units_m": "56,3 млн USD",
+        "units_flight": "2\u00a0508–2\u00a0692 EUR",
+        "appraisal": "В I квартале 2026 года IBA оценивала новый A320neo примерно в {value}.",
+        "context": "В примере Франкфурт — Барселона лизинговая часть затрат на рейс A320neo составляет {flight}. Рейс длится 2,12 блок-часа, месячный налёт борта — 300 блок-часов.",
+        "allocation": "Как распределить лизинг на один рейс",
+        "maintenance": "Расходы на ТОиР A320neo и A321neo",
         "to_calc": "Посчитать стоимость своего рейса в калькуляторе",
         "about": "Как цена самолёта связана со стоимостью перелёта",
         "about_text": "Цена покупки не списывается целиком на один рейс. В сценарии аренды стоимость владения на рейс = месячный лизинг ÷ налёт борта в месяц × блок-время рейса. Топливо, сборы, экипаж и ТОиР считаются отдельно; билет пассажиру не равен себестоимости рейса.",
@@ -48,20 +51,19 @@ COPY = {
     },
     "en": {
         "title": "Aircraft lease rates, market values and flight costs | FlightCost",
-        "description": "Compare Airbus A320neo and A321neo lease rates and historical Airbus and Boeing market values. See how to allocate a monthly lease rate to one flight.",
-        "heading": "How much does an aircraft cost? The short answer",
-        "subtitle": "Q1 2026 appraisals, not disclosed transaction prices. Periods and currencies remain explicit.",
-        "appraisal": "New A320neo, appraised market value",
-        "a320": "New A320neo, monthly lease estimate",
-        "a321": "New A321neo, monthly lease estimate",
-        "flight": "A320neo, lease component of one illustrative flight",
-        "units_m": "≈ USD 56.3 million",
-        "units_a320": "USD 395–424 thousand",
-        "units_a321": "USD 456–488 thousand",
+        "description": "See IBA’s Q1 2026 lease rates for new A320neo and A321neo aircraft, TrueNoord’s historical ATR 72-600 estimate and leasing cost per flight.",
+        "heading": "Monthly aircraft lease rates",
+        "subtitle": "Published market estimates for new aircraft. IBA’s A321-200NX range depends on the lessee’s creditworthiness.",
+        "columns": ("Aircraft type", "USD per month", "Estimate period", "Source"),
+        "quarter": "Q1 2026",
+        "atr_period": "December 2019",
+        "atr_source": "TrueNoord, p. 10",
+        "units_m": "USD 56.3 million",
         "units_flight": "EUR 2,508–2,692",
-        "context": "Illustration: Frankfurt–Barcelona, 2.12 block hours, 300 monthly flight hours. Ownership component only, not total flight cost.",
-        "source": "IBA published appraisals, Q1 2026",
-        "atr_lease": "ATR 72-600 · historical lease estimate",
+        "appraisal": "IBA valued a new A320neo at about {value} in Q1 2026.",
+        "context": "In the Frankfurt–Barcelona example, rent accounts for {flight} of the cost of a 2.12-block-hour A320neo flight, assuming 300 block hours per month.",
+        "allocation": "How to allocate monthly rent to a flight",
+        "maintenance": "A320neo and A321neo maintenance costs",
         "to_calc": "Calculate the total cost of a flight",
         "about": "From aircraft price to the cost of a flight",
         "about_text": "The purchase price is not charged in full to a flight. Under a leasing scenario, ownership per flight = monthly rent ÷ monthly aircraft utilisation × flight block hours. Fuel, airport fees, crew and maintenance are separate; a passenger fare is not the same as flight cost.",
@@ -76,20 +78,19 @@ COPY = {
     },
     "de": {
         "title": "Leasingraten für Flugzeuge, Marktwerte und Flugkosten | FlightCost",
-        "description": "Leasingraten für Airbus A320neo und A321neo, historische Marktwerte von Airbus und Boeing und eine Beispielrechnung für den Leasinganteil je Flug.",
-        "heading": "Was kostet ein Flugzeug? Die kurze Antwort",
-        "subtitle": "Schätzungen des ersten Quartals 2026, keine veröffentlichten Einzeltransaktionspreise. Währungen und Zeiträume sind ausgewiesen.",
-        "appraisal": "Neuer A320neo, geschätzter Marktwert",
-        "a320": "Neuer A320neo, Leasing pro Monat",
-        "a321": "Neuer A321neo, Leasing pro Monat",
-        "flight": "A320neo, Leasinganteil eines Beispielflugs",
-        "units_m": "≈ 56,3 Mio. USD",
-        "units_a320": "395–424 Tsd. USD",
-        "units_a321": "456–488 Tsd. USD",
+        "description": "IBA-Leasingraten für neue A320neo und A321neo im 1. Quartal 2026, historische ATR-72-600-Schätzung von TrueNoord und Leasingkosten je Flug.",
+        "heading": "Monatliche Leasingraten für Flugzeuge",
+        "subtitle": "Veröffentlichte Marktschätzungen für neue Flugzeuge. Die IBA-Spanne für den A321-200NX hängt von der Bonität des Leasingnehmers ab.",
+        "columns": ("Flugzeugtyp", "USD pro Monat", "Bezugszeitraum", "Quelle"),
+        "quarter": "1. Quartal 2026",
+        "atr_period": "Dezember 2019",
+        "atr_source": "TrueNoord, S. 10",
+        "units_m": "56,3 Mio. USD",
         "units_flight": "2.508–2.692 EUR",
-        "context": "Beispiel Frankfurt–Barcelona: 2,12 Blockstunden, 300 Flugstunden pro Monat. Nur Besitzkosten, nicht die gesamten Flugkosten.",
-        "source": "Veröffentlichte IBA-Schätzungen, Q1 2026",
-        "atr_lease": "ATR 72-600 · historische Leasingschätzung",
+        "appraisal": "Im 1. Quartal 2026 schätzte IBA den Marktwert eines neuen A320neo auf rund {value}.",
+        "context": "Im Beispiel Frankfurt–Barcelona betragen die Leasingkosten für den A320neo {flight} je Flug bei 2,12 Blockstunden und 300 Blockstunden pro Monat.",
+        "allocation": "Monatliche Leasingrate auf einen Flug umlegen",
+        "maintenance": "Wartungskosten für A320neo und A321neo",
         "to_calc": "Gesamte Flugkosten berechnen",
         "about": "Vom Flugzeugpreis zu den Kosten eines Flugs",
         "about_text": "Der Kaufpreis wird nicht vollständig einem Flug zugerechnet. Bei Leasing gilt: Besitzkosten je Flug = Monatsrate ÷ monatliche Flugstunden × Blockzeit. Kraftstoff, Gebühren, Besatzung und Wartung werden getrennt berechnet; Flugpreis und Flugkosten sind nicht dasselbe.",
@@ -106,14 +107,16 @@ COPY = {
 
 IBA_SOURCE = ("https://iclg.com/practice-areas/aviation-finance-and-leasing/"
               "02-the-aviation-finance-market-robust-demand-entrenched-supply-chain-challenges-and-strong-market-performance/")
+TRUENOORD_SOURCE = "https://www.truenoord.com/wp-content/uploads/2020/06/Large_Turboprop_Report.pdf"
+LEASE_REFERENCES = (
+    ("A20N", "Airbus A320neo (A320-200N)", "2026-Q1", IBA_SOURCE),
+    ("A21N", "Airbus A321neo (A321-200NX)", "2026-Q1", IBA_SOURCE),
+    ("AT76", "ATR 72-600", "2019-12", TRUENOORD_SOURCE),
+)
 
 CSS = """<style id="fca-seo-price-style">
 .seo-quick{margin:20px 0 24px;padding:16px 18px;border:1px solid var(--line, #484848);border-radius:12px;background:var(--panel,transparent)}
-.seo-quick h2{margin:0 0 6px}.seo-quick .note{font-size:.91em;color:var(--dim,#999)}
-.seo-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0}
-.seo-quick-item{border:1px solid var(--line,#444);border-radius:8px;padding:12px}
-.seo-quick-item strong{display:block;font-size:1.12em;margin:4px 0;font-weight:600}
-.seo-quick-item span{font-size:.85em;color:var(--dim,#aaa)}
+.seo-quick h2{margin:0 0 6px}
 .seo-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.seo-links a{overflow-wrap:anywhere}
 .seo-note{border-left:3px solid var(--blue,#6699cc);padding:4px 0 4px 14px;margin:18px 0}
 .seo-faq h3{font-size:1.05em;margin:14px 0 4px}.seo-faq p{margin:0 0 9px}
@@ -128,23 +131,41 @@ def link(lang: str, suffix: str) -> str:
     return f"{ORIGIN}/{lang}{suffix}"
 
 
+def lease_reference(code: str, period: str, source: str) -> dict:
+    matches = [row for row in prices.of(code)
+               if row.get("kind") == "lease" and row.get("age") == "new" and row["month"] == period
+               and row.get("source") == source and row.get("currency") == "USD"]
+    if len(matches) != 1:
+        raise ValueError(f"{code} {period}: expected one USD lease observation from {source}")
+    return matches[0]
+
+
 def quick_answer(lang: str) -> str:
     t = COPY[lang]
-    cards = "".join(
-        f'<div class="seo-quick-item"><span>{escape(t[label])}</span><strong>{escape(t[value])}</strong></div>'
-        for label, value in (("appraisal", "units_m"), ("a320", "units_a320"),
-                             ("a321", "units_a321"), ("flight", "units_flight")))
+    headers = "".join(f'<th scope="col">{escape(title)}</th>' for title in t["columns"])
+    rows = []
+    for code, name, period, source in LEASE_REFERENCES:
+        observation = lease_reference(code, period, source)
+        low, high = (seo.num(amount, lang, 0) for amount in prices.amount_bounds(observation))
+        value = f"{low}–{high}" if prices.is_range(observation) else f"≈ {low}"
+        if source == TRUENOORD_SOURCE:
+            when = f'<time datetime="{period}">{escape(t["atr_period"])}</time>'
+            reference = f'<a href="{source}#page=10">{escape(t["atr_source"])}</a>'
+        else:
+            when = escape(t["quarter"])
+            reference = f'<a href="{source}">{escape(observation["publisher"])}</a>'
+        rows.append(f'<tr><td><a href="/{lang}/type/{code}">{escape(name)}</a></td>'
+                    f'<td><strong>{value}</strong></td><td>{when}</td><td>{reference}</td></tr>')
     return (
         f'<section id="fca-seo-answer" class="seo-quick" aria-labelledby="fca-seo-heading">'
         f'<h2 id="fca-seo-heading">{escape(t["heading"])}</h2>'
         f'<p>{escape(t["subtitle"])}</p>'
-        f'<div class="seo-quick-grid">{cards}</div>'
-        f'<p class="note">{escape(t["context"])}</p>'
-        f'<p class="note"><a href="{escape(IBA_SOURCE,quote=True)}">{escape(t["source"])}</a></p>'
-        f'<div class="seo-links"><a href="{link(lang,"/type/A20N")}">A320neo</a>'
-        f'<a href="{link(lang,"/type/A21N")}">A321neo</a>'
-        f'<a href="{link(lang,"/type/AT76")}">{escape(t["atr_lease"])}</a>'
-        f'<a href="{link(lang,"/calc")}">{escape(t["to_calc"])}</a></div>'
+        f'<div class="tw"><table><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        f'<p>{escape(t["appraisal"].format(value=t["units_m"]))} '
+        f'{escape(t["context"].format(flight=t["units_flight"]))}</p>'
+        f'<div class="seo-links"><a href="#flight-allocation">{escape(t["allocation"])}</a>'
+        f'<a href="/{lang}/research/toir#form41-benchmarks">{escape(t["maintenance"])}</a>'
+        f'<a href="/{lang}/calc">{escape(t["to_calc"])}</a></div>'
         '</section>'
     )
 
@@ -170,7 +191,7 @@ def seo_head(lang: str) -> str:
             "de":"Was ein Flugzeug kostet: Preisentwicklung und Leasingwirtschaft",
          }[lang],
          "description":t["description"], "inLanguage":lang,
-         "datePublished":"2026-11-11", "dateModified":"2026-11-11",
+         "datePublished":"2026-11-11", "dateModified":"2026-12-05",
          "author":{"@type":"Organization","name":"FlightCost"},
          "publisher":{"@type":"Organization","name":"FlightCost"},
          "mainEntityOfPage":{"@type":"WebPage","@id":canonical}},
@@ -246,6 +267,11 @@ def validate_numbers(directory: Path) -> None:
                 round(a321["amount_low_usd"]), round(a321["amount_high_usd"]))
     if expected != (56300000, 395000, 424000, 456000, 488000):
         raise ValueError("SEO quick answer requires revision: source values changed")
+    for (code, _, period, source), research_row in zip(LEASE_REFERENCES[:2], (a320, a321)):
+        if prices.amount_bounds(lease_reference(code, period, source)) != (
+            research_row["amount_low_usd"], research_row["amount_high_usd"]
+        ):
+            raise ValueError(f"{code} {period}: rebuild and review the research summary against the source register")
     if (round(example["research_ownership_eur_flight_low"]),
         round(example["research_ownership_eur_flight_high"])) != (2508, 2692):
         raise ValueError("SEO quick answer requires revision: example assumptions changed")

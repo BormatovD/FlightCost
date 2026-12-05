@@ -688,6 +688,47 @@ class SeoHttp(unittest.TestCase):
                     if code == "AT76":
                         self.assertIn("2019-12", self.head_of(page))
 
+    def test_cost_benchmarks_are_visible_in_localised_research_html(self):
+        lease_periods = {
+            "ru": ("I квартал 2026", "декабрь 2019", " "),
+            "en": ("Q1 2026", "December 2019", ","),
+            "de": ("1. Quartal 2026", "Dezember 2019", "."),
+        }
+        links = self.get("/llms.txt")[1]
+        for lang, (quarter, month, group) in lease_periods.items():
+            lease_path = f"/{lang}/research/aircraft-prices-2026-11"
+            mro_path = f"/{lang}/research/toir"
+            for path, anchor in ((lease_path, "fca-seo-answer"), (mro_path, "form41-benchmarks")):
+                with self.subTest(path=path):
+                    status, page, _ = self.get(path)
+                    self.assertEqual(status, 200)
+                    start = page.index(f'<section id="{anchor}"')
+                    block = ET.fromstring(page[start:page.index("</section>", start) + len("</section>")])
+                    self.assertIn(f"{seo.site()}{path}#{anchor}", links)
+                    self.assertNotIn("data-nosnippet", ET.tostring(block, encoding="unicode"))
+                    rows = [[" ".join("".join(cell.itertext()).split()) for cell in row]
+                            for row in block.findall(".//tbody/tr")]
+                    refs = [a.attrib["href"] for a in block.findall(".//a")]
+                    if path == lease_path:
+                        self.assertEqual([row[1:3] for row in rows], [
+                            [f"395{group}000–424{group}000", quarter],
+                            [f"456{group}000–488{group}000", quarter],
+                            [f"≈ 180{group}000", month],
+                        ])
+                        self.assertEqual([row[3].split(",")[0] for row in rows], ["IBA / ICLG", "IBA / ICLG", "TrueNoord"])
+                        self.assertIn(f"{mro_path}#form41-benchmarks", refs)
+                        self.assertTrue(any(url.endswith("Large_Turboprop_Report.pdf#page=10") for url in refs))
+                    else:
+                        self.assertIn("2025", "".join(block.itertext()))
+                        self.assertEqual(rows, [
+                            ["Airbus A320neo", "402", "559", "2", f"456{group}412"],
+                            ["Airbus A321neo", "825", f"1{group}190", "7", f"1{group}347{group}771"],
+                        ])
+                        self.assertIn(f"{lease_path}#fca-seo-answer", refs)
+                        sources = {a.text for a in block.findall(".//a") if a.attrib["href"].startswith(
+                            "https://www.transtats.bts.gov/")}
+                        self.assertEqual(sources, {"BTS Form 41 Schedule P-5.2", "Schedule T-2"})
+
     def test_demand_series_publication(self):
         """The published series has public pages, unique covers and unlisted placeholders."""
         intro = "demand-series-intro-2026-11"

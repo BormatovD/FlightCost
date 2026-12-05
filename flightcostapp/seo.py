@@ -2664,10 +2664,10 @@ geography and scenario when quoting a projection.
 
 ## Aircraft purchase prices and monthly lease rates
 
-Find dated market appraisals and monthly lease estimates for selected aircraft
-types and ages, with sources and published ranges where available. The worked
-example shows how monthly rent is allocated to the cost of a flight using
-assumed aircraft utilisation.
+Find monthly lease estimates for new Airbus A320neo and A321neo aircraft from
+IBA (Q1 2026) and a historical ATR 72-600 estimate from TrueNoord (December
+2019). The table gives the currency, reference period and publication for each
+rate. The worked example allocates monthly rent to the cost of a flight.
 
 - [English — aircraft market values and monthly lease rates]({base}/en/research/aircraft-prices-2026-11#fca-seo-answer)
 - [Русский — цены самолётов и ставки лизинга в месяц]({base}/ru/research/aircraft-prices-2026-11#fca-seo-answer)
@@ -2678,14 +2678,14 @@ assumed aircraft utilisation.
 
 ## Aircraft maintenance costs (MRO)
 
-The maintenance, repair and overhaul study compares historical maintenance
-costs by aircraft type and reports costs per block hour using U.S. airline
-Form 41 data. Rates used in flight calculations may be modelled for the
-selected aircraft type and age.
+The maintenance, repair and overhaul study gives direct and total costs per
+block hour for the A320neo and A321neo from 2025 U.S. airline Form 41 filings.
+It links the expense and block-hour tables and reports the coverage by type.
+The study also models maintenance rates by aircraft type and age.
 
-- [English — aircraft maintenance costs per block hour]({base}/en/research/toir)
-- [Русский — расходы на ТОиР самолётов на блок-час]({base}/ru/research/toir)
-- [Deutsch — Wartungskosten von Flugzeugen je Blockstunde]({base}/de/research/toir)
+- [English — A320neo and A321neo maintenance costs per block hour]({base}/en/research/toir#form41-benchmarks)
+- [Русский — расходы на ТОиР A320neo и A321neo на блок-час]({base}/ru/research/toir#form41-benchmarks)
+- [Deutsch — Wartungskosten für A320neo und A321neo je Blockstunde]({base}/de/research/toir#form41-benchmarks)
 
 ## Methodology and published research
 

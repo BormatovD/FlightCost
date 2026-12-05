@@ -20,6 +20,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 from _report import (ARTICLE_CSS, Sources, T, Tr, _fx, curname, article_title, calc_badge, chain, e,  # noqa: E402
                      line_chart, mark, money, n, page, whisker, write_all)
+from flightcostapp import seo  # noqa: E402
 
 J = lambda name: json.loads((HERE / name).read_text(encoding="utf-8"))  # noqa: E731
 IX, M2, OEM = J("index.json"), J("model2_ppi.json"), J("oem/o1.json")
@@ -46,6 +47,65 @@ POPULAR = ["CRJ9", "E75L", "B38M", "AT76", "B737", "B738", "A319", "DH8D", "B789
 CLS = {"узкофюзеляжные": ("узкофюзеляжные", "narrow-body", "Schmalrumpf"),
        "широкофюзеляжные": ("широкофюзеляжные", "wide-body", "Großraum"),
        "региональные": ("региональные", "regional", "Regional")}
+FORM41_EXPENSES = ("https://www.transtats.bts.gov/TableInfo.asp?"
+                   "QO_fu146_anzr=Nv4+Pn44vr4+Sv0n0pvny&V0s1_b0yB=D&gnoyr_VQ=FMK")
+FORM41_HOURS = ("https://www.transtats.bts.gov/TableInfo.asp?"
+                "QO_fu146_anzr=Nv4+Pn44vr4+f7zzn4B&V0s1_b0yB=D&gnoyr_VQ=FIH")
+
+
+def reported_maintenance() -> str:
+    """Годовые агрегаты из того же ряда, что отображается в карточках типов."""
+    lang = T("ru", "en", "de")
+    year = 2025
+    columns = (
+        T("Тип самолёта", "Aircraft type", "Flugzeugtyp"),
+        T("Прямые, USD", "Direct, USD", "Direkt, USD"),
+        T("С накладными, USD", "Including overheads, USD", "Mit Gemeinkosten, USD"),
+        T("Перевозчики", "Carriers", "Airlines"),
+        T("Блок-часы", "Block hours", "Blockstunden"),
+    )
+    headers = "".join(f'<th scope="col">{e(column)}</th>' for column in columns)
+    rows = []
+    for code, name in (("A20N", "Airbus A320neo"), ("A21N", "Airbus A321neo")):
+        series = seo.toir_series(code)
+        if year not in series or seo._form41_warnings(series, year, report_year=year):
+            raise ValueError(f"{code}: the {year} Form 41 benchmark requires review")
+        direct, total, carriers, hours = series[year]
+        rows.append(f'<tr><td><a href="/{lang}/type/{code}">{name}</a></td>'
+                    f'<td><strong>{n(direct)}</strong></td><td><strong>{n(total)}</strong></td>'
+                    f'<td>{n(carriers)}</td><td>{n(hours)}</td></tr>')
+    heading = T("Затраты на ТОиР A320neo и A321neo за блок-час",
+                "A320neo and A321neo maintenance costs per block hour",
+                "Wartungskosten für A320neo und A321neo pro Blockstunde")
+    scope = T(f"Отчётность авиакомпаний США за {year} год. Суммы в долларах США того же года.",
+              f"U.S. airline filings for {year}. Amounts are in nominal U.S. dollars for that year.",
+              f"Meldungen von US-Fluggesellschaften für {year}. Beträge in nominalen US-Dollar des Berichtsjahres.")
+    explanation = T(
+        "Прямые затраты включают работу, материалы и услуги подрядчиков. Полные затраты включают и накладные расходы. "
+        "Блок-час — час от отправления со стоянки до прибытия на стоянку.",
+        "Direct costs cover labour, materials and contracted services. Total costs add maintenance overheads. "
+        "A block hour is an hour measured from departure from the stand to arrival at the stand.",
+        "Direkte Kosten umfassen Arbeit, Material und Fremdleistungen. Zu den Gesamtkosten gehören auch die "
+        "Gemeinkosten der Wartung. Die Blockzeit reicht vom Verlassen der Parkposition bis zum Erreichen der Zielposition.")
+    expenses = f'<a href="{e(FORM41_EXPENSES)}">BTS Form 41 Schedule P-5.2</a>'
+    hours_source = f'<a href="{e(FORM41_HOURS)}">Schedule T-2</a>'
+    method = T(
+        f"Мы делим суммарные расходы на суммарный налёт. В выборку входят перевозчики, по которым для данного типа "
+        f"сопоставили минимум три квартала отчётности и не менее {n(5000)} блок-часов за год.",
+        f"We divide combined expenses by combined block hours. For each type, the sample includes carriers with at "
+        f"least three matched reporting quarters and {n(5000)} block hours in the year.",
+        f"Wir teilen die Gesamtausgaben durch die Summe der Blockstunden. Je Typ umfasst die Stichprobe Airlines mit "
+        f"mindestens drei übereinstimmenden Berichtsquartalen und {n(5000)} Blockstunden im Jahr.")
+    data_label = T("Годовые данные FlightCost", "FlightCost annual data", "Jahresdaten von FlightCost")
+    data = f'<a href="{seo.REPO}/blob/main/data/maintenance/_toir_series.yaml">{e(data_label)}</a>'
+    lease_link = T("Ставки лизинга этих самолётов", "Lease rates for these aircraft",
+                   "Leasingraten für diese Flugzeuge")
+    return (f'<section id="form41-benchmarks" aria-labelledby="form41-benchmarks-title">'
+            f'<h2 id="form41-benchmarks-title">{e(heading)}</h2><p>{e(scope)}</p>'
+            f'<div class="tw"><table><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p>{e(explanation)}</p><p class="small">{e(method)} '
+            f'{expenses} · {hours_source} · {data} · '
+            f'<a href="/{lang}/research/aircraft-prices-2026-11#fca-seo-answer">{e(lease_link)}</a></p></section>')
 
 
 def build() -> str:
@@ -279,17 +339,17 @@ def build() -> str:
                          "<b>Anstieg über die Zeit.</b> Der Satz wächst mit dem Instandhaltungsindex, +3 % pro Jahr von 2025 bis "
                          f"zum Rechenjahr, nicht mit dem Katalog von 6–9 %. {mark('planned')}Ein Szenario „teurer Katalog“ — ein "
                          "eigener Aufschlag auf den Triebwerksanteil.")}</li>
-<li>{mark('in_calc')}{T("<b>Новые типы</b> без истории в США (A320neo, A319neo, 737 MAX 7 и 10, A330neo, 787-10) — по "
+<li>{mark('in_calc')}{T("<b>Новые типы</b> без отдельной ставки в модели (A320neo, A319neo, 737 MAX 7 и 10, A330neo, 787-10) — по "
                          "предшественнику × 0,7: так соотносятся новое и старое поколение в одном возрасте в парах панели "
                          f"(B38M/B738, B39M/B739, A21N/A321). {mark('planned')}Расчёт «снизу» по каталогу с множителем "
                          "факт/каталог 0,55–0,67 (каталог и резервы лизингодателей в 1,5–2,5 раза выше фактических затрат) — "
                          "для типов без предшественника: ПД-14, C919.",
-                         "<b>New types</b> without US history (A320neo, A319neo, 737 MAX 7 and 10, A330neo, 787-10) — from "
+                         "<b>New types</b> without a separate modelled rate (A320neo, A319neo, 737 MAX 7 and 10, A330neo, 787-10) — from "
                          "their predecessor × 0.7: that is how new and old generations of the same age compare in the panel "
                          f"pairs (B38M/B738, B39M/B739, A21N/A321). {mark('planned')}A bottom-up estimate from the catalogue with "
                          "an actual/catalogue factor of 0.55–0.67 (catalogue and lessor reserves are 1.5–2.5 times actual "
                          "costs) — for types without a predecessor: PD-14, C919.",
-                         "<b>Neue Typen</b> ohne US-Historie (A320neo, A319neo, 737 MAX 7 und 10, A330neo, 787-10) — nach dem "
+                         "<b>Neue Typen</b> ohne eigenen Modellsatz (A320neo, A319neo, 737 MAX 7 und 10, A330neo, 787-10) — nach dem "
                          "Vorgänger × 0,7: So verhalten sich neue und alte Generation gleichen Alters in den Paaren des Panels "
                          f"(B38M/B738, B39M/B739, A21N/A321). {mark('planned')}Eine Bottom-up-Schätzung aus dem Katalog mit einem "
                          "Faktor Ist/Katalog von 0,55–0,67 (Katalog und Leasinggeber-Rücklagen liegen 1,5–2,5-mal über den "
@@ -320,7 +380,7 @@ def build() -> str:
                     "Full research log — <code>README.md</code>, search map — <code>map.html</code> (in Russian).",
                     "Ausführliches Protokoll — <code>README.md</code>, Suchkarte — <code>map.html</code> (auf Russisch).")}</p>
 {S.html()}</section>"""
-    return page(article_title("toir"), ARTICLE_CSS + hook + theory + analytics + facts + concl + report)
+    return page(article_title("toir"), ARTICLE_CSS + hook + reported_maintenance() + theory + analytics + facts + concl + report)
 
 
 if __name__ == "__main__":
