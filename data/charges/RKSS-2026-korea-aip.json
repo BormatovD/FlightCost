@@ -1,0 +1,344 @@
+{
+  "icao": "RKSS",
+  "valid_from": "2014-02-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "AIP Republic of Korea, GEN 4.1, Gimpo, действующий AIRAC AMDT 11/26",
+  "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+  "publisher": "Republic of Korea Office of Civil Aviation, Ministry of Land, Infrastructure and Transport",
+  "map_node": "src_airport_tariff",
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Перечень ICAO, AD 1.3",
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-AD-1.3-en-GB.html"
+    },
+    {
+      "code": "landing",
+      "where": "Фактические пассажирские перевозки по аэропортам",
+      "source_url": "https://airportal.go.kr/stats/transport/chartDetail2.do"
+    }
+  ],
+  "doubts": [
+    "Обычный регулярный пассажирский рейс. Льготы на новых маршрутах, дополнительных частотах и при особых обстоятельствах зависят от отдельного согласования.",
+    "Строки стоянки охватывают положительную известную продолжительность до 24 ч на внутреннем рейсе. Пассажирский сбор из § 3 входит в билет."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если сценарий лежит вне проверенных опубликованных правил.",
+      "valid_from": "2014-02-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 1954,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "minimum": 19540
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 97700,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 2408,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "threshold": 50
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 218100,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          999
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 2968,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          999
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "threshold": 100
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 8200,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "minimum": 150000
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 820000,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 8000,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "threshold": 100
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 1620000,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "mtow_t": [
+          200,
+          999
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "landing",
+      "rate": 7800,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "mtow_t": [
+          200,
+          999
+        ],
+        "revenue_landing": true
+      },
+      "valid_from": "2014-02-01",
+      "date_evidence": {
+        "date": "2014-02-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+        "quote": "Gimpo Airport(Effective : FEB 1, 2014)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 § 2.2, стандартный сбор за прилёт и вылет",
+      "round_mtow": "ceil_tonne",
+      "threshold": 200
+    }
+  ]
+}

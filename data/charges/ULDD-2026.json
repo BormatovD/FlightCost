@@ -1,0 +1,114 @@
+{
+  "icao": "ULDD",
+  "valid_from": "2026-08-01",
+  "source": "Действующий прейскурант сборов и тарифов ФКП «Аэропорты Красноярья», аэропорт Амдерма, с 2026-08-01",
+  "source_url": "https://fkpakras.ru/upload/iblock/979/wz5aw80b9vzj7l65saez01t1msqk710b.pdf",
+  "publisher": "ФКП «Аэропорты Красноярья»",
+  "checked_at": "2026-12-05",
+  "icao_note": "Амдерма. Базовый прейскурант без НДС для российских эксплуатантов на внутренних рейсах в часы работы. Применён к самолётам. Международный указатель подтверждён ЦАИ. Вне регламента действуют особые условия.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 347.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 1390 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://fkpakras.ru/upload/iblock/979/wz5aw80b9vzj7l65saez01t1msqk710b.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 695.0,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 1390 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://fkpakras.ru/upload/iblock/979/wz5aw80b9vzj7l65saez01t1msqk710b.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1390,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 1390 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://fkpakras.ru/upload/iblock/979/wz5aw80b9vzj7l65saez01t1msqk710b.pdf"
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.caica.ru/DocAni/manual_of_4_letter_indexes/Indexes_of_Airports.pdf",
+      "where": "ЦАИ, четырёхбуквенный указатель ИКАО"
+    },
+    {
+      "source_url": "https://avianao.ru/",
+      "where": "НЯ1087 из Нарьян-Мара в Амдерму через Каратайку по расписанию на 30.12.2026."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
