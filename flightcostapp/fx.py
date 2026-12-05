@@ -70,7 +70,11 @@ def resolve(store, currency: str, as_of) -> tuple[float | None, str]:
     row, prov = _best(store, currency, as_of)
     if row is not None:
         return row["value"], prov
+    return resolve_peg(store, currency, as_of)
 
+
+def resolve_peg(store, currency: str, as_of) -> tuple[float | None, str]:
+    """Рассчитать курс только из официального валютного паритета."""
     peg_eur = PEGS_TO_EUR.get(currency)
     if peg_eur:
         return peg_eur, "официальный паритет к евро"

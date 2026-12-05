@@ -2379,6 +2379,12 @@ const SCREENING_PAX_AIRPORTS = new Set(["MMBT", "MMCE", "MMCL", "MMCN", "MMCS", 
   "MMTM", "MMTP", "MMVA", "MMZC", "MMZH", "RJSS"]);
 const SCREENING_HOURS_AIRPORTS = new Set(["MMBT", "MMTP", "MMVA"]);
 const PARKING_CLOCK_AIRPORTS = new Set(["RPMY", "RPVM"]);
+const NWT_AIRPORTS = new Set(["CYEV", "CYFS", "CYHY", "CYSM", "CYVQ", "CYZF"]);
+const ALASKA_SYSTEM_AIRPORTS = new Set(["PAFA", "PANC"]);
+const PROPULSION_AIRPORTS = new Set([...NWT_AIRPORTS, "CYLW", "CYXE", "CYXX"]);
+const TURKISH_PPP_AIRPORTS = new Set(["LTAS", "LTBZ", "LTDB", "LTFG"]);
+const VIETNAM_STANDARD_RATE_AIRPORTS = new Set(["VVBM", "VVCA", "VVCI", "VVCR", "VVCS", "VVCT",
+  "VVDB", "VVDH", "VVDL", "VVDN", "VVPB", "VVPC", "VVPK", "VVPQ", "VVTH", "VVTX", "VVVH"]);
 const FRAPORT_GREECE_AIRPORTS = new Set(["LGKF", "LGKO", "LGKR", "LGKV", "LGMK", "LGMT", "LGPZ",
   "LGRP", "LGSA", "LGSK", "LGSM", "LGSR", "LGTS", "LGZA"]);
 const ynCondition = (k, n) => ({k, n, t:"select", opts:["", "true", "false"],
@@ -2442,8 +2448,23 @@ function drawCtx(){
   if (PARKING_CLOCK_AIRPORTS.has(icao)) fields.push(
     {k:"parking_start_local_minute", n:_t("Начало стоянки по местному времени"), t:"time"},
   );
-  if (PARKING_CLOCK_AIRPORTS.has(icao) || (airport?.iso === "GL" && airport.tier === 1)) fields.push(
+  if (PARKING_CLOCK_AIRPORTS.has(icao) || (["GL", "ID"].includes(airport?.iso) && airport.tier === 1)) fields.push(
     ynCondition("parking_chargeable", _t("Применима обычная ставка стоянки")),
+  );
+  if (PROPULSION_AIRPORTS.has(icao)) fields.push(
+    {k:"propulsion", n:_t("Тип двигателя"), t:"select", opts:["", "jet", "turboprop", "piston"],
+     lbl:{jet:_t("реактивный"), turboprop:_t("турбовинтовой"), piston:_t("поршневой")}},
+  );
+  if ((NWT_AIRPORTS.has(icao) && icao !== "CYZF") || ALASKA_SYSTEM_AIRPORTS.has(icao)
+      || TURKISH_PPP_AIRPORTS.has(icao) || (VIETNAM_STANDARD_RATE_AIRPORTS.has(icao) && icao !== "VVPQ")) fields.push(
+    ynCondition("parking_standard_rate", _t("Применима обычная ставка стоянки")),
+  );
+  if (VIETNAM_STANDARD_RATE_AIRPORTS.has(icao)) fields.push(
+    ynCondition("landing_standard_rate", _t("Применима обычная ставка посадки")),
+  );
+  if (ALASKA_SYSTEM_AIRPORTS.has(icao)) fields.push(
+    {k:"body_class", n:_t("Класс фюзеляжа"), t:"select", opts:["", "narrow", "wide"],
+     lbl:{narrow:_t("узкофюзеляжный"), wide:_t("широкофюзеляжный")}},
   );
   if (icao === "SPQU") fields.push(
     ynCondition("separate_bridge", _t("Телетрап оплачивается отдельно")),

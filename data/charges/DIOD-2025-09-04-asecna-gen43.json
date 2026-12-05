@@ -1,0 +1,117 @@
+{
+  "icao": "DIOD",
+  "valid_from": "2025-09-04",
+  "source": "ASECNA eAIP, 06 GEN 4.3, airport landing charges",
+  "source_url": "https://aim.asecna.aero/html/eAIP/FR-_06GEN-4.3-01-fr-FR.html",
+  "publisher": "ASECNA Aeronautical Information Service",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Odienne Airport (KEO, DIOD).",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 1,
+      "currency": "XOF",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          367
+        ],
+        [
+          14,
+          1206
+        ],
+        [
+          25,
+          2410
+        ],
+        [
+          75,
+          3055
+        ],
+        [
+          150,
+          3873
+        ]
+      ],
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic"
+      },
+      "valid_from": "2025-09-04",
+      "source": "ASECNA eAIP, 06 GEN 4.3, airport landing charges",
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_06GEN-4.3-01-fr-FR.html",
+      "source_note": "Прогрессивная посадочная ставка для регулярного внутреннего рейса. Масса округляется вверх до целой тонны. Публикуемый итоговый тариф в XOF, с учётом уже включённой доли сборщика.",
+      "date_evidence": {
+        "date": "2025-09-04",
+        "url": "https://aim.asecna.aero/html/eAIP/FR-_06GEN-4.3-01-fr-FR.html",
+        "where": "Дата действия редакции GEN 4.3 в заголовке.",
+        "quote": "valide à partir du 04 SEP 2025"
+      }
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_00GEN-4.1-01-fr-FR.html",
+      "where": "GEN 4.1, certified maximum takeoff weight rounded upwards, airport tariff conditions and exempt operations."
+    },
+    {
+      "source_url": "https://aim.asecna.aero/html/eAIP/FR-_06AD-1.3-01-fr-FR.html",
+      "where": "AIP AD 1.3, DIOD aerodrome identification and published scheduled status."
+    },
+    {
+      "source_url": "https://www.aircotedivoire.com/en/communique/air-cote-divoire-honored-at-the-2026-national-excellence-award/",
+      "where": "Scheduled public passenger service."
+    },
+    {
+      "source_url": "https://www.bceao.int/fr/content/histoire-du-franc-cfa",
+      "where": "Official fixed CFA/EUR parity."
+    }
+  ],
+  "doubts": [
+    "Тариф отражает базовую посадку регулярного пассажирского рейса. Разрешения, аэронавигация, светосигнальное оборудование, стоянка, топливо и пассажирские статьи вне покрытия.",
+    "Таблица приводит полную ставку в местных франках CFA. Отдельная справочная доля ASECNA уже включена в эту сумму.",
+    "Применяется опубликованная базовая ставка. Налоговые или индивидуальные договорные условия требуют подтверждения."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "В этой записи подтверждён только тариф посадки."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "icao": "CYLW",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "Aeronautical Fees 2026, Landing Fees (Jet and Turbine Aircraft), p. 1",
+  "source_url": "https://ylw.kelowna.ca/sites/default/files/docs/related/Aeronautical%20Fees_2026.pdf#page=1",
+  "publisher": "City of Kelowna / Kelowna International Airport",
+  "icao_note": "Kelowna International Airport (CYLW)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 7.17,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Aeronautical Fees 2026, Landing Fees (Jet and Turbine Aircraft), p. 1",
+      "source_url": "https://ylw.kelowna.ca/sites/default/files/docs/related/Aeronautical%20Fees_2026.pdf#page=1",
+      "source_note": "For jet and turbine. Minimum CAD 13 under Airport Fees Bylaw 7982 §1.2. Standard rate without incentives.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://ylw.kelowna.ca/sites/default/files/docs/related/Aeronautical%20Fees_2026.pdf#page=1",
+        "where": "Aeronautical Fees 2026, Landing Fees (Jet and Turbine Aircraft), p. 1",
+        "quote": "Rate, effective January 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 13
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

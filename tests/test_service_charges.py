@@ -116,6 +116,29 @@ class ServiceChargeTests(unittest.TestCase):
                     self.assertAlmostEqual(route["charge_lines"]["BIRK/parking"],
                                            78 * 2090 / 150 if duration == 8 else 0)
 
+    def test_published_airport_rate_uses_official_currency_peg(self):
+        day = "2026-12-05"
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(fact for fact in openap_aircraft.parse(b"", {"source_id": "test", "today": day})
+                           if fact.key.startswith("A320/") and fact.key != "A320/mtow_t")
+        store.commit_facts([
+            Fact("airport", "OUA", day, value_text="12.3532,-1.5124|DFFD|BF|Ouagadougou"),
+            Fact("airport", "BOY", day, value_text="11.1601,-4.3310|DFOO|BF|Bobo-Dioulasso"),
+            Fact("aircraft", "A320/mtow_t", day, value=78, unit="t"),
+        ])
+        path = Path(__file__).resolve().parents[1] / "data/charges/DFFD-2026-09-03-asecna-gen43.json"
+        store.commit_facts(self.parse(json.loads(path.read_text(encoding="utf-8"))))
+        calculator = serve.Context(store, {"sources": {}})
+        scenario = {"origin": "DFFD", "destination": "DFOO", "ac": "A320",
+                    "seats": 170, "lf": 148 / 170, "month": 12, "as_of": day}
+        route = serve.Context(store, {"sources": {}}).route(scenario)
+        self.assertAlmostEqual(route["charge_lines"]["DFFD/landing"], 221458 / 655.957)
+        self.assertEqual(next(row["value"] for row in route["trace"] if row["unit"] == "XOF/EUR"), 655.957)
+        store.commit_facts([Fact("fx", "XOF", day, value=660)])
+        route = calculator.route(scenario)
+        self.assertAlmostEqual(route["charge_lines"]["DFFD/landing"], 221458 / 660)
+
     def test_quantity_rounding_is_applied_to_units(self):
         for rounding, quantity, expected in ((None, 2.5, 25), ("nearest_unit", 2.5, 30),
                                               ("floor_unit", 2.9, 20), ("ceil_unit", 2.1, 30)):

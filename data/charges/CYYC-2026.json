@@ -1,0 +1,137 @@
+{
+  "icao": "CYYC",
+  "valid_from": "2026-02-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+  "source_url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+  "publisher": "Calgary Airport Authority",
+  "icao_note": "Calgary International Airport (CYYC)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 8.6,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          45
+        ]
+      },
+      "source": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+      "source_url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+      "source_note": "The appropriate bracket applies to all billable MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+        "where": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+        "quote": "Aircraft related fees effective February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 126.01,
+      "valid_to": "2027-02-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 9.62,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          125
+        ]
+      },
+      "source": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+      "source_url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+      "source_note": "The appropriate bracket applies to all billable MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+        "where": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+        "quote": "Aircraft related fees effective February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 126.01,
+      "valid_to": "2027-02-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 12.45,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          125,
+          1000
+        ]
+      },
+      "source": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+      "source_url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+      "source_note": "The appropriate bracket applies to all billable MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yyc.com/Portals/0/2026%20Aviation%20Tariff%20EN%20-%20Final.pdf?ver=-ZFL9YlKogFbim8zwSJvzg%3D%3D#page=4",
+        "where": "2026 Tariff of Aviation Fees, §A, Landing Fees, p. 3",
+        "quote": "Aircraft related fees effective February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 126.01,
+      "valid_to": "2027-02-01"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

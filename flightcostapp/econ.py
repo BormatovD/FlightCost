@@ -27,6 +27,7 @@ from .charges import (CODE_RU, evaluate, load_rules, rule_nodes, parse_context_s
 from .navcharge import FORMULA_RU, charge as nav_charge
 from .fleet import load as load_fleet
 from . import categories as _cat
+from . import fx as exchange
 from .overrides import Resolver, split_context
 from .fuel import (Airframe, BurnRef, ReserveSpec, airframe_from_openap, fit_burn,
                    required_runway_m, trip_fuel)
@@ -849,6 +850,23 @@ _PUBLIC_REGULAR_DEFAULTS = {
     **dict.fromkeys(("VTBD", "VTCC", "VTCL", "VTCN", "VTCT", "VTPH", "VTPM", "VTPP", "VTSB", "VTSC",
                      "VTSE", "VTSF", "VTSG", "VTSP", "VTSR", "VTSS", "VTST", "VTUD", "VTUI", "VTUK",
                      "VTUL", "VTUO", "VTUU", "VTUV", "VTUW"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("CYEG", "CYEV", "CYFS", "CYHY", "CYHZ", "CYLW", "CYOW", "CYSM", "CYVQ",
+                     "CYXE", "CYXX", "CYYC", "CYZF", "KIAH", "PAFA"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("CYQM", "KHOU", "PANC"), {"carrier_type": "passenger", "fee_status": "non_signatory"}),
+    "CYHM": {"carrier_type": "passenger", "fee_status": "non_signatory", "revenue_landing": True},
+    **dict.fromkeys(("LTAS", "LTBZ", "LTDB", "LTFG"), {"carrier_type": "passenger", "revenue_landing": True}),
+    **dict.fromkeys(("VVBM", "VVCA", "VVCI", "VVCR", "VVCS", "VVCT", "VVDB", "VVDH", "VVDL", "VVDN",
+                     "VVPB", "VVPC", "VVPK", "VVPQ", "VVTH", "VVTX", "VVVH"),
+                    {"carrier_type": "passenger", "revenue_landing": True}),
+    **dict.fromkeys(("OEAB", "OEAO", "OEBA", "OEBH", "OEGN", "OEGS", "OEGT", "OEHL", "OENG", "OERF",
+                     "OERR", "OESH", "OESK", "OETB", "OETF", "OETR", "OEWD", "OEWJ", "OEYN"),
+                    {"carrier_type": "passenger"}),
+    **dict.fromkeys(("DBBB", "DBBP", "DFFD", "DFOO", "FKKR", "FKYS", "GOGS", "GOSS", "HTAR", "HTBU",
+                     "HTDA", "HTDO", "HTGE", "HTGW", "HTIR", "HTKA", "HTKJ", "HTLM", "HTMA", "HTMP",
+                     "HTMT", "HTMW", "HTSO", "HTSU", "HTTB", "HTTG"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("DIBK", "DIKO", "DIMN", "DIOD", "DISP", "DRRN", "DXXX", "FEFF", "FGBT", "FOGO",
+                     "FOOG", "FOOL", "FOON", "FTTA", "FTTC", "FTTD", "FTTJ", "GABS", "GAGO", "GAKD",
+                     "GAMB", "GATB", "GGOV"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
     **dict.fromkeys(("FABL", "FAEL", "FAGG", "FAKM", "FAPE", "FAUP"), {"revenue_landing": True}),
     # AAI AIC 06/2023: the public landing scale is for chargeable flights.
@@ -1624,6 +1642,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
         f"{seats} · {load_factor} = {seats * load_factor:.1f} → {pax}", pax, "чел", "derived",
         "пассажир на рейсе — целый: округление к ближайшему (решение 229)", node="v_pax")
 
+    @lru_cache(maxsize=None)
+    def airport_fx(currency: str) -> float | None:
+        rate = store.value("fx", currency, as_of)
+        return rate if rate else exchange.resolve_peg(store, currency, as_of)[0]
+
     # Сборы аэропорта считаются построчно по правилам из хранилища. Нет
     # правил — ярус 3: оценка оборота этого аэропорта по региону (решение
     # 234), с явной пометкой «оценка». Оценка ставится на КАЖДЫЙ конец без
@@ -1783,6 +1806,8 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # --set charge_context.<ИКАО>.operator=national|foreign.
         uses = {k for r in rules_ for k in r.when}
         public_defaults = _PUBLIC_REGULAR_DEFAULTS.get(ap["icao"], {})
+        if ap["country"] == "ID":
+            public_defaults = {"carrier_type": "passenger", "revenue_landing": True}
         if ap["country"] == "BR" and "ac_group" in uses:
             # ANAC Resolução 432, art. 2: public air transport is Grupo I.
             public_defaults = {"ac_group": 1, **public_defaults}
@@ -1810,6 +1835,19 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 "свойство рейса; задать --set charge_context."
                 f"{ap['icao']}.operator=national|foreign",
                 node="i_charge_ctx")
+        if "propulsion" in uses and "propulsion" not in given:
+            from openap import prop
+            try:
+                engine = prop.aircraft(ac.icao.lower())["engine"]["type"]
+            except (KeyError, ValueError):
+                engine = None
+            propulsion = {"turbofan": "jet", "turbojet": "jet", "turboprop": "turboprop", "piston": "piston"}.get(engine)
+            if propulsion:
+                given["propulsion"] = propulsion
+                traced_conditions.add("propulsion")
+                rec(G5, f"Условие {ap['icao']}: propulsion", "тип двигателя из OpenAP",
+                    propulsion, 0.0, "", "derived", "тип двигателя выбранного воздушного судна",
+                    node="i_charge_ctx")
         # `terminal`: к какому терминалу встанет борт, на этапе
         # планирования неизвестно. Умолчание — САМЫЙ ДОРОГОЙ из терминалов,
         # названных в тарифе: оценка сверху, а не снизу, и она названа.
@@ -1824,7 +1862,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                                        events=rotation_events(ap["icao"], legs),
                                        **{**given, "terminal": t})
                 tot = sum(v for k, v in evaluate(
-                    rules_, probe, fx=lambda cur: store.value("fx", cur, as_of)
+                    rules_, probe, fx=airport_fx
                     ).items() if not k.startswith("_"))
                 if tot > best_sum:
                     best, best_sum = t, tot
@@ -1899,8 +1937,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 "порядковый номер внутри этого аэропорта, не сквозная шкала",
                 node="i_charge_ctx")
         report: dict = {}
-        lines = evaluate(rules_, ctx, report=report,
-                         fx=lambda cur: store.value("fx", cur, as_of),
+        lines = evaluate(rules_, ctx, report=report, fx=airport_fx,
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         if "parking" in report["calculated_codes"]:
@@ -1944,6 +1981,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
         for cur in sorted(set(report.get("currencies", [])) - {"EUR"}):
             row = store.get("fx", cur, as_of)
             if row is None or not row["value"]:
+                rate, source = exchange.resolve_peg(store, cur, as_of)
+                if rate is not None:
+                    rec(G5, f"Курс {cur} для {ap['icao']}", source,
+                        f"{rate:,.4f} {cur} за 1 EUR", rate, f"{cur}/EUR", "derived",
+                        source, node="d_fx")
                 continue
             rec(G5, f"Курс {cur} для {ap['icao']}",
                 f"домен fx, котировка на {row['valid_from']}",

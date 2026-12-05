@@ -408,6 +408,8 @@ SERVICE_INPUT_DOMAINS = {
     "souls_on_board": (0.0, 2000.0),
     "parking_area": {"none", "remote", "contact", "tier1", "tier2"},
     "parking_chargeable": {True, False},
+    "landing_standard_rate": {True, False},
+    "propulsion": {"jet", "turboprop", "piston"},
     "bridge_billable_h": (0.0, 240.0),
     "runway_turn_h": (0.0, 240.0),
     "parking_standard_rate": {True, False},

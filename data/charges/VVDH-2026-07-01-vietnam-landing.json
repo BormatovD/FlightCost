@@ -1,0 +1,421 @@
+{
+  "icao": "VVDH",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "source": "Đồng Hới. 1722/QĐ-BGTVT, 1060/QĐ-BXD и 23/2026/TT-BXD",
+  "publisher": "Ministry of Construction / Civil Aviation Authority of Viet Nam",
+  "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf",
+  "rules": [
+    {
+      "code": "landing",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_movement",
+      "events": "landing",
+      "rate": 765000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "revenue_landing": true,
+        "landing_standard_rate": true
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf#page=3",
+      "source_note": "1722/QĐ-BGTVT, приложение, ст. 1. 1060/QĐ-BXD ст. 2, Circular 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и дифференцированная ставка за дополнительную тонну MTOW. Без НДС."
+    },
+    {
+      "code": "landing",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_mass",
+      "events": "landing",
+      "rate": 1,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "mass_bands": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          32000
+        ],
+        [
+          50,
+          47000
+        ],
+        [
+          150,
+          52000
+        ],
+        [
+          250,
+          59000
+        ]
+      ],
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "revenue_landing": true,
+        "landing_standard_rate": true
+      },
+      "source_url": "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/1/s_1722_qd_bgtvt_020125203639.pdf#page=3",
+      "source_note": "1722/QĐ-BGTVT, приложение, ст. 1. 1060/QĐ-BXD ст. 2, Circular 23/2026/TT-BXD ст. 10. Группа B, одна посадка, базовая сумма и дифференцированная ставка за дополнительную тонну MTOW. Без НДС."
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 0,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          0,
+          2
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 20000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          2,
+          5
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 27000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          5,
+          8
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 29000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          8,
+          12
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 30000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          12,
+          14
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 31000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          14,
+          18
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "VND",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://imgcaa.minhvujsc.com/2026/05/27/11/43/23TT15052026-ban-trinh-1.pdf#page=13",
+        "where": "Circular 23/2026/TT-BXD, Điều 25(1). Effective date of rules of application. Decision 1722 published the base figures from 1 Jan 2025.",
+        "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026."
+      },
+      "base": "per_tonne_day_above",
+      "events": "turnaround",
+      "rate": 32000,
+      "when": {
+        "flight": "domestic",
+        "return_technical": false,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          650
+        ],
+        "parking_standard_rate": true,
+        "park_h": [
+          18,
+          240
+        ]
+      },
+      "source_url": "https://drive.google.com/file/d/1lcMwqaD3VKMwaThUKHlAtMof036ddKM9/preview",
+      "source_note": "ACV 590/QĐ-TCTCHKVN, приложение ст. 4, Circular 23/2026/TT-BXD ст. 12. Группа B, стандартная ставка ACV за MTOW. Длительность от установки до снятия колодок. Без НДС.",
+      "requires_parking_duration": true
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "CAAV AIP AD 1.3. ICAO VVDH, национальный допуск, регулярные перевозки.",
+      "source_url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2026-10-01-AIRAC/html/eAIP/VV-AD-1.3-en-GB.html"
+    },
+    {
+      "code": "landing",
+      "where": "Vietjet daily operated flights, 30 Nov 2026, local: 30/11/26 262 J VN-A522 321 SGN VDH 14:45 16:20",
+      "source_url": "https://www.vietjetair.com/cdn/0-document/lbcc/112026/lbcc-dom-30nov.pdf#page=1"
+    },
+    {
+      "code": "landing",
+      "where": "Circular 23/2026/TT-BXD, официальная дата применения. Ст. 3(1), ст. 10, ст. 12, ст. 25.",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-23-2026-tt-bxd-469664.htm"
+    },
+    {
+      "code": "landing",
+      "where": "1060/QĐ-BXD, ст. 2. Сохраняет тариф посадки в статье 1 приложения. Цены без НДС.",
+      "source_url": "https://imgcaa.minhvujsc.com/2026/06/30/08/19/1060QDBXD25062026sua.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Прайс ACV № 590, конкретные ставки в приложении.",
+      "source_url": "https://acv.vn/vi/ket-noi-doanh-nghiep/gia-dich-vu-hang-khong/quy-dinh-gia-va-muc-gia-dich-vu-hang-khong-va-phi-hang-khong-nam-2026-2027-cua-tong-cong-ty-cang-hang-khong-viet-nam-ctcp-dinh-kem-quyet-dinh-so-590-qd-tctchkvn-ngay-04-03-2026?id=90655"
+    },
+    {
+      "code": "landing",
+      "where": "Действующий перечень аэропортов ACV.",
+      "source_url": "https://acv.vn/vi"
+    },
+    {
+      "code": "parking",
+      "where": "CAAV AIP AD 1.3. ICAO VVDH, национальный допуск, регулярные перевозки.",
+      "source_url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2026-10-01-AIRAC/html/eAIP/VV-AD-1.3-en-GB.html"
+    },
+    {
+      "code": "parking",
+      "where": "Vietjet daily operated flights, 30 Nov 2026, local: 30/11/26 262 J VN-A522 321 SGN VDH 14:45 16:20",
+      "source_url": "https://www.vietjetair.com/cdn/0-document/lbcc/112026/lbcc-dom-30nov.pdf#page=1"
+    },
+    {
+      "code": "parking",
+      "where": "Circular 23/2026/TT-BXD, официальная дата применения. Ст. 3(1), ст. 10, ст. 12, ст. 25.",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-23-2026-tt-bxd-469664.htm"
+    },
+    {
+      "code": "parking",
+      "where": "1060/QĐ-BXD, ст. 2. Сохраняет тариф посадки в статье 1 приложения. Цены без НДС.",
+      "source_url": "https://imgcaa.minhvujsc.com/2026/06/30/08/19/1060QDBXD25062026sua.pdf"
+    },
+    {
+      "code": "parking",
+      "where": "Прайс ACV № 590, конкретные ставки в приложении.",
+      "source_url": "https://acv.vn/vi/ket-noi-doanh-nghiep/gia-dich-vu-hang-khong/quy-dinh-gia-va-muc-gia-dich-vu-hang-khong-va-phi-hang-khong-nam-2026-2027-cua-tong-cong-ty-cang-hang-khong-viet-nam-ctcp-dinh-kem-quyet-dinh-so-590-qd-tctchkvn-ngay-04-03-2026?id=90655"
+    },
+    {
+      "code": "parking",
+      "where": "Действующий перечень аэропортов ACV.",
+      "source_url": "https://acv.vn/vi"
+    },
+    {
+      "code": "parking",
+      "where": "Действующее решение ACV №590",
+      "source_url": "https://acv.vn/vi/ket-noi-doanh-nghiep/gia-dich-vu-hang-khong/quy-dinh-gia-va-muc-gia-dich-vu-hang-khong-va-phi-hang-khong-nam-2026-2027-cua-tong-cong-ty-cang-hang-khong-viet-nam-ctcp-dinh-kem-quyet-dinh-so-590-qd-tctchkvn-ngay-04-03-2026?id=90655"
+    }
+  ],
+  "doubts": [
+    "Подтверждена стандартная тарифная ставка обычного регулярного коммерческого рейса с платной посадкой. В экземпляре калькулятора её нужно выбирать только в сценарии без специальных скидок, с условием «Применима обычная ставка посадки».",
+    "Тариф в размере 85% номинала требует опубликованного времени аэропорта, местного времени посадки, утверждённого расписания и знаменателя параметра ВПП. Подходящий локальный период на дату проверки не подтверждён.",
+    "Новые перевозчики и маршруты, специальный возврат, перевод рейса, диверсия, перегон и учебные операции требуют отдельного условия. Скидки на месячный счёт вне посегментного тарифа."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённый стандартный тариф неприменим к сценарию."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Стоянка проверена независимо по назначенному оператору."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

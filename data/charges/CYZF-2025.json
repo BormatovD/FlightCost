@@ -1,0 +1,195 @@
+{
+  "icao": "CYZF",
+  "valid_from": "2025-07-01",
+  "source": "Northwest Territories Public Airports Fees Regulations R-019-2006",
+  "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf",
+  "publisher": "Government of Northwest Territories",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Yellowknife, CYZF. Территориальный оператор: https://www.inf.gov.nt.ca/en/services/airports. Регулярные рейсы: https://www.dot.gov.nt.ca/Airports.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 9.14,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 25.98,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          2.5
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(1), Schedule A Part 1 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 1",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 9.35,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 25.98,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          2.5,
+          10
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(1), Schedule A Part 1 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 1",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 9.87,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 25.98,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          10,
+          21
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(1), Schedule A Part 1 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 1",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 12.47,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 25.98,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          21,
+          45
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(1), Schedule A Part 1 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 1",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 14.81,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 25.98,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(1), Schedule A Part 1 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 1",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

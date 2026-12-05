@@ -1,0 +1,162 @@
+{
+  "icao": "CYHZ",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+  "source_url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+  "publisher": "Halifax International Airport Authority",
+  "icao_note": "Halifax Stanfield International Airport (CYHZ)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 7.09,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          21
+        ]
+      },
+      "source": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+      "source_url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+      "source_note": "Certified MTOW. The duplicate endpoints at exactly 100 t in the operator’s PDF are left outside applicability. No unit rounding specified.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+        "where": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+        "quote": "All fees listed in this document are in Canadian dollars and are, unless otherwise noted, effective as of January 1st, 2026."
+      },
+      "minimum": 30,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 8.97,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          55
+        ]
+      },
+      "source": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+      "source_url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+      "source_note": "Certified MTOW. The duplicate endpoints at exactly 100 t in the operator’s PDF are left outside applicability. No unit rounding specified.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+        "where": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+        "quote": "All fees listed in this document are in Canadian dollars and are, unless otherwise noted, effective as of January 1st, 2026."
+      },
+      "minimum": 30,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 10.66,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          55,
+          99.99999999999999
+        ]
+      },
+      "source": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+      "source_url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+      "source_note": "Certified MTOW. The duplicate endpoints at exactly 100 t in the operator’s PDF are left outside applicability. No unit rounding specified.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+        "where": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+        "quote": "All fees listed in this document are in Canadian dollars and are, unless otherwise noted, effective as of January 1st, 2026."
+      },
+      "minimum": 30,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 11.85,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+      "source_url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+      "source_note": "Certified MTOW. The duplicate endpoints at exactly 100 t in the operator’s PDF are left outside applicability. No unit rounding specified.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://halifaxstanfield.ca/wp-content/uploads/2025/10/Rates-and-Charges-Guide-2026-EXTERNAL-Final-ENGLISH.pdf#page=3",
+        "where": "2026 Rates and Charges Guide, §1.0, Table 1, p. 2",
+        "quote": "All fees listed in this document are in Canadian dollars and are, unless otherwise noted, effective as of January 1st, 2026."
+      },
+      "minimum": 30,
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
