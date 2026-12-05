@@ -1,0 +1,111 @@
+{
+  "icao": "YPAD",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Adelaide Schedule of Aeronautical Fees effective 1 July 2026",
+  "publisher": "Adelaide Airport Limited",
+  "source_url": "https://corporate.adelaideairport.com.au/media/hddjuqwd/aal-schedule-of-fees-20260701.pdf#page=1",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 16.3727,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "INTL"
+      },
+      "source_url": "https://corporate.adelaideairport.com.au/media/hddjuqwd/aal-schedule-of-fees-20260701.pdf#page=1",
+      "source_note": "International Passenger Transport Services, Landing Fee (A), 18,01 AUD с GST. По примечанию iii сумма без GST приведена к четырём знакам, на местного пассажира в каждом направлении.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://corporate.adelaideairport.com.au/media/hddjuqwd/aal-schedule-of-fees-20260701.pdf#page=1",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 18.9454,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "INTL"
+      },
+      "source_url": "https://corporate.adelaideairport.com.au/media/hddjuqwd/aal-schedule-of-fees-20260701.pdf#page=1",
+      "source_note": "Terminal Fee (B) 5,13 и Terminal Expansion Fee (C) 15,71 с GST на пассажира. Каждый компонент без GST с четырьмя знаками по примечанию iii, сумма 4,6636 + 14,2818.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://corporate.adelaideairport.com.au/media/hddjuqwd/aal-schedule-of-fees-20260701.pdf#page=1",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://corporate.adelaideairport.com.au/media-centre/adelaide-airport-passenger-statistics-october-2026"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    }
+  ],
+  "doubts": [
+    "Международный регулярный рейс без отдельного письменного соглашения. Внутренние ставки, включая определение Regional RPT, и сбор Government Mandated Fee требуют отдельной классификации."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

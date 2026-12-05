@@ -1,0 +1,119 @@
+{
+  "icao": "LIRP",
+  "valid_from": "2026-07-01",
+  "map_node": "src_airport_tariff",
+  "source": "Toscana Aeroporti – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://www.toscana-aeroporti.com/it/business/aviation/diritti-aeronautici-e-corrispettivi-regolamentati",
+  "publisher": "Toscana Aeroporti",
+  "checked_at": "2026-12-05",
+  "icao_note": "Pisa San Giusto (LIRP)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 3.2,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3812499999999999
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.toscana-aeroporti.com/it/business/aviation/diritti-aeronautici-e-corrispettivi-regolamentati",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.toscana-aeroporti.com/it/business/aviation/diritti-aeronautici-e-corrispettivi-regolamentati",
+        "where": "Pisa tab, dal 1 Lug 2026 al 31 Dic 2026",
+        "quote": "Pisa tab, dal 1 Lug 2026 al 31 Dic 2026"
+      },
+      "source_note": "Progressive bands: EUR 3.20 per tonne up to 25, EUR 4.42 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-07-01"
+    },
+    {
+      "code": "landing",
+      "rate": 3.66,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3825136612021856
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.toscana-aeroporti.com/it/business/aviation/diritti-aeronautici-e-corrispettivi-regolamentati",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.toscana-aeroporti.com/it/business/aviation/diritti-aeronautici-e-corrispettivi-regolamentati",
+        "where": "Pisa tab, dal 1 Gen 2027",
+        "quote": "Pisa tab, dal 1 Gen 2027"
+      },
+      "source_note": "Progressive bands: EUR 3.66 per tonne up to 25, EUR 5.06 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_from": "2027-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

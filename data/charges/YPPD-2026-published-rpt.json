@@ -1,0 +1,147 @@
+{
+  "icao": "YPPD",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Port Hedland — Aviation Fees & Charges FY2026/27",
+  "publisher": "Port Hedland International Airport",
+  "source_url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "AUD",
+      "rate": 30.8,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          100
+        ]
+      },
+      "source_url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+      "source_note": "Fixed Wing Landing Fee, отдельно от PSC. За посадку, на метрическую тонну MTOW пропорционально, без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 37.73,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+      "source_note": "RPT Full fare one way: терминальный сбор авиакомпании на каждого местного пассажира, прибывшего или вылетевшего, без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "security",
+      "base": "per_pax_per_movement",
+      "events": "takeoff",
+      "currency": "AUD",
+      "rate": 10.35,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+      "source_note": "Security Screening Charge, на местного вылетающего пассажира регулярного рейса через стерильную зону, без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.porthedlandairport.com.au/operations/operations-1/aviation",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.porthedlandairport.com.au/flights/airlines"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Schedule 2, отдельный Landing Fee применяется ко всем самолётам",
+      "source_url": "https://www.porthedlandairport.com.au/assets/uploads/PHIA-Conditions-of-Use-1-July-2026-MASTER-includ-Intl-waste.pdf#page=38"
+    }
+  ],
+  "doubts": [
+    "Обычный внутренний регулярный рейс без отдельного договора. Публикуемые сборы без GST. Масса свыше 100 т и стоянка требуют дополнительных условий."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

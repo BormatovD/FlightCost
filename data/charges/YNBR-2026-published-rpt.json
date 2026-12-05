@@ -1,0 +1,124 @@
+{
+  "icao": "YNBR",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Narrabri — adopted RPT airport fees FY2026/27",
+  "publisher": "Narrabri Shire Council",
+  "source_url": "https://www.narrabri.nsw.gov.au/Community-Facilities/Narrabri-Airport",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "events": "landing",
+      "currency": "AUD",
+      "rate": 16.36,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.narrabri.nsw.gov.au/Community-Facilities/Narrabri-Airport",
+      "source_note": "Landing Fees – Aircraft Freight and RPT. 18,00 AUD с GST; из строки вычтено 1,64 AUD указанного GST. За посадку самолёта.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.narrabri.nsw.gov.au/Your-Council/Documents-Policies/Corporate-Plans-Reports",
+        "where": "Утверждённый Operational Plan 2026/27, Appendix A, тарифы аэропорта",
+        "quote": "2026 / 2027 Operational Plan and Annual Report"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 16.82,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.narrabri.nsw.gov.au/Community-Facilities/Narrabri-Airport",
+      "source_note": "Passenger Tax – RPT. 18,50 AUD с GST; из строки вычтено 1,68 AUD указанного GST. За каждого прибывающего и вылетающего местного пассажира.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.narrabri.nsw.gov.au/Your-Council/Documents-Policies/Corporate-Plans-Reports",
+        "where": "Утверждённый Operational Plan 2026/27, Appendix A, тарифы аэропорта",
+        "quote": "2026 / 2027 Operational Plan and Annual Report"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.narrabri.nsw.gov.au/Community-Facilities/Narrabri-Airport"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Appendix A, ставки Narrabri Airport",
+      "source_url": "https://www.narrabri.nsw.gov.au/files/assets/public/v/1/1.-your-council/strategic-and-corporate-plans/integrated-planning-and-reporting/operational-plans/ecm_2368694_v6_2026-2027-operational-plan-appendix-a-revenue-policy-and-fees-and-charges-adopted-minute-126-20.pdf#page=34"
+    },
+    {
+      "code": "landing",
+      "where": "Текущий период принятого операционного плана 2026/27 начался 1 июля 2026",
+      "source_url": "https://www.narrabri.nsw.gov.au/News/From-the-Council-Chambers-November-2026"
+    }
+  ],
+  "doubts": [
+    "Внутренний пассажирский рейс RPT. Для нерегулярных рейсов и других групп опубликованы отдельные строки."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
