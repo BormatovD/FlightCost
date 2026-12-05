@@ -70,25 +70,29 @@ def _tcz_map() -> dict:
 # research/charges-2026-10/bin/regional.py. Форма прежняя (9,5·MTOW +
 # 11·пасс. за оборот аэропорта), уровень — множитель региона k.
 REGIONAL_PATH = Path(__file__).resolve().parents[1] / "data" / "charges" / "_regional.yaml"
-_REG_CACHE: dict = {}
+_REG_CACHE: dict[Path, tuple[int, dict]] = {}
 APT_EST_MTOW, APT_EST_PAX = 9.5, 11.0
 
 
-def regional_charge_k(icao: str) -> tuple[float, str, dict]:
-    """(k, код региона, запись региона) для аэропорта без тарифа.
-
-    Нет файла — k = 1 («мир», прежняя оценка), и об этом говорит подпись."""
+def _regional_charge_data(path: Path) -> dict | None:
     try:
-        mt = REGIONAL_PATH.stat().st_mtime
+        modified = path.stat().st_mtime_ns
     except OSError:
-        return 1.0, "none", {"name": "без региональной оценки", "n": 0}
-    hit = _REG_CACHE.get("v")
-    if not hit or hit[0] != mt:
+        return None
+    hit = _REG_CACHE.get(path)
+    if not hit or hit[0] != modified:
         import yaml
-        with open(REGIONAL_PATH, encoding="utf-8") as fh:
-            hit = (mt, yaml.safe_load(fh) or {})
-        _REG_CACHE["v"] = hit
-    doc = hit[1]
+        with path.open(encoding="utf-8") as fh:
+            hit = (modified, yaml.safe_load(fh) or {})
+        _REG_CACHE[path] = hit
+    return hit[1]
+
+
+def regional_charge_k(icao: str) -> tuple[float, str, dict]:
+    """(k, код региона, запись региона) для исходной оценки и отдельных статей."""
+    doc = _regional_charge_data(REGIONAL_PATH)
+    if doc is None:
+        return 1.0, "none", {"name": "без региональной оценки", "n": 0}
     regs = doc.get("regions") or {}
     for two in (True, False):
         for code, r in regs.items():
@@ -97,6 +101,20 @@ def regional_charge_k(icao: str) -> tuple[float, str, dict]:
                     return float(r["k"]), code, r
     w = doc.get("world") or {"k": 1.0, "name": "мир", "n": 0}
     return float(w["k"]), "world", w
+
+
+def regional_no_tariff_k(icao: str, as_of: str | date) -> tuple[float, str, dict]:
+    """Уточнённая оценка для аэропорта без действующих эксплуатационных ставок."""
+    k, code, region = regional_charge_k(icao)
+    calibrations = _regional_charge_data(REGIONAL_PATH.with_name("_regional_no_tariff.yaml")) or {}
+    calibration = calibrations.get(code)
+    if calibration is None or str(as_of) < str(calibration["valid_from"]):
+        return k, code, region
+
+    reference = calibration["reference"]
+    base = APT_EST_MTOW * reference["mtow_t"] + APT_EST_PAX * reference["passengers"]
+    k = calibration["median_eur"] / base
+    return k, code, {"name": region["name"], **calibration, "k": k}
 
 
 # Цена топлива «в крыло» по региону аэропорта вылета (решение 235): спот USGC ×
@@ -1731,7 +1749,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 for code in sorted(ESTIMATABLE_CODES - {replaced_code or "passenger"})
             ]
         if not rules_ and not any(entry.get("estimate") for entry in unpriced):
-            k_r, _, reg = regional_charge_k(ap["icao"])
+            k_r, _, reg = regional_no_tariff_k(ap["icao"], as_of)
             est = k_r * (APT_EST_MTOW * ac.mtow_t + APT_EST_PAX * pax)
             apt_est[ap["icao"]] = est
             apt_est_txt.append(f"{ap['icao']}: {k_r:.2f} · ({APT_EST_MTOW} · {ac.mtow_t} + "
@@ -1971,7 +1989,10 @@ def route_economics(store: Store, origin: str, destination: str, *,
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
         if fallback_codes:
-            k_r, reg_code, reg = regional_charge_k(ap["icao"])
+            if rules_:
+                k_r, reg_code, reg = regional_charge_k(ap["icao"])
+            else:
+                k_r, reg_code, reg = regional_no_tariff_k(ap["icao"], as_of)
             components = component_estimates(reg_code, k_r * APT_EST_MTOW * ac.mtow_t,
                                              k_r * APT_EST_PAX * pax)
             estimates = {code: components[code] for code in sorted(fallback_codes)}
