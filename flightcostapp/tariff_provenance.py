@@ -40,6 +40,11 @@ EFFECTIVE = re.compile(
 )
 PUBLICATION = re.compile(r"\b(?:published|publication date|issued|released|utgitt|kunngjort|"
                          r"publicado|publicada|publié|publiée)\b|发布日期|发布时间|印发日期", re.IGNORECASE)
+EXPIRATION = re.compile(
+    r"\b(?:valid|applicable|in force)\s+(?:only\s+)?(?:until|through|to)\b|"
+    r"\b(?:expires?|expiration|vigente\s+hasta|gilt\s+bis|valable\s+jusqu)\b|"
+    r"(?:действует|действителен)\s+до\b", re.IGNORECASE,
+)
 YEAR = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
 SOURCE_ERRORS = (OSError, ValueError, HTTPException)
 
@@ -225,7 +230,8 @@ class Provenance:
             destination = self.workspace / "in" / name
             size = cached.path.stat().st_size
             entry.update(url=cached.url, downloaded=True, sha256=cached.sha256, bytes=size)
-            large_pdf = cached.path.suffix == ".pdf" and size > MAX_BYTES
+            is_pdf = cached.path.suffix == ".pdf"
+            large_pdf = is_pdf and size > MAX_BYTES
             if not large_pdf:
                 shutil.copyfile(cached.path, destination)
                 entry["file"] = f"in/{name}"
@@ -235,11 +241,14 @@ class Provenance:
                     entry.update(file=f"in/{name}", pdf_pages=pages)
                 entry["original_cached"] = True
             text = cached.text
-            if large_pdf and not re.sub(r"^=== стр\. \d+ ===[ \t]*$", "", text, flags=re.MULTILINE).strip():
-                text = ""
-            if text:
+            content = re.sub(r"^=== стр\. \d+ ===[ \t]*$", "", text, flags=re.MULTILINE) if is_pdf else text
+            if content.strip():
                 (self.workspace / "in" / (stem + ".txt")).write_text(text, "utf-8")
                 entry["text"] = f"in/{stem}.txt"
+            else:
+                entry["text_error"] = (
+                    "В PDF нет извлекаемого текста" if is_pdf else "В документе нет извлекаемого текста"
+                )
         if self.plan.shared_sources:
             origin = [(url, self.documents[canonical_url(url)].sha256
                        if canonical_url(url) in self.documents else None)
@@ -261,6 +270,11 @@ class Provenance:
             self.manifest["source_registry"] = self.plan.references
         self._write_manifest()
 
+    @property
+    def has_prepared_text(self) -> bool:
+        """Return whether prepare found readable text in at least one source."""
+        return any(source.get("text") for source in self.manifest["sources"])
+
     def _write_manifest(self):
         self.manifest.update(network_check="ready" if self.records is not None else
                              "requested" if self.network_path else "individual",
@@ -274,7 +288,7 @@ class Provenance:
         if (record.get("date") != expected or not isinstance(quote, str) or not 1 <= len(quote) <= 300
                 or not isinstance(where, str) or not where.strip() or len(where) > 200
                 or not EFFECTIVE.search(quote) or not _literal_date(expected, quote)
-                or PUBLICATION.search(quote) or len(YEAR.findall(quote)) != 1):
+                or PUBLICATION.search(quote) or EXPIRATION.search(quote) or len(YEAR.findall(quote)) != 1):
             raise EvidenceNeeded("valid_from: цитата должна подтверждать точный день действия статьи")
         try:
             doc = self.document(url, discovered)

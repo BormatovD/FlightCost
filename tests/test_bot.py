@@ -422,6 +422,97 @@ class SpoolDelivery(unittest.TestCase):
         self.assertEqual((self.tmp / "drafts" / draft.name).read_text(), "{}")
         self.assertEqual(self.messages(), ["Черновик"])
 
+    def test_tariff_batch_is_exported_before_one_telegram_message(self):
+        self.client()
+        out = self.tmp / "agent-out"
+        out.mkdir()
+        names = ("charges-ENBR-2026-0123456789ab.json", "charges-ENBO-2026-0123456789ab.json")
+        for name in names:
+            (out / name).write_text(json.dumps({"icao": name.split("-")[1]}))
+        notification = notify.post("Два тарифа", spool=self.spool, drafts=names)
+        drafts_dir = self.tmp / "drafts"
+
+        def verify_export(_request, *, timeout):
+            self.assertEqual({p.name: p.read_bytes() for p in drafts_dir.iterdir()},
+                             {name: (out / name).read_bytes() for name in names})
+            return self.accepted()
+
+        self.opener.side_effect = verify_export
+        with mock.patch.multiple(B, AGENT_OUT=out, DRAFTS=drafts_dir):
+            self.drain()
+        self.assertEqual(self.messages(), ["Два тарифа"])
+        self.assertFalse(notification.exists())
+
+    def test_tariff_batch_repost_does_not_replace_or_repeat_delivery(self):
+        self.client(self.accepted())
+        out = self.tmp / "agent-out"
+        out.mkdir()
+        names = ("charges-ENBR-2026-0123456789ab.json", "charges-ENBO-2026-0123456789ab.json")
+        for name in names:
+            (out / name).write_text("{}")
+        notification = notify.post("Два тарифа", spool=self.spool, drafts=names)
+        duplicate = [names[1], names[0], names[0]]
+        before = notification.read_bytes()
+        self.assertEqual(notify.post("Повтор", spool=self.spool, drafts=duplicate), notification)
+        self.assertEqual(notification.read_bytes(), before)
+
+        with (mock.patch.multiple(B, AGENT_OUT=out, DRAFTS=self.tmp / "drafts"),
+              mock.patch.object(B, "stash_draft", wraps=B.stash_draft) as stash):
+            self.drain()
+            self.assertFalse(notification.exists())
+            self.b = B.FcaBot(self.telegram, OWNER, home=self.tmp / "bot")
+            self.addCleanup(self.b.db.db.close)
+            self.assertEqual(notify.post("Повтор", spool=self.spool, drafts=duplicate), notification)
+            self.drain()
+
+        self.assertEqual([call.args[0] for call in stash.call_args_list], list(names))
+        self.assertEqual(self.messages(), ["Два тарифа"])
+        self.assertFalse(notification.exists())
+
+    def test_tariff_batch_refuses_outside_paths_even_if_spool_json_is_handwritten(self):
+        self.client()
+        out = self.tmp / "agent-out"
+        outside = self.tmp / "bot" / "files"
+        out.mkdir()
+        outside.mkdir()
+        secret = outside / "charges-ENBR-2026-0123456789ab.json"
+        secret.write_text("secret")
+        with self.assertRaisesRegex(ValueError, "без путей"):
+            notify.post("Тарифы", spool=self.spool, drafts=[str(secret)])
+        self.spool.mkdir()
+        notification = self.spool / "raw.json"
+        notification.write_text(json.dumps({"text": "Ручной файл", "drafts": [f"../bot/files/{secret.name}"]}))
+        with (mock.patch.multiple(B, AGENT_OUT=out, ATTACH_ROOTS=(out, outside)),
+              mock.patch.object(B, "read_attachment") as read,
+              mock.patch.object(B, "stash_draft") as stash):
+            self.drain()
+        read.assert_not_called()
+        stash.assert_not_called()
+        self.opener.assert_not_called()
+        self.assertFalse(notification.exists())
+
+    def test_tariff_batch_retries_failed_export_and_resumes_after_restart(self):
+        self.client(self.accepted(), self.accepted())
+        out = self.tmp / "agent-out"
+        out.mkdir()
+        names = ("charges-ENBR-2026-0123456789ab.json", "charges-ENBO-2026-0123456789ab.json")
+        for name in names:
+            (out / name).write_text("{}")
+        notification = notify.post("Два тарифа", spool=self.spool, drafts=names)
+        notify.post("Другой отчёт", spool=self.spool)
+        with (mock.patch.object(B, "AGENT_OUT", out),
+              mock.patch.object(B, "stash_draft", side_effect=[True, False, True]) as stash):
+            self.drain()
+            self.assertTrue(notification.exists())
+            self.assertEqual(self.messages(), ["Другой отчёт"])
+            self.b = B.FcaBot(self.telegram, OWNER, home=self.tmp / "bot")
+            self.addCleanup(self.b.db.db.close)
+            self.now += B.SPOOL_RETRY_DELAYS[0]
+            self.drain()
+        self.assertEqual([call.args[0] for call in stash.call_args_list], [*names, names[1]])
+        self.assertEqual(self.messages(), ["Другой отчёт", "Два тарифа"])
+        self.assertFalse(notification.exists())
+
     def test_attachment_retry_only_retries_the_attachment(self):
         draft = self.tmp / "draft.json"
         draft.write_text("{}")

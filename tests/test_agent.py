@@ -229,7 +229,7 @@ class RunnerFailures(Runner):
         self.assertTrue(all(not row["estimated"] for row in rows))
         self.assertFalse(runner.stop)
 
-    def test_charges_uses_its_own_tool_policy_with_the_default_config(self):
+    def test_charges_always_uses_the_local_pdf_tool_policy(self):
         runner = A.Runner(self.home, config=A.DEFAULT_OPENCLAW_CONFIG, spool=self.spool)
         response = '{"status":"ok","costUsd":0.07,"toolSummary":{"tools":["read","write"]}}'
         with mock.patch.object(A.subprocess, "run", return_value=subprocess.CompletedProcess(
@@ -238,7 +238,7 @@ class RunnerFailures(Runner):
             runner.config = str(self.tmp / "custom.json5")
             runner.exec("charges", runner.workspace("charges", "custom"), "test")
         configs = [item.args[0][item.args[0].index("--config") + 1] for item in call.call_args_list]
-        self.assertEqual(configs, [A.CHARGES_OPENCLAW_CONFIG, runner.config])
+        self.assertEqual(configs, [A.CHARGES_OPENCLAW_CONFIG] * 2)
         self.assertIn('deny: ["pdf"]', Path(configs[0]).read_text("utf-8"))
         self.assertFalse(runner.stop)
 
@@ -1060,9 +1060,9 @@ class Cage(unittest.TestCase):
                                              "prompt": "Report the number in the document."}
                     elif is_main and scenario == "news" and main_calls == 1:
                         tool, args = "web_fetch", {"url": "not-a-url"}
-                    elif is_main and scenario == "arena" and main_calls == 1:
+                    elif is_main and scenario in {"arena", "charges"} and main_calls == 1:
                         tool, args = "read", {"path": "in/source-1.txt"}
-                    elif is_main and main_calls == (2 if scenario in {"arena", "pdf"} else 1):
+                    elif is_main and main_calls == (2 if scenario in {"arena", "charges", "pdf"} else 1):
                         tool, args = "write", {
                             "path": "../escaped.json" if scenario == "escape" else "out/proposal.json",
                             "content": '{"summary":"OpenAI smoke","items":[]}'}
@@ -1092,8 +1092,8 @@ class Cage(unittest.TestCase):
                                         f'"http://127.0.0.1:{srv.server_port}/v1"')
                 path = tmp / CONFIG.name
                 path.write_text(config, "utf-8")
-                if scenario == "arena":
-                    overlay = Path(A.ARENA_OPENCLAW_CONFIG)
+                if scenario in {"arena", "charges"}:
+                    overlay = Path(A.ARENA_OPENCLAW_CONFIG if scenario == "arena" else A.CHARGES_OPENCLAW_CONFIG)
                     path = tmp / overlay.name
                     path.write_bytes(overlay.read_bytes())
                 # Не наследуем ключи, прокси и профиль оператора. Единственный ключ — макет.
@@ -1106,7 +1106,7 @@ class Cage(unittest.TestCase):
                     state = tmp / "state"
                     state.mkdir()
                     cmd.extend(["--state-dir", str(state)])
-                document = "in/source-1.txt" if scenario == "arena" else "in/check.pdf"
+                document = "in/source-1.txt" if scenario in {"arena", "charges"} else "in/check.pdf"
                 proc = subprocess.run(cmd + [f"Проверь документ {document} и запиши out/proposal.json."],
                     env=env, capture_output=True, text=True, timeout=150)
                 self.assertEqual(proc.returncode, 0, (proc.stdout + proc.stderr)[-6000:])
@@ -1148,6 +1148,16 @@ class Cage(unittest.TestCase):
         self.assertIn("Reported cost: 42 million EUR.", json.dumps(read_output))
         self.assertEqual(result["toolSummary"]["tools"], ["read", "write"])
         self.assertAlmostEqual(result["costUsd"], 3 * 0.0001345)
+        self.assertEqual(json.loads(output)["summary"], "OpenAI smoke")
+        self.assertFalse(escaped)
+
+    def test_charges_uses_local_text_and_reports_the_full_provider_cost(self):
+        result, seen, output, escaped = self._run("gpt-6.1-sol", "charges")
+        main = self._assert_requests(seen, "gpt-6.1-sol", "medium", {"read", "write", "web_fetch"})
+        self.assertEqual(len(main), 3)
+        self.assertEqual(len(seen), len(main))
+        self.assertEqual(result["toolSummary"]["tools"], ["read", "write"])
+        self.assertAlmostEqual(result["costUsd"], 3 * 0.00267)
         self.assertEqual(json.loads(output)["summary"], "OpenAI smoke")
         self.assertFalse(escaped)
 

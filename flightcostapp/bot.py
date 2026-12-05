@@ -42,6 +42,7 @@ from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .notify import tariff_batch_filename, tariff_draft_names
 from .tg import Bot, TgError, TgNotSent, TgRejected, TgTransportError, load_token
 
 HOME = Path(os.environ.get("FCA_BOT_DIR", "/srv/fca/bot"))
@@ -320,6 +321,8 @@ class SpoolDelivery:
     retries: int = 0
     next_attempt: float = 0
     detail: str = ""
+    pending_drafts: list[str] | None = None
+    export_attempts: int = 0
 
     def failed(self, *, known: bool) -> SpoolDelivery:
         if self.part == "notice":
@@ -864,6 +867,9 @@ class FcaBot:
                 msg = json.loads(p.read_text("utf-8"))
                 if not isinstance(msg, dict) or not isinstance(msg.get("attach"), (str, type(None))):
                     raise ValueError("ожидается объект с текстовым путём вложения")
+                drafts = tariff_draft_names(msg.get("drafts", ()))
+                if drafts and msg.get("attach"):
+                    raise ValueError("одиночное вложение несовместимо с пачкой черновиков")
             except (OSError, ValueError, RecursionError) as e:
                 print(f"ящик {p.name}: битое сообщение: {e}", file=sys.stderr)
                 p.unlink(missing_ok=True)
@@ -871,6 +877,19 @@ class FcaBot:
 
             key = f"spool:{p.name}"
             delivery = SpoolDelivery(**json.loads(self.db.get(key, "{}")))
+            if drafts and delivery.part == "text" and not delivery.in_flight:
+                pending = drafts if delivery.pending_drafts is None else delivery.pending_drafts
+                if pending and delivery.export_attempts <= len(SPOOL_RETRY_DELAYS):
+                    if delivery.next_attempt > time.time():
+                        continue
+                    failures = export_tariff_drafts(pending)
+                    count = delivery.export_attempts + 1
+                    delay = SPOOL_RETRY_DELAYS[count - 1] if failures and count <= len(SPOOL_RETRY_DELAYS) else 0
+                    delivery = replace(delivery, pending_drafts=failures, export_attempts=count,
+                                       next_attempt=time.time() + delay if delay else 0)
+                    self.db.put(key, json.dumps(asdict(delivery)))
+                    if delay:
+                        continue
             attachment = None
             while delivery.part != "done":
                 if delivery.in_flight:
@@ -917,7 +936,9 @@ class FcaBot:
 
             if delivery.part == "done":
                 p.unlink(missing_ok=True)
-                self.db.delete(key)
+                # Повторный запуск агента может положить ту же пачку после отправки.
+                if not drafts or p.name != tariff_batch_filename(drafts):
+                    self.db.delete(key)
 
     def _send_spool_part(self, p: Path, msg: dict, delivery: SpoolDelivery,
                          attachment: tuple[Path, bytes | None] | None) -> None:
@@ -928,7 +949,9 @@ class FcaBot:
         if delivery.part == "text":
             icon = {"warn": "🟡 ", "alert": "🔴 "}.get(str(msg.get("level")), "")
             # Кнопки из общего ящика не передаются: они дали бы доступ к приёмке.
-            self.bot.send(self.owner, icon + str(msg.get("text", ""))[:3900])
+            warning = (f"\nНе удалось сохранить для приёмки черновиков: {len(delivery.pending_drafts)}."
+                       if delivery.pending_drafts else "")
+            self.bot.send(self.owner, icon + str(msg.get("text", ""))[:3900 - len(warning)] + warning)
             return
         if attachment is not None:
             path, data = attachment
@@ -939,6 +962,19 @@ class FcaBot:
 
 
 DRAFTS = Path(os.environ.get("FCA_DRAFTS_DIR", "/srv/fca/master/export/drafts"))
+
+
+def export_tariff_drafts(names: list[str] | tuple[str, ...]) -> list[str]:
+    pending = []
+    for name in names:
+        try:
+            data = read_attachment(AGENT_OUT / name, roots=(AGENT_OUT,))
+        except (OSError, ValueError) as exc:
+            print(f"черновик {name}: ошибка чтения: {exc}", file=sys.stderr)
+            data = None
+        if data is None or not stash_draft(name, data):
+            pending.append(name)
+    return pending
 
 
 def stash_draft(name: str, data: bytes, drafts: Path | None = None) -> bool:
