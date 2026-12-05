@@ -1,7 +1,7 @@
 """FlightCost's public industry catalog and its packaged read-only snapshot."""
 
 from . import seo
-from .arena_seo import COPY as GUIDE_COPY, section_links
+from .arena_seo import COPY as GUIDE_COPY, cask_comparison_link, section_links
 
 PATH = "/arena"
 
@@ -26,6 +26,7 @@ def page(lang: str, *, probe: bool = False) -> str:
     body = f"""
 <div class="arena" id="arena" data-testid="arena">
   <div class="arena-title"><h1>{title}</h1><span id="arena-as-of"></span></div>
+  <p class="arena-context">{cask_comparison_link(lang, probe=probe)}</p>
   <nav id="arena-tabs" class="arena-tabs" aria-label="{title}"></nav>
   <div id="arena-status" class="arena-status" role="status">{loading}</div>
   <div class="arena-layout" id="arena-layout" hidden>
