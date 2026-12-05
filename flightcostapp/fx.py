@@ -85,6 +85,13 @@ def resolve_peg(store, currency: str, as_of) -> tuple[float | None, str]:
         if usd:
             return peg * usd, f"выведен через привязку к доллару ({peg} за USD)"
 
+    if currency == "NPR":
+        # Nepal Rastra Bank: https://www.nrb.org.np/forex
+        # Официальный паритет 1,6 NPR за INR. Курс INR/EUR берётся на дату расчёта.
+        inr = store.value("fx", "INR", as_of)
+        if inr:
+            return 1.6 * inr, "выведен через привязку к индийской рупии (1,6 за INR)"
+
     return None, "курса нет"
 
 

@@ -1,0 +1,17 @@
+# Кросс COP/EUR = действующая TRM (COP/USD) × справочный курс ЕЦБ (USD/EUR).
+# 5 декабря вступила в силу новая TRM. Для компонента USD/EUR использована последняя публикация ЕЦБ от 4 декабря.
+# ЕЦБ: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-11-23&endPeriod=2026-12-04&format=csvdata
+currency: COP
+source: Superintendencia Financiera de Colombia TRM и ЕЦБ EXR.D.USD.EUR.SP00.A
+source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/mcec-87by
+quotes:
+  - {date: "2026-12-05", per_eur: 3805.321912, kind: spot}
+  - {date: "2026-12-04", per_eur: 3799.176143, kind: spot}
+  - {date: "2026-12-03", per_eur: 3755.204199, kind: spot}
+  - {date: "2026-12-02", per_eur: 3789.39536, kind: spot}
+  - {date: "2026-12-01", per_eur: 3812.836339, kind: spot}
+  - {date: "2026-11-30", per_eur: 3811.222324, kind: spot}
+  - {date: "2026-11-27", per_eur: 3978.366173, kind: spot}
+  - {date: "2026-11-26", per_eur: 3984.901775, kind: spot}
+  - {date: "2026-11-25", per_eur: 3927.884805, kind: spot}
+  - {date: "2026-11-24", per_eur: 3843.540096, kind: spot}

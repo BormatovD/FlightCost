@@ -1,0 +1,4434 @@
+{
+  "icao": "LFML",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "Aéroport Marseille Provence – published airport tariff",
+  "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf",
+  "publisher": "Aéroport Marseille Provence",
+  "checked_at": "2026-12-05",
+  "icao_note": "Marseille Provence (LFML)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 27.5286,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 27.5286,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.55886,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 58.2388,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.1216,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 314.3188,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.67852,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 30.2247,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 30.2247,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.80947,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 63.9426,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.6232,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 345.1026,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 8.43054,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 41.2929,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 41.2929,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.83829,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 87.3582,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.6824,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 471.4782,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 11.51778,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 41.2929,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 41.2929,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.83829,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 87.3582,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.6824,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 471.4782,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 11.51778,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 17.028,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 17.028,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.5828,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 36.024,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.168,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 194.424,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.7496,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.9785,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 45.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.96,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 243.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.937,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.542,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.542,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.3742,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 54.036,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.752,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 291.636,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.1244,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.542,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.542,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.3742,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 54.036,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.752,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 291.636,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.1244,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.19,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.19,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.319,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 30.02,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.64,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 162.02,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.958,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 17.7375,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 17.7375,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.64875,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 37.525,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.3,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 202.525,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.9475,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.9785,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 45.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.96,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 243.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.937,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 21.285,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.9785,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 45.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.96,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 243.03,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.937,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.0615,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.0615,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.12115,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.517,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.244,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 137.717,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.3643,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 15.08397,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 15.08397,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.402097,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 31.91126,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.80632,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 172.22726,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.207354,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 18.09225,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 18.09225,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.681725,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 38.2755,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.366,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 206.5755,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.04645,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 18.09225,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 18.09225,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.681725,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 38.2755,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.366,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 206.5755,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.04645,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 9.72015,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 9.72015,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.903515,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 20.5637,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.8084,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 110.9837,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.71123,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1079
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.14664,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.14664,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.129064,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 25.69712,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.25984,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 138.68912,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.388048,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1079,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.57313,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.57313,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.354613,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 30.83054,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.71128,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 166.39454,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.064866,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.57313,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          13
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 14.57313,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.354613,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          13,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 30.83054,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.71128,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 166.39454,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.064866,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1.1 Redevance d’atterrissage, aircraft >6 t",
+      "source_url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=17",
+      "source_note": "Standard landing rate. Lighting is separate. Local landing time and 2021 national acoustic category required.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.marseille.aeroport.fr/fileadmin/user_upload/Professionnels/Compagnies/Guide_des_redevances_2026_guide_complet_V2.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Tarifs applicables à compter du 1er janvier 2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

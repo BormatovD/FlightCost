@@ -1,0 +1,199 @@
+{
+  "icao": "RCNN",
+  "valid_from": "2026-08-29",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Тариф на пользование государственными аэропортами Тайваня, приложение к ст. 15, MOTC 1150023398, Tainan, группа 3",
+  "publisher": "Ministry of Transportation and Communications, Taiwan",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423827&lan=C",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "TWD",
+      "certainty": "exact",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423827&lan=C",
+      "source_note": "Приложение к ст. 15, «安全服務費». Фиксированный сбор за ВС в категории паспортной MTOW. Ст. 8(2) определяет расчёт по максимальной взлётной массе за рейс. Платёж за обслуживание ВС при обычном внутреннем вылете с досмотром.",
+      "date_evidence": {
+        "date": "2026-08-29",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+        "where": "§ 13 Закона об общих нормах вступления в силу и § 16 тарифных правил. Таблица опубликована 27.08.2026 приказом MOTC 1150023398. Срок начинает течь со дня публикации.",
+        "quote": "法規明定自公布或發布日施行者，自公布或發布之日起算至第三日起發生效力。"
+      },
+      "rate": 644,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "mtow_t": [
+          0,
+          55
+        ]
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "TWD",
+      "certainty": "exact",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423827&lan=C",
+      "source_note": "Приложение к ст. 15, «安全服務費». Фиксированный сбор за ВС в категории паспортной MTOW. Ст. 8(2) определяет расчёт по максимальной взлётной массе за рейс. Платёж за обслуживание ВС при обычном внутреннем вылете с досмотром.",
+      "date_evidence": {
+        "date": "2026-08-29",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+        "where": "§ 13 Закона об общих нормах вступления в силу и § 16 тарифных правил. Таблица опубликована 27.08.2026 приказом MOTC 1150023398. Срок начинает течь со дня публикации.",
+        "quote": "法規明定自公布或發布日施行者，自公布或發布之日起算至第三日起發生效力。"
+      },
+      "rate": 1287,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "mtow_t": [
+          55,
+          100
+        ]
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "TWD",
+      "certainty": "exact",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423827&lan=C",
+      "source_note": "Приложение к ст. 15, «安全服務費». Фиксированный сбор за ВС в категории паспортной MTOW. Ст. 8(2) определяет расчёт по максимальной взлётной массе за рейс. Платёж за обслуживание ВС при обычном внутреннем вылете с досмотром.",
+      "date_evidence": {
+        "date": "2026-08-29",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+        "where": "§ 13 Закона об общих нормах вступления в силу и § 16 тарифных правил. Таблица опубликована 27.08.2026 приказом MOTC 1150023398. Срок начинает течь со дня публикации.",
+        "quote": "法規明定自公布或發布日施行者，自公布或發布之日起算至第三日起發生效力。"
+      },
+      "rate": 1931,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "mtow_t": [
+          100,
+          250
+        ]
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "TWD",
+      "certainty": "exact",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423827&lan=C",
+      "source_note": "Приложение к ст. 15, «安全服務費». Фиксированный сбор за ВС в категории паспортной MTOW. Ст. 8(2) определяет расчёт по максимальной взлётной массе за рейс. Платёж за обслуживание ВС при обычном внутреннем вылете с досмотром.",
+      "date_evidence": {
+        "date": "2026-08-29",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+        "where": "§ 13 Закона об общих нормах вступления в силу и § 16 тарифных правил. Таблица опубликована 27.08.2026 приказом MOTC 1150023398. Срок начинает течь со дня публикации.",
+        "quote": "法規明定自公布或發布日施行者，自公布或發布之日起算至第三日起發生效力。"
+      },
+      "rate": 3218,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "mtow_t": [
+          250,
+          650
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "code": "security",
+      "where": "Дата публикации действующей редакции, приказ MOTC 1150023398",
+      "source_url": "https://motclaw.motc.gov.tw/webMotcLaw2018/Law/History?LawID=J0027038&type=-1"
+    },
+    {
+      "code": "security",
+      "where": "Ст. 2, 4, 6, 10, 15, 16, обязательность, режим и исключения",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0090019"
+    },
+    {
+      "code": "security",
+      "where": "Официальное исправление к приложению",
+      "source_url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032186/ch06/type7/gov50/num20/Eg.pdf"
+    },
+    {
+      "code": "security",
+      "where": "Наименование аэропорта и код ИКАО",
+      "source_url": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2005-26_2026_10_29/eAIP/RC-AD%201.3-zh-TW.html"
+    },
+    {
+      "code": "security",
+      "where": "CAA, подчинённость аэропортов островных отделений",
+      "source_url": "https://www.caa.gov.tw/Article.aspx?a=532&lang=1"
+    },
+    {
+      "code": "security",
+      "where": "Статистика работы аэропортов, октябрь 2026",
+      "source_url": "https://www.caa.gov.tw/FileAtt.ashx?id=42027&lang=1"
+    },
+    {
+      "code": "security",
+      "where": "Ст. 8(2). Сбор за безопасность на рейс по MTOW. Ст. 12. CAA выставляет платёжное требование пользователю.",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0090019"
+    },
+    {
+      "code": "security",
+      "where": "Ряд ЦБ Тайваня для дневного пересчёта TWD/USD.",
+      "source_url": "https://www.cbc.gov.tw/en/lp-700-2.html"
+    },
+    {
+      "code": "security",
+      "where": "Ряд ЕЦБ для дневного пересчёта USD/EUR. Кросс 04.12.2026 равен 35,6227781 TWD/EUR.",
+      "source_url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A"
+    }
+  ],
+  "doubts": [
+    "Проверенный сценарий — обычный внутренний пассажирский вылет национального перевозчика с предполётным досмотром. Исключения для технической посадки или возврата без повторного досмотра требуют отдельного сценария.",
+    "Ставка за рейс определяется весовой категорией в килограммах. Округление MTOW до полной тонны для выбора этой категории не требуется.",
+    "Тарифы за посадку и стоянку, зависящие от числа расчётных тонн, требуют отдельного подтверждения порядка учёта неполной тонны."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка за пределами проверенного тарифа и сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка за пределами проверенного тарифа и сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка за пределами проверенного тарифа и сценария."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "icao": "EPBY",
+  "valid_from": "2023-12-31",
+  "map_node": "src_airport_tariff",
+  "source": "Bydgoszcz Airport aeronautical tariffs",
+  "publisher": "Bydgoszcz Airport",
+  "source_url": "https://plb.pl/content/uploads/2023/12/Cennik_op_at_lotniskowych_2023_-_wersja_angielska_6.pdf",
+  "checked_at": "2026-12-05",
+  "icao_note": "Bydgoszcz Airport (EPBY), eAIP Poland AD 2 and GEN 4.1.1.",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          0,
+          1.4999999999999998
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "source": "§4 Bydgoszcz Parking",
+      "source_url": "https://plb.pl/content/uploads/2023/12/Cennik_op_at_lotniskowych_2023_-_wersja_angielska_6.pdf#page=3",
+      "source_note": "Standard short stay; below 90 minutes free, from 90 minutes inclusive pay first 24 h at rounded-up MTOW. Latest operator publication supersedes stale AIP 2021 tariff.",
+      "date_evidence": {
+        "date": "2023-12-31",
+        "url": "https://plb.pl/content/uploads/2023/12/Cennik_op_at_lotniskowych_2023_-_wersja_angielska_6.pdf#page=11",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "THIS SCHEDULE OF CHARGES WILL BECOME EFFECTIVE AS OF 31.12.2023"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 9,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          1.4999999999999998,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "§4 Bydgoszcz Parking",
+      "source_url": "https://plb.pl/content/uploads/2023/12/Cennik_op_at_lotniskowych_2023_-_wersja_angielska_6.pdf#page=3",
+      "source_note": "Standard short stay; below 90 minutes free, from 90 minutes inclusive pay first 24 h at rounded-up MTOW. Latest operator publication supersedes stale AIP 2021 tariff.",
+      "date_evidence": {
+        "date": "2023-12-31",
+        "url": "https://plb.pl/content/uploads/2023/12/Cennik_op_at_lotniskowych_2023_-_wersja_angielska_6.pdf#page=11",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "THIS SCHEDULE OF CHARGES WILL BECOME EFFECTIVE AS OF 31.12.2023"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

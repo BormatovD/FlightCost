@@ -1,0 +1,138 @@
+{
+  "icao": "EPZG",
+  "valid_from": "2024-11-01",
+  "map_node": "src_airport_tariff",
+  "source": "Zielona Góra Babimost Airport aeronautical tariffs",
+  "publisher": "Zielona Góra Babimost Airport",
+  "source_url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf",
+  "checked_at": "2026-12-05",
+  "icao_note": "Zielona Góra Babimost Airport (EPZG), eAIP Poland AD 2 and GEN 4.1.15.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 35,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          5,
+          1000
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "§2.1 PPL standard landing",
+      "source_url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=3",
+      "source_note": "Latest PPL tariff, paid regular aircraft >5 t, certified MTOW rounded up to whole tonne; outside discounts.",
+      "date_evidence": {
+        "date": "2024-11-01",
+        "url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "Effective as of 1 November 2024"
+      }
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          5,
+          1000
+        ],
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "source": "§2.3 PPL standard parking",
+      "source_url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=4",
+      "source_note": "First 3 h inclusive free; parking per started tonne for aircraft MTOM >5 t for first started 24 h.",
+      "date_evidence": {
+        "date": "2024-11-01",
+        "url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "Effective as of 1 November 2024"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 4,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          5,
+          1000
+        ],
+        "park_h": [
+          3,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "§2.3 PPL standard parking",
+      "source_url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=4",
+      "source_note": "First 3 h inclusive free; parking per started tonne for aircraft MTOM >5 t for first started 24 h.",
+      "date_evidence": {
+        "date": "2024-11-01",
+        "url": "https://www.polish-airports.com/uploads/user_files/zielona-gora/EPZG_airport_charges.pdf#page=2",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "Effective as of 1 November 2024"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

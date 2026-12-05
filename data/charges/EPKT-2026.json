@@ -1,0 +1,111 @@
+{
+  "icao": "EPKT",
+  "valid_from": "2026-12-01",
+  "map_node": "src_airport_tariff",
+  "source": "Katowice Airport aeronautical tariffs",
+  "publisher": "Katowice Airport",
+  "source_url": "https://www.katowice-airport.com/upload/public/materials/pages/478ecc8b39df/DTToJNdmJM1xA3YSllxf2uAqJ8TeTaXaaf60UtJA.pdf",
+  "checked_at": "2026-12-05",
+  "icao_note": "Katowice Airport (EPKT), eAIP Poland AD 2 and GEN 4.1.4.",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          0,
+          4
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "source": "§6 Standard aircraft parking",
+      "source_url": "https://www.katowice-airport.com/upload/public/materials/pages/478ecc8b39df/DTToJNdmJM1xA3YSllxf2uAqJ8TeTaXaaf60UtJA.pdf#page=7",
+      "source_note": "For non-home-base aircraft. First 4 h inclusive free; charge for each commenced tonne and 24 hours.",
+      "date_evidence": {
+        "date": "2026-12-01",
+        "url": "https://www.katowice-airport.com/upload/public/materials/pages/478ecc8b39df/DTToJNdmJM1xA3YSllxf2uAqJ8TeTaXaaf60UtJA.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "The changes are effective from 01.12.2026"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 12,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          4,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "§6 Standard aircraft parking",
+      "source_url": "https://www.katowice-airport.com/upload/public/materials/pages/478ecc8b39df/DTToJNdmJM1xA3YSllxf2uAqJ8TeTaXaaf60UtJA.pdf#page=7",
+      "source_note": "For non-home-base aircraft. First 4 h inclusive free; charge for each commenced tonne and 24 hours.",
+      "date_evidence": {
+        "date": "2026-12-01",
+        "url": "https://www.katowice-airport.com/upload/public/materials/pages/478ecc8b39df/DTToJNdmJM1xA3YSllxf2uAqJ8TeTaXaaf60UtJA.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "The changes are effective from 01.12.2026"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
