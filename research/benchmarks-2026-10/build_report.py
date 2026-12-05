@@ -20,6 +20,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
+import _report  # noqa: E402
 from _report import (ARTICLE_CSS, Sources, T, Tr, article_title, calc_badge, curname, e, line_chart, mark, money, money_tip, n,  # noqa: E402
                      page, write_all)
 
@@ -225,6 +226,20 @@ def build() -> str:
         "Fallstricke umgeht, soweit offene Daten es erlauben. Wir aktualisieren es jedes Jahr.")}</p>"""
 
     # ── 2. теория ─────────────────────────────────────────────────────────
+    cask_href = f"/{_report.LANG}/arena/airlines#cask-comparison"
+    cask_label = T(
+        "Сравнение Ryanair и Wizz Air за 2026 финансовый год",
+        "The comparison of Ryanair and Wizz Air for the 2026 financial year",
+        "Der Vergleich von Ryanair und Wizz Air für das Geschäftsjahr 2026",
+    )
+    cask_copy = T(
+        "показывает, как меняется порядок двух авиакомпаний, если из себестоимости кресло-километра "
+        "исключить расходы на топливо.",
+        "shows how the two airlines change places when fuel is excluded from cost per seat-kilometre.",
+        "zeigt, wie die beiden Fluggesellschaften die Plätze tauschen, wenn die Treibstoffkosten aus den "
+        "Kosten je Sitzkilometer herausgerechnet werden.",
+    )
+    cask_example = f'<p><a href="{cask_href}">{e(cask_label)}</a> {e(cask_copy)}</p>'
     theory = f"""<section><h2>{T("Что сравнивают", "What is compared", "Was verglichen wird")}</h2>
 <p>{T("В основе почти всех бенчмарков — несколько удельных показателей. Кресло-километр (ASK) — одно кресло, "
       "провезённое на один километр, занято оно или нет; это мера предложения. Пассажиро-километр (RPK) — один пассажир "
@@ -266,7 +281,8 @@ def build() -> str:
       ". Поэтому вокруг этих простых формул выросла целая экосистема — с методиками, поправками и спорами.",
       ". That is why a whole ecosystem of methods, adjustments and arguments has grown around these simple formulas.",
       ". Deshalb ist um diese einfachen Formeln ein ganzes Ökosystem aus Methoden, Korrekturen und Streitfragen "
-      "entstanden.")}</p></section>"""
+      "entstanden.")}</p>
+{cask_example}</section>"""
 
     # ── 3. какие бывают ───────────────────────────────────────────────────
     src_rows = [

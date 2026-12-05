@@ -21,8 +21,14 @@ EXAMPLES = {
     "mro": ("revenue", ("lufthansa-technik", "afi-klm-em", "sia-engineering")),
 }
 AIRCRAFT_LINKS = (("A320", "Airbus A320"), ("A21N", "Airbus A321neo"))
+CASK_ANCHOR = "cask-comparison"
+CASK_PATH = f"/arena/airlines#{CASK_ANCHOR}"
 CASK_CARRIERS = ("ryanair", "wizz-air")
 CASK_PERIOD = ("2025-04-01", "2026-03-31")
+# Wizz Air F26 Final Results, p. 9, Operating expenses table.
+WIZZ_F26_CASK_SOURCE = "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2026.pdf#page=9"
+WIZZ_F26_REPORTED_CASK = (4.35, 3.02)
+WIZZ_F26_FINANCE_EUR_M = 194.2
 CASK_INPUTS = {
     "operating_expense": ("currency", "EUR"),
     "fuel_expense": ("currency", "EUR"),
@@ -37,16 +43,19 @@ COPY = {
         "sections": "Разделы Арены и первоисточники",
         "organization": "Организация", "period": "Отчётный период", "source": "Первоисточник",
         "as_of": "Данные на", "aircraft_unit": "ВС", "aircraft_cards": "Карточки типов ВС",
-        "cask_heading": "Сравнение CASK Ryanair и Wizz Air",
+        "cask_heading": "CASK Ryanair и Wizz Air с топливом и без топлива",
         "cask_period": ("Данные двух групп за один финансовый год, с {start} по {end}. "
                         "Значения в евроцентах за предложенный кресло-километр (ASK)."),
+        "cask_basis": "База расчёта",
+        "cask_operating": "Операционные расходы",
+        "cask_reported": "По отчёту Wizz Air",
         "cask_columns": ("CASK с топливом", "CASK без топлива"),
         "cask_report": "Отчёт FY2026",
         "cask_method": ("Делим операционные расходы на предложенные кресло-километры. "
                         "Для CASK без топлива сначала вычитаем расходы на топливо по отчёту."),
         "cask_scope": ("Для Ryanair пересчитываем в километры округлённые кресло-мили из отчёта. "
-                       "В итоговый CASK Wizz Air из отчёта также входят чистые финансовые расходы. "
-                       "Для обеих групп в таблице используем операционные расходы."),
+                       "В оба отчётных показателя CASK Wizz Air входит разница между финансовыми расходами "
+                       "и финансовыми доходами. За FY2026 эта разница составила {finance} млн евро."),
         "cask_guide": "Методика сравнения авиакомпаний",
         "airlines": (
             "Сравнение авиакомпаний по отчётности",
@@ -88,13 +97,16 @@ COPY = {
         "cask_heading": "Ryanair and Wizz Air CASK with and without fuel",
         "cask_period": ("Both groups report for the same financial year, from {start} to {end}. "
                         "Figures are in euro cents per available seat-kilometre (ASK)."),
+        "cask_basis": "Calculation basis",
+        "cask_operating": "Operating expenses",
+        "cask_reported": "As reported by Wizz Air",
         "cask_columns": ("CASK with fuel", "CASK excluding fuel"),
         "cask_report": "FY2026 report",
         "cask_method": ("We divide operating expenses by available seat-kilometres. "
                         "For ex-fuel CASK, we first subtract reported fuel expenses."),
         "cask_scope": ("Ryanair reports rounded available seat-miles, which we convert to kilometres. "
-                       "Wizz Air's published total CASK also includes net finance costs. "
-                       "The table uses operating expenses for both groups."),
+                       "Both CASK figures published by Wizz Air include finance expenses less finance income. "
+                       "That difference was EUR {finance} million in FY2026."),
         "cask_guide": "How we compare airlines",
         "airlines": (
             "Airline financial and operating comparisons",
@@ -133,16 +145,19 @@ COPY = {
         "sections": "Arena-Bereiche und Quellen",
         "organization": "Organisation", "period": "Berichtszeitraum", "source": "Primärquelle",
         "as_of": "Datenstand", "aircraft_unit": "Flugzeuge", "aircraft_cards": "Flugzeugtypen im Profil",
-        "cask_heading": "CASK-Vergleich von Ryanair und Wizz Air",
+        "cask_heading": "CASK von Ryanair und Wizz Air mit und ohne Treibstoff",
         "cask_period": ("Beide Konzerne berichten über dasselbe Geschäftsjahr vom {start} bis zum {end}. "
                         "Die Werte sind in Eurocent je angebotenem Sitzplatzkilometer (ASK) angegeben."),
+        "cask_basis": "Berechnungsbasis",
+        "cask_operating": "Betriebliche Aufwendungen",
+        "cask_reported": "Laut Wizz Air",
         "cask_columns": ("CASK mit Treibstoff", "CASK ohne Treibstoff"),
         "cask_report": "Bericht zum GJ 2026",
         "cask_method": ("Wir teilen die betrieblichen Aufwendungen durch die angebotenen Sitzplatzkilometer. "
                         "Für den CASK ohne Treibstoff ziehen wir vorher die ausgewiesenen Treibstoffkosten ab."),
         "cask_scope": ("Ryanair meldet gerundete angebotene Sitzplatzmeilen, die wir in Kilometer umrechnen. "
-                       "Der von Wizz Air ausgewiesene Gesamt-CASK enthält zusätzlich Nettofinanzierungskosten. "
-                       "Die Tabelle verwendet für beide Konzerne die betrieblichen Aufwendungen."),
+                       "Beide von Wizz Air veröffentlichten CASK-Werte enthalten die Differenz aus "
+                       "Finanzierungsaufwendungen und Finanzerträgen. Im Geschäftsjahr 2026 betrug sie {finance} Mio. EUR."),
         "cask_guide": "Methodik des Airline-Vergleichs",
         "airlines": (
             "Fluggesellschaften im Kennzahlenvergleich",
@@ -252,10 +267,22 @@ def section_links(lang: str, *, current: str | None = None, probe: bool = False)
     return f'<nav class="chips" aria-label="{seo.esc(text["sections"])}">{links}</nav>'
 
 
+def cask_comparison_link(lang: str, *, probe: bool = False) -> str:
+    return _link(f"/{lang}{CASK_PATH}", COPY[lang]["cask_heading"], probe=probe)
+
+
 def _time(value: str, lang: str) -> str:
     day = date.fromisoformat(value)
     label = day.isoformat() if lang == "en" else day.strftime("%d.%m.%Y")
     return f'<time datetime="{day.isoformat()}">{label}</time>'
+
+
+def _cask_row(lang: str, carrier: str, basis: str, costs: tuple[float, float], source: str,
+              lowest: tuple[bool, bool] = (False, False)) -> str:
+    figures = "".join(f'<td class="{"r cask-lower" if lower else "r"}">{seo.num(cost, lang, 2)}</td>'
+                      for cost, lower in zip(costs, lowest, strict=True))
+    return (f'<tr><th scope="row" class="tx">{carrier}</th><td class="tx">{seo.esc(basis)}</td>'
+            f'{figures}<td class="tx">{source}</td></tr>')
 
 
 def _airline_cask_example(lang: str, *, probe: bool) -> str:
@@ -266,23 +293,25 @@ def _airline_cask_example(lang: str, *, probe: bool) -> str:
     start, end = (_time(value, lang) for value in CASK_PERIOD)
     period = seo.esc(text["cask_period"]).format(start=start, end=end)
     headings = "".join(f'<th scope="col">{seo.esc(label)}</th>'
-                       for label in (text["organization"], *text["cask_columns"], text["source"]))
+                       for label in (text["organization"], text["cask_basis"], *text["cask_columns"], text["source"]))
     lowest_total = min(total for _, _, total, _, _ in rows)
     lowest_ex_fuel = min(ex_fuel for _, _, _, ex_fuel, _ in rows)
     entries = []
     for key, name, total, ex_fuel, url in rows:
         carrier = _link(f"/{lang}/arena?" + urlencode({"org": key}), name, probe=probe)
         source = _link(url, text["cask_report"])
-        total_class = "r cask-lower" if total == lowest_total else "r"
-        ex_fuel_class = "r cask-lower" if ex_fuel == lowest_ex_fuel else "r"
-        entries.append(f'<tr><td class="tx">{carrier}</td><td class="{total_class}">{seo.num(total, lang, 2)}</td>'
-                       f'<td class="{ex_fuel_class}">{seo.num(ex_fuel, lang, 2)}</td><td class="tx">{source}</td></tr>')
+        entries.append(_cask_row(lang, carrier, text["cask_operating"], (total, ex_fuel), source,
+                                 (total == lowest_total, ex_fuel == lowest_ex_fuel)))
+        if key == "wizz-air":
+            reported_source = _link(WIZZ_F26_CASK_SOURCE, text["cask_report"])
+            entries.append(_cask_row(lang, carrier, text["cask_reported"], WIZZ_F26_REPORTED_CASK, reported_source))
     method = _link(f"/{lang}/research/benchmarks-2026-10", text["cask_guide"], probe=probe)
-    return (f'<section aria-labelledby="cask-comparison"><h2 id="cask-comparison">{seo.esc(text["cask_heading"])}</h2>'
+    scope = seo.esc(text["cask_scope"]).format(finance=seo.num(WIZZ_F26_FINANCE_EUR_M, lang, 1))
+    return (f'<section aria-labelledby="{CASK_ANCHOR}"><h2 id="{CASK_ANCHOR}">{seo.esc(text["cask_heading"])}</h2>'
             f'<p>{period}</p><div class="tw"><table><thead><tr>{headings}</tr></thead>'
             f'<tbody>{"".join(entries)}</tbody></table></div>'
             f'<p>{seo.esc(text["cask_method"])}</p>'
-            f'<p class="dim">{seo.esc(text["cask_scope"])}</p><p>{method}</p></section>')
+            f'<p class="dim">{scope}</p><p>{method}</p></section>')
 
 
 def _organization_examples(lang: str, section: str, *, probe: bool) -> str:

@@ -2545,7 +2545,7 @@ def llms(types: list[dict]) -> str:
     """llms.txt — краткое описание сайта для ИИ-ассистентов (llmstxt.org)."""
     from .arena import COPY as ARENA_COPY, PATH as ARENA_PATH
     from .arena_seo import COPY as GUIDE_COPY
-    from .arena_seo import PATHS as GUIDE_PATHS, SECTIONS
+    from .arena_seo import CASK_PATH, CASK_PERIOD, PATHS as GUIDE_PATHS, SECTIONS
     from .research import find, sitemap_ready
     from .route_pages import CASES, COPY as ROUTE_COPY, route_name
 
@@ -2558,6 +2558,10 @@ def llms(types: list[dict]) -> str:
         f"- [{GUIDE_COPY[lang]['hub']}]({base}/{lang}{ARENA_PATH}) — {ARENA_COPY[lang][1]}"
         for lang in langs
     ]
+    for lang in langs:
+        guide = GUIDE_COPY[lang]
+        period = guide["cask_period"].format(start=CASK_PERIOD[0], end=CASK_PERIOD[1])
+        arena_links.append(f"- [{guide['cask_heading']}]({base}/{lang}{CASK_PATH}) — {period}")
     for section, path in zip(SECTIONS, GUIDE_PATHS, strict=True):
         for lang in langs:
             title, desc, *_ = GUIDE_COPY[lang][section]
