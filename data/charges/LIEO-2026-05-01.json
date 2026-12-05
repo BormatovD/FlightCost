@@ -1,0 +1,236 @@
+{
+  "icao": "LIEO",
+  "valid_from": "2026-05-01",
+  "map_node": "src_airport_tariff",
+  "source": "GEASAR – published regulated airport charges",
+  "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+  "publisher": "GEASAR",
+  "checked_at": "2026-12-05",
+  "icao_note": "Olbia Costa Smeralda (LIEO)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 2.23,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3542600896860986
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.geasar.it/corporate/tariffe-aeroportuali/",
+        "where": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027",
+        "quote": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027"
+      },
+      "source_note": "Progressive bands: EUR 2.23 per tonne up to 25, EUR 3.02 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-06-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.47,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3481781376518218
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          3,
+          6
+        ]
+      },
+      "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.geasar.it/corporate/tariffe-aeroportuali/",
+        "where": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027",
+        "quote": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027"
+      },
+      "source_note": "Progressive bands: EUR 2.47 per tonne up to 25, EUR 3.33 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-06-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.9,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3517241379310345
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          6,
+          8
+        ]
+      },
+      "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.geasar.it/corporate/tariffe-aeroportuali/",
+        "where": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027",
+        "quote": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027"
+      },
+      "source_note": "Progressive bands: EUR 2.90 per tonne up to 25, EUR 3.92 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-06-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.47,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3481781376518218
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          8,
+          10
+        ]
+      },
+      "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.geasar.it/corporate/tariffe-aeroportuali/",
+        "where": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027",
+        "quote": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027"
+      },
+      "source_note": "Progressive bands: EUR 2.47 per tonne up to 25, EUR 3.33 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-06-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.23,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3542600896860986
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          10,
+          12
+        ]
+      },
+      "source_url": "https://www.geasar.it/wp-content/uploads/2026/12/OLB_Diritti_1-05-2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.geasar.it/corporate/tariffe-aeroportuali/",
+        "where": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027",
+        "quote": "Tariffe Aeroportuali applicabili dal 1.05.2026 al 31.05.2027"
+      },
+      "source_note": "Progressive bands: EUR 2.23 per tonne up to 25, EUR 3.02 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-06-01"
+    }
+  ],
+  "valid_to": "2027-06-01",
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

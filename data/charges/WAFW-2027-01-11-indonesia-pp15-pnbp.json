@@ -1,0 +1,97 @@
+{
+  "icao": "WAFW",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "publisher": "Pemerintah Republik Indonesia and Kementerian Perhubungan",
+  "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2027-01-11",
+  "source": "PP 15/2016, приложение C–D, PM 81/2016, Syukuran Aminuddin Amir · после временной программы 2026/27",
+  "evidence": [
+    {
+      "code": "landing",
+      "source_url": "https://peraturan.bpk.go.id/Details/5736/pp-no-15-tahun-2016",
+      "where": "Реестр BPK, PP15/2016 продолжает действовать."
+    },
+    {
+      "code": "applicability",
+      "source_url": "https://hubud.kemenhub.go.id/obu/denpasar/news/kemenhub-berikan-stimulus-penurunan-harga-tiket-pesawat-pada-periode-nataru-20262027",
+      "where": "DJPU ограничивает временный режим рейсами 22.12.2026–10.01.2027 включительно."
+    }
+  ],
+  "rules": [
+    {
+      "currency": "IDR",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2027-01-11",
+        "url": "https://hubud.kemenhub.go.id/obu/denpasar/news/kemenhub-berikan-stimulus-penurunan-harga-tiket-pesawat-pada-periode-nataru-20262027",
+        "where": "Первый день после окончания временной программы; действует базовая ставка PP15/2016.",
+        "quote": "periode penerbangan 22 Desember 2026 hingga 10 Januari 2027"
+      },
+      "rate": 1,
+      "mass_bands": [
+        [
+          0,
+          2500
+        ],
+        [
+          40,
+          3500
+        ]
+      ],
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "revenue_landing": true,
+        "mtow_t": [
+          0,
+          100
+        ]
+      },
+      "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf#page=181",
+      "source_note": "PP 15/2016, приложение C.1.a.3, и PM 81/2016, ст. 11. Начатые тонны паспортной MTOW.",
+      "valid_from": "2027-01-11"
+    },
+    {
+      "currency": "IDR",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2027-01-11",
+        "url": "https://hubud.kemenhub.go.id/obu/denpasar/news/kemenhub-berikan-stimulus-penurunan-harga-tiket-pesawat-pada-periode-nataru-20262027",
+        "where": "Первый день после окончания временной программы; действует базовая ставка PP15/2016.",
+        "quote": "periode penerbangan 22 Desember 2026 hingga 10 Januari 2027"
+      },
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "events": "turnaround",
+      "rate": 300,
+      "threshold": 0,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "return_technical": false,
+        "stand": "apron",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_url": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20250904134848.20210710073908.PM_15_TAHUN_2016_TENTANG_JENIS_DAN_TARIF_ATAS_PNBP_YANG_BERLAKU_PADA_KEMENTERIAN_PERHUBUNGAN_compressed.pdf#page=183",
+      "source_note": "PP 15/2016, приложение D.1.c, и PM 81/2016, ст. 13. Открытая стоянка с block-on до block-off. Каждая начатая тонна паспортной MTOW и каждый начатый час.",
+      "valid_from": "2027-01-11",
+      "requires_parking_duration": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "icao": "YKUB",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Kubin — TSIRC adopted landing fees FY2026/27",
+  "publisher": "Torres Strait Island Regional Council",
+  "source_url": "https://tsirc.qld.gov.au/wp-content/uploads/2026/04/Agenda-Reports-May-2026-Ordinary-Council-Mtg-website-copy.pdf#page=110",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "AUD",
+      "rate": 13.636363636363635,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "mtow_t": [
+          1.001,
+          900
+        ]
+      },
+      "source_url": "https://tsirc.qld.gov.au/wp-content/uploads/2026/04/Agenda-Reports-May-2026-Ordinary-Council-Mtg-website-copy.pdf#page=110",
+      "source_note": "Airport Landing Fees, all airports and aircraft types. Опубликовано 15,00 AUD с GST на метрическую тонну паспортной MTOW, пропорционально. Агент по выставлению счетов подтверждает ставку без GST и минимум 13,64 AUD; применяем на массы выше 1,001 т.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://tsirc.qld.gov.au/wp-content/uploads/2026/04/Agenda-Reports-May-2026-Ordinary-Council-Mtg-website-copy.pdf#page=89",
+        "where": "Item 8.2, Timelines и Rates and Charges Register, решение C24-28/2026-5/8.2",
+        "quote": "Implementation from 1 July 2026 following Council adoption"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.hinterlandaviation.com.au/torres-strait/"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Решение совета о принятии ставок из приложения",
+      "source_url": "https://tsirc.qld.gov.au/wp-content/uploads/2026/04/CONFIRMED-MINUTES-Ordinary-Council-Mtg-May-2026.pdf#page=6"
+    },
+    {
+      "code": "landing",
+      "where": "TSIRC, оператор 11 островных аэропортов",
+      "source_url": "https://tsirc.qld.gov.au/our-work/roads-and-services/seaports-airports-and-roads/"
+    },
+    {
+      "code": "landing",
+      "where": "Агент Avdata, аэропорт и выставляемая текущая ставка",
+      "source_url": "https://avdata.com.au/airport-charge-rates"
+    },
+    {
+      "code": "landing",
+      "where": "Hinterland Aviation, опубликованная сеть и периодичность регулярных рейсов",
+      "source_url": "https://www.hinterlandaviation.com.au/schedule/"
+    },
+    {
+      "code": "landing",
+      "where": "Hinterland Aviation, действующий маршрутный список для регулярных островных рейсов",
+      "source_url": "https://www.hinterlandaviation.com.au/wp-content/uploads/2025/06/TorresStraitScheduleJune25.pdf#page=1"
+    },
+    {
+      "code": "landing",
+      "where": "Действующая схема регулярных сообщений TMR",
+      "source_url": "https://www.tmr.qld.gov.au/LocalFareScheme"
+    }
+  ],
+  "doubts": [
+    "Обычный регулярный внутренний пассажирский рейс самолёта на одном из 11 аэродромов TSIRC. Horn Island является базой перевозчика, но управляется другой организацией. Сумма без GST."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

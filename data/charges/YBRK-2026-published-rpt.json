@@ -1,0 +1,120 @@
+{
+  "icao": "YBRK",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Rockhampton — adopted commercial charges FY2026/27",
+  "publisher": "Rockhampton Regional Council",
+  "source_url": "https://www.rockhamptonregion.qld.gov.au/files/assets/public/v/1/corporate-services/finance/fees-amp-charges/20262027/airprot.pdf#page=1",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 27.27272727272727,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.rockhamptonregion.qld.gov.au/files/assets/public/v/1/corporate-services/finance/fees-amp-charges/20262027/airprot.pdf#page=1",
+      "source_note": "AIR001. Domestic PSC, 30 AUD с GST. За каждого прибывающего и вылетающего местного пассажира. Ставка без GST единой статьёй passenger.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.rockhamptonregion.qld.gov.au/AboutCouncil/Finance-Rates-and-Budget/Fees-and-Charges",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "operative as at the 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "AUD",
+      "rate": 14.545454545454545,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "mtow_t": [
+          4,
+          89.999
+        ]
+      },
+      "source_url": "https://www.rockhamptonregion.qld.gov.au/files/assets/public/v/1/corporate-services/finance/fees-amp-charges/20262027/airprot.pdf#page=1",
+      "source_note": "AIR004. Гражданский самолёт строго больше 4 и меньше 90 т, pay by account. 16 AUD с GST за тонну опубликованной MTOW. На этом диапазоне аэропортовый месячный минимум меньше сбора одной посадки.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.rockhamptonregion.qld.gov.au/AboutCouncil/Finance-Rates-and-Budget/Fees-and-Charges",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "operative as at the 1 July 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.rockhamptonairport.com.au/Travelling/Flight-Schedules"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    }
+  ],
+  "doubts": [
+    "Внутренний регулярный рейс без отдельного договора. Без ставок за досмотр по соглашению и парковки с различием по месту стоянки."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

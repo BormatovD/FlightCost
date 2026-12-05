@@ -1,0 +1,91 @@
+{
+  "icao": "NZDN",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Dunedin — Aeronautical Conditions of Use version 3",
+  "publisher": "Dunedin International Airport Limited",
+  "source_url": "https://www.dunedinairport.co.nz/assets/Aeronautical-Conditions-of-Use-Version-3.pdf#page=24",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "NZD",
+      "rate": 7.41,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source_url": "https://www.dunedinairport.co.nz/assets/Aeronautical-Conditions-of-Use-Version-3.pdf#page=24",
+      "source_note": "Base Terminal Charge для турбовинтовых и реактивных самолётов одинаков. На местного прибывающего или вылетающего пассажира, без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.dunedinairport.co.nz/assets/Aeronautical-Conditions-of-Use-Version-3.pdf#page=27",
+        "where": "Schedule 10, дата версии 3; Schedule 8, 1 July 26",
+        "quote": "3 1 July 2026 Annual pricing update"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://www.aip.net.nz/"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.dunedinairport.co.nz/"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    }
+  ],
+  "doubts": [
+    "Терминальная базовая ставка обычного регулярного рейса, одинаковая для Jet и Turboprop. Airfield Component и Development Charges зависят от типа силовой установки, который не передаётся в этом наборе правил."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

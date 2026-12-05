@@ -1,0 +1,84 @@
+{
+  "icao": "LIPH",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "Aeroporto di Treviso / Gruppo SAVE – published regulated airport charges",
+  "source_url": "https://www.trevisoairport.it/media/wysiwyg/TSF/Societa-trasparente/Aviation/diritti-e-corrispettivi/Aeroporto_di_Treviso_-_Corrispettivi_2026_in_vigore.pdf#page=2",
+  "publisher": "Aeroporto di Treviso / Gruppo SAVE",
+  "checked_at": "2026-12-05",
+  "icao_note": "Treviso Sant’Angelo (LIPH)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 7.51,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.2609853528628496
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.trevisoairport.it/media/wysiwyg/TSF/Societa-trasparente/Aviation/diritti-e-corrispettivi/Aeroporto_di_Treviso_-_Corrispettivi_2026_in_vigore.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.trevisoairport.it/it_it/societa-trasparente/diritti-corrispettivi",
+        "where": "Diritti e Corrispettivi 2026 – in vigore dal 01/01/2026",
+        "quote": "Diritti e Corrispettivi 2026 – in vigore dal 01/01/2026"
+      },
+      "source_note": "Progressive bands: EUR 7.51 per tonne up to 25, EUR 9.47 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "valid_to": "2027-01-01",
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

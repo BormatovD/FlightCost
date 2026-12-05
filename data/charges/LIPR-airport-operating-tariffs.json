@@ -1,0 +1,120 @@
+{
+  "icao": "LIPR",
+  "valid_from": "2026-08-01",
+  "map_node": "src_airport_tariff",
+  "source": "AIRiminum – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://riminiairport.com/wp-content/uploads/2026/07/Tabella-%E2%80%93-tariffe-aeroportuali-e-handling-fees-in-vigore-dal-1-agosto-2026-ITA.pdf",
+  "publisher": "AIRiminum",
+  "checked_at": "2026-12-05",
+  "icao_note": "Rimini Miramare (LIPR)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 2.45,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.4163265306122448
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://riminiairport.com/wp-content/uploads/2026/07/Tabella-%E2%80%93-tariffe-aeroportuali-e-handling-fees-in-vigore-dal-1-agosto-2026-ITA.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-08-01",
+        "url": "https://riminiairport.com/it/airiminum-2014/tariffe/",
+        "where": "Tariffe che entreranno in vigore dal 1 agosto 2026",
+        "quote": "Tariffe che entreranno in vigore dal 1 agosto 2026"
+      },
+      "source_note": "Progressive bands: EUR 2.45 per tonne up to 25, EUR 3.47 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-08-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.35,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.4212765957446807
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://riminiairport.com/wp-content/uploads/2026/08/Tariffe-2027.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://riminiairport.com/it/airiminum-2014/tariffe/",
+        "where": "Tariffe che entreranno in vigore dal 1 gennaio 2027",
+        "quote": "Tariffe che entreranno in vigore dal 1 gennaio 2027"
+      },
+      "source_note": "Progressive bands: EUR 2.35 per tonne up to 25, EUR 3.34 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
