@@ -826,6 +826,11 @@ _PUBLIC_REGULAR_OPERATION = {
 }
 _PUBLIC_REGULAR_DEFAULTS = {
     "EDDB": {"carrier_type": "passenger"},
+    **dict.fromkeys(("RKJJ", "RKJK", "RKJY", "RKNW", "RKNY", "RKPC", "RKPK", "RKPS",
+                     "RKPU", "RKSS", "RKTH", "RKTN", "RKTU"),
+                    {"carrier_type": "passenger", "revenue_landing": True}),
+    **dict.fromkeys(("MMCL", "MMCS", "MMCU", "MMDO", "MMMZ", "MMRX", "MMSP", "MMTC", "MMTM", "MMZC", "MMZH"),
+                    {"carrier_type": "passenger"}),
     **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
     **dict.fromkeys(("FABL", "FAEL", "FAGG", "FAKM", "FAPE", "FAUP"), {"revenue_landing": True}),
     # AAI AIC 06/2023: the public landing scale is for chargeable flights.
@@ -1760,6 +1765,9 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # --set charge_context.<ИКАО>.operator=national|foreign.
         uses = {k for r in rules_ for k in r.when}
         public_defaults = _PUBLIC_REGULAR_DEFAULTS.get(ap["icao"], {})
+        if ap["country"] == "BR" and "ac_group" in uses:
+            # ANAC Resolução 432, art. 2: public air transport is Grupo I.
+            public_defaults = {"ac_group": 1, **public_defaults}
         if public_defaults and not scenario.get("return_technical") and all(
             scenario.get(key, value) == value for key, value in _PUBLIC_REGULAR_OPERATION.items()
         ):
@@ -1811,6 +1819,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
         scoped_aena = any(rule.base == "per_tonne_15min_parking" for rule in rules_)
         scoped_brisbane = ap["icao"] == "YBBN" and "runway_turn_h" in uses
+        scoped_malaysia_parking = ap["country"] == "MY" and "runway_turn_h" in uses
         scoped_berlin = ap["icao"] == "EDDB" and any(rule.base == "per_positioning" for rule in rules_)
         context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena or scoped_berlin else given
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
@@ -1875,7 +1884,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         if "parking" in report["calculated_codes"]:
-            if report.get("takeoff_base") or scoped_aena or (
+            if report.get("takeoff_base") or scoped_aena or scoped_malaysia_parking or (
                 ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
             ):
                 lines.setdefault("parking", 0.0)

@@ -2374,6 +2374,8 @@ const LOCAL_MOVEMENT_FIELDS = [
 ];
 const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML", "EDDB"]);
 const AENA_PARKING_AIRPORTS = new Set(["LEMD", "LEBL", "LEPA", "GCLP", "GCTS"]);
+const SCREENING_PAX_AIRPORTS = new Set(["MMCL", "MMCS", "MMCU", "MMDO", "MMMZ", "MMRX", "MMSP",
+  "MMTC", "MMTM", "MMZC", "MMZH"]);
 const ynCondition = (k, n) => ({k, n, t:"select", opts:["", "true", "false"],
   lbl:{true:_t("да"), false:_t("нет")}});
 const STAND_POWER_FIELD = ynCondition("stand_power_fitted", _t("Позиция с электропитанием аэропорта"));
@@ -2409,10 +2411,12 @@ function drawCtx(){
   $("#ctxtabs").querySelectorAll("button").forEach(b =>
     b.onclick = () => { ctxAt = b.dataset.ap; drawCtx(); });
   const cur = ctxVal[ctxAt] || {};
-  const icao = APTS.find(a => a.key === ctxAt)?.icao;
+  const airport = APTS.find(a => a.key === ctxAt);
+  const icao = airport?.icao;
   const aena = AENA_PARKING_AIRPORTS.has(icao);
+  const runwayClock = icao === "YBBN" || (airport?.iso === "MY" && airport.tier === 1 && icao !== "WMKK");
   const fields = CTX.map(f => {
-    if (icao === "YBBN" && f.k === "park_h") return BNE_RUNWAY_FIELD;
+    if (runwayClock && f.k === "park_h") return BNE_RUNWAY_FIELD;
     if (icao === "EDDB" && f.k === "park_h") return {...f, step:"any"};
     if (icao === "EDDB" && f.k === "noise_cat") return {...f, n:_t("Категория шума при посадке")};
     return f;
@@ -2426,6 +2430,7 @@ function drawCtx(){
     );
   }
   if (icao === "LMML") fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"});
+  if (SCREENING_PAX_AIRPORTS.has(icao)) fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры, прошедшие досмотр"), t:"number"});
   if (icao === "EFHK") fields.push(STAND_POWER_FIELD);
   if (icao === "EDDB") fields.push(...BER_FIELDS);
   if (icao === "YBBN") {

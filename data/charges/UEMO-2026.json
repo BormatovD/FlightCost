@@ -1,0 +1,224 @@
+{
+  "icao": "UEMO",
+  "valid_from": "2026-09-03",
+  "source": "Приложение №1. Прейскурант единых цен и тарифов ФКП «Аэропорты Севера» с 03.09.2026",
+  "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+  "publisher": "ФКП «Аэропорты Севера»",
+  "checked_at": "2026-12-05",
+  "icao_note": "Олекминск. Базовый прейскурант без НДС для российских эксплуатантов на внутренних рейсах в часы работы. Применён к самолётам. Международный указатель подтверждён ЦАИ. Вне регламента действуют особые условия.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 849.0,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3396 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1698.0,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3396 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 3396,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3396 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 389.75,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1559 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 779.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1559 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 1559,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1559 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "rate": 279,
+      "currency": "RUB",
+      "events": "movement",
+      "when": {
+        "operator": "national",
+        "flight": "domestic"
+      },
+      "source_note": "Стр. 1, предоставление аэровокзала. Ставка без НДС для пассажиров от 12 лет, применяется к полноплатным пассажирам модели; дети тарифицируются отдельно по документу.",
+      "certainty": "exact",
+      "source_url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+      "date_evidence": {
+        "date": "2026-09-03",
+        "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf",
+        "where": "Прейскурант, стр. 1, над таблицей",
+        "quote": "Вводится в действие с 3 сентября 2026 года"
+      }
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.caica.ru/DocAni/manual_of_4_letter_indexes/Indexes_of_Airports.pdf",
+      "where": "ЦАИ, четырёхбуквенный указатель ИКАО"
+    },
+    {
+      "source_url": "https://sever.aero/olekminsk/passengers/routes/",
+      "where": "Олекминск–Якутск, интервал 27.10.2026–23.03.2027."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

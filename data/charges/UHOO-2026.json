@@ -1,0 +1,224 @@
+{
+  "icao": "UHOO",
+  "valid_from": "2026-11-19",
+  "source": "Действующий прейскурант ФКП «Аэропорты Дальнего Востока», аэропорт Охотск, с 2026-11-19",
+  "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+  "publisher": "ФКП «Аэропорты Дальнего Востока»",
+  "checked_at": "2026-12-05",
+  "icao_note": "Охотск. Базовый прейскурант без НДС для российских эксплуатантов на внутренних рейсах в часы работы. Применён к самолётам. Международный указатель подтверждён ЦАИ. Вне регламента действуют особые условия.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 644.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 2578 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1289.0,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 2578 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 2578,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 2578 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 287.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1150 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 575.0,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1150 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 1150,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 1150 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "rate": 336,
+      "currency": "RUB",
+      "events": "movement",
+      "when": {
+        "operator": "national",
+        "flight": "domestic"
+      },
+      "source_note": "Стр. 1, предоставление аэровокзала. Ставка без НДС для пассажиров от 12 лет, применяется к полноплатным пассажирам модели; дети тарифицируются отдельно по документу.",
+      "certainty": "exact",
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+      "date_evidence": {
+        "date": "2026-11-19",
+        "url": "https://aerodv.ru/wp-content/uploads/docs/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%A5%D0%B0%D0%B1%20%D0%BA%D1%80%D0%B0%D0%B9%2019.11.2026.pdf",
+        "where": "Прейскурант, стр. 1, шапка",
+        "quote": "вводится в действие с 19.11.2026 г."
+      }
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.caica.ru/DocAni/manual_of_4_letter_indexes/Indexes_of_Airports.pdf",
+      "where": "ЦАИ, четырёхбуквенный указатель ИКАО"
+    },
+    {
+      "source_url": "https://aerodv.ru/wp-content/uploads/docs/%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B5%D0%B9%D1%81%D0%BE%D0%B2%20%D0%9E%D0%97%D0%9F%202026%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D0%B0%D0%BC%20%D0%A4%D0%9A%D0%9F.docx",
+      "where": "НИ-401/402, Хабаровск–Николаевск-на-Амуре–Охотск, Ан-24, понедельник–воскресенье, до марта 2027."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "icao": "WMKA",
+  "publisher": "Malaysia Airports Sdn. Bhd.; CAAM",
+  "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5",
+  "source_url": "https://drmapssdev.blob.core.windows.net/corporate-cms/2026-07/conditions-of-use-for-designated-airports-2026.pdf#page=69",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "valid_from": "2026-03-01",
+  "partial": true,
+  "icao_note": "Sultan Abdul Halim Airport is explicitly listed in Schedule 4 and authorized for scheduled use in the CAAM AIP.",
+  "supporting_sources": [
+    {
+      "source_url": "https://drmapssdev.blob.core.windows.net/corporate-cms/2026-07/conditions-of-use-for-designated-airports-2026.pdf#page=69",
+      "where": "Schedule 4, designated airports"
+    },
+    {
+      "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-10-29-AIRAC/html/eAIP/WM-AD-1.3-en-MS.html",
+      "where": "AD 1.3 WMKA, scheduled civilian movements"
+    },
+    {
+      "source_url": "https://www.mot.gov.my/my/Statistik%20Udara/2026%201%20-%20SUKU%20II%202026/JADUAL%204.5%20JUMLAH%20PENUMPANG%20YANG%20DIKENDALIKAN%20MENGIKUT%20LAPANGAN%20TERBANG%2C%20MALAYSIA%2C%20SUKU%20KEDUA%2C%202026.pdf",
+      "where": "Official Q2 2026 passenger traffic"
+    },
+    {
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MACASCR-2016.pdf#page=23",
+      "where": "Base regulation 11, start time and exemptions"
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 4.37,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          5
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 0
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 5.82,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          5,
+          45
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 5
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 43.67,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          5,
+          45
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 6.83,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          90
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 45
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 509.49,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          45,
+          90
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 7.73,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          90,
+          135
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 90
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1124.24,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          90,
+          135
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=16",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 16. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 8.29,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          135,
+          1000
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=17",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 17. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 135
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 1819.62,
+      "currency": "MYR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          135,
+          1000
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 First Schedule",
+      "source_url": "https://www.caam.gov.my/wp-content/uploads/2025/07/MALAYSIAN-AVIATION-COMMISSION-AVIATION-SERVICES-CHARGES-AMENDMENT-REGULATIONS-2024.pdf#page=17",
+      "source_note": "Schedule 3 (CoU), p. 49, and Gazette First Schedule pp. 17. Standard charge per landing, certified MTOW.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "MYR",
+      "events": "turnaround",
+      "when": {
+        "runway_turn_h": [
+          0,
+          3
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 Ninth Schedule",
+      "source_url": "https://drmapssdev.blob.core.windows.net/corporate-cms/2026-07/conditions-of-use-for-designated-airports-2026.pdf#page=51",
+      "source_note": "Landing-to-take-off as defined in reg. 11(2). First three hours free in §11(3) and Schedule 3 p. 50.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_quantity",
+      "rate": 0.91,
+      "currency": "MYR",
+      "events": "turnaround",
+      "when": {
+        "runway_turn_h": [
+          3,
+          12
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source": "Malaysia Airports Conditions of Use for Designated Airports 2026 rev. 5, Schedule 3; P.U. (A) 115/2024 Ninth Schedule",
+      "source_url": "https://drmapssdev.blob.core.windows.net/corporate-cms/2026-07/conditions-of-use-for-designated-airports-2026.pdf#page=51",
+      "source_note": "Schedule 3 p. 50, Ninth Schedule p. 27. Outdoor parking after 3 hours, 0.91 MYR per commenced 10 m² of wingspan × length. Scope is one stay up to 12 h.",
+      "date_evidence": {
+        "date": "2026-03-01",
+        "url": "https://corporate.malaysiaairports.com.my/en/about-us/corporate-profile/our-policies?topic=conditions-of-use",
+        "where": "Conditions of Use, For Designated Airports; CoU revision 5, cover and Schedule 4",
+        "quote": "Effective 1st March 2026, the Conditions of Use for Designated Airports 2026"
+      },
+      "quantity_key": "occupied_area_m2",
+      "quantity_unit": 10,
+      "round_quantity": "ceil_unit"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "when": {},
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка",
+      "reason": "Оценка остаётся для статей и условий, по которым нет применимого подтверждённого начисления."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "when": {},
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка",
+      "reason": "Оценка остаётся для статей и условий, по которым нет применимого подтверждённого начисления."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "when": {},
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка",
+      "reason": "Оценка остаётся для статей и условий, по которым нет применимого подтверждённого начисления."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "when": {},
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка",
+      "reason": "Оценка остаётся для статей и условий, по которым нет применимого подтверждённого начисления."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "when": {},
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка",
+      "reason": "Оценка остаётся для статей и условий, по которым нет применимого подтверждённого начисления."
+    }
+  ]
+}

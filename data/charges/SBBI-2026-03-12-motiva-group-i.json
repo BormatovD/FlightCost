@@ -1,0 +1,122 @@
+{
+  "icao": "SBBI",
+  "valid_from": "2026-03-12",
+  "source": "Motiva Aeroportos — Sul, Tarifas de pouso e permanência — Grupo I, p. 1 (Bacacheri, SBBI)",
+  "source_url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+  "publisher": "Motiva Aeroportos — Sul",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Bacacheri (SBBI). Применён опубликованный тариф для Grupo I на обычную коммерческую операцию. Для посадки нужно подтвердить группу ВС и для внутреннего рейса бразильского эксплуатанта.",
+  "supporting_sources": [
+    {
+      "source_url": "https://aeroportos.motiva.com.br/tarifas-reguladas/",
+      "where": "действующие операторские таблицы",
+      "note": "Реестр оператора для проверки версии тарифа."
+    },
+    {
+      "source_url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/2017/resolucao-no-432-13-06-2017",
+      "where": "ст. 2, 4–12, 18–19",
+      "note": "Группы ВС, плательщики и правила расчёта."
+    }
+  ],
+  "doubts": [
+    "Расчёт в BRL по опубликованной таблице. Налоговая надбавка в источнике ставок отдельно не выделена, налоговые корректировки не включены.",
+    "Grupo II, операции с освобождениями и стоимость стоянки свыше трёх часов требуют дополнительных условий. Для платной стоянки оператор различает pátio de manobras и área de estadia, которые нельзя однозначно определить по признаку телетрапа.",
+    "Tarifa de Embarque взимается с пассажира по ст. 4 ANAC 432. Tarifa de Conexão взимается с эксплуатанта по ст. 5, но требует подтверждённого числа пассажиров, продолжающих поездку по договору перевозки с рейсом той же категории."
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 15.24,
+      "currency": "BRL",
+      "events": "landing",
+      "when": {
+        "ac_group": 1,
+        "flight": "domestic",
+        "operator": "national"
+      },
+      "source": "Motiva Aeroportos — Sul, Tarifas de pouso e permanência — Grupo I, p. 1 (Bacacheri, SBBI)",
+      "source_url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+      "valid_from": "2026-03-12",
+      "date_evidence": {
+        "date": "2026-03-12",
+        "url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+        "where": "Tarifas de pouso e permanência — Grupo I, p. 1",
+        "quote": "Tarifas vigentes a partir de 12/03/2026"
+      },
+      "source_note": "Grupo I, Doméstico, BRL/метрическую тонну паспортной MTOW. Ст. 6–7 ANAC 432, посадка, руление и до трёх часов стоянки."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 40.61,
+      "currency": "BRL",
+      "events": "landing",
+      "when": {
+        "ac_group": 1,
+        "flight": [
+          "INTL",
+          "EEA"
+        ]
+      },
+      "source": "Motiva Aeroportos — Sul, Tarifas de pouso e permanência — Grupo I, p. 1 (Bacacheri, SBBI)",
+      "source_url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+      "valid_from": "2026-03-12",
+      "date_evidence": {
+        "date": "2026-03-12",
+        "url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+        "where": "Tarifas de pouso e permanência — Grupo I, p. 1",
+        "quote": "Tarifas vigentes a partir de 12/03/2026"
+      },
+      "source_note": "Grupo I, Internacional, BRL/метрическую тонну паспортной MTOW. Ст. 6–7 ANAC 432, посадка, руление и до трёх часов стоянки."
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "BRL",
+      "events": "turnaround",
+      "when": {
+        "ac_group": 1,
+        "park_h": [
+          0,
+          3
+        ]
+      },
+      "source": "Motiva Aeroportos — Sul, Tarifas de pouso e permanência — Grupo I, p. 1 (Bacacheri, SBBI)",
+      "source_url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+      "valid_from": "2026-03-12",
+      "date_evidence": {
+        "date": "2026-03-12",
+        "url": "https://aeroportos.motiva.com.br/content/dam/Site-Aeroportos/pt/midia/institucional/tarifas-reguladas/Tarifas%20Grupo%20I%20Bloco%20Sul%202026.pdf",
+        "where": "Tarifas de pouso e permanência — Grupo I, p. 1",
+        "quote": "Tarifas vigentes a partir de 12/03/2026"
+      },
+      "source_note": "Отдельной платы при известной положительной длительности до трёх часов включительно нет в обеих категориях площадок, ст. 9 §1 и ст. 11 §1 ANAC 432."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если в этом сценарии не сработало подтверждённое посадочное правило."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка при неизвестной длительности стоянки или отсутствии применимого правила стоянки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, пока применимое число облагаемых пассажиров или точный тариф досмотра не определены."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённой ставки в этом сценарии."
+    }
+  ]
+}
