@@ -33,6 +33,11 @@ _FREE = re.compile(
     re.IGNORECASE,
 )
 
+_REDUCED_BY = re.compile(
+    r"\b(?:se reducirán en un|reduced by) (?P<percent>\d+(?:[.,]\d+)?) *%(?=[.!?\"»)]*$)",
+    re.IGNORECASE,
+)
+_QUALIFIED_REDUCTION = re.compile(r"\b(?:no|not|never|may|might|can|podrá[n]?|hasta|up to)\b", re.IGNORECASE)
 
 def _nonempty(value):
     return isinstance(value, str) and bool(value.strip())
@@ -147,6 +152,72 @@ def _scope_evidence(scope, provenance):
             "quote": scope["quote"], "confidence": "exact"}
 
 
+def _period(rule, tariff):
+    return tuple(rule.get(field, tariff.get(field)) for field in ("valid_from", "valid_to"))
+
+
+def _evidence_proof(rule, row, document):
+    proof = {"code": rule["code"], "when": rule.get("when", {}), "url": document.url, "where": row["where"],
+             "quote": row["quote"], "confidence": "derived" if row.get("confidence") == "derived" else "exact"}
+    proof.update({key: row[key] for key in ("valid_from", "valid_to") if key in row})
+    if proof["confidence"] == "derived" and _nonempty(row.get("basis")):
+        proof["basis"] = row["basis"]
+    return proof
+
+
+def _flat_passenger_rate(rule):
+    return (rule.get("base") == "per_departing_pax" and rule.get("code") in ("passenger", "security")
+            and all(rule.get(field) is None for field in (
+                "pct_of", "pct_of_codes", "minimum", "mass_bands", "position_bands", "noise_time_rate",
+            ))
+            and bool(_rule_amounts(rule)))
+
+
+def _local_basis(rule, document, tariff, prepared):
+    local_when = {**rule["when"], "pax_type": "local"}
+    local_rates = [
+        (other, literal) for other, source, _, literal in prepared
+        if _flat_passenger_rate(other) and other["code"] == rule["code"] and other.get("when") == local_when
+        and other.get("currency", "EUR") == rule.get("currency", "EUR")
+        and other.get("events", "movement") == rule.get("events", "movement")
+        and _period(other, tariff) == _period(rule, tariff) and source.url == document.url
+    ]
+    if len(local_rates) == 1 and local_rates[0][1] is not None:
+        return local_rates[0]
+    return None
+
+
+def _transfer_proof(rule, document, tariff, candidates, prepared):
+    when = rule.get("when")
+    if not _flat_passenger_rate(rule) or not isinstance(when, dict) or when.get("pax_type") != "transfer":
+        return None
+    local = _local_basis(rule, document, tariff, prepared)
+    if local is None:
+        return None
+    base, base_proof = local
+    base_rate, transfer_rate = (Decimal(str(item["rate"])) for item in (base, rule))
+    if base_rate <= 0 or base_proof["confidence"] != "exact":
+        return None
+
+    reductions = []
+    for row in candidates:
+        quote = " ".join(normalize("NFKC", row["quote"]).split())
+        if quote == " ".join(normalize("NFKC", base_proof["quote"]).split()):
+            continue
+        match = _REDUCED_BY.search(quote)
+        if match and not _QUALIFIED_REDUCTION.search(quote):
+            percent = Decimal(match["percent"].replace(",", "."))
+            if 0 < percent <= 100:
+                reductions.append((percent, row))
+    if len({percent for percent, _ in reductions}) != 1:
+        return None
+    percent, row = reductions[0]
+    if base_rate * (1 - percent / 100) != transfer_rate:
+        return None
+    return {**_evidence_proof(rule, row, document), "confidence": "derived",
+            "base_rate": base["rate"], "reduction_percent": float(percent), "base_evidence": base_proof}
+
+
 def _group_tariff(group, provenance, approved):
     scope = _scope_evidence(group.get("scope"), provenance)
     tariff = group.get("tariff")
@@ -157,8 +228,7 @@ def _group_tariff(group, provenance, approved):
         raise ValueError("для каждой статьи нужны дословная цитата и её место в источнике")
 
     selectors = Counter(_evidence_key(rule) for rule in tariff["rules"] if isinstance(rule, dict))
-    verified = [scope]
-    rules = []
+    prepared = []
     for rule in tariff["rules"]:
         if not isinstance(rule, dict) or not _nonempty(rule.get("code")):
             raise ValueError("ожидается объект правила с кодом статьи")
@@ -171,26 +241,27 @@ def _group_tariff(group, provenance, approved):
             raise ValueError(f"{code} — не удалось проверить источник ставки ({error})") from error
         if not _nonempty(document.text):
             raise ValueError(f"{code} — в источнике ставки нет читаемого текста")
-        start, end = (rule.get(field, tariff.get(field)) for field in ("valid_from", "valid_to"))
+        start, end = _period(rule, tariff)
         repeated = selectors[_evidence_key(rule)] > 1
-        match = next((
+        candidates = [
             row for row in evidence
             if isinstance(row, dict) and row.get("code") == code and row.get("when") == when
             and ((not repeated and "valid_from" not in row)
                  or ("valid_from" in row and row["valid_from"] == start))
             and ("valid_to" not in row or row["valid_to"] == end)
             and _nonempty(row.get("where")) and _nonempty(row.get("quote"))
-            and len(row["quote"]) <= MAX_QUOTE
-            and _supports_rate(rule, row["quote"]) and quote_matches(document.text, row["quote"])
-        ), None)
-        if match is None:
-            raise ValueError(f"{code} — нет дословной цитаты со ставкой для этих условий и периода")
-        proof = {"code": code, "when": when, "url": document.url, "where": match["where"],
-                 "quote": match["quote"],
-                 "confidence": "derived" if match.get("confidence") == "derived" else "exact"}
-        proof.update({key: match[key] for key in ("valid_from", "valid_to") if key in match})
-        if proof["confidence"] == "derived" and _nonempty(match.get("basis")):
-            proof["basis"] = match["basis"]
+            and len(row["quote"]) <= MAX_QUOTE and quote_matches(document.text, row["quote"])
+        ]
+        match = next((row for row in candidates if _supports_rate(rule, row["quote"])), None)
+        literal = _evidence_proof(rule, match, document) if match is not None else None
+        prepared.append((rule, document, candidates, literal))
+
+    verified = [scope]
+    rules = []
+    for rule, document, candidates, literal in prepared:
+        proof = literal or _transfer_proof(rule, document, tariff, candidates, prepared)
+        if proof is None:
+            raise ValueError(f"{rule['code']} — нет дословной цитаты со ставкой для этих условий и периода")
         if proof not in verified:
             verified.append(proof)
         rules.append({**rule, "source_url": document.url})
