@@ -1207,17 +1207,21 @@ class Runner:
         и датой позже действующей — аэропорт встаёт первым в очередь агента
         «тарифы» (состояние refresh), сам тариф агент разложит обычным порядком."""
         from datetime import date as _d, timedelta as _td
+        from .tariff_network_runner import recently_loaded
+
         files = {}
         for f in sorted((ROOT / "data" / "charges").glob("*-*.json")):
             icao, _, yr = f.stem.partition("-")
             if len(icao) == 4 and yr.isdigit():
                 files.setdefault(icao, []).append((int(yr), f))
         ws_state, ch_state = self.watch_state(), self.charges_state()
-        since = (_d.today() - _td(days=WATCH_DAYS)).isoformat()
+        today = _d.today()
+        cutoff = today - _td(days=WATCH_DAYS)
+        fresh = recently_loaded(ROOT / "data" / "charges", files, cutoff, today)
         due = []
         for icao, fs in files.items():
             yr, f = max(fs)
-            if str((ws_state.get(icao) or {}).get("at", "")) >= since:
+            if icao in fresh or str((ws_state.get(icao) or {}).get("at", "")) >= cutoff.isoformat():
                 continue
             if (ch_state.get(icao) or {}).get("status") in ("refresh", "draft"):
                 continue
@@ -1943,7 +1947,7 @@ class Runner:
         """Разобрать одну публикацию или один аэропорт. None завершает прогон."""
         import yaml
         from .airport_queue import consume_airport, queue_airports, request_identity
-        from .tariff_network_runner import collect_network_tariffs
+        from .tariff_network_runner import collect_network_tariffs, recently_loaded
         from .tariff_provenance import EvidenceNeeded, Provenance, SourceNeeded, source_plan
         from .tariff_sources import SourceCache
 
@@ -1975,6 +1979,10 @@ class Runner:
         if pick is None:
             # An explicitly targeted CLI repair remains available regardless of the scheduled queue.
             excluded = () if only and want else set(deferred)
+            if not want:
+                refreshing = {code for code, row in state.items() if row.get("status") == "refresh"}
+                today = _now().date()
+                excluded |= recently_loaded(charge_directory, refreshing, today - timedelta(days=WATCH_DAYS), today)
             pick = pick_charges(doc, have, state, want, excluded=excluded)
             if not want:
                 priority = pick[0] if pick and state.get(pick[0], {}).get("status") == "refresh" else None

@@ -1,6 +1,6 @@
 """Run one published tariff edition and hand off its individual drafts."""
 
-from datetime import date
+from datetime import date, timedelta
 from hashlib import sha256
 import json
 
@@ -20,7 +20,8 @@ NETWORK_TASK = """# Тарифная публикация сети
 дают даты и применимость. Ставки выписывай из tariff_urls в in/network.json.
 Для PDF используй локально извлечённый текст in/charge-source-*.txt.
 
-Разбери таблицу один раз для всех airports. Код из списка — кандидат.
+Разбери таблицу один раз для ИКАО из airports в in/network.json. Код из списка — кандидат.
+Список в charge-sources.json служит проверке общей области действия.
 Сверь аэропорт, дату, группу, применимость каждой статьи к регулярным
 пассажирским рейсам, исключения и версию. Объединяй в группу аэропорты только
 при совпадении всех выписанных правил. Аэропорт со своими условиями получает
@@ -126,6 +127,44 @@ def _day(value):
         return None
 
 
+def checked_tariff_day(document):
+    value = document.get("checked_at") if isinstance(document, dict) else None
+    if not isinstance(value, str):
+        return None
+    return _day(value.split("T", 1)[0])
+
+
+def recently_loaded(directory, codes, since, today):
+    wanted = set(codes)
+    if not wanted:
+        return set()
+    found = set()
+    for path in directory.glob("*-*.json"):
+        icao = path.name.split("-", 1)[0]
+        if icao not in wanted or icao in found:
+            continue
+        source = _read_json(path)
+        for doc in source if isinstance(source, list) else (source,):
+            checked = checked_tariff_day(doc)
+            if checked is not None and since <= checked <= today:
+                found.add(icao)
+                break
+        if found == wanted:
+            break
+    return found
+
+
+def _scoped_groups(groups, included):
+    result = []
+    for group in groups:
+        if not isinstance(group, dict) or not isinstance(group.get("airports"), list):
+            continue
+        members = [code for code in group["airports"] if isinstance(code, str) and code in included]
+        if members:
+            result.append({**group, "airports": members})
+    return result
+
+
 def _article_key(rule):
     return rule["code"], _digest([rule.get("when") or {}, str(rule.get("variant") or "")])
 
@@ -179,7 +218,7 @@ def _export(runner, network, workspace, state, targets, payload, provenance, rat
                 continue
         name = f"charges-{icao}-{today.year}-{fingerprint[:16]}.json"
         path = workspace / "out" / name
-        _write_json(path, draft)
+        _write_json(path, {**draft, "checked_at": today.isoformat()})
         try:
             count = validate_charges_draft(path, icao, provenance=provenance)
             if not count:
@@ -228,16 +267,23 @@ def _awaiting_review(row, directory):
 def collect_network_tariffs(runner, todo, registry, supplements, have, state, deferred,
                             model, today, charge_directory, priority=None):
     """Try one edition before airport-by-airport collection, if a source is ready."""
-    from .agent_run import prepare_charge_workspace
+    from .agent_run import WATCH_DAYS, prepare_charge_workspace
 
     cache = SourceCache(runner.home / "tariff-source-cache")
     history = runner.home / "tariff-network-results"
     excluded_airports = set(todo.get("not_found_outside_regular_passenger") or ())
     waiting = {code for code, row in state.items() if _awaiting_review(row, charge_directory)}
-    blocked = set(deferred) | excluded_airports | waiting
+    networks = tariff_networks(todo, registry, supplements, today=today)
+    members = {code for network in networks for code in network.airports}
+    since = today - timedelta(days=WATCH_DAYS)
+    loaded = recently_loaded(charge_directory, members & have, since, today)
+    recently_watched = {code for code, row in runner.watch_state().items()
+                        if code in have and isinstance(row, dict)
+                        and state.get(code, {}).get("status") != "refresh"
+                        and since <= (_day(row.get("at")) or date.min) <= today}
+    blocked = set(deferred) | excluded_airports | waiting | loaded | recently_watched
     day = today.isoformat()
     covered_by_network = set()
-    networks = tariff_networks(todo, registry, supplements, today=today)
     for network in sorted(networks, key=lambda group: not (set(group.airports) - have - blocked)):
         if priority and priority not in network.airports:
             continue
@@ -272,34 +318,49 @@ def collect_network_tariffs(runner, todo, registry, supplements, have, state, de
             continue
         fingerprint = _source_fingerprint(provenance, plan, network.index_url)
         cached_path = history / f"{fingerprint}.json"
-        cached = _read_json(cached_path)
-        payload = cached.get("tariffs") if isinstance(cached, dict) else None
+        cached = _read_json(cached_path) or {}
+        payload = cached.get("tariffs")
+        if not _valid_result(payload):
+            cached, payload = {}, {"groups": [], "doubts": []}
+        known = set(cached.get("airports") or ())
+        retry = set(cached.get("retry") or ()) if cached.get("day") != day else set()
+        selected = (targets - known) | (targets & retry)
         cost = None
-        should_retry = (isinstance(cached, dict) and cached.get("retry") is True
-                        and cached.get("day") != day and cached.get("attempts") == 1)
-        if not _valid_result(payload) or should_retry:
+        date_records = cached.get("dates") or {}
+        date_path = workspace / "out" / "network-dates.json"
+        if date_records:
+            _write_json(date_path, {"records": date_records})
+            provenance.learn_network()
+        if selected:
             if not runner.budget_ok("charges"):
                 runner.charges_reason = runner.stop_reason or "budget"
                 return 0, covered_by_network
             prepare_charge_workspace(workspace)
             approved = [provenance.document(url).url for url in readable]
             _write_json(workspace / "in" / "network.json", {"publisher": network.publisher,
-                        "airports": members, "tariff_urls": approved})
+                        "airports": sorted(selected), "tariff_urls": approved})
             result = _read_rates(runner, workspace, workspace / "out" / "network-tariffs.json", model)
             if result is None:
                 _record_check(check_path, day, targets, network, fingerprint, "parse_pending")
                 return 0, covered_by_network
-            payload, cost = result
-            cached = {"tariffs": payload, "dates": _read_json(workspace / "out" / "network-dates.json"),
-                      "day": day, "attempts": 2 if should_retry else 1}
+            returned, cost = result
+            payload = {"groups": _scoped_groups(payload["groups"], known - selected)
+                                  + _scoped_groups(returned["groups"], selected),
+                       "doubts": returned.get("doubts", [])}
+            new_dates = (_read_json(date_path) or {}).get("records")
+            if isinstance(new_dates, dict):
+                date_records = {**date_records, **new_dates}
+                _write_json(date_path, {"records": date_records})
+                provenance.learn_network()
+            cached = {"tariffs": payload, "dates": date_records, "day": day,
+                      "airports": sorted(known | selected),
+                      "retry": sorted(set(cached.get("retry") or ()) - selected)}
             _write_json(cached_path, cached)
-        if isinstance(cached.get("dates"), dict):
-            _write_json(workspace / "out" / "network-dates.json", cached["dates"])
-            provenance.learn_network()
         number, rejected = _export(runner, network, workspace, state, targets, payload, provenance, readable,
                                    fingerprint, today, cost, have, charge_directory)
-        if cost is not None:
-            cached["retry"] = rejected or not (payload["groups"] or payload.get("doubts"))
+        if selected:
+            if rejected or not (payload["groups"] or payload.get("doubts")):
+                cached["retry"] = sorted(set(cached["retry"]) | (selected - known))
             _write_json(cached_path, cached)
         _record_check(check_path, day, targets, network, fingerprint, "drafts" if number else "no_valid_drafts")
         return number, covered_by_network

@@ -236,9 +236,56 @@ class NetworkCollection(unittest.TestCase):
         self.documents[RATE] = tariff_pdf(changed_quote, RATE_QUOTE)
         group["tariff"]["valid_from"] = changed_date
         group["tariff"]["rules"][0]["date_evidence"].update(date=changed_date, quote=changed_quote)
-        later = agent_run._now() + timedelta(days=2)
+        later = agent_run._now() + timedelta(days=agent_run.WATCH_DAYS + 1)
         self.cache.now = lambda: later.timestamp() + MAX_AGE
         with mock.patch.object(agent_run, "_now", return_value=later):
             self.assertEqual(self.runner().charges(per_run=1), 2)
         self.assertEqual(len(self.invocations), 2)
         self.assertEqual(len(list(runner.out.glob("charges-AAAA-*.json"))), 2)
+
+    def test_recently_loaded_network_is_skipped_before_downloading_and_model_use(self):
+        network = self.networks[1]
+        network["airports"] = ["AAAA", "BBBB"]
+        self.networks = [network]
+        self.save_networks()
+        now = agent_run._now().date().isoformat()
+        for icao in network["airports"]:
+            (self.directory / f"{icao}-2026.json").write_text(json.dumps({
+                "icao": icao, "checked_at": now, "valid_from": "2020-01-01",
+                "rules": [{"code": "landing", "rate": 7.0}],
+            }))
+        runner = self.runner()
+        self.home.mkdir()
+        runner.save_charges_state({"AAAA": {"status": "refresh", "url": RATE}})
+        self.assertEqual(runner.charges(per_run=3), 0)
+        self.assertEqual(runner.watch(per_run=3), 0)
+        self.assertEqual(self.fetched, [])
+        self.assertEqual(self.invocations, [])
+        self.assertFalse(runner.out.exists())
+
+    def test_recently_loaded_icao_is_not_in_the_model_task_for_a_shared_document(self):
+        network = self.networks[1]
+        network["airports"] = ["AAAA", "BBBB"]
+        self.networks = [network]
+        self.save_networks()
+        recently_loaded = self.directory / "BBBB-2026.json"
+        recently_loaded.write_text(json.dumps({"icao": "BBBB", "checked_at": agent_run._now().date().isoformat(),
+                                              "valid_from": "2020-01-01", "rules": [{"code": "landing"}]}))
+        runner = self.runner()
+        original = self.launch
+
+        def launch(argv, **kwargs):
+            if argv[0] != "fake-openclaw":
+                return original(argv, **kwargs)
+            workspace = Path(argv[argv.index("--cwd") + 1])
+            request = json.loads((workspace / "in" / "network.json").read_text())
+            self.assertEqual(request["airports"], ["AAAA"])
+            (workspace / "out" / "network-tariffs.json").write_text(
+                json.dumps({"groups": self.responses["licensed-network"]}))
+            self.invocations.append("licensed-network")
+            return subprocess.CompletedProcess(argv, 0, '{"status":"ok","costUsd":0.07}', "")
+
+        with mock.patch.object(agent_run.subprocess, "run", side_effect=launch):
+            self.assertEqual(runner.charges(per_run=1), 1)
+        self.assertEqual(list(runner.charges_state()), ["AAAA"])
+        self.assertEqual(self.invocations, ["licensed-network"])
