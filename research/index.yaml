@@ -704,9 +704,9 @@ items:
       en: "Aircraft lease rates, market values and flight costs"
       de: "Leasingraten für Flugzeuge, Marktwerte und Flugkosten"
     lede:
-      ru: "Цены самолётов Airbus и Boeing по публикациям, диапазоны лизинга 2026 года, четыре исторических графика и пример стоимости владения на рейс."
-      en: "Published Airbus and Boeing appraisals, 2026 lease ranges, four history charts and an illustrative ownership cost per flight."
-      de: "Veröffentlichte Airbus- und Boeing-Bewertungen, Leasingspannen 2026, vier historische Diagramme und ein Beispiel der Besitzkosten je Flug."
+      ru: "Ставки лизинга A320neo и A321neo по оценкам IBA за I квартал 2026 года, историческая оценка ATR 72-600 от TrueNoord и расчёт лизинга на рейс."
+      en: "IBA’s Q1 2026 lease rates for new A320neo and A321neo aircraft, TrueNoord’s historical ATR 72-600 estimate and leasing cost per flight."
+      de: "IBA-Leasingraten für neue A320neo und A321neo im 1. Quartal 2026, historische ATR-72-600-Schätzung von TrueNoord und Leasingkosten je Flug."
     tags:
       ru: [стоимость ВС, лизинг, возраст, исследование]
       en: [aircraft value, leasing, age, research]
@@ -928,9 +928,9 @@ items:
       en: "Aircraft maintenance cost per block hour from Form 41"
       de: "Kosten der Flugzeugwartung pro Blockstunde nach Form 41"
     lede:
-      ru: "Прямые затраты на ТОиР за блок-час для 53 типов ВС по Form 41 перевозчиков США за 1991–2025 годы. Как учитывать накладные и сравнивать затраты с ценами из каталогов."
-      en: "Compare direct maintenance costs per block hour for 53 aircraft types from US carriers’ 1991–2025 Form 41 filings. See how overheads and catalogue prices affect comparisons."
-      de: "Direkte Wartungskosten je Blockstunde für 53 Flugzeugtypen nach Form 41 der US-Fluggesellschaften von 1991 bis 2025. Mit Hinweisen zu Gemeinkosten und Katalogpreisen."
+      ru: "Прямые и полные затраты на ТОиР A320neo и A321neo за блок-час по Form 41 перевозчиков США за 2025 год. Модель по 53 типам на данных за 1991–2025 годы."
+      en: "Direct and total maintenance costs per block hour for the A320neo and A321neo from 2025 U.S. airline Form 41 filings. Modelled rates for 53 types from 1991–2025 data."
+      de: "Direkte und gesamte Wartungskosten je Blockstunde für A320neo und A321neo aus den Form-41-Meldungen der US-Airlines für 2025. Modell für 53 Typen auf Basis der Daten von 1991–2025."
     tags:
       ru: [ТОиР, Form 41, двигатели, инфляция]
       en: [maintenance, Form 41, engines, inflation]
