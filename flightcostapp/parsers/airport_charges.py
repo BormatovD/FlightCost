@@ -216,7 +216,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
             "variant": variant}
     # Оценка количества не меняет идентификатор ставки.
     for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
-              "quantity_unit", "round_quantity", "pct_of_codes"):
+              "quantity_unit", "round_quantity", "pct_of_codes", "overnight_policy", "noise_time_rate"):
         if getattr(r, f) is not None:
             keys[f] = getattr(r, f)
     ident = json.dumps(keys, sort_keys=True, ensure_ascii=False)
@@ -262,11 +262,15 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"достоверность вне словаря: {certainty!r}. "
                 f"Допустимые: {sorted(CERTAINTY)}")
         r = Rule(**raw)
-        if r.replaces_rule is not None and (
-            certainty != "exact" or not isinstance(r.replaces_rule, str)
-            or not re.fullmatch(rf"{re.escape(prefix)}/{re.escape(r.code)}/[a-f0-9]{{8}}", r.replaces_rule)
-        ):
-            raise ValueError(f"{r.code}: replaces_rule требует проверенную запись той же статьи и аэропорта")
+        if r.replaces_rule is not None:
+            if not isinstance(r.replaces_rule, (str, list)):
+                raise ValueError(f"{r.code}: replaces_rule требует ключ или список ключей")
+            targets = r.replacement_keys()
+            pattern = rf"{re.escape(prefix)}/{re.escape(r.code)}/[a-f0-9]{{8}}"
+            if (certainty != "exact" or not targets
+                    or any(not isinstance(key, str) or not re.fullmatch(pattern, key) for key in targets)
+                    or len(set(targets)) != len(targets)):
+                raise ValueError(f"{r.code}: replaces_rule требует проверенные записи той же статьи и аэропорта")
         if r.resolves_unpriced is not None:
             if (certainty != "exact" or not r.when or not isinstance(r.resolves_unpriced, str)
                     or not re.fullmatch(rf"{re.escape(prefix)}/_unpriced/[a-f0-9]{{8}}", r.resolves_unpriced)):
@@ -283,7 +287,7 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"никогда не сработает, потому что в контексте расчёта его нет. "
                 f"Допустимые: {sorted(CONDITION_KEYS)}")
         key = _rule_key(prefix, r, variant)
-        if key == r.replaces_rule:
+        if key in r.replacement_keys():
             raise ValueError(f"{r.code}: укажите отличающийся ключ нового правила при сохранении прежней записи")
         # The store versions a tariff by its stable key and effective start.
         # Adjacent editions can share that key; two simultaneously valid rows cannot.
@@ -384,10 +388,13 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
         source, source_url = _record_source(spec, d)
         dom = _DOM.get(cond)
         _cat_validate(icao, cond, spec, dom if isinstance(dom, set) else None)
+        end = spec.get("valid_to")
+        if end is not None and _tariff_date(end, "categories.valid_to") <= date.fromisoformat(d["valid_from"]):
+            raise ValueError(f"{icao}/{cond}: categories.valid_to должен быть после valid_from")
         n = len(spec.get("rules") or []) + len(spec.get("named") or {})
         facts.append(Fact(
             domain="airport_charge", key=f"{icao}/_cat/{cond}",
-            valid_from=d["valid_from"], value=float(n),
+            valid_from=d["valid_from"], valid_to=end, value=float(n),
             value_text=json.dumps(spec, ensure_ascii=False, sort_keys=True),
             unit="categories", currency=None, source_id=ctx["source_id"],
             artifact_sha=ctx.get("sha"),

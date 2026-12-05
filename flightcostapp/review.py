@@ -43,6 +43,8 @@ ABSOLUTE_EUR = {
     "per_turnaround":    (0.0, 60_000.0),
     "per_hour":          (0.0, 2_000.0),
     "per_15min":         (0.0, 2_000.0),
+    "per_10min_position": (0.0, 2_000.0),
+    "per_positioning":   (0.0, 20_000.0),
     "per_tonne_15min_parking": (0.0, 100.0),
     "per_hour_above":    (0.0, 2_000.0),
     "per_100kg":         (0.0, 3.0),

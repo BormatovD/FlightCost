@@ -37,6 +37,8 @@ BASE_RU = {
     "per_100kg":         "за 100 кг груза и почты",
     "per_hour":          "за час стоянки",
     "per_15min":         "за 15 минут стоянки",
+    "per_10min_position": "за начатые 10 минут на позиции, до трёх часов",
+    "per_positioning":   "за время позиционирования и начатые сутки стоянки",
     "per_tonne_15min_parking": "за тонну MTOW и 15 минут стоянки",
     "per_hour_above":    "за час стоянки сверх порога",
     "per_tonne_hour_above": "за тонну массы за час стоянки сверх порога",
@@ -80,6 +82,12 @@ CODE_RU = {
     "municipal_tax":  "муниципальная надбавка",
     "terminal":       "терминальный сбор",
     "emission":       "выбросы",
+    "waiting_area":   "зал ожидания у выхода",
+    "deicing_infra":  "инфраструктура противообледенения",
+    "water_infra":    "инфраструктура воды и стоков",
+    "baggage_processing": "обработка вылетающего багажа",
+    "docking":        "система докования",
+    "cuss":           "расходники киосков регистрации",
     "lighting":       "светотехническое обеспечение",
     "boarding_bridge": "телетрап",
     "de_icing":       "противообледенительная обработка",
@@ -170,11 +178,14 @@ def _per_mass(c, r):
 
 
 # Подстановка расчётных пассажиров допустима только для явно размеченной ставки.
+ITEM_COUNTS = {"checked_bags", "boarding_passes_printed", "baggage_tags_printed",
+               "kiosk_receipts_printed"}
 QUANTITY_KEYS = {
     "pfc_pax", "fuel_us_gal", "unauthorized_gate_uses",
     "unauthorized_counter_positions", "unauthorized_parking_uses",
     "ramp_notice_min", "irregular_notice_min", "spill_cleanup_min", "occupied_area_m2",
-}
+    "nox_lto_kg",
+} | ITEM_COUNTS
 
 
 def _per_quantity(c, r):
@@ -207,6 +218,53 @@ def _per_tonne_15min_parking(c, r):
     return quantity
 
 
+def _position_discount(start, minutes, rule):
+    if rule.overnight_policy == "half_after_21" and start > 1260 and 1440 <= start + minutes <= 1920:
+        return 0.5
+    return 1.0
+
+
+def _per_10min_position(c, r):
+    minutes = c["park_h"] * 60
+    return math.ceil(min(180, minutes) / 10 - 1e-10) * _position_discount(
+        c.get("parking_start_local_minute"), minutes, r)
+
+
+def _per_positioning(c, r):
+    """Positioning bands followed by the published 24-hour parking charge."""
+    minutes = c["park_h"] * 60
+    start = c["parking_start_local_minute"]
+    change_at = 180
+    if r.overnight_policy == "daily_after_22" and start + minutes >= 1440:
+        change_at = min(change_at, max(0, 1320 - start))
+    span = min(minutes, change_at)
+    position = 0.0
+    previous = 0
+    for end, rate in r.position_bands:
+        started = math.ceil(max(0, min(span, end) - previous) / 10 - 1e-10)
+        position += started * rate
+        previous = end
+    days = math.ceil(max(0, minutes - change_at) / 1440 - 1e-10)
+    return position * _position_discount(start, minutes, r) / r.rate + days
+
+
+def _noise_units(rule, context, unknown):
+    units = None
+    for event, clock in (("landing", "arrival_local_minute"), ("takeoff", "departure_local_minute")):
+        count = context[EVENT_COUNT_KEY[event]]
+        if not count or rule.events not in ("movement", event):
+            continue
+        minute = context.get(clock)
+        if minute is None:
+            unknown.setdefault(clock, set()).add(rule.code)
+            continue
+        factor = 6 if minute < 360 else 1
+        if rule.noise_time_rate == "ber_2026" and minute >= 1320:
+            factor = 2 if minute < 1380 else 3 if minute < 1410 else 4
+        units = (units or 0) + factor * count
+    return units
+
+
 BASES = {
     "per_turnaround":    lambda c, r: 1.0,
     "per_gate_turn":     lambda c, r: c["n"] / 2.0,
@@ -227,6 +285,8 @@ BASES = {
     "per_100kg":         lambda c, r: math.ceil(c["cargo_kg"] / 100) * c["n"],
     "per_hour":          lambda c, r: math.ceil(c["park_h"]),
     "per_15min":         lambda c, r: math.ceil(c["park_h"] * 4),
+    "per_10min_position": _per_10min_position,
+    "per_positioning":  _per_positioning,
     "per_tonne_15min_parking": _per_tonne_15min_parking,
     # показатель степени задаётся строкой правила: 0.5 у en-route,
     # 0.70 у терминальных сборов в схеме SES. Дефолта тут быть не должно.
@@ -259,7 +319,8 @@ BASES = {
 # раз в час, а «5% от посадочного» с базой per_movement — доля один раз,
 # как заведено в Барселоне и Дохе до появления этого списка.
 TIME_BASES = {"per_hour", "per_15min", "per_hour_above", "per_day", "per_day_above",
-              "per_tonne_hour_above", "per_tonne_day_above", "per_tonne_15min_parking"}
+              "per_tonne_hour_above", "per_tonne_day_above", "per_tonne_15min_parking",
+              "per_10min_position", "per_positioning"}
 # `nearest_tonne` — Бангалор: «based on the nearest MT». Не `round()`:
 # банковское округление даёт 78,5 → 78, а документ имеет в виду
 # арифметическое.
@@ -348,6 +409,11 @@ SERVICE_INPUT_DOMAINS = {
     "parking_area": {"none", "remote", "contact", "tier1", "tier2"},
     "parking_chargeable": {True, False},
     "bridge_billable_h": (0.0, 240.0),
+    "runway_turn_h": (0.0, 240.0),
+    "parking_standard_rate": {True, False},
+    "cuss_supplies_charged": {True, False},
+    "docking_fitted": {True, False},
+    "waiting_area": {"main", "south", "north", "none"},
     "stand_power_fitted": {True, False},
     "rcs_eligible": {True, False},  # подтверждённая льгота UDAN для конкретного рейса
     "parking_credit": {True, False},
@@ -426,7 +492,9 @@ def check_context(ctx: dict) -> None:
     keys = set(ctx)
     # Вызов оценщика только с поштучными или массовыми правилами
     # мог обходиться без числа пассажиров. Маршрут передаёт его всегда.
-    missing = CONDITION_KEYS - keys - {"pax", "bridge_billable_h"} - LOCAL_TIMES.keys()
+    optional = {"pax", "bridge_billable_h", "runway_turn_h", "parking_standard_rate",
+                "cuss_supplies_charged", "docking_fitted", "waiting_area", "nox_lto_kg"} | ITEM_COUNTS
+    missing = CONDITION_KEYS - keys - optional - LOCAL_TIMES.keys()
     extra = keys - CONDITION_KEYS - CONTEXT_VALUES - {"n"}
     if missing or extra:
         raise KeyError(
@@ -476,6 +544,8 @@ def parse_context_value(key: str, raw):
         v = float(raw)
         if not dom[0] <= v <= dom[1]:
             raise ValueError(f"{key}={v} вне области {list(dom)}")
+        if key in ITEM_COUNTS and not v.is_integer():
+            raise ValueError(f"{key}={v}: ожидается целое количество")
         return v
     sample = next(iter(dom))
     kinds = {type(x) for x in dom}
@@ -575,7 +645,15 @@ class Rule:
     resolves_unpriced: str | None = None  # подтверждённая замена конкретного пробела
     parking_caps: list[float] | None = None  # максимум первых и следующих 24 часов
     pct_of_codes: list[str] | None = None   # доля от явно перечисленных начисленных статей
-    replaces_rule: str | None = None       # действующий ключ с той же областью начисления
+    replaces_rule: str | list[str] | None = None  # прежние ключи той же области начисления
+    position_bands: list[list[float]] | None = None
+    overnight_policy: str | None = None
+    noise_time_rate: str | None = None
+
+    def replacement_keys(self) -> tuple[str, ...]:
+        if isinstance(self.replaces_rule, str):
+            return (self.replaces_rule,)
+        return tuple(self.replaces_rule or ())
 
     def matches(self, ctx: dict) -> bool:
         for k, want in self.when.items():
@@ -628,7 +706,8 @@ class Rule:
         # Старые правила сохраняют прежнее представление.
         for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
                   "quantity_unit", "round_quantity", "quantity_fallback", "resolves_unpriced",
-                  "parking_caps", "pct_of_codes", "replaces_rule"):
+                  "parking_caps", "pct_of_codes", "replaces_rule", "position_bands", "overnight_policy",
+                  "noise_time_rate"):
             if d.get(f) is None:
                 d.pop(f, None)
         for f in ("key", "certainty", "error_cost", "confirm_by"):
@@ -768,24 +847,28 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
     replacements: dict[str, list[str]] = {}
     invalid: set[str] = set()
     for key, rule in by_key.items():
-        target = rule.replaces_rule
-        if target is None:
-            continue
-        old = by_key.get(target)
-        same_scope = old is not None and (rule.code, rule.events, rule.currency, rule.when) == (
-            old.code, old.events, old.currency, old.when)
-        if (not same_scope or key == target or old.replaces_rule
-                or _row_field(rows[key], "source_id") != _row_field(rows[target], "source_id")):
-            broken.append(f"{key}: область начисления не совпадает с заменяемым {target}")
-            invalid.add(key)
-            continue
-        replacements.setdefault(target, []).append(key)
-    replaced = {target for target, keys in replacements.items() if len(keys) == 1}
+        targets = rule.replacement_keys()
+        for target in targets:
+            old = by_key.get(target)
+            same_scope = old is not None and (rule.code, rule.events, rule.currency, rule.when) == (
+                old.code, old.events, old.currency, old.when)
+            if (not same_scope or key == target or old.replaces_rule
+                    or _row_field(rows[key], "source_id") != _row_field(rows[target], "source_id")):
+                broken.append(f"{key}: область начисления не совпадает с заменяемым {target}")
+                invalid.add(key)
+                break
+        if key not in invalid:
+            for target in targets:
+                replacements.setdefault(target, []).append(key)
     for target, keys in replacements.items():
         if len(keys) > 1:
             broken.append(f"{target}: несколько взаимоисключающих замен — {', '.join(keys)}")
             invalid.update(keys)
+    replaced = {target for target, keys in replacements.items() if keys[0] not in invalid}
     out = [rule for key, rule in by_key.items() if key not in replaced and key not in invalid]
+    if icao == "EDDB":
+        documented = {rule.code for rule in out}
+        not_applicable = [code for code in not_applicable if code not in documented]
 
     # Finavia §7.3.1 applies the existing positive charge to equipped
     # stands only. The accepted zero-rate counterpart activates the scope.
@@ -813,7 +896,7 @@ def load_rules(store, icao: str, as_of, report: dict | None = None) -> list[Rule
                repr(sorted((r.when or {}).items())), r.minimum, r.threshold,
                r.mass_basis, r.rate_unit, r.round_mass, repr(r.mass_bands), r.round_amount,
                r.quantity_key, r.quantity_unit, r.round_quantity, tuple(r.pct_of_codes or ()),
-               tuple(r.parking_caps or ()))
+               tuple(r.parking_caps or ()), repr(r.position_bands), r.overnight_policy, r.noise_time_rate)
         if sig in seen:
             twins.append(f"{r.code} ({BASE_RU.get(r.base, r.base)}, "
                          f"ставка {r.rate})")
@@ -923,7 +1006,8 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
     # Нет события — нет и требования указать количество для этого
     # события (например, PFC при одном прибытии без вылета).
     candidates = [r for r in rules
-                  if (r.base != "per_quantity" and not r.when.keys() & LOCAL_MOVEMENT_TIMES.keys())
+                  if (r.base != "per_quantity" and not r.noise_time_rate
+                      and not r.when.keys() & LOCAL_MOVEMENT_TIMES.keys())
                   or ctx[EVENT_COUNT_KEY[r.events]] != 0]
     candidates = [r for r in candidates if not LOCAL_MOVEMENT_TIMES.keys() <= r.when.keys()
                   or (ctx["landings"] and ctx["departures"])]
@@ -944,8 +1028,17 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
         if r.base in TIME_BASES and ctx["park_h"] is None:
             unknown.setdefault("park_h", set()).add(r.code)
             continue
+        if (r.base == "per_positioning" or r.overnight_policy == "half_after_21") \
+                and ctx.get("parking_start_local_minute") is None:
+            unknown.setdefault("parking_start_local_minute", set()).add(r.code)
+            continue
         n = ctx[EVENT_COUNT_KEY[r.events]]
         c = {**ctx, "n": n}
+        if r.noise_time_rate:
+            units = _noise_units(r, ctx, unknown)
+            if units is None:
+                continue
+            c["n"] = units
         estimated_quantity = False
         if r.base == "per_quantity":
             value = ctx.get(r.quantity_key)
@@ -1331,6 +1424,29 @@ def self_check(rules: list[Rule]) -> list[str]:
     """
     dead = []
     for r in rules:
+        if r.base == "per_positioning":
+            bands = r.position_bands
+            well_formed = isinstance(bands, list) and bool(bands) and all(
+                isinstance(band, list) and len(band) == 2 and type(band[0]) is int
+                and 0 < band[0] <= 180 and band[0] % 10 == 0
+                and type(band[1]) in (int, float) and math.isfinite(band[1]) and band[1] >= 0
+                for band in bands)
+            if (not well_formed or [band[0] for band in bands] != sorted({band[0] for band in bands})
+                    or bands[-1][0] != 180 or not math.isfinite(r.rate) or r.rate <= 0
+                    or r.overnight_policy not in {"half_after_21", "daily_after_22"}
+                    or r.pct_of is not None or r.pct_of_codes is not None):
+                dead.append(f"{r.code}: нужны положительная ставка за сутки и непрерывные полосы до 180 минут")
+        elif r.position_bands is not None or (
+            r.overnight_policy is not None
+            and (r.base != "per_10min_position" or r.overnight_policy != "half_after_21")
+        ):
+            dead.append(f"{r.code}: режим стоянки не соответствует базе начисления")
+        if r.noise_time_rate is not None and (
+            r.noise_time_rate not in {"ber_2026", "ber_2027"} or r.base != "per_movement"
+            or r.events not in {"landing", "takeoff", "movement"} or r.minimum is not None
+            or r.pct_of is not None or r.pct_of_codes is not None
+        ):
+            dead.append(f"{r.code}: почасовая шкала шума требует ставку за движение")
         if r.base == "per_tonne_15min_parking":
             caps = r.parking_caps
             if (not isinstance(caps, list) or len(caps) != 2 or not all(
