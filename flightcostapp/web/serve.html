@@ -2036,6 +2036,10 @@ const CODE_RU = {
   noise_program: _t("программа шума"), parking: _t("стоянка"),
   parking_pier: _t("стоянка у трапа"), gh_infra: _t("наземная инфраструктура"),
   gh_infra_pax: _t("инфраструктура, пасс."), gh_infra_dg: _t("инфраструктура, опасные"),
+  emission: _t("выбросы"), waiting_area: _t("зал ожидания у выхода"),
+  deicing_infra: _t("инфраструктура противообледенения"), water_infra: _t("инфраструктура воды и стоков"),
+  baggage_processing: _t("обработка вылетающего багажа"), docking: _t("система докования"),
+  cuss: _t("расходники киосков регистрации"),
   aerodrome: _t("аэродромное"), meteo: _t("метео"), border: _t("пограничный"),
   demand: _t("сбор за спрос"), municipal_tax: _t("муниципальная надбавка"),
 };
@@ -2368,8 +2372,29 @@ const LOCAL_MOVEMENT_FIELDS = [
   {k:"arrival_local_minute", n:_t("Местное время посадки"), t:"time"},
   {k:"departure_local_minute", n:_t("Местное время взлёта"), t:"time"},
 ];
-const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML"]);
+const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML", "EDDB"]);
 const AENA_PARKING_AIRPORTS = new Set(["LEMD", "LEBL", "LEPA", "GCLP", "GCTS"]);
+const ynCondition = (k, n) => ({k, n, t:"select", opts:["", "true", "false"],
+  lbl:{true:_t("да"), false:_t("нет")}});
+const STAND_POWER_FIELD = ynCondition("stand_power_fitted", _t("Позиция с электропитанием аэропорта"));
+const BER_FIELDS = [
+  {k:"noise_cat_dep", n:_t("Категория шума при взлёте"), t:"number"},
+  {k:"parking_start_local_minute", n:_t("Начало стоянки по местному времени"), t:"time"},
+  STAND_POWER_FIELD,
+  ynCondition("docking_fitted", _t("Позиция с системой докования")),
+  {k:"waiting_area", n:_t("Зона выхода на посадку"), t:"select", opts:["", "main", "south", "north", "none"],
+   lbl:{main:_t("Центральная галерея"), south:_t("Южная галерея"), north:_t("Северная галерея"),
+        none:_t("Без сбора за зал ожидания")}},
+  {k:"nox_lto_kg", n:_t("Выбросы NOₓ за цикл LTO, кг"), t:"number", step:"any"},
+  {k:"checked_bags", n:_t("Мест зарегистрированного багажа"), t:"number"},
+];
+const BNE_RUNWAY_FIELD = {k:"runway_turn_h", n:_t("От посадки до взлёта, ч"), t:"number", step:"any"};
+const BNE_CUSS_FIELD = ynCondition("cuss_supplies_charged", _t("Начисляются расходники киосков регистрации"));
+const BNE_CUSS_COUNTS = [
+  {k:"boarding_passes_printed", n:_t("Напечатано посадочных талонов"), t:"number"},
+  {k:"baggage_tags_printed", n:_t("Напечатано багажных бирок"), t:"number"},
+  {k:"kiosk_receipts_printed", n:_t("Напечатано квитанций на багаж"), t:"number"},
+];
 const ctxVal = {};
 let ctxAt = null;
 
@@ -2386,7 +2411,12 @@ function drawCtx(){
   const cur = ctxVal[ctxAt] || {};
   const icao = APTS.find(a => a.key === ctxAt)?.icao;
   const aena = AENA_PARKING_AIRPORTS.has(icao);
-  const fields = [...CTX];
+  const fields = CTX.map(f => {
+    if (icao === "YBBN" && f.k === "park_h") return BNE_RUNWAY_FIELD;
+    if (icao === "EDDB" && f.k === "park_h") return {...f, step:"any"};
+    if (icao === "EDDB" && f.k === "noise_cat") return {...f, n:_t("Категория шума при посадке")};
+    return f;
+  });
   if (aena || LOCAL_MOVEMENT_AIRPORTS.has(icao)) fields.push(...LOCAL_MOVEMENT_FIELDS);
   if (aena) {
     fields.push(
@@ -2396,10 +2426,14 @@ function drawCtx(){
     );
   }
   if (icao === "LMML") fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"});
-  if (icao === "EFHK") fields.push({
-    k:"stand_power_fitted", n:_t("Позиция с электропитанием аэропорта"), t:"select",
-    opts:["", "true", "false"], lbl:{true:_t("да"), false:_t("нет")},
-  });
+  if (icao === "EFHK") fields.push(STAND_POWER_FIELD);
+  if (icao === "EDDB") fields.push(...BER_FIELDS);
+  if (icao === "YBBN") {
+    fields.push(
+      ynCondition("parking_standard_rate", _t("Применима обычная ставка стоянки Брисбена")), BNE_CUSS_FIELD,
+    );
+    if (cur.cuss_supplies_charged === "true") fields.push(...BNE_CUSS_COUNTS);
+  }
   $("#ctxfields").innerHTML = fields.map(f => f.t === "select"
     ? `<div class="field"><label for="ctx-${f.k}">${esc(f.n)}</label>
         <select id="ctx-${f.k}" data-ctx="${f.k}">${f.opts.map(o =>
@@ -2408,12 +2442,17 @@ function drawCtx(){
     : `<div class="field"><label for="ctx-${f.k}">${esc(f.n)}</label>
         <input id="ctx-${f.k}" data-ctx="${f.k}" type="${f.t}"
           placeholder="${esc(f.hint || "")}" maxlength="${f.t === "text" ? 1 : 6}"
+          ${f.step ? `step="${f.step}"` : ""}
           value="${esc(cur[f.k] ?? "")}"></div>`).join("");
   $("#ctxfields").querySelectorAll("[data-ctx]").forEach(el =>
     el.addEventListener("input", () => {
       const box = ctxVal[ctxAt] || (ctxVal[ctxAt] = {});
       if (el.value === "") delete box[el.dataset.ctx];
       else box[el.dataset.ctx] = el.value;
+      if (el.dataset.ctx === BNE_CUSS_FIELD.k) {
+        drawCtx();
+        $("#ctx-cuss_supplies_charged").focus();
+      }
       draw();
     }));
   addClears($("#ctxfields"));

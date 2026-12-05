@@ -1,0 +1,567 @@
+{
+  "icao": "YBBN",
+  "valid_from": "2026-07-01",
+  "partial": true,
+  "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+  "source_url": "https://www.bne.com.au/media/25319/download?inline=",
+  "publisher": "Brisbane Airport Corporation Pty Ltd",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "runway_turn_h": [
+          0,
+          3
+        ],
+        "ac_class": [
+          0,
+          3
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, условие I, печатная с. 37. Первые 180 минут международной стоянки ICAO Code A–C бесплатны, включая границу. Продолжительность определяется по посадке и взлёту Airservices Australia."
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "runway_turn_h": [
+          0,
+          4
+        ],
+        "ac_class": [
+          3,
+          6
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, условие I, печатная с. 37. Первые 240 минут международной стоянки ICAO Code D–F бесплатны, включая границу. Продолжительность определяется по посадке и взлёту Airservices Australia."
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.42,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          3,
+          48
+        ],
+        "ac_class": [
+          0,
+          3
+        ],
+        "mtow_t": [
+          0,
+          24.999
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code A–C, MTOW до 24 999 кг включительно. Базовая ставка за 1 000 кг и каждый начатый час сверх 3 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 3
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.11,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          3,
+          48
+        ],
+        "ac_class": [
+          0,
+          3
+        ],
+        "mtow_t": [
+          25,
+          100
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code A–C, MTOW от 25 001 до 100 000 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 3 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 3
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.09,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          3,
+          48
+        ],
+        "ac_class": [
+          0,
+          3
+        ],
+        "mtow_t": [
+          100,
+          400
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code A–C, MTOW от 100 001 до 400 000 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 3 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 3
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.07,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          3,
+          48
+        ],
+        "ac_class": [
+          0,
+          3
+        ],
+        "mtow_t": [
+          400,
+          1000
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code A–C, MTOW от 400 001 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 3 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 3
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.42,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          4,
+          48
+        ],
+        "ac_class": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          0,
+          24.999
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code D–F, MTOW до 24 999 кг включительно. Базовая ставка за 1 000 кг и каждый начатый час сверх 4 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 4
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.11,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          4,
+          48
+        ],
+        "ac_class": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          25,
+          100
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code D–F, MTOW от 25 001 до 100 000 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 4 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 4
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.09,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          4,
+          48
+        ],
+        "ac_class": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          100,
+          400
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code D–F, MTOW от 100 001 до 400 000 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 4 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 4
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.07,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "parking_standard_rate": true,
+        "runway_turn_h": [
+          4,
+          48
+        ],
+        "ac_class": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          400,
+          1000
+        ]
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=39",
+      "source_note": "Schedule 2, Table 2, печатные с. 37–38. Международная стоянка ICAO Code D–F, MTOW от 400 001 кг. Базовая ставка за 1 000 кг и каждый начатый час сверх 4 бесплатных часов. Применяется при подтверждённом обычном режиме без пиковой надбавки, льготы Headstart и надбавки за длительную стоянку.",
+      "threshold": 4
+    },
+    {
+      "code": "prm",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1"
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport, Moving Through Brisbane Airport, Moving through terminals",
+      "source_url": "https://www.bne.com.au/passenger/passenger-information/assistance/moving-through-brisbane-airport",
+      "source_note": "BAC возлагает организацию индивидуальной помощи при регистрации, досмотре и посадке на авиакомпанию. Отдельная статья PRM в стандартном счёте BAC для T1 не применяется. Терминальная инфраструктура входит в Schedule 1 Part 1, госбезопасность в §1.1(36) и Schedule 2. Затраты собственного или договорного наземного обслуживания учитываются отдельно."
+    },
+    {
+      "code": "cuss",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "takeoff",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "cuss_supplies_charged": false
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=34",
+      "source_note": "Schedule 2, Table 2, печатная с. 32. ICCR начисляется только за расходники, предоставленные BAC и использованные на модернизированных стойках International Terminal. Подтверждённое отсутствие начисляемых расходников даёт ноль."
+    },
+    {
+      "code": "cuss",
+      "base": "per_quantity",
+      "rate": 0.05,
+      "currency": "AUD",
+      "events": "takeoff",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "cuss_supplies_charged": true
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=34",
+      "source_note": "Schedule 2, Table 2, печатная с. 32, ICCR. Плата за каждую фактически использованную единицу расходников BAC: посадочный талон на рулонном носителе из киоска. У перевозчика, впервые использовавшего модернизированный ряд после начала соглашения, начисление применяется с первого дня следующего месяца.",
+      "quantity_key": "boarding_passes_printed",
+      "quantity_unit": 1
+    },
+    {
+      "code": "cuss",
+      "base": "per_quantity",
+      "rate": 0.13,
+      "currency": "AUD",
+      "events": "takeoff",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "cuss_supplies_charged": true
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=34",
+      "source_note": "Schedule 2, Table 2, печатная с. 32, ICCR. Плата за каждую фактически использованную единицу расходников BAC: обычная или тяжёлая багажная бирка на ABD или Hybrid ABD. У перевозчика, впервые использовавшего модернизированный ряд после начала соглашения, начисление применяется с первого дня следующего месяца.",
+      "quantity_key": "baggage_tags_printed",
+      "quantity_unit": 1
+    },
+    {
+      "code": "cuss",
+      "base": "per_quantity",
+      "rate": 0.04,
+      "currency": "AUD",
+      "events": "takeoff",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1",
+        "cuss_supplies_charged": true
+      },
+      "valid_to": "2027-07-01",
+      "source": "Brisbane Airport Corporation Pty Ltd, Aviation Services Agreement v1.1",
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=34",
+      "source_note": "Schedule 2, Table 2, печатная с. 32, ICCR. Плата за каждую фактически использованную единицу расходников BAC: квитанция багажной бирки на ABD или Hybrid ABD. У перевозчика, впервые использовавшего модернизированный ряд после начала соглашения, начисление применяется с первого дня следующего месяца.",
+      "quantity_key": "kiosk_receipts_printed",
+      "quantity_unit": 1
+    }
+  ],
+  "categories": {
+    "ac_class": {
+      "valid_to": "2027-07-01",
+      "source": "Civil Aviation Safety Authority, CASR Part 139 Plain English Guide, Aerodrome reference code",
+      "source_url": "https://www.casa.gov.au/sites/default/files/2026-10/part-139-plain-english-guide-aerodromes.pdf#page=21",
+      "source_note": "Буква ICAO из сертифицированного размаха крыла. Значения 1–6 соответствуют A–F для Schedule 2, Table 2.",
+      "rules": [
+        {
+          "when": {
+            "code_letter": [
+              "A"
+            ]
+          },
+          "value": 1,
+          "note": "Буква ICAO A по размаху крыла."
+        },
+        {
+          "when": {
+            "code_letter": [
+              "B"
+            ]
+          },
+          "value": 2,
+          "note": "Буква ICAO B по размаху крыла."
+        },
+        {
+          "when": {
+            "code_letter": [
+              "C"
+            ]
+          },
+          "value": 3,
+          "note": "Буква ICAO C по размаху крыла."
+        },
+        {
+          "when": {
+            "code_letter": [
+              "D"
+            ]
+          },
+          "value": 4,
+          "note": "Буква ICAO D по размаху крыла."
+        },
+        {
+          "when": {
+            "code_letter": [
+              "E"
+            ]
+          },
+          "value": 5,
+          "note": "Буква ICAO E по размаху крыла."
+        },
+        {
+          "when": {
+            "code_letter": [
+              "F"
+            ]
+          },
+          "value": 6,
+          "note": "Буква ICAO F по размаху крыла."
+        }
+      ]
+    }
+  },
+  "doubts": [
+    "Только регулярный публичный международный пассажирский рейс в T1 по стандартным условиям BAC. Внутренние рейсы и коммерческие соглашения не входят в область дополнения.",
+    "Пик стоянки, надбавка после первых 48 ч и Headstart требуют фактических местных часов и, при необходимости, позиции на перроне. Действующие правила BAC и их даты изложены на печатных с. 37–38. За пределами подтверждённого обычного режима сохраняется региональная оценка платной стоянки.",
+    "В Table 2 ровно 25 000 кг указаны в двух соседних полосах с разными ставками. Для этой массы платная ставка не принята. Разбиение остальных полос записано по целым паспортным килограммам.",
+    "Условие cuss_supplies_charged учитывает право BAC начислить ICCR и фактическое использование модернизированного оборудования. Число пассажиров не подменяет подтверждённые счётчики расходников.",
+    "Нулевой PRM относится к отдельной статье BAC. Для стоимости помощи перевозчика или его подрядчика требуется отдельный источник. Базовые терминальные и аэродромные ставки и уже учтённый полный GMS не входят в данное дополнение.",
+    "Точные ставки стоянки и ICCR опубликованы до 30.06.2027 включительно. Общая числовая редакция BAC с 01.07.2027 и обновлённая таблица GMS с 01.01.2027 на дату проверки не найдены в официальном каталоге."
+  ]
+}

@@ -825,6 +825,7 @@ _PUBLIC_REGULAR_OPERATION = {
     "ferry": False, "revenue_landing": True,
 }
 _PUBLIC_REGULAR_DEFAULTS = {
+    "EDDB": {"carrier_type": "passenger"},
     **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
     **dict.fromkeys(("FABL", "FAEL", "FAGG", "FAKM", "FAPE", "FAUP"), {"revenue_landing": True}),
     # AAI AIC 06/2023: the public landing scale is for chargeable flights.
@@ -1809,11 +1810,17 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     f"{ap['icao']}.terminal=<буква>", node="i_charge_ctx")
         scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
         scoped_aena = any(rule.base == "per_tonne_15min_parking" for rule in rules_)
-        context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena else given
+        scoped_brisbane = ap["icao"] == "YBBN" and "runway_turn_h" in uses
+        scoped_berlin = ap["icao"] == "EDDB" and any(rule.base == "per_positioning" for rule in rules_)
+        context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena or scoped_berlin else given
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
                              **context_inputs)
         if scoped_finavia and ctx["park_h"] == 0:
+            ctx["park_h"] = None
+        if scoped_brisbane:
+            ctx["park_h"] = ctx["runway_turn_h"]
+        if scoped_berlin and "park_h" not in given:
             ctx["park_h"] = None
         if scoped_aena:
             if "park_h" not in given:
@@ -1874,6 +1881,9 @@ def route_economics(store: Store, origin: str, destination: str, *,
                 lines.setdefault("parking", 0.0)
         if scoped_aena and "parking_pier" in report["calculated_codes"]:
             lines.setdefault("parking_pier", 0.0)
+        if scoped_brisbane:
+            for code in {"parking", "prm", "cuss"}.intersection(report["calculated_codes"]):
+                lines.setdefault(code, 0.0)
         charge_gaps[ap["icao"]] = report
         fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
         if fallback_codes:

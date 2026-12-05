@@ -84,6 +84,7 @@ jobs:
           tests.test_macro tests.test_bot tests.test_charges_todo
           tests.test_mass_charges tests.test_mass_econ tests.test_avinor_charges tests.test_charges_skill_contract
           tests.test_tariff_sources tests.test_tariff_provenance
+          tests.test_berlin_brisbane_charges
           tests.test_us_landing_charges tests.test_us_service_reference
           tests.test_tariff_metadata tests.test_service_charges -v
 

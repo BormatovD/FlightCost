@@ -1,0 +1,1380 @@
+{
+  "icao": "EDDB",
+  "valid_from": "2026-04-01",
+  "partial": true,
+  "source": "Flughafen Berlin Brandenburg GmbH, Entgeltordnung BER, gültig ab 01.04.2025, genehmigt 17.01.2025; ставки столбца ab/from 01.04.2026",
+  "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf",
+  "publisher": "Flughafen Berlin Brandenburg GmbH (FBB), утверждается MIL Brandenburg по §19b LuftVG",
+  "checked_at": "2026-12-05",
+  "scales": {
+    "noise_cat": 11,
+    "noise_cat_dep": 11
+  },
+  "categories": {
+    "noise_cat": {
+      "valid_to": "2027-01-01",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=50",
+      "source_note": "Anlage 1 к §1.1.2, с. 49. Опубликованные справочные категории по типам в отсутствие валидного измерения; модификации, требующие уточнения, отдельно не кодируются.",
+      "named": {
+        "A124": 10,
+        "A20N": 4,
+        "A21N": 4,
+        "A319": 5,
+        "A320": 5,
+        "A321": 5,
+        "A332": 6,
+        "A333": 6,
+        "A343": 8,
+        "AT72": 5,
+        "B38M": 4,
+        "B462": 4,
+        "B733": 6,
+        "B734": 6,
+        "B736": 4,
+        "B737": 5,
+        "B738": 5,
+        "B739": 5,
+        "B744": 9,
+        "B773": 7,
+        "B788": 5,
+        "BCS1": 4,
+        "BCS3": 4,
+        "C25A": 1,
+        "C25B": 2,
+        "C25C": 2,
+        "C25M": 1,
+        "C425": 1,
+        "C510": 1,
+        "C525": 1,
+        "C55B": 2,
+        "C560": 2,
+        "C56X": 3,
+        "C680": 1,
+        "C68A": 1,
+        "CL30": 2,
+        "CL35": 2,
+        "CL60": 3,
+        "CRJ2": 3,
+        "CRJ7": 3,
+        "CRJ9": 4,
+        "D328": 4,
+        "DH8D": 3,
+        "E135": 3,
+        "E175": 4,
+        "E190": 5,
+        "E195": 5,
+        "E290": 4,
+        "E35L": 2,
+        "E50P": 1,
+        "E55P": 2,
+        "E75L": 4,
+        "F100": 4,
+        "F2TH": 2,
+        "F900": 2,
+        "FA7X": 3,
+        "FA8X": 3,
+        "GALX": 2,
+        "GL5T": 2,
+        "GLEX": 2,
+        "GLF4": 3,
+        "GLF5": 2,
+        "GLF6": 2,
+        "H25B": 3,
+        "IL76": 10,
+        "J328": 2,
+        "LJ35": 2,
+        "LJ45": 2,
+        "LJ60": 1,
+        "MD82": 7,
+        "P180": 6,
+        "PAY3": 3,
+        "PC12": 4,
+        "PRM1": 2,
+        "SB20": 2,
+        "SF34": 3,
+        "SU95": 5
+      }
+    },
+    "noise_cat_dep": {
+      "valid_to": "2027-01-01",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=51",
+      "source_note": "Anlage 1 к §1.1.2, с. 50. Опубликованные справочные категории по типам в отсутствие валидного измерения; модификации, требующие уточнения, отдельно не кодируются.",
+      "named": {
+        "A124": 11,
+        "A20N": 3,
+        "A21N": 4,
+        "A221": 2,
+        "A223": 2,
+        "A319": 4,
+        "A320": 5,
+        "A321": 5,
+        "A332": 6,
+        "A333": 7,
+        "A343": 8,
+        "AT72": 1,
+        "B38M": 3,
+        "B462": 4,
+        "B735": 4,
+        "B736": 3,
+        "B737": 4,
+        "B738": 5,
+        "B739": 6,
+        "B744": 6,
+        "B763": 8,
+        "B764": 8,
+        "B773": 6,
+        "B788": 4,
+        "BCS1": 2,
+        "BCS3": 2,
+        "C25A": 2,
+        "C25B": 1,
+        "C25C": 1,
+        "C25M": 1,
+        "C425": 1,
+        "C510": 1,
+        "C525": 1,
+        "C55B": 1,
+        "C560": 2,
+        "C56X": 1,
+        "C680": 1,
+        "C68A": 1,
+        "CL30": 3,
+        "CL35": 2,
+        "CL60": 1,
+        "CRJ2": 1,
+        "CRJ7": 2,
+        "CRJ9": 3,
+        "D328": 1,
+        "DH8D": 1,
+        "E135": 1,
+        "E170": 4,
+        "E175": 4,
+        "E190": 5,
+        "E195": 5,
+        "E290": 2,
+        "E35L": 1,
+        "E50P": 1,
+        "E55P": 2,
+        "E75L": 4,
+        "F100": 5,
+        "F2TH": 1,
+        "F900": 3,
+        "FA7X": 3,
+        "GALX": 2,
+        "GL5T": 2,
+        "GL7T": 3,
+        "GLEX": 3,
+        "GLF4": 2,
+        "GLF5": 2,
+        "GLF6": 2,
+        "H25B": 3,
+        "IL76": 11,
+        "J328": 2,
+        "LJ35": 2,
+        "LJ45": 1,
+        "LJ60": 1,
+        "MD82": 9,
+        "P180": 4,
+        "PAY3": 2,
+        "PC12": 1,
+        "PRM1": 2,
+        "SB20": 1,
+        "SU95": 5
+      }
+    }
+  },
+  "rules": [
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 10.71,
+      "currency": "EUR",
+      "events": "movement",
+      "when": {
+        "mtow_t": [
+          0,
+          2
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/4fe5ce99",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=16"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 42.85,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 1,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/bed6712b",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 42.85,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 1,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/81ebbdf7",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 53.56,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 2,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/9f077a5e",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 53.56,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 2,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/e79e7b81",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 66.42,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 3,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/782678e9",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 66.42,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 3,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/9bf645a9",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 85.7,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 4,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/e0b07340",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 85.7,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 4,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/ede7c37f",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 112.48,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 5,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/4cb0c664",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 112.48,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 5,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/42505718",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 235.67,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 6,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/3bbb7876",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 235.67,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 6,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/0e2fc9fe",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 321.37,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 7,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/380b47c8",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 321.37,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 7,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/9577b978",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 546.32,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 8,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/3e4d1cc9",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 546.32,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 8,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/618782ec",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 1606.84,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 9,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/11f308f1",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 1606.84,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 9,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/7f517db7",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 3213.68,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 10,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/9ee175f6",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 3213.68,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 10,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/06df90d7",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 8034.19,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "noise_cat": 11,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/f9763e7a",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "noise",
+      "base": "per_movement",
+      "rate": 8034.19,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "noise_cat_dep": 11,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-operations-v1",
+      "replaces_rule": "EDDB/noise/af8b898c",
+      "noise_time_rate": "ber_2026",
+      "source_note": "§1.1.2. Базовое шумовое начисление и надбавки по местному времени отдельно для посадки и взлёта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=17"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 196.36,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          0,
+          10
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/9bdf3a1e",
+        "EDDB/parking/69c3068c",
+        "EDDB/parking/acd2b63b",
+        "EDDB/parking/df2d32a8",
+        "EDDB/parking/b23cfc3c"
+      ],
+      "position_bands": [
+        [
+          40,
+          27.85
+        ],
+        [
+          90,
+          41.78
+        ],
+        [
+          120,
+          55.7
+        ],
+        [
+          180,
+          69.63
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 288.33,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          10,
+          27
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/80de2056",
+        "EDDB/parking/5d0dd58d",
+        "EDDB/parking/48a03f2a",
+        "EDDB/parking/690c6f66",
+        "EDDB/parking/b662e386"
+      ],
+      "position_bands": [
+        [
+          40,
+          32.14
+        ],
+        [
+          90,
+          48.21
+        ],
+        [
+          120,
+          64.27
+        ],
+        [
+          180,
+          80.34
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 19.67,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          10,
+          27
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/b5206901",
+        "EDDB/parking_pier/a1fbdf47"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.24,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          10,
+          27
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 334.81,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          27,
+          40
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/99679ab4",
+        "EDDB/parking/01ff634c",
+        "EDDB/parking/21bfc456",
+        "EDDB/parking/60bc71fe",
+        "EDDB/parking/95cff144"
+      ],
+      "position_bands": [
+        [
+          40,
+          36.42
+        ],
+        [
+          90,
+          54.63
+        ],
+        [
+          120,
+          72.84
+        ],
+        [
+          180,
+          91.05
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 21.31,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          27,
+          40
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/6d406f3b",
+        "EDDB/parking_pier/ef15a5cf"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.42,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          27,
+          40
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 368.74,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          40,
+          60
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/22f16151",
+        "EDDB/parking/41ce3b14",
+        "EDDB/parking/cf6c2a62",
+        "EDDB/parking/4fcf9d8a",
+        "EDDB/parking/618691ab"
+      ],
+      "position_bands": [
+        [
+          40,
+          39.64
+        ],
+        [
+          90,
+          59.45
+        ],
+        [
+          120,
+          79.27
+        ],
+        [
+          180,
+          99.09
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 21.95,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          40,
+          60
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/c7eb08b6",
+        "EDDB/parking_pier/013cd31b"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.5,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          40,
+          60
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 387.38,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          60,
+          80
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/57f55a17",
+        "EDDB/parking/64f335f4",
+        "EDDB/parking/f5cdf247",
+        "EDDB/parking/328b83ac",
+        "EDDB/parking/869f3020"
+      ],
+      "position_bands": [
+        [
+          40,
+          42.85
+        ],
+        [
+          90,
+          64.27
+        ],
+        [
+          120,
+          85.7
+        ],
+        [
+          180,
+          107.12
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 22.7,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          60,
+          80
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/dc7651f1",
+        "EDDB/parking_pier/11bf8e65"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.58,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          60,
+          80
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 399.46,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          80,
+          150
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/bbc6da92",
+        "EDDB/parking/d8bbcac4",
+        "EDDB/parking/6b7a1c8a",
+        "EDDB/parking/2b7b560f",
+        "EDDB/parking/9709b72b"
+      ],
+      "position_bands": [
+        [
+          40,
+          46.06
+        ],
+        [
+          90,
+          69.09
+        ],
+        [
+          120,
+          92.13
+        ],
+        [
+          180,
+          115.16
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 23.81,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          80,
+          150
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/f5d14288",
+        "EDDB/parking_pier/d852d18b"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.7,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          80,
+          150
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "parking",
+      "base": "per_positioning",
+      "rate": 405.24,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          150,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking/8b5a22a1",
+        "EDDB/parking/1c84e781",
+        "EDDB/parking/2b133259",
+        "EDDB/parking/c33a899c",
+        "EDDB/parking/03ba7eb8"
+      ],
+      "position_bands": [
+        [
+          40,
+          49.28
+        ],
+        [
+          90,
+          73.91
+        ],
+        [
+          120,
+          98.55
+        ],
+        [
+          180,
+          123.19
+        ]
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2, с. 22 и 25. Позиционная ставка первых трёх часов и стоянка свыше трёх часов за каждые начатые 24 часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=23"
+    },
+    {
+      "code": "parking_pier",
+      "base": "per_10min_position",
+      "rate": 25.44,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          150,
+          650
+        ],
+        "stand": "pier"
+      },
+      "valid_to": "2027-01-01",
+      "variant": "ber-verified-position-v1",
+      "replaces_rule": [
+        "EDDB/parking_pier/ff80c7fe",
+        "EDDB/parking_pier/a3c9c00d"
+      ],
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной телетрапом, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=24"
+    },
+    {
+      "code": "electricity_infra",
+      "base": "per_10min_position",
+      "rate": 2.89,
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          150,
+          650
+        ],
+        "stand_power_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "overnight_policy": "half_after_21",
+      "source_note": "§1.2. За начатые 10 минут на позиции, оборудованной системой 400 Гц, в первые три часа.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "docking",
+      "base": "per_movement",
+      "rate": 12.85,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "docking_fitted": true
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§1.2. Однократно за посадку на позицию с системой докования.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=25"
+    },
+    {
+      "code": "emission",
+      "base": "per_movement",
+      "rate": 1.61,
+      "currency": "EUR",
+      "events": "movement",
+      "when": {
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§1.1.3. До 5 700 кг включительно применяется условный 1 кг NOₓ-эквивалента за каждую посадку и каждый взлёт.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=21"
+    },
+    {
+      "code": "emission",
+      "base": "per_quantity",
+      "rate": 1.61,
+      "currency": "EUR",
+      "events": "movement",
+      "when": {
+        "mtow_t": [
+          5.7,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "quantity_key": "nox_lto_kg",
+      "quantity_unit": 1,
+      "source_note": "§1.1.3. По массе NOₓ-эквивалента ERLIG для всего самолёта в стандартном LTO с точностью до 0,001 кг за каждую посадку и каждый взлёт.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=19"
+    },
+    {
+      "code": "waiting_area",
+      "base": "per_movement",
+      "rate": 192.82,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "waiting_area": "main"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§1.3.2. За взлёт по залу ожидания, который назначило управление аэропорта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=30"
+    },
+    {
+      "code": "waiting_area",
+      "base": "per_movement",
+      "rate": 160.68,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "waiting_area": "south"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§1.3.2. За взлёт по залу ожидания, который назначило управление аэропорта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=30"
+    },
+    {
+      "code": "waiting_area",
+      "base": "per_movement",
+      "rate": 85.7,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "waiting_area": "north"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§1.3.2. За взлёт по залу ожидания, который назначило управление аэропорта.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=30"
+    },
+    {
+      "code": "deicing_infra",
+      "base": "per_movement",
+      "rate": 33.12,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          10,
+          60
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.1. Готовность противообледенительной инфраструктуры за посадку, в том числе в авиации общего назначения.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=45"
+    },
+    {
+      "code": "water_infra",
+      "base": "per_movement",
+      "rate": 2.36,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          10,
+          60
+        ],
+        "carrier_type": "passenger"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.2. Готовность системы воды и стоков за посадку в коммерческом пассажирском сообщении.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"
+    },
+    {
+      "code": "deicing_infra",
+      "base": "per_movement",
+      "rate": 66.24,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          60,
+          650
+        ]
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.1. Готовность противообледенительной инфраструктуры за посадку, в том числе в авиации общего назначения.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=45"
+    },
+    {
+      "code": "water_infra",
+      "base": "per_movement",
+      "rate": 3.64,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          60,
+          650
+        ],
+        "carrier_type": "passenger"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.2. Готовность системы воды и стоков за посадку в коммерческом пассажирском сообщении.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"
+    },
+    {
+      "code": "gh_infra",
+      "base": "per_movement",
+      "rate": 125.33,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          10,
+          650
+        ],
+        "carrier_type": "passenger"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.3. Фиксированная ставка за инфраструктуру обработки коммерческого пассажирского рейса.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"
+    },
+    {
+      "code": "gh_infra",
+      "base": "per_movement",
+      "rate": 377.07,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "mtow_t": [
+          10,
+          650
+        ],
+        "carrier_type": "passenger"
+      },
+      "valid_to": "2027-01-01",
+      "source_note": "§3.3. Фиксированная ставка за инфраструктуру обработки коммерческого пассажирского рейса.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"
+    },
+    {
+      "code": "baggage_processing",
+      "base": "per_quantity",
+      "rate": 2.25,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "mtow_t": [
+          10,
+          650
+        ],
+        "carrier_type": "passenger"
+      },
+      "valid_to": "2027-01-01",
+      "quantity_key": "checked_bags",
+      "quantity_unit": 1,
+      "source_note": "§3.3. Стандартная ставка за вылетающий багаж. Скидка SSBD зависит от доли использования и применима к подтверждённым единицам.",
+      "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber-alt.pdf#page=46"
+    }
+  ]
+}
