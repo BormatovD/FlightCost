@@ -2372,10 +2372,15 @@ const LOCAL_MOVEMENT_FIELDS = [
   {k:"arrival_local_minute", n:_t("Местное время посадки"), t:"time"},
   {k:"departure_local_minute", n:_t("Местное время взлёта"), t:"time"},
 ];
-const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML", "EDDB"]);
+const LOCAL_MOVEMENT_AIRPORTS = new Set(["OSL", "KKN", "ENGM", "ENKR", "LMML", "EDDB", "RJBB"]);
 const AENA_PARKING_AIRPORTS = new Set(["LEMD", "LEBL", "LEPA", "GCLP", "GCTS"]);
-const SCREENING_PAX_AIRPORTS = new Set(["MMCL", "MMCS", "MMCU", "MMDO", "MMMZ", "MMRX", "MMSP",
-  "MMTC", "MMTM", "MMZC", "MMZH"]);
+const SCREENING_PAX_AIRPORTS = new Set(["MMBT", "MMCE", "MMCL", "MMCN", "MMCS", "MMCU", "MMDO",
+  "MMEP", "MMGM", "MMIA", "MMIO", "MMLT", "MMMA", "MMMZ", "MMPS", "MMRX", "MMSM", "MMSP", "MMTC",
+  "MMTM", "MMTP", "MMVA", "MMZC", "MMZH", "RJSS"]);
+const SCREENING_HOURS_AIRPORTS = new Set(["MMBT", "MMTP", "MMVA"]);
+const PARKING_CLOCK_AIRPORTS = new Set(["RPMY", "RPVM"]);
+const FRAPORT_GREECE_AIRPORTS = new Set(["LGKF", "LGKO", "LGKR", "LGKV", "LGMK", "LGMT", "LGPZ",
+  "LGRP", "LGSA", "LGSK", "LGSM", "LGSR", "LGTS", "LGZA"]);
 const ynCondition = (k, n) => ({k, n, t:"select", opts:["", "true", "false"],
   lbl:{true:_t("да"), false:_t("нет")}});
 const STAND_POWER_FIELD = ynCondition("stand_power_fitted", _t("Позиция с электропитанием аэропорта"));
@@ -2429,8 +2434,21 @@ function drawCtx(){
        hint:_t("при подтверждённой паузе")},
     );
   }
-  if (icao === "LMML") fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"});
+  if (icao === "LMML" || FRAPORT_GREECE_AIRPORTS.has(icao)) fields.push(
+    {k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"},
+  );
   if (SCREENING_PAX_AIRPORTS.has(icao)) fields.push({k:"pfc_pax", n:_t("Облагаемые пассажиры, прошедшие досмотр"), t:"number"});
+  if (SCREENING_HOURS_AIRPORTS.has(icao)) fields.push(ynCondition("off_hours_use", _t("Досмотр вне рабочего времени")));
+  if (PARKING_CLOCK_AIRPORTS.has(icao)) fields.push(
+    {k:"parking_start_local_minute", n:_t("Начало стоянки по местному времени"), t:"time"},
+  );
+  if (PARKING_CLOCK_AIRPORTS.has(icao) || (airport?.iso === "GL" && airport.tier === 1)) fields.push(
+    ynCondition("parking_chargeable", _t("Применима обычная ставка стоянки")),
+  );
+  if (icao === "SPQU") fields.push(
+    ynCondition("separate_bridge", _t("Телетрап оплачивается отдельно")),
+    {k:"bridge_billable_h", n:_t("Оплачиваемое время у телетрапа, ч"), t:"number"},
+  );
   if (icao === "EFHK") fields.push(STAND_POWER_FIELD);
   if (icao === "EDDB") fields.push(...BER_FIELDS);
   if (icao === "YBBN") {

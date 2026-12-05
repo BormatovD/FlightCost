@@ -1,0 +1,504 @@
+{
+  "icao": "LGSK",
+  "valid_from": "2026-04-01",
+  "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026)",
+  "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf",
+  "publisher": "Fraport Regional Airports of Greece B S.A.",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Skiathos Island National Airport (JSI, LGSK), Fraport Greece Cluster B.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 25.0,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          0,
+          1.2
+        ]
+      },
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 1, fixed charge",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Фиксированная ставка за посадку по диапазону паспортной MTOW.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 50.0,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          1.2,
+          2
+        ]
+      },
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 1, fixed charge",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Фиксированная ставка за посадку по диапазону паспортной MTOW.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 100.0,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          2,
+          5
+        ]
+      },
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 1, fixed charge",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Фиксированная ставка за посадку по диапазону паспортной MTOW.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 200.0,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          5,
+          10
+        ]
+      },
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 1, fixed charge",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Фиксированная ставка за посадку по диапазону паспортной MTOW.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 5.5,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ]
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 1 and Note 1",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Посадка при MTOW свыше 10 т. Паспортная MTOW для начисления округляется вверх до целой тонны. В колонке строки указана исходная дата тарифа 01.04.2025. Этот файл подтверждает его применение в редакции от 01.04.2026.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 0.0,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "park_h": [
+          -1,
+          5
+        ]
+      },
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, winter and summer periods",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Для ВС свыше 10 т стоянка до пяти часов включительно бесплатна в оба сезона.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 2.5,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          0,
+          2
+        ],
+        "park_h": [
+          5,
+          240
+        ]
+      },
+      "threshold": 0,
+      "round_mtow": "ceil_tonne",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, winter period, and Notes 1 and 3",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Зимой для ВС свыше 10 т после порога пять часов оплачивается каждые начатые 24 часа от начала стоянки. Расчёт применяется в декабре, январе и феврале, чтобы вся поддерживаемая стоянка оставалась в одном сезоне.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 2.5,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          11,
+          12
+        ],
+        "park_h": [
+          5,
+          240
+        ]
+      },
+      "threshold": 0,
+      "round_mtow": "ceil_tonne",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, winter period, and Notes 1 and 3",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Зимой для ВС свыше 10 т после порога пять часов оплачивается каждые начатые 24 часа от начала стоянки. Расчёт применяется в декабре, январе и феврале, чтобы вся поддерживаемая стоянка оставалась в одном сезоне.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "rate": 2.5,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          4,
+          9
+        ],
+        "park_h": [
+          5,
+          10
+        ]
+      },
+      "round_mtow": "ceil_tonne",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, summer period, and Notes 1 and 4",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Летняя ставка для ВС свыше 10 т. При стоянке свыше 24 ч это тариф первых 24 часов. Положительные летние ставки применяются с мая по сентябрь, чтобы расчёт не пересекал границу сезонов.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "rate": 5.0,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          4,
+          9
+        ],
+        "park_h": [
+          10,
+          24
+        ]
+      },
+      "round_mtow": "ceil_tonne",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, summer period, and Notes 1 and 4",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Летняя ставка для ВС свыше 10 т. При стоянке свыше 24 ч это тариф первых 24 часов. Положительные летние ставки применяются с мая по сентябрь, чтобы расчёт не пересекал границу сезонов.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "rate": 5.0,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          4,
+          9
+        ],
+        "park_h": [
+          24,
+          240
+        ]
+      },
+      "round_mtow": "ceil_tonne",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, summer period, and Notes 1 and 4",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Летняя ставка для ВС свыше 10 т. При стоянке свыше 24 ч это тариф первых 24 часов. Положительные летние ставки применяются с мая по сентябрь, чтобы расчёт не пересекал границу сезонов.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 10.0,
+      "currency": "EUR",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "mtow_t": [
+          10,
+          650
+        ],
+        "month": [
+          4,
+          9
+        ],
+        "park_h": [
+          24,
+          240
+        ]
+      },
+      "threshold": 24,
+      "round_mtow": "ceil_tonne",
+      "variant": "summer_additional_days",
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 2, summer period, and Notes 1, 3 and 4",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "Доплата за каждый начатый 24-часовой период после первых 24 часов летней стоянки.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "rate": 2.8,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 6",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "За каждого подтверждённого облагаемого вылетающего пассажира. Транзит, экипаж и младенцы 0–2 лет исключены. Значение pfc_pax указывается явно.",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+        "where": "p. 2, section 6, Effective",
+        "quote": "01.05.2026"
+      },
+      "quantity_fallback": "pax"
+    },
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "rate": 0.4,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "source": "Fraport Greece, JSI Aeronautical Charges (schedule from 01.04.2026), section 7",
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/2026-airport-charges/cluster-b-new/Pricelist_April_May_2026-JSI-ENG_1.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Pricelist_April_May_2026-JSI-ENG_1.pdf#page=2",
+      "source_note": "За каждого подтверждённого облагаемого вылетающего пассажира. Транзит, экипаж и младенцы 0–2 лет исключены. Значение pfc_pax указывается явно.",
+      "valid_from": "2026-04-01",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.fraport-greece.com/en/our-expertise/aviation/airport-charges.html",
+        "where": "Cluster B, JSI tariff link",
+        "quote": "Skiathos Airport JSI (Valid from 01.04.26)"
+      },
+      "quantity_fallback": "pax"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.fraport-greece.com/content/dam/fraport-company-greece/documents/en/our-expertise/airport-charges/credit-policy/2026_Credit_Policy_for_Fraport_Greece_B_Airport_Charges.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/2026_Credit_Policy_for_Fraport_Greece_B_Airport_Charges.pdf",
+      "where": "2026 Credit Policy, sections 1–2. Airline invoice for airport charges apart from ADF."
+    }
+  ],
+  "doubts": [
+    "Операторские сборы в EUR. По примечанию 2 внутренние операции могут облагаться НДС. Здесь применены суммы из тарифной таблицы до возможного НДС.",
+    "Для посадки и стоянки правило предназначено для коммерческих пассажирских или грузовых перевозчиков. Некоммерческие государственные и перечисленные в примечании 1 операции освобождены.",
+    "Для стоянки рассчитаны только ВС свыше 10 т. Бесплатные пять часов действуют круглый год. Положительные ставки ограничены месяцами, в которых 240-часовой диапазон расчёта не пересекает границу сезонов.",
+    "ADF и связанная с ним дифференцированная пассажирская ставка требуют сведений о применимости и взаиморасчётах. Подсветка ВПП, CUTE и BTRS в этой редакции не моделируются."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

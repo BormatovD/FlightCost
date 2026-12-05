@@ -1,0 +1,393 @@
+{
+  "icao": "ESNU",
+  "valid_from": "2026-01-01",
+  "source": "Swedavia Airport Charges & Conditions of Services, 2026 v1.1",
+  "source_url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+  "publisher": "Swedavia AB",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "next_edition": "2027-01-01",
+  "icao_note": "Umeå (UME), ICAO ESNU по публичному реестру Transportstyrelsen https://www.transportstyrelsen.se/sv/luftfart/flygplatser-flygtrafiktjanst-och-luftrum/svenska-flygplatser/godkanda-certifierade-instrumentflygplatser/. Обычная регулярная пассажирская перевозка без льгот.",
+  "rules": [
+    {
+      "code": "security_state",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 46,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          9.999999999999998,
+          1000
+        ]
+      },
+      "source_note": "TSFS 2012:113 §§1, 3. Сбор Transportstyrelsen с местных вылетающих пассажиров, подлежащих оплате, при MTOW ≥10 т.",
+      "valid_to": "2026-07-01",
+      "source": "Transportstyrelsen TSFS 2012:113, §§1, 3",
+      "source_url": "https://www.transportstyrelsen.se/TSFS/TSFS%202012_113k.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+        "where": "Обложка Airport Charges and Conditions of Services",
+        "quote": "Valid from 1 January 2026"
+      }
+    },
+    {
+      "code": "security_state",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 0,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          9.999999999999998,
+          1000
+        ]
+      },
+      "source_note": "SFS 2004:1101 §7 временно установил нулевую ставку GAS на июль–декабрь 2026.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "source": "SFS 2004:1101 §7 (2026:1257)",
+      "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20041101-om-luftfartsskydd_sfs-2004-1101/",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20041101-om-luftfartsskydd_sfs-2004-1101/",
+        "where": "SFS 2004:1101 §7 (2026:1257)",
+        "quote": "under perioden juli-december 2026 gäller dock att avgiften är noll kronor"
+      }
+    },
+    {
+      "code": "security_state",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 46,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          9.999999999999998,
+          1000
+        ]
+      },
+      "source_note": "TSFS 2012:113 §§1, 3. Сбор Transportstyrelsen с местных вылетающих пассажиров, подлежащих оплате, при MTOW ≥10 т.",
+      "valid_from": "2027-01-01",
+      "valid_to": "2027-03-01",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20041101-om-luftfartsskydd_sfs-2004-1101/",
+        "where": "SFS 2004:1101 §7 (2026:1258)",
+        "quote": "Träder i kraft I:2027-01-01"
+      },
+      "source": "Transportstyrelsen TSFS 2012:113, §§1, 3",
+      "source_url": "https://www.transportstyrelsen.se/TSFS/TSFS%202012_113k.pdf"
+    },
+    {
+      "code": "security_state",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 77,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          9.999999999999998,
+          1000
+        ]
+      },
+      "source_note": "TSFS 2026:111 §3 повышает ставку GAS до 77 SEK с 1 марта 2027.",
+      "valid_from": "2027-03-01",
+      "source": "Transportstyrelsen TSFS 2026:111",
+      "source_url": "https://www.transportstyrelsen.se/TSFS/TSFS%202026_111.pdf",
+      "date_evidence": {
+        "date": "2027-03-01",
+        "url": "https://www.transportstyrelsen.se/TSFS/TSFS%202026_111.pdf",
+        "where": "TSFS 2026:111, стр. 1",
+        "quote": "Dessa föreskrifter träder i kraft den 1 mars 2027."
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "SEK",
+      "events": "takeoff",
+      "valid_to": "2027-01-01",
+      "base": "per_tonne_mtow",
+      "rate": 63,
+      "minimum": 750,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          225
+        ]
+      },
+      "source_note": "§2.1.1, стандартный пассажирский рейс; Umeå (UME), за взлёт по MTOW до 225 т, округлённой до ближайшей тонны.",
+      "source_url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+        "where": "Обложка Airport Charges and Conditions of Services",
+        "quote": "Valid from 1 January 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "SEK",
+      "events": "takeoff",
+      "valid_to": "2027-01-01",
+      "base": "per_movement",
+      "rate": 14175,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          225,
+          1000
+        ]
+      },
+      "source_note": "§2.1.1, стандартный пассажирский рейс; Umeå (UME), фиксированный верхний предел свыше 225 т.",
+      "source_url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+        "where": "Обложка Airport Charges and Conditions of Services",
+        "quote": "Valid from 1 January 2026"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 80,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          5.699999999999999,
+          1000
+        ]
+      },
+      "source_note": "§3.1; Umeå (UME), ставка за вылетающего пассажира, подлежащего оплате по §3.2.",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+        "where": "Обложка Airport Charges and Conditions of Services",
+        "quote": "Valid from 1 January 2026"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 9.4,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          5.699999999999999,
+          1000
+        ]
+      },
+      "source_note": "§5; Umeå (UME), ставка за вылетающего пассажира, подлежащего оплате по §3.2.",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf",
+        "where": "Обложка Airport Charges and Conditions of Services",
+        "quote": "Valid from 1 January 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "SEK",
+      "events": "takeoff",
+      "valid_from": "2027-01-01",
+      "source": "Swedavia Price Decision Airport Charges 2027, 30 October 2026",
+      "source_url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+        "where": "решение Swedavia от 30.10.2026, стр. 1",
+        "quote": "has decided as of 1 January 2027"
+      },
+      "base": "per_tonne_mtow",
+      "rate": 63,
+      "minimum": 750,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          225
+        ]
+      },
+      "source_note": "§2.1.1 редакции 2026; решение 2027 §1.6 изменяет ставки только в ARN, GOT, LLA; Umeå (UME), за взлёт по MTOW до 225 т, округлённой до ближайшей тонны."
+    },
+    {
+      "code": "landing",
+      "currency": "SEK",
+      "events": "takeoff",
+      "valid_from": "2027-01-01",
+      "source": "Swedavia Price Decision Airport Charges 2027, 30 October 2026",
+      "source_url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+        "where": "решение Swedavia от 30.10.2026, стр. 1",
+        "quote": "has decided as of 1 January 2027"
+      },
+      "base": "per_movement",
+      "rate": 14175,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          225,
+          1000
+        ]
+      },
+      "source_note": "§2.1.1 редакции 2026; решение 2027 §1.6 изменяет ставки только в ARN, GOT, LLA; Umeå (UME), фиксированный верхний предел свыше 225 т."
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 90,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          5.699999999999999,
+          1000
+        ]
+      },
+      "source_note": "Решение 2027 §1.5, табл. 1.7; Umeå (UME), ставка за вылетающего пассажира, подлежащего оплате по §3.2.",
+      "valid_from": "2027-01-01",
+      "source": "Swedavia Price Decision Airport Charges 2027, 30 October 2026",
+      "source_url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+        "where": "решение Swedavia от 30.10.2026, стр. 1",
+        "quote": "has decided as of 1 January 2027"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "SEK",
+      "rate": 9.4,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local",
+        "mtow_t": [
+          5.699999999999999,
+          1000
+        ]
+      },
+      "source_note": "Решение 2027 §1.1, табл. 1.1; Umeå (UME), ставка за вылетающего пассажира, подлежащего оплате по §3.2.",
+      "valid_from": "2027-01-01",
+      "source": "Swedavia Price Decision Airport Charges 2027, 30 October 2026",
+      "source_url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://prod12.swedavia.com/contentassets/3808d0f05936407ebfee24b61b0e8781/swedavia-airports---price-decision-for-airport-charges-2027---30-october-2026.pdf",
+        "where": "решение Swedavia от 30.10.2026, стр. 1",
+        "quote": "has decided as of 1 January 2027"
+      }
+    }
+  ],
+  "partial": true,
+  "not_applicable": {
+    "security": "§7 условий оператора. Отдельной ставки Swedavia нет. Государственный сбор GAS рассчитывается своей статьёй по датам и условиям. https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20041101-om-luftfartsskydd_sfs-2004-1101/"
+  },
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

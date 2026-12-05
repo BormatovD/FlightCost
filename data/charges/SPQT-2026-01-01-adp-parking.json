@@ -1,0 +1,407 @@
+{
+  "icao": "SPQT",
+  "valid_from": "2026-01-01",
+  "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT)",
+  "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf",
+  "publisher": "Aeropuertos del Perú S.A.",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Coronel FAP Francisco Secada Vignetta International Airport (IQT, SPQT), группа Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 0,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT)",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "В первые 90 минут стоянка входит в услугу A/D для прибывшего борта.",
+      "when": {
+        "park_h": [
+          -1,
+          1.5
+        ],
+        "flight": [
+          "domestic",
+          "INTL",
+          "EEA"
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 0.408,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за самолёт за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          10
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.087,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          35
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.11,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          35,
+          70
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.114,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          70,
+          105
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.118,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          106,
+          650
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 0.817,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за самолёт за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          10
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.151,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          10,
+          35
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.185,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          35,
+          70
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.195,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          70,
+          105
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 0.197,
+      "threshold": 1.5,
+      "events": "turnaround",
+      "currency": "USD",
+      "source": "Aeropuertos del Perú S.A., Tarifas y cargos de acceso 2026 (SPQT, IQT), sección c, Cajamarca, Iquitos, Pucallpa, Tarapoto y Trujillo, p. 9",
+      "source_url": "https://cms.adp.com.pe/wp-content/uploads/2026/07/TARIFAS-2026.pdf#page=9",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf#page=1",
+        "where": "Ositrán, portada del tarifario del Grupo I",
+        "quote": "Tarifas vigentes desde el 1 de enero al 31 de diciembre de 2026"
+      },
+      "source_note": "USD с IGV за тонну MTOW за каждый начатый час сверх 90 мин. На перроне или в другом месте, которое назначил оператор аэропорта.",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          106,
+          650
+        ],
+        "park_h": [
+          1.5,
+          240
+        ]
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "doubts": [
+    "Применена опубликованная оператором сумма к оплате в USD с IGV. Режимы освобождения от IGV и налоговые вычеты в правилах отсутствуют.",
+    "Правила для оплачиваемого оператору периода после прибытия. Первые 90 минут входят в сбор за посадку и взлёт. Суммы стоянки взяты из отдельной таблицы, где есть ставки для внутренних и международных рейсов.",
+    "Диапазон свыше 105 т и до 106 т включительно в таблице не указан. Для этого интервала сохраняется оценка платной стоянки.",
+    "Сбор за посадку и взлёт использует три сочетания дневного и ночного времени прибытия и отправления. Точный расчёт посадки требует такого признака обоих событий.",
+    "Терминальный сбор TUUA относится к пассажиру."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.adp.com.pe/documentos-y-reportes",
+      "where": "Tarifas 2026, publicada 18/12/2025"
+    },
+    {
+      "source_url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/TARIFARIO-AdP-2026.pdf",
+      "where": "Таблица Ositrán, дата действия. Ставки в документе оператора являются источником расчёта."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    }
+  ]
+}

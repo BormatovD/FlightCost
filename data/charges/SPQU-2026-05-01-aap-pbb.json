@@ -1,0 +1,296 @@
+{
+  "icao": "SPQU",
+  "valid_from": "2026-05-01",
+  "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+  "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+  "publisher": "Aeropuertos Andinos del Perú S.A.",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Rodríguez Ballón International Airport (AQP, SPQU).",
+  "rules": [
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 21.54,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          0.0,
+          0.75
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 28.71,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          0.75,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 35.88,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          1.0,
+          1.25
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 43.05,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          1.25,
+          1.5
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 50.22,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          1.5,
+          1.75
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 57.39,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          1.75,
+          2.0
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 64.56,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          2.0,
+          2.25
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 71.73,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          2.25,
+          2.5
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 78.9,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          2.5,
+          2.75
+        ]
+      }
+    },
+    {
+      "source": "Aeropuertos Andinos del Perú S.A., Tarifario vigente (SPQU, AQP), p. 1, sección a",
+      "source_url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+      "valid_from": "2026-05-01",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://aap.com.pe/wp-content/uploads/2026/04/Tarifa-Mangas-2026-2027-1-1.pdf",
+        "where": "p. 1, encabezado",
+        "quote": "TARIFARIO VIGENTE A PARTIR DEL 01 DE MAYO DE 2026"
+      },
+      "code": "pbb",
+      "base": "per_turnaround",
+      "rate": 86.07,
+      "events": "turnaround",
+      "currency": "USD",
+      "source_note": "USD с IGV. Первые 45 минут или их часть — 21,54 USD, каждый начатый последующий блок 15 минут — 7,17 USD.",
+      "when": {
+        "carrier_type": "passenger",
+        "separate_bridge": true,
+        "bridge_billable_h": [
+          2.75,
+          3.0
+        ]
+      }
+    }
+  ],
+  "doubts": [
+    "Использованы опубликованные суммы к оплате с IGV. В таблице также опубликованы цены без IGV — 18,25 и 6,08 USD соответственно.",
+    "Укажите время телетрапа по правилам оператора, включая отдельный порядок для ночной стоянки. Расчёт охватывает положительную длительность до трёх часов включительно.",
+    "Опубликованная аэропортом таблица TUUA относится к пассажирам."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://aap.com.pe/ayuda/tuua/",
+      "where": "Tarifas que se cobran al usuario por la prestación de los Servicios Aeroportuarios, 2026"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, пока нет подтверждённого правила для сценария."
+    }
+  ]
+}

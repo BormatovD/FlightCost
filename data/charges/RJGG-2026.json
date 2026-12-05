@@ -1,0 +1,104 @@
+{
+  "icao": "RJGG",
+  "valid_from": "2026-04-01",
+  "source": "AIP Japan, GEN 4.1 Aerodrome/Heliport Charges",
+  "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+  "publisher": "Central Japan International Airport Co., Ltd.",
+  "checked_at": "2026-12-05",
+  "icao_note": "Обычная стоянка коммерческого ВС. Ставки без японского налога на потребление. Особые освобождения оператора учитываются отдельно.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 0,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "park_h": [
+          -1,
+          5.999999999999999
+        ]
+      },
+      "source_note": "AIP GEN 4.1-15 §2.2. Стоянка короче 6 ч бесплатна; при 6 ч и более 200 JPY за округлённую вверх тонну МВМ за каждые начатые 24 ч с начала стоянки.",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989886.pdf",
+        "where": "AIP GEN 4.1, дата действия листа со ставкой",
+        "quote": "EFF:1 APR 2026"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 200,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "park_h": [
+          5.999999999999999,
+          10000
+        ]
+      },
+      "source_note": "AIP GEN 4.1-15 §2.2. Стоянка короче 6 ч бесплатна; при 6 ч и более 200 JPY за округлённую вверх тонну МВМ за каждые начатые 24 ч с начала стоянки.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989886.pdf",
+        "where": "AIP GEN 4.1, дата действия листа со ставкой",
+        "quote": "EFF:1 APR 2026"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.mlit.go.jp/koku/15_bf_000310.html",
+      "where": "Государственный перечень аэропортов с регулярным обслуживанием"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
