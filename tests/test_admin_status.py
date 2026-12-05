@@ -223,6 +223,11 @@ class AdminSnapshot(unittest.TestCase):
 
 
 class ChargesRunOutcome(unittest.TestCase):
+    def setUp(self):
+        network = patch("flightcostapp.tariff_network_runner.collect_network_tariffs", return_value=(None, set()))
+        network.start()
+        self.addCleanup(network.stop)
+
     def test_incomplete_cost_does_not_consume_a_search_attempt(self):
         candidate = "TEST", {"city": "Test", "url": "https://example.test/tariff.pdf"}, "test"
         for wrote_draft in (False, True):
@@ -273,7 +278,6 @@ class ChargesRunOutcome(unittest.TestCase):
                 runner = agent_run.Runner(home)
                 with (
                     patch.object(agent_run, "pick_charges", return_value=pick),
-                    patch("flightcostapp.tariff_network_runner.collect_network_tariffs", return_value=(None, set())),
                     patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                     patch.object(runner, "budget_ok", return_value=True),
                     patch.object(runner, "say"),
@@ -302,7 +306,6 @@ class ChargesRunOutcome(unittest.TestCase):
 
             with (
                 patch.object(agent_run, "pick_charges", side_effect=[failed, candidate, None]),
-                patch("flightcostapp.tariff_network_runner.collect_network_tariffs", return_value=(None, set())),
                 patch.object(agent_run, "validate_charges_draft", return_value=1),
                 patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                 patch.object(runner, "budget_ok", return_value=True),
