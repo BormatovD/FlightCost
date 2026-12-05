@@ -1,4 +1,6 @@
+from itertools import islice, product
 import json
+from string import ascii_uppercase
 import sqlite3
 import tempfile
 import unittest
@@ -39,6 +41,25 @@ class AdminSnapshot(unittest.TestCase):
                 store.db.execute("UPDATE proposals SET status='pending' WHERE source_id='airport_charges_tier1'")
             second = _airports(home, catalog, master)
             self.assertEqual((second["waiting_review"], second["pending_acceptance"]), (1, 1))
+
+    def test_airports_counts_the_entire_validated_network_batch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            catalog, out = home / "catalog", home / "out"
+            catalog.mkdir()
+            out.mkdir()
+            state = {}
+            for chars in islice(product(ascii_uppercase, repeat=4), 143):
+                icao = "".join(chars)
+                name = f"{icao}-2026-aaaaaaaa.json"
+                state[icao] = {"status": "draft", "network": "network", "file": name}
+                (out / f"charges-{name}").write_text('{"rules":[{"code":"landing"}]}')
+            (home / "charges_state.json").write_text(json.dumps(state))
+            master = home / "master.db"
+            Store(master).db.close()
+            result = _airports(home, catalog, master)
+            self.assertEqual(result["waiting_review"], 143)
+            self.assertEqual(len(result["drafts"]), 20)
 
     def test_charge_review_compares_future_rates_and_leaves_inputs_untouched(self):
         now = datetime(2026, 11, 29, 17, tzinfo=timezone.utc)
@@ -252,6 +273,7 @@ class ChargesRunOutcome(unittest.TestCase):
                 runner = agent_run.Runner(home)
                 with (
                     patch.object(agent_run, "pick_charges", return_value=pick),
+                    patch("flightcostapp.tariff_network_runner.collect_network_tariffs", return_value=(None, set())),
                     patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                     patch.object(runner, "budget_ok", return_value=True),
                     patch.object(runner, "say"),
@@ -280,6 +302,7 @@ class ChargesRunOutcome(unittest.TestCase):
 
             with (
                 patch.object(agent_run, "pick_charges", side_effect=[failed, candidate, None]),
+                patch("flightcostapp.tariff_network_runner.collect_network_tariffs", return_value=(None, set())),
                 patch.object(agent_run, "validate_charges_draft", return_value=1),
                 patch.object(agent_run.urllib.request, "urlopen", side_effect=OSError),
                 patch.object(runner, "budget_ok", return_value=True),

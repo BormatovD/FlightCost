@@ -1,7 +1,7 @@
 """Запуск агента обновления данных — OpenAI Responses через OpenClaw в клетке.
 
     python -m flightcostapp.agent_run submissions   # разобрать присланное боту
-    python -m flightcostapp.agent_run charges       # следующий тариф из data/charges/_todo.yaml
+    python -m flightcostapp.agent_run charges       # опубликованные тарифы сети или отдельного аэропорта
     python -m flightcostapp.agent_run --check       # конфиг, ключ, бюджет — без вызова модели
     python -m flightcostapp.agent_run smoke         # два коротких платных прогона, без документов
 
@@ -97,8 +97,7 @@ RULES = """# Общие правила (для любого задания)
 7. Ты ничего не принимаешь в справочник и ничего не публикуешь. Записывай результат в `out/`
    в файлы, указанные в задании. Его проверяет программа и принимает человек.
 8. В конце ответь одной-двумя фразами: что сделано и в чём сомневаешься.
-9. Для PDF и XLSX сначала читай подготовленный рядом `*.txt`. Инструмент `pdf`
-   используй, если текста нет, он не извлечён или для ответа требуется сама таблица/изображение.
+9. Для PDF и XLSX сначала читай подготовленный рядом `*.txt`.
 """
 
 SUBMISSION_TASK = """# Задание: черновик разбора присланного
@@ -134,9 +133,7 @@ SUBMISSION_TASK = """# Задание: черновик разбора прис�
 CHARGES_MIN_PER_REGION = 2
 CHARGES_MAX_TRIES = 2        # столько раз без файла — и кандидат «не найден», берётся следующий
 DRAFT_DAYS = 30
-# Аэропортов за прогон (решение владельца 09.11.2026): прогон стоит 0,1–0,5 USD,
-# один аэропорт дважды в неделю — 40 тарифов за 20 недель. Узкое место —
-# приёмка, а не деньги: число — в /etc/fca/agent.env.
+# Заданий за прогон. Одно задание разбирает общий документ сети или один ИКАО.
 CHARGES_PER_RUN = int(os.environ.get("FCA_AGENT_CHARGES_PER_RUN", "3"))
 # Проверка свежести заведённых тарифов: раз в месяц, столько аэропортов за прогон,
 # каждый — не чаще раза в WATCH_DAYS.
@@ -736,9 +733,11 @@ def validate_submission(p: dict) -> list[str]:
 # ── прогон ───────────────────────────────────────────────────────────────
 def _task_text(job: str, task: str) -> str:
     """Передать навыки модели в тексте задания, без доступа к репозиторию."""
-    base = RULES + "\n" + task
     if job != "charges":
-        return base
+        return (RULES + "   Инструмент `pdf` используй, если текста нет или нужны таблица или изображение.\n"
+                "\n" + task)
+    base = (RULES + "   Для тарифов используй извлечённый текст и официальные источники по ссылкам.\n"
+            "   Если PDF нечитаем, найди официальную текстовую редакцию или опиши пропуск.\n\n" + task)
     skill_path = ROOT / "skills" / "SKILL-collect-charges.md"
     # Отсутствие файла должно остановить запуск до платного API-вызова.
     skill = skill_path.read_text("utf-8")
@@ -816,6 +815,29 @@ def charges_schema() -> str:
     lines += ["", "Не добавляй неизвестные поля или условия: парсер отвергает их целиком. "
               "Не удаляй содержательные условия ради прохождения проверки; опиши непредставимое в doubts."]
     return "\n".join(lines) + "\n"
+
+
+def prepare_charge_workspace(workspace: Path) -> None:
+    (workspace / "schema.md").write_text(charges_schema(), "utf-8")
+    examples = workspace / "examples"
+    examples.mkdir()
+    for name in ("EDDF-2026.json", "EIDW-2026.json"):
+        source = ROOT / "data" / "charges" / name
+        if source.exists():
+            shutil.copy2(source, examples / name)
+    shutil.copy2(ROOT / "skills" / "SKILL-collect-charges.md", workspace / "SKILL.md")
+
+
+def read_charge_sources(directory: Path):
+    import yaml
+
+    dates = directory / "_date_sources.yaml"
+    supplements = yaml.safe_load(dates.read_text("utf-8")) if dates.is_file() else {}
+    try:
+        registry = yaml.safe_load((directory / "_source_registry.yaml").read_text("utf-8"))
+    except (OSError, yaml.YAMLError):
+        registry = None
+    return registry, supplements or {}
 
 
 def validate_charges_draft(path: Path, icao: str, *, provenance=None) -> int:
@@ -952,7 +974,7 @@ class Runner:
         config = self.config
         if job == "arena":
             config = ARENA_OPENCLAW_CONFIG
-        elif job == "charges" and config == DEFAULT_OPENCLAW_CONFIG:
+        elif job == "charges":
             config = CHARGES_OPENCLAW_CONFIG
         cmd = [self.openclaw, "agent", "exec", "--config", config, "--cwd", str(ws),
                "--model", selected_model, "--json", "--timeout", str(spec["timeout"]),
@@ -1892,8 +1914,7 @@ class Runner:
         return None if result.get("status") == "ok" else "run_error"
 
     def charges(self, model: str | None = None, only: str | None = None, per_run: int | None = None) -> int:
-        """До `per_run` аэропортов за прогон; останавливается, когда кандидаты
-        кончились, кончился бюджет или ключ не принят."""
+        """До `per_run` сетевых или индивидуальных заданий за прогон."""
         started_at = _now()
         made = 0
         attempted = False
@@ -1919,15 +1940,18 @@ class Runner:
         return made
 
     def charges_one(self, model: str | None = None, only: str | None = None) -> int | None:
-        """Один аэропорт. None — дальше в этом прогоне не идти."""
+        """Разобрать одну публикацию или один аэропорт. None завершает прогон."""
         import yaml
         from .airport_queue import consume_airport, queue_airports, request_identity
+        from .tariff_network_runner import collect_network_tariffs
         from .tariff_provenance import EvidenceNeeded, Provenance, SourceNeeded, source_plan
         from .tariff_sources import SourceCache
 
         self.charges_reason = None
-        doc = yaml.safe_load((ROOT / "data" / "charges" / "_todo.yaml").read_text("utf-8"))
-        have = {p.name.split("-")[0] for p in (ROOT / "data" / "charges").glob("*-*.json")}
+        charge_directory = ROOT / "data" / "charges"
+        doc = yaml.safe_load((charge_directory / "_todo.yaml").read_text("utf-8"))
+        have = {p.name.split("-")[0] for p in charge_directory.glob("*-*.json")}
+        registry, supplements = read_charge_sources(charge_directory)
         want = [s.strip().upper() for s in (only or os.environ.get("FCA_AGENT_CHARGES_ONLY", "")).split(",") if s.strip()]
         state = self.charges_state()
         manual_request = None
@@ -1952,6 +1976,15 @@ class Runner:
             # An explicitly targeted CLI repair remains available regardless of the scheduled queue.
             excluded = () if only and want else set(deferred)
             pick = pick_charges(doc, have, state, want, excluded=excluded)
+            if not want:
+                priority = pick[0] if pick and state.get(pick[0], {}).get("status") == "refresh" else None
+                made, covered_by_network = collect_network_tariffs(
+                    self, doc, registry, supplements, have, state, deferred, model,
+                    _now().date(), charge_directory, priority)
+                if made is not None:
+                    return made
+                if pick and not priority and pick[0] in covered_by_network:
+                    pick = pick_charges(doc, have, state, want, excluded=set(excluded) | covered_by_network)
         if pick is None:
             self.say("Агент «тарифы»: во всех регионах _todo.yaml хватает тарифов, а кандидаты с адресом кончились.")
             return None
@@ -1961,24 +1994,11 @@ class Runner:
         icao, a, rid = pick
         rname = ((doc.get("regions") or {}).get(rid) or {}).get("name", rid or "—")
         ws = self.workspace("charges", icao)
-        support = ROOT / "data" / "charges" / "_date_sources.yaml"
-        supplements = yaml.safe_load(support.read_text("utf-8")) if support.is_file() else {}
-        registry_path = support.with_name("_source_registry.yaml")
-        try:
-            registry = yaml.safe_load(registry_path.read_text("utf-8"))
-        except (OSError, yaml.YAMLError):
-            registry = None
-        plan = source_plan(doc, a, icao, supplements or {}, registry)
+        plan = source_plan(doc, a, icao, supplements, registry)
         provenance = Provenance(plan, SourceCache(self.home / "tariff-source-cache"),
                                 self.home / "tariff-network-dates", ws)
         provenance.prepare()
-        (ws / "schema.md").write_text(charges_schema(), "utf-8")
-        (ws / "examples").mkdir()
-        for ex in ("EDDF-2026.json", "EIDW-2026.json"):
-            src = ROOT / "data" / "charges" / ex
-            if src.exists():
-                shutil.copy2(src, ws / "examples" / ex)
-        shutil.copy2(ROOT / "skills" / "SKILL-collect-charges.md", ws / "SKILL.md")
+        prepare_charge_workspace(ws)
         year = _now().year
         task = CHARGES_TASK.format(icao=icao, city=a.get("city", ""), publisher=a.get("publisher", "—"),
                                    url=a.get("url") or "не задан — найди сам (SKILL.md, шаг 1)",

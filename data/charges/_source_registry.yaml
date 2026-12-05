@@ -4,6 +4,54 @@
 # Общий документ или ICAO-префикс помогает вести поиск; применимость проверяется по строке источника.
 version: 1
 checked_on: '2026-12-02'
+# Подтверждённые области сетевых документов. У новой редакции агент проверяет
+# охват и условия по статье. Первый URL — базовый тарифный документ.
+networks:
+- id: tr-dhmi
+  publisher: DHMİ
+  checked_on: '2026-12-05'
+  airports: [LTAC, LTAJ, LTAL, LTAN, LTAP, LTAR, LTAT, LTAU, LTAW, LTAY, LTAZ,
+             LTBH, LTBJ, LTBR, LTBS, LTCA, LTCB, LTCC, LTCD, LTCE, LTCF, LTCG,
+             LTCI, LTCJ, LTCK, LTCL, LTCM, LTCN, LTCO, LTCP, LTCR, LTCS, LTCT,
+             LTCU, LTCV, LTDA, LTFC, LTFD, LTFE, LTFH, LTFO]
+  scope: 41 аэропорт по общим статьям внутренней сетки 2026 Rev.02, §§2–3.
+    У частных концессий проверять отдельные правила терминала и международного рейса.
+  scope_url: https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf
+  urls:
+  - https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf
+  - https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/133/2027%20DHMI%20Airport%20Charges.pdf
+  superseded_urls:
+  - https://dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/127/2026%20DHMI%20Airport%20Charges%20REV.01.pdf
+  index_url: https://www.dhmi.gov.tr/Sayfalar/UcretTarifeleri.aspx
+  link_pattern: '/Lists/UcretTarifeleri/Attachments/\d+/20\d\d DHM[Iİ] (?:Airport Charges|(?:Havalimanı )?Ücret Tarifeleri)(?:[ -]+Rev[ .-]*\d+)?\.pdf'
+- id: se-swedavia
+  publisher: Swedavia AB
+  checked_on: '2026-12-05'
+  airports: [ESDF, ESGG, ESMS, ESNQ, ESNU, ESNZ, ESPA, ESSA, ESSB, ESSV]
+  scope: Десять аэропортов Swedavia в условиях 2026 v1.1. Проверять местные
+    статьи, классы аэропортов и услуги. Коды сопоставлены с реестром Transportstyrelsen.
+  scope_url: https://www.transportstyrelsen.se/sv/luftfart/flygplatser-flygtrafiktjanst-och-luftrum/svenska-flygplatser/godkanda-certifierade-instrumentflygplatser/
+  urls:
+  - https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026-v.-1.1.new.pdf
+  superseded_urls:
+  - https://www.swedavia.com/contentassets/9514f15d5b9440feb72b4ff3cb3854d8/swedavia---airport-charges-and-conditions-of-services---2026.pdf
+  index_url: https://www.swedavia.com/about-swedavia/airport-charges/
+  link_pattern: '/contentassets/[a-f0-9]+/swedavia[-_ ]+airport[-_ ]+charges[-_ ]+and[-_ ]+conditions[-_ ]+of[-_ ]+services[-_ ]+20\d\d[^/]*\.pdf'
+- id: fi-finavia
+  publisher: Finavia Oyj
+  checked_on: '2026-12-05'
+  airports: [EFHK, EFIV, EFJO, EFJY, EFKE, EFKI, EFKK, EFKS, EFKT, EFKU, EFMA,
+             EFOU, EFPO, EFRO, EFSA, EFTP, EFTU, EFVA]
+  scope: 18 аэропортов из §1 Finavia Terms of Services 1.1.2026 с
+    опубликованными ставками проекта. Для Хельсинки есть собственные строки.
+  scope_url: https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf
+  urls:
+  - https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf
+  - https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges_0.pdf
+  superseded_urls:
+  - https://www.finavia.fi/en/media/7610/download?navref=paragraph
+  index_url: https://www.finavia.fi/en/airlines/terms-of-services
+  link_pattern: '/sites/default/files/documents/(?:Terms of services Finavia [^/]+|Finavia[´’'']s Pricing Decision on 20\d\d Airport Charges[^/]*)\.pdf'
 sources:
 - id: in-aera-orders
   market: IN

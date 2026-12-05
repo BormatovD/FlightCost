@@ -441,7 +441,11 @@ def _airports(home, charges_dir, master):
         if isinstance(rules, list) and rules:
             drafts.append({"icao": icao, "updated_at": _iso(datetime.fromtimestamp(mtime, timezone.utc)),
                            "rules": len(rules)})
-    return result | {"drafts": drafts[:LIMIT], "waiting_review": len(drafts)}
+    # Older standalone files still require parsing. Network files have a
+    # validated per-airport record, so a large batch can be counted in full.
+    remaining_network = sum(1 for (_, name), icao in latest[:-128]
+                            if state[icao].get("network") and state[icao].get("file") == name[8:])
+    return result | {"drafts": drafts[:LIMIT], "waiting_review": len(drafts) + remaining_network}
 
 
 @contextmanager
