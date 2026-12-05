@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from flightcostapp import charges, passenger_fees
-from flightcostapp.parsers import airport_charges
+from flightcostapp import charges, passenger_fees, serve
+from flightcostapp.parsers import airport_charges, openap_aircraft
 from flightcostapp.store import Fact, Store
 
 
@@ -87,6 +87,34 @@ class ServiceChargeTests(unittest.TestCase):
             with self.subTest(hours=hours):
                 result = charges.evaluate([rule], self.context(mtow_t=78.01, park_h=hours))
                 self.assertAlmostEqual(result.get("parking", 0), expected)
+
+    def test_published_parking_requires_known_duration_in_route_calculator(self):
+        day = "2026-12-05"
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(fact for fact in openap_aircraft.parse(b"", {"source_id": "test", "today": day})
+                           if fact.key.startswith("A320/") and fact.key != "A320/mtow_t")
+        store.commit_facts([
+            Fact("airport", "RKV", day, value_text="64.1287,-21.9376|BIRK|IS|Reykjavík"),
+            Fact("airport", "AEY", day, value_text="65.66,-18.07|BIAR|IS|Akureyri"),
+            Fact("aircraft", "A320/mtow_t", day, value=78, unit="t"),
+            Fact("fx", "ISK", day, value=150),
+        ])
+        path = Path(__file__).resolve().parents[1] / "data/charges/BIRK-2026-04-01-isavia.json"
+        store.commit_facts(self.parse(json.loads(path.read_text(encoding="utf-8"))))
+        calculator = serve.Context(store, {"sources": {}})
+        scenario = {"origin": "BIRK", "destination": "BIAR", "ac": "A320",
+                    "seats": 170, "lf": 148 / 170, "month": 12, "as_of": day}
+        for duration in (None, 6, 8, 24.01):
+            with self.subTest(duration=duration):
+                inputs = {} if duration is None else {"set": f"charge_context.BIRK.park_h={duration}"}
+                route = calculator.route({**scenario, **inputs})
+                self.assertAlmostEqual(route["charge_lines"]["BIRK/landing"], 78 * 1800 / 150)
+                estimates = route["charge_estimates"]["BIRK"]
+                self.assertEqual("parking" in estimates, duration in (None, 24.01))
+                if duration in (6, 8):
+                    self.assertAlmostEqual(route["charge_lines"]["BIRK/parking"],
+                                           78 * 2090 / 150 if duration == 8 else 0)
 
     def test_quantity_rounding_is_applied_to_units(self):
         for rounding, quantity, expected in ((None, 2.5, 25), ("nearest_unit", 2.5, 30),

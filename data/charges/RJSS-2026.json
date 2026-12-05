@@ -1,0 +1,78 @@
+{
+  "icao": "RJSS",
+  "valid_from": "2026-04-01",
+  "source": "Sendai Airport Service Regulations and schedule of aircraft charges",
+  "source_url": "https://sendai-airport.co.jp/company/assets/kisoku.pdf",
+  "publisher": "Sendai International Airport Co., Ltd.",
+  "checked_at": "2026-12-05",
+  "icao_note": "Опубликованная ставка безопасности для коммерческого пассажирского рейса. В модели входное число пассажиров трактуется как число платных пассажиров.",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "rate": 160,
+      "currency": "JPY",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_note": "Правила Sendai International Airport, приложение к ставкам, 160 JPY без японского налога на одного платного вылетающего пассажира. Полная цена без особой программы скидок SIAC.",
+      "certainty": "exact",
+      "source_url": "https://sendai-airport.co.jp/company/assets/kisoku.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://sendai-airport.co.jp/company/assets/kisoku.pdf",
+        "where": "Редакции Sendai Airport Service Regulations, после статьи 27",
+        "quote": "Revised on April 1, 2026"
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "quantity_fallback": "pax"
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.mlit.go.jp/koku/15_bf_000310.html",
+      "where": "Государственный перечень аэропортов с регулярным обслуживанием"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

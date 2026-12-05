@@ -829,8 +829,26 @@ _PUBLIC_REGULAR_DEFAULTS = {
     **dict.fromkeys(("RKJJ", "RKJK", "RKJY", "RKNW", "RKNY", "RKPC", "RKPK", "RKPS",
                      "RKPU", "RKSS", "RKTH", "RKTN", "RKTU"),
                     {"carrier_type": "passenger", "revenue_landing": True}),
-    **dict.fromkeys(("MMCL", "MMCS", "MMCU", "MMDO", "MMMZ", "MMRX", "MMSP", "MMTC", "MMTM", "MMZC", "MMZH"),
+    **dict.fromkeys(("MMBT", "MMCE", "MMCL", "MMCN", "MMCS", "MMCU", "MMDO", "MMEP", "MMGM",
+                     "MMIA", "MMIO", "MMLT", "MMMA", "MMMZ", "MMPS", "MMRX", "MMSM", "MMSP",
+                     "MMTC", "MMTM", "MMTP", "MMVA", "MMZC", "MMZH"),
                     {"carrier_type": "passenger"}),
+    **dict.fromkeys(("EFIV", "EFJO", "EFJY", "EFKE", "EFKI", "EFKK", "EFKS", "EFKT", "EFKU", "EFMA",
+                     "EFOU", "EFPO", "EFRO", "EFSA", "EFTP", "EFTU", "EFVA", "ESDF", "ESGG", "ESMS",
+                     "ESNQ", "ESNU", "ESNZ", "ESPA", "ESSB", "ESSV", "RJBB", "RJSS", "RPMY", "RPVM", "SPQU"),
+                    {"carrier_type": "passenger"}),
+    **dict.fromkeys(("LGKF", "LGKO", "LGKR", "LGKV", "LGMK", "LGMT", "LGPZ", "LGRP", "LGSA", "LGSK",
+                     "LGSM", "LGSR", "LGTS", "LGZA"), {"carrier_type": "passenger"}),
+    **dict.fromkeys(("ZPBS", "ZPCW", "ZPDL", "ZPDQ", "ZPJH", "ZPLC", "ZPLJ", "ZPMS", "ZPNL", "ZPSM",
+                     "ZPTC", "ZPWS", "ZPZT"),
+                    {"carrier_type": "passenger", "revenue_landing": True}),
+    **dict.fromkeys(("BGAA", "BGCO", "BGGH", "BGJN", "BGKK", "BGMQ", "BGPT", "BGQO", "BGQQ", "BGSF",
+                     "BGSS", "BGUK", "BGUQ"), {"carrier_type": "passenger", "revenue_landing": True}),
+    **dict.fromkeys(("BIAR", "BIBD", "BIEG", "BIGJ", "BIGR", "BIHN", "BIIS", "BIRK", "BITN", "BIVM", "BIVO"),
+                    {"revenue_landing": True}),
+    **dict.fromkeys(("VTBD", "VTCC", "VTCL", "VTCN", "VTCT", "VTPH", "VTPM", "VTPP", "VTSB", "VTSC",
+                     "VTSE", "VTSF", "VTSG", "VTSP", "VTSR", "VTSS", "VTST", "VTUD", "VTUI", "VTUK",
+                     "VTUL", "VTUO", "VTUU", "VTUV", "VTUW"), {"carrier_type": "passenger"}),
     **dict.fromkeys(("DIAP", "FKKD", "GOBD"), {"revenue_landing": True}),
     **dict.fromkeys(("FABL", "FAEL", "FAGG", "FAKM", "FAPE", "FAUP"), {"revenue_landing": True}),
     # AAI AIC 06/2023: the public landing scale is for chargeable flights.
@@ -1795,7 +1813,8 @@ def route_economics(store: Store, origin: str, destination: str, *,
         # `terminal`: к какому терминалу встанет борт, на этапе
         # планирования неизвестно. Умолчание — САМЫЙ ДОРОГОЙ из терминалов,
         # названных в тарифе: оценка сверху, а не снизу, и она названа.
-        if "terminal" in uses and "terminal" not in given and "terminal" not in public_defaults:
+        if ("terminal" in uses and "terminal" not in given and "terminal" not in public_defaults
+                and ap["icao"] != "RJBB"):
             cands = sorted({v for r in rules_ if "terminal" in r.when
                             for v in (r.when["terminal"] if isinstance(
                                 r.when["terminal"], list) else [r.when["terminal"]])})
@@ -1821,6 +1840,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
         scoped_brisbane = ap["icao"] == "YBBN" and "runway_turn_h" in uses
         scoped_malaysia_parking = ap["country"] == "MY" and "runway_turn_h" in uses
         scoped_berlin = ap["icao"] == "EDDB" and any(rule.base == "per_positioning" for rule in rules_)
+        explicit_parking_time = any(rule.requires_parking_duration for rule in rules_)
         context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena or scoped_berlin else given
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
@@ -1829,7 +1849,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
             ctx["park_h"] = None
         if scoped_brisbane:
             ctx["park_h"] = ctx["runway_turn_h"]
-        if scoped_berlin and "park_h" not in given:
+        if (scoped_berlin or explicit_parking_time) and "park_h" not in given:
             ctx["park_h"] = None
         if scoped_aena:
             if "park_h" not in given:
@@ -1884,7 +1904,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                          unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
                          unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
         if "parking" in report["calculated_codes"]:
-            if report.get("takeoff_base") or scoped_aena or scoped_malaysia_parking or (
+            if report.get("takeoff_base") or scoped_aena or scoped_malaysia_parking or explicit_parking_time or (
                 ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
             ):
                 lines.setdefault("parking", 0.0)

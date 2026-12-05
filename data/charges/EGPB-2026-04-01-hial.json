@@ -1,0 +1,157 @@
+{
+  "icao": "EGPB",
+  "valid_from": "2026-04-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "publisher": "Highlands and Islands Airports Limited",
+  "source": "HIAL, Sumburgh airport fees and charges, 1 April 2026",
+  "source_url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.hial.co.uk/downloads/download/107/airport-fees-and-charges-2026-27",
+      "where": "Действующая публикация оператора 2026–27"
+    },
+    {
+      "source_url": "https://www.hial.co.uk/downloads/file/801/hial-conditions-of-use-effective-1-april-2024",
+      "where": "Условия для эксплуатантов и авиакомпаний"
+    },
+    {
+      "source_url": "https://ops.hial.co.uk/",
+      "where": "Коды аэропортов оператора"
+    },
+    {
+      "source_url": "https://www.caa.co.uk/Documents/Download/26837/1b2d30a5-fe61-4deb-a75e-c755f250023f/17918#page=1",
+      "where": "Статистика CAA, внутренние регулярные перевозки, сентябрь 2026"
+    }
+  ],
+  "rules": [
+    {
+      "code": "passenger",
+      "rate": 25.93,
+      "base": "per_departing_pax",
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Стр. 1, Passenger Load Supplement. Сбор с перевозчика на вылетающего через терминал пассажира, включая досмотр, когда он применяется.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+        "where": "Стр. 1, заголовок",
+        "quote": "Effective 1 April 2026"
+      },
+      "source_url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026"
+    },
+    {
+      "code": "landing",
+      "rate": 22.5,
+      "base": "per_movement",
+      "currency": "GBP",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          2.7299999999999995
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Стр. 1, Landing Fees. Фиксированный сбор за посадку при МВМ строго ниже 2,73 т.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+        "where": "Стр. 1, заголовок",
+        "quote": "Effective 1 April 2026"
+      },
+      "source_url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026"
+    },
+    {
+      "code": "landing",
+      "rate": 17.14,
+      "base": "per_mass",
+      "currency": "GBP",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          2.7399999999999998,
+          650
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Стр. 1, Landing Fees. За каждую начатую тонну максимальной взлётной массы при МВМ от 2,74 т.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+        "where": "Стр. 1, заголовок",
+        "quote": "Effective 1 April 2026"
+      },
+      "source_url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "prm",
+      "rate": 1.4,
+      "base": "per_departing_pax",
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_note": "Стр. 1, Passengers with Reduced Mobility. За каждого вылетающего через терминал пассажира регулярного рейса.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026",
+        "where": "Стр. 1, заголовок",
+        "quote": "Effective 1 April 2026"
+      },
+      "source_url": "https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026"
+    }
+  ],
+  "not_applicable": {
+    "security": "Отдельная оценка авиабезопасности не нужна. Passenger Load Supplement включает её там, где она применяется. Стр. 1, https://www.hial.co.uk/downloads/file/1114/sumburgh-airport-charges-effective-1-april-2026."
+  },
+  "doubts": [
+    "Процедура отсчёта платного блока стоянки требует отдельной сверки. Эксплуатационная ставка ANS относится к аэронавигации. Промежуток 2,73–2,74 т и PRM Wick оставлены за пределами опубликованных ставок."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

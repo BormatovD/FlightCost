@@ -649,6 +649,7 @@ class Rule:
     position_bands: list[list[float]] | None = None
     overnight_policy: str | None = None
     noise_time_rate: str | None = None
+    requires_parking_duration: bool | None = None  # не использовать нулевую длительность по умолчанию
 
     def replacement_keys(self) -> tuple[str, ...]:
         if isinstance(self.replaces_rule, str):
@@ -707,7 +708,7 @@ class Rule:
         for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
                   "quantity_unit", "round_quantity", "quantity_fallback", "resolves_unpriced",
                   "parking_caps", "pct_of_codes", "replaces_rule", "position_bands", "overnight_policy",
-                  "noise_time_rate"):
+                  "noise_time_rate", "requires_parking_duration"):
             if d.get(f) is None:
                 d.pop(f, None)
         for f in ("key", "certainty", "error_cost", "confirm_by"):
@@ -1457,6 +1458,10 @@ def self_check(rules: list[Rule]) -> list[str]:
                 dead.append(f"{r.code}: тариф стоянки требует время начала, длительность и два положительных потолка")
         elif r.parking_caps is not None:
             dead.append(f"{r.code}: parking_caps допустим только с per_tonne_15min_parking")
+        if r.requires_parking_duration is not None and (
+            r.requires_parking_duration is not True or r.code != "parking" or "park_h" not in r.when
+        ):
+            dead.append(f"{r.code}: requires_parking_duration требует тариф стоянки с условием park_h")
         if r.pct_of_codes is not None:
             codes = r.pct_of_codes
             if (r.pct_of is not None or r.base != "per_movement" or not isinstance(codes, list)

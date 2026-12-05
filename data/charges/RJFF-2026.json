@@ -1,0 +1,132 @@
+{
+  "icao": "RJFF",
+  "valid_from": "2026-04-01",
+  "source": "AIP Japan, GEN 4.1 Aerodrome/Heliport Charges",
+  "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+  "publisher": "Fukuoka International Airport Co., Ltd.",
+  "checked_at": "2026-12-05",
+  "icao_note": "Опубликованная стоянка коммерческого пассажирского или грузового воздушного судна. Валюта JPY, без японского налога на потребление. Скидка действует до 31.03.2027.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 0,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "park_h": [
+          -1,
+          1.9999999999999998
+        ]
+      },
+      "source_note": "AIP GEN 4.1-16 §2.8 и GEN 4.1-25 §5.8(4)(a). До 31.03.2027 для коммерческой перевозки применяется 80% прейскурантной ставки. Для полной провозной схемы требуется проверка спецскидок.",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989886.pdf",
+        "where": "AIP GEN 4.1, дата действия листа со ставкой",
+        "quote": "EFF:1 APR 2026"
+      },
+      "requires_parking_duration": true,
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "rate": 32,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "park_h": [
+          1.9999999999999998,
+          2.9999999999999996
+        ]
+      },
+      "source_note": "AIP GEN 4.1-16 §2.8 и GEN 4.1-25 §5.8(4)(a). До 31.03.2027 для коммерческой перевозки применяется 80% прейскурантной ставки. Для полной провозной схемы требуется проверка спецскидок.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989886.pdf",
+        "where": "AIP GEN 4.1, дата действия листа со ставкой",
+        "quote": "EFF:1 APR 2026"
+      },
+      "requires_parking_duration": true,
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 64,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ]
+      },
+      "source_note": "AIP GEN 4.1-16 §2.8 и GEN 4.1-25 §5.8(4)(a). До 31.03.2027 для коммерческой перевозки применяется 80% прейскурантной ставки. Для полной провозной схемы требуется проверка спецскидок.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989886.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989886.pdf",
+        "where": "AIP GEN 4.1, дата действия листа со ставкой",
+        "quote": "EFF:1 APR 2026"
+      },
+      "requires_parking_duration": true,
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "next_edition": "2027-04-01",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.mlit.go.jp/koku/15_bf_000310.html",
+      "where": "Государственный перечень аэропортов с регулярным обслуживанием"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
