@@ -21,13 +21,30 @@ import unittest
 
 import yaml
 
+from flightcostapp import graph
+
 WEB = pathlib.Path(__file__).resolve().parents[1] / "flightcostapp" / "web"
 CYR = re.compile(r"[А-Яа-яЁё]")
 T_CALL = re.compile(r'(?<![\w$.])(?:_t|noticePattern)\("((?:[^"\\]|\\.)*)"\)')
+MAP_T_CALL = re.compile(r"""(?<![\w$.])(?:_t|local)\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*[,)]""")
+PARAMETER = re.compile(r"\{\d+\}")
 
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
+
+
+def data_map_catalogue_keys(source: str) -> set[str]:
+    """Ключи интерфейса и подписи графа без идентификаторов узлов и источников."""
+    presentation = [*graph.LAYERS, *(label for label, _ in graph.ROLE.values()), *graph.UI.values()]
+    for node in graph.N:
+        presentation.extend(node[field] for field in ("label", "unit", "formula", "emits", "note"))
+        presentation.extend(edge[field] for edge in node["inputs"] for field in ("take", "unit"))
+        presentation.extend(row[field] for row in node["fields"] for field in ("name", "unit", "note"))
+    presentation.extend(re.findall(r"\bdata-t>([^<]+)<", source))
+    keys = {norm(text) for text in presentation if CYR.search(text)}
+    keys.update(norm(ast.literal_eval(key)) for key in MAP_T_CALL.findall(source))
+    return keys
 
 
 def route_catalogue_keys() -> set[str]:
@@ -82,8 +99,8 @@ def detail_catalogue_keys() -> set[str]:
             keys.update(value.value for key, value in zip(node.keys, node.values)
                         if getattr(key, "value", None) == "why" and isinstance(value, ast.Constant))
 
-    graph = ast.parse((WEB.parent / "graph.py").read_text(encoding="utf-8"))
-    graph_nodes = {node.args[0].value: node for node in ast.walk(graph) if isinstance(node, ast.Call)
+    graph_tree = ast.parse((WEB.parent / "graph.py").read_text(encoding="utf-8"))
+    graph_nodes = {node.args[0].value: node for node in ast.walk(graph_tree) if isinstance(node, ast.Call)
                    and isinstance(node.func, ast.Name) and node.func.id == "n"
                    and node.args and isinstance(node.args[0], ast.Constant)}
     feasibility = graph_nodes["v_feas"]
@@ -102,8 +119,7 @@ class I18n(unittest.TestCase):
     # собирается на сервере: его фразы — вызовы T("…") в Python и
     # проверяются отдельно (DOC_T), но сиротами в каталоге не считаются.
     PAGES = ("serve.html", "data.html")
-    # Карта данных (/map) собирается из graph.py: фразы её меню и наложения
-    # маршрута — вызовы _t("…") в строке шаблона.
+    ROUTE_RESULT = WEB / "route-result-text.js"
     MAP = WEB.parent / "graph.py"
     DOC = WEB.parent / "fleetreport_doc.py"
     DOC_T = re.compile(r'(?<![\w$.])T\("((?:[^"\\]|\\.)*)"\)')
@@ -111,6 +127,10 @@ class I18n(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cat = json.loads((WEB / "i18n.json").read_text(encoding="utf-8"))
+        cls.map_catalogues = {
+            lang: json.loads((WEB / f"data-map-messages-{lang}.json").read_text(encoding="utf-8"))
+            for lang in ("en", "de")
+        }
         markup, script = [], []
         for name in cls.PAGES:
             html = (WEB / name).read_text(encoding="utf-8")
@@ -118,11 +138,10 @@ class I18n(unittest.TestCase):
             markup.append(html[:a])
             script.append(html[a:html.rindex("</script>")])
         cls.markups, cls.scripts = markup, script
-        cls.script = "\n".join(script)
-        map_src = cls.MAP.read_text(encoding="utf-8")
-        cls.map_keys = {norm(json.loads('"' + k + '"')) for k in T_CALL.findall(map_src)}
-        # Шапка карты переводится по атрибуту data-t (текст элемента — ключ).
-        cls.map_keys |= {norm(m) for m in re.findall(r"data-t>([^<]+)<", map_src)}
+        cls.route_result = cls.ROUTE_RESULT.read_text(encoding="utf-8")
+        cls.common_script = "\n".join([*script, cls.route_result])
+        cls.common_keys = {norm(json.loads('"' + k + '"')) for k in T_CALL.findall(cls.common_script)}
+        cls.map_keys = data_map_catalogue_keys(cls.MAP.read_text(encoding="utf-8"))
         cls.doc_keys = {norm(k) for k in cls.DOC_T.findall(cls.DOC.read_text(encoding="utf-8"))}
         cls.route_keys = route_catalogue_keys()
         cls.detail_keys = detail_catalogue_keys()
@@ -133,10 +152,24 @@ class I18n(unittest.TestCase):
             self.assertEqual(missing, [], f"отчёт по парку без перевода на {lang}: {missing[:10]}")
 
     def test_every_wrapped_phrase_is_translated(self):
-        keys = {norm(json.loads('"' + k + '"')) for k in T_CALL.findall(self.script)} | self.map_keys
         for lang in ("en", "de"):
-            missing = sorted(k for k in keys if k not in self.cat[lang])
+            missing = sorted(self.common_keys - self.cat[lang].keys())
             self.assertEqual(missing, [], f"нет перевода на {lang}: {missing[:10]}")
+
+    def test_data_map_presentation_is_translated(self):
+        for lang, map_catalogue in self.map_catalogues.items():
+            with self.subTest(lang=lang):
+                catalogue = self.cat[lang] | map_catalogue
+                missing = sorted(key for key in self.map_keys
+                                 if not isinstance(catalogue.get(key), str) or not catalogue[key].strip())
+                self.assertEqual(len(missing), 0, f"нет перевода: {missing[:12]}")
+                untranslated = sorted(key for key in self.map_keys if CYR.search(catalogue[key]))
+                self.assertEqual(len(untranslated), 0, f"кириллица в переводе карты: {untranslated[:12]}")
+                mismatched = sorted(key for key in self.map_keys
+                                    if sorted(PARAMETER.findall(key)) != sorted(PARAMETER.findall(catalogue[key])))
+                self.assertEqual(len(mismatched), 0, f"отличаются параметры подстановки: {mismatched[:12]}")
+                orphans = sorted(map_catalogue.keys() - self.map_keys)
+                self.assertEqual(len(orphans), 0, f"не используются на карте: {orphans[:12]}")
 
     def test_calculator_breakdown_has_dynamic_translations(self):
         for lang in ("en", "de"):
@@ -147,14 +180,14 @@ class I18n(unittest.TestCase):
             self.assertEqual(sorted(self.detail_keys - self.cat[lang].keys()), [], f"пояснение без перевода на {lang}")
 
     def test_calculator_templates_keep_all_parameters(self):
-        for call in T_CALL.finditer(self.script):
+        for call in T_CALL.finditer(self.common_script):
             key = norm(json.loads('"' + call[1] + '"'))
-            params = re.findall(r"\{\d+\}", key)
+            params = PARAMETER.findall(key)
             if call[0].startswith("noticePattern("):
                 self.assertEqual(params, [f"{{{i}}}" for i in range(1, len(params) + 1)], key)
             if params:
                 for lang in ("en", "de"):
-                    self.assertCountEqual(re.findall(r"\{\d+\}", self.cat[lang][key]), params, f"{lang}: {key}")
+                    self.assertCountEqual(PARAMETER.findall(self.cat[lang][key]), params, f"{lang}: {key}")
 
     def test_static_markup_is_translated(self):
         texts = set()
@@ -168,7 +201,7 @@ class I18n(unittest.TestCase):
             self.assertEqual(missing, [], f"разметка без перевода на {lang}: {missing[:10]}")
 
     def test_no_unwrapped_russian_in_script(self):
-        s = T_CALL.sub("", self.script)
+        s = T_CALL.sub("", self.common_script)
         s = re.sub(r"/\*[\s\S]*?\*/", "", s)
         s = re.sub(r"(^|[\s;{}(),])//[^\n]*", r"\1", s)
         # Законный русский без t(): регулярные выражения (ищут кириллицу или
@@ -190,13 +223,14 @@ class I18n(unittest.TestCase):
         """
         binds = re.findall(r"(?:const|let|var)\s+_t\b|(?<![\w$])_t\s*=>|"
                            r"\(\s*_t\s*[,)=]|,\s*_t\s*[,)]|function\s+\w+\s*\([^)]*\b_t\b",
-                           self.script)
+                           self.common_script)
         self.assertEqual(binds, [], f"имя функции перевода перекрыто: {binds}")
         for sc in self.scripts:
             self.assertEqual(len(re.findall(r"function _t\(", sc)), 1)
+        self.assertNotRegex(self.route_result, r"function\s+_t\s*\(")
 
     def test_catalogue_has_no_orphans(self):
-        keys = {norm(json.loads('"' + k + '"')) for k in T_CALL.findall(self.script)}
+        keys = set(self.common_keys)
         for markup in self.markups:
             body = re.sub(r"<!--[\s\S]*?-->", "", markup[markup.index("<body"):])
             keys |= {norm(m) for m in re.findall(r">([^<]+)<", body) if CYR.search(m)}
@@ -205,8 +239,9 @@ class I18n(unittest.TestCase):
             if t:
                 keys.add(norm(t.group(1)))
         keys |= self.doc_keys | self.map_keys | self.route_keys | self.detail_keys
-        orphans = sorted(set(self.cat["en"]) - keys)
-        self.assertEqual(orphans, [], f"в каталоге фразы, которых нет на странице: {orphans[:10]}")
+        for lang in ("en", "de"):
+            orphans = sorted(self.cat[lang].keys() - keys)
+            self.assertEqual(orphans, [], f"в каталоге {lang} фразы, которых нет на странице: {orphans[:10]}")
 
 
 if __name__ == "__main__":

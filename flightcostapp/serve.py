@@ -3611,7 +3611,7 @@ def _page(name: str = "serve.html") -> bytes:
 
 
 def _i18n(html: str) -> str:
-    """Вшить каталог переводов на место `/*I18N*/{}/*/I18N*/`."""
+    """Вшить каталог переводов и общие подписи расчёта в страницы."""
     cat_path = WEB / "i18n.json"
     if cat_path.exists():
         cat = json.dumps(json.loads(cat_path.read_text(encoding="utf-8")),
@@ -3619,6 +3619,9 @@ def _i18n(html: str) -> str:
         # «</» внутри <script> закрыл бы его раньше времени
         cat = cat.replace("</", "<\\/")
         html = html.replace("/*I18N*/{}/*/I18N*/", "/*I18N*/" + cat + "/*/I18N*/", 1)
+    if "/*ROUTE_RESULT_TEXT*/" in html:
+        script = (WEB / "route-result-text.js").read_text(encoding="utf-8")
+        html = html.replace("/*ROUTE_RESULT_TEXT*/", script, 1)
     return html
 
 
