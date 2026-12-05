@@ -352,6 +352,37 @@ class SeoHttp(unittest.TestCase):
         for path in ("/ru/arena/unknown", "/en/arena/mro/overview", "/de/arena/aircraft//"):
             self.assertEqual(self.get(path)[0], 404, path)
 
+    def test_arena_airline_cask_comparison_in_initial_html(self):
+        reports = (
+            "https://investor.ryanair.com/wp-content/uploads/2026/06/20F-Statement-2026.pdf",
+            "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2026.pdf",
+        )
+        labels = {
+            "ru": ("CASK с топливом", "CASK без топлива"),
+            "en": ("CASK with fuel", "CASK excluding fuel"),
+            "de": ("CASK mit Treibstoff", "CASK ohne Treibstoff"),
+        }
+        for lang, columns in labels.items():
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena/airlines")
+                self.assertEqual(status, 200)
+                marker = '<section aria-labelledby="cask-comparison">'
+                self.assertIn(marker, body)
+                section = ET.fromstring(marker + body.split(marker, 1)[1].split('</section>', 1)[0] + '</section>')
+                self.assertEqual([time.get("datetime") for time in section.findall(".//time")],
+                                 ["2025-04-01", "2026-03-31"])
+                self.assertEqual([cell.text for cell in section.findall(".//thead/tr/th")][1:3], list(columns))
+                rendered = []
+                for row in section.findall(".//tbody/tr"):
+                    carrier, total, ex_fuel, report = row.findall("td")
+                    rendered.append((carrier.findtext("a"), total.text, ex_fuel.text, report.find("a").get("href")))
+                expected = [("Ryanair", "4.70", "2.77", reports[0]), ("Wizz Air", "4.20", "2.87", reports[1])]
+                if lang != "en":
+                    expected = [(name, total.replace(".", ","), ex_fuel.replace(".", ","), report)
+                                for name, total, ex_fuel, report in expected]
+                self.assertEqual(rendered, expected)
+                self.assertIsNotNone(section.find(f".//a[@href='/{lang}/research/benchmarks-2026-10?probe=dev']"))
+
     def test_network_example_is_indexable_and_linked_in_each_language(self):
         urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
         alternates = [*urls.items(), ("x-default", urls["en"])]
@@ -1105,6 +1136,21 @@ class SeoHttp(unittest.TestCase):
         self.assertEqual(self.get(f"/{seo.INDEXNOW_KEY}.txt")[1], seo.INDEXNOW_KEY)
         self.assertEqual(self.get("/og.png")[0], 200)
         self.assertEqual(self.get("/favicon.svg")[0], 200)
+
+    def test_llms_links_to_public_arena_and_route_cases(self):
+        from flightcostapp import arena_seo, route_pages
+
+        status, body, _ = self.get("/llms.txt")
+        self.assertEqual(status, 200)
+        links = re.findall(r"\]\(([^)]+)\)", body)
+        sitemap = {entry.findtext("sm:loc", namespaces=SITEMAP_NS) for entry in self.sitemap_entries()}
+        self.assertNotIn("probe=dev", body)
+        for lang in seo.LANGS:
+            for path in ("/arena", *arena_seo.PATHS, *route_pages.PATHS, "/research/fra-bcn-a320"):
+                url = f"{seo.site()}/{lang}{path}"
+                with self.subTest(url=url):
+                    self.assertIn(url, sitemap)
+                    self.assertEqual(links.count(url), 1)
 
 
 class SiteNavigation(unittest.TestCase):

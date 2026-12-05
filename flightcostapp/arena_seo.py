@@ -21,6 +21,13 @@ EXAMPLES = {
     "mro": ("revenue", ("lufthansa-technik", "afi-klm-em", "sia-engineering")),
 }
 AIRCRAFT_LINKS = (("A320", "Airbus A320"), ("A21N", "Airbus A321neo"))
+CASK_CARRIERS = ("ryanair", "wizz-air")
+CASK_PERIOD = ("2025-04-01", "2026-03-31")
+CASK_INPUTS = {
+    "operating_expense": ("currency", "EUR"),
+    "fuel_expense": ("currency", "EUR"),
+    "capacity_ask": ("ASK", None),
+}
 
 # Each guide gives the result and the reporting boundaries behind it. The
 # interactive controls and workbook downloads remain on the existing hub.
@@ -30,9 +37,20 @@ COPY = {
         "sections": "Разделы Арены и первоисточники",
         "organization": "Организация", "period": "Отчётный период", "source": "Первоисточник",
         "as_of": "Данные на", "aircraft_unit": "ВС", "aircraft_cards": "Карточки типов ВС",
+        "cask_heading": "Сравнение CASK Ryanair и Wizz Air",
+        "cask_period": ("Данные двух групп за один финансовый год, с {start} по {end}. "
+                        "Значения в евроцентах за предложенный кресло-километр (ASK)."),
+        "cask_columns": ("CASK с топливом", "CASK без топлива"),
+        "cask_report": "Отчёт FY2026",
+        "cask_method": ("Делим операционные расходы на предложенные кресло-километры. "
+                        "Для CASK без топлива сначала вычитаем расходы на топливо по отчёту."),
+        "cask_scope": ("Для Ryanair пересчитываем в километры округлённые кресло-мили из отчёта. "
+                       "В итоговый CASK Wizz Air из отчёта также входят чистые финансовые расходы. "
+                       "Для обеих групп в таблице используем операционные расходы."),
+        "cask_guide": "Методика сравнения авиакомпаний",
         "airlines": (
             "Сравнение авиакомпаний по отчётности",
-            "Выручка, операционная маржа, пассажиропоток, загрузка и парк авиакомпаний. Сравнение финансовых лет и кварталов с прямыми ссылками на отчёты.",
+            "Сравните CASK, выручку, операционную маржу, пассажиропоток, загрузку и парк авиакомпаний по опубликованным отчётам.",
             "Годовая выручка в валюте отчёта",
             "Финансовый год авиакомпании может заканчиваться в марте или в декабре. Для каждой цифры указываем точные даты отчётности. В Арене можно выбрать до четырёх перевозчиков, построить тренд по одному показателю и выгрузить сравнение в XLSX.",
         ),
@@ -67,9 +85,20 @@ COPY = {
         "sections": "Arena sections and reporting sources",
         "organization": "Organisation", "period": "Reporting period", "source": "Primary source",
         "as_of": "Data as of", "aircraft_unit": "aircraft", "aircraft_cards": "Aircraft type profiles",
+        "cask_heading": "Ryanair and Wizz Air CASK with and without fuel",
+        "cask_period": ("Both groups report for the same financial year, from {start} to {end}. "
+                        "Figures are in euro cents per available seat-kilometre (ASK)."),
+        "cask_columns": ("CASK with fuel", "CASK excluding fuel"),
+        "cask_report": "FY2026 report",
+        "cask_method": ("We divide operating expenses by available seat-kilometres. "
+                        "For ex-fuel CASK, we first subtract reported fuel expenses."),
+        "cask_scope": ("Ryanair reports rounded available seat-miles, which we convert to kilometres. "
+                       "Wizz Air's published total CASK also includes net finance costs. "
+                       "The table uses operating expenses for both groups."),
+        "cask_guide": "How we compare airlines",
         "airlines": (
             "Airline financial and operating comparisons",
-            "Compare airline revenue, operating margin, passengers, load factor and fleet size by financial year or quarter. Figures link to published reports.",
+            "Compare airline CASK, revenue, operating margin, passengers, load factor and fleet size using published reports.",
             "Annual revenue in reporting currency",
             "Airlines may close their financial year in March or December. The dates next to each figure identify the underlying report. In the Arena you can choose up to four carriers, plot a metric over time and download the comparison as an XLSX workbook.",
         ),
@@ -104,9 +133,20 @@ COPY = {
         "sections": "Arena-Bereiche und Quellen",
         "organization": "Organisation", "period": "Berichtszeitraum", "source": "Primärquelle",
         "as_of": "Datenstand", "aircraft_unit": "Flugzeuge", "aircraft_cards": "Flugzeugtypen im Profil",
+        "cask_heading": "CASK-Vergleich von Ryanair und Wizz Air",
+        "cask_period": ("Beide Konzerne berichten über dasselbe Geschäftsjahr vom {start} bis zum {end}. "
+                        "Die Werte sind in Eurocent je angebotenem Sitzplatzkilometer (ASK) angegeben."),
+        "cask_columns": ("CASK mit Treibstoff", "CASK ohne Treibstoff"),
+        "cask_report": "Bericht zum GJ 2026",
+        "cask_method": ("Wir teilen die betrieblichen Aufwendungen durch die angebotenen Sitzplatzkilometer. "
+                        "Für den CASK ohne Treibstoff ziehen wir vorher die ausgewiesenen Treibstoffkosten ab."),
+        "cask_scope": ("Ryanair meldet gerundete angebotene Sitzplatzmeilen, die wir in Kilometer umrechnen. "
+                       "Der von Wizz Air ausgewiesene Gesamt-CASK enthält zusätzlich Nettofinanzierungskosten. "
+                       "Die Tabelle verwendet für beide Konzerne die betrieblichen Aufwendungen."),
+        "cask_guide": "Methodik des Airline-Vergleichs",
         "airlines": (
             "Fluggesellschaften im Kennzahlenvergleich",
-            "Umsatz, operative Marge, Passagierzahlen, Sitzauslastung und Flotte vergleichen. Die Kennzahlen verweisen auf veröffentlichte Berichte.",
+            "CASK, Umsatz, operative Marge, Passagierzahlen, Sitzauslastung und Flotte anhand veröffentlichter Berichte vergleichen.",
             "Jahresumsatz in Berichtswährung",
             "Geschäftsjahre von Fluggesellschaften enden zum Beispiel im März oder im Dezember. Die genauen Daten neben den Werten geben den jeweiligen Berichtszeitraum an. In der Arena lassen sich bis zu vier Fluggesellschaften auswählen, Kennzahlen als Zeitreihe anzeigen und Vergleiche als XLSX-Datei herunterladen.",
         ),
@@ -144,8 +184,32 @@ def _web_source(row: dict) -> bool:
     return url.scheme == "https" and bool(url.hostname) and url.username is None
 
 
+def _airline_cask_rows(organizations: list[dict]) -> tuple:
+    by_id = {org["id"]: org for org in organizations}
+    result = []
+    for key in CASK_CARRIERS:
+        org = by_id.get(key, {})
+        observations = [row for row in org.get("observations", ())
+                        if row.get("period") == "year" and not row.get("family")
+                        and (row.get("start"), row.get("end")) == CASK_PERIOD
+                        and row.get("series") == key
+                        and CASK_INPUTS.get(row.get("metric")) == (row.get("unit"), row.get("currency"))
+                        and type(row.get("value")) in (int, float) and isfinite(row["value"])
+                        and _web_source(row)]
+        inputs = {row["metric"]: row["value"] for row in observations}
+        sources = {(row.get("scope"), row["source"]["url"]) for row in observations}
+        if inputs.keys() != CASK_INPUTS.keys() or len(observations) != len(inputs) or len(sources) != 1:
+            return ()
+        costs, fuel, ask = (inputs["operating_expense"], inputs["fuel_expense"], inputs["capacity_ask"])
+        if not (ask > 0 and 0 <= fuel <= costs):
+            return ()
+        _, source_url = sources.pop()
+        result.append((key, org["name"], 100 * costs / ask, 100 * (costs - fuel) / ask, source_url))
+    return tuple(result)
+
+
 @lru_cache(maxsize=1)
-def _published_examples() -> tuple[str, dict]:
+def _published_examples() -> tuple[str, dict, tuple]:
     # Only the small public examples survive in the process cache. The
     # snapshot changes when a new release is started.
     payload = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
@@ -172,7 +236,7 @@ def _published_examples() -> tuple[str, dict]:
             if len(pairs) == len(featured):
                 break
         choices[section] = tuple(pairs)
-    return payload["asOf"], choices
+    return payload["asOf"], choices, _airline_cask_rows(payload["organizations"])
 
 
 def _link(path: str, text: str, *, probe: bool = False, attributes: str = "") -> str:
@@ -194,9 +258,36 @@ def _time(value: str, lang: str) -> str:
     return f'<time datetime="{day.isoformat()}">{label}</time>'
 
 
+def _airline_cask_example(lang: str, *, probe: bool) -> str:
+    text = COPY[lang]
+    _, _, rows = _published_examples()
+    if not rows:
+        return ""
+    start, end = (_time(value, lang) for value in CASK_PERIOD)
+    period = seo.esc(text["cask_period"]).format(start=start, end=end)
+    headings = "".join(f'<th scope="col">{seo.esc(label)}</th>'
+                       for label in (text["organization"], *text["cask_columns"], text["source"]))
+    lowest_total = min(total for _, _, total, _, _ in rows)
+    lowest_ex_fuel = min(ex_fuel for _, _, _, ex_fuel, _ in rows)
+    entries = []
+    for key, name, total, ex_fuel, url in rows:
+        carrier = _link(f"/{lang}/arena?" + urlencode({"org": key}), name, probe=probe)
+        source = _link(url, text["cask_report"])
+        total_class = "r cask-lower" if total == lowest_total else "r"
+        ex_fuel_class = "r cask-lower" if ex_fuel == lowest_ex_fuel else "r"
+        entries.append(f'<tr><td class="tx">{carrier}</td><td class="{total_class}">{seo.num(total, lang, 2)}</td>'
+                       f'<td class="{ex_fuel_class}">{seo.num(ex_fuel, lang, 2)}</td><td class="tx">{source}</td></tr>')
+    method = _link(f"/{lang}/research/benchmarks-2026-10", text["cask_guide"], probe=probe)
+    return (f'<section aria-labelledby="cask-comparison"><h2 id="cask-comparison">{seo.esc(text["cask_heading"])}</h2>'
+            f'<p>{period}</p><div class="tw"><table><thead><tr>{headings}</tr></thead>'
+            f'<tbody>{"".join(entries)}</tbody></table></div>'
+            f'<p>{seo.esc(text["cask_method"])}</p>'
+            f'<p class="dim">{seo.esc(text["cask_scope"])}</p><p>{method}</p></section>')
+
+
 def _organization_examples(lang: str, section: str, *, probe: bool) -> str:
     text = COPY[lang]
-    as_of, examples = _published_examples()
+    as_of, examples, _ = _published_examples()
     entries = []
     for org, names, row in examples[section]:
         amount = seo.num(row["value"], lang, 0 if float(row["value"]).is_integer() else 1)
@@ -231,8 +322,12 @@ def page(lang: str, section: str, *, probe: bool = False) -> str:
         extra = f'<h2>{seo.esc(text["aircraft_cards"])}</h2><p class="chips">{links}</p>'
     else:
         extra = _organization_examples(lang, section, probe=probe)
+    cask_example = ""
+    if section == "airlines":
+        head += '<style>.cask-lower{background:var(--select);font-weight:600}</style>'
+        cask_example = _airline_cask_example(lang, probe=probe)
     body = (f'<p class="crumbs">{_link(f"/{lang}/arena", seo.T[lang]["nav_arena"], probe=probe)}</p>'
-            f'<h1>{seo.esc(title)}</h1><p class="lead">{seo.esc(description)}</p>{cta}'
+            f'<h1>{seo.esc(title)}</h1><p class="lead">{seo.esc(description)}</p>{cta}{cask_example}'
             f'<h2>{seo.esc(heading)}</h2><p>{seo.esc(guide)}</p>{extra}'
             f'<h2>{seo.esc(text["sections"])}</h2>{section_links(lang, current=section, probe=probe)}')
     return seo.shell(lang, tail, head, body, on="arena")

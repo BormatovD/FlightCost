@@ -2543,9 +2543,42 @@ def urls(types: list[dict], *, public: bool = False) -> list[str]:
 
 def llms(types: list[dict]) -> str:
     """llms.txt — краткое описание сайта для ИИ-ассистентов (llmstxt.org)."""
+    from .arena import COPY as ARENA_COPY, PATH as ARENA_PATH
+    from .arena_seo import COPY as GUIDE_COPY
+    from .arena_seo import PATHS as GUIDE_PATHS, SECTIONS
+    from .research import find, sitemap_ready
+    from .route_pages import CASES, COPY as ROUTE_COPY, route_name
+
     base = site()
+    langs = ("en", "ru", "de")
     example = "o=EDDF&d=LEBL&ac=A320&load=82&cur=EUR"
     type_count = len(public_types(types))
+
+    arena_links = [
+        f"- [{GUIDE_COPY[lang]['hub']}]({base}/{lang}{ARENA_PATH}) — {ARENA_COPY[lang][1]}"
+        for lang in langs
+    ]
+    for section, path in zip(SECTIONS, GUIDE_PATHS, strict=True):
+        for lang in langs:
+            title, desc, *_ = GUIDE_COPY[lang][section]
+            arena_links.append(f"- [{title}]({base}/{lang}{path}) — {desc}")
+    arena_markdown = "\n".join(arena_links)
+
+    route_links = []
+    worked_example = find("fra-bcn-a320")
+    if worked_example and sitemap_ready(worked_example):
+        for lang in langs:
+            title = worked_example["title"][lang]
+            desc = worked_example["lede"][lang]
+            route_links.append(f"- [{title}]({base}/{lang}/research/{worked_example['slug']}) — {desc}")
+    for slug, case in CASES.items():
+        codes = slug.upper().replace("-", "–")
+        for lang in langs:
+            title = ROUTE_COPY[lang]["heading"].format(pair=route_name(case, lang))
+            desc = ROUTE_COPY[lang]["description"].format(codes=codes, aircraft=case["aircraft_name"])
+            route_links.append(f"- [{title}]({base}/{lang}{ROUTES_PATH}/{slug}) — {desc}")
+    route_markdown = "\n".join(route_links)
+
     return f"""# FlightCost
 
 > Free, open-source calculator for passenger flight costs, break-even fares,
@@ -2587,6 +2620,14 @@ The URL uses ICAO airport and aircraft codes.
 - [Открыть расчёт FRA–BCN на русском]({base}/ru/calc?{example})
 - [FRA–BCN auf Deutsch berechnen]({base}/de/calc?{example})
 
+## Published route calculations
+
+Worked one-way flight estimates show the aircraft, scenario inputs, operating costs,
+break-even fare and cost per available seat-kilometre (CASK). The pages identify
+assumptions and link to the calculator with the inputs selected.
+
+{route_markdown}
+
 ## Airline route network calculator
 
 Set a base, aircraft type, fleet size, destinations and weekly round trips.
@@ -2600,6 +2641,13 @@ break-even load factor for the planned network.
 - [English — airline network costs and fleet utilisation]({base}/en/calc?mode=net)
 - [Русский — экономика маршрутной сети и налёт парка]({base}/ru/calc?mode=net)
 - [Deutsch — Streckennetz, Betriebskosten und Flottenauslastung]({base}/de/calc?mode=net)
+
+## FlightCost Arena benchmarks
+
+Compare reported industry metrics and model aircraft economics on a route.
+The guides explain the reporting periods and link to published sources.
+
+{arena_markdown}
 
 ## Air passenger demand and fleet forecast
 
