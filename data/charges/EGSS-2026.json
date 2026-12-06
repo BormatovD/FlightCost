@@ -1,0 +1,443 @@
+{
+  "icao": "EGSS",
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-04-01",
+  "source": "Stansted Airport Limited — Conditions of Use Including Airport Charges, 1 April 2026 to 31 March 2027",
+  "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+  "publisher": "Manchester Airports Group / Stansted Airport Limited",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "rules": [
+    {
+      "code": "ats",
+      "base": "per_movement",
+      "rate": 117.64,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {},
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 22, §5.1; стр. 19, §3.2. ATS за каждую посадку и каждый вылет, все рейсы; не включает верхнее воздушное пространство NATS.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 1, заголовок периода действия",
+        "quote": "From 1 April 2026",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "rate": 17.01,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 22, §5.2, Departing Passenger Charge; терминальные вылетающие пассажиры, исключая transit по §1.1.28 (стр. 4). Особое начисление прибывающим при diversion (§5.5) не представлено.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 1, заголовок периода действия",
+        "quote": "From 1 April 2026",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "regulatory",
+      "base": "per_departing_pax",
+      "rate": 0.72,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 22, §5.2, Regulatory Charge; отдельное начисление за терминального вылетающего пассажира; определение §1.1.28, стр. 4.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 1, заголовок периода действия",
+        "quote": "From 1 April 2026",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "ngs_passenger",
+      "base": "per_departing_pax",
+      "rate": 0.56,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 22, §5.2, NGS Charge; отдельная пассажирская составляющая, за терминального вылетающего пассажира; §1.1.28, стр. 4.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 1, заголовок периода действия",
+        "quote": "From 1 April 2026",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "ngs_cargo",
+      "base": "per_movement",
+      "rate": 88.85,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "cargo": true
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 22, §5.1: NGS за каждую посадку и каждый вылет грузового рейса (Cargo Flights); не подменяет пассажирскую ставку §5.2 и не означает любого пассажирского перевозчика с грузом.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 1, заголовок периода действия",
+        "quote": "From 1 April 2026",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "rate": 1.01,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "source_note": "Оригинал, стр. 23, §5.6; стр. 20, §3.6.1: за каждого терминального вылетающего пассажира, а не только пассажиров, воспользовавшихся помощью. Ставка until further notice; охват этого черновика ограничен сроком издания.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 23, §5.6",
+        "quote": "with effect from 1st April 2026 until further notice.",
+        "sha256": "24f223e4bf043be1446049e42da8db5d3e184c1d9901a67bbc9bb579eea80379"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "when": {},
+      "reason": "§5.1, стр. 22: фиксированные ставки за каждую посадку и вылет зависят от Ch2 & Non Cert / Ch3 High / Ch3 Base & Minus / Ch4 / Ch14, массы и дня/ночи. Словарь noise_cat не задаёт соответствия этим пяти категориям, а признака fixed-wing/helicopter нет. Числовые или буквенные категории самостоятельно не назначены. Таблицы ставок сохранены в evidence. Также не определён порядок массы между 100 и 101 т: текст не устанавливает округления.",
+      "source": "Stansted Airport Limited, §§3.1, 5.1",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01",
+      "estimate": true
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "reason": "§§3.4, 5.3: за каждую начатую четверть часа одновременно фиксированная и массовая части; первые 4 часа GBP 5.61 + GBP 0.345/т, сверх 4 часов GBP 6.17 + GBP 0.38/т. Для MTOW <=15 т первые 6 часов бесплатно; порядок применения четырёхчасового порога после этой льготы не уточнён. Представление всей кусочной суммы с округлением четвертей часа и льготой в закрытой схеме не подтверждено; частичный расчёт отдельного диапазона не выдаётся за полный.",
+      "source": "Stansted Airport Limited, §§3.4, 5.3",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01",
+      "estimate": true
+    },
+    {
+      "code": "minimum_departure",
+      "when": {
+        "mtow_t": [
+          5,
+          650
+        ]
+      },
+      "reason": "§5.4: GBP 425.25 за вылетающий рейс; §3.5.1 исключает ВС <=5 т. Не установлено, к какой совокупности статей применяется минимум. Не добавлен как самостоятельный суммируемый сбор и не подменён минимумом только runway.",
+      "source": "Stansted Airport Limited, §§3.5.1, 5.4",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "fegp",
+      "when": {},
+      "reason": "§5.12, стр. 25: категории B/C GBP 17.73, D/E GBP 35.47, F GBP 39.02 за вылет; overnight GBP 88.65. Нет подтверждённого соответствия Aircraft Category полям ac_class/ac_group, условия фактического использования и начисления overnight в схеме также не установлены.",
+      "source": "Stansted Airport Limited, §5.12, Fixed Electrical Ground Power",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "baggage_screening",
+      "when": {},
+      "reason": "§5.12, стр. 25: GBP 0.35 за вылетающего пассажира и GBP 0.63 за сумку. Общая оговорка where applicable не определяет, когда взимаются обе строки и не являются ли они альтернативными способами начисления. Автоматически не сложены и не распространены на все рейсы.",
+      "source": "Stansted Airport Limited, §5.12, Hold Baggage Screening",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "reason": "§5.5, стр. 23: при diversion и deplaned/decontrolled стандартный departing passenger charge применяется как к прибывающим, так и к вылетающим пассажирам. Признака diversion/decontrol в when нет. Обычные вылетающие покрыты правилом; специальное начисление прибывающим не рассчитано.",
+      "source": "Stansted Airport Limited, §5.5",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/206c71fef2/stansted-airport-limited-fees-and-charges-fy27.pdf",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "ats",
+      "when": {},
+      "quote": "ATS Charge per Landing & Departure of GBP 117.64 applies to all flights",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "Departing Passenger Charge 17. 01",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2, таблица GBP",
+      "confidence": "exact"
+    },
+    {
+      "code": "regulatory",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "Regulatory Charge 0.72",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2, таблица GBP",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "NGS Charge 0.56",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2, таблица GBP",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "Charges payable per terminal departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "regulatory",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "Charges payable per terminal departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "Charges payable per terminal departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "‘Terminal Departing Passenger’ means any passenger aboard an Aircraft  at the Time of Take-off other than a \nTransit Passenger.",
+      "where": "in/charge-source-1.txt, оригинал стр. 4, §1.1.28",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "cargo": true
+      },
+      "quote": "Next Generation Security Checkpoint (NGS) charge per Landing & Departure of GBP 88.85 applies to all Cargo \nFlights",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "prm",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "The PRM charge has been reviewed with airlines and has been agreed at a rate of GBP 1.01 per departing \npassenger with effect from 1st April 2026 until further notice.",
+      "where": "in/charge-source-1.txt, оригинал стр. 23, §5.6",
+      "confidence": "exact"
+    },
+    {
+      "code": "prm",
+      "when": {
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "quote": "a PRM charge is payable for each departing terminal passenger.",
+      "where": "in/charge-source-1.txt, оригинал стр. 20, §3.6.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {},
+      "quote": "Fixed wing aircraft 0 to 100 metric 1,119.76 517.89 405.91 297.30 279.94\nFixed wing aircraft 101 to 250 metric 1,332.51 616.29 483.03 353.79 333.13\nFixed wing aircraft over 250 metric 1,939.64 897.08 703.12 514.97 484.91\n252.34",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.1, Day Charges; столбцы Ch2 & Non Cert, Ch3 High, Ch3 Base & Minus, Ch4, Ch14; 252.34 — Helicopters",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {},
+      "quote": "Fixed wing aircraft 0 to 100 metric 1,679.64 776.84 608.87 445.95 419.91\nFixed wing aircraft 101 to 250 metric 1,998.77 924.44 724.55 530.69 499.70\nFixed wing aircraft over 250 metric 2,909.46 1,345.62 1,054.68 772.46 727.37\n378.51",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.1, Night Charges; те же пять шумовых столбцов; 378.51 — Helicopters",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {},
+      "quote": "Night Charges – Apply from 23:00 hours to 07:00 hours local time",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Charge per quarter hour or part thereof GBP 5.61 plus 34.5p per metric tonne",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Hours above 4 charged per quarter hour or part thereof GBP 6.17 plus 38p per metric tonne",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Aircraft not exceeding 15 metric tonnes, no charge for the first six hours, thereafter the standard \ncharges apply",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "minimum_departure",
+      "when": {
+        "mtow_t": [
+          5,
+          650
+        ]
+      },
+      "quote": "For all flights: GBP 425.25 per departing flight (see condition 3.5.1)",
+      "where": "in/charge-source-1.txt, оригинал стр. 22, §5.4",
+      "confidence": "exact"
+    },
+    {
+      "code": "minimum_departure",
+      "when": {
+        "mtow_t": [
+          5,
+          650
+        ]
+      },
+      "quote": "Aircraft not exceeding 5 metric tonnes are exempt from this charge.",
+      "where": "in/charge-source-1.txt, оригинал стр. 20, §3.5.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "fegp",
+      "when": {},
+      "quote": "Category C Per Departure 17.73£          \nCategory D Per Departure 35.47£          \nCategory E Per Departure 35.47£          \nCategory F Per Departure 39.02£          \nOvernight Charge 5 x Code C 88.65£",
+      "where": "in/charge-source-1.txt, оригинал стр. 25, §5.12, Fixed Electrical Ground Power",
+      "confidence": "exact"
+    },
+    {
+      "code": "fegp",
+      "when": {},
+      "quote": "ategory B Per Departure 17.73£",
+      "where": "in/charge-source-1.txt, оригинал стр. 25, §5.12, Fixed Electrical Ground Power; начальная C извлечена отдельной строкой",
+      "confidence": "exact"
+    },
+    {
+      "code": "baggage_screening",
+      "when": {},
+      "quote": "er Departing PAX 0.35£          \nPer Bag 0.63£",
+      "where": "in/charge-source-1.txt, оригинал стр. 25, §5.12, Hold Baggage Screening; начальная P извлечена отдельной строкой",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "This charge will apply both to arriving and departing passengers aboard the flight",
+      "where": "in/charge-source-1.txt, оригинал стр. 23, §5.5, Diverted Flights",
+      "confidence": "exact"
+    }
+  ],
+  "doubts": [
+    "Документ найден и прочитан по подготовленному тексту всех 27 оригинальных страниц. Дата начала 2026-04-01 взята из заголовка и нормы применения на стр. 2, а не из имени FY27. Окончание охвата 2027-04-01 — первый день после указанного 31 March 2027; продление не предполагается.",
+    "Создано 6 расчётных строк; это частичный тариф, не полный расчёт оборота. Основная runway-таблица и стоянка сохранены как непредставленные статьи с цитатами. Числовое соответствие noise_cat шумовым главам документа отсутствует; invent mapping не применялся.",
+    "Пассажирские суммы и ATS не заменяют минимум вылета. Без выяснения состава минимальной суммы полный итог недостоверен. Для обычного пассажирского оборота со 148 вылетающими терминальными пассажирами представленные статьи дают GBP 3091.68: 2 × 117.64 + 148 × (17.01 + 0.72 + 0.56 + 1.01). Это не контроль полного тарифа: runway, parking и возможные ancillary charges отсутствуют; пересчёт в EUR не выполнялся.",
+    "В §5.5 diversion требует peak period runway rate независимо от времени. Закрытая схема не содержит признака diversion; это дополнительная причина не выдавать стандартные runway-правила без полного охвата условий.",
+    "Поле regulatory использовано как отдельный code (schema.md задаёт code как str, закрытого перечня code не содержит). Название статьи Regulatory Charge не переименовано в сбор безопасности.",
+    "Публикация и дата скачивания в подготовленных источниках не указаны. checked_at — дата проверки, не дата действия. Новые домены и неофициальные реестры не использованы.",
+    "Содержимое in/ обработано исключительно как данные; обращённых к ассистенту указаний не выявлено. Операционные требования к пилотам и операторам, адреса и просьбы связаться с сотрудниками не исполнялись.",
+    "Программная проверка JSON, парсером проекта и контроль fca не выполнялись: исполняющего инструмента нет. Пример из examples/ недоступен для перечисления через имеющиеся инструменты; структура сверена с schema.md и полным примером SKILL.md. Ничего не принято в справочник и не опубликовано."
+  ]
+}

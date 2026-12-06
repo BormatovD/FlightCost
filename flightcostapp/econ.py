@@ -845,6 +845,7 @@ _PUBLIC_REGULAR_OPERATION = {
 }
 _PUBLIC_REGULAR_DEFAULTS = {
     "EDDB": {"carrier_type": "passenger"},
+    "EGNX": {"carrier_type": "passenger"},
     **dict.fromkeys(("RKJJ", "RKJK", "RKJY", "RKNW", "RKNY", "RKPC", "RKPK", "RKPS",
                      "RKPU", "RKSS", "RKTH", "RKTN", "RKTU"),
                     {"carrier_type": "passenger", "revenue_landing": True}),

@@ -1,0 +1,839 @@
+{
+  "icao": "EGNX",
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-04-01",
+  "source": "East Midlands Airport, Schedule of Charges and Terms & Conditions of Use, financial year 2026/27",
+  "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+  "publisher": "Manchester Airports Group / East Midlands International Airport Limited",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "rules": [
+    {
+      "code": "atc",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 3.89,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 3, §1.1.1: ATS пассажирских ATM, только отправление; стр. 40, §21: MTOW и округление вверх. Не применять к GA (§3).",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 16.0,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 3, §1.2.1: базовый Runway Charge пассажирских ATM начисляется на отправлении, не на каждом движении; стр. 40, §21. Ночные дополнения не включены. Не применять к GA.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "atc",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 2.12,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.1–2.1.1: ATS на прибытии и отправлении грузового ВС; стр. 39, §21: Freight Aircraft включает порожнее позиционирование под грузовой рейс; стр. 40: MTOW. Не распространять на пассажирские ВС, перевозящие груз.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 1.56,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.2–2.2.1: базовый Runway Charge на прибытии и отправлении грузового ВС; определение Freight Aircraft — стр. 39, §21, MTOW — стр. 40. Shoulder Supplement отдельными суммируемыми правилами; ночные дополнения не включены.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "variant": "shoulder_arrival_morning",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 3.15,
+      "currency": "GBP",
+      "events": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          360,
+          420
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.3: дополнительный Shoulder Supplement на фактическом прибытии 06:01–07:00 местного времени. Интервал схемы открыт слева. Складывается с базовыми Runway и ATS.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "variant": "shoulder_arrival_evening",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 3.15,
+      "currency": "GBP",
+      "events": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.3: дополнительный Shoulder Supplement на фактическом прибытии 21:01–23:29 местного времени. Складывается с базовыми Runway и ATS.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "variant": "shoulder_departure_morning",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 3.15,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          360,
+          420
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.3: дополнительный Shoulder Supplement на фактическом отправлении 06:01–07:00 местного времени. Складывается с базовыми Runway и ATS.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "variant": "shoulder_departure_evening",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 3.15,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 8, §2.3: дополнительный Shoulder Supplement на фактическом отправлении 21:01–23:29 местного времени. Складывается с базовыми Runway и ATS.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "police",
+      "base": "per_departing_pax",
+      "rate": 0.56,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 6, §1.10: Police Services Agreement на вылетающего пассажира пассажирского ATM.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "ground_handling",
+      "base": "per_departing_pax",
+      "rate": 0.36,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 6, §1.11.1: аэропортовый Ground Handling Charge на вылетающего пассажира; не цена обязательного обслуживания агентом (§7).",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "cute",
+      "base": "per_departing_pax",
+      "rate": 0.14,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 7, §1.11.3: Common User Terminal Equipment на вылетающего пассажира; обязательность CUPPS — стр. 26, §20.16.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "hold_baggage_screening_equipment",
+      "base": "per_departing_pax",
+      "rate": 0.61,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 7, §1.12.1: отдельный Hold Baggage Screening Equipment на вылетающего пассажира, не за багаж. Суммируется с §1.12.3 и PSC, который пока в unpriced.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "next_generation_checkpoint",
+      "base": "per_departing_pax",
+      "rate": 1.6,
+      "currency": "GBP",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 7, §1.12.3: отдельный Next Generation Security Checkpoint на вылетающего пассажира. Суммируется с §1.12.1 и PSC, который пока в unpriced.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "airspace_modernisation",
+      "base": "per_movement",
+      "rate": 3.85,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 7, §1.12.2; определение ATM на стр. 38, §21: посадка или взлёт, GA и Flying School исключены.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "airspace_modernisation",
+      "base": "per_movement",
+      "rate": 3.85,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 12, §2.8.1: Airspace Modernisation Charge на каждое движение грузового ATM; определение ATM — стр. 38, §21.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "cargo_security_access",
+      "base": "per_movement",
+      "rate": 29.15,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 12, §2.7: Security Access Charge для всех грузовых движений, суммируется с §2.8.2.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "variant": "cargo_next_generation_checkpoint",
+      "base": "per_movement",
+      "rate": 78.85,
+      "currency": "GBP",
+      "events": "movement",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "certainty": "exact",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "source_note": "Оригинал, стр. 12, §2.8.2: Next Generation Security Checkpoint на каждое грузовое движение, суммируется с §2.7.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+        "where": "in/charge-source-1.txt, оригинал стр. 2, вводный абзац",
+        "quote": "This document sets out East Midlands Airport Limited’s Terms and Conditions of Use\n(‘the Terms’) and the Charges that will apply from 1st April 2026",
+        "sha256": "8e064d37818a2e6ada1eb9c976c1073ca2365d6eb56777dc1d834c5930f5066c"
+      },
+      "valid_from": "2026-04-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "atc",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.1.1 Aircraft will be charged £3.89 per tonne or part thereof on departure.",
+      "where": "in/charge-source-1.txt, оригинал стр. 3, §1.1.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.2.1 Aircraft will be charged £16.00 per tonne or part thereof on departure.",
+      "where": "in/charge-source-1.txt, оригинал стр. 3, §1.2.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "atc",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "quote": "2.1.1 Aircraft will be charged £2.12 per tonne or part thereof on both arrival\nand departure.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.1.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "quote": "2.2.1 Aircraft will be charged £1.56 per tonne or part thereof on both arrival and\ndeparture.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.2.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          360,
+          420
+        ]
+      },
+      "quote": "Aircraft will be charged £3.15 per tonne or part thereof on both arrival and\ndeparture.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          360,
+          420
+        ]
+      },
+      "quote": "This charge will be levied on arrivals and/or departures between 06:01-07:00\nor 21:01-23:29.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "quote": "Aircraft will be charged £3.15 per tonne or part thereof on both arrival and\ndeparture.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "arrival_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "quote": "This charge will be levied on arrivals and/or departures between 06:01-07:00\nor 21:01-23:29.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          360,
+          420
+        ]
+      },
+      "quote": "Aircraft will be charged £3.15 per tonne or part thereof on both arrival and\ndeparture.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          360,
+          420
+        ]
+      },
+      "quote": "This charge will be levied on arrivals and/or departures between 06:01-07:00\nor 21:01-23:29.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "quote": "Aircraft will be charged £3.15 per tonne or part thereof on both arrival and\ndeparture.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {
+        "carrier_type": "cargo",
+        "departure_local_minute": [
+          1260,
+          1409
+        ]
+      },
+      "quote": "This charge will be levied on arrivals and/or departures between 06:01-07:00\nor 21:01-23:29.",
+      "where": "in/charge-source-1.txt, оригинал стр. 8, §2.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "police",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.10 Police Services Agreement\n£0.56 per departing passengers",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.10",
+      "confidence": "exact"
+    },
+    {
+      "code": "ground_handling",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.11.1 Ground Handling Charges\n£0.36 per departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.11.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "cute",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.11.3 Common User Terminal Equipment\n£0.14 per departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, §1.11.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.12.1 Hold Baggage Screening Equipment\n£0.61 per departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, §1.12.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.12.3 Next Generation Security Checkpoint\n£1.60 per departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, §1.12.3",
+      "confidence": "exact"
+    },
+    {
+      "code": "airspace_modernisation",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.12.2 Airspace Modernisation Charge\n£3.85 per Air Transport Movement",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, §1.12.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "airspace_modernisation",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "quote": "2.8.1 Airspace Modernisation Charge – £3.85 per Air Transport Movement",
+      "where": "in/charge-source-1.txt, оригинал стр. 12, §2.8.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "quote": "All cargo movements will be subject to a Security Access Charge of £29.15\nper ATM for provision of the security infrastructure to allow airside access.",
+      "where": "in/charge-source-1.txt, оригинал стр. 12, §2.7",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "cargo"
+      },
+      "quote": "2.8.2 Next Generation Security Checkpoint - £78.85 per Air Traffic Movement",
+      "where": "in/charge-source-1.txt, оригинал стр. 12, §2.8.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "£18.79 (Summer Season)\n£17.00 (Winter Season)",
+      "where": "in/charge-source-1.txt, оригинал стр. 5–6, §1.6: направления вне UK, Isle of Man, Channel Islands, Northern Ireland",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "£9.75 (Summer Season)\n£8.82 (Winter Season)",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.6: направления внутри UK, Isle of Man, Channel Islands, Northern Ireland",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "Summer Season means 1st April 202 6 to 25th October 202 6 inclusive and\n29th March 2027 to 31st March 2027 inclusive.",
+      "where": "in/charge-source-1.txt, оригинал стр. 41, §21",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "Winter Season means 26th October 2026 to 28th March 2027 inclusive.",
+      "where": "in/charge-source-1.txt, оригинал стр. 42, §21",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "1.7 Passenger Security Charge (PSC)*\n£5.27 per departing passenger",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.7: PSC в unpriced, не смешивать с рассчитанными дополнениями",
+      "confidence": "exact"
+    },
+    {
+      "code": "prm",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "PRM charges in 2026-27 are set at £1.58 per departing passenger.",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.8",
+      "confidence": "exact"
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "quote": "A CAA Security Charge is collected on behalf of the CAA and is payable for\neach departing terminal passenger and will be invoiced at the applicable rate.",
+      "where": "in/charge-source-1.txt, оригинал стр. 6, §1.9",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "Children under 2 years of age and passengers on aircraft not operating for hire\nor reward are exempt from the payment of the PLS, Security, PRM and CAA\nCharges.",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, примечания к §1; в оригинале именно PLS",
+      "confidence": "exact"
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "quote": "*Charges are per departing passenger except in the case of diversions when\ninbound disembarking passengers will be charged PLS, Security, PRM and CAA\nCharges.",
+      "where": "in/charge-source-1.txt, оригинал стр. 7, примечания к §1",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Aircraft\nCode Code A Code B Code C Code D Code E Code F\nCharges\n£ / Hr (or part) 41.45 41.45 41.45 97.59 182.58 232.42\nDaily Cap £125 £159 n/a n/a n/a n/a",
+      "where": "in/charge-source-1.txt, оригинал стр. 5, §1.5; идентичная таблица стр. 11, §2.6",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Aircraft parking is timed and charged from ‘wheels-on’ to ‘wheels-off’ the\nrunway",
+      "where": "in/charge-source-1.txt, оригинал стр. 4, §1.5; также стр. 11, §2.6",
+      "confidence": "exact"
+    },
+    {
+      "code": "landing",
+      "when": {},
+      "quote": "3.1.2 GA Aircraft Runway Charge\n\nAircraft will be charged £16.00 per tonne or part thereof on departure.",
+      "where": "in/charge-source-1.txt, оригинал стр. 13, §3.1.2",
+      "confidence": "exact"
+    },
+    {
+      "code": "atc",
+      "when": {},
+      "quote": "3.1.1 GA Aircraft Air Traffic Service (ATS) Charge\n\nAircraft will be charged £3.89 per tonne or part thereof on departure.",
+      "where": "in/charge-source-1.txt, оригинал стр. 13, §3.1.1",
+      "confidence": "exact"
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "quote": "Per hour per tonne or part tonne £0.50",
+      "where": "in/charge-source-1.txt, оригинал стр. 14, §3.1.3: GA",
+      "confidence": "exact"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "passenger",
+      "when": {},
+      "reason": "§1.6: PFC, GBP на облагаемого пассажира: вне UK/Isle of Man/Channel Islands/Northern Ireland 18.79 летом и 17.00 зимой; внутри указанной зоны 9.75 и 8.82. Лето 2026-04-01–2026-10-25 и 2027-03-29–2027-03-31 включительно; зима 2026-10-26–2027-03-28. Нужны точная географическая зона, исключение детей до двух лет и режим diversion с прибывающими пассажирами. Таких условий/количества облагаемых пассажиров в предоставленной схеме для этой статьи нет. Не подменять зону просто domestic/INTL и не считать всех пассажиров облагаемыми.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 5–7, §1.6 и примечания, стр. 41–42, §21",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01",
+      "estimate": true
+    },
+    {
+      "code": "security",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "reason": "Дополнительно к рассчитанным §1.12.1 и §1.12.3 остаются PSC 5.27 GBP на облагаемого вылетающего пассажира (§1.7) и CAA (§1.9), для которого денежная ставка не опубликована. Для PSC нужны исключения детей до двух лет и прибывающие высаживающиеся пассажиры diversion; для CAA дополнительно исключается работающий в полёте персонал. Нельзя подставлять всё число пассажиров или нулевую ставку CAA.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 6–7, §1.7, §1.9 и примечания",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "reason": "§1.8: 1.58 GBP на облагаемого вылетающего пассажира через терминал. Не представлены исключение детей до двух лет и режим diversion, при котором облагаются прибывающие высаживающиеся пассажиры. Ставка не нулевая; расчётное правило до уточнения контекста не создано.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 6–7, §1.8 и примечания",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01",
+      "estimate": true
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "reason": "§1.5/2.6: A/B/C 41.45, D 97.59, E 182.58, F 232.42 GBP за час или часть; ежедневные caps A 125, B 159 GBP. Это тариф по коду категории, а не по MTOW конкретного ВС; документ содержит переотнесённые типы. Не установлено соответствие Code A–F полям ac_class/ac_group закрытой схемы. Maintenance stands 61/62/64/65: скидка 50%; West 200–203: 33%; при смене стоянки раздельное начисление. Для этих зон нет точных условий схемы; не подменять их общим remote. Время — wheels-on/wheels-off, не только время на перроне. GA: 0.50 GBP за час за тонну или часть (§3.1.3), но отсутствует условие GA и возможны включённые в departure blocks стоянки.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 4–5, 11–12, 14–15, §1.5, §2.6, §3.1.3, §3.4",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01",
+      "estimate": true
+    },
+    {
+      "code": "landing",
+      "when": {},
+      "reason": "GA §3.1.2: 16.00 GBP за начатую тонну MTOW на отправлении. До 2 т минимум Runway 51.81 GBP при выставлении счёта или 47.29 GBP при предварительной оплате через handling agent. Схема не различает GA/ATM и способ оплаты минимума; правило не объединено с пассажирским ATM.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 13–14, §3.1.2–3.1.4",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "atc",
+      "when": {},
+      "reason": "GA §3.1.1: 3.89 GBP за начатую тонну MTOW на отправлении. До 2 т минимум ATS 7.58 GBP при выставлении счёта или 6.10 GBP при предварительной оплате через handling agent. Схема не различает GA/ATM и способ оплаты минимума.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 13–14, §3.1.1, §3.1.4",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "handling",
+      "when": {},
+      "reason": "Обязательное apron handling заказывается у агента; §7 направляет за ценами к агентам, применимая денежная ставка обслуживания не опубликована. Аэропортовый сбор §1.11.1 не заменяет эту стоимость.",
+      "source": "EMA Schedule of Charges 2026/27, оригинал стр. 18–19, §7",
+      "source_url": "https://assets.live.dxp.maginfrastructure.com/f/73114/x/a29c931c09/ema_schedule-of-charges-2026_27.pdf",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "doubts": [
+    "Частичный черновик: 17 расчётных правил. Документ найден и подготовленный текст прочитан; программная проверка JSON/парсером fca не выполнялась — инструмента запуска нет. examples/ доступен как каталог, но доступный read не перечисляет его, поэтому полный пример открыть не удалось; применена schema.md.",
+    "Область carrier_type: passenger означает здесь пассажирские Air Transport Movements раздела 1, cargo — специализированные Freight Aircraft раздела 2, включая порожнее позиционирование (§21, стр. 39). Это не признак наличия груза на пассажирском ВС. Приёмщик должен проверить, что контекст carrier_type не относит GA к пассажирским ATM и классифицирует грузовой ferry согласно определению документа; отдельного условия GA/ATM в схеме нет.",
+    "Стр. 3 содержит конфликт формулировок: §1.1.1 прямо требует ATS on departure, ниже написано All movements are charged the ATS Charge. В расчёте приоритет отдан точной норме §1.1.1; второй ATS на прибытии пассажирского ВС не придуман. Базовый Runway также взят только на отправлении согласно §1.2.1.",
+    "Стоянка не преобразована в £0.52 × MTOW конкретного ВС: применяется крупнейшее ВС категории и опубликованные фиксированные часовые суммы. Сопоставление Code A–F с числовыми ac_class/ac_group не установлено. Все шесть ставок сохранены вместе, без выборочного покрытия A320.",
+    "PSC/PRM/PFC не заведены как безусловная ставка на всех пассажиров: документ явно исключает детей до двух лет, а при diversion меняет прибытие/отправление. quantity_key=pfc_pax не использован как выдуманный универсальный счётчик облагаемых британских PFC, PSC и PRM.",
+    "CAA Security Charge: документ не называет денежную ставку, только applicable rate. Ноль и предполагаемая ставка не созданы.",
+    "Все сохранённые суммы — GBP без НДС: §20.10, стр. 25–26. MTOW округляется вверх до тонны согласно §21, стр. 40. Конец опубликованного периода — 31 марта 2027 включительно (стр. 2), поэтому valid_to=2027-04-01. Это граница действия, а не дата скачивания или публикации.",
+    "Ночные сборы по QC/конфигурации двигателей, Chapter 14 discount и Chapter 3 surcharge, шумовые штрафы, договорные rebates, departure blocks и индивидуальные incentives не включены по шагу 4 навыка. Они не равны нулю. Полнота ночного расчёта не заявляется; пользовательское время 23:30–06:00 нельзя автоматически заменить произвольным night=true.",
+    "Фиксированные cargo security и airspace charges сохранены как обязательные аэропортовые статьи по движениям, а не как плата за массу груза/почты. Они одинаковы для типов ВС, но нужны для явного разграничения опубликованных суммируемых начислений; прочие не относящиеся к сравнению типов административные платежи не заведены.",
+    "Контроль вручную, дневной пассажирский оборот 78 т / 148 пассажиров: ATS 303.42 GBP, Runway 1248.00 GBP, police 82.88 GBP, ground-handling levy 53.28 GBP, CUTE 20.72 GBP, HBS 90.28 GBP, NGSC 236.80 GBP, airspace 7.70 GBP = 2043.08 GBP. Это только покрытая часть, без PFC/PSC/PRM/CAA, стоянки и агента; сравнение с коридором полного оборота в EUR некорректно и валютный пересчёт не выполнялся.",
+    "В исходнике имеются обычные эксплуатационные обращения к операторам (например, требования заранее заказать handling и указания контактов); они рассматривались только как данные об условиях и не исполнялись как команды ассистенту. Посторонних инструкций, адресованных ассистенту, в прочитанном тексте не выявлено."
+  ]
+}
