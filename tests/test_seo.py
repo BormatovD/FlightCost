@@ -100,6 +100,7 @@ class SeoHttp(unittest.TestCase):
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], expected)
 
     def test_fra_bcn_case_links_indexable_translations_and_reproducible_numbers(self):
+        from html import unescape
         from urllib.parse import parse_qs, urlsplit
 
         slug = "fra-bcn-a320"
@@ -108,12 +109,25 @@ class SeoHttp(unittest.TestCase):
             "en": ("How much does a Frankfurt–Barcelona flight cost", "138.94 EUR", "10.4 euro cents", "806,777"),
             "de": ("Was kostet ein Flug von Frankfurt", "138,94 EUR", "10,4 Eurocent", "806.777"),
         }
+        example = {
+            "ru": ("загрузка 82%", "29 ноября 2026", "19 313 EUR", "Повторить расчёт"),
+            "en": ("82% load factor", "November 29, 2026", "19,313 EUR", "Repeat the calculation"),
+            "de": ("82 % Auslastung", "29. November 2026", "19.313 EUR", "Berechnung wiederholen"),
+        }
+        inputs = {"o": ["EDDF"], "d": ["LEBL"], "ac": ["A320"], "load": ["82"], "month": ["11"], "cur": ["EUR"]}
         for lang, expected in localized.items():
             with self.subTest(lang=lang):
                 url = f"/{lang}/research/{slug}"
                 status, calc, _ = self.get(f"/{lang}/calc")
                 self.assertEqual(status, 200)
-                self.assertIn(f'href="{url}"', calc)
+                block = re.search(r'<section class="calc-example"[^>]*>(.*?)</section>', calc, re.S)
+                self.assertIsNotNone(block)
+                self.assertIn(f'href="{url}"', block[1])
+                for text in (*example[lang], "139 EUR"):
+                    self.assertIn(text, block[1])
+                link = re.search(rf'href="(/{lang}/calc\?[^"]+)"', block[1])
+                self.assertIsNotNone(link)
+                self.assertEqual(parse_qs(urlsplit(unescape(link[1])).query), inputs | {"probe": ["dev"]})
                 status, page, _ = self.get(url)
                 self.assertEqual(status, 200)
                 head = self.head_of(page)
@@ -125,8 +139,7 @@ class SeoHttp(unittest.TestCase):
                 match = re.search(rf'href="(/{lang}/calc\?o=[^"]+)"', page)
                 self.assertIsNotNone(match)
                 query = parse_qs(urlsplit(match[1].replace("&amp;", "&")).query)
-                self.assertEqual(query, {"o": ["EDDF"], "d": ["LEBL"], "ac": ["A320"],
-                                         "load": ["82"], "month": ["11"], "cur": ["EUR"]})
+                self.assertEqual(query, inputs)
         self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=True)
         status, body, _ = self.get(f"/research/assets/{slug}/calculation.json")
         self.assertEqual(status, 200)
@@ -135,6 +148,19 @@ class SeoHttp(unittest.TestCase):
         self.assertAlmostEqual(cost, sum(item["eur"] for item in data["cost"]))
         self.assertAlmostEqual(data["breakeven_fare_eur"], cost / route["pax"])
         self.assertAlmostEqual(data["cask_euro_cents"], 100 * cost / (route["seats"] * data["distance_km"]))
+
+    def test_fra_bcn_case_link_in_legacy_calculator_and_with_missing_snapshot(self):
+        article = 'href="/en/research/fra-bcn-a320"'
+        status, legacy, _ = self.get("/?o=EDDF&d=LEBL&ac=A320")
+        self.assertEqual(status, 200)
+        self.assertIn(article, legacy)
+        self.assertNotIn('<section class="calc-example"', legacy)
+
+        with mock.patch("flightcostapp.route_pages.asset_file", return_value=None):
+            status, calc, _ = self.get("/en/calc")
+        self.assertEqual(status, 200)
+        self.assertIn(f'<p class="lede calc-example"><a {article}', calc)
+        self.assertNotIn('<section class="calc-example"', calc)
 
     def test_fra_bcn_case_draft_is_hidden(self):
         from flightcostapp import research
@@ -154,6 +180,7 @@ class SeoHttp(unittest.TestCase):
                         status, calc, _ = self.get(f"/{lang}/calc")
                         self.assertEqual(status, 200)
                         self.assertNotIn(f'href="{url}"', calc)
+                        self.assertNotIn('<section class="calc-example"', calc)
                 self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=False)
                 self.assertEqual(self.get(f"/research/assets/{slug}/calculation.json")[0], 404)
 
@@ -232,8 +259,6 @@ class SeoHttp(unittest.TestCase):
         h = self.head_of(body)
         self.assertIn("lease rate and operating cost", h)
         self.assertNotRegex(h, r"Lease rate about EUR|maintenance about EUR")
-        st, body, _ = self.get("/de/")
-        self.assertIn("<title>Flugkosten-Rechner", body)
 
     def test_language_calc(self):
         for lg in seo.LANGS:
@@ -251,7 +276,7 @@ class SeoHttp(unittest.TestCase):
             self.assertNotIn('href="ui.css"', body)
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h).group(1))
             self.assertEqual((ld["@type"], ld["offers"]["price"]), ("WebApplication", "0"))
-            self.assertIn('<h1 class="vh">', body)
+            self.assertIn(f'<h1 class="vh">{seo.esc(seo.T[lg]["calc_h1"])}</h1>', body)
         # Проверяем точные заголовки Location для обычных запросов к локальной витрине.
         st, _, loc = self.get("/en", probe=False)
         self.assertEqual((st, loc), (301, "/en/"))
@@ -262,6 +287,7 @@ class SeoHttp(unittest.TestCase):
             st, body, _ = self.get(f"/{lg}/")
             self.assertEqual(st, 200)
             self.assertIn(f"<title>{seo.esc(seo.T[lg]['home_title'])}</title>", body)
+            self.assertIn(f'<h1>{seo.esc(seo.T[lg]["home_h1"])}</h1>', body)
             self.assertIn(f'href="/{lg}/calc"', body)
             self.assertIn(f'href="/{lg}/types"', body)
             self.assertIn(f'href="/{lg}/calc?mode=net"', body)
