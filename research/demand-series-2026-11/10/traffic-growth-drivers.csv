@@ -1,0 +1,250 @@
+﻿iso2,iso3,region,region_ru,source,n_changes,through_year,raw_median_pct,annual_trend_pct
+AD,AND,Southern Europe,Южная Европа,gdp_only,0,,,
+AE,ARE,Western Asia,Западная Азия,carrier_proxy,11,2019,11.553464388966518,11.553464388966518
+AF,AFG,Southern Asia,Южная Азия,carrier_proxy,9,2019,-5.208935734522157,-5.208935734522157
+AG,ATG,Caribbean,Карибский бассейн,carrier_proxy,16,2019,-5.021270366769809,-5.021270366769809
+AI,AIA,Caribbean,Карибский бассейн,gdp_only,0,,,
+AL,ALB,Southern Europe,Южная Европа,carrier_proxy,14,2019,8.484553493497572,8.484553493497572
+AM,ARM,Western Asia,Западная Азия,carrier_proxy,11,2019,7.872558623645376,7.872558623645376
+AO,AGO,Middle Africa,Центральная Африка,carrier_proxy,16,2019,7.33173785165635,7.33173785165635
+AR,ARG,South America,Южная Америка,carrier_proxy,16,2019,7.019534169783437,7.019534169783437
+AS,ASM,Polynesia,Полинезия,departures,14,2019,0.8571089035421586,0.8571089035421586
+AT,AUT,Western Europe,Западная Европа,departures,14,2019,4.283456619433446,4.283456619433446
+AU,AUS,Australia and New Zealand,Австралия и Новая Зеландия,carrier_proxy,16,2019,3.280929509977726,3.280929509977726
+AW,ABW,Caribbean,Карибский бассейн,gdp_only,0,,,
+AX,ALA,Northern Europe,Северная Европа,gdp_only,0,,,
+AZ,AZE,Western Asia,Западная Азия,carrier_proxy,16,2019,10.748533712276032,10.748533712276032
+BA,BIH,Southern Europe,Южная Европа,gdp_only,0,,,
+BB,BRB,Caribbean,Карибский бассейн,gdp_only,0,,,
+BD,BGD,Southern Asia,Южная Азия,carrier_proxy,16,2019,9.98988039746249,9.98988039746249
+BE,BEL,Western Europe,Западная Европа,departures,14,2019,6.125408180172254,6.125408180172254
+BF,BFA,Western Africa,Западная Африка,carrier_proxy,16,2019,5.400552645717694,5.400552645717694
+BG,BGR,Eastern Europe,Восточная Европа,departures,12,2019,5.779480558501748,5.779480558501748
+BH,BHR,Western Asia,Западная Азия,carrier_proxy,11,2019,4.843302688247997,4.843302688247997
+BI,BDI,Eastern Africa,Восточная Африка,gdp_only,0,,,
+BJ,BEN,Western Africa,Западная Африка,gdp_only,0,,,
+BL,BLM,Caribbean,Карибский бассейн,gdp_only,0,,,
+BM,BMU,Northern America,Северная Америка,gdp_only,0,,,
+BN,BRN,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,4.621163752204427,4.621163752204427
+BO,BOL,South America,Южная Америка,carrier_proxy,16,2019,3.376277563819252,3.376277563819252
+BQ,BES,Caribbean,Карибский бассейн,gdp_only,0,,,
+BR,BRA,South America,Южная Америка,departures,14,2019,6.726916651362136,6.726916651362136
+BS,BHS,Caribbean,Карибский бассейн,carrier_proxy,16,2019,0.6223318510250486,0.6223318510250486
+BT,BTN,Southern Asia,Южная Азия,carrier_proxy,16,2019,7.771608207790215,7.771608207790215
+BV,BVT,South America,Южная Америка,gdp_only,0,,,
+BW,BWA,Southern Africa,Южная Африка,carrier_proxy,16,2019,5.165869095156362,5.165869095156362
+BY,BLR,Eastern Europe,Восточная Европа,carrier_proxy,16,2019,13.37530984479951,13.37530984479951
+BZ,BLZ,Central America,Центральная Америка,carrier_proxy,9,2019,14.544056122402505,14.544056122402505
+CA,CAN,Northern America,Северная Америка,departures,11,2019,4.213747443490168,4.213747443490168
+CC,CCK,Australia and New Zealand,Австралия и Новая Зеландия,gdp_only,0,,,
+CD,COD,Middle Africa,Центральная Африка,carrier_proxy,9,2019,0.04999999999999449,0.04999999999999449
+CF,CAF,Middle Africa,Центральная Африка,gdp_only,0,,,
+CG,COG,Middle Africa,Центральная Африка,carrier_proxy,9,2019,6.4458849576306765,6.4458849576306765
+CH,CHE,Western Europe,Западная Европа,departures,14,2019,4.829351872817944,4.829351872817944
+CI,CIV,Western Africa,Западная Африка,carrier_proxy,9,2019,2.0762649495158048,2.0762649495158048
+CK,COK,Polynesia,Полинезия,gdp_only,0,,,
+CL,CHL,South America,Южная Америка,carrier_proxy,16,2019,8.654642234814602,8.654642234814602
+CM,CMR,Middle Africa,Центральная Африка,carrier_proxy,14,2019,7.325993176697643,7.325993176697643
+CN,CHN,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,11.73046715736049,11.73046715736049
+CO,COL,South America,Южная Америка,carrier_proxy,16,2019,7.138023968019002,7.138023968019002
+CR,CRI,Central America,Центральная Америка,carrier_proxy,16,2019,5.00477261783463,5.00477261783463
+CU,CUB,Caribbean,Карибский бассейн,carrier_proxy,16,2019,0.1662479089462432,0.1662479089462432
+CV,CPV,Western Africa,Западная Африка,carrier_proxy,16,2019,2.472839609988031,2.472839609988031
+CW,CUW,Caribbean,Карибский бассейн,gdp_only,0,,,
+CX,CXR,Australia and New Zealand,Австралия и Новая Зеландия,gdp_only,0,,,
+CY,CYP,Western Asia,Западная Азия,departures,14,2019,3.297806707163131,3.297806707163131
+CZ,CZE,Eastern Europe,Восточная Европа,departures,14,2019,4.113653619645097,4.113653619645097
+DE,DEU,Western Europe,Западная Европа,departures,14,2019,3.573051780563985,3.573051780563985
+DJ,DJI,Eastern Africa,Восточная Африка,gdp_only,0,,,
+DK,DNK,Northern Europe,Северная Европа,gdp_only,0,,,
+DM,DMA,Caribbean,Карибский бассейн,gdp_only,0,,,
+DO,DOM,Caribbean,Карибский бассейн,gdp_only,0,,,
+DZ,DZA,Northern Africa,Северная Африка,carrier_proxy,16,2019,4.10619414518546,4.10619414518546
+EC,ECU,South America,Южная Америка,carrier_proxy,16,2019,4.854366468340032,4.854366468340032
+EE,EST,Northern Europe,Северная Европа,departures,14,2019,8.24037275032813,8.24037275032813
+EG,EGY,Northern Africa,Северная Африка,carrier_proxy,16,2019,6.623536906447692,6.623536906447692
+EH,ESH,Northern Africa,Северная Африка,gdp_only,0,,,
+ER,ERI,Eastern Africa,Восточная Африка,gdp_only,0,,,
+ES,ESP,Southern Europe,Южная Европа,departures,14,2019,4.64172859608164,4.64172859608164
+ET,ETH,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,15.462445306321904,15.0
+FI,FIN,Northern Europe,Северная Европа,carrier_proxy,16,2019,8.239895024415034,8.239895024415034
+FJ,FJI,Melanesia,Меланезия,carrier_proxy,16,2019,4.4832671370565125,4.4832671370565125
+FK,FLK,South America,Южная Америка,gdp_only,0,,,
+FM,FSM,Micronesia,Микронезия,gdp_only,0,,,
+FO,FRO,Northern Europe,Северная Европа,gdp_only,0,,,
+FR,FRA,Western Europe,Западная Европа,carrier_proxy,16,2019,2.6244458087205658,2.6244458087205658
+GA,GAB,Middle Africa,Центральная Африка,gdp_only,0,,,
+GB,GBR,Northern Europe,Северная Европа,carrier_proxy,16,2019,4.671041822164734,4.671041822164734
+GD,GRD,Caribbean,Карибский бассейн,gdp_only,0,,,
+GE,GEO,Western Asia,Западная Азия,carrier_proxy,16,2019,4.99128627198282,4.99128627198282
+GF,GUF,South America,Южная Америка,gdp_only,0,,,
+GG,GGY,Northern Europe,Северная Европа,gdp_only,0,,,
+GH,GHA,Western Africa,Западная Африка,carrier_proxy,10,2019,-0.6870558746524869,-0.6870558746524869
+GI,GIB,Southern Europe,Южная Европа,gdp_only,0,,,
+GL,GRL,Northern America,Северная Америка,gdp_only,0,,,
+GM,GMB,Western Africa,Западная Африка,gdp_only,0,,,
+GN,GIN,Western Africa,Западная Африка,gdp_only,0,,,
+GP,GLP,Caribbean,Карибский бассейн,gdp_only,0,,,
+GQ,GNQ,Middle Africa,Центральная Африка,carrier_proxy,9,2019,14.338827921089536,14.338827921089536
+GR,GRC,Southern Europe,Южная Европа,departures,14,2019,5.3898883456248825,5.3898883456248825
+GS,SGS,South America,Южная Америка,gdp_only,0,,,
+GT,GTM,Central America,Центральная Америка,carrier_proxy,9,2019,-6.25562614130295,-6.25562614130295
+GU,GUM,Micronesia,Микронезия,departures,14,2019,1.0007727471382233,1.0007727471382233
+GW,GNB,Western Africa,Западная Африка,gdp_only,0,,,
+GY,GUY,South America,Южная Америка,gdp_only,0,,,
+HK,HKG,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,7.149201524730597,7.149201524730597
+HM,HMD,Australia and New Zealand,Австралия и Новая Зеландия,gdp_only,0,,,
+HN,HND,Central America,Центральная Америка,carrier_proxy,9,2019,-9.660470196344528,-9.660470196344528
+HR,HRV,Southern Europe,Южная Европа,departures,11,2019,7.346618071810385,7.346618071810385
+HT,HTI,Caribbean,Карибский бассейн,gdp_only,0,,,
+HU,HUN,Eastern Europe,Восточная Европа,departures,14,2019,6.03041283857273,6.03041283857273
+ID,IDN,South-eastern Asia,Юго-Восточная Азия,departures,14,2019,7.956574833720398,7.956574833720398
+IE,IRL,Northern Europe,Северная Европа,departures,14,2019,4.715633941843656,4.715633941843656
+IL,ISR,Western Asia,Западная Азия,carrier_proxy,16,2019,3.9456630823448635,3.9456630823448635
+IM,IMN,Northern Europe,Северная Европа,gdp_only,0,,,
+IN,IND,Southern Asia,Южная Азия,carrier_proxy,16,2019,16.677952969393505,15.0
+IO,IOT,Eastern Africa,Восточная Африка,gdp_only,0,,,
+IQ,IRQ,Western Asia,Западная Азия,carrier_proxy,9,2019,3.041053085937784,3.041053085937784
+IR,IRN,Southern Asia,Южная Азия,carrier_proxy,16,2019,1.6781695268894392,1.6781695268894392
+IS,ISL,Northern Europe,Северная Европа,departures,14,2019,13.672755043262843,13.672755043262843
+IT,ITA,Southern Europe,Южная Европа,departures,14,2019,4.611405961091986,4.611405961091986
+JE,JEY,Northern Europe,Северная Европа,gdp_only,0,,,
+JM,JAM,Caribbean,Карибский бассейн,carrier_proxy,11,2018,9.233605016629065,9.233605016629065
+JO,JOR,Western Asia,Западная Азия,carrier_proxy,16,2019,4.7447726910721855,4.7447726910721855
+JP,JPN,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,2.386985076856185,2.386985076856185
+KE,KEN,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,6.256555076639025,6.256555076639025
+KG,KGZ,Central Asia,Центральная Азия,carrier_proxy,16,2019,7.763480069088047,7.763480069088047
+KH,KHM,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,6.110694951265905,6.110694951265905
+KI,KIR,Micronesia,Микронезия,gdp_only,0,,,
+KM,COM,Eastern Africa,Восточная Африка,gdp_only,0,,,
+KN,KNA,Caribbean,Карибский бассейн,gdp_only,0,,,
+KP,PRK,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,6.268995753174245,6.268995753174245
+KR,KOR,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,5.824256260775018,5.824256260775018
+KW,KWT,Western Asia,Западная Азия,carrier_proxy,16,2019,7.145756390679525,7.145756390679525
+KY,CYM,Caribbean,Карибский бассейн,gdp_only,0,,,
+KZ,KAZ,Central Asia,Центральная Азия,carrier_proxy,16,2019,5.333031038767045,5.333031038767045
+LA,LAO,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,1.8956689555559958,1.8956689555559958
+LB,LBN,Western Asia,Западная Азия,carrier_proxy,16,2019,6.609556344908906,6.609556344908906
+LC,LCA,Caribbean,Карибский бассейн,gdp_only,0,,,
+LI,LIE,Western Europe,Западная Европа,gdp_only,0,,,
+LK,LKA,Southern Asia,Южная Азия,carrier_proxy,16,2019,5.712372332660253,5.712372332660253
+LR,LBR,Western Africa,Западная Африка,gdp_only,0,,,
+LS,LSO,Southern Africa,Южная Африка,gdp_only,0,,,
+LT,LTU,Northern Europe,Северная Европа,departures,14,2019,14.56039210065142,14.56039210065142
+LU,LUX,Western Europe,Западная Европа,departures,14,2019,9.062104331039944,9.062104331039944
+LV,LVA,Northern Europe,Северная Европа,departures,14,2019,10.612563864285985,10.612563864285985
+LY,LBY,Northern Africa,Северная Африка,carrier_proxy,14,2019,-5.347758423829651,-5.347758423829651
+MA,MAR,Northern Africa,Северная Африка,carrier_proxy,16,2019,8.537600152534042,8.537600152534042
+MC,MCO,Western Europe,Западная Европа,carrier_proxy,16,2019,-0.9333842139924664,-0.9333842139924664
+MD,MDA,Eastern Europe,Восточная Европа,carrier_proxy,16,2019,15.223410580122533,15.0
+ME,MNE,Southern Europe,Южная Европа,carrier_proxy,11,2019,4.043710208729823,4.043710208729823
+MF,MAF,Caribbean,Карибский бассейн,gdp_only,0,,,
+MG,MDG,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,2.1813314177064336,2.1813314177064336
+MH,MHL,Micronesia,Микронезия,carrier_proxy,8,2019,-1.1672772586681646,-1.1672772586681646
+MK,MKD,Southern Europe,Южная Европа,gdp_only,0,,,
+ML,MLI,Western Africa,Западная Африка,gdp_only,0,,,
+MM,MMR,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,8.127105879172047,8.127105879172047
+MN,MNG,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,10.223115153407658,10.223115153407658
+MO,MAC,Eastern Asia,Восточная Азия,carrier_proxy,16,2019,12.576063089026313,12.576063089026313
+MP,MNP,Micronesia,Микронезия,departures,14,2019,-4.375780088513121,-4.375780088513121
+MQ,MTQ,Caribbean,Карибский бассейн,gdp_only,0,,,
+MR,MRT,Western Africa,Западная Африка,carrier_proxy,16,2019,2.7951687520120005,2.7951687520120005
+MS,MSR,Caribbean,Карибский бассейн,gdp_only,0,,,
+MT,MLT,Southern Europe,Южная Европа,departures,14,2019,7.532683907690019,7.532683907690019
+MU,MUS,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,4.319028514698653,4.319028514698653
+MV,MDV,Southern Asia,Южная Азия,carrier_proxy,11,2019,5.394607662317763,5.394607662317763
+MW,MWI,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,1.3234289617486295,1.3234289617486295
+MX,MEX,Central America,Центральная Америка,carrier_proxy,16,2019,8.832001918969622,8.832001918969622
+MY,MYS,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,5.971639106378546,5.971639106378546
+MZ,MOZ,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,4.425327354236286,4.425327354236286
+NA,NAM,Southern Africa,Южная Африка,carrier_proxy,16,2019,5.46537895138176,5.46537895138176
+NC,NCL,Melanesia,Меланезия,gdp_only,0,,,
+NE,NER,Western Africa,Западная Африка,gdp_only,0,,,
+NF,NFK,Australia and New Zealand,Австралия и Новая Зеландия,gdp_only,0,,,
+NG,NGA,Western Africa,Западная Африка,carrier_proxy,16,2019,5.134997580246747,5.134997580246747
+NI,NIC,Central America,Центральная Америка,gdp_only,0,,,
+NL,NLD,Western Europe,Западная Европа,carrier_proxy,16,2019,5.0785346847466055,5.0785346847466055
+NO,NOR,Northern Europe,Северная Европа,gdp_only,0,,,
+NP,NPL,Southern Asia,Южная Азия,carrier_proxy,16,2019,1.1118249671866254,1.1118249671866254
+NR,NRU,Micronesia,Микронезия,carrier_proxy,10,2019,4.300713628520908,4.300713628520908
+NU,NIU,Polynesia,Полинезия,gdp_only,0,,,
+NZ,NZL,Australia and New Zealand,Австралия и Новая Зеландия,carrier_proxy,16,2019,3.4811682752991513,3.4811682752991513
+OM,OMN,Western Asia,Западная Азия,carrier_proxy,11,2019,16.71941418769125,15.0
+PA,PAN,Central America,Центральная Америка,carrier_proxy,16,2019,10.323686434839296,10.323686434839296
+PE,PER,South America,Южная Америка,carrier_proxy,16,2019,14.992916656217346,14.992916656217346
+PF,PYF,Polynesia,Полинезия,gdp_only,0,,,
+PG,PNG,Melanesia,Меланезия,carrier_proxy,16,2019,8.15147018300486,8.15147018300486
+PH,PHL,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,8.825697410094646,8.825697410094646
+PK,PAK,Southern Asia,Южная Азия,carrier_proxy,16,2019,4.14719793700653,4.14719793700653
+PL,POL,Eastern Europe,Восточная Европа,departures,14,2019,11.23518125087256,11.23518125087256
+PM,SPM,Northern America,Северная Америка,gdp_only,0,,,
+PN,PCN,Polynesia,Полинезия,gdp_only,0,,,
+PR,PRI,Caribbean,Карибский бассейн,departures,14,2019,-0.3727647460226302,-0.3727647460226302
+PS,PSE,Western Asia,Западная Азия,gdp_only,0,,,
+PT,PRT,Southern Europe,Южная Европа,departures,14,2019,7.081796345939884,7.081796345939884
+PW,PLW,Micronesia,Микронезия,gdp_only,0,,,
+PY,PRY,South America,Южная Америка,carrier_proxy,16,2019,-0.6491034605317136,-0.6491034605317136
+QA,QAT,Western Asia,Западная Азия,carrier_proxy,16,2019,17.307215927816408,15.0
+RE,REU,Eastern Africa,Восточная Африка,gdp_only,0,,,
+RO,ROU,Eastern Europe,Восточная Европа,departures,14,2019,11.00876906090451,11.00876906090451
+RS,SRB,Southern Europe,Южная Европа,carrier_proxy,16,2019,6.380028707012464,6.380028707012464
+RU,RUS,Eastern Europe,Восточная Европа,carrier_proxy,16,2019,11.903320258663442,11.903320258663442
+RW,RWA,Eastern Africa,Восточная Африка,carrier_proxy,9,2019,18.367395659830944,15.0
+SA,SAU,Western Asia,Западная Азия,carrier_proxy,16,2019,6.544255238580742,6.544255238580742
+SB,SLB,Melanesia,Меланезия,carrier_proxy,16,2019,4.444660736209293,4.444660736209293
+SC,SYC,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,6.6822037086760595,6.6822037086760595
+SD,SDN,Northern Africa,Северная Африка,carrier_proxy,16,2019,-0.23241662421550902,-0.23241662421550902
+SE,SWE,Northern Europe,Северная Европа,departures,14,2019,3.4397603193272563,3.4397603193272563
+SG,SGP,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,6.305932365217681,6.305932365217681
+SH,SHN,Western Africa,Западная Африка,gdp_only,0,,,
+SI,SVN,Southern Europe,Южная Европа,departures,14,2019,5.633561967529621,5.633561967529621
+SJ,SJM,Northern Europe,Северная Европа,gdp_only,0,,,
+SK,SVK,Eastern Europe,Восточная Европа,departures,14,2019,7.101266051147348,7.101266051147348
+SL,SLE,Western Africa,Западная Африка,gdp_only,0,,,
+SM,SMR,Southern Europe,Южная Европа,gdp_only,0,,,
+SN,SEN,Western Africa,Западная Африка,carrier_proxy,14,2019,7.811667861120608,7.811667861120608
+SO,SOM,Eastern Africa,Восточная Африка,gdp_only,0,,,
+SR,SUR,South America,Южная Америка,carrier_proxy,16,2019,1.6294755181858855,1.6294755181858855
+SS,SSD,Eastern Africa,Восточная Африка,gdp_only,0,,,
+ST,STP,Middle Africa,Центральная Африка,gdp_only,0,,,
+SV,SLV,Central America,Центральная Америка,carrier_proxy,16,2019,0.8647798971263998,0.8647798971263998
+SX,SXM,Caribbean,Карибский бассейн,gdp_only,0,,,
+SY,SYR,Western Asia,Западная Азия,carrier_proxy,16,2019,0.49511019700361203,0.49511019700361203
+SZ,SWZ,Southern Africa,Южная Африка,gdp_only,0,,,
+TC,TCA,Caribbean,Карибский бассейн,gdp_only,0,,,
+TD,TCD,Middle Africa,Центральная Африка,gdp_only,0,,,
+TF,ATF,Eastern Africa,Восточная Африка,gdp_only,0,,,
+TG,TGO,Western Africa,Западная Африка,carrier_proxy,9,2019,11.89026920597922,11.89026920597922
+TH,THA,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,9.308103337221752,9.308103337221752
+TJ,TJK,Central Asia,Центральная Азия,carrier_proxy,16,2019,2.697839210840791,2.697839210840791
+TK,TKL,Polynesia,Полинезия,gdp_only,0,,,
+TL,TLS,South-eastern Asia,Юго-Восточная Азия,gdp_only,0,,,
+TM,TKM,Central Asia,Центральная Азия,carrier_proxy,16,2019,1.4873446879114183,1.4873446879114183
+TN,TUN,Northern Africa,Северная Африка,carrier_proxy,16,2019,5.4870932593570565,5.4870932593570565
+TO,TON,Polynesia,Полинезия,gdp_only,0,,,
+TR,TUR,Western Asia,Западная Азия,carrier_proxy,16,2019,15.712915416072061,15.0
+TT,TTO,Caribbean,Карибский бассейн,carrier_proxy,16,2019,-0.29940108238494245,-0.29940108238494245
+TV,TUV,Polynesia,Полинезия,gdp_only,0,,,
+TW,TWN,Eastern Asia,Восточная Азия,gdp_only,0,,,
+TZ,TZA,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,11.191630816458398,11.191630816458398
+UA,UKR,Eastern Europe,Восточная Европа,carrier_proxy,16,2019,12.861087788175553,12.861087788175553
+UG,UGA,Eastern Africa,Восточная Африка,carrier_proxy,16,2019,7.999805715051721,7.999805715051721
+UM,UMI,Micronesia,Микронезия,gdp_only,0,,,
+US,USA,Northern America,Северная Америка,departures,14,2019,2.5988258271648745,2.5988258271648745
+UY,URY,South America,Южная Америка,gdp_only,0,,,
+UZ,UZB,Central Asia,Центральная Азия,carrier_proxy,16,2019,6.239813778457592,6.239813778457592
+VA,VAT,Southern Europe,Южная Европа,gdp_only,0,,,
+VC,VCT,Caribbean,Карибский бассейн,gdp_only,0,,,
+VE,VEN,South America,Южная Америка,carrier_proxy,16,2019,1.0688375529062988,1.0688375529062988
+VG,VGB,Caribbean,Карибский бассейн,gdp_only,0,,,
+VI,VIR,Caribbean,Карибский бассейн,departures,14,2019,-1.225919833719824,-1.225919833719824
+VN,VNM,South-eastern Asia,Юго-Восточная Азия,carrier_proxy,16,2019,15.848836482799245,15.0
+VU,VUT,Melanesia,Меланезия,carrier_proxy,16,2019,6.499856616326671,6.499856616326671
+WF,WLF,Polynesia,Полинезия,gdp_only,0,,,
+WS,WSM,Polynesia,Полинезия,carrier_proxy,11,2019,2.549061878468417,2.549061878468417
+XK,KSV,Southern Europe,Южная Европа,gdp_only,0,,,
+YE,YEM,Western Asia,Западная Азия,carrier_proxy,15,2018,-0.8025203704169481,-0.8025203704169481
+YT,MYT,Eastern Africa,Восточная Африка,gdp_only,0,,,
+ZA,ZAF,Southern Africa,Южная Африка,carrier_proxy,16,2019,5.869493548483751,5.869493548483751
+ZM,ZMB,Eastern Africa,Восточная Африка,carrier_proxy,14,2019,3.192381979947978,3.192381979947978
+ZW,ZWE,Eastern Africa,Восточная Африка,carrier_proxy,15,2018,3.7761546100014476,3.7761546100014476

@@ -754,9 +754,11 @@ class SeoHttp(unittest.TestCase):
         seventh = "demand-series-07-2026-11"
         eighth = "demand-series-08-2026-11"
         ninth = "demand-series-09-2026-11"
+        tenth = "demand-series-10-2026-11"
         survey_waves = f"/research/assets/{ninth}/pnad-survey-waves.csv"
-        published = [f"demand-series-{number:02d}-2026-11" for number in range(9, 0, -1)] + [intro]
-        planned = [f"demand-series-{number:02d}-2026-11" for number in range(10, 19)]
+        horizon_scores = f"/research/assets/{tenth}/income-horizons-scores.csv"
+        published = [f"demand-series-{number:02d}-2026-11" for number in range(10, 0, -1)] + [intro]
+        planned = [f"demand-series-{number:02d}-2026-11" for number in range(11, 19)]
         planned.append("demand-series-results-2026-11")
         for path in ("/ru/research", "/research/feed.xml", "/sitemap.xml"):
             status, body, _ = self.get(path)
@@ -800,14 +802,14 @@ class SeoHttp(unittest.TestCase):
                 self.assertIn(f'href="{path}"', teaser)
 
         for lang, prefix in (("ru", "№"), ("en", "No."), ("de", "Nr.")):
-            for number in range(1, 10):
+            for number in range(1, 11):
                 slug = f"demand-series-{number:02d}-2026-11"
                 with self.subTest(lang=lang, chapter=number):
                     status, article, _ = self.get(f"/{lang}/research/{slug}")
                     self.assertEqual(status, 200)
                     self.assertRegex(article, fr"<h1\b[^>]*>{re.escape(prefix)} {number} · ")
                     self.assertNotIn('name="robots" content="noindex', article)
-                    if number < 9:
+                    if number < 10:
                         next_slug = f"demand-series-{number + 1:02d}-2026-11"
                         self.assertIn(f'href="/{lang}/research/{next_slug}"', article)
                     if number >= 6:
@@ -831,12 +833,22 @@ class SeoHttp(unittest.TestCase):
                         self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 15)
                     if number == 9:
                         self.assertIn(f'href="/{lang}/research/{eighth}"', article)
-                        self.assertNotIn(f'href="/{lang}/research/{planned[0]}"', article)
+                        self.assertIn(f'class="series-forward" href="/{lang}/research/{tenth}"', article)
                         self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{ninth}">', article)
                         self.assertIn(f'href="{survey_waves}"', article)
                         self.assertIn('id="chart-1"', article)
                         self.assertEqual(article.count('class="cards series-data-table"'), 2)
                         self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 28)
+                    if number == 10:
+                        self.assertIn(f'href="/{lang}/research/{ninth}"', article)
+                        self.assertNotIn(f'href="/{lang}/research/{planned[0]}"', article)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{tenth}">', article)
+                        self.assertIn(f'href="{horizon_scores}"', article)
+                        for chart in (1, 2):
+                            self.assertIn(f'id="chart-{chart}"', article)
+                            self.assertIn(f'download="flightcost-10-chart-{chart}.csv"', article)
+                        self.assertEqual(article.count('class="cards series-data-table"'), 1)
+                        self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 22)
 
         status, body, _ = self.get(f"/research/assets/{first}/historical-2010-2024.csv")
         self.assertEqual(status, 200)
@@ -857,10 +869,14 @@ class SeoHttp(unittest.TestCase):
         rows = body.splitlines()
         self.assertEqual(len(rows), 6)
         self.assertIn("weighted_travellers,weighted_person_trips,travellers_pct", rows[0])
+        status, body, _ = self.get(horizon_scores)
+        self.assertEqual(status, 200)
+        self.assertIn("world,10,All,1904,118.0", body)
         entries = self.sitemap_entries()
         self.assert_sitemap_has_release(entries, seventh, ready=True)
         self.assert_sitemap_has_release(entries, eighth, ready=True)
         self.assert_sitemap_has_release(entries, ninth, ready=True)
+        self.assert_sitemap_has_release(entries, tenth, ready=True)
         self.assert_sitemap_has_release(entries, planned[0], ready=False)
         for slug in planned:
             status, body, _ = self.get(f"/ru/research/{slug}")
@@ -880,7 +896,7 @@ class SeoHttp(unittest.TestCase):
         self.assertIn("Artikel zur Veröffentlichung vorgesehen", body)
 
     def test_research_catalogue_links_articles_from_newest_to_oldest(self):
-        forecast = [f"demand-series-{number:02d}-2026-11" for number in range(9, 0, -1)]
+        forecast = [f"demand-series-{number:02d}-2026-11" for number in range(10, 0, -1)]
         forecast.append("demand-series-intro-2026-11")
         sample = {"flight-economics": "fra-bcn-a320", "aircraft": "aircraft-prices-2026-11",
                   "routes": "network-2026-10", "validation": "verify-2026-11"}
