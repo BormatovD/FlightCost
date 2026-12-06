@@ -289,3 +289,43 @@ class NetworkCollection(unittest.TestCase):
             self.assertEqual(runner.charges(per_run=1), 1)
         self.assertEqual(list(runner.charges_state()), ["AAAA"])
         self.assertEqual(self.invocations, ["licensed-network"])
+
+
+class NetworkDiscountEvidence(unittest.TestCase):
+    def test_explicit_transfer_discount_requires_the_matching_published_base(self):
+        from flightcostapp.tariff_network_drafts import network_drafts
+        from flightcostapp.tariff_sources import SourceDocument
+
+        valid_scope = "The public tariff below applies to airport AAAA."
+        base_quote = "Airport AAAA passenger fees. EEA 2,33 EUR."
+        discount = "Las cuantías de pasajeros aplicables a los pasajeros en conexión se reducirán en un 40%."
+        uncertain = "Passenger fees for transfers may be reduced by up to 40%."
+        proof = {"date": DATE, "url": OTHER, "where": "page 1", "quote": DATE_QUOTE}
+        local = {"code": "passenger", "base": "per_departing_pax", "rate": 2.33, "currency": "EUR",
+                 "events": "takeoff", "when": {"flight": "EEA", "pax_type": "local"},
+                 "source_url": OTHER, "source_note": "page 1", "date_evidence": proof}
+        transfer = {**local, "rate": 1.398, "when": {**local["when"], "pax_type": "transfer"}}
+        evidence = [{"code": "passenger", "when": local["when"], "quote": base_quote, "where": "page 1"},
+                    {"code": "passenger", "when": transfer["when"], "quote": discount, "where": "page 1"}]
+        draft = {"source_url": OTHER, "source": "Published charges", "partial": True, "valid_from": DATE,
+                 "rules": [transfer, local], "evidence": evidence}
+        scope = {"url": OTHER, "quote": valid_scope, "where": "page 1"}
+        payload = {"groups": [{"airports": ["AAAA"], "scope": scope, "tariff": draft}]}
+        document = SourceDocument(OTHER, "a" * 64, Path("book.html"),
+                                  "\n".join([valid_scope, base_quote, discount, uncertain, DATE_QUOTE]))
+        source = mock.Mock()
+        source.document.return_value = document
+
+        result, errors = network_drafts(payload, {"AAAA"}, source, [OTHER])
+        self.assertEqual(errors, {})
+        verified = [entry for entry in result["AAAA"]["evidence"] if entry["confidence"] == "derived"]
+        self.assertEqual([entry["quote"] for entry in verified], [discount])
+        self.assertEqual(verified[0]["base_evidence"]["quote"], base_quote)
+        transfer["rate"] = 1.4
+        self.assertEqual(set(network_drafts(payload, {"AAAA"}, source, [OTHER])[1]), {"AAAA"})
+        transfer["rate"] = 1.398
+        evidence[1]["quote"] = uncertain
+        self.assertEqual(set(network_drafts(payload, {"AAAA"}, source, [OTHER])[1]), {"AAAA"})
+        evidence[1]["quote"] = discount
+        local["when"]["flight"] = "INTL"
+        self.assertEqual(set(network_drafts(payload, {"AAAA"}, source, [OTHER])[1]), {"AAAA"})
