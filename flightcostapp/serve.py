@@ -51,7 +51,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .passenger_fees import exact_ticket_airports
-from .probe import PROBE_PARAM, PROBE_VALUE
+from .probe import PROBE_PARAM, PROBE_VALUE, is_probe
 
 from . import forecast_site, fx
 
@@ -675,7 +675,8 @@ class _Handler(BaseHTTPRequestHandler):
                 self._public(page, html_t, revalidate=True)
             return True
         if tail in ("/calc", "/calc/"):
-            self._send(200, seo.calc_page(lang, _page().decode("utf-8")).encode("utf-8"), html_t)
+            page = seo.calc_page(lang, _page().decode("utf-8"), probe=is_probe(u.query))
+            self._send(200, page.encode("utf-8"), html_t)
             return True
         if tail.startswith(seo.ROUTES_PATH + "/"):
             from .route_pages import CASES, page
