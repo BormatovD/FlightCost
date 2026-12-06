@@ -1,0 +1,66 @@
+{
+  "trips.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_dem_tttr?freq=A&purpose=PER&duration=N_GE1&tra_mode=AIR&c_dest=WORLD&unit=NR",
+    "sha256": "768cf482dd9580c088e1e79598697fe7c295e18f22eb9f441175f60f2563f310"
+  },
+  "domestic.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_dem_tttr?freq=A&purpose=PER&duration=N_GE1&tra_mode=AIR&c_dest=DOM&unit=NR",
+    "sha256": "94c78ccd04fc63c670e4869a3762ac0bf337ceae84d89fdadede6476a71561b0"
+  },
+  "pop15_64.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanbroad?freq=A&age=Y15-64&sex=T&unit=NR&sinceTimePeriod=1995",
+    "sha256": "05cd9af2f06ace7aade831a0434a56b883d34878a8591fc8ea3f740d6e4bdcaa"
+  },
+  "pop65.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanbroad?freq=A&age=Y_GE65&sex=T&unit=NR&sinceTimePeriod=1995",
+    "sha256": "a372e4208f0dd917d7c1ab7ab839bc312972a04ceeea8b4b8b65125564ccc8fa"
+  },
+  "income.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tepsr_wc310?lang=EN&sinceTimePeriod=1995",
+    "sha256": "9143a0c9e3af156386e5e74d8b6aae8466c7fd6b16286321c8c26c9d3f442b94"
+  },
+  "state-income.json": {
+    "url": "https://apisidra.ibge.gov.br/values/t/7533/n3/all/v/10816/p/2012-2024",
+    "sha256": "17b628ee77012aea848e0707e1cb72b6902b84dd3f68a033f7ff8c02c5716b79"
+  },
+  "us-income.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A229RX0A048NBEA",
+    "sha256": "110d1ec07e97e7b15a1195457e2b6043c0257905b94848190a1e42836e14f93d"
+  },
+  "airlines.zip": {
+    "url": "https://api.worldbank.org/v2/en/indicator/IS.AIR.PSGR?downloadformat=csv",
+    "bytes": 58878,
+    "sha256": "304a5c9aef3eb2733d559b76ab8a4187e43f27895d0249d758b27c5181633d0f"
+  },
+  "pop.zip": {
+    "url": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv",
+    "bytes": 90337,
+    "sha256": "f9340a4c8ffad67dfd6b50b6753e234c15f4024611687f3ff22a55cd6d275fde"
+  },
+  "gdp.zip": {
+    "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD?downloadformat=csv",
+    "bytes": 145224,
+    "sha256": "eea33d8aeb6d2d5a7b37e51d4d15ccfd2b4e9c6e60bf16f8919bd3f426aabc15"
+  },
+  "consumption.zip": {
+    "url": "https://api.worldbank.org/v2/en/indicator/NE.CON.PRVT.PC.KD?downloadformat=csv",
+    "bytes": 96454,
+    "sha256": "2e6c543222ec553d64a971553dfd7fb60c10cb912653032cbdb267d40dcc1c55"
+  },
+  "departures.zip": {
+    "url": "https://api.worldbank.org/v2/en/indicator/IS.AIR.DPRT?downloadformat=csv",
+    "bytes": 47579,
+    "sha256": "17c9a545dfc2c1fc8877a655723e66b5d13f487330b77a6f855d4f214339fe7b"
+  },
+  "oecd-2003-2024.csv": {
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.NAD,DSD_HHDASH@DF_HHDASH_INDIC,1.0/A..B6GS1M_R_POP.?startPeriod=2003&endPeriod=2024&format=csvfile",
+    "bytes": 61400,
+    "sha256": "c71694a33ebb3ec9c601be6a5d2b44dd836dabf1a37cfedcd53d367a03df462a"
+  },
+  "previous": [
+    "../../../catchments/results.json",
+    "../../../income_results.json",
+    "../affordability/brazil/backtest/audit.json",
+    "../affordability/brazil/results.json"
+  ]
+}
