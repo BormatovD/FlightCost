@@ -697,7 +697,7 @@ class _Handler(BaseHTTPRequestHandler):
             return True
         if tail == seo.NETWORK_PATH:
             from .network_page import page
-            self._public(page(lang).encode("utf-8"), html_t)
+            self._public(page(lang, probe=is_probe(u.query)).encode("utf-8"), html_t)
             return True
         if tail in ("/about", "/about/"):
             email = _legal_values().get("email")
