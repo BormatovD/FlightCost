@@ -36,7 +36,7 @@ from pathlib import Path
 from statistics import median
 from urllib.parse import quote, urlencode
 
-from . import forecast_site
+from . import arena_aircraft_example, forecast_site
 
 LANGS = ("ru", "en", "de")
 NETWORK_PATH = "/network"
@@ -1537,7 +1537,8 @@ def econ_sections(lang: str, entry: dict, by: dict, econ: dict | None, cls: str,
 
 
 def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict | None = None,
-              *, designer_enabled: bool = False, designer_origin: str | None = None, lease_market=None) -> str:
+              *, designer_enabled: bool = False, designer_origin: str | None = None, lease_market=None,
+              probe: bool = False) -> str:
     """Страница одного типа. `info` — Context.aircraft_type, `entry` — строка Context.aircraft,
     `econ` — расчёты класса на типовом маршруте (Context.seo_econ) или None, пока не готовы."""
     t = T[lang]
@@ -1575,6 +1576,9 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     else:
         gaps = by.get("calc_gaps", {}).get("text") or "—"
         body.append(f'<p class="dim">{esc(t["type_card"].format(gaps=gaps))}</p>')
+    if icao in arena_aircraft_example.AIRCRAFT:
+        href = esc(arena_aircraft_example.guide_href(lang, probe=probe))
+        body.append(f'<p><a href="{href}">{esc(arena_aircraft_example.LINK_LABEL[lang])}</a></p>')
     me_seats = seats_of(entry) or 0
     near = sorted((x for x in public_types(types) if x["icao"] != icao and cls_of(x) == cls and x.get("geom")),
                   key=lambda x: abs((seats_of(x) or 0) - me_seats))[:2]

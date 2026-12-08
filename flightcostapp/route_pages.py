@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 
 import yaml
 
-from . import seo
+from . import arena_aircraft_example, seo
 from .fx import DISPLAY_CURRENCIES
 from .probe import PROBE_PARAM, PROBE_VALUE
 from .research import MONTHS, asset_file, find, human_date, sitemap_ready
@@ -271,6 +271,11 @@ def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> st
     calc_query = urlencode({"o": origin, "d": destination, "ac": case["aircraft"],
                             "load": SNAPSHOT["load"], "month": SNAPSHOT["month"], "cur": currency} | probe_args)
     repeat_href = seo.esc(f"/{lang}/calc?{calc_query}")
+    comparison = ""
+    if slug == arena_aircraft_example.ROUTE_SLUG:
+        href = seo.esc(arena_aircraft_example.guide_href(lang, probe=probe))
+        label = seo.esc(arena_aircraft_example.LINK_LABEL[lang])
+        comparison = f'<p><a href="{href}">{label}</a></p>'
     scenario = text["scenario"].format(aircraft=f'{aircraft} ({case["aircraft"]})', load=SNAPSHOT["load"],
                                       passengers=case["passengers"], seats=case["seats"])
     inputs = text["inputs"].format(month=_month(SNAPSHOT["month"], lang),
@@ -312,6 +317,7 @@ def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> st
 <div class="kpis route-kpis">{kpis}</div>
 <a class="cta" href="{repeat_href}">{seo.esc(text["repeat"])}</a>
 <p class="dim">{seo.esc(text["repeat_note"])}</p>
+{comparison}
 <h2>{seo.esc(text["breakdown"])}</h2>
 <div class="tw"><table><thead><tr>
 <th scope="col">{seo.esc(text["columns"][0])}</th><th scope="col">{seo.esc(currency)}</th>

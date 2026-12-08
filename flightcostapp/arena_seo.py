@@ -7,7 +7,7 @@ from math import isfinite
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
-from . import seo
+from . import arena_aircraft_example, seo
 from .probe import probe_url
 
 
@@ -254,6 +254,60 @@ def _published_examples() -> tuple[str, dict, tuple]:
     return payload["asOf"], choices, _airline_cask_rows(payload["organizations"])
 
 
+
+AIRCRAFT_ROUTE_COPY = {
+    "ru": {
+        "heading": "Airbus A321neo и Boeing 737-800 на маршруте Ханэда — Саппоро (HND → CTS)",
+        "inputs": ("Один и тот же участок в одну сторону и одинаковый годовой объём — {pax} пассажирских сегментов. "
+                   "Предельная загрузка {load}%, возраст обоих бортов {age} лет, месяц расчёта — ноябрь."),
+        "date": "Дата снимка расчёта",
+        "metric": "Показатель",
+        "rows": ("Кресла в модели", "Топливо на рейс, кг", "Себестоимость рейса, EUR",
+                 "Рейсы в одну сторону за год", "Годовые затраты, EUR"),
+        "result": ("В этом сценарии 737-800 требует на {extra_flights} рейсов больше, "
+                   "а годовые затраты ниже на {annual_saving} млн EUR."),
+        "scope": ("Годовой расчёт повторяет один и тот же участок HND → CTS и включает 12 месяцев лизинга "
+                  "одного борта для каждого типа. Аэропортовые сборы Ханэды и Саппоро оценены моделью. "
+                  "При повторе Арена использует актуальную базу FlightCost."),
+        "repeat": "Повторить сравнение",
+        "route": "Карточка маршрута Ханэда — Саппоро",
+    },
+    "en": {
+        "heading": "Airbus A321neo vs Boeing 737-800 on Haneda–Sapporo (HND → CTS)",
+        "inputs": ("Same one-way sector and annual volume of {pax} passenger segments. "
+                   "Load factor cap {load}%, both aircraft aged {age} years, with November inputs."),
+        "date": "Calculation snapshot",
+        "metric": "Metric",
+        "rows": ("Seats in the model", "Fuel per flight, kg", "Cost per flight, EUR",
+                 "One-way flights per year", "Annual costs, EUR"),
+        "result": ("In this scenario the 737-800 needs {extra_flights} more flights, "
+                   "and its annual costs are EUR {annual_saving} million lower."),
+        "scope": ("The annual calculation repeats the HND → CTS sector and includes 12 months of leasing "
+                  "one aircraft of each type. Haneda and Sapporo airport charges are model estimates. "
+                  "Repeating the comparison uses FlightCost’s current data."),
+        "repeat": "Repeat comparison",
+        "route": "Haneda–Sapporo route profile",
+    },
+    "de": {
+        "heading": "Airbus A321neo und Boeing 737-800 auf der Strecke Haneda–Sapporo (HND → CTS)",
+        "inputs": ("Dieselbe Strecke in einer Richtung und dasselbe Jahresvolumen von {pax} Passagiersegmenten. "
+                   "Die maximale Sitzplatzauslastung beträgt {load}%. Beide Flugzeuge sind {age} Jahre alt. "
+                   "Die Berechnung verwendet Novemberwerte."),
+        "date": "Berechnungsstand",
+        "metric": "Kennzahl",
+        "rows": ("Sitzplätze im Modell", "Treibstoff pro Flug, kg", "Kosten pro Flug, EUR",
+                 "Flüge pro Jahr in einer Richtung", "Jahreskosten, EUR"),
+        "result": ("Die 737-800 benötigt in diesem Szenario {extra_flights} Flüge mehr. "
+                   "Ihre Jahreskosten liegen um {annual_saving} Mio. EUR niedriger."),
+        "scope": ("Die Jahresrechnung wiederholt den Flugabschnitt HND → CTS und enthält je Flugzeugtyp "
+                  "zwölf Monate Leasing für eine Maschine. Die Flughafengebühren für Haneda und Sapporo "
+                  "sind Modellschätzungen. Ein erneuter Vergleich verwendet die aktuellen Daten von FlightCost."),
+        "repeat": "Vergleich wiederholen",
+        "route": "Streckenprofil Haneda–Sapporo",
+    },
+}
+
+
 def _link(path: str, text: str, *, probe: bool = False, attributes: str = "") -> str:
     href = probe_url(path) if probe else path
     return f'<a href="{seo.esc(href)}"{attributes}>{seo.esc(text)}</a>'
@@ -314,6 +368,36 @@ def _airline_cask_example(lang: str, *, probe: bool) -> str:
             f'<p class="dim">{scope}</p><p>{method}</p></section>')
 
 
+
+def _aircraft_route_example(lang: str, *, probe: bool) -> str:
+    example = arena_aircraft_example
+    text = AIRCRAFT_ROUTE_COPY[lang]
+    rows = tuple(example.AIRCRAFT.values())
+    inputs = text["inputs"].format(pax=seo.num(example.ANNUAL_PAX, lang, 0), load=example.LOAD_PCT, age=example.AGE)
+    columns = "".join(
+        f'<th scope="col">{_link(seo.type_url(lang, icao), row["name"], probe=probe)}</th>'
+        for icao, row in example.AIRCRAFT.items()
+    )
+    metrics = ("seats", "fuel_kg", "cost_total", "annual_flights", "annual_cost_eur")
+    entries = []
+    for metric, label in zip(metrics, text["rows"], strict=True):
+        figures = "".join(f'<td class="r">{seo.num(row[metric], lang, 0)}</td>' for row in rows)
+        entries.append(f'<tr><th scope="row">{seo.esc(label)}</th>{figures}</tr>')
+    a321neo, b738 = rows
+    result = text["result"].format(
+        extra_flights=seo.num(b738["annual_flights"] - a321neo["annual_flights"], lang, 0),
+        annual_saving=seo.num((a321neo["annual_cost_eur"] - b738["annual_cost_eur"]) / 1_000_000, lang, 2),
+    )
+    repeat = _link(example.repeat_href(lang, probe=probe), text["repeat"], attributes=' class="cta"')
+    route = _link(f"/{lang}{seo.ROUTES_PATH}/{example.ROUTE_SLUG}", text["route"], probe=probe)
+    return (f'<section aria-labelledby="{example.ANCHOR}">'
+            f'<h2 id="{example.ANCHOR}">{seo.esc(text["heading"])}</h2><p>{seo.esc(inputs)}</p>'
+            f'<p class="dim">{seo.esc(text["date"])} · {_time(example.AS_OF, lang)}</p>'
+            f'<div class="tw"><table><thead><tr><th scope="col">{seo.esc(text["metric"])}</th>{columns}</tr>'
+            f'</thead><tbody>{"".join(entries)}</tbody></table></div>'
+            f'<p>{seo.esc(result)}</p><p class="dim">{seo.esc(text["scope"])}</p>{repeat}<p>{route}</p></section>')
+
+
 def _organization_examples(lang: str, section: str, *, probe: bool) -> str:
     text = COPY[lang]
     as_of, examples, _ = _published_examples()
@@ -345,18 +429,19 @@ def page(lang: str, section: str, *, probe: bool = False) -> str:
     tail = f"/arena/{section}"
     head = seo.head(lang, f"{title} | FlightCost", description, f"{seo.site()}/{lang}{tail}", seo.alternates(tail))
     cta = _link(f"/{lang}/arena?" + urlencode({"tab": section}), text["open"], probe=probe, attributes=' class="cta"')
+    example = ""
     if section == "aircraft":
+        example = _aircraft_route_example(lang, probe=probe)
         aircraft = (*AIRCRAFT_LINKS, ("T204", "Ту-214" if lang == "ru" else "Tupolev Tu-214"))
         links = "".join(_link(f"/{lang}/type/{icao}", name, probe=probe) for icao, name in aircraft)
         extra = f'<h2>{seo.esc(text["aircraft_cards"])}</h2><p class="chips">{links}</p>'
     else:
         extra = _organization_examples(lang, section, probe=probe)
-    cask_example = ""
     if section == "airlines":
         head += '<style>.cask-lower{background:var(--select);font-weight:600}</style>'
-        cask_example = _airline_cask_example(lang, probe=probe)
+        example = _airline_cask_example(lang, probe=probe)
     body = (f'<p class="crumbs">{_link(f"/{lang}/arena", seo.T[lang]["nav_arena"], probe=probe)}</p>'
-            f'<h1>{seo.esc(title)}</h1><p class="lead">{seo.esc(description)}</p>{cta}{cask_example}'
+            f'<h1>{seo.esc(title)}</h1><p class="lead">{seo.esc(description)}</p>{cta}{example}'
             f'<h2>{seo.esc(heading)}</h2><p>{seo.esc(guide)}</p>{extra}'
             f'<h2>{seo.esc(text["sections"])}</h2>{section_links(lang, current=section, probe=probe)}')
     return seo.shell(lang, tail, head, body, on="arena")
