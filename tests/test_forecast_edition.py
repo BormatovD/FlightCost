@@ -91,11 +91,20 @@ class ForecastEditionTest(unittest.TestCase):
         remainder = tuple(joint["horizons"][str(year)]["uncovered"] for year in series["years"])
         panel = forecast_xlsx.route_panel(data, digest(compressed), joint["issued_on"], periods, remainder, regions)
         if joint["issued_on"] == "2026-11-28":
-            self.assertEqual(sum(len(region["top"]) for region in panel["regions"].values()), 304)
+            top = [row for region in panel["regions"].values() for row in region["top"]]
+            self.assertEqual(len(top), 304)
+            self.assertTrue(all(all(row["codes"]) and row["fare"] for row in top))
             self.assertEqual(len(panel["regions"]["Melanesia"]["top"]), 4)
             row = panel["regions"]["Northern America"]["top"][0]
             self.assertEqual({row["a"], row["b"]}, {"JFK", "LAX"})
             self.assertAlmostEqual(row["segments"][1], 3_355_705.991715, places=5)
+            self.assertEqual(row["codes"], [["JFK", "iata"], ["LAX", "iata"]])
+            self.assertEqual(row["fare"]["method"], "observed_pair")
+            self.assertAlmostEqual(row["fare"]["usd"], 429.805626, places=5)
+            city = panel["regions"]["Southern Asia"]["top"][0]
+            self.assertEqual(city["codes"], [["LON", "city"], ["DEL", "iata"]])
+            self.assertEqual(city["fare"]["scope"], "city")
+            self.assertEqual(city["fare"]["method"], "global_scenario")
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

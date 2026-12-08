@@ -78,14 +78,18 @@ class ForecastSite(unittest.TestCase):
             chunk = f"forecast-web/{core_hash}.json.gz"
             index = base + f'<script>const forecastAssets = {{"core":"/outputs/{chunk}"}};</script>'.encode()
             reports = {forecast_site.INDEX: base, forecast_site.NETWORK: base}
-            panel = {"schema": 1, "core_sha256": route_core or core_hash, "issued_on": issued,
-                     "cutoff": "2027-06-01", "years": years, "rank_year": 2030, "limit": 15, "regions": {}}
+            panel = {"schema": 2, "core_sha256": route_core or core_hash, "issued_on": issued,
+                     "cutoff": "2027-06-01", "years": years, "rank_year": 2030, "limit": 15,
+                     "fare_currency": "USD", "regions": {}}
             for region, share in (("N1", 0.2), ("N2", 0.35), ("N3", 0.45)):
                 def values(fraction):
                     return [world[str(year)] * share * fraction for year in years]
 
                 panel["regions"][region] = {
-                    "top": [{"a": "AAA", "b": "BBB", "source": "Source", "segments": values(0.1)}],
+                    "top": [{"a": "Airport A", "b": "City B", "source": "Source", "segments": values(0.1),
+                             "codes": [["AAA", "iata"], ["BBB", "city"]],
+                             "fare": {"usd": 97.35, "method": "global_scenario", "source": "IATA",
+                                      "period": "2025-01/2025-12", "url": "https://example.test/tariff", "scope": "city"}}],
                     "other": {group: {"pairs": 1, "segments": values(fraction)} for group, fraction in (
                         ("domestic", 0.15), ("within_region", 0.05), ("between_regions", 0.2))},
                     "uncovered": values(0.5),
@@ -147,6 +151,7 @@ class ForecastSite(unittest.TestCase):
                         self.assertIn(f'<time datetime="2027-06-15">{date_text}</time>', report_header)
                         xlsx_block = report_header.split('id="forecast-data-download"', 1)[1]
                         self.assertIn(scope, xlsx_block)
+                        self.assertIn({"ru": "Оценка тарифа", "en": "Fare estimates", "de": "Tarifschätzungen"}[lang], xlsx_block)
                         self.assertIn({"ru": "Пассажирские сегменты в год", "en": "Passenger segments per year",
                                        "de": "Passagiersegmente pro Jahr"}[lang], xlsx_block)
                         file_status, file_headers, payload = request(root, href)
@@ -166,12 +171,19 @@ class ForecastSite(unittest.TestCase):
                         route_name = {"ru": "Маршруты", "en": "Routes", "de": "Strecken"}[lang]
                         self.assertEqual(sheet["D7"].hyperlink.location, f"'{route_name}'!B2")
                         routes = book[route_name]
-                        self.assertEqual([cell.value for cell in routes[10][6:]], [2030, 2040])
+                        self.assertEqual([cell.value for cell in routes[10][6:8]], [2030, 2040])
+                        city = {"ru": "город", "en": "city", "de": "Stadt"}[lang]
                         self.assertEqual([cell.value for cell in routes[11][1:7]],
-                                         [region, 1, "AAA – BBB", "Source", 1, 85_000_000])
+                                         [region, 1, "Airport A – City B", "AAA", f"BBB ({city})", 85_000_000])
+                        self.assertEqual(routes["I11"].value, 97.35)
+                        self.assertIn("IATA", routes["J11"].value)
+                        self.assertEqual(routes["J11"].hyperlink.target, "https://example.test/tariff")
+                        self.assertEqual(routes["K11"].value, "2025-01/2025-12")
+                        self.assertEqual(routes["L11"].value, "Source")
                         self.assertEqual([routes.cell(row, 7).value for row in range(12, 17)],
                                          [127_500_000, 42_500_000, 170_000_000, 425_000_000, 850_000_000])
-                        self.assertEqual(routes["F16"].value, 4)
+                        self.assertEqual(routes["M16"].value, 4)
+                        self.assertIsNone(routes["I12"].value)
                         etag = headers["ETag"]
                         self.assertEqual(request(root, url, validator=etag)[0], 304)
                         self.assertEqual(request(root, url, method="HEAD")[2], b"")

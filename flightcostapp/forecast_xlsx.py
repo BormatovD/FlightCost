@@ -3,38 +3,42 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache
 from io import BytesIO
+from urllib.parse import urlsplit
 
 from .forecast_language import catalogue
 
 CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 ROUTE_GROUPS = ("domestic", "within_region", "between_regions")
-# The MLIT panel keys use Japanese airport names. Selected codes are also
-# documented in the project's national-observed.csv route evidence.
-MLIT_LABELS = {
-    "中部": "NGO", "大阪": "Osaka", "宮崎": "KMI", "広島": "HIJ", "成田": "NRT", "新千歳": "CTS", "松山": "MYJ",
-    "熊本": "KMJ", "福岡": "FUK", "羽田": "HND", "那覇": "OKA", "長崎": "NGS", "鹿児島": "KOJ",
-}
+FARE_METHODS = ("observed_pair", "observed_pair_proxy", "domestic_market", "carrier_scenario",
+                "regional_carrier_scenario", "published_fare_scenario", "global_scenario")
 COPY = {
     "ru": {
         "download": "Скачать базовый прогноз в Excel", "issued": "Выпуск от",
         "scope": "Мир и субрегионы ({regions})", "unit": "Пассажирские сегменты в год",
-        "sheet": "Прогноз", "title": "Прогноз пассажиропотока", "scenario": "Базовый сценарий",
+        "sheet": "Прогноз", "title": "Прогноз спроса на авиаперевозки", "scenario": "Базовый сценарий",
         "source": "Методика прогноза", "region": "География", "code": "ID региона", "estimate": "оценка",
         "route_scope": "Маршруты по субрегионам",
         "carrier_basis": "Субрегионы по месту регистрации перевозчика",
-        "route_sheet": "Маршруты", "route_title": "Прогноз по маршрутам и субрегионам вылета",
+        "route_sheet": "Маршруты", "route_title": "Прогноз спроса по маршрутам и субрегионам вылета",
         "route_cutoff": "Срез маршрутных данных", "rank": "Место", "market": "Маршрут или группа",
-        "panel_source": "Источник", "pairs": "Пар с данными",
+        "panel_source": "Источник спроса", "pairs": "Пар с данными",
         "route_rank": "До {limit} пар на субрегион по прогнозу на {year} год. Объёмы указаны в пассажирских сегментах за год.",
         "route_basis": "Каждый сегмент отнесён к месту вылета. Внутри субрегиона в строке пары учтены оба направления.",
-        "route_coverage": "Сумма включает покрытые пары и модельный поток без разбивки по маршрутам. На первом листе география по регистрации перевозчика.",
+        "route_coverage": "Сумма включает покрытые пары и модельный спрос без разбивки по маршрутам. На первом листе география по регистрации перевозчика.",
         "other": ("Прочие внутри страны или территории", "Прочие международные внутри субрегиона",
                   "Прочие между субрегионами"),
-        "uncovered": "Поток без разбивки по маршрутам", "total_departures": "Всего сегментов из субрегиона",
+        "uncovered": "Спрос без детализации по парам", "total_departures": "Всего сегментов из субрегиона",
+        "code_a": "Код A", "code_b": "Код B", "city": "город", "fare_scope": "Оценка тарифа",
+        "fare": "Нетто-тариф, USD", "fare_basis": "Основание тарифа", "fare_period": "Период данных",
+        "fare_note": "Тариф — оценка билетной выручки в USD на пассажира за плечо. Спрос рассчитан отдельно. Ориентир общий для обоих направлений и всех горизонтов.",
+        "code_note": "Коды IATA или ICAO. Пометка «город» означает группу аэропортов. Тариф для неё оценён по расстоянию между аэропортами групп.",
+        "fare_methods": ("Продажи по паре", "Продажи по паре, прокси", "Кривая по стране", "Оценка по авиакомпании",
+                         "Региональная кривая", "Опубликованные предложения", "Мировая кривая"),
     },
     "en": {
         "download": "Download the baseline forecast (Excel)", "issued": "Edition of",
@@ -44,12 +48,18 @@ COPY = {
         "route_scope": "Routes by subregion", "carrier_basis": "Subregions by airline registration",
         "route_sheet": "Routes", "route_title": "Route demand by departure subregion",
         "route_cutoff": "Route data cutoff", "rank": "Rank", "market": "Route or group",
-        "panel_source": "Source", "pairs": "Covered pairs",
+        "panel_source": "Demand source", "pairs": "Covered pairs",
         "route_rank": "Up to {limit} pairs per subregion, ranked by the {year} forecast. Volumes are annual passenger segments.",
         "route_basis": "Each segment is counted where it departs. A pair within one subregion includes both directions.",
-        "route_coverage": "Totals include covered pairs and modelled traffic without a route breakdown. The first sheet uses airline registration.",
+        "route_coverage": "Totals include covered pairs and modelled demand without a route breakdown. The first sheet uses airline registration.",
         "other": ("Other domestic pairs", "Other international pairs within the subregion", "Other pairs between subregions"),
-        "uncovered": "Traffic without a route breakdown", "total_departures": "Total segments departing the subregion",
+        "uncovered": "Demand without a route breakdown", "total_departures": "Total segments departing the subregion",
+        "code_a": "Code A", "code_b": "Code B", "city": "city", "fare_scope": "Fare estimates",
+        "fare": "Net fare, USD", "fare_basis": "Fare basis", "fare_period": "Source period",
+        "fare_note": "Fare is estimated ticket revenue in USD per passenger for one leg. Demand is calculated separately. The reference is shared by both directions and all horizons.",
+        "code_note": "Codes are IATA or ICAO. The city label marks an airport group. Its fare estimate uses distances between airports in the groups.",
+        "fare_methods": ("Sales on the pair", "Sales on the pair, proxy", "Domestic curve", "Airline revenue estimate",
+                         "Regional curve", "Published offers", "Global curve"),
     },
     "de": {
         "download": "Basisprognose als Excel-Datei herunterladen", "issued": "Ausgabe vom",
@@ -59,13 +69,19 @@ COPY = {
         "route_scope": "Strecken nach Teilregion", "carrier_basis": "Teilregionen nach Sitzstaat der Fluggesellschaft",
         "route_sheet": "Strecken", "route_title": "Streckennachfrage nach Abflugregion",
         "route_cutoff": "Datenstand der Strecken", "rank": "Rang", "market": "Strecke oder Gruppe",
-        "panel_source": "Quelle", "pairs": "Erfasste Paare",
+        "panel_source": "Nachfragequelle", "pairs": "Erfasste Paare",
         "route_rank": "Bis zu {limit} Paare je Teilregion, sortiert nach der Prognose für {year}. Die Werte sind jährliche Passagiersegmente.",
         "route_basis": "Jedes Segment zählt am Abflugort. Bei einem Paar innerhalb einer Teilregion sind beide Richtungen enthalten.",
-        "route_coverage": "Die Summe enthält erfasste Paare und modellierten Verkehr ohne Streckenaufschlüsselung. Das erste Blatt nutzt den Sitzstaat.",
+        "route_coverage": "Die Summe enthält erfasste Paare und modellierte Nachfrage ohne Streckenaufschlüsselung. Das erste Blatt nutzt den Sitzstaat.",
         "other": ("Übrige Inlandsstrecken", "Übrige internationale Strecken innerhalb der Teilregion",
                   "Übrige Strecken zwischen Teilregionen"),
-        "uncovered": "Verkehr ohne Streckenaufschlüsselung", "total_departures": "Segmente ab der Teilregion insgesamt",
+        "uncovered": "Nachfrage ohne Streckenaufschlüsselung", "total_departures": "Segmente ab der Teilregion insgesamt",
+        "code_a": "Code A", "code_b": "Code B", "city": "Stadt", "fare_scope": "Tarifschätzungen",
+        "fare": "Nettotarif, USD", "fare_basis": "Tarifgrundlage", "fare_period": "Quellzeitraum",
+        "fare_note": "Geschätzter Ticketerlös in USD je Passagier und Flugabschnitt. Die Nachfrage wird separat berechnet. Der Richtwert gilt für beide Richtungen und alle Prognosejahre.",
+        "code_note": "IATA- oder ICAO-Codes. Stadt kennzeichnet eine Flughafengruppe. Der Tarif wird anhand der Entfernungen zwischen den Flughäfen geschätzt.",
+        "fare_methods": ("Verkäufe auf der Strecke", "Verkäufe als Näherungswert", "Inlandskurve", "Schätzung anhand von Airline-Erlösen",
+                         "Regionale Kurve", "Veröffentlichte Angebote", "Weltweite Kurve"),
     },
 }
 
@@ -111,7 +127,7 @@ def route_panel(payload: bytes, core_digest: str, issued: str, periods: tuple,
     panel = json.loads(payload)
     years = [year for year, _ in periods]
     by_region = panel["regions"]
-    if (panel["schema"] != 1 or panel["core_sha256"] != core_digest or panel["issued_on"] != issued
+    if (panel["schema"] != 2 or panel["fare_currency"] != "USD" or panel["core_sha256"] != core_digest or panel["issued_on"] != issued
             or panel["years"] != years or panel["rank_year"] not in years or panel["limit"] != 15
             or date.fromisoformat(panel["cutoff"]) > date.fromisoformat(issued) or set(by_region) != regions):
         raise ValueError("Route panel does not match the forecast edition")
@@ -131,6 +147,7 @@ def route_panel(payload: bytes, core_digest: str, issued: str, periods: tuple,
         for market in top:
             if not all(isinstance(market[key], str) and market[key] for key in ("a", "b", "source")):
                 raise ValueError("Missing route name or source")
+            _validate_route_reference(market["codes"], market["fare"])
             series = values(market["segments"])
             ranks.append(series[rank_index])
             covered.append(series)
@@ -150,6 +167,28 @@ def route_panel(payload: bytes, core_digest: str, issued: str, periods: tuple,
                 or not math.isclose(math.fsum(row[i] for row in uncovered), outside, abs_tol=0.01, rel_tol=1e-11)):
             raise ValueError("Route panel totals disagree with the published forecast")
     return panel
+
+
+def _validate_route_reference(codes, fare):
+    if len(codes) != 2:
+        raise ValueError("Missing route endpoints")
+    city = False
+    for endpoint in codes:
+        if endpoint is None:
+            continue
+        code, kind = endpoint
+        pattern = {"iata": r"[A-Z]{3}", "icao": r"[A-Z0-9]{4}", "city": r"[A-Z]{3}"}.get(kind)
+        if not pattern or not re.fullmatch(pattern, code):
+            raise ValueError("Invalid route endpoint code")
+        city |= kind == "city"
+    if fare is None:
+        return
+    url = urlsplit(fare["url"])
+    if (type(fare["usd"]) not in (int, float) or not math.isfinite(fare["usd"]) or fare["usd"] <= 0
+            or fare["method"] not in FARE_METHODS or fare["scope"] != ("city" if city else "airport")
+            or not all(isinstance(fare[key], str) and fare[key] for key in ("source", "period"))
+            or url.scheme != "https" or not url.netloc or not all(codes)):
+        raise ValueError("Invalid route fare reference")
 
 
 @lru_cache(maxsize=6)
@@ -238,12 +277,12 @@ def _routes_sheet(sheet, t, demand, panel, names, source_url):
 
     years = panel["years"]
     sheet.sheet_view.showGridLines = False
-    sheet.freeze_panes = "D11"
-    for column, width in zip("ABCDEF", (2.83, 30, 8, 52, 12, 16), strict=True):
-        sheet.column_dimensions[column].width = width
-    end = 6 + len(years)
-    for column in range(7, end + 1):
-        sheet.column_dimensions[get_column_letter(column)].width = 16
+    sheet.freeze_panes = "E11"
+    fare_col = 7 + len(years)
+    widths = (2.83, 30, 8, 43, 13, 13, *([15] * len(years)), 17, 37, 19, 18, 15)
+    end = len(widths)
+    for column, width in enumerate(widths, 1):
+        sheet.column_dimensions[get_column_letter(column)].width = width
 
     sheet["B2"] = t["route_title"]
     sheet["B3"] = t["route_sheet"]
@@ -251,29 +290,48 @@ def _routes_sheet(sheet, t, demand, panel, names, source_url):
     sheet["B5"] = t["route_rank"].format(limit=panel["limit"], year=panel["rank_year"])
     sheet["B6"] = t["route_basis"]
     sheet["B7"] = t["route_coverage"]
-    sheet["B8"] = t["source"]
-    sheet["B8"].hyperlink = source_url
-    for column, value in enumerate((t["region"], t["rank"], t["market"], t["panel_source"], t["pairs"], *years), 2):
+    sheet["B8"] = t["fare_note"]
+    sheet["B9"] = t["code_note"]
+    sheet["D3"] = t["source"]
+    sheet["D3"].hyperlink = source_url
+    header = (t["region"], t["rank"], t["market"], t["code_a"], t["code_b"], *years,
+              t["fare"], t["fare_basis"], t["fare_period"], t["panel_source"], t["pairs"])
+    for column, value in enumerate(header, 2):
         sheet.cell(10, column, value)
 
+    labels = dict(zip(FARE_METHODS, t["fare_methods"], strict=True))
     total_rows = []
+    fare_links = []
     for region_id, region_name, _ in demand.rows[1:]:
         region = names.get(region_name, region_name)
         data = panel["regions"][region_id]
         top = data["top"]
         for rank, row in enumerate(top, 1):
-            names_by_code = MLIT_LABELS if row["source"] == "MLIT" else {}
-            route = " – ".join(names_by_code.get(row[key], row[key]) for key in ("a", "b"))
-            sheet.append([None, region, rank, route, row["source"], 1, *row["segments"]])
-            for column in (4, 5):
+            route = f'{row["a"]} – {row["b"]}'
+            codes = [f'{code} ({t["city"]})' if kind == "city" else code
+                     for code, kind in (endpoint or (None, None) for endpoint in row["codes"])]
+            fare = row["fare"]
+            fare_cells = (None, None, None)
+            if fare:
+                basis = f'{labels[fare["method"]]} · {fare["source"]}'
+                if fare["scope"] == "city":
+                    basis += f' · {t["city"]}'
+                fare_cells = fare["usd"], basis, fare["period"]
+            sheet.append([None, region, rank, route, *codes, *row["segments"], *fare_cells, row["source"], 1])
+            for column in (4, end - 1):
                 sheet.cell(sheet.max_row, column).data_type = "s"
+            if fare:
+                link = sheet.cell(sheet.max_row, fare_col + 1)
+                link.hyperlink = fare["url"]
+                fare_links.append(link)
         rest = [data["other"][group] for group in ROUTE_GROUPS]
-        for label, group in zip(t["other"], rest, strict=True):
-            sheet.append([None, region, None, label, None, group["pairs"], *group["segments"]])
-        sheet.append([None, region, None, t["uncovered"], None, None, *data["uncovered"]])
         breakdown = [row["segments"] for row in (*top, *rest)] + [data["uncovered"]]
         totals = [math.fsum(values) for values in zip(*breakdown, strict=True)]
-        sheet.append([None, region, None, t["total_departures"], None, len(top) + sum(row["pairs"] for row in rest), *totals])
+        groups = [(label, group["segments"], group["pairs"]) for label, group in zip(t["other"], rest, strict=True)]
+        groups.extend([(t["uncovered"], data["uncovered"], None),
+                       (t["total_departures"], totals, len(top) + sum(row["pairs"] for row in rest))])
+        for label, values, count in groups:
+            sheet.append([None, region, None, label, None, None, *values, None, None, None, None, count])
         total_rows.append(sheet.max_row)
 
     font = "Helvetica Neue"
@@ -289,15 +347,22 @@ def _routes_sheet(sheet, t, demand, panel, names, source_url):
         cell.border = rule
     sheet["B2"].font = Font(name=font, size=14, bold=True, color="233B50")
     sheet.row_dimensions[2].height = 22
-    sheet["B8"].font = Font(name=font, size=10, color="157FB0", underline="single")
+    link_font = Font(name=font, size=10, color="157FB0", underline="single")
+    sheet["D3"].font = link_font
+    for cell in fare_links:
+        cell.font = link_font
+        cell.alignment = Alignment(vertical="center", wrap_text=True)
     for cell in sheet[10][1:end]:
         cell.font = bold
         cell.fill = fill
         cell.alignment = Alignment(horizontal="center", vertical="center")
-    for row in sheet.iter_rows(min_row=11, min_col=6, max_col=end):
+    for row in sheet.iter_rows(min_row=11, min_col=7, max_col=fare_col - 1):
         for cell in row:
             cell.number_format = "#,##0"
             cell.alignment = Alignment(horizontal="right", vertical="center")
+    for row in range(11, sheet.max_row + 1):
+        sheet.cell(row, fare_col).number_format = "#,##0.00"
+        sheet.cell(row, end).number_format = "#,##0"
     for row in total_rows:
         for cell in sheet[row][1:end]:
             cell.font = bold

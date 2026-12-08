@@ -508,7 +508,7 @@ def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None,
         download = (f'<p class="brief-files" id="forecast-data-download">'
                     f'<a href="{html.escape(href)}" download>{t["download"]}</a>'
                     f'<span>{t["issued"]} <time datetime="{issued}">{_issue_date(issued, lang)}</time>. '
-                    f'{scope}. {t["route_scope"]}. {t["unit"]}.</span></p>').encode()
+                    f'{scope}. {t["route_scope"]}. {t["fare_scope"]}. {t["unit"]}.</span></p>').encode()
         document_head, end, intro = head.partition(b"</head>")
         head = document_head + end + _H1.sub(lambda match: match[0] + download, intro, count=1)
     if is_map_link:

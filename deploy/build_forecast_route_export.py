@@ -12,6 +12,7 @@ import tarfile
 
 from build_forecast_update import WEB, WEB_CORE, check_close, compact, pack, sha
 from forecast_edition import CHUNK, file_hash, unpack
+from forecast_route_inputs import RouteInputs
 from flightcostapp.forecast_xlsx import ROUTE_GROUPS, route_panel
 
 
@@ -38,7 +39,7 @@ def prior_regions(path, cutoff, years, regions):
     return prior
 
 
-def route_rows(source, cutoff, core, digest):
+def route_rows(source, research, cutoff, core, digest):
     joint = core["jointForecast"]
     issued = joint["issued_on"]
     if date.fromisoformat(cutoff) > date.fromisoformat(issued):
@@ -103,10 +104,19 @@ def route_rows(source, cutoff, core, digest):
 
     result = {}
     rank = years.index(rank_year)
+    inputs = RouteInputs(research)
+    enrichments = {}
     for region in sorted(regions):
         records = [row for row in regional_pairs[region] if any(row[2]["segments"])]
         records.sort(key=lambda row: (-row[2]["segments"][rank], row[0]))
-        top = [record for _, _, record in records[:LIMIT] if record["segments"][rank] > 0]
+        top = []
+        for pair, _, record in records[:LIMIT]:
+            if record["segments"][rank] <= 0:
+                break
+            if pair not in enrichments:
+                names, countries, _, provider = metadata[pair]
+                enrichments[pair] = inputs.route(pair, names, countries, provider)
+            top.append(record | enrichments[pair])
         other = {}
         for group in ROUTE_GROUPS:
             remaining = [row["segments"] for _, category, row in records[len(top):] if category == group]
@@ -115,15 +125,15 @@ def route_rows(source, cutoff, core, digest):
         uncovered = [segment(prior[region, year]["uncovered"]) * scale[year] for year in years]
         result[region] = {"top": top, "other": other, "uncovered": uncovered}
 
-    payload = compact({"schema": 1, "core_sha256": digest, "issued_on": issued, "cutoff": cutoff,
-                       "years": years, "rank_year": rank_year, "limit": LIMIT, "regions": result,
-                       "inputs": {name: file_hash(source / name) for name in (ROUTES, SUBREGIONS)}})
+    payload = compact({"schema": 2, "core_sha256": digest, "issued_on": issued, "cutoff": cutoff,
+                       "years": years, "rank_year": rank_year, "limit": LIMIT, "regions": result, "fare_currency": "USD",
+                       "inputs": inputs.hashes | {name: file_hash(source / name) for name in (ROUTES, SUBREGIONS)}})
     route_panel(payload, digest, issued, tuple((year, world[str(year)]) for year in years),
                 tuple(horizons[year]["uncovered"] for year in years), regions)
     return payload
 
 
-def build(source, cutoff, prior, output):
+def build(source, research, cutoff, prior, output):
     with tarfile.open(prior) as bundle:
         previous = sha(bundle.extractfile("SHA256SUMS").read())
     before, shipped = unpack(prior, file_hash(prior), previous)
@@ -132,7 +142,7 @@ def build(source, cutoff, prior, output):
     core_name = WEB_CORE.search(entries[WEB])[1].decode()
     core_hash = before[core_name]
     core = json.loads(gzip.decompress(entries[core_name]))
-    payload = gzip.compress(route_rows(source, cutoff, core, core_hash), mtime=0)
+    payload = gzip.compress(route_rows(source, research, cutoff, core, core_hash), mtime=0)
     route_name = f"forecast-web/{sha(payload)}.json.gz"
 
     overlay = json.loads(entries[OVERLAY])
@@ -163,6 +173,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "prior", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--research", type=Path, help="Checkout with the regional fare model and its inputs")
     parser.add_argument("--cutoff", required=True, help="Date of the matching frozen route-model input")
     args = parser.parse_args()
-    build(args.source, args.cutoff, args.prior, args.output)
+    research = args.research or args.source.resolve().parents[1]
+    build(args.source, research, args.cutoff, args.prior, args.output)
