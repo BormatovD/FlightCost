@@ -668,13 +668,14 @@ class _Handler(BaseHTTPRequestHandler):
         if tail == forecast_site.WORKBOOK_PATH:
             from .forecast_xlsx import CONTENT_TYPE, build_xlsx
 
-            demand = forecast_site.workbook_edition()
-            if demand is None:
+            workbook = forecast_site.workbook_edition()
+            if workbook is None:
                 self._send(404, b"Forecast dataset is not available", "text/plain; charset=utf-8")
             else:
+                demand, routes = workbook
                 source = f"{seo.site()}/{lang}/forecast#scenario-methods"
                 name = f"flightcost-passenger-forecast-{demand.issued}-{lang}.xlsx"
-                self._send(200, build_xlsx(demand, lang, source), CONTENT_TYPE, headers=(
+                self._send(200, build_xlsx(demand, routes, lang, source), CONTENT_TYPE, headers=(
                     ("Content-Disposition", f'attachment; filename="{name}"'),
                     ("X-Robots-Tag", "noindex"),
                 ))

@@ -56,7 +56,7 @@ class ForecastSite(unittest.TestCase):
                 forecast_site.local_review.reset(token)
             return handler.status, headers, handler.wfile.getvalue()
 
-        def write_edition(root, forecast_2030=4_250_000_000, issued="2027-06-15"):
+        def write_edition(root, forecast_2030=4_250_000_000, issued="2027-06-15", route_core=None):
             base = (b'<html lang="ru"><head><title>Old title</title><style></style>'
                     b'<meta name="description" content="Stale description">'
                     b'<meta name="robots" content="noindex,nofollow">'
@@ -68,7 +68,9 @@ class ForecastSite(unittest.TestCase):
             for code, name, share in (("N1", "Восточная Европа", 0.1),
                                       ("N2", "Западная Европа", 0.3), ("N3", "Южная Азия", 0.6)):
                 regions[code] = {"ru": name, "forecast": {year: total * share for year, total in world.items()}}
-            core = {"jointForecast": {"issued_on": issued},
+            years = [2030, 2040]
+            core = {"jointForecast": {"issued_on": issued, "horizons": {
+                        str(year): {"uncovered": world[str(year)] * 0.5} for year in years}},
                     "series": {"version": issued, "unit": "пассажирских сегментов", "years": [2030, 2040],
                                "issue_year": 2027, "regions": regions}}
             gz = gzip.compress(json.dumps(core).encode())
@@ -76,11 +78,25 @@ class ForecastSite(unittest.TestCase):
             chunk = f"forecast-web/{core_hash}.json.gz"
             index = base + f'<script>const forecastAssets = {{"core":"/outputs/{chunk}"}};</script>'.encode()
             reports = {forecast_site.INDEX: base, forecast_site.NETWORK: base}
-            pages = {forecast_site.WEB_INDEX: index, forecast_site.WEB_NETWORK: base, chunk: gz}
+            panel = {"schema": 1, "core_sha256": route_core or core_hash, "issued_on": issued,
+                     "cutoff": "2027-06-01", "years": years, "rank_year": 2030, "limit": 15, "regions": {}}
+            for region, share in (("N1", 0.2), ("N2", 0.35), ("N3", 0.45)):
+                def values(fraction):
+                    return [world[str(year)] * share * fraction for year in years]
+
+                panel["regions"][region] = {
+                    "top": [{"a": "AAA", "b": "BBB", "source": "Source", "segments": values(0.1)}],
+                    "other": {group: {"pairs": 1, "segments": values(fraction)} for group, fraction in (
+                        ("domestic", 0.15), ("within_region", 0.05), ("between_regions", 0.2))},
+                    "uncovered": values(0.5),
+                }
+            data = gzip.compress(json.dumps(panel).encode())
+            route_asset = f"forecast-web/{hashlib.sha256(data).hexdigest()}.json.gz"
+            pages = {forecast_site.WEB_INDEX: index, forecast_site.WEB_NETWORK: base, chunk: gz, route_asset: data}
             def sums(values):
                 return {name: hashlib.sha256(data).hexdigest() for name, data in values.items()}
 
-            manifest = json.dumps({"base": sums(reports), "assets": sums(pages)}).encode()
+            manifest = json.dumps({"base": sums(reports), "assets": sums(pages), "route_export": route_asset}).encode()
             files = {**reports, **pages, forecast_site.WEB_MANIFEST: manifest}
             digest_file = "".join(f"{digest}  {name}\n" for name, digest in sums(files).items()).encode()
             edition = hashlib.sha256(digest_file).hexdigest()
@@ -88,11 +104,11 @@ class ForecastSite(unittest.TestCase):
                 asset = root / edition / name
                 asset.parent.mkdir(parents=True, exist_ok=True)
                 asset.write_bytes(data)
-            return edition, chunk, gz
+            return edition, chunk, gz, route_asset
 
         with TemporaryDirectory() as directory:
             releases = Path(directory).resolve()
-            edition, chunk, gz = write_edition(releases)
+            edition, chunk, gz, route_asset = write_edition(releases)
             root = releases / edition
             with patch.object(forecast_release, "RELEASES", releases), patch.object(forecast_release, "EDITION", edition):
                 self.assertEqual(request(root, "/forecast")[0], 302)
@@ -138,7 +154,8 @@ class ForecastSite(unittest.TestCase):
                         self.assertTrue(file_headers["Content-Type"].endswith("spreadsheetml.sheet"))
                         self.assertIn(f"2027-06-15-{lang}.xlsx", file_headers["Content-Disposition"])
                         self.assertEqual(file_headers["X-Robots-Tag"], "noindex")
-                        sheet = load_workbook(BytesIO(payload)).active
+                        book = load_workbook(BytesIO(payload))
+                        sheet = book.active
                         self.assertEqual(sheet["C5"].value.date().isoformat(), "2027-06-15")
                         self.assertEqual([cell.value for cell in sheet[8][3:]], [2027, 2030, 2040])
                         self.assertEqual([cell.value for cell in sheet[9][2:]],
@@ -146,6 +163,15 @@ class ForecastSite(unittest.TestCase):
                         self.assertEqual([cell.value for cell in sheet[10][1:5]],
                                          [region, "N1", 400_000_000, 425_000_000])
                         self.assertTrue(sheet["B7"].hyperlink.target.endswith(f"/{lang}/forecast#scenario-methods"))
+                        route_name = {"ru": "Маршруты", "en": "Routes", "de": "Strecken"}[lang]
+                        self.assertEqual(sheet["D7"].hyperlink.location, f"'{route_name}'!B2")
+                        routes = book[route_name]
+                        self.assertEqual([cell.value for cell in routes[10][6:]], [2030, 2040])
+                        self.assertEqual([cell.value for cell in routes[11][1:7]],
+                                         [region, 1, "AAA – BBB", "Source", 1, 85_000_000])
+                        self.assertEqual([routes.cell(row, 7).value for row in range(12, 17)],
+                                         [127_500_000, 42_500_000, 170_000_000, 425_000_000, 850_000_000])
+                        self.assertEqual(routes["F16"].value, 4)
                         etag = headers["ETag"]
                         self.assertEqual(request(root, url, validator=etag)[0], 304)
                         self.assertEqual(request(root, url, method="HEAD")[2], b"")
@@ -159,7 +185,7 @@ class ForecastSite(unittest.TestCase):
                         self.assertIn(b'content="noindex,nofollow"', raw)
                         self.assertNotIn(b'forecast-data-download', raw)
                 current_etag = request(root, "/en/forecast")[1]["ETag"]
-                next_edition, _, _ = write_edition(releases, forecast_2030=4_500_000_000, issued="2027-07-12")
+                next_edition, _, _, _ = write_edition(releases, forecast_2030=4_500_000_000, issued="2027-07-12")
                 with patch.object(forecast_release, "EDITION", next_edition):
                     code, headers, page = request(releases / next_edition, "/en/forecast", validator=current_etag)
                     self.assertEqual(code, 200)
@@ -169,7 +195,15 @@ class ForecastSite(unittest.TestCase):
                     code, headers, payload = request(releases / next_edition, "/en/forecast/data.xlsx")
                     self.assertEqual(code, 200)
                     self.assertIn("2027-07-12-en.xlsx", headers["Content-Disposition"])
-                    self.assertEqual(load_workbook(BytesIO(payload)).active["E9"].value, 4_500_000_000)
+                    book = load_workbook(BytesIO(payload))
+                    self.assertEqual(book.active["E9"].value, 4_500_000_000)
+                    self.assertEqual(book["Routes"]["G11"].value, 90_000_000)
+                stale_edition, _, _, _ = write_edition(releases, route_core="0" * 64)
+                with patch.object(forecast_release, "EDITION", stale_edition):
+                    stale = request(releases / stale_edition, "/en/forecast")[2]
+                    self.assertIn(b"forecast-synopsis", stale)
+                    self.assertNotIn(b"forecast-data-download", stale)
+                    self.assertEqual(request(releases / stale_edition, "/en/forecast/data.xlsx")[0], 404)
                 sitemap = ElementTree.fromstring(request(root, "/sitemap.xml")[2])
                 locs = [loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
                 urls = [seo.site() + f"/{lang}/forecast" for lang in seo.LANGS]
@@ -181,6 +215,13 @@ class ForecastSite(unittest.TestCase):
                 with patch.object(forecast_release, "RELEASES", releases / "other"):
                     self.assertIn(b'content="noindex,nofollow"', request(root, "/en/forecast")[2])
                     self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
+                data = (root / route_asset).read_bytes()
+                (root / route_asset).write_bytes(data + b"tampered")
+                unverified = request(root, "/en/forecast")[2]
+                self.assertIn(b"forecast-synopsis", unverified)
+                self.assertNotIn(b"forecast-data-download", unverified)
+                self.assertEqual(request(root, "/en/forecast/data.xlsx")[0], 404)
+                (root / route_asset).write_bytes(data)
                 (root / chunk).write_bytes(gz + b"tampered")
                 unverified = request(root, "/en/forecast")[2]
                 self.assertIn(b'content="noindex,nofollow"', unverified)
