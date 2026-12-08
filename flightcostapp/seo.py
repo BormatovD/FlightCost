@@ -970,10 +970,15 @@ def calc_page(lang: str | None, page: str, *, probe: bool = False) -> str:
     или по ссылке рабочего места: язык выбирает браузер. Иначе язык задан
     адресом `/<язык>/calc`.
     """
+    from .network_page import calc_example_data
+    from .route_pages import calc_links, calc_worked_example
+
     lg = lang or "en"
     t = T[lg]
     canon = f"{site()}/{lg}/calc"
     h = head(lg, t["calc_title"], t["calc_desc"], canon, alternates("/calc"), [app_ld(lg)])
+    if lang:
+        h += "\n" + calc_example_data()
     page = re.sub(r"<title>.*?</title>", lambda _m: h, page, count=1, flags=re.S)
     page = page.replace('<html lang="ru">', f'<html lang="{lg}">', 1)
     # Относительные адреса ломаются под /en/: ui.css и модули — от корня.
@@ -991,8 +996,6 @@ def calc_page(lang: str | None, page: str, *, probe: bool = False) -> str:
     seo = (f'<h1 class="vh">{esc(t["calc_h1"])}</h1>'
            f'<noscript><div class="nojs"><h1>{esc(t["calc_h1"])}</h1><p>{esc(t["calc_desc"])}</p>'
            f'<p>{esc(t["noscript"])} {links}</p></div></noscript>')
-    from .route_pages import calc_links, calc_worked_example
-
     example = calc_worked_example(lg, probe=probe, show_snapshot=lang is not None)
     if lang:
         page = page.replace("<!-- route-worked-example -->", example, 1)

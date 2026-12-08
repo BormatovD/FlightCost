@@ -447,7 +447,7 @@ class SeoHttp(unittest.TestCase):
                 self.assertIn(f"<h1>{local_text[lang][0]}</h1>", body)
                 for token in (*local_text[lang][1:], "EDDF", "LEBL", "LEMD", "BCN–MAD"):
                     self.assertIn(token, body)
-                self.assertIn(f'href="/{lang}/calc?mode=net"', body)
+                self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev"', body)
                 self.assertIn(f'href="/{lang}/research/network-2026-10"', body)
                 self.assertEqual(self.get(f"/{lang}/research/network-2026-10")[0], 200)
                 self.assertRegex(body, fr'href="{path}"[^>]*aria-current="page"')
@@ -469,6 +469,31 @@ class SeoHttp(unittest.TestCase):
             links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], alternates)
         self.assertCountEqual([url for url in seo.urls([]) if url.endswith("/network")], urls.values())
+
+    def test_network_example_opens_the_same_baseline_in_all_languages(self):
+        labels = {"ru": "Открыть готовый сценарий", "en": "Open the worked scenario",
+                  "de": "Beispielszenario öffnen"}
+        fragment = "#network-example=fra-a320"
+        expected = {
+            "airports": ["FRA", "BCN", "MAD"], "base": "FRA", "ac": "A320",
+            "layout": "own", "seats": 180, "fleet": 2, "util": 200,
+            "window_h": 17, "lease_eur": 250_000, "month": 11, "currency": "EUR",
+            "lf": 0.8, "fare_conv": 1.25, "fare_mult": 1,
+            "freqs": {"FRA-BCN": 7, "FRA-MAD": 7, "BCN-MAD": 0},
+            "fares_eur": {"FRA-BCN": 110, "BCN-FRA": 110, "FRA-MAD": 115, "MAD-FRA": 115},
+        }
+        for lang, label in labels.items():
+            with self.subTest(lang=lang):
+                status, network, _ = self.get(f"/{lang}/network")
+                self.assertEqual(status, 200)
+                self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev{fragment}">{label}</a>', network)
+                status, calc, _ = self.get(f"/{lang}/calc?mode=net")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/calc">', calc)
+                script = re.search(r'<script type="application/json" id="network-example" '
+                                   fr'data-fragment="{fragment}">(.*?)</script>', calc)
+                self.assertIsNotNone(script)
+                self.assertEqual(json.loads(script[1]), expected)
 
     def test_route_pilot_pages_are_indexable_and_reproducible(self):
         from html import unescape

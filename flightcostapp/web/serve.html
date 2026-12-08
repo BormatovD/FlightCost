@@ -1078,6 +1078,10 @@ for (const b of document.querySelectorAll("#langs button")) {
 
 const $ = s => document.querySelector(s);
 
+const networkExampleData = $("#network-example");
+const networkExample = networkExampleData?.dataset.fragment === location.hash
+  ? JSON.parse(networkExampleData.textContent) : null;
+
 const DEV_PROBE = new URLSearchParams(location.search).getAll("probe").includes("dev");
 function probeUrl(path) {
   if (!DEV_PROBE) return path;
@@ -2198,7 +2202,7 @@ async function boot(){
   });
   drawCtx();
   const forecastNetwork = location.hash.startsWith("#network=");
-  if (!forecastRoute && !forecastNetwork) {
+  if (!forecastRoute && !forecastNetwork && !networkExample) {
     readTicketLink(QP);
     draw();
   }
@@ -2207,6 +2211,19 @@ async function boot(){
   });
   if (forecastRoute) {
     await importForecastRoute();
+    return;
+  }
+  if (networkExample) {
+    await loadNetworkAirports(networkExample.airports);
+    setMode("net");
+    const missing = networkExample.airports.filter(code => !netApt(code));
+    if (!ACS.some(t => t.icao === networkExample.ac && t.usable)) missing.push(networkExample.ac);
+    if (missing.length) {
+      NET.msg = _t("В расчётном справочнике отсутствуют") + " · " + missing.join(", ");
+      netRender();
+    } else {
+      netApply(networkExample);
+    }
     return;
   }
   fitRoute();
@@ -4347,7 +4364,7 @@ async function loadFx(){
   try { FXQ = await (await pageFetch("/api/fx")).json(); } catch (e) { FXQ = null; }
   let saved = null;
   try { saved = localStorage.getItem("fca.cur"); } catch (e) {}
-  const q = new URLSearchParams(location.search).get("cur");
+  const q = networkExample?.currency || new URLSearchParams(location.search).get("cur");
   const want = (CURS.includes(q) && q) || (CURS.includes(saved) && saved) || "EUR";
   curOptions();
   if (want !== "EUR") setCur(want, true);          // поля по умолчанию — в евро
@@ -4374,6 +4391,8 @@ const NET_TABS = [["net", _t("Сеть")], ["ntypes", _t("Типы")], ["market"
 let ROUTE_TABS_HTML = null;
 const netIcao = key => (APTS.find(x => x.key === key) || {}).icao;
 const netApt = key => APTS.find(x => x.key === key);
+const netFrequencyOff = key => NET.freqs[key] != null && NET.freqs[key] !== "" && +NET.freqs[key] === 0;
+const netUnusedLabel = key => netFrequencyOff(key) ? _t("выключена") : _t("нет цены");
 
 function setMode(mode){
   const net = mode === "net";
@@ -5018,7 +5037,7 @@ function linesHtml(){
     const mset = NET.market[key] != null && NET.market[key] !== "";
     tf += w.freq; ts += w.seats; tc += w.contrib || 0;
     const reason = p.status === "draft" ? _t("нет расчёта") : p.status !== "ok"
-      ? p.reasons.map(reasonText).join(". ") : fset && +NET.freqs[key] === 0
+      ? p.reasons.map(reasonText).join(". ") : netFrequencyOff(key)
       ? _t("выключена") : !p.legs.every(l => l.fare_eur) ? _t("нет цены") : _t("не летается");
     h += `<tr data-pair="${esc(key)}" class="${NET.sel === key ? "sel" : ""}${x ? "" : " off"}">
       <td>${esc(key)}${x ? "" : `<small>${esc(reason)}</small>`}</td>
@@ -5199,10 +5218,12 @@ function tabNet(){
   }
   const out = r.pairs.filter(p => p.status !== "ok" || (n && !n.pairs.some(x => x.key === `${p.a}-${p.b}`)));
   if (out.length) {
-    const TAG = {rights: _t("права"), airspace: _t("небо"), range: _t("дальность"), error: _t("ошибка"), ok: _t("нет цены")};
-    h += `<h3>${_t("Не в сети")} <span style="color:var(--faint);font-weight:400">${out.length}</span></h3>` + out.map(p =>
-      `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag${p.status === "airspace" ? " warn" : ""}">${TAG[p.status] || p.status}</span>
-       <span class="why">${esc(p.reasons.map(reasonText).join("; ") || "—")}</span></div>`).join("");
+    const TAG = {rights: _t("права"), airspace: _t("небо"), range: _t("дальность"), error: _t("ошибка")};
+    h += `<h3>${_t("Не в сети")} <span style="color:var(--faint);font-weight:400">${out.length}</span></h3>` + out.map(p => {
+      const label = p.status === "ok" ? netUnusedLabel(`${p.a}-${p.b}`) : TAG[p.status] || p.status;
+      return `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag${p.status === "airspace" ? " warn" : ""}">${label}</span>
+       <span class="why">${esc(p.reasons.map(reasonText).join("; ") || "—")}</span></div>`;
+    }).join("");
   }
   const det = r.pairs.filter(p => p.status === "ok" && p.via && p.via.length);
   if (det.length) h += `<h3>${_t("С обходом закрытого неба")}</h3>` + det.map(p =>
@@ -5314,7 +5335,7 @@ function drawNetGlobe(){
       : !live ? "nofare" : (p.via && p.via.length ? "detour" : "");
     routes.push({a: [a.lat, a.lon], b: [b.lat, b.lon], via: p.via || [], id: key,
                  cls: cls + (NET.sel === key ? " sel" : ""),
-                 title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : _t("нет цены")) : p.reasons.map(reasonText).join("; ")}`});
+                 title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : netUnusedLabel(key)) : p.reasons.map(reasonText).join("; ")}`});
   }
   G.draw({highlight: {}, routes, selected: NET.airports.map(netIcao).filter(Boolean)});
   $("#gnote").textContent = `${_t("щелчок по точке — добавить в сеть · по дуге — выбрать пару")} · ${
