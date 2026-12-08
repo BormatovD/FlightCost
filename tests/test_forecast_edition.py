@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from deploy.forecast_edition import install
+from flightcostapp import forecast_site, forecast_xlsx
 from flightcostapp.forecast_release import BASE, EDITION, RELEASES, published_outputs
 
 
@@ -71,6 +72,39 @@ class ForecastEditionTest(unittest.TestCase):
             for metric in (row["range"], row["economics"]):
                 self.assertLessEqual(metric["pairs"], market["pairs"])
                 self.assertLessEqual(metric["referenceSegments"], market["referenceSegments"])
+
+    def test_shipped_route_export_matches_the_published_core(self):
+        archive = Path(__file__).resolve().parents[1] / "deploy/forecast/edition.tar.gz"
+        with tarfile.open(archive) as bundle:
+            manifest = json.loads(bundle.extractfile(WEB_MANIFEST).read())
+            core_path = forecast_site._WEB_CORE.search(bundle.extractfile(WEB).read())[1].decode()
+            compressed = bundle.extractfile(core_path).read()
+            core = json.loads(gzip.decompress(compressed))
+            data = gzip.decompress(bundle.extractfile(manifest["route_export"]).read())
+
+        joint = core["jointForecast"]
+        series = core["series"]
+        regions = frozenset(series["regions"]) - {"world"}
+        self.assertEqual(len(regions), 22)
+        world = series["regions"]["world"]["forecast"]
+        periods = tuple((year, world[str(year)]) for year in series["years"])
+        remainder = tuple(joint["horizons"][str(year)]["uncovered"] for year in series["years"])
+        panel = forecast_xlsx.route_panel(data, digest(compressed), joint["issued_on"], periods, remainder, regions)
+        if joint["issued_on"] == "2026-11-28":
+            top = [row for region in panel["regions"].values() for row in region["top"]]
+            self.assertEqual(len(top), 304)
+            self.assertTrue(all(all(row["codes"]) and row["fare"] for row in top))
+            self.assertEqual(len(panel["regions"]["Melanesia"]["top"]), 4)
+            row = panel["regions"]["Northern America"]["top"][0]
+            self.assertEqual({row["a"], row["b"]}, {"JFK", "LAX"})
+            self.assertAlmostEqual(row["segments"][1], 3_355_705.991715, places=5)
+            self.assertEqual(row["codes"], [["JFK", "iata"], ["LAX", "iata"]])
+            self.assertEqual(row["fare"]["method"], "observed_pair")
+            self.assertAlmostEqual(row["fare"]["usd"], 429.805626, places=5)
+            city = panel["regions"]["Southern Asia"]["top"][0]
+            self.assertEqual(city["codes"], [["LON", "city"], ["DEL", "iata"]])
+            self.assertEqual(city["fare"]["scope"], "city")
+            self.assertEqual(city["fare"]["method"], "global_scenario")
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

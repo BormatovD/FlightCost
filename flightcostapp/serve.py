@@ -461,8 +461,11 @@ class _Handler(BaseHTTPRequestHandler):
                 default_page = (site_lang is not None and asset == forecast_site.OUTPUTS / forecast_site.WEB_INDEX
                                 and all(key == PROBE_PARAM or key.startswith("utm_") for key in query))
                 search = forecast_site.search_edition(indexable and default_page)
+                workbook = None
+                if site_lang and relative == FORECAST_INDEX:
+                    workbook = forecast_site.workbook_link(site_lang, probe=PROBE_VALUE in query.get(PROBE_PARAM, ()))
                 try:
-                    body, etag = forecast_site.web_page(asset, site_lang, forecast_site._version(asset), search)
+                    body, etag = forecast_site.web_page(asset, site_lang, forecast_site._version(asset), search, workbook)
                 except (OSError, ValueError):
                     if site_lang is None:
                         raise
@@ -661,6 +664,21 @@ class _Handler(BaseHTTPRequestHandler):
                 self._forecast_asset(FORECAST_INDEX, site_lang=lang, indexable=ctx.public)
             else:
                 self._send(404, b"Forecast edition is not installed", "text/plain; charset=utf-8")
+            return True
+        if tail == forecast_site.WORKBOOK_PATH:
+            from .forecast_xlsx import CONTENT_TYPE, build_xlsx
+
+            workbook = forecast_site.workbook_edition()
+            if workbook is None:
+                self._send(404, b"Forecast dataset is not available", "text/plain; charset=utf-8")
+            else:
+                demand, routes = workbook
+                source = f"{seo.site()}/{lang}/forecast#scenario-methods"
+                name = f"flightcost-passenger-forecast-{demand.issued}-{lang}.xlsx"
+                self._send(200, build_xlsx(demand, routes, lang, source), CONTENT_TYPE, headers=(
+                    ("Content-Disposition", f'attachment; filename="{name}"'),
+                    ("X-Robots-Tag", "noindex"),
+                ))
             return True
         if tail in (forecast_site.MAP_PATH, forecast_site.MAP_PATH + "/"):
             if not forecast_site.forecast_map_available():

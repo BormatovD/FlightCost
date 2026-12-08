@@ -10,18 +10,21 @@ import os
 import re
 import zlib
 from contextvars import ContextVar
+from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from . import forecast_release
+from . import forecast_release, forecast_xlsx
 from .forecast_provenance import historical_provenance, joint_provenance
 from .forecast_release import published_outputs
+from .probe import probe_url
 
 OUTPUTS = published_outputs(Path(os.environ.get("FCA_FORECAST_OUTPUTS") or Path(__file__).resolve().parents[1] / "outputs"))
 local_review = ContextVar("forecast_local_review", default=False)
 INDEX = "forecast-final/report.html"
 NETWORK = "forecast-leased-network/report.html"
+WORKBOOK_PATH = "/forecast/data.xlsx"
 _SOURCE_ROOT = "/research/demand-2026-11/atlas/forecast/final/"
 SOURCE_ASSETS = {
     _SOURCE_ROOT + name: "forecast-source-notes/" + name
@@ -44,6 +47,16 @@ _HEAD_META = re.compile(
 _ROBOTS = re.compile(rb"""<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot|bingbot)["'][^>]*>""", re.I)
 
 SearchEdition = tuple[str, tuple[tuple[int, float], ...], int]
+WorkbookLink = tuple[str, int, str]  # issue date, number of subregions, URL
+VerifiedAsset = tuple[Path, str]
+
+
+@dataclass(frozen=True)
+class VerifiedDemand:
+    digest: str
+    search: SearchEdition
+    series: forecast_xlsx.DemandSeries | None
+    uncovered: tuple[float, ...] | None
 
 _SEARCH_COPY = {
     "ru": (
@@ -185,11 +198,11 @@ def overlay_assets(root: Path) -> frozenset[str]:
 
 @lru_cache(maxsize=6)
 def web_page(asset: Path, site_lang: str | None, version: tuple,
-             search: SearchEdition | None = None) -> tuple[bytes, str]:
+             search: SearchEdition | None = None, workbook: WorkbookLink | None = None) -> tuple[bytes, str]:
     """Hold the small localized page and its current validator per installed edition."""
     body = asset.read_bytes()
     if site_lang:
-        body = site_page(body, site_lang, search=search)
+        body = site_page(body, site_lang, search=search, workbook=workbook)
     if search is None:
         body = noindex_page(body)
     return body, 'W/"' + hashlib.sha256(body).hexdigest() + '"'
@@ -223,7 +236,7 @@ def _version(path: Path) -> tuple:
 
 
 @lru_cache(maxsize=4)
-def _verified_search_web(root: Path, edition: str, versions: tuple) -> tuple[Path, str]:
+def _verified_search_web(root: Path, edition: str, versions: tuple) -> tuple[VerifiedAsset, VerifiedAsset | None]:
     sums = (root / "SHA256SUMS").read_bytes()
     if hashlib.sha256(sums).hexdigest() != edition:
         raise ValueError("Unexpected forecast edition")
@@ -239,21 +252,29 @@ def _verified_search_web(root: Path, edition: str, versions: tuple) -> tuple[Pat
         raise ValueError("Forecast web report has no supported document header or model")
     relative = source[1].decode("ascii")
     digest = Path(relative).name.split(".")[0]
+    overlay = json.loads(manifest)
+    assets = overlay_assets(root)
     if (not WEB_CHUNK.fullmatch(relative) or files.get(relative) != digest
-            or not {WEB_INDEX, relative} <= overlay_assets(root)
-            or json.loads(manifest)["assets"][relative] != digest):
+            or not {WEB_INDEX, relative} <= assets or overlay["assets"][relative] != digest):
         raise ValueError("Forecast core is outside the verified web overlay")
-    return root / relative, digest
+    route_name = overlay.get("route_export")
+    route = None
+    if isinstance(route_name, str) and WEB_CHUNK.fullmatch(route_name) and route_name in assets:
+        route_digest = route_name.rsplit("/", 1)[1].split(".")[0]
+        if route_name != relative and files.get(route_name) == route_digest:
+            route = root / route_name, route_digest
+    return (root / relative, digest), route
 
 
 @lru_cache(maxsize=4)
-def _verified_search_model(asset: Path, digest: str, version: tuple) -> SearchEdition:
+def _verified_model(asset: Path, digest: str, version: tuple) -> VerifiedDemand:
     payload = asset.read_bytes()
     if hashlib.sha256(payload).hexdigest() != digest:
         raise ValueError("Forecast core checksum mismatch")
     core = json.loads(gzip.decompress(payload))
     series = core["series"]
-    issued = core["jointForecast"]["issued_on"]
+    joint = core["jointForecast"]
+    issued = joint["issued_on"]
     years = tuple(series["years"])
     regions = series["regions"]
     if (date.fromisoformat(issued).isoformat() != issued or series["version"] != issued
@@ -264,26 +285,80 @@ def _verified_search_model(asset: Path, digest: str, version: tuple) -> SearchEd
     periods = tuple((year, world[str(year)]) for year in years)
     if any(type(value) not in (int, float) or not math.isfinite(value) or value <= 0 for _, value in periods):
         raise ValueError("Forecast core has no usable passenger demand values")
-    return issued, periods, len(regions) - 1
+    try:
+        demand = forecast_xlsx.demand_series(issued, series)
+    except (KeyError, TypeError, ValueError, OverflowError):
+        demand = None
+    try:
+        uncovered = tuple(joint["horizons"][str(year)]["uncovered"] for year in years)
+        if any(type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= total
+               for value, (_, total) in zip(uncovered, periods, strict=True)):
+            uncovered = None
+    except (KeyError, TypeError, OverflowError):
+        uncovered = None
+    return VerifiedDemand(digest, (issued, periods, len(regions) - 1), demand, uncovered)
 
 
-def search_edition(public: bool) -> SearchEdition | None:
-    """Return search facts only for the approved web report that can actually be served."""
+def _verified_edition() -> tuple[VerifiedDemand, VerifiedAsset | None] | None:
     root = OUTPUTS
     edition = forecast_release.EDITION
-    if (not public or local_review.get() or not forecast_available()
-            or root != forecast_release.RELEASES / edition):
+    if not forecast_available():
         return None
     try:
         paths = tuple(root / name for name in ("SHA256SUMS", WEB_MANIFEST, WEB_INDEX))
         if any(path.resolve() != path for path in paths):
             return None
-        asset, digest = _verified_search_web(root, edition, tuple(_version(path) for path in paths))
+        (asset, digest), route = _verified_search_web(root, edition, tuple(_version(path) for path in paths))
         if asset.resolve() != asset:
             return None
-        return _verified_search_model(asset, digest, _version(asset))
+        return _verified_model(asset, digest, _version(asset)), route
     except (OSError, TypeError, ValueError, KeyError, RuntimeError, OverflowError, EOFError, zlib.error):
         return None
+
+
+def search_edition(public: bool) -> SearchEdition | None:
+    """Return search facts only for the approved web report that can actually be served."""
+    if not public or local_review.get() or OUTPUTS != forecast_release.RELEASES / forecast_release.EDITION:
+        return None
+    edition = _verified_edition()
+    return edition[0].search if edition is not None else None
+
+
+@lru_cache(maxsize=4)
+def _verified_route_export(path: Path, digest: str, version: tuple, core: VerifiedDemand) -> bytes:
+    compressed = path.read_bytes()
+    if hashlib.sha256(compressed).hexdigest() != digest:
+        raise ValueError("Forecast route data checksum mismatch")
+    raw = gzip.decompress(compressed)
+    issued, periods, _ = core.search
+    regions = frozenset(code for code, _, _ in core.series.rows if code != "world")
+    forecast_xlsx.route_panel(raw, core.digest, issued, periods, core.uncovered, regions)
+    return raw
+
+
+def workbook_edition() -> tuple[forecast_xlsx.DemandSeries, bytes] | None:
+    edition = _verified_edition()
+    if edition is None:
+        return None
+    core, route = edition
+    if core.series is None or core.uncovered is None or route is None:
+        return None
+    path, digest = route
+    try:
+        if path.resolve() == path:
+            return core.series, _verified_route_export(path, digest, _version(path), core)
+    except (OSError, TypeError, ValueError, KeyError, AttributeError, RuntimeError, OverflowError, EOFError, zlib.error):
+        pass
+    return None
+
+
+def workbook_link(lang: str, *, probe: bool = False) -> WorkbookLink | None:
+    workbook = workbook_edition()
+    if workbook is None:
+        return None
+    demand, _ = workbook
+    href = f"/{lang}{WORKBOOK_PATH}"
+    return demand.issued, demand.subregions, probe_url(href) if probe else href
 
 
 @lru_cache(maxsize=4)
@@ -375,7 +450,12 @@ def forecast_map_page(lang: str, *, probe: bool = False) -> bytes:
     return page.replace(marker, scripts, 1)
 
 
-def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None) -> bytes:
+def _issue_date(issued: str, lang: str) -> str:
+    return issued if lang == "en" else ".".join(reversed(issued.split("-")))
+
+
+def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None,
+              workbook: WorkbookLink | None = None) -> bytes:
     from . import seo
 
     is_map_link = forecast_map_available() and body.count(_REPORT_API) == 1
@@ -393,10 +473,8 @@ def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None) ->
     if search is not None:
         issued, periods, regions = search
         title, template = _SEARCH_COPY[lang]
-        if lang != "en":
-            issued = ".".join(reversed(issued.split("-")))
         world = " · ".join(f"{year} — {seo.num(value / 1e9, lang, 3)}" for year, value in periods)
-        synopsis = template.format(issued=issued, world=world, regions=regions)
+        synopsis = template.format(issued=_issue_date(issued, lang), world=world, regions=regions)
         meta = seo.head(lang, f"{title} | FlightCost", synopsis, f"{seo.site()}/{lang}/forecast",
                         seo.alternates("/forecast"))
         document_head, end, intro = head.partition(b"</head>")
@@ -423,6 +501,16 @@ def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None) ->
                 head = before + nav + after.replace(target, link + target, 1)
     header = f'<div lang="{lang}">{seo.site_header(lang, "forecast", "/forecast")}</div>'
     head = head.replace(b"<body>", b"<body>" + header.encode(), 1)
+    if workbook is not None:
+        issued, regions, href = workbook
+        t = forecast_xlsx.COPY[lang]
+        scope = t["scope"].format(regions=regions)
+        download = (f'<p class="brief-files" id="forecast-data-download">'
+                    f'<a href="{html.escape(href)}" download>{t["download"]}</a>'
+                    f'<span>{t["issued"]} <time datetime="{issued}">{_issue_date(issued, lang)}</time>. '
+                    f'{scope}. {t["route_scope"]}. {t["fare_scope"]}. {t["unit"]}.</span></p>').encode()
+        document_head, end, intro = head.partition(b"</head>")
+        head = document_head + end + _H1.sub(lambda match: match[0] + download, intro, count=1)
     if is_map_link:
         link = (f'<p class="brief-files" lang="{lang}"><a id="forecast-map-link" '
                 f'href="/{lang}{MAP_PATH}">{_MAP_LINK_TEXT[lang]}</a></p>').encode() + _MAP_LINK_FALLBACK
