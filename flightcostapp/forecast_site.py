@@ -61,18 +61,19 @@ class VerifiedDemand:
 _SEARCH_COPY = {
     "ru": (
         "Прогноз пассажиропотока и потребности авиакомпаний в самолётах",
-        "Выпуск от {issued}. Мировой пассажиропоток в базовом сценарии (млрд пассажирских сегментов в год) — "
-        "{world}. Отчёт даёт разбивку по {regions} субрегионам и оценку потребности в самолётах.",
+        "Мировой пассажиропоток в базовом сценарии (млрд пассажирских сегментов в год)",
+        "Выпуск от {issued}. {baseline} — {world}. "
+        "Отчёт даёт разбивку по {regions} субрегионам и оценку потребности в самолётах.",
     ),
     "en": (
         "Air passenger demand and aircraft fleet forecast",
-        "Edition of {issued}. Baseline global passenger demand (billions of passenger segments per year) — "
-        "{world}. The report covers {regions} subregions and estimates fleet requirements.",
+        "Baseline global passenger demand (billions of passenger segments per year)",
+        "Edition of {issued}. {baseline} — {world}. The report covers {regions} subregions and estimates fleet requirements.",
     ),
     "de": (
         "Prognose des Fluggastaufkommens und des Flugzeugbedarfs",
-        "Ausgabe vom {issued}. Weltweites Fluggastaufkommen im Basisszenario (Milliarden Passagiersegmente pro Jahr) — "
-        "{world}. Der Bericht deckt {regions} Teilregionen ab und schätzt den Flottenbedarf.",
+        "Weltweites Fluggastaufkommen im Basisszenario (Milliarden Passagiersegmente pro Jahr)",
+        "Ausgabe vom {issued}. {baseline} — {world}. Der Bericht deckt {regions} Teilregionen ab und schätzt den Flottenbedarf.",
     ),
 }
 MAP_CHUNK = re.compile(r"forecast-world-networks/map-data/(?:2029|2031|2036)-[A-Z]{2}\.[0-9a-f]{12}\.js")
@@ -470,19 +471,23 @@ def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None,
     if lang in ("en", "de"):
         from .forecast_language import localize_intro
         head = localize_intro(head, lang)
+    baseline = b""
     if search is not None:
         issued, periods, regions = search
-        title, template = _SEARCH_COPY[lang]
-        world = " · ".join(f"{year} — {seo.num(value / 1e9, lang, 3)}" for year, value in periods)
-        synopsis = template.format(issued=_issue_date(issued, lang), world=world, regions=regions)
+        title, label, template = _SEARCH_COPY[lang]
+        values = tuple((year, seo.num(value / 1e9, lang, 3)) for year, value in periods)
+        world = " · ".join(f"{year} — {value}" for year, value in values)
+        synopsis = template.format(issued=_issue_date(issued, lang), baseline=label, world=world, regions=regions)
         meta = seo.head(lang, f"{title} | FlightCost", synopsis, f"{seo.site()}/{lang}/forecast",
                         seo.alternates("/forecast"))
         document_head, end, intro = head.partition(b"</head>")
         document_head = _HEAD_META.sub(b"", _TITLE.sub(b"", document_head))
         heading = seo.esc(title).encode()
-        summary = f'<p class="brief-files" id="forecast-synopsis">{seo.esc(synopsis)}</p>'.encode()
-        intro = _H1.sub(lambda match: match[1] + heading + match[2] + summary, intro, count=1)
+        intro = _H1.sub(lambda match: match[1] + heading + match[2], intro, count=1)
         head = document_head + meta.encode() + end + intro
+        figures = " ".join(f"<span>{year} — <strong>{value}</strong></span>" for year, value in values)
+        baseline = (f'<p class="brief-files" id="forecast-baseline">'
+                    f'<span>{seo.esc(label)}</span> {figures}</p>').encode()
     verification = _VERIFICATION.search(head)
     regional_forecast = _REGIONAL_FORECAST.search(head)
     if verification is not None and regional_forecast is not None:
@@ -499,26 +504,32 @@ def site_page(body: bytes, lang: str, *, search: SearchEdition | None = None,
                 next_link = b'<a href="#local-scenario">'
                 target = next_link if next_link in after else b"</nav>"
                 head = before + nav + after.replace(target, link + target, 1)
+    if baseline:
+        head, inserted = _REGIONAL_FORECAST.subn(lambda match: match[0] + baseline, head, count=1)
+        if not inserted:
+            head += baseline
     header = f'<div lang="{lang}">{seo.site_header(lang, "forecast", "/forecast")}</div>'
     head = head.replace(b"<body>", b"<body>" + header.encode(), 1)
+    links = []
+    if is_map_link:
+        links.append(f'<a id="forecast-map-link" href="/{lang}{MAP_PATH}">{_MAP_LINK_TEXT[lang]}</a>')
     if workbook is not None:
         issued, regions, href = workbook
         t = forecast_xlsx.COPY[lang]
         scope = t["scope"].format(regions=regions)
-        download = (f'<p class="brief-files" id="forecast-data-download">'
-                    f'<a href="{html.escape(href)}" download>{t["download"]}</a>'
-                    f'<span>{t["issued"]} <time datetime="{issued}">{_issue_date(issued, lang)}</time>. '
-                    f'{scope}. {t["route_scope"]}. {t["fare_scope"]}. {t["unit"]}.</span></p>').encode()
-        document_head, end, intro = head.partition(b"</head>")
-        head = document_head + end + _H1.sub(lambda match: match[0] + download, intro, count=1)
-    if is_map_link:
-        link = (f'<p class="brief-files" lang="{lang}"><a id="forecast-map-link" '
-                f'href="/{lang}{MAP_PATH}">{_MAP_LINK_TEXT[lang]}</a></p>').encode() + _MAP_LINK_FALLBACK
+        links.extend((f'<a href="{html.escape(href)}" download>{t["download"]}</a>',
+                      f'<span>{t["issued"]} <time datetime="{issued}">{_issue_date(issued, lang)}</time>. '
+                      f'{scope}. {t["route_scope"]}. {t["fare_scope"]}. {t["unit"]}.</span>'))
+    if links:
+        workbook_id = ' id="forecast-data-download"' if workbook is not None else ""
+        actions = f'<p class="brief-files"{workbook_id} lang="{lang}">{" ".join(links)}</p>'.encode()
+        if is_map_link:
+            actions += _MAP_LINK_FALLBACK
         before, heading, after = head.partition(b'<header class="brief-head">')
         if heading and b"</header>" in after:
-            head = before + heading + after.replace(b"</header>", link + b"</header>", 1)
+            head = before + heading + after.replace(b"</header>", actions + b"</header>", 1)
         else:
-            head = head.replace(b"</h1>", b"</h1>" + link, 1)
+            head = head.replace(b"</h1>", b"</h1>" + actions, 1)
     head = head.replace(b'data-assets-root="../../"', b'data-assets-root="/"')
     # Static workbooks, including the noscript fallback, live beside the offline report.
     head = re.sub(rb'href="([^/:?#"]+\.(?:xlsx|zip))"', rb'href="/outputs/forecast-final/\1"', head)
