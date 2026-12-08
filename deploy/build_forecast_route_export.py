@@ -128,7 +128,7 @@ def build(source, cutoff, prior, output):
         previous = sha(bundle.extractfile("SHA256SUMS").read())
     before, shipped = unpack(prior, file_hash(prior), previous)
     with tarfile.open(prior) as bundle:
-        entries = {name: bundle.extractfile(name).read() for name in shipped}
+        entries = {member.name: bundle.extractfile(member).read() for member in bundle if member.name in shipped}
     core_name = WEB_CORE.search(entries[WEB])[1].decode()
     core_hash = before[core_name]
     core = json.loads(gzip.decompress(entries[core_name]))
