@@ -61,8 +61,9 @@ class ForecastSite(unittest.TestCase):
                     b'<meta name="description" content="Stale description">'
                     b'<meta name="robots" content="noindex,nofollow">'
                     b'<link rel="canonical" href="https://stale.invalid/"></head>'
-                    b'<body><header class="brief-head"><h1>Old heading</h1></header>'
-                    b'<script id="core"></script>')
+                    b'<body><header class="brief-head"><h1>Old heading</h1>'
+                    b'<p class="lead">Report lead.</p></header>'
+                    b'<section id="regional-map"></section><script id="core"></script>')
             world = {"2027": 4_000_000_000, "2030": forecast_2030, "2040": 6_125_000_000}
             regions = {"world": {"ru": "Мир", "forecast": world}}
             for code, name, share in (("N1", "Восточная Европа", 0.1),
@@ -76,7 +77,8 @@ class ForecastSite(unittest.TestCase):
             gz = gzip.compress(json.dumps(core).encode())
             core_hash = hashlib.sha256(gz).hexdigest()
             chunk = f"forecast-web/{core_hash}.json.gz"
-            index = base + f'<script>const forecastAssets = {{"core":"/outputs/{chunk}"}};</script>'.encode()
+            index = (base + f'<script>const forecastAssets = {{"core":"/outputs/{chunk}"}};'.encode()
+                     + forecast_site._REPORT_API + b"</script>")
             reports = {forecast_site.INDEX: base, forecast_site.NETWORK: base}
             panel = {"schema": 2, "core_sha256": route_core or core_hash, "issued_on": issued,
                      "cutoff": "2027-06-01", "years": years, "rank_year": 2030, "limit": 15,
@@ -140,14 +142,22 @@ class ForecastSite(unittest.TestCase):
                         self.assertEqual(alts, seo.alternates("/forecast"))
                         prefix = page.split(b'<script id="core"', 1)[0].decode()
                         self.assertIn(heading, prefix)
-                        synopsis = re.search(r'id="forecast-synopsis">([^<]+)', prefix)
-                        self.assertIsNotNone(synopsis)
+                        description = next(attrs["content"] for _, attrs in tags if attrs.get("name") == "description")
                         for part in (date_text, segment_text, f"2030 — {values[0]}", f"2040 — {values[1]}"):
-                            self.assertIn(part, synopsis[1])
+                            self.assertIn(part, description)
+                        baseline = re.search(r'id="forecast-baseline">(.*?)</p>', prefix)
+                        self.assertIsNotNone(baseline)
+                        self.assertIn(segment_text, baseline[1])
+                        self.assertIn(f"2030 — <strong>{values[0]}</strong>", baseline[1])
+                        self.assertIn(f"2040 — <strong>{values[1]}</strong>", baseline[1])
+                        self.assertLess(prefix.index('id="regional-map"'), baseline.start())
                         report_header = prefix.split('<header class="brief-head">', 1)[1].split('</header>', 1)[0]
                         href = probe_url(f"/{lang}/forecast/data.xlsx")
                         self.assertIn(f'href="{href}" download>{download}</a>', report_header)
-                        self.assertIn('</h1><p class="brief-files" id="forecast-data-download">', report_header)
+                        self.assertNotIn('forecast-synopsis', prefix)
+                        self.assertNotIn('forecast-baseline', report_header)
+                        self.assertLess(report_header.index('class="lead"'), report_header.index('id="forecast-data-download"'))
+                        self.assertLess(report_header.index('id="forecast-map-link"'), report_header.index(href))
                         self.assertIn(f'<time datetime="2027-06-15">{date_text}</time>', report_header)
                         xlsx_block = report_header.split('id="forecast-data-download"', 1)[1]
                         self.assertIn(scope, xlsx_block)
@@ -192,7 +202,7 @@ class ForecastSite(unittest.TestCase):
                             self.assertEqual(status, 200)
                             self.assertNotEqual(other_headers["ETag"], etag)
                             self.assertIn(b'content="noindex,nofollow"', other)
-                            self.assertNotIn(b'id="forecast-synopsis"', other)
+                            self.assertNotIn(b'id="forecast-baseline"', other)
                         raw = request(root, f"/outputs/{forecast_site.INDEX}")[2]
                         self.assertIn(b'content="noindex,nofollow"', raw)
                         self.assertNotIn(b'forecast-data-download', raw)
@@ -213,7 +223,7 @@ class ForecastSite(unittest.TestCase):
                 stale_edition, _, _, _ = write_edition(releases, route_core="0" * 64)
                 with patch.object(forecast_release, "EDITION", stale_edition):
                     stale = request(releases / stale_edition, "/en/forecast")[2]
-                    self.assertIn(b"forecast-synopsis", stale)
+                    self.assertIn(b"forecast-baseline", stale)
                     self.assertNotIn(b"forecast-data-download", stale)
                     self.assertEqual(request(releases / stale_edition, "/en/forecast/data.xlsx")[0], 404)
                 sitemap = ElementTree.fromstring(request(root, "/sitemap.xml")[2])
@@ -230,7 +240,7 @@ class ForecastSite(unittest.TestCase):
                 data = (root / route_asset).read_bytes()
                 (root / route_asset).write_bytes(data + b"tampered")
                 unverified = request(root, "/en/forecast")[2]
-                self.assertIn(b"forecast-synopsis", unverified)
+                self.assertIn(b"forecast-baseline", unverified)
                 self.assertNotIn(b"forecast-data-download", unverified)
                 self.assertEqual(request(root, "/en/forecast/data.xlsx")[0], 404)
                 (root / route_asset).write_bytes(data)
@@ -241,7 +251,7 @@ class ForecastSite(unittest.TestCase):
                 self.assertEqual(request(root, "/en/forecast/data.xlsx")[0], 404)
                 self.assertNotIn(b"/en/forecast", request(root, "/sitemap.xml")[2])
                 (root / chunk).write_bytes(gz)
-                self.assertIn(b"forecast-synopsis", request(root, "/en/forecast")[2])
+                self.assertIn(b"forecast-baseline", request(root, "/en/forecast")[2])
                 (root / forecast_site.WEB_INDEX).write_bytes(b"Invalid web report")
                 status, _, fallback = request(root, "/en/forecast")
                 self.assertEqual(status, 200)
