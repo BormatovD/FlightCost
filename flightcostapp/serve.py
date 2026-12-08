@@ -810,7 +810,8 @@ class _Handler(BaseHTTPRequestHandler):
                 enabled = os.environ.get("FCA_AIRCRAFT_DESIGNER", "0") == "1"
                 origin = None if ctx.public else os.environ.get("FCA_DESIGNER_ORIGIN")
                 self._public(seo.type_page(lang, info, entry, types, econ, designer_enabled=enabled,
-                                           designer_origin=origin, lease_market=ctx.current_lease(icao)).encode("utf-8"), html_t, revalidate=True)
+                                           designer_origin=origin, lease_market=ctx.current_lease(icao),
+                                           probe=is_probe(u.query)).encode("utf-8"), html_t, revalidate=True)
                 return True
         self._send(404, seo.not_found(lang).encode("utf-8"), html_t)
         return True

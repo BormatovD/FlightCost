@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 from unittest import mock
 
 import yaml
@@ -415,6 +416,38 @@ class SeoHttp(unittest.TestCase):
                 self.assertEqual(len(section.findall(".//td[@class='r cask-lower']")), 2)
                 self.assertIsNone(section.find(".//tbody/tr[last()]/td[@class='r cask-lower']"))
                 self.assertIsNotNone(section.find(f".//a[@href='/{lang}/research/benchmarks-2026-10?probe=dev']"))
+
+    def test_haneda_sapporo_aircraft_comparison_and_repeat_preset(self):
+        presets = {"origin": ["HND"], "destination": ["CTS"], "types": ["A21N,B738"],
+                   "load_pct": ["82"], "annual_mode": ["passengers"], "annual_pax": ["180000"],
+                   "month": ["11"], "age": ["8"]}
+        labels = {"ru": "Повторить сравнение", "en": "Repeat comparison", "de": "Vergleich wiederholen"}
+        anchor = "hnd-cts-aircraft-comparison"
+        for lang, label in labels.items():
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena/aircraft")
+                self.assertEqual(status, 200)
+                marker = f'<section aria-labelledby="{anchor}">'
+                section = ET.fromstring(marker + body.split(marker, 1)[1].split("</section>", 1)[0] + "</section>")
+                self.assertEqual([link.text for link in section.findall(".//thead//a")],
+                                 ["Airbus A321neo", "Boeing 737-800"])
+                self.assertEqual(section.find(".//time").get("datetime"), "2026-12-08")
+                rows = [[cell.text for cell in row.findall("td")] for row in section.findall(".//tbody/tr")]
+                self.assertEqual(rows[3], [seo.num(1000, lang, 0), seo.num(1169, lang, 0)])
+                href = section.find(".//a[@class='cta']")
+                self.assertEqual(href.text, label)
+                link = urlsplit(href.get("href"))
+                self.assertEqual(link.path, f"/{lang}/arena")
+                self.assertEqual(parse_qs(link.query), {"tab": ["aircraft"], "probe": ["dev"]})
+                self.assertEqual(parse_qs(parse_qs(link.fragment)["aircraft"][0]), presets)
+                guide = f'/{lang}/arena/aircraft?probe=dev#{anchor}'
+                status, route, _ = self.get(f"/{lang}/routes/hnd-cts")
+                self.assertEqual(status, 200)
+                self.assertIn(f'href="{guide}"', route)
+                for icao in ("A21N", "B738", "A320"):
+                    aircraft = {"icao": icao, "usable": True}
+                    card = seo.type_page(lang, {}, aircraft, [aircraft], probe=True)
+                    self.assertEqual(f'href="{guide}"' in card, icao != "A320")
 
     def test_cask_comparison_link_from_arena_and_benchmarks(self):
         for lang in seo.LANGS:
