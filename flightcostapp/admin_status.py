@@ -683,6 +683,8 @@ def _ticket_evidence(staging):
     result = {"checked": None, "with_prices": None, "observations": None, "recent": []}
     try:
         with _readonly(staging, 4) as db:
+            # Keep recent prices and totals on the same committed snapshot.
+            db.execute("BEGIN")
             # SQLite can prefer the older status index and build a temporary
             # B-tree even when a serving index already provides every column.
             indexes = {row[1] for row in db.execute("PRAGMA index_list('handoff')")}
@@ -695,6 +697,12 @@ def _ticket_evidence(staging):
                                     WHERE stream='tickets' AND phase='staged' AND rows>0
                                     ORDER BY checked_at DESC LIMIT ?
                                 """, (LIMIT,)) if ROUTE.fullmatch(route)]
+            # Older stores and interrupted imports can lack a complete summary.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ticket_totals'").fetchone():
+                totals = db.execute("SELECT checked,with_prices,observations FROM ticket_totals WHERE id=1").fetchone()
+                if totals:
+                    result["checked"], result["with_prices"], result["observations"] = totals
+                    return result
             result["checked"], result["with_prices"], result["observations"] = db.execute(f"""
                 SELECT count(*), count(CASE WHEN observations>0 THEN 1 END), coalesce(sum(observations),0)
                 FROM (SELECT target,sum(rows) AS observations FROM handoff {totals_index}
