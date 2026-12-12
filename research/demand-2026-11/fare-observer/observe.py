@@ -397,6 +397,15 @@ def initialize_staging(db):
             WHERE stream='tickets' AND phase='staged';
         CREATE INDEX IF NOT EXISTS ix_handoff_ticket_recent ON handoff(stream,phase,checked_at DESC,target,rows)
             WHERE stream='tickets' AND phase='staged' AND rows>0;
+        CREATE TABLE IF NOT EXISTS ticket_totals (
+            id INTEGER PRIMARY KEY CHECK(id=1), checked INTEGER, with_prices INTEGER, observations INTEGER);
+        CREATE TRIGGER IF NOT EXISTS ticket_insert AFTER INSERT ON handoff WHEN NEW.stream='tickets'
+            BEGIN DELETE FROM ticket_totals; END;
+        CREATE TRIGGER IF NOT EXISTS ticket_update AFTER UPDATE ON handoff
+            WHEN OLD.stream='tickets' OR NEW.stream='tickets'
+            BEGIN DELETE FROM ticket_totals; END;
+        CREATE TRIGGER IF NOT EXISTS ticket_delete AFTER DELETE ON handoff WHEN OLD.stream='tickets'
+            BEGIN DELETE FROM ticket_totals; END;
         CREATE VIEW IF NOT EXISTS evidence AS
             SELECT stream,checked_at,target,status,json_each.value AS item FROM handoff,json_each(payload,'$.items')
             WHERE phase='staged';
@@ -476,6 +485,15 @@ def ingest(state, spool):
                     size = 0
             if rows:
                 save_handoffs(db, rows, counts)
+        # Aggregate under the importer budget, outside the dashboard's short deadline.
+        # Each committed ticket change invalidates this row, including after rollback to an older writer.
+        with db:
+            db.execute('''
+                INSERT OR REPLACE INTO ticket_totals
+                SELECT 1, count(*), count(CASE WHEN n>0 THEN 1 END), coalesce(sum(n),0)
+                FROM (SELECT target,sum(rows) AS n FROM handoff INDEXED BY ix_handoff_ticket_target_rows
+                      WHERE stream='tickets' AND phase='staged' GROUP BY target)
+            ''')
     print(json.dumps(dict(ingested=counts)))
 
 

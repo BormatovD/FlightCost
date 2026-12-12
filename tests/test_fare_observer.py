@@ -110,6 +110,51 @@ class StreamingIngest(unittest.TestCase):
         with closing(observe.connect(self.state / 'staging.sqlite3')) as db:
             return db.execute('SELECT phase,count(*) FROM handoff GROUP BY phase ORDER BY phase').fetchall()
 
+    def test_ticket_totals_match_live_counts_and_survive_retries(self):
+        from flightcostapp.admin_status import _ticket_evidence
+
+        path = self.state / 'staging.sqlite3'
+        self.run_import()
+
+        def panel():
+            result = _ticket_evidence(path)
+            return tuple(result[k] for k in ('checked', 'with_prices', 'observations'))
+
+        with closing(observe.connect(path)) as db:
+            def totals():
+                return db.execute('SELECT checked,with_prices,observations FROM ticket_totals').fetchone()
+
+            self.assertEqual(totals(), (0, 0, 0))
+            with db:
+                db.executemany('INSERT INTO handoff(stream,filename,phase,target,rows) VALUES (?,?,?,?,?)', [
+                    ('tickets', 'a', 'staged', 'SAT-ORD', 3), ('tickets', 'b', 'staged', 'SAT-ORD', 2),
+                    ('tickets', 'c', 'staged', 'ORD-SAT', 0), ('tickets', 'd', 'rejected', '', 0),
+                    ('charges', 'e', 'staged', 'other', 2),
+                ])
+            self.assertIsNone(totals())
+            self.assertEqual(panel(), (2, 1, 5))
+            self.run_import()
+            self.assertEqual(totals(), panel())
+            # With a summary present the reader must not scan the history.
+            statements = []
+            with closing(observe.connect(path)) as reader:
+                reader.set_trace_callback(statements.append)
+                with patch('flightcostapp.admin_status._readonly', return_value=reader):
+                    self.assertEqual(panel(), (2, 1, 5))
+            self.assertTrue(any('FROM ticket_totals' in sql for sql in statements))
+            self.assertFalse(any('GROUP BY target' in sql for sql in statements))
+            with db:
+                db.execute("UPDATE handoff SET rows=1 WHERE filename='c'")
+            self.assertIsNone(totals())
+            self.run_import()
+            self.assertEqual(totals(), (2, 2, 6))
+            with db:
+                db.execute("DELETE FROM handoff WHERE filename='a'")
+            self.assertIsNone(totals())
+            self.assertEqual(panel(), (2, 2, 3))
+            self.run_import()
+            self.assertEqual(totals(), (2, 2, 3))
+
     def test_scans_incrementally_and_preserves_known_and_invalid_entries(self):
         for i in range(7):
             observe.publish(self.tickets, 'tickets', observe.utc_now(), 'SAT-ORD', 'empty', [])
