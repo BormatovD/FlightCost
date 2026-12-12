@@ -88,3 +88,79 @@ class TicketRouteRejection(unittest.TestCase):
             self.assertCountEqual(outcomes, [('unsupported_route', 0), ('http_400', 0),
                                              ('http_400', 0), ('empty', 0)])
             self.assertNotIn('TestCredential', output.getvalue() + ''.join(snapshots))
+
+
+
+class StreamingIngest(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.state = Path(temp.name)
+        self.spool = self.state / 'spool'
+        for stream in observe.STREAMS:
+            (self.spool / stream).mkdir(parents=True)
+        self.tickets = self.spool / 'tickets'
+
+    def run_import(self):
+        with redirect_stdout(StringIO()) as output:
+            observe.ingest(self.state, self.spool)
+        return json.loads(output.getvalue())['ingested']
+
+    def stats(self):
+        with closing(observe.connect(self.state / 'staging.sqlite3')) as db:
+            return db.execute('SELECT phase,count(*) FROM handoff GROUP BY phase ORDER BY phase').fetchall()
+
+    def test_scans_incrementally_and_preserves_known_and_invalid_entries(self):
+        for i in range(7):
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'SAT-ORD', 'empty', [])
+        (self.tickets / '.writing-temp').write_text('unfinished')
+        (self.tickets / ('0' * 32 + '.json')).write_text('invalid')
+        with patch.object(observe, 'SCAN_BATCH', 3), patch.object(observe, 'COMMIT_ROWS', 2):
+            self.assertEqual(self.run_import(), {'tickets:staged': 7, 'tickets:rejected': 1})
+            with patch.object(observe, 'read_regular', side_effect=AssertionError('reopened a known file')):
+                self.assertEqual(self.run_import(), {})
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'ORD-SAT', 'empty', [])
+            self.assertEqual(self.run_import(), {'tickets:staged': 1})
+        self.assertEqual(self.stats(), [('rejected', 1), ('staged', 8)])
+
+    def test_interruption_preserves_committed_progress_and_uses_byte_limit(self):
+        for i in range(6):
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'SAT-ORD', 'empty', [])
+        read = observe.read_regular
+        seen = []
+
+        def interrupt(path, limit):
+            if len(seen) == 3:
+                raise InterruptedErrorForTest()
+            seen.append(path.name)
+            return read(path, limit)
+
+        class InterruptedErrorForTest(RuntimeError):
+            pass
+
+        with patch.object(observe, 'COMMIT_BYTES', 1), patch.object(observe, 'read_regular', interrupt):
+            with self.assertRaises(InterruptedErrorForTest):
+                self.run_import()
+        self.assertEqual(self.stats(), [('staged', 3)])
+        self.assertEqual(self.run_import(), {'tickets:staged': 3})
+        self.assertEqual(self.stats(), [('staged', 6)])
+
+    def test_bounded_scan_does_not_read_ahead_into_later_batches(self):
+        class Entries:
+            def __enter__(self):
+                return iter(self)
+
+            def __exit__(self, *exc):
+                pass
+
+            def __iter__(self):
+                yield Path('a' * 32 + '.json')
+                yield Path('b' * 32 + '.json')
+                raise AssertionError('eager directory traversal')
+
+        with closing(observe.connect(':memory:')) as db:
+            observe.initialize_staging(db)
+            with patch.object(observe.os, 'scandir', return_value=Entries()), patch.object(observe, 'SCAN_BATCH', 2):
+                paths = observe.pending_files(db, self.tickets, 'tickets')
+                self.assertEqual(next(paths).name, 'a' * 32 + '.json')
+                paths.close()
