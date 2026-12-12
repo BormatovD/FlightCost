@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import closing
 from datetime import datetime, timezone
 import gzip
+from itertools import islice
 from hashlib import sha256
 from http.client import HTTPException
 from html.parser import HTMLParser
@@ -402,6 +403,57 @@ def initialize_staging(db):
     ''')
 
 
+# Bound memory independently of the size of the retained spool. Stay below
+# SQLite's legacy 999-parameter limit and limit each commit even when incoming documents are large.
+SCAN_BATCH = 512
+COMMIT_ROWS = 128
+COMMIT_BYTES = 4 * 1024 * 1024
+
+
+def pending_files(db, outbox, stream):
+    with os.scandir(outbox) as entries:
+        names = (e.name for e in entries if FILENAME.fullmatch(e.name))
+        while batch := list(islice(names, SCAN_BATCH)):
+            marks = ','.join('?' for _ in batch)
+            known = {r[0] for r in db.execute(
+                f'SELECT filename FROM handoff WHERE stream=? AND filename IN ({marks})',
+                (stream, *batch))}
+            for name in batch:
+                if name not in known:
+                    yield outbox / name
+
+
+def handoff_row(path, stream, destination, candidate_documents):
+    outbox = path.parent
+    try:
+        data = read_regular(path, JSON_LIMIT)
+        batch = json.loads(data)
+        validate(batch, stream)
+        if stream == 'charges':
+            for item in batch['items']:
+                stage_document(outbox, destination, item)
+        if stream == 'discovery' and batch['version'] == 2:
+            for item in batch['items']:
+                stage_document(outbox, candidate_documents, item, candidate=True)
+    except (OSError, ValueError, UnicodeError, RecursionError, OverflowError, TypeError) as exc:
+        row = ('rejected', utc_now(), '', type(exc).__name__, 0, 0, None)
+    else:
+        row = ('staged', batch['checked_at'], batch['target'], batch['status'], batch['raw_count'],
+               len(batch['items']), data.decode())
+    return (stream, path.name, *row)
+
+
+def save_handoffs(db, rows, counts):
+    # A resumed scan may see the same name again. Only count committed inserts.
+    with db:
+        inserted = Counter()
+        for row in rows:
+            cursor = db.execute('INSERT OR IGNORE INTO handoff VALUES (?,?,?,?,?,?,?,?,?)', row)
+            if cursor.rowcount:
+                inserted[row[0] + ':' + row[2]] += 1
+    counts.update(inserted)
+
+
 def ingest(state, spool):
     destination = state / 'documents'
     destination.mkdir(mode=0o700, exist_ok=True)
@@ -410,30 +462,20 @@ def ingest(state, spool):
     counts = Counter()
     with closing(connect(state / 'staging.sqlite3')) as db:
         initialize_staging(db)
-        for stream in STREAMS:
-            outbox = spool / stream
-            known = {row[0] for row in db.execute('SELECT filename FROM handoff WHERE stream=?', (stream,))}
-            for path in sorted(outbox.iterdir()):
-                if not FILENAME.fullmatch(path.name) or path.name in known:
-                    continue
-                try:
-                    data = read_regular(path, JSON_LIMIT)
-                    batch = json.loads(data)
-                    validate(batch, stream)
-                    if stream == 'charges':
-                        for item in batch['items']:
-                            stage_document(outbox, destination, item)
-                    if stream == 'discovery' and batch['version'] == 2:
-                        for item in batch['items']:
-                            stage_document(outbox, candidate_documents, item, candidate=True)
-                except (OSError, ValueError, UnicodeError, RecursionError, OverflowError, TypeError) as exc:
-                    row = ('rejected', utc_now(), '', type(exc).__name__, 0, 0, None)
-                else:
-                    row = ('staged', batch['checked_at'], batch['target'], batch['status'], batch['raw_count'],
-                           len(batch['items']), data.decode())
-                with db:
-                    db.execute('INSERT OR IGNORE INTO handoff VALUES (?,?,?,?,?,?,?,?,?)', (stream,path.name,*row))
-                counts[stream + ':' + row[0]] += 1
+        # Service the small streams even while catching up on a ticket backlog.
+        for stream in sorted(STREAMS, key=lambda s: s == 'tickets'):
+            rows = []
+            size = 0
+            for path in pending_files(db, spool / stream, stream):
+                row = handoff_row(path, stream, destination, candidate_documents)
+                rows.append(row)
+                size += len((row[-1] or '').encode())
+                if len(rows) >= COMMIT_ROWS or size >= COMMIT_BYTES:
+                    save_handoffs(db, rows, counts)
+                    rows.clear()
+                    size = 0
+            if rows:
+                save_handoffs(db, rows, counts)
     print(json.dumps(dict(ingested=counts)))
 
 
