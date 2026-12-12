@@ -30,6 +30,16 @@ class PickedNetworkExcel(unittest.TestCase):
                     leg["stress_fare_eur"] = 0.8 * leg["fare_eur"]
                     leg["comp_week"] = 12
 
+        # Some aircraft have payload-dependent block time (e.g. B738).
+        # Exercise the second type as well as the first, in both scenarios.
+        for pair in results["A20N"]["pairs"]:
+            for leg in pair["legs"]:
+                for article, slope in (("maintenance", -.114), ("crew", -.177)):
+                    leg["parts"][article][0] -= slope * leg["seats"]
+                    leg["parts"][article][1] += slope
+                    leg["per_pax_eur"] += slope
+                    leg["fixed_eur"] -= slope * leg["seats"]
+
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             for mode in ("own", "fixed"):

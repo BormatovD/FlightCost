@@ -247,18 +247,20 @@ def build_xlsx(rep: dict, results: dict) -> bytes:
                        f"на листе «Допущения», расчёт доступной доли — в колонках {COMP_LEG}–{CAPTURE}.")
             S["A3"].font = F_NOTE
         H = 4
-        cols = COLS + (DEMAND_COLS if limited else []) + [("Коэффициент экипажа на плече", 15)]
-        crew_idx = len(cols)
-        crew_col = L(crew_idx)
+        cols = COLS + (DEMAND_COLS if limited else [])
+        rate_start = len(cols) + 1
+        cols += [("ТОиР при 0 пасс., EUR", 14), ("ТОиР на пасс., EUR", 14),
+                 ("Экипаж при 0 пасс., EUR", 14), ("Экипаж на пасс., EUR", 14)]
+        rate_end = len(cols)
         if picked:
             cols += [("Стресс-тариф, EUR", 13), ("Стресс-выручка, EUR/мес", 16),
                      ("Потеря при −10% пассажиров, EUR/мес", 17)]
-            stress_fare_col, stress_rev_col = L(crew_idx + 1), L(crew_idx + 2)
-            pax_loss_col = L(crew_idx + 3)
+            stress_fare_col, stress_rev_col = L(rate_end + 1), L(rate_end + 2)
+            pax_loss_col = L(rate_end + 3)
         for j, (h, w) in enumerate(cols, start=1):
             c = S.cell(H, j, h)
             c.font, c.alignment = F_B, WRAP
-            c.fill = FILL_COEF if COEF0 <= j <= len(COLS) + 1 or j == crew_idx else FILL_HEAD
+            c.fill = FILL_COEF if COEF0 <= j <= len(COLS) + 1 or rate_start <= j <= rate_end else FILL_HEAD
             S.column_dimensions[L(j)].width = w
         S.row_dimensions[H].height = 66 if picked else 58
         r = H + 1
@@ -269,13 +271,21 @@ def build_xlsx(rep: dict, results: dict) -> bytes:
             for lg in legs:
                 prt = lg.get("parts") or {}
                 has = bool(prt)
-                # The fleet rate is a reference. A leg may originate in a
-                # different pay region, so retain its relative cost in Excel.
-                crew_ref = (tp.rates["crew_fh"] or 0) * lg["block_h"] + (tp.rates["crew_fc"] or 0)
-                crew_cost = prt.get("crew", [crew_ref, 0])[0]
-                factor = S[f"{crew_col}{r}"]
-                factor.value = crew_cost / crew_ref if crew_ref else 1
-                factor.number_format, factor.font, factor.fill = NUM3, F_COEF, FILL_COEF
+                # Block time can vary with payload. Retain both terms from the
+                # core and scale the leg's costs when the fleet rates are edited.
+                rate_costs, rate_slopes = [], []
+                for offset, (article, key, fh, fc) in enumerate((
+                        ("maintenance", "maint", MFH, MFC), ("crew", "crew", CFH, CFC))):
+                    ref = (tp.rates[key + "_fh"] or 0) * lg["block_h"] + (tp.rates[key + "_fc"] or 0)
+                    fixed, slope = prt.get(article, (0, 0))
+                    col = rate_start + 2 * offset
+                    base = S.cell(r, col, fixed)
+                    marginal = S.cell(r, col + 1, slope)
+                    for cell in (base, marginal):
+                        cell.number_format, cell.font, cell.fill = NUM3, F_COEF, FILL_COEF
+                    scale = f"*({fh}*H{r}+{fc})/{ref}" if ref else ""
+                    rate_costs.append(f"=({base.coordinate}+{marginal.coordinate}*O{r}){scale}*N{r}")
+                    rate_slopes.append(marginal.coordinate + scale)
                 nav = prt.get("enroute", [0, 0])
                 apt = [prt.get("airport_charges", [0, 0])[0] + prt.get("terminal", [0, 0])[0],
                        prt.get("airport_charges", [0, 0])[1] + prt.get("terminal", [0, 0])[1]]
@@ -308,9 +318,7 @@ def build_xlsx(rep: dict, results: dict) -> bytes:
                     # Без статей (старый кэш) топливо, ТОиР и экипаж сидят в
                     # «прочем»: показать их отдельно, не задвоив, нельзя.
                     23: f"=U{r}*V{r}*N{r}" if has else 0,
-                    24: f"=({MFH}*H{r}+{MFC})*N{r}" if has else 0,
-                    25: (f"=({CFH}*H{r}+{CFC})*{factor.coordinate}*N{r}" if crew_ref
-                         else f"={crew_cost}*N{r}") if has else 0,
+                    24: rate_costs[0] if has else 0, 25: rate_costs[1] if has else 0,
                     26: f"=({AI}+{AJ}*O{r})*N{r}", 27: f"=({AK}+{AL}*O{r})*N{r}",
                     28: f"=({AM}+{AN}*O{r})*N{r}", 29: f"=({AO}+{AP}*O{r})*N{r}",
                     30: f"=S{r}-T{r}-SUM(W{r}:AC{r})", 31: p["dist"],
@@ -356,16 +364,16 @@ def build_xlsx(rep: dict, results: dict) -> bytes:
                     S.cell(r, 4).comment = Comment(f"Источник потока: {p['market_src']}"[:900],
                                                    "FlightCostApp")
                 if picked:
-                    stress_fare = S.cell(r, crew_idx + 1, lg.get("stress_fare_eur"))
+                    stress_fare = S.cell(r, rate_end + 1, lg.get("stress_fare_eur"))
                     stress_fare.font, stress_fare.number_format = F_IN, EUR2
-                    c = S.cell(r, crew_idx + 2,
+                    c = S.cell(r, rate_end + 2,
                                f'=IF(N{r}=0,0,IF(ISNUMBER({stress_fare_col}{r}),'
                                f'{stress_fare_col}{r}*{PRICE}*{factor_conv}*O{r}*N{r},""))')
                     c.font, c.number_format = F_CALC, EUR
                     marginal_cost = f"{AJ}+{AL}+{AN}+{AP}"
                     if has:
-                        marginal_cost += f"+{AG}*V{r}"
-                    c = S.cell(r, crew_idx + 3, f"=10%*(S{r}-T{r}-O{r}*N{r}*({marginal_cost}))")
+                        marginal_cost += f"+{AG}*V{r}+" + "+".join(rate_slopes)
+                    c = S.cell(r, rate_end + 3, f"=10%*(S{r}-T{r}-O{r}*N{r}*({marginal_cost}))")
                     c.font, c.number_format = F_CALC, EUR
                 r += 1
         last = r - 1
@@ -570,8 +578,8 @@ def build_xlsx(rep: dict, results: dict) -> bytes:
         "плеча на рейсы, не больше, чем борт поднимет на этой дальности.",
         "Бортов в эксплуатации — блок-часы расписания на налёт борта, вверх до целого; резерв — "
         "доля от них, не меньше одного борта. Лизинг платится за все борта, включая резерв.",
-        "Топливо = (кг при 0 пасс. + кг на пасс. × пассажиров) × цена. ТОиР и экипаж = ставка "
-        "за час × блок + ставка за цикл. Для экипажа учтён коэффициент плеча к ставке парка. Сборы и обслуживание — коэффициенты ядра на рейс и на "
+        "Топливо = (кг при 0 пасс. + кг на пасс. × пассажиров) × цена. ТОиР и экипаж зависят от загрузки. "
+        "При правке ставок стоимость на плече меняется пропорционально сумме ставок за блок-часы и цикл. Сборы и обслуживание — коэффициенты ядра на рейс и на "
         "пассажира при этом типе и этих аэропортах; другой аэропорт — новый расчёт ядром.",
         "Выручка = пассажиры × рыночная цена × наша цена к рыночной × средний чек к "
         "минимальному; дистрибуция — доля выручки.",
