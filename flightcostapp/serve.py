@@ -888,11 +888,16 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._arena_xlsx(request)
             body = json.loads(request or b"{}")
             ctx = self._ctx()
-            if u.path in ("/api/network", "/api/netcompare"):
+            if u.path in ("/api/network", "/api/netcompare", "/api/netpick"):
                 if self.headers.get_content_type() != "application/json":
                     return self._json({"error": "JSON required"}, 415)
                 if not isinstance(body, dict) or any(not isinstance(v, str) for v in body.values()):
                     return self._json({"error": "Parameters must be strings"}, 400)
+                if u.path == "/api/netpick":
+                    try:
+                        return self._json(ctx.picker.request(ctx, body, self._client_ip()))
+                    except (ValueError, KeyError) as exc:
+                        return self._json({"error": str(exc)}, 400)
                 calculate = ctx.network if u.path == "/api/network" else ctx.net_compare
                 return self._json(calculate(body, ip=self._client_ip()))
             if u.path == "/api/aircraft/designer-save":
@@ -1132,6 +1137,15 @@ class _Handler(BaseHTTPRequestHandler):
                 if q.get("include"):
                     return self._json(ctx.airports_by_code(q["include"].split(",")))
                 return self._json(ctx.airports())
+            if u.path == "/api/network-candidates":
+                from .pickmarkets import destinations
+                key = ctx.resolve(q.get("base", ""))
+                airport = next((a for a in ctx.airports() if a["key"] == key), None)
+                if not airport:
+                    return self._json({"error": "Unknown base"}, 400)
+                with ctx.lock:
+                    options = destinations(ctx.store, airport["icao"], limit=20)
+                return self._json({"base": key, "destinations": options})
             if u.path == "/api/network-hints":
                 return self._json(ctx.network_hints(q))
             if u.path == "/api/fx":
@@ -1165,6 +1179,13 @@ class _Handler(BaseHTTPRequestHandler):
                 return
             if u.path == "/api/fleetreport":
                 return self._json(ctx.fleet_report(q, ip=self._client_ip())[0])
+            if u.path == "/api/netpick.xlsx":
+                try:
+                    body = ctx.picker.export(ctx, q)
+                except (ValueError, KeyError) as exc:
+                    return self._json({"error": str(exc)}, 400)
+                return self._send(200, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                  headers=(("Content-Disposition", 'attachment; filename="flightcost-network.xlsx"'),))
             if u.path == "/api/fleetreport.xlsx":
                 rep, results = ctx.fleet_report(q, ip=self._client_ip())
                 if results is None or rep.get("error"):
@@ -1373,6 +1394,8 @@ class Context:
                 self._catalog_file = (current.st_dev, current.st_ino)
             except OSError:
                 pass
+        from .pickbase import Picker
+        self.picker = Picker()
         self._net_cache: dict = {}
         self._net_jobs: dict = {}
         self._net_lock = threading.Lock()
@@ -1806,8 +1829,8 @@ class Context:
         from . import netutil
         from . import prices
         from .netpool import GuestSnapshot
-        from .network import ALPHA, apply_inputs, load_closures, simulate
-        NET_ONLY = ("fares", "freqs", "market", "util_h", "lf", "fleet", "lease", "maint_fh", "maint_fc",
+        from .network import ALPHA, annual_totals, apply_inputs, load_closures, simulate
+        NET_ONLY = ("pick_share", "pick_pax", "period", "fares", "freqs", "market", "util_h", "lf", "fleet", "lease", "maint_fh", "maint_fc",
                     "fare_mult", "fare_conv", "alpha", "airports", "base", "net_kind", "window_h", "hub_only")
         guest = None
         if self.ws:
@@ -1819,6 +1842,9 @@ class Context:
                           manual_lease=q.get("lease") not in (None, ""),
                           settings=guest.settings() if guest is not None else None)
         kw["hub_only"] = q.get("hub_only") == "1"
+        kw["annual"] = q.get("period") == "year"
+        if kw["annual"]:
+            kw["month"] = None
         airports = [self.resolve(c) for c in (q.get("airports") or "").split(",") if c.strip()]
         base = self.resolve(q.get("base") or (airports[0] if airports else "FRA"))
         airport_count = len(set(airports) | {base})
@@ -1835,7 +1861,7 @@ class Context:
         scope = ((version, lease_revision, guest.ws, guest.revision())
                  if guest is not None else (version, lease_revision, "shared"))
         form_key = (self.ws, scope, tuple(sorted(set(airports) | {base})), base, kw["aircraft"],
-                    kw.get("month"), kw.get("operator"),
+                    "year" if kw["annual"] else kw.get("month"), kw.get("operator"),
                     tuple(sorted((k, str(v)) for k, v in ov.items())), as_of, kw.get("seats"),
                     kw.get("aircraft_age"), kw["hub_only"])
         with self._net_lock:
@@ -1854,6 +1880,19 @@ class Context:
         pairs, fleet, formed_ms = deepcopy(cached[0]), deepcopy(cached[1]), cached[2]
 
         apply_inputs(pairs, self._pairs_q(q.get("fares", "")), self._pairs_q(q.get("market", "")))
+        if kw["annual"]:
+            import math
+            from . import netfares
+            routes = [(p.a, p.b, p.a_icao, p.b_icao) for p in pairs if p.status == "ok" and p.legs]
+            with self.lock:
+                profiles = netfares.profiles(self.store, routes, as_of) if routes else {}
+            try:
+                conv = float(q["fare_conv"]) if q.get("fare_conv") not in (None, "") else None
+            except (TypeError, ValueError):
+                return {"error": "Проверьте множитель среднего чека"}
+            if conv is not None and (not math.isfinite(conv) or conv <= 0):
+                return {"error": "Проверьте множитель среднего чека"}
+            stress_fares = [netfares.apply(p, profiles, conv) for p in pairs]
         carrier = next((p.ca for p in pairs if p.a == base), "") or next((p.cb for p in pairs if p.b == base), "")
         closures = load_closures()
         closed = sorted({z for c in closures if c.active(as_of) and c.applies_to(carrier)
@@ -1873,7 +1912,9 @@ class Context:
         freq = self._pairs_q(q.get("freqs", ""), int) or None
         try:
             net = simulate(pairs, fleet=fleet, fleet_n=int(float(q.get("fleet") or 1)),
-                           freq=freq,
+                           freq=freq, annual=kw["annual"],
+                           demand=(float(q["pick_share"]), float(q["pick_pax"]))
+                           if q.get("pick_share") and q.get("pick_pax") else None,
                            util_h_month=float(q["util_h"]) if q.get("util_h") else None,
                            lease_eur_month=float(q["lease"]) if q.get("lease") not in (None, "") else None,
                            maint_fh=float(q["maint_fh"]) if q.get("maint_fh") else None,
@@ -1891,10 +1932,22 @@ class Context:
             out["fleet"] = fleet_json
             return out
         out["network"] = _jsonable(net)
+        if q.get("pick_share") and q.get("pick_pax"):
+            out["network"]["pick_demand"] = dict(share=float(q["pick_share"]), pax=float(q["pick_pax"]))
+        if kw["annual"]:
+            out["network"]["annual"] = annual_totals(net)
+            for pair in out["network"]["pairs"]:
+                pair["seats_year"] = 12 * pair["seats_month"]
+                pair["carried_year"] = 12 * pair["carried_month"]
+                pair["contribution_year"] = 12 * pair["contribution_month"]
         if selection:
             out["network"]["lease_observation"] = {
                 **selection, "applied": selection["applied"] and q.get("lease") in (None, "")}
         out["pairs"] = [_jsonable(p) for p in pairs]
+        if kw["annual"]:
+            for pair, fares in zip(out["pairs"], stress_fares):
+                for leg, fare in zip(pair["legs"], fares):
+                    leg["stress_fare_eur"] = fare
         out["fleet"] = fleet_json
         return out
 
@@ -1922,7 +1975,7 @@ class Context:
         if len(types) > self.NET_CMP_MAX:
             return {"error": f"типов {len(types)}, предел {self.NET_CMP_MAX} за одно сравнение"}
         key = (self.ws, ip, tuple(types), q.get("airports"), q.get("base"), q.get("month"),
-               q.get("tset"), q.get("seats"))
+               q.get("period"), q.get("tset"), q.get("seats"))
         seen = self.__dict__.setdefault("_netcmp_seen", {})
         if key not in seen:
             if ip and not self.allow(ip):
@@ -1965,7 +2018,45 @@ class Context:
                     out.setdefault(t, {})[k] = v
         return out
 
-    def _net_by_type(self, q: dict, chosen: str, types: list) -> tuple[dict, dict, list]:
+    @staticmethod
+    def _report_schedules(q, types):
+        """Decode only schedules. Prices, costs and demand always come from network()."""
+        raw = q.get("plans")
+        if not raw:
+            if q.get("comparison") in ("own", "sized"):
+                raise ValueError
+            return {}
+        base = q.get("base", "")
+        if (q.get("period") != "year" or q.get("hub_only") != "1" or not q.get("pick_share")
+                or not q.get("pick_pax") or not re.fullmatch("[A-Z0-9]{3,4}", base)
+                or q.get("comparison") not in ("own", "fixed", "sized") or q.get("mode", "fleet") != "fleet"):
+            raise ValueError
+        schedules = {}
+        for plan in raw.split("|"):
+            ac, n, routes = plan.split(":")
+            if ac not in types or ac in schedules or not re.fullmatch("[1-9][0-9]{0,5}", n):
+                raise ValueError
+            freqs = {}
+            for route in routes.split(","):
+                dest, f = route.split("=")
+                if (not re.fullmatch("[A-Z0-9]{3,4}", dest) or dest in freqs or dest == base
+                        or not re.fullmatch("[1-9][0-9]{0,4}", f)):
+                    raise ValueError
+                freqs[dest] = f
+            if len(freqs) > 1000:
+                raise ValueError
+            schedules[ac] = dict(fleet=n, airports=",".join([base, *freqs]),
+                                 freqs=",".join(f"{base}-{k}:{v}" for k, v in freqs.items()))
+        if set(schedules) != set(types):
+            raise ValueError
+        if q["comparison"] == "sized":
+            if len({frozenset(s["freqs"].split(",")) for s in schedules.values()}) != 1:
+                raise ValueError
+        if q["comparison"] == "fixed":
+            return dict.fromkeys(types, schedules[types[0]])
+        return schedules
+
+    def _net_by_type(self, q: dict, chosen: str, types: list, *, schedules=None) -> tuple[dict, dict, list]:
         """Сеть на каждом типе: {тип: ответ `network` | None, пока считается}."""
         ts = self.tset(q.get("tset", ""))
         own_sets = [x for x in (q.get("set") or "").split("~") if x]
@@ -1982,8 +2073,15 @@ class Context:
                 # его собственная, если в панели не задана своя.
                 for k in ("util_h", "lease", "lease_observation", "maint_fh", "maint_fc", "seats"):
                     q2.pop(k, None)
+                # A picked plan has a common usable-hours budget after reserve.
+                if q.get("pick_share") and q.get("pick_pax") and q.get("util_h"):
+                    q2["util_h"] = q["util_h"]
                 q2["set"] = "~".join(foreign_sets)
             q2.update(ts.get(t) or {})
+            if schedules:
+                q2.update(schedules[t])
+                q2.pop("plans", None)
+                q2.pop("comparison", None)
             r = self.network(q2, ip="")
             if r.get("pending"):
                 pr = r.get("progress") or {}
@@ -2014,8 +2112,12 @@ class Context:
             return {"error": "не выбрано ни одного типа"}, None
         if len(types) > self.NET_CMP_MAX:
             return {"error": f"типов {len(types)}, предел {self.NET_CMP_MAX} за один отчёт"}, None
-        key = (self.ws, ip, tuple(types), q.get("airports"), q.get("base"), q.get("month"),
-               q.get("tset"), q.get("seats"))
+        try:
+            schedules = self._report_schedules(q, types)
+        except ValueError:
+            return {"error": "Проверьте состав парка и расписания сравнения"}, None
+        key = (self.ws, ip, tuple(types), q.get("plans"), q.get("comparison"), q.get("airports"), q.get("base"), q.get("month"),
+               q.get("period"), q.get("tset"), q.get("seats"))
         seen = self.__dict__.setdefault("_netcmp_seen", {})
         if key not in seen:
             if ip and not self.allow(ip):
@@ -2024,13 +2126,13 @@ class Context:
             if len(seen) > 200:
                 seen.clear()
             seen[key] = True
-        results, pend, dropped = self._net_by_type(q, chosen, types)
+        results, pend, dropped = self._net_by_type(q, chosen, types, schedules=schedules)
         if pend["types_left"]:
             return {"pending": True, "progress": pend}, None
         acs = self.aircraft()
         names = {a["icao"]: a["name"] for a in acs}
         geom = {a["icao"]: a.get("geom") for a in acs}
-        any_r = next((r for r in results.values() if r), {}) or {}
+        any_r = next((r for r in results.values() if r and r.get("network")), {}) or {}
         # Допущения плана — из запроса; цена к рынку по умолчанию та же,
         # что у сети на витрине.
         assume = {k: q.get(k) for k in ("share", "price", "elasticity", "lf_target", "min_freq",
@@ -2052,23 +2154,53 @@ class Context:
                   "fares": self._pairs_q(q.get("fares", "")),
                   "market": self._pairs_q(q.get("market", "")),
                   "lf": float(q.get("lf") or 0.8)}
+        if schedules:
+            inputs["fleet"] = {t: int(s["fleet"]) for t, s in schedules.items()}
+            inputs["schedules"] = {t: self._pairs_q(s["freqs"], int) for t, s in schedules.items()}
+            inputs["freqs"] = {} if q["comparison"] == "own" else inputs["schedules"][types[0]]
+        if (any_r.get("network") or {}).get("pick_demand"):
+            inputs["comparison"] = q.get("comparison") if schedules else "fixed"
+            inputs["reference"] = types[0]
+            inputs["robust"] = q.get("scenario") == "robust"
+            inputs["pick_demand"] = any_r["network"]["pick_demand"]
         chosen_result = results.get(chosen) or {}
         selection = (chosen_result.get("network") or chosen_result.get("fleet") or {}).get("lease_observation")
         if selection:
             inputs["lease_observation"] = dict(selection)
         rep = build(results, assume=assume, chosen=chosen, names=names, geom=geom, context={
             "base": any_r.get("base"), "carrier": any_r.get("carrier"),
-            "airports": sorted({p.get("a") for p in any_r.get("pairs") or []}
-                               | {p.get("b") for p in any_r.get("pairs") or []} - {None}),
+            "airports": sorted({p[k] for r in results.values() if r for p in r.get("pairs") or []
+                                for k in ("a", "b") if p.get(k)}),
             "month": int(q["month"]) if q.get("month") else None,
             "as_of": any_r.get("as_of"), "dropped_ctx": dropped,
             "market_given": bool(q.get("market")), "fares_given": bool(q.get("fares")),
             "freqs_given": bool(q.get("freqs")), "inputs": inputs})
+        # Decompose the reference-vs-rival gap only with the same fleet size.
+        # This is one extra network calculation, using the existing cost cache.
+        if inputs.get("comparison") == "own" and not rep.get("error"):
+            from .fleetreport import TypePlan
+            anchor = next(t for t in rep["types"] if t["icao"] == types[0])
+            rivals = [t for t in rep["types"] if t is not anchor and t["status"] == "ok"]
+            if rivals and anchor["status"] == "ok":
+                rival = min(rivals, key=lambda t: t["rank"])
+                ac = rival["icao"]
+                if (schedules[ac]["fleet"] == schedules[types[0]]["fleet"]
+                        and inputs["schedules"][ac] != inputs["schedules"][types[0]]):
+                    check, wait, _ = self._net_by_type(q, chosen, [ac], schedules={ac: schedules[types[0]]})
+                    if wait["types_left"]:
+                        return {"pending": True, "progress": wait}, None
+                    if check[ac].get("network"):
+                        tp = TypePlan(ac, check[ac])
+                        shared = tp.plan_fleet(rep["assume"])
+                        actual = {p["key"]: p["freq"] for p in shared["pairs"]}
+                        if not tp.cut and not shared["overbooked"] and actual == inputs["schedules"][types[0]]:
+                            rep["schedule_effect"] = dict(aircraft=ac, reference=types[0],
+                                shared_gap=anchor["plan"]["result"] - shared["result"],
+                                own_gain=rival["plan"]["result"] - shared["result"])
         return rep, results
 
     def fleet_report_html(self, q: dict, ip: str = "", *, theme="dark") -> tuple[int, str]:
         """Документ отчёта: тёмный — страница сайта, светлый — для PDF."""
-        from .fleetreport import assumptions
         from .fleetreport_doc import Doc, back_to_fleet, render, share_line, toolbar
         from .ui import css
         lang = q.get("lang") if q.get("lang") in ("ru", "en", "de") else "ru"
@@ -2109,7 +2241,7 @@ class Context:
                          f'<body style="margin:0;min-height:100vh;background:var(--bg)">'
                          f'{LOADER_SVG.format(ph=html_escape(ph), sub=html_escape(sub))}</body></html>')
         types = [t["icao"] for t in rep.get("types") or [] if t.get("status") == "ok"]
-        tb = toolbar(D, q, assumptions(q), types, share_line(D, rep)) if theme == "dark" else ""
+        tb = toolbar(D, q, rep["assume"], types, share_line(D, rep)) if theme == "dark" else ""
         return 200, render(rep, theme=theme, lang=lang, cur=cur, rate=rate, toolbar=tb,
                            css_text=css(inline_fonts=(theme == "light")), hl=q.get("hl"))
 
@@ -2133,6 +2265,8 @@ class Context:
                "maint_prov": (n or fl).get("maint_prov")}
         if not n:
             return row
+        if "annual" in n:
+            row["annual"] = n["annual"]
         np_ = n.get("pairs") or []
         row.update(
             pairs_in=len(np_),
@@ -2242,7 +2376,8 @@ class Context:
                                              overrides=ov or None, operator=kw.get("operator", "*"),
                                              leg_cache=seed, detour_cache=detours,
                                              progress=progress, seats=kw.get("seats"),
-                                             aircraft_age=kw.get("aircraft_age"), hub_only=kw["hub_only"])
+                                             aircraft_age=kw.get("aircraft_age"), hub_only=kw["hub_only"],
+                                             annual=kw.get("annual", False))
                         ok = [p for p in pairs if p.status == "ok"]
                         fleet = None
                         if ok:
@@ -3639,6 +3774,11 @@ def _i18n(html: str) -> str:
         # «</» внутри <script> закрыл бы его раньше времени
         cat = cat.replace("</", "<\\/")
         html = html.replace("/*I18N*/{}/*/I18N*/", "/*I18N*/" + cat + "/*/I18N*/", 1)
+    if "/*NETWORK_PICK*/" in html:
+        for marker, name in (("/*NETWORK_PICK_CSS*/", "network-pick.css"),
+                             ("/*NETWORK_PICK*/", "network-pick.js"),
+                             ("/*NETWORK_LINE*/", "network-line.js")):
+            html = html.replace(marker, (WEB / name).read_text(encoding="utf-8"), 1)
     if "/*ROUTE_RESULT_TEXT*/" in html:
         script = (WEB / "route-result-text.js").read_text(encoding="utf-8")
         html = html.replace("/*ROUTE_RESULT_TEXT*/", script, 1)
