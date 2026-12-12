@@ -216,13 +216,8 @@ header #hdr{color:var(--dim);font-size:12.5px}
 .mode button[aria-selected=true]{background:var(--raise);color:var(--ink)}
 .mode button:hover{color:var(--ink)}
 body.net header .hp:nth-of-type(1),body.net header .arrow,body.net header .hp:nth-of-type(2){display:none}
-body.net .left:not(#netleft){display:none}
-#netleft{display:none}
-body.net #netleft{display:block}
+body.net #left{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-#netleft .nadd{margin-top:8px;position:relative}
-#netleft .nadd input{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 9px;font:14px var(--sans)}
-#netleft .nadd input:focus{border-color:var(--accent);outline:0}
 .mkt .in{white-space:nowrap}
 .chips .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
  border-radius:4px;padding:3px 7px;font:12.5px var(--sans);color:var(--ink);cursor:pointer;background:var(--panel)}
@@ -697,7 +692,159 @@ tr.sel td,tr:hover td.v{background:var(--select)}
   .kpi .cpick{grid-template-columns:minmax(0,1fr)}
   .kpi .cpick #cy{grid-row:3;grid-column:1}
 }
-</style></head><body>
+/* План сети предшествует карте и подробным результатам. */
+#nplan{display:none;--field-h:30px;--freq-h:26px;--action-h:36px;--space:10px}
+body.net{height:auto;min-height:100vh;overflow:visible}
+body.net .cols{--net-columns:minmax(0,1fr) 440px;grid-template-columns:var(--net-columns);
+ width:min(100%,1200px);align-self:center;gap:16px;padding:20px 20px 36px}
+@media (max-width:1180px){body.net .cols{--net-columns:minmax(0,1fr) 360px}}
+body.net #nplan{display:block;grid-column:1/-1;min-width:0}
+body.net #stage,body.net .right{min-width:0;min-height:440px;
+ border:1px solid var(--line);border-radius:8px}
+body.net #stage{grid-column:1}
+body.net .right{grid-column:2;max-height:620px}
+body.net #kpi{display:none}
+#nplan h1,#nplan h2{color:var(--ink2);font:600 20px/1.3 var(--sans);margin:0 0 12px}
+.nplan-grid{display:grid;grid-template-columns:var(--net-columns);
+ align-items:start;gap:16px}
+.nplan-card{min-width:0;padding:14px;border:1px solid var(--line);
+ border-radius:8px;background:var(--panel);font-size:14px}
+.nplan-scenarios{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:var(--space)}
+.nplan-scenarios .btn{min-height:var(--field-h);padding:4px 8px;color:var(--dim);background:var(--bg)}
+.nplan-scenarios .btn[aria-pressed=true]{color:var(--ink2);background:var(--raise);border-color:var(--accent)}
+.nplan-short{display:none}
+.nplan-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(76px,.4fr);gap:12px;align-items:end}
+#nplan .field{min-width:0;margin:0 0 var(--space)}
+#nplan .field label{font-size:12px;margin-bottom:4px}
+#nplan input:not([type=checkbox],[type=range]),#nplan select{min-width:0;max-width:100%;
+ font:14px var(--sans);height:var(--field-h);padding-block:3px}
+#nplan .nplan-editor :is(input:not([type=checkbox]),select){color:var(--ink);background:var(--bg);
+ border:1px solid var(--line);border-radius:5px;padding-inline:9px}
+#nplan .nplan-editor :is(input,select):focus{border-color:var(--accent)}
+#nplan-aircraft{display:flex;align-items:center;gap:6px}
+#nplan-aircraft .hp{flex:1;min-width:0;position:relative}
+#nplan-aircraft #ac{width:100% !important;text-overflow:ellipsis}
+#nplan-aircraft #acgal{flex:none;padding:0;width:var(--field-h);height:var(--field-h);font-size:16px}
+#nplan .nplan-topology{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ border-top:1px solid var(--line);padding-top:var(--space);margin-bottom:3px}
+#nplan .nplan-topology label{margin:0;color:var(--ink);font-size:14px;font-weight:600}
+#nplan .nplan-topology select{width:min(55%,176px)}
+#nplan-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
+#nplan-table th,#nplan-table td{padding:3px 2px;border-bottom:1px solid var(--line);
+ vertical-align:middle;text-align:center;overflow-wrap:break-word}
+#nplan-table th{color:var(--dim);font-size:12px}
+#nplan-table :is(th,td):first-child{width:35%;text-align:left;padding-left:0}
+#nplan-table th:last-child{width:22%}
+#nplan-table td:first-child{font-family:var(--mono)}
+#nplan #nplan-table input[type=number]{height:var(--freq-h);width:min(100%,82px);padding-block:1px;text-align:center;font-variant-numeric:tabular-nums}
+#nplan-table .nplan-toggle{display:inline-grid;place-items:center;min-width:36px;min-height:var(--freq-h);cursor:pointer;vertical-align:middle}
+#nplan-table [data-plan-enable]{width:17px;height:17px;margin:0;accent-color:var(--accent);color-scheme:dark}
+#nplan-table .nplan-off{color:var(--dim)}
+#nplan-table[hidden],#nplan [hidden]{display:none}
+#nplan .nadd{margin-top:var(--space);position:relative}
+#nplan .nadd input{width:100%}
+#nplan-result{display:grid;gap:var(--space);align-content:start}
+@media (min-width:901px){
+  /* Не растягиваем краткий результат на всю длину большой таблицы. */
+  .nplan-grid:has(#nplan-rows tr:nth-child(3):last-child):not(:has(details[open]))>.nplan-card{
+    align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between}
+}
+#nplan #nplan-result-title{display:flex;gap:4px;align-items:center;min-height:var(--field-h);margin:0}
+#nplan-result-title .hint{width:20px;height:20px;font-size:12px;position:relative}
+#nplan-result-title .hint::after{content:"";position:absolute;inset:-10px}
+#nplan-status{margin:0;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.nplan-counts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.nplan-counts span{display:inline-flex;align-items:baseline;gap:6px}
+.nplan-counts b{color:var(--ink2);font-variant-numeric:tabular-nums}
+#nplan-result .btn{min-height:var(--action-h);padding:5px 9px;font-weight:600}
+#ngo.hot{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#ngo.hot:hover{filter:brightness(1.1)}
+#nplan-result .btn:disabled{opacity:.5;cursor:default}
+.nplan-values{margin:0;line-height:1.4;border-top:1px solid var(--line)}
+.nplan-values>div{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;
+ padding:7px 0;border-bottom:1px solid var(--line)}
+.nplan-values dt{color:var(--dim);text-wrap:balance}
+.nplan-values dd{margin:0;text-align:right;color:var(--ink2);font-weight:600;font-size:20px;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.nplan-values dd small{color:var(--dim);font-size:12px;font-weight:400}
+.nplan-values dd.neg{color:var(--warn)}
+.nplan-values dd.unreachable{font:14px/1.4 var(--sans);white-space:normal;max-width:50%}
+.nplan-values dd.pending{color:var(--faint);font-weight:400}
+#nplan-thresholds summary{cursor:pointer;line-height:1.5}
+.ncmp-report{display:flex;align-items:baseline;gap:8px;justify-content:space-between;
+ margin:10px 0 6px;font-size:12px;color:var(--dim)}
+.ncmp-fields .hits{width:100%;min-width:0}
+.ncmp-results{container-type:inline-size}
+.ncmp-results .mrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;align-items:end;padding-block:12px}
+.ncmp-results .ml{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.ncmp-results .ml span,.ncmp-label{font-size:12px;color:var(--dim)}
+.ncmp-results .ml .msil{margin:0}
+.ncmp-results .mv{text-align:left}
+.ncmp-label{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35;margin-bottom:2px}
+@container (max-width:300px){.ncmp-results .mrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ncmp-fields{display:grid;gap:8px;margin:12px 0}
+.ncmp-fields .hp{position:relative;min-width:0}
+.ncmp-suggestions{flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px;margin-bottom:12px}
+body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+#nplan-thresholds #kpi>div:nth-child(-n+2){display:none}
+#nplan-thresholds #kpi>div:last-child{grid-column:1/-1}
+#nplan-layout{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#nplan-advanced{margin-top:16px}
+#nplan-advanced>summary{cursor:pointer;font-weight:600}
+#netleft{padding-top:12px;max-width:760px}
+#netleft #ntoggle{display:none}
+#netleft .grp2{margin-top:12px}
+#nplan .btn,#nplan .chipb{overflow-wrap:anywhere}
+#nplan :is(button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){
+  body.net header{grid-template-columns:auto minmax(0,1fr) auto}
+  body.net header #wsbtn{justify-self:end;min-width:0}
+  body.net header #hdr{display:none}
+  body.net header .calclinks{grid-row:3}
+  body.net .cols{display:flex;width:100%;gap:12px;padding:12px 12px 0}
+  .nplan-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .nplan-card{padding:12px}
+  #nplan-advanced{margin-top:12px}
+  body.net #stage,body.net .right{min-height:0}
+  body.net .right{max-height:none}
+  #nplan{--field-h:34px;--freq-h:30px;--action-h:40px;--space:8px}
+  #nplan input:not([type=checkbox],[type=range]),#nplan select{font-size:16px}
+  #nplan .nplan-toggle{min-width:44px;min-height:34px}
+  #nplan #acgal{min-width:36px}
+  .nplan-fields{position:relative}
+  #nplan-aircraft .hp{position:static}
+  #nplan-aircraft #achits,#nplan .nadd .hits{width:100%;min-width:0}
+  #nplan-advanced>summary{min-height:24px;align-content:center}
+  #nplan #nplan-result-title{min-height:0}
+  .nplan-values dd{font-size:18px}
+}
+@media (max-width:600px){
+  .nplan-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(56px,.6fr);gap:8px}
+  #nplan h2{margin-bottom:8px}
+  #nplan-aircraft #acgal{display:none}
+  #nplan-table th,#nplan-table td{padding-block:2px}
+  .nplan-counts{font-size:12px}
+  .nplan-values dt{font-size:12px}
+  .nplan-short{display:inline}
+  .nplan-full{display:none}
+  #nplan .nplan-editor #nfleet{padding-inline:4px !important;text-align:center}
+  #nfleet+.clx{display:none}
+}
+@media (max-width:390px){
+  body.net header #wsbtn span{display:none}
+  body.net header #wsbtn::after{content:attr(data-short)}
+  body.net header #wsbtn .dot{flex:none}
+}
+@media (max-width:360px){
+  body.net .cols{padding-top:8px}
+  body.net header .calclinks{gap:0 10px}
+  #nplan .nplan-card{padding:9px}
+  #nplan .nplan-editor select{padding-inline:5px;font-size:14px}
+  body.net header #wsbtn{padding-inline:5px}
+  .nplan-counts{gap:4px 8px}
+}
+/*NETWORK_PICK_CSS*/</style></head><body>
+  <aside id="net-line-card" role="dialog" aria-labelledby="nl-title" hidden></aside>
 <header><b><a href="/" id="homelink">FlightCost</a></b>
   <span class="mode" id="mode" role="tablist"><button data-mode="route" aria-selected="true">Маршрут</button><button data-mode="net" aria-selected="false">Сеть</button></span>
   <div class="hp"><input id="o" class="pick" autocomplete="off" placeholder="откуда — код или название" title="Откуда">
@@ -801,67 +948,110 @@ tr.sel td,tr:hover td.v{background:var(--select)}
     <!-- route-cost-case -->
   </aside>
 
-  <!-- Режим «Сеть»: аэропорты чипами, парк, цена, частоты. Показывается
-       вместо колонки маршрута; разметка одна на десктоп и телефон. -->
-  <aside class="pane left" id="netleft">
-    <button class="mtoggle" id="ntoggle" aria-expanded="false">Параметры сети<span id="nsum"></span><i>▾</i></button>
-    <div class="grp2">Аэропорты</div>
-    <div class="chips" id="nchips"></div>
-    <details id="nratinghints" class="more" hidden>
-      <summary>Подсказка</summary>
-      <div class="note quiet" aria-live="polite"></div>
+  <section id="nplan" aria-labelledby="nplan-title">
+    <div id="np-head"><h2 id="nplan-title">Маршрутная сеть</h2>
+      <div class="nplan-scenarios"><button type="button" class="btn" aria-pressed="true" id="np-edit"></button>
+        <button type="button" class="btn" aria-pressed="false" id="np-open"></button></div>
+    </div>
+    <div id="np" hidden></div>
+    <div id="np-copy" hidden></div>
+    <div class="nplan-grid">
+      <div class="nplan-card nplan-editor">
+        <div class="nplan-scenarios">
+          <button type="button" class="btn" id="nplan-example"><span class="nplan-full">Пример из Франкфурта</span><span class="nplan-short">Пример FRA</span></button>
+          <button type="button" class="btn" id="nplan-own">Своя сеть</button>
+          <button type="button" class="btn" id="nplan-copy" hidden></button>
+        </div>
+        <div class="nplan-fields">
+          <div class="field"><label for="nplan-base">База</label><select id="nplan-base"></select></div>
+          <div class="field"><label for="ac">Тип ВС</label><div id="nplan-aircraft"></div></div>
+          <div class="field"><label for="nfleet">Бортов</label><input id="nfleet" type="number" min="1" step="1" value="4" required></div>
+        </div>
+        <div class="field nplan-topology"><label for="nplan-topology">Линии сети</label>
+          <select id="nplan-topology">
+            <option value="base">Только от базы</option>
+            <option value="all">Все пары</option>
+          </select>
+        </div>
+        <table id="nplan-table">
+          <thead><tr><th scope="col">Линия</th><th scope="col"><span class="nplan-full">Оборотов в неделю</span><span class="nplan-short">Оборотов/нед.</span></th><th scope="col">В расчёт</th></tr></thead>
+          <tbody id="nplan-rows"></tbody>
+        </table>
+        <div class="hp nadd"><input id="nadd" class="pick" autocomplete="off" placeholder="Добавить аэропорт" title="Добавить аэропорт">
+          <div class="hits" id="naddh"></div></div>
+      </div>
+      <section id="nplan-result" class="nplan-card" aria-labelledby="nplan-result-title">
+        <h2 id="nplan-result-title"><span>Расчёт сети</span><button type="button" class="hint" data-hk="ngo" aria-label="пояснение">i</button></h2>
+        <div id="nplan-status" role="status" aria-atomic="true"></div>
+        <button type="button" class="btn hot" id="ngo">Рассчитать сеть</button>
+        <div id="nplan-metrics"></div>
+        <details id="nplan-thresholds" hidden><summary>Пороги цены, лизинга и топлива</summary><div id="nplan-extra"></div></details>
+        <button type="button" class="btn" id="nplan-compare" aria-controls="tabs main">Сравнить типы ВС</button>
+      </section>
+    </div>
+
+    <details id="nplan-advanced" class="nplan-card">
+      <summary>Допущения расчёта</summary>
+      <div id="netleft">
+        <div class="field pair" id="nplan-layout">
+          <div id="nplan-layout-field"><label for="layout">Компоновка</label></div>
+          <div id="nplan-seats-field" hidden><label for="seatsv">Кресел</label></div>
+        </div>
+        <button class="mtoggle" id="ntoggle" aria-expanded="false">Параметры сети<span id="nsum"></span><i>▾</i></button>
+        <div class="grp2">Аэропорты</div>
+        <div class="chips" id="nchips"></div>
+        <details id="nratinghints" class="more" hidden>
+          <summary>Подсказка</summary>
+          <div class="note quiet" aria-live="polite"></div>
+        </details>
+        <div class="rv" style="margin-top:6px"><span id="nstat">щелчок по чипу — сделать базой, × — убрать</span></div>
+
+        <div class="grp2">Парк</div>
+        <div class="field">
+          <div><label for="nutil">Налёт на борт, ч/год<button type="button" class="hint" data-hk="nutil" aria-label="пояснение">i</button></label><input id="nutil" type="number" placeholder="—" step="1" min="1"></div>
+        </div>
+        <div class="field pair">
+          <div><label for="nkind">Тип сети<button type="button" class="hint" data-hk="nkind" aria-label="пояснение">i</button></label>
+            <select id="nkind"><option value="">по плечам</option><option value="shuttle">челнок от базы</option><option value="hub">хаб</option><option value="leisure">лоукост, курорты</option><option value="longhaul">дальний</option></select></div>
+          <div><label for="nwin">Окно базы, ч<button type="button" class="hint" data-hk="nwin" aria-label="пояснение">i</button></label><input id="nwin" type="number" placeholder="18" min="6" max="24" step="1"></div>
+        </div>
+        <div class="field"><label for="nlease"><span id="nleasel">Лизинг, EUR в месяц на борт</span><button type="button" class="hint" data-hk="nlease" aria-label="пояснение">i</button></label>
+          <input id="nlease" type="number" placeholder="—" step="1000"></div>
+        <div class="field"><label for="nage">Возраст борта, лет<button type="button" class="hint" data-hk="nage" aria-label="пояснение">i</button></label>
+          <input id="nage" type="number" placeholder="средний за срок службы" min="0" max="40" step="1"></div>
+        <details id="nleaseobs" class="more" hidden>
+          <summary>Ставка из публикации</summary>
+          <div class="note quiet"></div>
+        </details>
+        <div class="field pair">
+          <div><label for="nmfh"><span id="nmfhl">ТОиР, EUR/ч</span><button type="button" class="hint" data-hk="nmaint" aria-label="пояснение">i</button></label>
+            <input id="nmfh" type="number" placeholder="—" min="0" step="10"></div>
+          <div><label for="nmfc"><span id="nmfcl">ТОиР, EUR/цикл</span></label>
+            <input id="nmfc" type="number" placeholder="—" min="0" step="10"></div>
+        </div>
+        <div class="rv" style="margin-top:-4px"><span id="nmaintf"></span></div>
+
+        <!-- Линии, типы и допущения — во всплывающей панели справа (решение
+             221): в правой колонке таблица линий не помещалась, а частоты и
+             компоновку других типов задать было негде. Здесь — только вход. -->
+        <div class="grp2">Сеть подробно</div>
+        <div class="nopen">
+          <button class="btn" data-open="lines">Линии сети<span id="nlinesn"></span></button>
+          <button class="btn" data-open="types">Типы и парк<span id="ntypesn"></span></button>
+          <button class="btn" data-open="assume">Допущения рынка</button>
+        </div>
+        <div class="rv" style="margin:4px 0 12px"><span id="nsumline"></span></div>
+
+        <p class="rv"><a id="networklink" href="/network">Пример расчёта маршрутной сети</a></p>
+
+        <div class="grp2">Рабочее место</div>
+        <div class="field pair">
+          <div><button class="btn" id="nsave">Сохранить сеть</button></div>
+          <div><select id="nload"><option value="">— сохранённые —</option></select></div>
+        </div>
+      </div>
     </details>
-    <div class="hp nadd"><input id="nadd" class="pick" autocomplete="off" placeholder="добавить — код, название или щелчок по глобусу" title="Добавить аэропорт">
-      <div class="hits" id="naddh"></div></div>
-    <div class="rv" style="margin-top:6px"><span id="nstat">щелчок по чипу — сделать базой, × — убрать</span></div>
-
-    <div class="grp2">Парк</div>
-    <div class="field pair">
-      <div><label for="nfleet">Бортов</label><input id="nfleet" type="number" min="1" step="1" value="4"></div>
-      <div><label for="nutil">Налёт, ч/мес<button type="button" class="hint" data-hk="nutil" aria-label="пояснение">i</button></label><input id="nutil" type="number" placeholder="—" step="10"></div>
-    </div>
-    <div class="field pair">
-      <div><label for="nkind">Тип сети<button type="button" class="hint" data-hk="nkind" aria-label="пояснение">i</button></label>
-        <select id="nkind"><option value="">по плечам</option><option value="shuttle">челнок от базы</option><option value="hub">хаб</option><option value="leisure">лоукост, курорты</option><option value="longhaul">дальний</option></select></div>
-      <div><label for="nwin">Окно базы, ч<button type="button" class="hint" data-hk="nwin" aria-label="пояснение">i</button></label><input id="nwin" type="number" placeholder="18" min="6" max="24" step="1"></div>
-    </div>
-    <div class="field"><label for="nlease"><span id="nleasel">Лизинг, EUR в месяц на борт</span><button type="button" class="hint" data-hk="nlease" aria-label="пояснение">i</button></label>
-      <input id="nlease" type="number" placeholder="—" step="1000"></div>
-    <div class="field"><label for="nage">Возраст борта, лет<button type="button" class="hint" data-hk="nage" aria-label="пояснение">i</button></label>
-      <input id="nage" type="number" placeholder="средний за срок службы" min="0" max="40" step="1"></div>
-    <details id="nleaseobs" class="more" hidden>
-      <summary>Ставка из публикации</summary>
-      <div class="note quiet"></div>
-    </details>
-    <div class="field pair">
-      <div><label for="nmfh"><span id="nmfhl">ТОиР, EUR/ч</span><button type="button" class="hint" data-hk="nmaint" aria-label="пояснение">i</button></label>
-        <input id="nmfh" type="number" placeholder="—" min="0" step="10"></div>
-      <div><label for="nmfc"><span id="nmfcl">ТОиР, EUR/цикл</span></label>
-        <input id="nmfc" type="number" placeholder="—" min="0" step="10"></div>
-    </div>
-    <div class="rv" style="margin-top:-4px"><span id="nmaintf"></span></div>
-
-    <!-- Линии, типы и допущения — во всплывающей панели справа (решение
-         221): в правой колонке таблица линий не помещалась, а частоты и
-         компоновку других типов задать было негде. Здесь — только вход. -->
-    <div class="grp2">Сеть подробно</div>
-    <div class="nopen">
-      <button class="btn" data-open="lines">Линии сети<span id="nlinesn"></span></button>
-      <button class="btn" data-open="types">Типы и парк<span id="ntypesn"></span></button>
-      <button class="btn" data-open="assume">Допущения рынка</button>
-    </div>
-    <div class="rv" style="margin:4px 0 12px"><span id="nsumline"></span></div>
-
-    <div style="display:flex;align-items:center;gap:4px"><button class="btn hot" id="ngo" style="flex:1">Считать сеть</button><button type="button" class="hint" data-hk="ngo" aria-label="пояснение">i</button></div>
-
-    <p class="rv"><a id="networklink" href="/network">Пример расчёта маршрутной сети</a></p>
-
-    <div class="grp2">Рабочее место</div>
-    <div class="field pair">
-      <div><button class="btn" id="nsave">Сохранить сеть</button></div>
-      <div><select id="nload"><option value="">— сохранённые —</option></select></div>
-    </div>
-  </aside>
+  </section>
 
   <!-- Панель сети: линии, типы и парк, допущения. Выезжает справа поверх
        правой колонки; глобус слева виден — строка линии подсвечивает дугу.
@@ -1079,8 +1269,9 @@ for (const b of document.querySelectorAll("#langs button")) {
 const $ = s => document.querySelector(s);
 
 const networkExampleData = $("#network-example");
-const networkExample = networkExampleData?.dataset.fragment === location.hash
-  ? JSON.parse(networkExampleData.textContent) : null;
+const networkPreset = networkExampleData ? JSON.parse(networkExampleData.textContent) : null;
+const networkExample = networkExampleData?.dataset.fragment === location.hash ? networkPreset : null;
+const compactNetwork = matchMedia("(max-width:660px), (min-width:901px) and (max-width:1020px)");
 
 const DEV_PROBE = new URLSearchParams(location.search).getAll("probe").includes("dev");
 function probeUrl(path) {
@@ -1460,6 +1651,7 @@ function setPick(id, icao) {
 function acLabel(t) {
   // Как у аэропортов: код и имя. Кресла стоят в шапке справа и в
   // селекторе компоновки — здесь они повторялись бы третий раз.
+  if (NET.on && compactNetwork.matches) return t.icao;
   return `${t.icao}${t.name ? ` — ${t.name}` : ""}`;
 }
 function acTier(t) {
@@ -1689,7 +1881,6 @@ function setAc(icao, arenaLayout) {
   const changed = CHOSEN.ac !== t.icao;
   CHOSEN.ac = t.icao;
   if (changed) setLeaseObservation(null);
-  if (changed && NET.on) { NET.dirty = true; netChips(); }
   $("#ac").value = acLabel(t);
   markClear($("#ac"));
   $("#ac").title = `${t.icao}${t.name ? " — " + t.name : ""} · ${acTier(t)}`;
@@ -1698,6 +1889,7 @@ function setAc(icao, arenaLayout) {
     drawLayouts(t);
   }
   if (changed || !FBENCH || FBENCH.icao !== t.icao) benchLoad();
+  if (changed && NET.on && !NET.applying) netPlanEdit();
 }
 // Полоса перевозчиков США рядом с полями «Флот» (M11): чем заготовка
 // отличается от измеренного. Не подставляется в расчёт — только стоит
@@ -1723,7 +1915,7 @@ setHint("acage", _t("Возраст влияет на ТОиР сильнее в
 setHint("nkind", _t("От типа сети зависит годовой коэффициент к пиковому дню: зима, тяжёлое ТО, резерв, задержки. Подобран по Form 41 T-2 2025 у перевозчиков США: челнок 0,81, хаб 0,74, лоукост и курорты 0,52 (сильная сезонность), дальний 0,73. «По плечам» — челнок, а при среднем плече от 5 ч — дальний."));
 setHint("nwin", _t("Часы, когда база принимает и выпускает рейсы. 18 — с 06:00 до 24:00, типично при ночных ограничениях; без них 20–22. Короткому плечу окно режет налёт ступенькой: в окно влезает только целое число пар «туда-обратно». Пусто — 18."));
 setHint("nalpha", _t("Отраслевое правило, не измерение: при показателе 1 доля пассажиров пропорциональна доле частот, выше — перевес у того, кто летает чаще. Пусто — 1,3."));
-setHint("ngo", _t("ядро считает каждое плечо: первый раз — до минуты, дальше мгновенно"));
+setHint("ngo", _t("Считаем типовой год с постоянными недельными частотами, ценами билетов и загрузкой. Сезонные сборы аэропортов учитываем по числу дней действия каждой ставки."));
 
 // Значение, которое ушло в расчёт, — прямо в поле вместо «из справочника»,
 // бледным: поле пустое, число не задано вами, но видно, с чем считали.
@@ -1871,6 +2063,7 @@ async function bootGlobe(){
   $("#gzout").onclick = () => zoomBy(1 / 1.3);
   G.on("hover", e => {
     const el = $("#gpop");
+    if (!$("#net-line-card").hidden) return;
     // Наведение приходит и на точку, и на зону. Раньше для зоны
     // печаталось голое `e.id` — код вроде «LS» или «00» в чёрной плашке
     // посреди карты, который ничего не значит для смотрящего. Код без
@@ -1893,9 +2086,9 @@ async function bootGlobe(){
     el.style.top = Math.min(e.y + 14, box.height - el.offsetHeight - 10) + "px";
   }).on("leave", () => { $("#gpop").style.display = "none"; })
    .on("pick", e => {
-      if (NET.on) {                                   // сеть: точка — в чипы, дуга — выбор пары
-        if (e.kind === "airport") netAdd(e.id);
-        if (e.kind === "pair") { NET.sel = NET.sel === e.id ? null : e.id; netRender(); }
+      if (NET.on) {
+        if (e.kind === "pair") netLineCard.show(e.id,e.event);
+        if (e.kind === "airport" && !networkPicker.active) netAdd(e.id);
         return;
       }
       // Щелчки ПО ОЧЕРЕДИ: первый — откуда, второй — куда, третий снова
@@ -1975,7 +2168,7 @@ function visibleAirports(){
   // тридцать один российский аэропорт перечня сортировались последними
   // и на карту не попадали ни на каком приближении.
   for (const [k, a] of all) if (a.tier === 1 || a.watch) keep.add(k);
-  if (NET.on) for (const k of NET.airports) { const ic = netIcao(k); if (ic) keep.add(ic); }
+  if (NET.on) for (const k of (networkPicker.preview?.airports || NET.airports)) { const ic = netIcao(k); if (ic) keep.add(ic); }
   const rest = all
     .filter(([k]) => !keep.has(k))
     .sort((x, y) => (y[1].flights || 0) - (x[1].flights || 0))
@@ -2198,11 +2391,12 @@ async function boot(){
       $("#seatsv").value = (t.layout_default || {}).seats || t.seats_typical || "";
       markClear($("#seatsv")); $("#seatsv").focus();
     }
-    draw();
+    if (NET.on) netPlanEdit(); else draw();
   });
   drawCtx();
   const forecastNetwork = location.hash.startsWith("#network=");
-  if (!forecastRoute && !forecastNetwork && !networkExample) {
+  const directNetwork = QP.get("mode") === "net" || QP.get("net") === "1";
+  if (!forecastRoute && !forecastNetwork && !networkExample && !directNetwork) {
     readTicketLink(QP);
     draw();
   }
@@ -2215,14 +2409,14 @@ async function boot(){
   }
   if (networkExample) {
     await loadNetworkAirports(networkExample.airports);
-    setMode("net");
+    setMode("net", {seedExample: false});
     const missing = networkExample.airports.filter(code => !netApt(code));
     if (!ACS.some(t => t.icao === networkExample.ac && t.usable)) missing.push(networkExample.ac);
     if (missing.length) {
       NET.msg = _t("В расчётном справочнике отсутствуют") + " · " + missing.join(", ");
       netRender();
     } else {
-      netApply(networkExample);
+      netApply(networkExample, {plan: "example"});
     }
     return;
   }
@@ -2230,9 +2424,13 @@ async function boot(){
   if (forecastNetwork && await importForecastNetwork()) return;
   // Со страницы типа: «сравнить в сети» — режим сети и свой вариант в
   // сравнении рядом с исходным типом (решение 231).
-  if (QP.get("mode") === "net" || QP.get("net") === "1") {
-    setMode("net");
+  if (directNetwork) {
+    setMode("net", {seedExample: !["o", "d", "ac", "cmp"].some(key => QP.has(key))});
     const cmp = (QP.get("cmp") || "").toUpperCase().split(",").filter(x => ACS.some(t => t.icao === x && t.usable));
+    if (["base","fleet","type"].includes(QP.get("pick"))) {
+      networkPicker.open(QP.get("pick"));
+      return;
+    }
     if (cmp.length) { NET.cmp.types = [CHOSEN.ac, ...cmp.filter(x => x !== CHOSEN.ac)].slice(0, 5); drawerOpen("types"); }
   }
 }
@@ -2608,6 +2806,7 @@ $("#maplink").addEventListener("click", ev => {
 
 let timer = null, seq = 0, routePending = false;
 function draw(){
+  if (NET.on) return;
   setArenaLink();
   const my = ++seq;
   clearTimeout(timer);
@@ -2725,6 +2924,7 @@ const NOTICE_MESSAGES = [
   noticePattern("частоты без заданных — на остаток часов парка: {1} рейсов в неделю туда-обратно на {2} парах — часов не осталось, эти пары не летаются"),
   noticePattern("частоты без заданных — на остаток часов парка: {1} рейсов в неделю туда-обратно на {2} парах"),
   noticePattern("частоты не заданы — разложено поровну: {1} рейсов в неделю туда-обратно на каждой паре, сколько вывозит парк"),
+  noticePattern("На борт требуется {1} ч/год при лимите {2} ч/год. Увеличьте парк или сократите частоты."),
   noticePattern("налёт {1} ч/мес на борт выше принятого {2}: расписание с такими частотами {3} бортами не выполнить — либо больше бортов, либо меньше рейсов"),
   noticePattern("цена по формуле, а не по наблюдениям, на {1} плечах ({2}): рынок по ним не собран — точность см. в подписи цены плеча"),
   noticePattern("средний чек к минимуму — {1} (подобрано по билетам США, переход от минимума агрегатора — по {2} парам); своё число — в поле «Средний чек к минимальному»"),
@@ -2781,6 +2981,7 @@ const NOTICE_MESSAGES = [
   noticePattern("ставка ТОиР плеч неизвестна — состав сложен старой версией; пересчитайте сеть"),
   noticePattern("в сети не осталось ни одной пары с ценой и правом летать"),
   noticePattern("ни одна пара не летается: заданные частоты нулевые или заняли все часы парка — добавьте борты или уменьшите частоты"),
+  noticePattern("Парк из {1} ВС при налёте {2} ч/год на борт не обеспечит еженедельный оборот на каждой из {3} линий. Задайте частоты вручную или увеличьте парк."),
   noticePattern("{1} бортов при налёте {2} ч/мес не хватает даже на рейс в неделю на каждой из {3} пар — задайте частоты вручную (--freq) или увеличьте парк"),
   noticePattern("нет плеч — налёт не из чего считать"),
   noticePattern("рабочее место недоступно"),
@@ -4385,46 +4586,268 @@ $("#cur").addEventListener("change", e => { if (!setCur(e.target.value)) curOpti
 const NET = {on: false, airports: [], base: null, hubOnly: false, freqs: {}, fares: {},
              market: {}, res: null, sel: null, zones: "all", showRights: false,
              busy: false, dirty: true, msg: "", tset: {}, mode: "fleet", rep: {},
-             lsort: {k: "contrib", d: -1}, panel: null};
+             lsort: {k: "contrib", d: -1}, panel: null,
+             started: false, applying: false, plan: "own", offFreqs: {}};
 let NET_HINT_SEQ = 0;
 const NET_TABS = [["net", _t("Сеть")], ["ntypes", _t("Типы")], ["market", _t("Рынок")], ["nwarn", _t("Оговорки")]];
 let ROUTE_TABS_HTML = null;
 const netIcao = key => (APTS.find(x => x.key === key) || {}).icao;
 const netApt = key => APTS.find(x => x.key === key);
-const netFrequencyOff = key => NET.freqs[key] != null && NET.freqs[key] !== "" && +NET.freqs[key] === 0;
+// В сохранённых сетях, прогнозах и API налёт задан за средний месяц.
+const netAnnualHours = monthly => monthly == null || monthly === "" ? "" : monthly * 12;
+const netMonthlyHours = yearly => yearly === "" ? "" : yearly / 12;
+const netReversePair = key => key.split("-").reverse().join("-");
+const netFrequency = key => NET.freqs[key] ?? NET.freqs[netReversePair(key)];
+const netFrequencyOff = key => netFrequency(key) != null && netFrequency(key) !== "" && +netFrequency(key) === 0;
 const netUnusedLabel = key => netFrequencyOff(key) ? _t("выключена") : _t("нет цены");
 
-function setMode(mode){
+const netPlanDrafts = new Map();
+let routeAircraftForm = null, networkAircraftForm = null;
+const networkFields = [
+  [$("#ac").closest(".hp"), "#nplan-aircraft"], [$("#acgal"), "#nplan-aircraft"],
+  [$("#layout"), "#nplan-layout-field"], [$("#seatsv"), "#nplan-seats-field"],
+  [$("#kpi"), "#nplan-extra"]
+].map(([field, target]) => {
+  const place = document.createComment("route field");
+  field.before(place);
+  return {field, target, place};
+});
+function netMoveFields(net) {
+  for (const {field, target, place} of networkFields) {
+    const node = field.closest(".cl") || field;
+    if (net) $(target).append(node); else place.after(node);
+  }
+  const type = ACS.find(t => t.icao === CHOSEN.ac);
+  if (type) $("#ac").value = acLabel(type);
+}
+function netAircraftForm() {
+  return {ac: CHOSEN.ac, layout: CHOSEN.op, seats: $("#seatsv").value, age: $("#acage").value,
+    month: $("#month").value, lease_observation: leaseObservationId()};
+}
+function netApplyAircraft(st) {
+  if (st.ac && ACS.some(t => t.icao === st.ac)) setAc(st.ac);
+  setLeaseObservation(st.lease_observation || null);
+  setAircraftAge(st.age);
+  const layout = $("#layout");
+  if (st.layout && [...layout.options].some(option => option.value === st.layout)) {
+    layout.value = CHOSEN.op = st.layout;
+    $("#seatsv").value = st.seats || "";
+    $("#seatsv").style.display = st.layout === "own" ? "" : "none";
+    markClear($("#seatsv"));
+  }
+  if (!NET.on && Object.hasOwn(st, "month")) $("#month").value = st.month ?? "";
+}
+function netUsePlan(plan, first = false) {
+  if (!first && plan === NET.plan) return;
+  if (!first) {
+    const forecast = $("#dforecast").hidden ? null : {
+      state: structuredClone(FORECAST_NET), note: $("#dforecastnote").textContent
+    };
+    netPlanDrafts.set(NET.plan, {state: structuredClone(netState()), forecast});
+  }
+  const draft = netPlanDrafts.get(plan);
+  const forecast = draft?.forecast;
+  Object.assign(FORECAST_NET, forecast?.state || {groups: [], active: null, year: null, savedName: ""});
+  $("#dforecast").hidden = !forecast;
+  if (forecast) {
+    renderForecastNetworkPicker(FORECAST_NET.groups);
+    $("#dfleet").value = FORECAST_NET.active ?? "";
+    $("#dforecastnote").textContent = forecast.note;
+  }
+  const state = draft?.state || (plan === "example" ? networkPreset : {
+    airports: [], ac: routeAircraftForm?.ac || CHOSEN.ac, fleet: 2, hub_only: true,
+    layout: "*", types: []
+  });
+  if (state) netApply(state, {run: false, plan});
+}
+function setMode(mode, {seedExample = true} = {}){
   const net = mode === "net";
   if (net === NET.on) return;
+  netLineCard.close();
   loaderHide(net ? "route" : "net");
+  if (!net && networkPicker.active) networkPicker.close();
   NET.on = net;
   document.body.classList.toggle("net", net);
+  netMoveFields(net);
   $("#gfit").textContent = net ? _t("по сети") : _t("по маршруту");
   $("#gfit").title = net ? _t("приблизить к сети") : _t("приблизить к маршруту");
   document.querySelectorAll("#mode button").forEach(b =>
     b.setAttribute("aria-selected", String(b.dataset.mode === mode)));
   if (ROUTE_TABS_HTML === null) ROUTE_TABS_HTML = $("#tabs").innerHTML;
   if (net) {
-    if (!NET.airports.length) {
-      NET.airports = [CHOSEN.o, CHOSEN.d].filter(Boolean);
-      NET.base = NET.airports[0] || null;
+    routeAircraftForm = netAircraftForm();
+    clearTimeout(timer);
+    if (networkAircraftForm) {
+      NET.applying = true;
+      netApplyAircraft(networkAircraftForm);
+      NET.applying = false;
     }
     $("#tabs").innerHTML = NET_TABS.map(([k, t], i) =>
       `<button data-tab="${k}" aria-selected="${i === 0}">${t}</button>`).join("");
-    bindTabs(); netChips(); netRender(); netZonesApply(); netLoadList();
+    bindTabs();
+    if (!NET.started) {
+      NET.started = true;
+      if (seedExample && networkPreset && networkPreset.airports.every(netApt) &&
+          ACS.some(t => t.icao === networkPreset.ac && t.usable)) {
+        netUsePlan("example", true);
+      } else {
+        NET.airports = [...new Set([CHOSEN.o, CHOSEN.d].filter(Boolean))];
+        NET.base = NET.airports[0] || null;
+      }
+    }
+    netChips(); netRender(); netZonesApply(); netLoadList(); netFit();
     const progress = NET.progress || NET.cmp.progress;
     if (progress) loaderShow(progress);
   } else {
+    clearTimeout(NET_TIMER); NET_TIMER = null;
+    networkAircraftForm = netAircraftForm();
+    if (routeAircraftForm) netApplyAircraft(routeAircraftForm);
+    drawerClose();
     $("#tabs").innerHTML = ROUTE_TABS_HTML; bindTabs();
     $("#globe").classList.remove("closedonly");
     $("#gzones").textContent = _t("зоны");
-    if (LAST) render(LAST); else draw();
+    if (LAST) render(LAST);
+    draw();
     if (routePending) loaderShow(null, "route");
     drawGlobe();
   }
 }
 document.querySelectorAll("#mode button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+function netPlanPairs() {
+  if (!NET.base) return [];
+  if (NET.hubOnly) return NET.airports.filter(code => code !== NET.base).map(code => `${NET.base}-${code}`);
+  return NET.airports.flatMap((a, i) => NET.airports.slice(i + 1).map(b => `${a}-${b}`));
+}
+function netPlanEdit(airports = false) {
+  clearTimeout(NET_TIMER); NET_TIMER = null;
+  if (NET.busy) {
+    ++NET_SEQ;
+    NET.busy = false; NET.progress = null;
+    loaderHide("net");
+  }
+  NET.dirty = true; NET.msg = "";
+  if (airports) netChips();
+  netRender();
+}
+function netPlanSetFrequency(key, value) {
+  const reverse = netReversePair(key);
+  const pair = [key, reverse].sort()[0];
+  if (value === "0" && !netFrequencyOff(key)) NET.offFreqs[pair] = netFrequency(key) ?? "";
+  delete NET.freqs[reverse];
+  if (value === "") delete NET.freqs[key];
+  else NET.freqs[key] = value;
+  netPlanEdit();
+}
+let netPlanRowsHTML = "";
+function netPlanRender() {
+  const keys = netPlanPairs(), selected = keys.filter(key => !netFrequencyOff(key));
+  const base = $("#nplan-base");
+  const options = NET.airports.map(key => {
+    const airport = netApt(key);
+    const label = airport ? aptLabel(airport) : key;
+    return `<option value="${escA(key)}" title="${escA(label)}">${esc(compactNetwork.matches ? key : label)}</option>`;
+  }).join("");
+  const baseHTML = options || '<option value="">—</option>';
+  $("#nadd").placeholder = NET.base ? _t("Добавить аэропорт") : _t("Добавьте базовый аэропорт");
+  if (base.dataset.options !== baseHTML) { base.innerHTML = baseHTML; base.dataset.options = baseHTML; }
+  base.disabled = NET.airports.length === 0;
+  base.value = NET.base || "";
+  $("#nplan-topology").value = NET.hubOnly ? "base" : "all";
+  $("#nplan-seats-field").hidden = CHOSEN.op !== "own";
+  $("#nplan-example").hidden = !networkPreset;
+  networkPicker.editor();
+  for (const kind of ["example", "own", "copy"]) $("#nplan-" + kind).setAttribute("aria-pressed", String(NET.plan === kind));
+  $("#nplan-table").hidden = !keys.length;
+  $("#nplan-thresholds").hidden = !NET.res?.network;
+  const html = keys.map(key => {
+    const attr = escA(key), off = netFrequencyOff(key);
+    return `<tr data-pair="${attr}"${off ? ' class="nplan-off"' : ""}><td>${netLineButton(key)}</td><td>${
+      off ? `<span>${esc(_t("выключена"))}</span>`
+        : `<input type="number" min="0" step="1" inputmode="numeric" data-plan-freq="${attr}"
+            value="${escA(netFrequency(key) ?? "")}" placeholder="${escA(_t("Авто"))}"
+            aria-label="${escA(_t("Оборотов в неделю") + " · " + key)}">`}</td>
+      <td><label class="nplan-toggle"><input type="checkbox" data-plan-enable="${attr}"${off ? "" : " checked"}
+        aria-label="${escA(_t("Включить линию") + " · " + key)}"></label></td></tr>`;
+  }).join("");
+  if (netPlanRowsHTML !== html) {
+    const active = document.activeElement;
+    const focusKey = active?.dataset.planEnable || active?.dataset.planFreq;
+    const rows = $("#nplan-rows");
+    rows.innerHTML = netPlanRowsHTML = html;
+    if (focusKey) [...rows.querySelectorAll(active.dataset.planFreq && !netFrequencyOff(focusKey)
+      ? "[data-plan-freq]" : "[data-plan-enable]")]
+      .find(node => (node.dataset.planEnable || node.dataset.planFreq) === focusKey)?.focus({preventScroll: true});
+  }
+  const run = $("#ngo"), message = $("#nplan-status"), n = NET.res?.network;
+  const fleetValid = $("#nfleet").validity.valid;
+  run.disabled = NET.busy || !selected.length || !fleetValid;
+  $("#nplan-compare").disabled = run.disabled || NET.cmp.busy;
+  run.textContent = NET.busy ? _t("Считаем сеть…") :
+    NET.msg ? _t("Повторить расчёт") : NET.res ? _t("Пересчитать сеть") : _t("Рассчитать сеть");
+  const progress = NET.progress;
+  if (NET.busy) message.textContent = progress?.total
+    ? `${progress.done} / ${progress.total} ${_t("пар посчитано")}` : _t("Считаем сеть…");
+  else if (NET.msg) message.textContent = NET.msg;
+  else if (!NET.base) message.textContent = _t("Добавьте базовый аэропорт");
+  else if (!keys.length) message.textContent = _t("Добавьте аэропорт назначения");
+  else if (!selected.length) message.textContent = _t("Включите хотя бы одну линию");
+  else if (!fleetValid) message.textContent = _t("Укажите число бортов");
+  else if (n && NET.dirty) message.textContent = _t("Параметры изменены. Ниже предыдущий расчёт.");
+  else if (NET.res && !n) message.textContent = _t("Подробности ограничений доступны в сводке сети.");
+  else {
+    const frequencies = n ? n.pairs.map(pair => pair.freq_week) : selected.map(netFrequency);
+    const total = frequencies.every(value => value != null && value !== "")
+      ? f0(frequencies.reduce((sum, value) => sum + Number(value), 0)) : _t("Авто");
+    message.innerHTML = `<div class="nplan-counts">
+      <span>${esc(n ? _t("Линий в сети") : _t("Выбрано линий"))} <b>${n ? n.pairs.length : selected.length} ${esc(_t("из"))} ${keys.length}</b></span>
+      <span>${esc(_t("Оборотов в неделю"))} <b>${esc(total)}</b></span></div>`;
+  }
+  const pending = '<dd class="pending">—</dd>';
+  const lf = n?.lf_ref ?? netLoadFactor();
+  const over = n && n.annual.hours_used > n.fleet * n.annual.util_h * 1.0001;
+  $("#nplan-metrics").innerHTML = `<dl class="nplan-values">
+    <div><dt>${NET.pickDemand ? networkPicker.demandLabel : esc(_t("Итог за год при загрузке")) + " " + netLoadText(lf)}</dt>
+      ${!n ? pending : `<dd class="${n.annual.profit_at_ref < 0 ? "neg" : ""}">${kNum(n.annual.profit_at_ref)} <small>${kUnit(n.annual.profit_at_ref)} ${CUR.code}</small></dd>`}</div>
+    <div><dt>${esc(_t("Безубыточная загрузка"))}</dt>
+      ${!n ? pending : n.breakeven_lf == null ? `<dd class="unreachable neg">${esc(_t("не окупается даже полными бортами"))}</dd>`
+        : `<dd>${fUpTo1(n.breakeven_lf * 100)}<small>%</small></dd>`}</div>
+    <div><dt>${esc(_t("Налёт на борт в год"))}</dt>
+      ${!n ? pending : `<dd class="${over ? "neg" : ""}">${f0(n.annual.hours_used / n.fleet)} <small>${_t("из")} ${f0(n.annual.util_h)} ${_t("ч")}</small></dd>`}</div>
+    </dl>`;
+}
+compactNetwork.addEventListener("change", () => {
+  if (!NET.on) return;
+  const type = ACS.find(t => t.icao === CHOSEN.ac);
+  if (type && document.activeElement !== $("#ac")) $("#ac").value = acLabel(type);
+  netPlanRender();
+});
+$("#nplan-compare").onclick = () => {
+  const tab = $('#tabs [data-tab="ntypes"]');
+  tab.click();
+  $("#main").scrollTop = 0;
+  tab.focus({preventScroll:true});
+  tab.scrollIntoView({block:"start"});
+};
+$("#nplan-example").onclick = () => netUsePlan("example");
+$("#nplan-own").onclick = () => netUsePlan("own");
+$("#nplan-base").onchange = e => { NET.base = e.target.value; netPlanEdit(true); };
+$("#nplan-topology").onchange = e => {
+  NET.hubOnly = e.target.value === "base";
+  netPlanEdit(true);
+};
+$("#nplan-rows").addEventListener("change", e => {
+  const key = e.target.dataset.planEnable || e.target.dataset.planFreq;
+  if (!key) return;
+  if (e.target.dataset.planEnable) {
+    const prior = NET.offFreqs[[key, netReversePair(key)].sort()[0]];
+    netPlanSetFrequency(key, e.target.checked ? prior ?? "" : "0");
+  } else if (e.target.validity.valid && (e.target.value === "" || Number.isSafeInteger(e.target.valueAsNumber))) {
+    netPlanSetFrequency(key, e.target.value === "" ? "" : String(e.target.valueAsNumber));
+  } else {
+    e.target.value = netFrequency(key) ?? "";
+  }
+});
 
 // ── аэропорты ───────────────────────────────────────────────────────────
 function netAdd(icaoOrKey){
@@ -4432,7 +4855,7 @@ function netAdd(icaoOrKey){
   if (!a || NET.airports.includes(a.key)) return;
   NET.airports.push(a.key);
   if (!NET.base) NET.base = a.key;
-  NET.dirty = true; netChips(); netRender();
+  netPlanEdit(true);
 }
 function netChips(){
   const box = $("#nchips");
@@ -4447,7 +4870,7 @@ function netChips(){
       NET.airports = NET.airports.filter(k => k !== e.target.dataset.x);
       if (NET.base === e.target.dataset.x) NET.base = NET.airports[0] || null;
     } else NET.base = el.dataset.k;
-    NET.dirty = true; netChips(); netRender();
+    netPlanEdit(true);
   });
   netLoadMarketHints();
   const n = NET.airports.length, pairs = NET.hubOnly ? Math.max(0, n - 1) : n * (n - 1) / 2;
@@ -4455,8 +4878,6 @@ function netChips(){
   $("#nstat").textContent = r && !NET.dirty
     ? `${pairs} ${_t("пар · в сети")} ${(r.network ? r.network.pairs.length : 0)} · ${_t("отсечено")} ${pairs - (r.network ? r.network.pairs.length : 0)}`
     : `${pairs} ${NET.hubOnly ? _t("пар от базы") : _t("пар")} · ${_t("щелчок по чипу — сделать базой, × — убрать")}`;
-  $("#ngo").classList.toggle("hot", NET.dirty);
-  $("#ngo").textContent = NET.dirty ? _t("Считать сеть") : _t("Пересчитать");
   drawGlobe();
 }
 
@@ -4546,13 +4967,17 @@ function netParams(){
     operator: ["*", "max", "own"].includes(CHOSEN.op) ? "*" : CHOSEN.op,
     fleet: $("#nfleet").value || "1", lf: netLoadFactor(),
     fare_mult: (+$("#nmult").value / 100).toFixed(2), fare_conv: $("#nconv").value || "",
-    month: $("#month").value, age: $("#acage").value || ""});
+    period: "year", age: $("#acage").value || ""});
   if (NET.hubOnly) p.set("hub_only", "1");
+  if (NET.pickDemand) {
+    p.set("pick_pax", NET.pickDemand.pax);
+    p.set("pick_share", NET.pickDemand.share / 100);
+  }
   // Компоновка шапки — и в сети: «по сертификату» и «своя» уходят числом
   // кресел. Прежде сеть их не получала и считала по типовой.
   const seats = seatsParam(); if (seats) p.set("seats", String(seats));
   if ($("#nalpha").value !== "") p.set("alpha", $("#nalpha").value);
-  if ($("#nutil").value !== "") p.set("util_h", $("#nutil").value);
+  if ($("#nutil").value !== "") p.set("util_h", netMonthlyHours($("#nutil").value));
   if ($("#nkind").value !== "") p.set("net_kind", $("#nkind").value);
   if ($("#nwin").value !== "") p.set("window_h", $("#nwin").value);
   if ($("#nlease").value !== "") p.set("lease", String(Math.round(toEur($("#nlease").value))));
@@ -4583,7 +5008,7 @@ function tsetQ(){
     if (t === CHOSEN.ac) continue;
     const v = NET.tset[t] || {}, kv = [];
     for (const k of ["fleet", "seats", "lease", "util_h", "maint_fh", "maint_fc"])
-      if (v[k] !== "" && v[k] != null && isFinite(+v[k])) kv.push(`${k}=${Math.round(+v[k])}`);
+      if (v[k] !== "" && v[k] != null && isFinite(+v[k])) kv.push(`${k}=${k === "util_h" ? +v[k] : Math.round(+v[k])}`);
     if (kv.length) out.push(`${t}:${kv.join(";")}`);
   }
   return out.join("|");
@@ -4599,12 +5024,19 @@ function netCmpParams(report){
   return p;
 }
 let NET_SEQ = 0, NET_TIMER = null;
-async function netRun(){
+async function netRun({reveal = false} = {}){
+  clearTimeout(NET_TIMER); NET_TIMER = null;
   const my = ++NET_SEQ;
   if (NET.airports.length < 2 || !NET.base) {
     NET.busy = false; NET.progress = null; loaderHide();
     NET.msg = _t("нужны хотя бы два аэропорта и база"); netRender(); return;
   }
+  if (!$("#nfleet").validity.valid || !netPlanPairs().some(key => !netFrequencyOff(key))) {
+    NET.busy = false; NET.progress = null; loaderHide("net");
+    NET.msg = $("#nfleet").validity.valid ? _t("Включите хотя бы одну линию") : _t("Укажите число бортов");
+    netRender(); return;
+  }
+  const inputs = netParams();
   NET.busy = true; NET.msg = ""; NET.progress = null; netRender();
   const t0 = performance.now();
   let r;
@@ -4613,7 +5045,7 @@ async function netRun(){
   // обогнать (my !== NET_SEQ), просто бросается.
   for (;;) {
     try {
-      const resp = await fetchNetwork("/api/network", netParams());
+      const resp = await fetchNetwork("/api/network", inputs);
       r = await resp.json();
       if (resp.status === 429) r = {error: r.error};
     } catch (e) { r = {error: _t("Сервер не ответил")}; }
@@ -4643,21 +5075,22 @@ async function netRun(){
   }
   NET.msg = noticeText(r?.error);
   NET.ms = Math.round(performance.now() - t0);
-  netChips(); netRender(); netFit();
+  netChips(); netRender();
+  if (NET.on) {
+    netFit();
+    if (reveal && matchMedia("(max-width:900px)").matches) $("#nplan-result").scrollIntoView({block: "nearest"});
+  }
 }
 // Парк, цена, частоты, загрузка — на лету, пока состав не менялся.
 function netSoft(){
-  if (NET.busy && NET.hubOnly) {
-    // Ввели правку, пока считались исходные плечи из прогноза.
-    ++NET_SEQ;
-    clearTimeout(NET_TIMER); NET_TIMER = setTimeout(netRun, 250);
-    return;
-  }
-  if (NET.dirty || !NET.res) { netRender(); return; }
-  clearTimeout(NET_TIMER); NET_TIMER = setTimeout(netRun, 250);
+  const replay = NET_TIMER !== null || (NET.busy ? NET.hubOnly : Boolean(NET.res && !NET.dirty));
+  netPlanEdit();
+  if (replay) NET_TIMER = setTimeout(netRun, 250);
 }
-$("#ngo").onclick = netRun;
-["nfleet", "nutil", "nlease", "nmfh", "nmfc", "nconv", "nalpha", "nwin"].forEach(id => $("#" + id).addEventListener("input", netSoft));
+$("#ngo").onclick = () => netRun({reveal: true});
+$("#nfleet").addEventListener("input", () => { if (!NET.applying) netPlanEdit(); });
+$("#seatsv").addEventListener("input", () => { if (NET.on && !NET.applying) netPlanEdit(); });
+["nutil", "nlease", "nmfh", "nmfc", "nconv", "nalpha", "nwin"].forEach(id => $("#" + id).addEventListener("input", netSoft));
 $("#acage").addEventListener("input", () => { setAircraftAge($("#acage").value); if (NET.on) netSoft(); });
 $("#nage").addEventListener("input", () => { setAircraftAge($("#nage").value); if (NET.on) netSoft(); else draw(); });
 setHint("nage", _t("Возраст для ТОиР и подбора лизинга: 0 — новый борт. Пусто — возрастная категория карточки для лизинга и средний возраст для ТОиР."));
@@ -4693,8 +5126,6 @@ function rmodeApply(){
 [["rshare", "share"], ["relast", "elasticity"], ["rminf", "min_freq"], ["rres", "reserve"]].forEach(([id, k]) =>
   $("#" + id).addEventListener("input", () => { NET.rep[k] = $("#" + id).value; if (NET.panel !== "assume") netRender(); }));
 rmodeApply();
-$("#ac").addEventListener("change", () => { NET.dirty = true; netChips(); });
-$("#month").addEventListener("change", () => { NET.dirty = true; netChips(); });
 $("#ntoggle").onclick = () => {
   const open = $("#netleft").classList.toggle("open");
   $("#ntoggle").setAttribute("aria-expanded", String(open));
@@ -4705,17 +5136,20 @@ const pct = x => x == null ? "—" : `${Math.round(x * 100)}%`;
 const netPair = key => NET.res && NET.res.pairs.find(p => `${p.a}-${p.b}` === key);
 function netRender(){
   if (!NET.on) return;
+  netLineCard.close();
+  if (networkPicker.active) { networkPicker.repaint(); return; }
   const r = NET.res, n = r && r.network;
+  netPlanRender();
   $("#nsum").textContent = `${NET.airports.length} ${_t("аэроп.")} · ${$("#nfleet").value} × ${CHOSEN.ac}`;
   $("#hdr").textContent = `${_t("база")} ${NET.base || "—"} · ${NET.airports.length} ${_t("аэропортов")}${
     r ? ` · ${r.pairs.length} ${_t("пар · в сети")} ${n ? n.pairs.length : 0}` : ""}${curLine()}`;
-  // Пять чисел над глобусом — ответ обращением (решение 154).
+  // Дополнительные пороги в раскрывающемся блоке правой карточки.
   const k = $("#kpi"); k.classList.add("net");
   if (!n) {
     const pr = NET.progress;
     k.innerHTML = kpiCell(_t("Сеть"), NET.busy ? (pr && pr.total ? `${pr.done} / ${pr.total}` : _t("считаю…")) : "—",
       NET.busy ? (pr && pr.total ? `${_t("пар посчитано")}${pr.last ? " · " + pr.last : ""}` : _t("ядро считает каждое плечо: первый раз — до минуты, дальше мгновенно"))
-               : (NET.msg || (NET.dirty ? _t("нажмите «Считать сеть»") : "")), !!NET.msg)
+               : (NET.msg || (NET.dirty ? _t("нажмите «Рассчитать сеть»") : "")), !!NET.msg)
       + kpiCell(_t("Парк"), `${$("#nfleet").value} × ${esc(CHOSEN.ac)}`, "", false)
       + kpiCell(_t("Цена"), `× ${f2(+$("#nmult").value / 100)}`, _t("наша цена к рынку"), false)
       + kpiCell(_t("Загрузка"), netLoadText(netLoadFactor()), _t("расчётная"), false)
@@ -4723,10 +5157,10 @@ function netRender(){
   } else {
     const lf = n.lf_ref;
     k.innerHTML =
-      kpiCell(_t("Безубыточная загрузка"), n.breakeven_lf == null ? _t("нет") : `${(n.breakeven_lf * 100).toLocaleString(LOCALE, {maximumFractionDigits: 1})}<small>%</small>`,
+      kpiCell(_t("Безубыточная загрузка"), n.breakeven_lf == null ? _t("нет") : `${fUpTo1(n.breakeven_lf * 100)}<small>%</small>`,
         n.breakeven_lf == null ? _t("не окупается даже полными бортами") : _t("сеть в нуле"), n.breakeven_lf == null || n.breakeven_lf > 0.95)
-      + kpiCell(`${_t("При")} ${netLoadText(lf)}`, `<span class="${n.profit_at_ref < 0 ? "neg" : ""}">${kNum(n.profit_at_ref)}</span><small>${kUnit(n.profit_at_ref)} ${CUR.code}/${_t("мес")}</small>`,
-        `${_t("лизинг парка")} ${kMoney(n.fleet * n.lease_eur_month)}`, n.profit_at_ref < 0)
+      + kpiCell(`${_t("При")} ${netLoadText(lf)}`, `<span class="${n.annual.profit_at_ref < 0 ? "neg" : ""}">${kNum(n.annual.profit_at_ref)}</span><small>${kUnit(n.annual.profit_at_ref)} ${CUR.code}/${_t("год")}</small>`,
+        `${_t("лизинг парка")} ${kMoney(n.annual.fleet_lease)}`, n.annual.profit_at_ref < 0)
       + kpiCell(_t("Цена в ноль"), n.fare_mult_breakeven == null ? "—" : `× ${f2(n.fare_mult_breakeven)}`,
         `${_t("наша цена к рынку")} × ${f2(n.fare_mult)}`, n.fare_mult_breakeven != null && n.fare_mult_breakeven > n.fare_mult)
       + kpiCell(_t("Лизинг в ноль"), n.lease_breakeven == null ? "—" : `${kNum(n.lease_breakeven)}<small>${kUnit(n.lease_breakeven)}/${_t("мес")}</small>`,
@@ -4738,10 +5172,6 @@ function netRender(){
   const tab = (document.querySelector("#tabs [aria-selected=true]") || {}).dataset?.tab || "net";
   $("#main").innerHTML = ({net: tabNet, ntypes: tabNetTypes, market: tabMarket, nwarn: tabNetWarn}[tab] || tabNet)();
   if (tab === "ntypes") bindNetTypes();
-  $("#main").querySelectorAll("tr[data-pair]").forEach(tr => tr.onclick = e => {
-    if (e.target.tagName === "INPUT") return;
-    NET.sel = NET.sel === tr.dataset.pair ? null : tr.dataset.pair; netRender();
-  });
   $("#main").querySelectorAll("[data-open]").forEach(b => b.onclick = e => { e.preventDefault(); drawerOpen(b.dataset.open); });
   $("#main").querySelectorAll("input.nfare").forEach(inp => inp.addEventListener("change", () => {
     NET.fares[inp.dataset.k] = inp.value; netSoft(); }));
@@ -4768,7 +5198,7 @@ function netFleetHints(){
   leaseObservationNotice(fl && fl.lease_observation, true, NET.msg || "");
   const P = FLEET_PROV();
   $("#nlease").placeholder = fl && fl.lease_eur_month != null ? m0(fl.lease_eur_month) : "—";
-  $("#nutil").placeholder = fl && fl.util_h_month != null ? f0(fl.util_h_month) : "—";
+  $("#nutil").placeholder = fl && fl.util_h_month != null ? f0(netAnnualHours(fl.util_h_month)) : "—";
   setHint("nlease", fl && fl.lease_eur_month != null
     ? `${_t("В расчёте")}: <b>${m0(fl.lease_eur_month)} ${CUR.code}</b> ${_t("на борт в месяц")} — ${esc(fl.lease_observation && fl.lease_observation.applied ? _t("из публикации") : P[fl.lease_prov] || fl.lease_prov || "")}.<br>${_t("ноль в лизинге — борт уже оплачен, владение не начисляется")}`
     : _t("ставка типа появится после расчёта"));
@@ -4794,7 +5224,7 @@ function netFleetHints(){
         _t("Меняется без пересборки сети: разница ложится в постоянную часть каждого рейса.")}`
     : _t("ставка типа появится после расчёта"));
   setHint("nutil", fl && fl.util_h_month != null
-    ? `${_t("В расчёте")}: <b>${f0(fl.util_h_month)} ${_t("ч/мес")}</b> — ${fl.util_prov === "derived" && fl.util_note
+    ? `${_t("В расчёте")}: <b>${f0(netAnnualHours(fl.util_h_month))} ${_t("ч/год")}</b> — ${fl.util_prov === "derived" && fl.util_note
         ? esc(fl.util_note) : esc(P[fl.util_prov] || fl.util_prov || "")}.${fl.crews_per_ac != null
         ? `<br>${_t("Экипажей на борт")}: <b>${f1(fl.crews_per_ac)}</b> (${_t("по два пилота, налёт пилота")} ${f0(fl.pilot_h)} ${_t("ч в год, без резерва на отпуска и обучение")})` : ""}<br>${
         _t("Пусто — налёт из плеч сети: пиковый день по окну базы × годовой коэффициент типа сети.")}`
@@ -4845,40 +5275,44 @@ async function netCmpRun() {
     if (!(r && r.pending)) break;
     NET.cmp.progress = r.progress; netRender(); loaderShow(r.progress);
     await new Promise(res => setTimeout(res, 1500));
-    if (my !== NETCMP_SEQ) { loaderHide(); return; }
+    if (my !== NETCMP_SEQ) return;
   }
   loaderHide();
   NET.cmp.busy = false; NET.cmp.progress = null;
-  if (r && r.rows) { NET.cmp.res = r; NET.cmp.key = netCmpParams(false).toString(); }
+  if (r && r.rows) { NET.cmp.res = r; NET.cmp.key = p.toString(); }
   NET.cmp.msg = noticeText(r?.error);
   NET.cmp.ms = Math.round(performance.now() - t0);
   netRender();
 }
+function netCmpLabel(types) {
+  return types.length === 1 ? `${_t("Рассчитать сеть")} · ${esc(types[0])}`
+    : `${_t("Сравнить типы ВС")} (${types.length})`;
+}
 function tabNetTypes() {
   const c = NET.cmp, types = netCmpTypes(), geo = i => (ACS.find(x => x.icao === i) || {}).geom;
-  let h = `<p class="lede">${_t("Сначала выберите типы, потом посчитайте ту же сеть на каждом: аэропорты, база, цена, загрузка и частоты общие. Борты, компоновка и ставки каждого типа — в панели")} <a href="#" data-open="types">${_t("«Типы и парк»")}</a>; ${_t("не заданы — у типа в шапке поля слева, у остальных бортов столько же, ставки из справочника.")}</p>
+  let h = `<p class="lede">${NET.pickDemand?_t("Одинаковые линии и частоты. Загрузка ограничена спросом."):_t("Выберите до пяти типов ВС. При одинаковой загрузке большему самолёту нужно больше пассажиров.")} <a href="#" data-open="types">${_t("«Типы и парк»")}</a></p>
     <div class="chips" id="ncmpchips">${types.map(i => {
       const g = geo(i);
       return `<span class="chip${i === CHOSEN.ac ? " base" : ""}" title="${esc(i)}">${g ? silhouette(g, silK(g, 22)) : ""}${esc(acShort(i))}${
-        i === CHOSEN.ac ? `<i>${_t("в шапке")}</i>` : ""}<s data-rm="${esc(i)}" title="${_t("убрать")}">×</s></span>`;
+        i === CHOSEN.ac ? `<i>${_t("выбран")}</i>` : ""}<s data-rm="${esc(i)}" title="${_t("убрать")}">×</s></span>`;
     }).join("")}</div>
-    <div class="field pair" style="margin-top:8px">
-      <div class="hp"><input id="ncmpadd" class="pick" autocomplete="off" placeholder="${_t("добавить тип — код или название")}"><div class="hits" id="ncmphits"></div></div>
+    <div class="field ncmp-fields">
+      <div class="hp"><input id="ncmpadd" class="pick" autocomplete="off" placeholder="${_t("Добавить тип ВС")}" aria-label="${_t("добавить тип — код или название")}"><div class="hits" id="ncmphits"></div></div>
       <div style="display:flex;gap:6px"><button class="btn" id="ncmpgal">✈ ${_t("по силуэту")}</button>
         <button class="btn" id="ncmpown" title="${_t("создать свой тип на основе этого и добавить в сравнение")}">✎ ${_t("свой тип")}</button></div></div>`;
   const sug = netCmpSuggest();
-  if (sug.length) h += `<div class="rv" style="margin:2px 0 8px">${_t("добавить:")} ${sug.map(i =>
+  if (sug.length) h += `<div class="rv ncmp-suggestions">${_t("добавить:")} ${sug.map(i =>
       `<button class="chipb" data-add="${esc(i)}">${esc(i)}</button>`).join(" ")}</div>`;
-  h += `<div style="display:flex;gap:6px;margin:6px 0 10px"><button class="btn hot" id="ncmpgo" style="flex:1"${c.busy ? " disabled" : ""}>${
+  h += `<div style="display:flex;gap:6px;margin:6px 0 10px"><button class="btn hot" id="ncmpgo"${c.busy ? " disabled" : ""}>${
       c.busy ? (c.progress && c.progress.total ? `${c.progress.done} / ${c.progress.total} ${_t("пар посчитано")}` : _t("считаю…"))
-             : `${_t("Сравнить сеть на")} ${types.length} ${_t("типах")}`}</button></div>`;
+             : netCmpLabel(types)}</button></div>`;
   if (c.msg) h += `<div class="note"><b>${_t("Не посчитать.")}</b> ${esc(c.msg)}</div>`;
   const r = c.res;
   if (!r) return h + `<p class="lede">${_t("Первый расчёт сети на типе — до минуты: ядро считает каждое плечо. Дальше — из кэша.")}</p>`;
   const stale = c.key !== netCmpParams(false).toString();
   if (stale) h += `<div class="note quiet">${_t("Сеть или список типов изменились после расчёта — нажмите «Сравнить», чтобы обновить.")}</div>`;
   const ok = r.rows.filter(x => x.status === "ok");
-  const bestP = ok.slice().sort((a, b) => b.profit_at_ref - a.profit_at_ref)[0];
+  const bestP = ok.slice().sort((a, b) => b.annual.profit_at_ref - a.annual.profit_at_ref)[0];
   const bestL = ok.filter(x => x.breakeven_lf != null).sort((a, b) => a.breakeven_lf - b.breakeven_lf)[0];
   // Отчёт по парку (Ф5, решение 204): те же вводы адресом. Страница
   // отчёта — документ: объём на входе, борты и деньги на выходе; доля
@@ -4887,43 +5321,44 @@ function tabNetTypes() {
     const parameters = netCmpParams(true);
     if (DEV_PROBE) parameters.set("probe", "dev");
     const qs = escA(parameters.toString());
-    h += `<div class="rv" style="margin:0 0 4px">${_t("Отчёт:")} <b>${NET.mode === "share" ? _t("парк под долю рынка") : _t("мой парк — борты и частоты как на экране")}</b> · <a href="#" data-open="assume">${_t("изменить")}</a></div>
+    h += `<div class="ncmp-report"><span>${NET.pickDemand&&NET.mode==="fleet"?_t("Сравнение на одной сети"):_t("Отчёт за средний месяц")} · <b>${NET.mode === "share" ? _t("парк под долю рынка") : _t("мой парк — борты и частоты как на экране")}</b></span> <a href="#" data-open="assume">${_t("изменить")}</a></div>
       <div style="display:flex;gap:6px;margin:0 0 10px"><a class="btn" style="flex:1;text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="/report?${qs}">${_t("Отчёт по парку")} ↗</a>
       <a class="btn" style="width:auto;flex:none;text-decoration:none;display:block" href="/api/fleetreport.pdf?${qs}" title="${_t("Отчёт документом для пересылки")}">PDF</a>
       <a class="btn" style="width:auto;flex:none;text-decoration:none;display:block" href="/api/fleetreport.xlsx?${qs}" title="${_t("Расчёт с живыми формулами: объём, рейсы, борты")}">Excel</a></div>`;
   }
-  if (bestP) h += `<div class="note quiet"><b>${_t("Больше всего при")} ${netLoadText(r.lf_ref)}:</b> ${esc(acShort(bestP.icao))}, ${
-      kMoney(bestP.profit_at_ref)} ${CUR.code}/${_t("мес")}${bestL ? ` · <b>${_t("раньше всех в ноль:")}</b> ${esc(acShort(bestL.icao))}, ${_t("при загрузке")} ${pct(bestL.breakeven_lf)}` : ""}.</div>`;
-  const cols = "1.25fr .6fr .8fr .7fr .9fr .7fr .7fr";
-  // Одна единица на колонку: миллионы, если хоть одно число их требует.
-  const big = ok.some(x => kBig(x.profit_at_ref));
-  const kv = eur => f0(M(eur) / (big ? 1e6 : 1e3));
-  h += `<div class="mhead" style="grid-template-columns:${cols}"><span>${_t("тип")}</span><span>${_t("рейс/нед")}</span>
-    <span>${_t("кресел/мес")}</span><span>${_t("загрузка в 0")}</span><span>${_t("при")} ${netLoadText(r.lf_ref)}, ${big ? _t("млн") : _t("тыс.")}/${_t("мес")}</span>
-    <span>${_t("цена в 0")}</span><span>${_t("нужно")}</span></div>`;
+  if (bestP) h += `<div class="note quiet"><b>${NET.pickDemand?_t("Лучший итог с учётом спроса"):_t("Больше всего при")+" "+netLoadText(r.lf_ref)}:</b> ${esc(acShort(bestP.icao))}, ${
+      kMoney(bestP.annual.profit_at_ref)} ${CUR.code}/${_t("год")}${bestL ? ` · <b>${_t("раньше всех в ноль:")}</b> ${esc(acShort(bestL.icao))}, ${_t("при загрузке")} ${pct(bestL.breakeven_lf)}` : ""}.</div>`;
+  // Одна единица для всех типов: миллионы, если хоть одно число их требует.
+  const big = ok.some(x => kBig(x.annual.profit_at_ref));
+  const kv = eur => fUpTo1(M(eur) / (big ? 1e6 : 1e3));
+  const labels = [_t("Оборотов/нед."), _t("кресел/год"), _t("Безубыточная загрузка"),
+    `${NET.pickDemand?_t("Итог"):_t("при")+" "+netLoadText(r.lf_ref)}, ${big ? _t("млн") : _t("тыс.")}/${_t("год")}`,
+    _t("Цена в ноль"), _t("Нужная доля рынка")];
+  const label = i => `<span class="ncmp-label">${esc(labels[i])}</span>`;
+  h += '<div class="ncmp-results">';
   for (const x of r.rows) {
     const g = geo(x.icao), cur = x.icao === CHOSEN.ac;
     const head = `<div class="ml" title="${esc(x.icao)}">${g ? `<span class="msil">${silhouette(g, silK(g, 26))}</span>` : ""}<b${cur ? ' style="color:var(--accent)"' : ""}>${esc(acShort(x.icao))}</b>
       <span>${x.fleet ? x.fleet + " × " : ""}${x.seats_per_ac ? x.seats_per_ac + " " + _t("кресел") : ""}</span></div>`;
     if (x.status !== "ok") {
-      h += `<div class="mrow" style="grid-template-columns:${cols}">${head}<div class="mt bad">${
+      h += `<div class="mrow">${head}<div class="mt bad">${
         x.status === "pending" ? _t("считается…") : esc(noticeText(x.why) || _t("сбой"))}</div></div>`;
       continue;
     }
     const cutTxt = Object.entries(x.cut || {}).map(([k, v]) => `${({rights: _t("права"), airspace: _t("небо"), range: _t("дальность"), error: _t("ошибка")})[k] || k} ${v}`).join(", ");
-    h += `<div class="mrow" style="grid-template-columns:${cols}">${head}
-      <div class="mv">${x.freq_week}</div>
-      <div class="mv">${f0(x.seats_month)}</div>
-      <div class="mv"${x.breakeven_lf == null || x.breakeven_lf > r.lf_ref ? ' style="color:var(--warn)"' : ""}>${x.breakeven_lf == null ? _t("нет") : pct(x.breakeven_lf)}</div>
-      <div class="mv"${x.profit_at_ref < 0 ? ' style="color:var(--warn)"' : ""}>${x.profit_at_ref >= 0 ? "+" : ""}${kv(x.profit_at_ref)}</div>
-      <div class="mv">${x.fare_mult_breakeven == null ? "—" : "× " + f2(x.fare_mult_breakeven)}</div>
-      <div class="mv">${x.need_max == null ? "—" : (x.need_max > 1 ? `<span style="color:var(--warn)">${pct(x.need_max)}</span>` : pct(x.need_max))}</div>
-      <div class="mt">${_t("пар в сети")} ${x.pairs_in} ${_t("из")} ${x.pairs_total}${cutTxt ? ` (${_t("отсечено:")} ${cutTxt})` : ""} · ${_t("лизинг")} ${kMoney(x.lease_eur_month)}
+    h += `<div class="mrow">${head}
+      <div class="mv">${label(0)}${x.freq_week}</div>
+      <div class="mv">${label(1)}${f0(x.annual.seats)}</div>
+      <div class="mv"${x.breakeven_lf == null || x.breakeven_lf > r.lf_ref ? ' style="color:var(--warn)"' : ""}>${label(2)}${x.breakeven_lf == null ? _t("нет") : pct(x.breakeven_lf)}</div>
+      <div class="mv"${x.annual.profit_at_ref < 0 ? ' style="color:var(--warn)"' : ""}>${label(3)}${x.annual.profit_at_ref >= 0 ? "+" : ""}${kv(x.annual.profit_at_ref)}</div>
+      <div class="mv">${label(4)}${x.fare_mult_breakeven == null ? "—" : "× " + f2(x.fare_mult_breakeven)}</div>
+      <div class="mv">${label(5)}${x.need_max == null ? "—" : (x.need_max > 1 ? `<span style="color:var(--warn)">${pct(x.need_max)}</span>` : pct(x.need_max))}</div>
+      <div class="mt">${_t("пар в сети")} ${x.pairs_in} ${_t("из")} ${x.pairs_total}${cutTxt ? ` (${_t("отсечено:")} ${cutTxt})` : ""} · ${_t("лизинг")} ${kMoney(x.lease_eur_month)}/${_t("мес")}
         <span class="chip ${["input", "override"].includes(x.lease_prov) ? "user" : "guess"}">${leaseOrigin(x)}</span>${
-        x.lease_breakeven != null ? `, ${_t("в ноль")} ${kMoney(x.lease_breakeven)}` : ""} · ${_t("налёт")} ${f0((x.hours_used || 0) / (x.fleet || 1))} ${_t("ч/мес из")} ${f0(x.util_h_month)}${
+        x.lease_breakeven != null ? `, ${_t("в ноль")} ${kMoney(x.lease_breakeven)}/${_t("мес")}` : ""} · ${_t("налёт")} ${f0((x.annual.hours_used || 0) / (x.fleet || 1))} ${_t("ч/год из")} ${f0(x.annual.util_h)}${
         cur ? "" : ` · <a href="#" data-use="${esc(x.icao)}">${_t("считать сеть на нём")}</a>`}</div></div>`;
   }
-  h += `<p class="lede" style="margin-top:10px">${_t("Загрузка у всех типов одна, поэтому больший борт везёт больше пассажиров — сравнение льстит размеру. Проверка — колонка «нужно»: какая доля нынешнего потока нужна на самой требовательной паре; «—» — потока по парам нет, его можно задать на вкладке «Рынок».")}${
+  h += `</div><p class="lede" style="margin-top:10px">${_t("Нужная доля рынка показана для самой требовательной линии. Если данных о потоке нет, его можно задать на вкладке «Рынок».")}${
     r.dropped_ctx && r.dropped_ctx.length ? " " + _t("Условия начисления типа сняты у остальных типов:") + " " + esc(r.dropped_ctx.join(", ")) + "." : ""}${c.ms ? ` · ${c.ms} ${_t("мс")}` : ""}</p>`;
   return h;
 }
@@ -4985,7 +5420,7 @@ function drawerRender(){
 // Линии: одна строка — пара; частота, цены плеч и поток — поля. Пустое
 // поле — авто (подсказка серым — что в расчёте), заполненное — закреплено.
 const LCOLS = [["key", _t("пара")], ["dist", _t("км")], ["freq", _t("рейс/нед")], ["fare", _t("цена туда · обратно")],
-  ["market", _t("поток, пасс./мес")], ["seats", _t("кресел/мес")], ["lfown", _t("рейсы в 0")], ["contrib", _t("вклад, тыс./мес")],
+  ["market", _t("поток, пасс./мес")], ["seats", _t("кресел/год")], ["lfown", _t("рейсы в 0")], ["contrib", _t("вклад, тыс./год")],
   ["need", _t("нужно")], ["fs", _t("частоты")], ["ss", "S"]];
 function linesRows(){
   const r = NET.res, n = r && r.network;
@@ -4999,7 +5434,7 @@ function linesRows(){
   return pairs.map(p => {
     const key = `${p.a}-${p.b}`, x = res[key];
     return {key, p, x, dist: p.dist_km, freq: x ? x.freq_week : 0, market: p.market_pax_month,
-            seats: x ? x.seats_month : 0, lfown: x ? x.lf_own : null, contrib: x ? x.contribution_month : null,
+            seats: x ? x.seats_year : 0, lfown: x ? x.lf_own : null, contrib: x ? x.contribution_year : null,
             need: x ? x.need_share : null, fs: x ? x.freq_share : null, ss: x ? x.s_share : null,
             fare: (p.legs[0] || {}).fare_eur};
   });
@@ -5040,7 +5475,7 @@ function linesHtml(){
       ? p.reasons.map(reasonText).join(". ") : netFrequencyOff(key)
       ? _t("выключена") : !p.legs.every(l => l.fare_eur) ? _t("нет цены") : _t("не летается");
     h += `<tr data-pair="${esc(key)}" class="${NET.sel === key ? "sel" : ""}${x ? "" : " off"}">
-      <td>${esc(key)}${x ? "" : `<small>${esc(reason)}</small>`}</td>
+      <td>${netLineButton(key)}${x ? "" : `<small>${esc(reason)}</small>`}</td>
       <td>${f0(w.dist)}</td>
       <td><input data-f="freq" data-k="${esc(key)}" class="${fset ? "set" : ""}" type="number" min="0" step="1"
         value="${fset ? escA(NET.freqs[key]) : ""}" placeholder="${x ? x.freq_week : "—"}" title="${escA(fset ? _t("задано — закреплено") : _t("авто: остаток часов парка поровну"))}"></td>
@@ -5054,12 +5489,12 @@ function linesHtml(){
       <td>${w.fs == null ? "—" : pct(w.fs)}</td><td>${w.ss == null ? "—" : pct(w.ss)}</td></tr>`;
   }
   if (n) {
-    const lease = n.fleet * n.lease_eur_month;
+    const lease = n.annual.fleet_lease;
     h += `<tr class="tot"><td>${_t("итого")}</td><td></td><td>${tf}</td><td></td><td></td><td>${f0(ts)}</td><td></td>
       <td class="${tc < 0 ? "neg" : ""}">${tc >= 0 ? "+" : ""}${m0(tc / 1000)}</td><td></td><td></td><td></td></tr>
-      <tr><td colspan="11" style="text-align:left;font-family:var(--sans);color:var(--dim);white-space:normal">${_t("лизинг парка")} ${n.fleet} × ${m0(n.lease_eur_month)} = ${kMoney(lease)} → ${_t("результат")}
-      <b class="${tc - lease < 0 ? "neg" : ""}">${tc - lease >= 0 ? "+" : ""}${kMoney(tc - lease)}</b> ${CUR.code}/${_t("мес")} ${_t("при загрузке")} ${netLoadText(n.lf_ref)} ·
-      ${_t("налёт")} ${f0(n.hours_used / n.fleet)} ${_t("ч/мес из")} ${f0(n.util_h_month)}</td></tr>`;
+      <tr><td colspan="11" style="text-align:left;font-family:var(--sans);color:var(--dim);white-space:normal">${_t("лизинг парка")} ${n.fleet} × ${m0(n.lease_eur_month)} × 12 = ${kMoney(lease)} → ${_t("результат")}
+      <b class="${n.annual.profit_at_ref < 0 ? "neg" : ""}">${n.annual.profit_at_ref >= 0 ? "+" : ""}${kMoney(n.annual.profit_at_ref)}</b> ${CUR.code}/${_t("год")} ${_t("при загрузке")} ${netLoadText(n.lf_ref)} ·
+      ${_t("налёт")} ${f0(n.annual.hours_used / n.fleet)} ${_t("ч/год из")} ${f0(n.annual.util_h)}</td></tr>`;
   }
   h += `</tbody></table><p class="lede" style="margin-top:8px">${_t("рейсы в 0 — загрузка, при которой пара окупает свои рейсы, без парка · вклад — в лизинг парка при расчётной загрузке · нужно — доля нынешнего потока при безубыточной загрузке сети · частоты — наша доля рейсов на паре · S — по S-кривой (допущение). Цены — в")} ${CUR.code}, ${_t("щелчок по строке — дуга на глобусе, по заголовку — сортировка.")}</p>`;
   return h;
@@ -5070,10 +5505,6 @@ function bindLines(){
     const k = th.dataset.sort;
     NET.lsort = NET.lsort.k === k ? {k, d: -NET.lsort.d} : {k, d: k === "key" ? 1 : -1};
     drawerRender();
-  });
-  box.querySelectorAll("tr[data-pair]").forEach(tr => tr.onclick = e => {
-    if (e.target.tagName === "INPUT") return;
-    NET.sel = NET.sel === tr.dataset.pair ? null : tr.dataset.pair; netRender();
   });
   const store = {freq: NET.freqs, fare: NET.fares, market: NET.market};
   box.querySelectorAll("input[data-f]").forEach(inp => inp.addEventListener("change", () => {
@@ -5088,7 +5519,7 @@ function bindLines(){
 // Типы и парк: тип шапки пишет в поля слева (они — его ввод), остальные —
 // в NET.tset. Компоновка: типовая — пусто, по сертификату — seats_max,
 // своя — число.
-const TCOLS = [["fleet", _t("бортов"), 1], ["lease", _t("лизинг, в мес."), 1000], ["util_h", _t("налёт, ч/мес"), 10],
+const TCOLS = [["fleet", _t("бортов"), 1], ["lease", _t("лизинг, в мес."), 1000], ["util_h", _t("налёт, ч/год"), 1],
   ["maint_fh", _t("ТОиР за час"), 10], ["maint_fc", _t("ТОиР за цикл"), 10]];
 const LEFT = {fleet: "#nfleet", lease: "#nlease", util_h: "#nutil", maint_fh: "#nmfh", maint_fc: "#nmfc"};
 const MONEY = new Set(["lease", "maint_fh", "maint_fc"]);
@@ -5096,19 +5527,19 @@ function typesHtml(){
   const types = netCmpTypes(), cmp = NET.cmp.res, rows = Object.fromEntries(((cmp && cmp.rows) || []).map(x => [x.icao, x]));
   const n = NET.res && NET.res.network, fl = NET.res && NET.res.fleet;
   let h = `<p class="lede">${_t("У каждого типа свои борты, кресла и ставки. Пустое поле — ставка из справочника (серым); вписанное — ваше. Тип в шапке задаётся и полями слева — это одни и те же числа.")}</p>
-    <table class="ltab"><thead><tr><th>${_t("тип")}</th><th>${_t("компоновка")}</th>${TCOLS.map(([, t]) => `<th>${t}</th>`).join("")}<th>${_t("итог, в мес.")}</th><th>${_t("загрузка в 0")}</th><th></th></tr></thead><tbody>`;
+    <table class="ltab"><thead><tr><th>${_t("тип")}</th><th>${_t("компоновка")}</th>${TCOLS.map(([, t]) => `<th>${t}</th>`).join("")}<th>${_t("итог за год")}</th><th>${_t("загрузка в 0")}</th><th></th></tr></thead><tbody>`;
   const fresh = cmp && NET.cmp.key === netCmpParams(false).toString();
   for (const t of types) {
     const a = ACS.find(x => x.icao === t) || {}, own = t === CHOSEN.ac, v = NET.tset[t] || {};
     const src = own ? (n || fl || rows[t] || {}) : (rows[t] || {});
-    const ph = {fleet: own ? "1" : ($("#nfleet").value || "1"), lease: src.lease_eur_month, util_h: src.util_h_month,
+    const ph = {fleet: own ? "1" : ($("#nfleet").value || "1"), lease: src.lease_eur_month, util_h: netAnnualHours(src.util_h_month),
                 maint_fh: src.maint_fh, maint_fc: src.maint_fc};
-    const val = k => own ? $(LEFT[k]).value : (v[k] == null || v[k] === "" ? "" : (MONEY.has(k) ? Math.round(M(v[k])) : v[k]));
+    const val = k => own ? $(LEFT[k]).value : (v[k] == null || v[k] === "" ? "" : (MONEY.has(k) ? Math.round(M(v[k])) : k === "util_h" ? netAnnualHours(v[k]) : v[k]));
     const typ = (a.layout_default || {}).seats || a.seats_typical;
     const lay = own ? (CHOSEN.op === "max" ? "max" : CHOSEN.op === "own" ? "own" : "")
                     : (v.lay || "");
     const seatsOwn = own ? $("#seatsv").value : (v.lay === "own" ? v.seats || "" : "");
-    h += `<tr><td>${esc(acShort(t))}${own ? `<small>${_t("в шапке")}</small>` : ""}</td>
+    h += `<tr><td>${esc(acShort(t))}${own ? `<small>${_t("выбран")}</small>` : ""}</td>
       <td><select data-f="lay" data-k="${esc(t)}">
         <option value="">${_t("типовая")}${typ ? " · " + typ : ""}</option>
         ${a.seats_max ? `<option value="max"${lay === "max" ? " selected" : ""}>${_t("по сертификату")} · ${a.seats_max}</option>` : ""}
@@ -5122,7 +5553,7 @@ function typesHtml(){
       ${(() => { const x = rows[t];
         if (!x || x.status !== "ok") return `<td>${x && x.status === "pending" ? _t("считается…") : "—"}</td><td></td>`;
         const c = fresh ? "" : ' style="opacity:.45"';
-        return `<td class="${x.profit_at_ref < 0 ? "neg" : ""}"${c}>${x.profit_at_ref >= 0 ? "+" : ""}${kMoney(x.profit_at_ref)}</td>
+        return `<td class="${x.annual.profit_at_ref < 0 ? "neg" : ""}"${c}>${x.annual.profit_at_ref >= 0 ? "+" : ""}${kMoney(x.annual.profit_at_ref)}</td>
           <td${c}>${x.breakeven_lf == null ? _t("нет") : pct(x.breakeven_lf)}</td>`; })()}
       <td style="white-space:nowrap"><button class="chipb" data-edt="${esc(t)}" title="${_t("создать свой тип на основе этого и добавить в сравнение")}">✎ ${_t("свой")}</button>
         ${own ? "" : `<button class="chipb" data-rmt="${esc(t)}" title="${_t("убрать из сравнения")}">×</button>`}</td></tr>`;
@@ -5130,7 +5561,7 @@ function typesHtml(){
   h += `</tbody></table>
     <div class="dbar" style="margin-top:10px"><div class="hp" style="position:relative;flex:1;min-width:200px"><input id="dtadd" class="pick" autocomplete="off" placeholder="${_t("добавить тип — код или название")}"><div class="hits" id="dtaddh"></div></div>
       <button class="btn" id="dtgal">✈ ${_t("по силуэту")}</button>
-      <button class="btn hot" id="dtgo"${NET.cmp.busy ? " disabled" : ""}>${NET.cmp.busy ? _t("считаю…") : `${_t("Сравнить сеть на")} ${types.length} ${_t("типах")}`}</button></div>
+      <button class="btn hot" id="dtgo"${NET.cmp.busy ? " disabled" : ""}>${NET.cmp.busy ? _t("считаю…") : netCmpLabel(types)}</button></div>
     <p class="lede">${_t("Свой тип — кнопка «✎ свой» у строки: копия со всеми характеристиками и расходом, вы меняете кресла, массы и ставки; сохраняется в рабочем месте и сразу встаёт в сравнение. Ваши сохранённые типы находятся в поиске выше.")}</p>
     <p class="lede">${_t("Деньги — в")} ${CUR.code}. ${_t("Итог — при расчётной загрузке; бледный — посчитан до последних правок, нажмите «Сравнить».")} ${_t("Своя компоновка меняет экономику каждого плеча: первый расчёт с ней — как новая сеть, до минуты.")}</p>`;
   return h;
@@ -5151,7 +5582,7 @@ function bindTypes(){
       const a = ACS.find(x => x.icao === t) || {};
       v.seats = el.value === "max" ? a.seats_max : el.value === "own" ? (v.seats || (a.layout_default || {}).seats || a.seats_typical) : "";
       drawerRender();
-    } else v[f] = el.value === "" ? "" : (MONEY.has(f) ? toEur(el.value) : +el.value);
+    } else v[f] = el.value === "" ? "" : (MONEY.has(f) ? toEur(el.value) : f === "util_h" ? netMonthlyHours(el.value) : +el.value);
     netRender();
   }));
   box.querySelectorAll("[data-edt]").forEach(el => el.onclick = () =>
@@ -5172,7 +5603,7 @@ function bindTypes(){
 }
 // Строка под кнопками слева: что сейчас в расчёте, одной строкой.
 function netSumLine(){
-  const nf = Object.keys(NET.freqs).length, conv = $("#nconv").value;
+  const nf = netPlanPairs().filter(key => Number(netFrequency(key)) > 0).length, conv = $("#nconv").value;
   $("#nsumline").textContent = `${_t("цена")} × ${f2(+$("#nmult").value / 100)} · ${_t("чек")} ${conv ? "× " + conv : _t("авто")} · ${_t("загрузка")} ${netLoadText(netLoadFactor())} · ${
     nf ? `${_t("частоты заданы на")} ${nf}` : _t("частоты поровну")}`;
   const r = NET.res;
@@ -5184,34 +5615,33 @@ function tabNet(){
   const r = NET.res, n = r && r.network;
   if (NET.busy) return `<p class="lede">${_t("считаю сеть…")} ${NET.progress && NET.progress.total
       ? `${NET.progress.done} / ${NET.progress.total} ${_t("пар посчитано")}` : _t("ядро считает каждое плечо: первый раз — до минуты, дальше мгновенно")}</p>`;
-  if (!r) return `<p class="lede">${_t("Соберите аэропорты слева, выберите базу и тип, нажмите «Считать сеть».")}</p>
-    <div class="note quiet">${_t("Сеть складывается из всех пар выбранных аэропортов: сначала права перевозчика страны базы (каботаж, седьмая свобода, закрытое небо), потом дальность типа, потом цена — медиана дневных минимумов агрегатора или ваша. Ответ — обращением: при какой загрузке, цене, лизинге и топливе сеть в нуле и какая доля нынешнего потока для этого нужна.")}</div>`;
+  if (!r) return `<p class="lede">${_t("После расчёта здесь появятся линии сети и причины исключения.")}</p>`;
   let h = "";
   if (NET.msg) h += `<div class="note"><b>${_t("Не посчитать.")}</b> ${esc(NET.msg)}</div>`;
   if (n) {
     // Правая колонка — сводка (решение 221): худшие линии и вход в панель.
     // Вся таблица с частотами и ценами — в «Линиях сети».
-    const worst = n.pairs.slice().sort((a, b) => a.contribution_month - b.contribution_month).slice(0, 5);
+    const worst = n.pairs.slice().sort((a, b) => a.contribution_year - b.contribution_year).slice(0, 5);
     const rows = worst.map(x => {
       const bad = x.lf_own == null || x.lf_own > n.lf_ref;
       const w = x.lf_own == null ? 40 : Math.min(40, Math.round(x.lf_own * 40));
       const fset = NET.freqs[x.key] != null && NET.freqs[x.key] !== "";
-      return `<tr data-pair="${esc(x.key)}"${NET.sel === x.key ? ' class="sel"' : ""}><td>${esc(x.key)}</td>
+      return `<tr data-pair="${esc(x.key)}"${NET.sel === x.key ? ' class="sel"' : ""}><td>${netLineButton(x.key)}</td>
         <td class="v">${x.freq_week}${fset ? ` <span class="m" title="${_t("задано — закреплено")}">●</span>` : ""}</td>
         <td class="v" ${bad ? 'style="color:var(--warn)"' : ""}><span class="bar${bad ? " bad" : ""}" style="width:${w}px"></span>${x.lf_own == null ? ">100%" : pct(x.lf_own)}</td>
-        <td class="v" ${x.contribution_month < 0 ? 'style="color:var(--warn)"' : ""}>${x.contribution_month >= 0 ? "+" : ""}${m0(x.contribution_month / 1000)}</td>
+        <td class="v" ${x.contribution_year < 0 ? 'style="color:var(--warn)"' : ""}>${x.contribution_year >= 0 ? "+" : ""}${fUpTo1(M(x.contribution_year) / 1000)}</td>
         <td class="v">${x.need_share == null ? `<span class="m">—</span>` : (x.need_share > 1 ? `<span style="color:var(--warn)">${pct(x.need_share)}</span>` : pct(x.need_share))}</td></tr>`;
     }).join("");
-    const sum = n.pairs.reduce((a, x) => a + x.contribution_month, 0), lease = n.fleet * n.lease_eur_month;
-    const nfr = Object.keys(NET.freqs).length;
-    h += `<div class="dbar" style="display:flex;gap:6px;margin:0 0 8px"><button class="btn hot" data-open="lines" style="flex:1">${_t("Линии сети")} · ${n.pairs.length} ${_t("в сети")} ↗</button></div>
-      <p class="lede" style="margin:0 0 6px">${n.pairs.reduce((a, x) => a + x.freq_week, 0)} ${_t("рейсов в неделю туда-обратно")} · ${
-        nfr ? `${_t("частоты заданы на")} ${nfr} ${_t("парах, остальные — на остаток часов")}` : _t("частоты разложены поровну, сколько вывозит парк")}</p>
+    const sum = n.annual.contribution, lease = n.annual.fleet_lease;
+    const nfr = n.pairs.filter(x => Number(netFrequency(x.key)) > 0).length;
+    h += `<div class="dbar" style="display:flex;gap:6px;margin:0 0 8px"><button class="btn hot" data-open="lines" style="flex:1">${_t("Изменить частоты и цены")} ↗</button></div>
+      <p class="lede" style="margin:0 0 6px;text-wrap:pretty">${_t("Оборотов в неделю")} ${n.pairs.reduce((a, x) => a + x.freq_week, 0)} · ${
+        nfr ? `${_t("Линий с заданной частотой")} ${nfr} ${_t("из")} ${n.pairs.length}` : _t("частоты разложены поровну, сколько вывозит парк")}</p>
       <h3>${_t("Слабее всего")}</h3>
       <table class="ntab"><thead><tr><th>${_t("пара")}</th><th class="r">${_t("рейс/нед")}</th><th class="r">${_t("рейсы в 0")}</th>
-      <th class="r">${_t("вклад")}</th><th class="r">${_t("нужно")}</th></tr></thead><tbody>${rows}
-      <tr><td style="color:var(--dim)">${_t("сумма вкладов")}</td><td></td><td></td><td class="v"><b>${sum >= 0 ? "+" : ""}${m0(sum / 1000)}</b></td><td></td></tr>
-      <tr><td colspan="5" style="color:var(--dim);white-space:normal">${_t("лизинг парка")} ${m0(lease / 1000)} → <b style="color:${sum - lease < 0 ? "var(--warn)" : "var(--ink)"}">${sum - lease >= 0 ? "+" : ""}${m0((sum - lease) / 1000)}</b> ${_t("тыс.")} ${CUR.code}/${_t("мес")}</td></tr></tbody></table>
+      <th class="r">${_t("Вклад за год")}</th><th class="r">${_t("нужно")}</th></tr></thead><tbody>${rows}
+      <tr><td style="color:var(--dim)">${_t("сумма вкладов")}</td><td></td><td></td><td class="v"><b>${sum >= 0 ? "+" : ""}${fUpTo1(M(sum) / 1000)}</b></td><td></td></tr>
+      <tr><td colspan="5" style="color:var(--dim);white-space:normal">${_t("лизинг парка")} ${fUpTo1(M(lease) / 1000)} → <b style="color:${n.annual.profit_at_ref < 0 ? "var(--warn)" : "var(--ink)"}">${n.annual.profit_at_ref >= 0 ? "+" : ""}${fUpTo1(M(n.annual.profit_at_ref) / 1000)}</b> ${_t("тыс.")} ${CUR.code}/${_t("год")}</td></tr></tbody></table>
       <p class="lede" style="margin-top:8px">${_t("рейсы в 0 — загрузка, при которой пара окупает свои рейсы, без парка · вклад — тыс. в лизинг парка при расчётной загрузке · нужно — доля нынешнего потока при безубыточной загрузке сети. Частоты, цены и потоки по каждой паре — в «Линиях сети».")}</p>`;
     const over = n.pairs.filter(x => x.need_share != null && x.need_share > 1).map(x => x.key);
     if (over.length) h += `<div class="note"><b>${_t("Больше всего нынешнего потока нужно на")}</b> ${over.join(", ")} — ${_t("частоты выше, чем рынок способен заполнить.")}</div>`;
@@ -5233,9 +5663,9 @@ function tabNet(){
     `<div class="nrow"><span class="k">${esc(p.a)}–${esc(p.b)}</span><span class="tag">${_t("дальность")}</span><span class="why">${esc(p.reasons.filter(x => x.kind === "range_partial").map(reasonText).join("; "))}</span></div>`).join("");
   if (n) {
     h += `<h3>${_t("Парк")}</h3><dl class="kv">
-      <dt>${_t("налёт на борт")}</dt><dd>${f0(n.hours_used / n.fleet)} ${_t("ч/мес из")} ${f0(n.util_h_month)} <span class="chip ${n.util_prov === "input" ? "user" : "guess"}">${n.util_prov === "input" ? _t("задано") : _t("заготовка")}</span></dd>
+      <dt>${_t("налёт на борт")}</dt><dd>${f0(n.annual.hours_used / n.fleet)} ${_t("ч/год из")} ${f0(n.annual.util_h)} <span class="chip ${n.util_prov === "input" ? "user" : "guess"}">${n.util_prov === "input" ? _t("задано") : _t("заготовка")}</span></dd>
       <dt>${_t("рейсов в неделю")}</dt><dd>${n.pairs.reduce((a, x) => a + x.freq_week, 0)} ${_t("туда-обратно")}</dd>
-      <dt>${_t("лизинг парка")}</dt><dd>${m0(n.fleet * n.lease_eur_month)} ${CUR.code}/${_t("мес")} <span class="chip ${["input", "override"].includes(n.lease_prov) ? "user" : "guess"}">${leaseOrigin(n)}</span></dd>
+      <dt>${_t("лизинг парка")}</dt><dd>${m0(n.annual.fleet_lease)} ${CUR.code}/${_t("год")} <span class="chip ${["input", "override"].includes(n.lease_prov) ? "user" : "guess"}">${leaseOrigin(n)}</span></dd>
       <dt>${_t("перевозчик")}</dt><dd>${esc(r.carrier || "—")} · ${_t("страна базы")}</dd></dl>`;
   }
   h += `<p class="lede" style="margin-top:10px"><a href="#" id="nshowrights">${NET.showRights ? _t("скрыть отсечённые правами на глобусе") : _t("показать отсечённые правами на глобусе")}</a>${NET.ms ? ` · ${NET.ms} ${_t("мс")}${r.cached ? " · " + _t("из кэша") : ""}` : ""}</p>`;
@@ -5274,6 +5704,8 @@ function tabMarket(){
 // оговорка в отчёте до человека может и не дойти. Пустая строка — измерено.
 function parFare(l){
   if (NET.fares[`${l.origin}-${l.destination}`]) return "";
+  if (l.fare_kind === "paired") return _t("По обратному рейсу, собственных наблюдений нет")+"<br>"+esc(l.fare_src);
+  if (l.fare_kind === "sparse") return _t("Неполная выборка")+"<br>"+esc(l.fare_src);
   if (l.fare_kind === "formula") return `${_t("Цен по этой паре не наблюдали — это оценка по формуле региона из наших же наблюдений. Ошибка указана в подписи; впишите свою цену, если знаете её.")}<br><br>${esc(l.fare_src || "")}`;
   if (l.fare_kind === "none") return _t("Цены нет ни по наблюдениям, ни по формуле — впишите свою.");
   return "";
@@ -5322,29 +5754,34 @@ function tabNetWarn(){
 // ── глобус сети ─────────────────────────────────────────────────────────
 function drawNetGlobe(){
   if (!G) return;
+  netLineCard.close();
   fitViewBox();
   G.setAirports(visibleAirports());
   const routes = [];
-  if (NET.res) for (const p of NET.res.pairs) {
+  const preview = networkPicker.preview;
+  const data = preview || NET.res;
+  if (data) for (const p of data.pairs) {
     const a = GEO.airports[p.a_icao], b = GEO.airports[p.b_icao];
     if (!a || !b || a.lat == null || b.lat == null) continue;
     if (p.status === "rights" && !NET.showRights) continue;
     const key = `${p.a}-${p.b}`;
-    const live = NET.res.network && NET.res.network.pairs.some(x => x.key === key);
+    const live = data.network && data.network.pairs.some(x => x.key === key);
     const cls = p.status === "rights" ? "rights" : p.status === "airspace" ? "bad" : p.status === "range" ? "range"
       : !live ? "nofare" : (p.via && p.via.length ? "detour" : "");
-    routes.push({a: [a.lat, a.lon], b: [b.lat, b.lon], via: p.via || [], id: key,
+    routes.push({a: [a.lat, a.lon], b: [b.lat, b.lon], via: p.via || [], id: key, hitArea:true,
                  cls: cls + (NET.sel === key ? " sel" : ""),
                  title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : netUnusedLabel(key)) : p.reasons.map(reasonText).join("; ")}`});
   }
-  G.draw({highlight: {}, routes, selected: NET.airports.map(netIcao).filter(Boolean)});
+  G.draw({highlight: {}, routes, selected: (preview?.airports || NET.airports).map(netIcao).filter(Boolean)});
+  if (preview) { $("#gnote").textContent = preview.caption + (routes.length ? " · " + _t("Нажмите на линию, чтобы увидеть показатели.") : ""); return; }
   $("#gnote").textContent = `${_t("щелчок по точке — добавить в сеть · по дуге — выбрать пару")} · ${
     _t("сплошная — в сети, пунктир — обход, штрих — закрытое небо, точки — нет цены или дальности")}`;
 }
 function netFit(){
-  if (!G || NET.airports.length < 2) return;
+  const airports = networkPicker.preview?.airports || NET.airports;
+  if (!G || airports.length < 2) return;
   // Кадр по двум самым далёким точкам сети.
-  const pts = NET.airports.map(k => GEO.airports[netIcao(k)]).filter(a => a && a.lat != null).map(a => [a.lat, a.lon]);
+  const pts = airports.map(k => GEO.airports[netIcao(k)]).filter(a => a && a.lat != null).map(a => [a.lat, a.lon]);
   let best = null, bd = -1;
   for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
     const d = gcd(pts[i], pts[j]); if (d > bd) { bd = d; best = [pts[i], pts[j]]; } }
@@ -5360,26 +5797,31 @@ function netZonesApply(){
 // ── рабочее место: сети документами ─────────────────────────────────────
 function netState(){
   return {airports: NET.airports, base: NET.base, ac: CHOSEN.ac, fleet: +$("#nfleet").value || 1,
-    hub_only: NET.hubOnly,
+    hub_only: NET.hubOnly, pick_demand: NET.pickDemand || null,
     age: $("#acage").value || null,
     lease_observation: leaseObservationId() || null,
-    util: $("#nutil").value || null, lease_eur: $("#nlease").value === "" ? null : Math.round(toEur($("#nlease").value)),
+    util: $("#nutil").value === "" ? null : netMonthlyHours($("#nutil").value), lease_eur: $("#nlease").value === "" ? null : Math.round(toEur($("#nlease").value)),
     maint_fh_eur: $("#nmfh").value === "" ? null : Math.round(toEur($("#nmfh").value)),
     maint_fc_eur: $("#nmfc").value === "" ? null : Math.round(toEur($("#nmfc").value)),
     fare_mult: +$("#nmult").value / 100, fare_conv: $("#nconv").value === "" ? null : +$("#nconv").value, lf: netLoadFactor(),
     freqs: NET.freqs, tset: NET.tset, types: NET.cmp.types, mode: NET.mode, rep: NET.rep,
     alpha: $("#nalpha").value || null, net_kind: $("#nkind").value || null, window_h: $("#nwin").value || null, layout: CHOSEN.op, seats: $("#seatsv").value || null, fares_eur: Object.fromEntries(Object.entries(NET.fares).filter(([, v]) => v !== "").map(([k, v]) => [k, +toEur(v)])),
-    market: NET.market, month: $("#month").value || null, saved_at: new Date().toISOString().slice(0, 16)};
+    market: NET.market, period: "year", saved_at: new Date().toISOString().slice(0, 16)};
 }
-function netApply(st){
-  clearTimeout(NET_TIMER);
-  loaderHide();
+function netApply(st, {run = true, plan = "own"} = {}){
+  st = structuredClone(st);
+  clearTimeout(NET_TIMER); NET_TIMER = null;
+  ++NET_SEQ;
+  ++NETCMP_SEQ;
+  NET.busy = false; NET.progress = null;
+  Object.assign(NET.cmp, {busy: false, progress: null, res: null, key: "", msg: ""});
+  loaderHide("net");
+  NET.plan = plan; NET.started = true; NET.applying = true;
+  NET.pickDemand = st.pick_demand || null;
   NET.airports = st.airports || []; NET.base = st.base || NET.airports[0] || null;
   NET.hubOnly = st.hub_only === true;
-  if (st.ac && ACS.some(t => t.icao === st.ac)) setAc(st.ac);
-  setLeaseObservation(st.lease_observation || null);
-  setAircraftAge(st.age);
-  $("#nfleet").value = st.fleet || 1; $("#nutil").value = st.util || "";
+  netApplyAircraft(st);
+  $("#nfleet").value = st.fleet || 1; $("#nutil").value = netAnnualHours(st.util);
   $("#nlease").value = st.lease_eur == null ? "" : String(Math.round(M(st.lease_eur)));
   $("#nmfh").value = st.maint_fh_eur == null ? "" : String(Math.round(M(st.maint_fh_eur)));
   $("#nmfc").value = st.maint_fc_eur == null ? "" : String(Math.round(M(st.maint_fc_eur)));
@@ -5393,16 +5835,17 @@ function netApply(st){
   // Сети, сохранённые до решения 221: «поровну» означало, что вписанные
   // частоты не действуют — так и читаем.
   NET.freqs = st.freq_mode === "auto" ? {} : (st.freqs || {}); NET.market = st.market || {};
+  NET.offFreqs = {};
   NET.tset = st.tset || {}; NET.mode = st.mode || "fleet"; NET.rep = st.rep || {};
   if (Array.isArray(st.types)) NET.cmp.types = st.types.filter(t => ACS.some(x => x.icao === t));
   $("#nalpha").value = st.alpha || "";
   $("#nkind").value = st.net_kind || ""; $("#nwin").value = st.window_h || "";
   [["rshare", "share"], ["relast", "elasticity"], ["rminf", "min_freq"], ["rres", "reserve"]].forEach(([id, k]) => $("#" + id).value = NET.rep[k] || "");
-  if (st.layout) { $("#layout").value = st.layout; if ($("#layout").value === st.layout) { $("#seatsv").value = st.seats || ""; $("#layout").dispatchEvent(new Event("change")); } }
   rmodeApply();
   NET.fares = Object.fromEntries(Object.entries(st.fares_eur || {}).map(([k, v]) => [k, String(+Number(M(v)).toFixed(2))]));
-  if (st.month != null) $("#month").value = st.month;
-  NET.dirty = true; NET.res = null; netChips(); netRender(); netRun();
+  NET.dirty = true; NET.res = null; NET.msg = ""; NET.sel = null; NET.applying = false;
+  netChips(); netRender(); netFit();
+  if (run) netRun();
 }
 
 // План прогноза передаётся фрагментом ссылки, а каждый тип редактируется
@@ -5498,6 +5941,15 @@ function forecastNetworkSelect(index){
 }
 $("#dfleet").onchange = e => forecastNetworkSelect(Number(e.target.value));
 
+function renderForecastNetworkPicker(groups) {
+  const select = $("#dfleet");
+  select.replaceChildren();
+  select.closest(".field").hidden = groups.length < 2;
+  groups.forEach(({state, error}, i) => {
+    select.add(new Option(`${state.ac} × ${state.fleet}`, i));
+    select.options[i].disabled = Boolean(error);
+  });
+}
 function openForecastGroups(states, year, savedName, preferred, error = ""){
   const known = new Set(APTS.map(a => a.key));
   const groups = states.map(state => {
@@ -5510,13 +5962,8 @@ function openForecastGroups(states, year, savedName, preferred, error = ""){
     return {state, error};
   });
   Object.assign(FORECAST_NET, {groups, active: null, year, savedName});
+  renderForecastNetworkPicker(groups);
   const select = $("#dfleet");
-  select.replaceChildren();
-  select.closest(".field").hidden = groups.length < 2;
-  groups.forEach(({state, error}, i) => {
-    select.add(new Option(`${state.ac} × ${state.fleet}`, i));
-    select.options[i].disabled = Boolean(error);
-  });
   const active = groups[preferred] && !groups[preferred].error ? preferred : groups.findIndex(group => !group.error);
   const note = active < 0 ? [] : [_t("Сеть из прогноза. Калькулятор пересчитывает экономику по своим данным. Выручка от пересадок остаётся в расчёте прогноза.")];
   if (groups.length > 1) {
@@ -5537,7 +5984,7 @@ async function importForecastNetwork(){
   const prefix = "#network=";
   if (!location.hash.startsWith(prefix)) return false;
   const hash = location.hash.slice(prefix.length);
-  setMode("net");
+  setMode("net", {seedExample: false});
   try {
     if (hash.length > 250000) throw new Error();
     const plan = JSON.parse(decodeURIComponent(hash));
@@ -5637,9 +6084,11 @@ async function wsRefresh() {
   b.hidden = !WS.enabled;
   const on = WS.enabled && WS.info.exists && wsKey();
   b.classList.toggle("on", !!on);
+  b.dataset.short = _t("Кабинет");
   b.querySelector("span").textContent = on
     ? `${_t("рабочее место")} · ${wsKey().slice(0, 6)}…`
     : _t("рабочее место");
+  b.setAttribute("aria-label", b.querySelector("span").textContent);
   if (!$("#wspanel").hidden) wsDraw();
 }
 function wsOpen() { $("#wspanel").hidden = false; wsDraw(); }
@@ -5770,5 +6219,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#acpan
 $("#wspanel").addEventListener("click", e => { if (e.target === $("#wspanel")) wsClose(); });
 document.addEventListener("click", e => { if (e.target && e.target.id === "wsopen") { e.preventDefault(); $("#wsbtn").onclick(); } });
 // Сначала вход по ссылке (ставит cookie), потом витрина — уже со своими типами.
+/*NETWORK_PICK*/
+/*NETWORK_LINE*/
 wsEnter().then(() => loadFx()).then(() => { boot(); return wsRefresh(); }).then(() => { if (WS.msg) wsOpen(); });
 </script></body></html>

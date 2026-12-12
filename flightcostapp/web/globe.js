@@ -90,6 +90,8 @@ export function createGlobe({ svg, proj, data, landStep = 4, zoneStep = 3,
       for (let i = 0; i + 1 < pts.length; i++) d += arcPath(pts[i], pts[i + 1], proj, r.steps || 60);
       if (!d) continue;
       const cls = r.cls ? " " + r.cls : "";
+      // A wider, continuous target under the airport dots and visible arcs.
+      if (r.hitArea) parts.push(`<path class="net-hit" d="${d}" data-pair-hit="${esc(r.id)}"/>`);
       routeParts.push(`<path class="arc halo${cls}" d="${d}"/>` +
         `<path class="arc net${cls}" d="${d}" data-pair="${esc(r.id || "")}">` +
         `<title>${esc(r.title || r.id || "")}</title></path>`);
@@ -153,9 +155,10 @@ export function createGlobe({ svg, proj, data, landStep = 4, zoneStep = 3,
       for (const f of cb[name]) f({ kind, id, x: ev.clientX - b.left,
                                     y: ev.clientY - b.top, event: ev });
     };
-    for (const el of svg.querySelectorAll("[data-apt],[data-zone],[data-pair]")) {
-      const kind = el.dataset.apt ? "airport" : el.dataset.pair ? "pair" : "zone";
-      const id = el.dataset.apt || el.dataset.pair || el.dataset.zone;
+    for (const el of svg.querySelectorAll("[data-apt],[data-zone],[data-pair],[data-pair-hit]")) {
+      const pair = el.dataset.pair || el.dataset.pairHit;
+      const kind = el.dataset.apt ? "airport" : pair ? "pair" : "zone";
+      const id = el.dataset.apt || pair || el.dataset.zone;
       el.addEventListener("mousemove", e => emit("hover", kind, id, e));
       el.addEventListener("mouseleave", e => emit("leave", kind, id, e));
       el.addEventListener("click", e => emit("pick", kind, id, e));
