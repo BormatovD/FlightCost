@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 import heapq
 import math
 from dataclasses import dataclass, field
@@ -239,6 +240,19 @@ def _offset_vertices(ring: np.ndarray, buffer_km: float) -> list:
     return out
 
 
+@lru_cache(maxsize=3)
+def _visibility(geometry, piece_km):
+    """Reuse directed arc tests only for identical simplified rings and resolution."""
+    rings = [np.frombuffer(raw, dtype=float).reshape(-1, 2) for raw in geometry]
+    cat = _cat(rings)
+
+    @lru_cache(maxsize=65536)
+    def blocked(a, b):
+        return _arc_blocked(a, b, rings, cat)
+
+    return blocked
+
+
 # ── обход ───────────────────────────────────────────────────────────────
 
 def detour(origin, destination, closed: dict, *, buffer_km: float = BUFFER_KM,
@@ -306,7 +320,7 @@ def detour(origin, destination, closed: dict, *, buffer_km: float = BUFFER_KM,
             break
         tol *= 1.5
         rings, owners = build(tol)
-    cat = _cat(rings)
+    blocked = _visibility(tuple(r.tobytes() for r in rings), PIECE_KM)
     nodes = [o, d] + cands
     n = len(nodes)
     # A* по неявному полному графу с ленивой проверкой рёбер. Полный граф
@@ -333,7 +347,7 @@ def detour(origin, destination, closed: dict, *, buffer_km: float = BUFFER_KM,
             w = gc_km(nu, nodes[v])
             if du + w >= dist[v]:
                 continue                       # не улучшит — дорогую проверку не делаем
-            if _arc_blocked(nu, nodes[v], rings, cat):
+            if blocked(nu, nodes[v]):
                 continue
             dist[v], prev[v] = du + w, u
             heapq.heappush(pq, (dist[v] + h[v], v))

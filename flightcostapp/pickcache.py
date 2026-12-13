@@ -1,6 +1,7 @@
 """Persistent annual pair coefficients for base searches. No scenario totals on disk."""
 from __future__ import annotations
 
+from functools import lru_cache, partial
 import hashlib
 import json
 import os
@@ -97,7 +98,7 @@ _local = {}
 
 def build(path, ver, guest, base, codes, kw):
     """Run in a spawned worker. One faulty route cannot discard other results."""
-    from .econ import route_economics
+    from .econ import route_economics, _crossing_along
     if _local.get("version") != (path, ver):
         if _local:
             from . import airspace
@@ -105,11 +106,17 @@ def build(path, ver, guest, base, codes, kw):
             airspace._load.cache_clear()
             airspace._load_world.cache_clear()
         _local.clear()
-        _local.update(db=readonly(path), version=(path, ver), detours={})
+        db = readonly(path)
+        # One read-only snapshot per process. Guest overrides stay outside this cache.
+        db.get = lru_cache(maxsize=16384)(db.get)
+        db.latest_before = lru_cache(maxsize=4096)(db.latest_before)
+        _local.update(db=db, version=(path, ver), detours={},
+                      crossings=lru_cache(maxsize=2048)(_crossing_along))
+    economics = partial(route_economics, _picker_crossing=_local["crossings"])
     with network_store(_local["db"], guest) as store:
         def form(ds):
             return net.form_network(store, [base, *ds], base=base, annual=True, hub_only=True,
-                                    detour_cache=_local["detours"], **kw)
+                                    detour_cache=_local["detours"], econ=economics, **kw)
         try:
             pairs = form(codes)
         except Exception:
@@ -125,7 +132,7 @@ def build(path, ver, guest, base, codes, kw):
             if p.status != "ok":
                 continue
             try:
-                f = net.fleet_from_core(route_economics, store, base, p.b, month=None, **kw)
+                f = net.fleet_from_core(economics, store, base, p.b, month=None, **kw)
                 fleet = {k: getattr(f, k) for k in ("lease_eur_month", "lease_prov", "maint_fh", "maint_fc")}
                 break
             except (ArithmeticError, KeyError, TypeError, ValueError, RuntimeError) as exc:

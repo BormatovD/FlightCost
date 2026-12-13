@@ -128,7 +128,42 @@ def _plan_kind(plan, t):
     }.get(plan.get("kind"), plan.get("kind"))
 
 
+def _evidence_mode(cfg, t):
+    return {
+        "all": (t("Все доступные данные", "All available data"),
+                t("Допускаются оценки.", "Estimates are allowed.")),
+        "observed": (t("Наблюдаемый рынок", "Observed market"),
+                     t("Нужны численный ряд потока и наблюдаемая цена в обе стороны или данные DB1C. "
+                       "Допускаются вторичные ряды потока и исторические частоты.",
+                       "A traffic series and observed fares in both directions or DB1C data are required. "
+                       "Secondary traffic series and historical frequencies are allowed.")),
+        "strict": (t("Строгий отбор", "Strict selection"),
+                   t("Нужны подтверждённый поток, цены и наблюдения частот в обе стороны.",
+                     "Confirmed traffic, fares and observed frequencies in both directions are required.")),
+    }.get(cfg.get("evidence"), (t("Режим не записан", "Mode not recorded"), None))
+
+
+def _competition(line, t):
+    count = line.get("comp")
+    kind = line.get("compKind")
+    if kind is None and (count is None or count == 0) and all(
+        leg.get("comp_week") is None for leg in line["legs"]
+    ):
+        kind = "missing"
+    label = {
+        "observed": t("Прямые наблюдения", "Direct observations"),
+        "historical": t("Исторические частоты", "Historical frequencies"),
+        "partial": t("Частичные данные", "Partial coverage"),
+        "missing": t("Нет данных", "No data"),
+    }.get(kind, t("Статус не записан", "Status not recorded"))
+    return (None if kind == "missing" else count), label
+
+
 def _assumptions(sheet, cfg, plan, t, stress):
+    mode, basis = _evidence_mode(cfg, t)
+    _row(sheet, 4, (t("Режим отбора", "Evidence mode"), mode))
+    sheet.merge_cells("D4:J4")
+    _value(sheet, 4, 4, basis, font=SOURCE)
     _heading(sheet, 5, (t("Параметр", "Parameter"), t("Значение", "Value"),
                         t("Пояснение", "Basis")))
     yes_no = {True: t("Да", "Yes"), False: t("Нет", "No")}
@@ -177,28 +212,34 @@ def _assumptions(sheet, cfg, plan, t, stress):
             _value(sheet, row, 3, value, fmt, font=INPUT, fill=INPUT_FILL)
     _row(sheet, 23, (t("Исключить расчётные тарифы", "Exclude modelled fares"),
                      yes_no[cfg.get("noFormulaFares", not cfg["estimated"])],
-                     t("Исключены оценки по региону, смеси с моделью и перенос цены с обратного направления",
-                       "Regional estimates, blended fares and mirrored fares are excluded")))
+                     t("При включении исключаются оценки по региону, смеси с моделью и перенос цены с обратного направления",
+                       "When enabled, excludes regional estimates, blended fares and mirrored fares")))
     _formula(sheet, 17, 3, "365.25/7", RATE)
     _source_link(sheet["D12"])
     _heading(sheet, 24, (t("Линия", "Route"), t("Оборотов в неделю", "Round trips per week"),
                          t("Перевод тарифа в средний чек", "Fare-to-average conversion"),
                          t("Пасс. рынка в месяц", "Market passengers per month"),
-                         t("Конкуренты, рейсов в неделю", "Competitor flights per week"),
-                         t("Источник потока", "Traffic source"), t("Оценка", "Estimated")))
+                         t("Конкуренты, рейсов в неделю на сторону", "Competitor flights per week per direction"),
+                         t("Источник потока", "Traffic source"), t("Оценка", "Estimated"),
+                         t("Покрытие частот", "Frequency coverage"),
+                         t("Источник и период частот", "Frequency source and period")))
     for row, line in enumerate(plan["lines"], 25):
+        comp, comp_status = _competition(line, t)
         _row(sheet, row, (line["key"], line["f"], line["conv"], line["marketPax"] / 12,
-                          line["comp"], line.get("marketSrc"), yes_no.get(line.get("estimated"))),
+                          comp, line.get("marketSrc"), yes_no.get(line.get("estimated")),
+                          comp_status, line.get("compSrc")),
              (None, COUNT, RATE, NUM, NUM))
         for col in (3, 4, 5, 6):
             cell = sheet.cell(row, col)
             cell.font, cell.fill = INPUT, INPUT_FILL
         _source_link(sheet.cell(row, 7))
+        _source_link(sheet.cell(row, 10))
     end = 26 + len(plan["lines"])
     _note(sheet, end, 8, t("Однородный парк. Поток указан по обоим направлениям. Расчёт по годовому налёту не проверяет слоты, смены экипажей и расписание по дням.",
                             "Single-type fleet. Traffic covers both directions. Annual block-hour capacity does not validate slots, crew shifts or daily schedules."))
-    _note(sheet, end+1, 8, t("Ограничение спроса равно меньшему из предела доли рынка и доли частот. При отсутствии данных о конкурентах применяется только предел доли рынка.",
-                              "Demand is capped by the lesser of the market share ceiling and frequency share. Without competitor data only the market share ceiling applies."))
+    _note(sheet, end+1, 8, t(
+        "Спрос ограничен меньшей из доли частот и предельной доли рынка. При пустой частоте конкурентов действует только предел доли рынка. Ноль обозначает известную нулевую частоту.",
+        "Demand is capped by the lesser of frequency share and the market share ceiling. A blank competitor frequency uses the market share ceiling alone. Zero represents a known zero frequency."))
     if stress:
         _note(sheet, end+2, 8, t(
             "Консервативный сценарий сохраняет частоты и пассажиров. К обоим наборам тарифов применяются один коэффициент перевода в средний чек и один множитель. Сведения о ценах по направлениям приведены на листе «Плечи».",
@@ -244,7 +285,8 @@ def _legs(sheet, lines, t, stress):
     _heading(sheet, 6, (t("Линия", "Route"), t("Откуда", "Origin"), t("Куда", "Destination"),
                          t("Блок-часы", "Block hours"), t("Кресел", "Seats"),
                          t("Предел пассажиров", "Passenger limit"), t("Тариф до множителей, EUR", "Fare before multipliers, EUR"),
-                         t("Вид тарифа", "Fare class"), t("Рейсов конкурентов/нед.", "Competitor flights/week"),
+                         t("Вид тарифа", "Fare class"),
+                         t("Учтено рейсов конкурентов/нед.", "Competitor flights/week used"),
                          t("На рейс, EUR", "Per flight, EUR"), t("На пассажира, EUR", "Per passenger, EUR"),
                          t("Источник тарифа", "Fare source"), t("Сумма статей на рейс, EUR", "Components per flight, EUR"),
                          t("Сумма статей на пассажира, EUR", "Components per passenger, EUR"),
@@ -353,7 +395,8 @@ def _annual(sheet, inputs, legs, lines, refs, t, stress):
         for col, (expr, fmt) in enumerate((
             (freq, COUNT),
             (f"{market}*{refs['months']}", NUM),
-            (f"IF(C{row}=0,0,MIN({refs['share']},C{row}/(C{row}+{comp})))", PCT),
+            (f"IF(C{row}=0,0,IF(ISNUMBER({comp}),MIN({refs['share']},C{row}/(C{row}+{comp})),{refs['share']}))",
+             PCT),
             (f'IF(C{row}=0,0,IF({refs["pax"]}="",{pax_demand},MIN({refs["pax"]},{pax_demand})))', NUM),
             (f"MIN({limits},{refs['lf']}*MIN({','.join(seats)}))", NUM),
             (f"MIN(F{row},G{row})", NUM),
@@ -486,6 +529,7 @@ def _summary(sheet, payload, plan, annual, total, refs, t, stress):
                          f"{kind or 'Search schedule'}. Round trips per week. {routes}"), height=28)
     _heading(sheet, 7, (t("Показатель", "Metric"), t("Модель Excel", "Excel model"),
                          t("На дату подбора", "Search snapshot"), t("Разница", "Difference")))
+    _row(sheet, 14, (t("Режим отбора", "Evidence mode"), _evidence_mode(cfg, t)[0]))
     def totals(col):
         return _ref(annual, f"{col}{total}")
 
@@ -625,7 +669,9 @@ def _diagnostic(payload, lang):
         ("Исключить расчётные тарифы", "Exclude modelled fares", cfg.get("noFormulaFares", not cfg["estimated"])),
     ), 8):
         _row(sheet, i, (t(ru,en), value))
-    _note(sheet, 27, 4, t("На листе «Исключения» приведены причины по каждой линии и типу ВС.",
+    label, basis = _evidence_mode(cfg, t)
+    _row(sheet, 27, (t("Режим отбора", "Evidence mode"), label, basis))
+    _note(sheet, 28, 4, t("На листе «Исключения» приведены причины по каждой линии и типу ВС.",
                            "See Exclusions for each route and aircraft type."))
     _exclusions(_sheet(book, t("Исключения", "Exclusions"), t("Причины исключения", "Exclusions"),
                        (15, 18, 88, 12)), payload, t)
@@ -656,7 +702,7 @@ def report(payload: dict, index: int, lang: str = "ru") -> bytes:
     book.properties.title = t("Подбор сети FlightCost", "FlightCost network selection")
     summary = _sheet(book, t("Итог", "Summary"), book.properties.title, (46, 22, 22, 21))
     inputs = _sheet(book, t("Допущения", "Assumptions"), t("Параметры выбранного плана", "Selected plan inputs"),
-                    (43, 20, 43, 21, 21, 55, 46))
+                    (43, 23, 43, 21, 23, 55, 46, 26, 55))
     annual = _sheet(book, t("Расчёт", "Annual model"), t("Годовой расчёт линий", "Annual route calculation"),
                     (15, 14, 17, 13, 16, 20, 15, 16, 16, 16, 19, 17, 20, 20, 21, 24, 17)
                     + ((22, 22, 23, 22, 23, 22) if stress else ()))

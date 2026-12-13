@@ -1882,10 +1882,14 @@ class Context:
         apply_inputs(pairs, self._pairs_q(q.get("fares", "")), self._pairs_q(q.get("market", "")))
         if kw["annual"]:
             import math
-            from . import netfares
+            from . import netfares, netfrequency
             routes = [(p.a, p.b, p.a_icao, p.b_icao) for p in pairs if p.status == "ok" and p.legs]
             with self.lock:
                 profiles = netfares.profiles(self.store, routes, as_of) if routes else {}
+                frequencies = netfrequency.profiles(self.store, routes, as_of) if routes else {}
+            for pair in pairs:
+                if pair.status == "ok" and pair.legs:
+                    pair.comp_kind, pair.comp_src = netfrequency.apply(pair, frequencies)
             try:
                 conv = float(q["fare_conv"]) if q.get("fare_conv") not in (None, "") else None
             except (TypeError, ValueError):

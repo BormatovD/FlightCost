@@ -16,7 +16,7 @@ import threading
 import time
 import traceback
 
-from . import pickcache as cache, picksolve, pickmarkets, netfares
+from . import pickcache as cache, picksolve, pickmarkets, netfares, netfrequency
 from .netpool import GuestSnapshot
 
 BATCH = 48
@@ -50,8 +50,12 @@ def config(raw):
         raise ValueError("Invalid aircraft list")
     out.update(estimated=obj.get("estimated", True) is True, model=obj.get("model") is True,
                types=list(dict.fromkeys(types)), fresh=obj.get("fresh") is True)
-    out["noFormulaFares"] = not out["estimated"] or obj.get("noFormulaFares") is True
-    if out["model"] and not out["estimated"]:
+    evidence = obj.get("evidence", "all" if out["estimated"] else "strict")
+    if evidence not in ("all", "observed", "strict"):
+        raise ValueError("Invalid evidence mode")
+    out.update(evidence=evidence, estimated=evidence != "strict",
+               noFormulaFares=evidence != "all" or obj.get("noFormulaFares") is True)
+    if out["model"] and evidence != "all":
         raise ValueError("Modelled markets need estimated data")
     mode = obj.get("mode", "base")
     if mode not in ("base", "fleet", "type"):
@@ -70,7 +74,7 @@ def config(raw):
             raise ValueError("Select exactly one fleet type")
         out.update(initial=initial, locks=list(dict.fromkeys(locks)) if mode == "fleet" else [])
         if mode == "type":
-            out.update(estimated=True, noFormulaFares=False, model=False,
+            out.update(evidence="all", estimated=True, noFormulaFares=False, model=False,
                        min=min(initial.values()), maxFreq=max(initial.values()))
     return out
 
@@ -268,8 +272,9 @@ class Picker:
         if job.stop.is_set():
             return {}
         cfg["resilience"] = True
-        inputs["profiles"] = netfares.profiles(
-            store, ((base, d, airports[base], code) for d, code in keys.items()), today)
+        routes = [(base, d, airports[base], code) for d, code in keys.items()]
+        inputs["profiles"] = netfares.profiles(store, routes, today)
+        inputs["frequencies"] = netfrequency.profiles(store, routes, today)
         # A known absence of evidence is enough to reject an optional line
         # under strict assumptions. User prices and flows take precedence.
         rejected = []
@@ -280,11 +285,13 @@ class Picker:
                     continue
                 m = coverage.get(d, {})
                 pair_keys = {f"{base}-{d}", f"{d}-{base}"}
-                no_flow = not m.get("published") and not pair_keys.intersection(inputs["market"])
+                measured = (inputs["frequencies"][f"{base}-{d}"]["airport"]
+                            if cfg["evidence"] == "observed" else m.get("published"))
+                no_flow = not measured and not pair_keys.intersection(inputs["market"])
                 no_fare = (m.get("fare_directions") != 2 and not pair_keys.intersection(inputs["fares"])
                            and not all(inputs["profiles"].get(k, {}).get("kind") in ("market", "sparse", "paid")
                                        for k in pair_keys))
-                if no_fare or (no_flow and not cfg["estimated"]):
+                if no_fare or (no_flow and cfg["evidence"] != "all"):
                     rejected.extend(dict(ac=a, key=f"{base}-{d}", code="fare" if no_fare else "estimate",
                                          why="Нет цен прямых рейсов в обе стороны" if no_fare else
                                          "Нет подтверждённого потока") for a in types)
