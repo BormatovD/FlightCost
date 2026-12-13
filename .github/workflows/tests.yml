@@ -67,6 +67,8 @@ jobs:
             echo "== $t"
             python3 "$t"
           done
+      - name: Расчёт маршрута, ссылки и полнота сборов
+        run: python3 -m unittest -v tests.test_route_verdict tests.test_route_url_ui tests.test_route_fees
       - name: Подбор маршрутной сети, тарифы и отчёты
         run: |
           node --check flightcostapp/web/network-pick.js

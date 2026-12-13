@@ -417,6 +417,8 @@ const NET = {on:false,airports:["FRA","BCN"],base:"FRA",fares:{},market:{},freqs
 const ctxVal = {}, CUR = {code:"EUR"};
 const location = {href:"https://flightcost.app/ru/calc?ac=CRJ9&o=EDDF&mode=net"};
 const history = {replaceState(a,b,url){location.href=String(url);}};
+let workspace = null;
+const wsKey = () => workspace;
 const nodes = {};
 function $(key){
   return nodes[key] ||= {value:"",placeholder:"",options:[1],open:false,content:{},button:{},
@@ -487,6 +489,18 @@ setAircraftAge(null);
 assert.equal($("#nage").value, ""); assert.equal($("#acage").value, "");
 assert.equal(netParams().get("age"), "");
 leaseObservationNotice(); assert.equal($("#leaseobs").hidden, true);
+
+location.href = "https://flightcost.app/ru/calc?o=EDDF&ac=CRJ9&probe=dev";
+setAc("A320");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
+assert.equal(new URL(location.href).searchParams.get("probe"), "dev");
+location.href += "&mode=net";
+workspace = "private-workspace";
+ACS.push({icao:"USER:PRIVATE",usable:true});
+setAc("USER:PRIVATE");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
+setAc("A320");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
 '''
         result = subprocess.run([shutil.which("node"), "-e", script], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

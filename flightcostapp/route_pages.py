@@ -207,10 +207,10 @@ def calc_worked_example(lang: str, *, probe: bool = False, show_snapshot: bool =
         for label, full_label, value in zip(labels, COPY[lang]["kpis"][:2], values, strict=True)
     )
     return (f'<section class="calc-example" aria-labelledby="calc-example-title">'
-            f'<h2 id="calc-example-title">{seo.esc(heading)}</h2><p>{seo.esc(dated_context)}</p>'
+            f'<details><summary id="calc-example-title">{seo.esc(heading)} · {seo.esc(human_date(scenario["as_of"], lang))}</summary><p>{seo.esc(dated_context)}</p>'
             f'<dl>{metrics}</dl>'
-            f'<a class="btn hot" href="{calc_href}">{seo.esc(COPY[lang]["repeat"])}</a>'
-            f'<p class="calc-example-note">{seo.esc(note)} {case_link}</p></section>')
+            f'<a class="btn" target="_blank" rel="noopener" href="{calc_href}">{seo.esc(COPY[lang]["repeat"])} · FRA–BCN ↗</a>'
+            f'<p class="calc-example-note">{seo.esc(note)} {case_link}</p></details></section>')
 
 
 def _month(month: int, lang: str) -> str:
