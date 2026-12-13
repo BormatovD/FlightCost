@@ -26,7 +26,7 @@ class RouteChargeCoverageUI(unittest.TestCase):
     def run_js(self, checks, lang="ru"):
         script = """
 const assert = require("node:assert/strict");
-const translations = JSON.parse(process.argv[1]);
+const translations = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 const _t = text => translations[text] || text;
 const M = n => n * 2, CUR = {code:"USD"}, fUpTo1 = String, code = a => a.key;
 const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
@@ -52,7 +52,8 @@ const leaseObservationId = () => "";
 """
         script += self.js + checks
         result = subprocess.run(
-            [shutil.which("node"), "-e", script, json.dumps(self.translations.get(lang, {}))],
+            [shutil.which("node"), "-e", script],
+            input=json.dumps(self.translations.get(lang, {})),
             text=True,
             capture_output=True,
         )
