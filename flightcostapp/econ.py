@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 
 from .airspace import billing_zones, crossing
+from . import charge_coverage as coverage
 from .charge_components import ESTIMATABLE_CODES, component_estimates
 from .charges import (CODE_RU, evaluate, load_rules, rule_nodes, parse_context_sets,
                       charge_caveats)
@@ -1089,6 +1090,493 @@ def charge_context(ap: dict, other: dict, ac: Aircraft, *, pax: float,
 GALLON_L = 3.785411784      # международный галлон США, определение точное
 
 
+@dataclass
+class AirportRotation:
+    """Суммы за оба конца оборота. Оценки в components уже включены в estimates."""
+    lines: dict
+    estimates: dict
+    reports: dict
+    components: dict
+    caveats: dict
+    currencies: set
+    notes: list
+    has_rules: bool
+    replaced_tickets: dict
+
+    @property
+    def per_flight(self):
+        return (sum(self.lines.values()) + sum(self.estimates.values())) / LEGS_PER_ROTATION
+
+
+def airport_rotation(store, a, b, ac, pax, month, as_of, cctx, res_, rec, warnings):
+    """Рассчитать только сборы по тем же условиям, что и полный маршрут."""
+    G5 = "Аэропорт"
+
+    @lru_cache(maxsize=None)
+    def airport_fx(currency: str) -> float | None:
+        rate = store.value("fx", currency, as_of)
+        return rate if rate else exchange.resolve_peg(store, currency, as_of)[0]
+
+    # Сборы аэропорта считаются построчно по правилам из хранилища. Нет
+    # правил — ярус 3: оценка оборота этого аэропорта по региону (решение
+    # 234), с явной пометкой «оценка». Оценка ставится на КАЖДЫЙ конец без
+    # тарифа: раньше, если тариф был только у одного, второй не начислялся
+    # вовсе — рейс в аэропорт без тарифа выходил дешевле любого настоящего.
+    #
+    # Считаются ОБА конца. Раньше начислялся только аэропорт прилёта, и
+    # пассажирский сбор — почти везде он берётся с вылетающего — падал на
+    # прилетающих, а тариф аэропорта вылета не участвовал вовсе.
+    legs = [(a["icao"], b["icao"]), (b["icao"], a["icao"])]
+    apt_lines: dict[str, float] = {}
+    charge_estimates: dict[str, dict[str, float]] = {}
+    charge_gaps: dict[str, dict] = {}
+    caveats: dict[str, list] = {}
+    currencies_seen: set = {"EUR"}
+    # Условия начисления приходят двумя путями: явным аргументом или тем
+    # же `--set`, что и переопределения фактов. Разводятся они на входе,
+    # чтобы `Resolver` не увидел нечислового значения, а условие не попало
+    # в отчёт о неиспользованных ключах: оно не факт, его никто не
+    # спрашивает, и предупреждение было бы ложным.
+    # (условия из `--set` сведены выше, сразу после разбора контекста)
+    apt_any = False
+    apt_est: dict[str, float] = {}       # оценка всех сборов или отдельных статей за оборот, EUR
+    apt_est_txt: list[str] = []
+    replaced_ticket_codes: dict[str, str] = {}
+    for ap, other in ((a, b), (b, a)):
+        load_report: dict = {}
+        ticket_code = legacy_ticket_code(ap["icao"])
+        rules_ = [rule for rule in load_rules(store, ap["icao"], as_of, report=load_report)
+                  if rule.code != ticket_code]
+        replacement = ticket_charge_replacement(ap["icao"], as_of)
+        if replacement:
+            remaining = [rule for rule in rules_ if not (
+                rule.code == replacement["code"] and rule.currency == replacement["currency"]
+                and rule.certainty == "exact"
+                and (rule.source_note or "").startswith(replacement["source_note_prefix"])
+            )]
+            if len(remaining) < len(rules_):
+                replaced_ticket_codes[ap["icao"]] = replacement["code"]
+                rules_ = remaining
+        for line in load_report.get("broken", []):
+            warnings.append(f"{ap['icao']}: факт не стал правилом — {line}")
+        if load_report.get("duplicates"):
+            # Удвоение суммы — не тот отказ, который можно оставить на
+            # добросовестность слоя записи. Чинится закрытием интервалов
+            # при записи, но обнаруживается здесь.
+            warnings.append(
+                f"{ap['icao']}: {len(load_report['duplicates'])} правил "
+                f"задвоены — вероятно, старые ключи остались с открытым "
+                f"интервалом; статьи начислятся дважды: "
+                + "; ".join(load_report["duplicates"][:3])
+                + ". Предупреждение до установки retire_missing; после неё "
+                  "близнецы могут означать только дефект, и расчёт будет "
+                  "отказывать (решения 45 и 80)")
+        replaced_code = replaced_ticket_codes.get(ap["icao"])
+        unpriced = [entry for entry in load_report.get("unpriced", ()) if entry["code"] != replaced_code]
+        if not rules_ and not unpriced and (
+            replaced_code or passenger_charge_is_ticket_only(ap["icao"], as_of)
+        ):
+            reason = ("Региональная оценка. Пассажирский сбор взимается через билет." if replaced_code
+                      else "Региональная оценка. UDF взимается через билет.")
+            unpriced = [
+                {"code": code, "estimate": True, "reason": reason}
+                for code in sorted(ESTIMATABLE_CODES - {replaced_code or "passenger"})
+            ]
+        # При отсутствии тарифа сохраняем сумму старой региональной модели.
+        # Даже в этом случае показываем, как она разделилась по услугам.
+        ticket_only = {code for code in (ticket_code, replaced_code) if code}
+        if passenger_charge_is_ticket_only(ap["icao"], as_of):
+            ticket_only.add("passenger")
+        exclusions = set(load_report.get("not_applicable", ()))
+        if not rules_ and not any(entry.get("estimate") for entry in unpriced) and not exclusions and not ticket_only:
+            k_r, region, reg = regional_no_tariff_k(ap["icao"], as_of)
+            components = component_estimates(region, k_r * APT_EST_MTOW * ac.mtow_t, k_r * APT_EST_PAX * pax)
+            est = sum(components.values())
+            apt_est[ap["icao"]] = est
+            charge_gaps[ap["icao"]] = dict(
+                total_codes=0, priced_codes=[], calculated_codes=[], partial_codes=[], lost_codes=[],
+                missing_data=[], missing_input=[], missing_derived=[], unpriced=unpriced, assumptions={},
+                coverage={k: dict(status="estimate", reason="no_tariff", eur=components[k])
+                          for k in coverage.CORE})
+            apt_est_txt.append(f"{ap['icao']}: {k_r:.2f} · ({APT_EST_MTOW} · {ac.mtow_t} + "
+                               f"{APT_EST_PAX} · {pax:.0f}) = {est:,.0f} — {reg.get('name')}")
+            warnings.append(
+                f"нет тарифа для {ap['icao']} — сборы оценкой по региону «{reg.get('name')}» "
+                f"(×{k_r:.2f} к прежней параметрике; тарифов в выборке региона — {reg.get('n', 0)}; ярус 3, "
+                f"внутри региона аэропорты расходятся в разы)")
+            continue
+        apt_any = apt_any or bool(rules_)
+        # Узел карты для каждой статьи берётся у ФАКТА, а не ставится
+        # литералом: в день, когда общегосударственные статьи переедут на
+        # AIP GEN 4.1, провенанс сменится и узел сменится вместе с ним.
+        # Литерал пережил бы перенос и продолжил показывать старый
+        # источник — расхождение, которое сверка обязана ловить, а не
+        # воспроизводить.
+        nodes = rule_nodes(rules_)
+        if rules_ and not any(nodes.values()):
+            # Колонки узла в схеме `facts` пока нет. Сверка карты назовёт
+            # все строки сборов несверенными, и это верно — но без этой
+            # строки выглядит как её собственная поломка.
+            # Сообщение называло причиной отсутствие КОЛОНКИ, а колонка
+            # давно есть: пусто поле `map_node` в самих файлах разбора.
+            # Обвинять схему в пробеле данных — учить не верить
+            # диагностике.
+            warnings.append(
+                f"{ap['icao']}: узел карты пуст у всех фактов — источник "
+                f"не объявил `node`, а документ не задал `map_node`; "
+                f"строки сборов останутся несверенными")
+        # Значения условий, заданные слоем сценария по этому аэропорту.
+        # Категория шума, класс ВС и группа стоянки — порядковые номера
+        # ВНУТРИ аэропорта, в хранилище их нет, и до появления домена
+        # пары «аэропорт × тип» их задаёт пользователь. В разборе они
+        # видны как «задано пользователем», а не как справочные.
+        # Два слоя, порядок неизменен: справочник снизу, сценарий сверху.
+        # Пока домена нет, нижний слой пуст и всё приходит из `--set`;
+        # когда ветка B его заведёт, записанные сценарии продолжат
+        # перебивать справочное значение, а не сломаются (решение 41 —
+        # исходное показывается рядом с заданным).
+        ref = {}
+        for cond in CTX_FROM_STORE:
+            v = res_.value(CTX_DOMAIN, f"{ap['icao']}/{ac.icao}/{cond}")
+            if v is not None:
+                ref[cond] = int(v)
+        scenario = dict(cctx.get(ap["icao"], {}))
+        given = {**ref, **scenario}
+        # Категории типа по правилам документа аэропорта (categories.py):
+        # поимённо названный тип, затем правило над свойствами типа, затем
+        # умолчание документа. Ниже сценария и ниже прежнего поимённого
+        # ключа — те остаются перебивающими слоями.
+        traced_conditions: set[str] = set()
+        specs = _cat.load_specs(store, ap["icao"], as_of)
+        if specs:
+            props = _cat.aircraft_props(store, ac.icao, as_of)
+            for cond, spec in sorted(specs.items()):
+                if cond in given:
+                    continue
+                rz = _cat.resolve(cond, spec, props)
+                if rz.value is None:
+                    warnings.append(
+                        f"{ap['icao']}: категория {cond} для {ac.icao} не "
+                        f"определена — {rz.note or 'ни одно правило не подошло'}")
+                    continue
+                given[cond] = rz.value
+                traced_conditions.add(cond)
+                prov = {"named": "store", "rule": "derived",
+                        "default": "default"}[rz.how]
+                basis = {"named": "названа документом",
+                         "rule": "правило документа по свойствам типа",
+                         "default": "умолчание документа"}[rz.how]
+                used = ", ".join(sorted(k for k in props.get("_derived", [])
+                                        if any(k in (r.get("when") or {})
+                                               for r in spec.get("rules") or [])))
+                rec(G5, f"Условие {ap['icao']}: {cond}",
+                    f"категории типов {ap['icao']}: {basis}",
+                    f"{rz.value} — {rz.note}"
+                    + (f" (выведено: {used})" if used else ""),
+                    0.0, "", prov,
+                    "порядковый номер внутри этого аэропорта, не сквозная шкала",
+                    node="i_charge_ctx")
+                if rz.disagree:
+                    warnings.append(f"{ap['icao']}: {cond} {ac.icao}: {rz.disagree}")
+        # --- умолчания входов, названные вслух (не тихие) -------------
+        # `operator`: свой или иностранный эксплуатант — свойство рейса,
+        # и его знает пользователь, а не справочник. Но без него у
+        # Шереметьево не начислялась НИ ОДНА статья, включая посадочную,
+        # которая от терминала не зависит. Умолчание: эксплуатант из
+        # страны аэропорта ВЫЛЕТА — маршрут чаще всего моделируется от
+        # базы. Показывается как `default`, задаётся
+        # --set charge_context.<ИКАО>.operator=national|foreign.
+        uses = {k for r in rules_ for k in r.when}
+        public_defaults = _PUBLIC_REGULAR_DEFAULTS.get(ap["icao"], {})
+        if ap["country"] == "ID":
+            public_defaults = {"carrier_type": "passenger", "revenue_landing": True}
+        if ap["country"] == "BR" and "ac_group" in uses:
+            # ANAC Resolução 432, art. 2: public air transport is Grupo I.
+            public_defaults = {"ac_group": 1, **public_defaults}
+        width = (store.value("aircraft", f"{ac.icao}/fuselage_width_m", as_of)
+                 if "body_class" in uses and "body_class" not in given else None)
+        regular = coverage.regular_operation(scenario)
+        defaults = coverage.operating_defaults(ap, rules_, uses, scenario, width)
+        if regular and all(scenario.get(k, v) == v for k, v in _PUBLIC_REGULAR_OPERATION.items()):
+            defaults.update(public_defaults)
+        if defaults:
+            for key, value in defaults.items():
+                if key not in uses or key in given:
+                    continue
+                if key == "terminal" and ap["country"] == other["country"]:
+                    continue
+                given[key] = value
+                traced_conditions.add(key)
+                rec(G5, f"Условие {ap['icao']}: {key}",
+                    "регулярный пассажирский рейс по публичному тарифу",
+                    str(value), 0.0, "", "default",
+                    "базовый сценарий FlightCost и область тарифа аэропорта", node="i_charge_ctx")
+        if "operator" in uses and "operator" not in given:
+            given["operator"] = ("national" if ap["country"] == a["country"]
+                                 else "foreign")
+            rec(G5, f"Условие {ap['icao']}: operator",
+                "не задано → по стране аэропорта вылета",
+                f"{given['operator']} (страна эксплуатанта = {a['country']})",
+                0.0, "", "default",
+                "свойство рейса; задать --set charge_context."
+                f"{ap['icao']}.operator=national|foreign",
+                node="i_charge_ctx")
+        if "propulsion" in uses and "propulsion" not in given:
+            from openap import prop
+            try:
+                engine = prop.aircraft(ac.icao.lower())["engine"]["type"]
+            except (KeyError, ValueError):
+                engine = None
+            propulsion = {"turbofan": "jet", "turbojet": "jet", "turboprop": "turboprop", "piston": "piston"}.get(engine)
+            if propulsion:
+                given["propulsion"] = propulsion
+                traced_conditions.add("propulsion")
+                rec(G5, f"Условие {ap['icao']}: propulsion", "тип двигателя из OpenAP",
+                    propulsion, 0.0, "", "derived", "тип двигателя выбранного воздушного судна",
+                    node="i_charge_ctx")
+        # `terminal`: к какому терминалу встанет борт, на этапе
+        # планирования неизвестно. Умолчание — САМЫЙ ДОРОГОЙ из терминалов,
+        # названных в тарифе: оценка сверху, а не снизу, и она названа.
+        if ("terminal" in uses and "terminal" not in given and "terminal" not in public_defaults
+                and ap["icao"] != "RJBB"):
+            cands = sorted({v for r in rules_ if "terminal" in r.when
+                            for v in (r.when["terminal"] if isinstance(
+                                r.when["terminal"], list) else [r.when["terminal"]])})
+            best, best_sum = None, -1.0
+            for t in cands:
+                probe = charge_context(ap, other, ac, pax=pax, month=month,
+                                       events=rotation_events(ap["icao"], legs),
+                                       **{**given, "terminal": t})
+                tot = sum(v for k, v in evaluate(
+                    rules_, probe, fx=airport_fx
+                    ).items() if not k.startswith("_"))
+                if tot > best_sum:
+                    best, best_sum = t, tot
+            if best is not None:
+                given["terminal"] = best
+                rec(G5, f"Условие {ap['icao']}: terminal",
+                    "не задано → самый дорогой из тарифа",
+                    f"{best} (из {', '.join(cands)})", 0.0, "", "default",
+                    "оценка сверху; задать --set charge_context."
+                    f"{ap['icao']}.terminal=<буква>", node="i_charge_ctx")
+        scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
+        scoped_aena = any(rule.base == "per_tonne_15min_parking" for rule in rules_)
+        scoped_brisbane = ap["icao"] == "YBBN" and "runway_turn_h" in uses
+        scoped_malaysia_parking = ap["country"] == "MY" and "runway_turn_h" in uses
+        scoped_berlin = ap["icao"] == "EDDB" and any(rule.base == "per_positioning" for rule in rules_)
+        explicit_parking_time = any(rule.requires_parking_duration for rule in rules_)
+        context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena or scoped_berlin else given
+        ctx = charge_context(ap, other, ac, pax=pax, month=month,
+                             events=rotation_events(ap["icao"], legs),
+                             **context_inputs)
+        if ap["icao"] == "OMDB" and ctx.get("pfc_pax") is not None:
+            eligible = ctx["pfc_pax"]
+            if (isinstance(eligible, bool) or not isinstance(eligible, (int, float))
+                    or not 0 <= eligible <= ac.seats or int(eligible) != eligible):
+                raise ValueError("DXB: число пассажиров для PFC должно быть целым от 0 до числа кресел")
+        if scoped_finavia and ctx["park_h"] == 0:
+            ctx["park_h"] = None
+        if scoped_brisbane:
+            ctx["park_h"] = ctx["runway_turn_h"]
+        if (scoped_berlin or explicit_parking_time) and "park_h" not in given:
+            ctx["park_h"] = None
+        if scoped_aena:
+            if "park_h" not in given:
+                ctx["park_h"] = None
+            billable = ctx["bridge_billable_h"]
+            if ctx["stand"] == "pier" and billable is not None:
+                if ctx["park_h"] is not None and billable > ctx["park_h"]:
+                    raise ValueError(f"{ap['icao']}: оплачиваемое время у телетрапа больше общей стоянки")
+                ctx["park_h"] = billable
+            # Для шумных категорий нужна известная тарифная полоса движений.
+            times = [ctx[key] for key, event in (("arrival_local_minute", "landings"),
+                                                ("departure_local_minute", "departures"))
+                     if ctx[event]]
+            windows = {tic < 420 or tic >= 1380 for tic in times if tic is not None}
+            ctx["night"] = windows.pop() if times and None not in times and len(windows) == 1 else None
+        # Для государственного сбора ESSA тариф требует явный признак
+        # технического или погодного возврата. Старые ставки не используют его.
+        if (ap["icao"] == "ESSA" and "return_technical" not in given
+                and any(r.code == "security_state" and "return_technical" in r.when
+                        for r in rules_)):
+            ctx["return_technical"] = None
+        area_key = "occupied_area_m2"
+        if ctx[area_key] is None and any(
+            r.quantity_key == area_key and (r.matches(ctx) or area_key in r.unknown_keys(ctx))
+            for r in rules_
+        ):
+            span = res_.value("aircraft", f"{ac.icao}/span_m")
+            length = res_.value("aircraft", f"{ac.icao}/length_m")
+            if span is not None and span > 0 and length is not None and length > 0:
+                ctx[area_key] = span * length
+                rec(G5, f"Площадь стоянки {ap['icao']}", "размах крыла × максимальная длина",
+                    f"{span:g} × {length:g}", ctx[area_key], "м²", "derived",
+                    "габариты выбранного типа из справочника", node="i_charge_ctx")
+        for k, v in sorted(given.items()):
+            if k in ("operator", "terminal") and k not in scenario \
+                    and k not in ref:
+                continue                      # уже записано как умолчание
+            if k in traced_conditions:
+                continue                      # уже записано с правилом
+            from_set = k in scenario
+            was = ref.get(k)
+            rec(G5, f"Условие {ap['icao']}: {k}",
+                "задано ключом --set" if from_set else
+                f"{CTX_DOMAIN}/{ap['icao']}/{ac.icao}/{k}",
+                f"{was} → {v}" if from_set and was is not None else f"{v}",
+                0.0, "", "input" if from_set else "store",
+                "порядковый номер внутри этого аэропорта, не сквозная шкала",
+                node="i_charge_ctx")
+        @lru_cache(maxsize=1)
+        def budgets():
+            k_r, region, _ = regional_charge_k(ap["icao"]) if rules_ else regional_no_tariff_k(ap["icao"], as_of)
+            return component_estimates(region, k_r * APT_EST_MTOW * ac.mtow_t, k_r * APT_EST_PAX * pax)
+
+        lines, report, estimates = coverage.price_airport(
+            rules_, ctx, fx=airport_fx, unpriced=unpriced, excluded=exclusions,
+            ticket=ticket_only, budgets=budgets, regular=regular, park_given="park_h" in given)
+        report["assumptions"] = {k: v for k, v in given.items()
+                                 if k not in scenario and k not in ref
+                                 and k in (set(defaults) | {"operator", "terminal", "propulsion"})}
+        options = coverage.landing_options(rules_, ctx, report["assumptions"], airport_fx)
+        if options:
+            report["landing_options"] = options
+        if "seasonal" in report:
+            period = report["seasonal"]
+            rec(G5, f"Средние сборы {ap['icao']} за оборот", "Σ (сумма × дни) / 365,25",
+                " + ".join(f"{part['eur']:.2f} × {part['days']:g}" for part in period["periods"]),
+                period["mean_eur"], "EUR", "derived", "расписание равномерно по дням года", node="d_charge")
+        if "parking" in report["calculated_codes"]:
+            if report.get("takeoff_base") or scoped_aena or scoped_malaysia_parking or explicit_parking_time or (
+                ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
+            ):
+                lines.setdefault("parking", 0.0)
+        if scoped_aena and "parking_pier" in report["calculated_codes"]:
+            lines.setdefault("parking_pier", 0.0)
+        if scoped_brisbane:
+            for code in {"parking", "prm", "cuss"}.intersection(report["calculated_codes"]):
+                lines.setdefault(code, 0.0)
+        charge_gaps[ap["icao"]] = report
+        if estimates:
+            _, _, reg = regional_charge_k(ap["icao"]) if rules_ else regional_no_tariff_k(ap["icao"], as_of)
+            charge_estimates[ap["icao"]] = estimates
+            apt_est[ap["icao"]] = sum(estimates.values())
+            labels = ", ".join(CODE_RU.get(code, code) for code in estimates)
+            apt_est_txt.append(f"{ap['icao']}: {labels} ({reg.get('name')})")
+            warnings.append(f"{ap['icao']}: по региону оценены статьи {labels}")
+        quantity = report.get("pax_from_load")
+        if quantity:
+            labels = ", ".join(CODE_RU.get(code, code) for code in quantity["codes"])
+            warnings.append(f"{ap['icao']}: по загрузке принято {quantity['pax']:g} "
+                            f"облагаемых пассажиров для статей {labels}")
+        # По сработавшим правилам и по тому же контексту, что и начисление:
+        # оговорка о правиле, которое не применилось, — шум, растущий с
+        # объёмом хранилища.
+        caveats[ap["icao"]] = charge_caveats(rules_, ctx)
+        currencies_seen.update(report.get("currencies", []))
+        # Курс, по которому строки тарифа в чужой валюте стали евро, —
+        # величина, на которую опирается ответ, значит шаг (решение 82).
+        # Пересчёт шёл внутри `evaluate` молча: пока курса не было, это
+        # давало предупреждение; когда курс появился, пропало и оно, и
+        # спорные ставки Алматы пересчитывались по числу, которого нет
+        # в разборе.
+        for cur in sorted(set(report.get("currencies", [])) - {"EUR"}):
+            row = store.get("fx", cur, as_of)
+            if row is None or not row["value"]:
+                rate, source = exchange.resolve_peg(store, cur, as_of)
+                if rate is not None:
+                    rec(G5, f"Курс {cur} для {ap['icao']}", source,
+                        f"{rate:,.4f} {cur} за 1 EUR", rate, f"{cur}/EUR", "derived",
+                        source, node="d_fx")
+                continue
+            rec(G5, f"Курс {cur} для {ap['icao']}",
+                f"домен fx, котировка на {row['valid_from']}",
+                f"{row['value']:,.4f} {cur} за 1 EUR",
+                float(row["value"]), f"{cur}/EUR", "store",
+                f"источник {row['source_id']}; берётся последняя котировка "
+                f"на дату расчёта (решение 23)",
+                node="d_fx")
+        missing_codes = set(report["lost_codes"]) - estimates.keys()
+        if missing_codes:
+            rec(G5, f"Полнота начисления {ap['icao']}",
+                "статей с ценой из статей тарифа",
+                f"{len(report['calculated_codes'])} из {report['total_codes']}, "
+                f"без цены: {', '.join(sorted(missing_codes))}",
+                float(len(missing_codes)), "статей", "derived",
+                # Кому адресован пропуск. Свалить в одну строку значило бы
+                # предложить пользователю ввести класс ВС, которого он не
+                # знает, или винить справочник в незаданном перроне.
+                "; ".join(filter(None, [
+                    (f"нет справочных значений: "
+                     f"{', '.join(report['missing_data'])} — вопрос к полноте "
+                     f"домена {CTX_DOMAIN}, до его появления задаётся через "
+                     f"--set charge_context.{ap['icao']}.<условие>")
+                    if report.get("missing_data") else "",
+                    (f"не задано: {', '.join(report['missing_input'])} — "
+                     f"свойство рейса, справочного значения не существует: "
+                     f"--set charge_context.{ap['icao']}.<условие>=<значение>")
+                    if report.get("missing_input") else "",
+                    (f"ДЕФЕКТ РАСЧЁТА: {', '.join(report['missing_derived'])} "
+                     f"выводится моделью и не должно отсутствовать")
+                    if report.get("missing_derived") else "",
+                ])),
+                node="d_charge")
+        # Чей тариф: документ аэропорта или реестр сообщества (решение 227).
+        # Реестр участвует в расчёте, но подписан как неофициальный — и в
+        # каждой статье, и предупреждением: спорить с ним надо иначе, чем с
+        # документом.
+        src_rows = {r[0] for r in store.db.execute(
+            """SELECT DISTINCT source_id FROM facts WHERE domain = 'airport_charge'
+               AND key LIKE ? AND valid_to IS NULL""", (ap["icao"] + "/%",))}
+        community = src_rows == {COMMUNITY_CHARGES}
+        if community and lines:
+            warnings.append(f"{ap['icao']}: сборы — неофициальные данные сообщества "
+                            f"(реестр сообщества), а не документ аэропорта")
+        for code, amount in sorted(lines.items(), key=lambda kv: -kv[1]):
+            if code.startswith("_"):
+                warnings.append(f"{ap['icao']}: {code[1:]}")
+                continue
+            apt_lines[f"{ap['icao']}/{code}"] = amount
+            # Поясняем исходные единицы и паспортную массу для всех
+            # универсальных правил, не раскрывая исторические тарифы.
+            mass_rules = [r for r in rules_ if r.code == code and r.base == "per_mass"
+                          and r.matches(ctx)
+                          and (r.mass_basis != "mlw" or ac.mlw_t is not None)]
+            mass_notes = []
+            for r in mass_rules:
+                mass_t = ac.mlw_t if r.mass_basis == "mlw" else ac.mtow_t
+                label = "MLW" if r.mass_basis == "mlw" else "MTOW"
+                rounding = f", округление {r.round_mass}" if r.round_mass else ""
+                threshold = f", масса сверх {r.threshold:g} т" if r.threshold else ""
+                bands = (", доли ставки по порогам " + ", ".join(
+                    f"{start:g} → {share:.0%}" for start, share in r.mass_bands) if r.mass_bands else "")
+                money = f", до целой {r.currency} за движение" if r.round_amount else ""
+                mass_notes.append(f"{label} {mass_t:g} т, {r.rate:g} {r.currency}/"
+                                  f"{r.rate_unit}{threshold}{rounding}{bands}{money}")
+            label = ("базовый взлётный сбор" if code == "landing" and report.get("takeoff_base")
+                     else CODE_RU.get(code, code))
+            rec(G5, f"Сбор {ap['icao']}: {label}",
+                f"правило airport_charge/{ap['icao']}/{code}",
+                "; ".join(mass_notes),
+                amount, "EUR", "store",
+                "ярус 2, неофициальные данные сообщества (реестр сообщества)" if community
+                else "ярус 1, разобранный тариф",
+                # Пусто, если правила одного кода приехали из разных
+                # источников: сверка назовёт шаг несверенным, а выбор
+                # одного из двух наугад промолчал бы.
+                node=nodes.get(code) or "",
+                # Одна статья складывается из НЕСКОЛЬКИХ правил: у
+                # Франкфурта пассажирский сбор это четыре строки по
+                # направлениям. Поэтому адрес указывает на код, а не на
+                # конкретный факт: `airport_charge/EDDF/passenger`. Панель
+                # раскроет его в перечень правил — по-другому и не надо,
+                # спорят обычно не с одной строкой, а с трактовкой статьи.
+                ref=f"airport_charge/{ap['icao']}/{code}")
+
+    return AirportRotation(apt_lines, apt_est, charge_gaps, charge_estimates, caveats,
+                           currencies_seen, apt_est_txt, apt_any, replaced_ticket_codes)
+
+
 def route_economics(store: Store, origin: str, destination: str, *,
                     aircraft: str = "A320", as_of: str | date | None = None,
                     load_factor: float = 0.80, fare_eur: float | None = None,
@@ -1217,25 +1705,14 @@ def route_economics(store: Store, origin: str, destination: str, *,
     rec(G1, "MTOW", f"FLEET['{ac.icao}'].mtow_t", f"{ac.mtow_t}",
         ac.mtow_t, "т", "fleet", "econ.py: словарь FLEET", node="v_mtow")
 
-    # Месяц ВЫЛЕТА, не дата справочника. Сезонная дифференциация есть у
-    # пяти аэропортов из девяти разобранных, на Дублине она удваивает
-    # посадочный сбор. Подставить сюда `as_of` было бы тем самым тихим
-    # сбоем: расчёт по мартовской редакции тарифа стал бы расчётом
-    # мартовского рейса.
-    #
-    # Умолчания нет намеренно (решение 24). Незаданный месяц не
-    # превращается в июль, а оставляет сезонные правила несработавшими —
-    # и `evaluate` об этом скажет.
+    # Дата выбирает редакцию. Без месяца берём среднее по дням типового года.
     if month is not None:
         if not 1 <= int(month) <= 12:
             raise ValueError(f"месяц вылета вне 1-12: {month}")
         month = int(month)
         rec(G1, "Месяц вылета", "задан ключом --month", f"{month}",
             month, "мес", "input",
-            "сезонная дифференциация ставок у пяти аэропортов из девяти", node="i_month")
-    else:
-        warnings.append("месяц вылета не задан (--month): сезонные ставки "
-                        "аэропортов не сработают, будут названы в разборе")
+            "месяц применения сезонных ставок аэропортов", node="i_month")
 
     # ---------- география и время ----------
     # Путь — ортодромия либо ломаная через точки обхода закрытого неба
@@ -1685,442 +2162,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
         f"{seats} · {load_factor} = {seats * load_factor:.1f} → {pax}", pax, "чел", "derived",
         "пассажир на рейсе — целый: округление к ближайшему (решение 229)", node="v_pax")
 
-    @lru_cache(maxsize=None)
-    def airport_fx(currency: str) -> float | None:
-        rate = store.value("fx", currency, as_of)
-        return rate if rate else exchange.resolve_peg(store, currency, as_of)[0]
-
-    # Сборы аэропорта считаются построчно по правилам из хранилища. Нет
-    # правил — ярус 3: оценка оборота этого аэропорта по региону (решение
-    # 234), с явной пометкой «оценка». Оценка ставится на КАЖДЫЙ конец без
-    # тарифа: раньше, если тариф был только у одного, второй не начислялся
-    # вовсе — рейс в аэропорт без тарифа выходил дешевле любого настоящего.
-    #
-    # Считаются ОБА конца. Раньше начислялся только аэропорт прилёта, и
-    # пассажирский сбор — почти везде он берётся с вылетающего — падал на
-    # прилетающих, а тариф аэропорта вылета не участвовал вовсе.
-    legs = [(a["icao"], b["icao"]), (b["icao"], a["icao"])]
-    apt_lines: dict[str, float] = {}
-    charge_estimates: dict[str, dict[str, float]] = {}
-    charge_gaps: dict[str, dict] = {}
-    caveats: dict[str, list] = {}
-    currencies_seen: set = {"EUR"}
-    # Условия начисления приходят двумя путями: явным аргументом или тем
-    # же `--set`, что и переопределения фактов. Разводятся они на входе,
-    # чтобы `Resolver` не увидел нечислового значения, а условие не попало
-    # в отчёт о неиспользованных ключах: оно не факт, его никто не
-    # спрашивает, и предупреждение было бы ложным.
-    # (условия из `--set` сведены выше, сразу после разбора контекста)
-    apt_any = False
-    apt_est: dict[str, float] = {}       # оценка всех сборов или отдельных статей за оборот, EUR
-    apt_est_txt: list[str] = []
-    replaced_ticket_codes: dict[str, str] = {}
-    for ap, other in ((a, b), (b, a)):
-        load_report: dict = {}
-        ticket_code = legacy_ticket_code(ap["icao"])
-        rules_ = [rule for rule in load_rules(store, ap["icao"], as_of, report=load_report)
-                  if rule.code != ticket_code]
-        replacement = ticket_charge_replacement(ap["icao"], as_of)
-        if replacement:
-            remaining = [rule for rule in rules_ if not (
-                rule.code == replacement["code"] and rule.currency == replacement["currency"]
-                and rule.certainty == "exact"
-                and (rule.source_note or "").startswith(replacement["source_note_prefix"])
-            )]
-            if len(remaining) < len(rules_):
-                replaced_ticket_codes[ap["icao"]] = replacement["code"]
-                rules_ = remaining
-        for line in load_report.get("broken", []):
-            warnings.append(f"{ap['icao']}: факт не стал правилом — {line}")
-        if load_report.get("duplicates"):
-            # Удвоение суммы — не тот отказ, который можно оставить на
-            # добросовестность слоя записи. Чинится закрытием интервалов
-            # при записи, но обнаруживается здесь.
-            warnings.append(
-                f"{ap['icao']}: {len(load_report['duplicates'])} правил "
-                f"задвоены — вероятно, старые ключи остались с открытым "
-                f"интервалом; статьи начислятся дважды: "
-                + "; ".join(load_report["duplicates"][:3])
-                + ". Предупреждение до установки retire_missing; после неё "
-                  "близнецы могут означать только дефект, и расчёт будет "
-                  "отказывать (решения 45 и 80)")
-        replaced_code = replaced_ticket_codes.get(ap["icao"])
-        unpriced = [entry for entry in load_report.get("unpriced", ()) if entry["code"] != replaced_code]
-        if not rules_ and not unpriced and (
-            replaced_code or passenger_charge_is_ticket_only(ap["icao"], as_of)
-        ):
-            reason = ("Региональная оценка. Пассажирский сбор взимается через билет." if replaced_code
-                      else "Региональная оценка. UDF взимается через билет.")
-            unpriced = [
-                {"code": code, "estimate": True, "reason": reason}
-                for code in sorted(ESTIMATABLE_CODES - {replaced_code or "passenger"})
-            ]
-        if not rules_ and not any(entry.get("estimate") for entry in unpriced):
-            k_r, _, reg = regional_no_tariff_k(ap["icao"], as_of)
-            est = k_r * (APT_EST_MTOW * ac.mtow_t + APT_EST_PAX * pax)
-            apt_est[ap["icao"]] = est
-            apt_est_txt.append(f"{ap['icao']}: {k_r:.2f} · ({APT_EST_MTOW} · {ac.mtow_t} + "
-                               f"{APT_EST_PAX} · {pax:.0f}) = {est:,.0f} — {reg.get('name')}")
-            warnings.append(
-                f"нет тарифа для {ap['icao']} — сборы оценкой по региону «{reg.get('name')}» "
-                f"(×{k_r:.2f} к прежней параметрике; тарифов в выборке региона — {reg.get('n', 0)}; ярус 3, "
-                f"внутри региона аэропорты расходятся в разы)")
-            continue
-        apt_any = apt_any or bool(rules_)
-        # Узел карты для каждой статьи берётся у ФАКТА, а не ставится
-        # литералом: в день, когда общегосударственные статьи переедут на
-        # AIP GEN 4.1, провенанс сменится и узел сменится вместе с ним.
-        # Литерал пережил бы перенос и продолжил показывать старый
-        # источник — расхождение, которое сверка обязана ловить, а не
-        # воспроизводить.
-        nodes = rule_nodes(rules_)
-        if rules_ and not any(nodes.values()):
-            # Колонки узла в схеме `facts` пока нет. Сверка карты назовёт
-            # все строки сборов несверенными, и это верно — но без этой
-            # строки выглядит как её собственная поломка.
-            # Сообщение называло причиной отсутствие КОЛОНКИ, а колонка
-            # давно есть: пусто поле `map_node` в самих файлах разбора.
-            # Обвинять схему в пробеле данных — учить не верить
-            # диагностике.
-            warnings.append(
-                f"{ap['icao']}: узел карты пуст у всех фактов — источник "
-                f"не объявил `node`, а документ не задал `map_node`; "
-                f"строки сборов останутся несверенными")
-        # Значения условий, заданные слоем сценария по этому аэропорту.
-        # Категория шума, класс ВС и группа стоянки — порядковые номера
-        # ВНУТРИ аэропорта, в хранилище их нет, и до появления домена
-        # пары «аэропорт × тип» их задаёт пользователь. В разборе они
-        # видны как «задано пользователем», а не как справочные.
-        # Два слоя, порядок неизменен: справочник снизу, сценарий сверху.
-        # Пока домена нет, нижний слой пуст и всё приходит из `--set`;
-        # когда ветка B его заведёт, записанные сценарии продолжат
-        # перебивать справочное значение, а не сломаются (решение 41 —
-        # исходное показывается рядом с заданным).
-        ref = {}
-        for cond in CTX_FROM_STORE:
-            v = res_.value(CTX_DOMAIN, f"{ap['icao']}/{ac.icao}/{cond}")
-            if v is not None:
-                ref[cond] = int(v)
-        scenario = dict(cctx.get(ap["icao"], {}))
-        given = {**ref, **scenario}
-        # Категории типа по правилам документа аэропорта (categories.py):
-        # поимённо названный тип, затем правило над свойствами типа, затем
-        # умолчание документа. Ниже сценария и ниже прежнего поимённого
-        # ключа — те остаются перебивающими слоями.
-        traced_conditions: set[str] = set()
-        specs = _cat.load_specs(store, ap["icao"], as_of)
-        if specs:
-            props = _cat.aircraft_props(store, ac.icao, as_of)
-            for cond, spec in sorted(specs.items()):
-                if cond in given:
-                    continue
-                rz = _cat.resolve(cond, spec, props)
-                if rz.value is None:
-                    warnings.append(
-                        f"{ap['icao']}: категория {cond} для {ac.icao} не "
-                        f"определена — {rz.note or 'ни одно правило не подошло'}")
-                    continue
-                given[cond] = rz.value
-                traced_conditions.add(cond)
-                prov = {"named": "store", "rule": "derived",
-                        "default": "default"}[rz.how]
-                basis = {"named": "названа документом",
-                         "rule": "правило документа по свойствам типа",
-                         "default": "умолчание документа"}[rz.how]
-                used = ", ".join(sorted(k for k in props.get("_derived", [])
-                                        if any(k in (r.get("when") or {})
-                                               for r in spec.get("rules") or [])))
-                rec(G5, f"Условие {ap['icao']}: {cond}",
-                    f"категории типов {ap['icao']}: {basis}",
-                    f"{rz.value} — {rz.note}"
-                    + (f" (выведено: {used})" if used else ""),
-                    0.0, "", prov,
-                    "порядковый номер внутри этого аэропорта, не сквозная шкала",
-                    node="i_charge_ctx")
-                if rz.disagree:
-                    warnings.append(f"{ap['icao']}: {cond} {ac.icao}: {rz.disagree}")
-        # --- умолчания входов, названные вслух (не тихие) -------------
-        # `operator`: свой или иностранный эксплуатант — свойство рейса,
-        # и его знает пользователь, а не справочник. Но без него у
-        # Шереметьево не начислялась НИ ОДНА статья, включая посадочную,
-        # которая от терминала не зависит. Умолчание: эксплуатант из
-        # страны аэропорта ВЫЛЕТА — маршрут чаще всего моделируется от
-        # базы. Показывается как `default`, задаётся
-        # --set charge_context.<ИКАО>.operator=national|foreign.
-        uses = {k for r in rules_ for k in r.when}
-        public_defaults = _PUBLIC_REGULAR_DEFAULTS.get(ap["icao"], {})
-        if ap["country"] == "ID":
-            public_defaults = {"carrier_type": "passenger", "revenue_landing": True}
-        if ap["country"] == "BR" and "ac_group" in uses:
-            # ANAC Resolução 432, art. 2: public air transport is Grupo I.
-            public_defaults = {"ac_group": 1, **public_defaults}
-        if public_defaults and not scenario.get("return_technical") and all(
-            scenario.get(key, value) == value for key, value in _PUBLIC_REGULAR_OPERATION.items()
-        ):
-            for key, value in public_defaults.items():
-                if key not in uses or key in given:
-                    continue
-                if key == "terminal" and ap["country"] == other["country"]:
-                    continue
-                given[key] = value
-                traced_conditions.add(key)
-                rec(G5, f"Условие {ap['icao']}: {key}",
-                    "регулярный пассажирский рейс по публичному тарифу",
-                    str(value), 0.0, "", "default",
-                    "базовый сценарий FlightCost и область тарифа аэропорта", node="i_charge_ctx")
-        if "operator" in uses and "operator" not in given:
-            given["operator"] = ("national" if ap["country"] == a["country"]
-                                 else "foreign")
-            rec(G5, f"Условие {ap['icao']}: operator",
-                "не задано → по стране аэропорта вылета",
-                f"{given['operator']} (страна эксплуатанта = {a['country']})",
-                0.0, "", "default",
-                "свойство рейса; задать --set charge_context."
-                f"{ap['icao']}.operator=national|foreign",
-                node="i_charge_ctx")
-        if "propulsion" in uses and "propulsion" not in given:
-            from openap import prop
-            try:
-                engine = prop.aircraft(ac.icao.lower())["engine"]["type"]
-            except (KeyError, ValueError):
-                engine = None
-            propulsion = {"turbofan": "jet", "turbojet": "jet", "turboprop": "turboprop", "piston": "piston"}.get(engine)
-            if propulsion:
-                given["propulsion"] = propulsion
-                traced_conditions.add("propulsion")
-                rec(G5, f"Условие {ap['icao']}: propulsion", "тип двигателя из OpenAP",
-                    propulsion, 0.0, "", "derived", "тип двигателя выбранного воздушного судна",
-                    node="i_charge_ctx")
-        # `terminal`: к какому терминалу встанет борт, на этапе
-        # планирования неизвестно. Умолчание — САМЫЙ ДОРОГОЙ из терминалов,
-        # названных в тарифе: оценка сверху, а не снизу, и она названа.
-        if ("terminal" in uses and "terminal" not in given and "terminal" not in public_defaults
-                and ap["icao"] != "RJBB"):
-            cands = sorted({v for r in rules_ if "terminal" in r.when
-                            for v in (r.when["terminal"] if isinstance(
-                                r.when["terminal"], list) else [r.when["terminal"]])})
-            best, best_sum = None, -1.0
-            for t in cands:
-                probe = charge_context(ap, other, ac, pax=pax_pre, month=month,
-                                       events=rotation_events(ap["icao"], legs),
-                                       **{**given, "terminal": t})
-                tot = sum(v for k, v in evaluate(
-                    rules_, probe, fx=airport_fx
-                    ).items() if not k.startswith("_"))
-                if tot > best_sum:
-                    best, best_sum = t, tot
-            if best is not None:
-                given["terminal"] = best
-                rec(G5, f"Условие {ap['icao']}: terminal",
-                    "не задано → самый дорогой из тарифа",
-                    f"{best} (из {', '.join(cands)})", 0.0, "", "default",
-                    "оценка сверху; задать --set charge_context."
-                    f"{ap['icao']}.terminal=<буква>", node="i_charge_ctx")
-        scoped_finavia = ap["icao"] == "EFHK" and "stand_power_fitted" in uses
-        scoped_aena = any(rule.base == "per_tonne_15min_parking" for rule in rules_)
-        scoped_brisbane = ap["icao"] == "YBBN" and "runway_turn_h" in uses
-        scoped_malaysia_parking = ap["country"] == "MY" and "runway_turn_h" in uses
-        scoped_berlin = ap["icao"] == "EDDB" and any(rule.base == "per_positioning" for rule in rules_)
-        explicit_parking_time = any(rule.requires_parking_duration for rule in rules_)
-        context_inputs = {"stand": None, **given} if scoped_finavia or scoped_aena or scoped_berlin else given
-        ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
-                             events=rotation_events(ap["icao"], legs),
-                             **context_inputs)
-        if ap["icao"] == "OMDB" and ctx.get("pfc_pax") is not None:
-            eligible = ctx["pfc_pax"]
-            if (isinstance(eligible, bool) or not isinstance(eligible, (int, float))
-                    or not 0 <= eligible <= ac.seats or int(eligible) != eligible):
-                raise ValueError("DXB: число пассажиров для PFC должно быть целым от 0 до числа кресел")
-        if scoped_finavia and ctx["park_h"] == 0:
-            ctx["park_h"] = None
-        if scoped_brisbane:
-            ctx["park_h"] = ctx["runway_turn_h"]
-        if (scoped_berlin or explicit_parking_time) and "park_h" not in given:
-            ctx["park_h"] = None
-        if scoped_aena:
-            if "park_h" not in given:
-                ctx["park_h"] = None
-            billable = ctx["bridge_billable_h"]
-            if ctx["stand"] == "pier" and billable is not None:
-                if ctx["park_h"] is not None and billable > ctx["park_h"]:
-                    raise ValueError(f"{ap['icao']}: оплачиваемое время у телетрапа больше общей стоянки")
-                ctx["park_h"] = billable
-            # Для шумных категорий нужна известная тарифная полоса движений.
-            times = [ctx[key] for key, event in (("arrival_local_minute", "landings"),
-                                                ("departure_local_minute", "departures"))
-                     if ctx[event]]
-            windows = {tic < 420 or tic >= 1380 for tic in times if tic is not None}
-            ctx["night"] = windows.pop() if times and None not in times and len(windows) == 1 else None
-        # Для государственного сбора ESSA тариф требует явный признак
-        # технического или погодного возврата. Старые ставки не используют его.
-        if (ap["icao"] == "ESSA" and "return_technical" not in given
-                and any(r.code == "security_state" and "return_technical" in r.when
-                        for r in rules_)):
-            ctx["return_technical"] = None
-        area_key = "occupied_area_m2"
-        if ctx[area_key] is None and any(
-            r.quantity_key == area_key and (r.matches(ctx) or area_key in r.unknown_keys(ctx))
-            for r in rules_
-        ):
-            span = res_.value("aircraft", f"{ac.icao}/span_m")
-            length = res_.value("aircraft", f"{ac.icao}/length_m")
-            if span is not None and span > 0 and length is not None and length > 0:
-                ctx[area_key] = span * length
-                rec(G5, f"Площадь стоянки {ap['icao']}", "размах крыла × максимальная длина",
-                    f"{span:g} × {length:g}", ctx[area_key], "м²", "derived",
-                    "габариты выбранного типа из справочника", node="i_charge_ctx")
-        for k, v in sorted(given.items()):
-            if k in ("operator", "terminal") and k not in scenario \
-                    and k not in ref:
-                continue                      # уже записано как умолчание
-            if k in traced_conditions:
-                continue                      # уже записано с правилом
-            from_set = k in scenario
-            was = ref.get(k)
-            rec(G5, f"Условие {ap['icao']}: {k}",
-                "задано ключом --set" if from_set else
-                f"{CTX_DOMAIN}/{ap['icao']}/{ac.icao}/{k}",
-                f"{was} → {v}" if from_set and was is not None else f"{v}",
-                0.0, "", "input" if from_set else "store",
-                "порядковый номер внутри этого аэропорта, не сквозная шкала",
-                node="i_charge_ctx")
-        report: dict = {}
-        lines = evaluate(rules_, ctx, report=report, fx=airport_fx,
-                         unpriced=unpriced, not_applicable=load_report.get("not_applicable", ()),
-                         unknown_estimate_inputs=("park_h",) if "park_h" not in given else ())
-        if "parking" in report["calculated_codes"]:
-            if report.get("takeoff_base") or scoped_aena or scoped_malaysia_parking or explicit_parking_time or (
-                ap["icao"] in {"LMML", "EFHK", "FAOR", "FACT"} and given.get("park_h", 0) > 0
-            ):
-                lines.setdefault("parking", 0.0)
-        if scoped_aena and "parking_pier" in report["calculated_codes"]:
-            lines.setdefault("parking_pier", 0.0)
-        if scoped_brisbane:
-            for code in {"parking", "prm", "cuss"}.intersection(report["calculated_codes"]):
-                lines.setdefault(code, 0.0)
-        charge_gaps[ap["icao"]] = report
-        fallback_codes = {entry["code"] for entry in report["unpriced"] if entry.get("estimate")}
-        if fallback_codes:
-            if rules_:
-                k_r, reg_code, reg = regional_charge_k(ap["icao"])
-            else:
-                k_r, reg_code, reg = regional_no_tariff_k(ap["icao"], as_of)
-            components = component_estimates(reg_code, k_r * APT_EST_MTOW * ac.mtow_t,
-                                             k_r * APT_EST_PAX * pax)
-            estimates = {code: components[code] for code in sorted(fallback_codes)}
-            charge_estimates[ap["icao"]] = estimates
-            apt_est[ap["icao"]] = sum(estimates.values())
-            labels = ", ".join(CODE_RU.get(code, code) for code in estimates)
-            apt_est_txt.append(f"{ap['icao']}: {labels} ({reg.get('name')})")
-            warnings.append(f"{ap['icao']}: по региону оценены статьи {labels}")
-        quantity = report.get("pax_from_load")
-        if quantity:
-            labels = ", ".join(CODE_RU.get(code, code) for code in quantity["codes"])
-            warnings.append(f"{ap['icao']}: по загрузке принято {quantity['pax']:g} "
-                            f"облагаемых пассажиров для статей {labels}")
-        # По сработавшим правилам и по тому же контексту, что и начисление:
-        # оговорка о правиле, которое не применилось, — шум, растущий с
-        # объёмом хранилища.
-        caveats[ap["icao"]] = charge_caveats(rules_, ctx)
-        currencies_seen.update(report.get("currencies", []))
-        # Курс, по которому строки тарифа в чужой валюте стали евро, —
-        # величина, на которую опирается ответ, значит шаг (решение 82).
-        # Пересчёт шёл внутри `evaluate` молча: пока курса не было, это
-        # давало предупреждение; когда курс появился, пропало и оно, и
-        # спорные ставки Алматы пересчитывались по числу, которого нет
-        # в разборе.
-        for cur in sorted(set(report.get("currencies", [])) - {"EUR"}):
-            row = store.get("fx", cur, as_of)
-            if row is None or not row["value"]:
-                rate, source = exchange.resolve_peg(store, cur, as_of)
-                if rate is not None:
-                    rec(G5, f"Курс {cur} для {ap['icao']}", source,
-                        f"{rate:,.4f} {cur} за 1 EUR", rate, f"{cur}/EUR", "derived",
-                        source, node="d_fx")
-                continue
-            rec(G5, f"Курс {cur} для {ap['icao']}",
-                f"домен fx, котировка на {row['valid_from']}",
-                f"{row['value']:,.4f} {cur} за 1 EUR",
-                float(row["value"]), f"{cur}/EUR", "store",
-                f"источник {row['source_id']}; берётся последняя котировка "
-                f"на дату расчёта (решение 23)",
-                node="d_fx")
-        missing_codes = set(report["lost_codes"]) - fallback_codes
-        if missing_codes:
-            rec(G5, f"Полнота начисления {ap['icao']}",
-                "статей с ценой из статей тарифа",
-                f"{len(report['calculated_codes'])} из {report['total_codes']}, "
-                f"без цены: {', '.join(sorted(missing_codes))}",
-                float(len(missing_codes)), "статей", "derived",
-                # Кому адресован пропуск. Свалить в одну строку значило бы
-                # предложить пользователю ввести класс ВС, которого он не
-                # знает, или винить справочник в незаданном перроне.
-                "; ".join(filter(None, [
-                    (f"нет справочных значений: "
-                     f"{', '.join(report['missing_data'])} — вопрос к полноте "
-                     f"домена {CTX_DOMAIN}, до его появления задаётся через "
-                     f"--set charge_context.{ap['icao']}.<условие>")
-                    if report.get("missing_data") else "",
-                    (f"не задано: {', '.join(report['missing_input'])} — "
-                     f"свойство рейса, справочного значения не существует: "
-                     f"--set charge_context.{ap['icao']}.<условие>=<значение>")
-                    if report.get("missing_input") else "",
-                    (f"ДЕФЕКТ РАСЧЁТА: {', '.join(report['missing_derived'])} "
-                     f"выводится моделью и не должно отсутствовать")
-                    if report.get("missing_derived") else "",
-                ])),
-                node="d_charge")
-        # Чей тариф: документ аэропорта или реестр сообщества (решение 227).
-        # Реестр участвует в расчёте, но подписан как неофициальный — и в
-        # каждой статье, и предупреждением: спорить с ним надо иначе, чем с
-        # документом.
-        src_rows = {r[0] for r in store.db.execute(
-            """SELECT DISTINCT source_id FROM facts WHERE domain = 'airport_charge'
-               AND key LIKE ? AND valid_to IS NULL""", (ap["icao"] + "/%",))}
-        community = src_rows == {COMMUNITY_CHARGES}
-        if community and lines:
-            warnings.append(f"{ap['icao']}: сборы — неофициальные данные сообщества "
-                            f"(реестр сообщества), а не документ аэропорта")
-        for code, amount in sorted(lines.items(), key=lambda kv: -kv[1]):
-            if code.startswith("_"):
-                warnings.append(f"{ap['icao']}: {code[1:]}")
-                continue
-            apt_lines[f"{ap['icao']}/{code}"] = amount
-            # Поясняем исходные единицы и паспортную массу для всех
-            # универсальных правил, не раскрывая исторические тарифы.
-            mass_rules = [r for r in rules_ if r.code == code and r.base == "per_mass"
-                          and r.matches(ctx)
-                          and (r.mass_basis != "mlw" or ac.mlw_t is not None)]
-            mass_notes = []
-            for r in mass_rules:
-                mass_t = ac.mlw_t if r.mass_basis == "mlw" else ac.mtow_t
-                label = "MLW" if r.mass_basis == "mlw" else "MTOW"
-                rounding = f", округление {r.round_mass}" if r.round_mass else ""
-                threshold = f", масса сверх {r.threshold:g} т" if r.threshold else ""
-                bands = (", доли ставки по порогам " + ", ".join(
-                    f"{start:g} → {share:.0%}" for start, share in r.mass_bands) if r.mass_bands else "")
-                money = f", до целой {r.currency} за движение" if r.round_amount else ""
-                mass_notes.append(f"{label} {mass_t:g} т, {r.rate:g} {r.currency}/"
-                                  f"{r.rate_unit}{threshold}{rounding}{bands}{money}")
-            label = ("базовый взлётный сбор" if code == "landing" and report.get("takeoff_base")
-                     else CODE_RU.get(code, code))
-            rec(G5, f"Сбор {ap['icao']}: {label}",
-                f"правило airport_charge/{ap['icao']}/{code}",
-                "; ".join(mass_notes),
-                amount, "EUR", "store",
-                "ярус 2, неофициальные данные сообщества (реестр сообщества)" if community
-                else "ярус 1, разобранный тариф",
-                # Пусто, если правила одного кода приехали из разных
-                # источников: сверка назовёт шаг несверенным, а выбор
-                # одного из двух наугад промолчал бы.
-                node=nodes.get(code) or "",
-                # Одна статья складывается из НЕСКОЛЬКИХ правил: у
-                # Франкфурта пассажирский сбор это четыре строки по
-                # направлениям. Поэтому адрес указывает на код, а не на
-                # конкретный факт: `airport_charge/EDDF/passenger`. Панель
-                # раскроет его в перечень правил — по-другому и не надо,
-                # спорят обычно не с одной строкой, а с трактовкой статьи.
-                ref=f"airport_charge/{ap['icao']}/{code}")
+    rotation = airport_rotation(store, a, b, ac, pax, month, as_of, cctx, res_, rec, warnings)
+    apt_any, apt_lines, apt_est = rotation.has_rules, rotation.lines, rotation.estimates
+    apt_est_txt, charge_estimates = rotation.notes, rotation.components
+    charge_gaps, caveats, currencies_seen = rotation.reports, rotation.caveats, rotation.currencies
+    replaced_ticket_codes = rotation.replaced_tickets
 
     # ---------- статьи затрат ----------
     cost, prov = {}, {}
@@ -2159,7 +2205,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
     # же загрузкой — то же, что и у топлива.
     est_rot = sum(apt_est.values())
     if apt_any:
-        rot = sum(apt_lines.values()) + est_rot
+        rot = rotation.per_flight * LEGS_PER_ROTATION
         item("airport_charges",
              rot / LEGS_PER_ROTATION,
              "derived", ("Σ строк тарифа обоих аэропортов за оборот ÷ 2 рейса" if not apt_est else

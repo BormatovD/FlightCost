@@ -33,6 +33,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import mimetypes
 import sys
@@ -288,6 +289,13 @@ def network_pair_hints(rating: dict, airport_rows: list[dict], airport_codes: li
                 "slot3": [x for x in row.get("slot3", []) if x in {first, second}] if row else [],
             })
     return out
+
+
+def _route_revision(result):
+    """Tie a download to the displayed inputs, costs and charge coverage."""
+    payload = {key: result.get(key) for key in
+               ("route", "inputs", "cost", "answer", "charge_lines", "charge_estimates", "charge_gaps")}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def result_json(res) -> dict:
@@ -1204,8 +1212,21 @@ class _Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if u.path == "/api/route":
+            if u.path in ("/api/route", "/api/route.xlsx"):
                 result = ctx.route(q)
+                if "answer" in result:
+                    result["route_revision"] = _route_revision(result)
+                if u.path == "/api/route.xlsx":
+                    if result.get("error"):
+                        return self._json(result, 400)
+                    if q.get("revision") and q["revision"] != result["route_revision"]:
+                        return self._json({"error": "route_changed"}, 409)
+                    from .route_xlsx import build_xlsx
+                    body = build_xlsx(result, q.get("lang", "ru"))
+                    name = "-".join(re.sub(r"[^A-Za-z0-9_-]", "", str(result["route"][key]))[:32]
+                                    for key in ("origin", "destination", "aircraft"))
+                    return self._send(200, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                      headers=(("Content-Disposition", f'attachment; filename="flightcost-{name}.xlsx"'),))
                 revision = ctx.bench_revision()
                 return self._json(result, headers=(
                     ("X-FlightCost-Bench-Revision", revision),) if revision else ())

@@ -31,12 +31,12 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from itertools import combinations
 
+from .charge_coverage import MONTH_DAYS
 from . import netutil
 from .rights import closed_zones, load_closures, pair_rights
 from .zones import closed_polygons, load_world
 
 # Типовой год той же продолжительности, что и в модели недельных частот.
-MONTH_DAYS = (31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 WEEKS_PER_MONTH = sum(MONTH_DAYS) / 12 / 7
 
 # Доля дистрибуции от выручки — та же величина, что в безубыточности
@@ -498,6 +498,10 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
     if annual:
         # Для потока берём доступное среднее последних 12 месяцев, без фильтра ноября и т.п.
         month = None
+    # Штатное ядро само взвешивает начисления и оценки при month=None.
+    # Внешние функции расчёта могут требовать конкретный месяц.
+    from .econ import route_economics
+    split_seasons = annual and getattr(econ, "func", econ) is not route_economics
     seasons = {}
     codes = [c.strip().upper() for c in airports if c.strip()]
     base = base.strip().upper()
@@ -564,7 +568,7 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
                 if leg is None:
                     args = dict(aircraft=aircraft, as_of=as_of, overrides=overrides,
                                 operator=operator, via=via or None, seats=seats, aircraft_age=aircraft_age)
-                    if annual:
+                    if split_seasons:
                         for code in (o, d):
                             if code not in seasons:
                                 seasons[code] = _season_masks(store, info[code]["icao"], as_of)
