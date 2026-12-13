@@ -727,8 +727,15 @@ body.net #kpi{display:none}
 #nplan-aircraft #acgal{flex:none;padding:0;width:var(--field-h);height:var(--field-h);font-size:16px}
 #nplan .nplan-topology{display:flex;align-items:center;justify-content:space-between;gap:8px;
  border-top:1px solid var(--line);padding-top:var(--space);margin-bottom:3px}
-#nplan .nplan-topology label{margin:0;color:var(--ink);font-size:14px;font-weight:600}
-#nplan .nplan-topology select{width:min(55%,176px)}
+#nplan-lines-title{color:var(--ink);font-size:14px;font-weight:600}
+#nplan-topology{grid-auto-columns:auto;margin:0;gap:5px}
+#nplan-topology .btn{font-size:14px;line-height:1.2;white-space:normal}
+#nplan-base{width:100%;text-overflow:ellipsis}
+body.net :is(#nplan-advanced,#ndrawer,.right) select{
+ appearance:none;-webkit-appearance:none;color-scheme:dark;cursor:pointer;background-color:var(--bg);color:var(--ink);
+ border:1px solid var(--line);border-radius:5px;padding-inline:8px 26px;
+ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+ background-repeat:no-repeat;background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center}
 #nplan-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
 #nplan-table th,#nplan-table td{padding:3px 2px;border-bottom:1px solid var(--line);
  vertical-align:middle;text-align:center;overflow-wrap:break-word}
@@ -821,6 +828,8 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
 @media (max-width:600px){
   .nplan-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(56px,.6fr);gap:8px}
   #nplan h2{margin-bottom:8px}
+  #nplan .nplan-topology{flex-wrap:wrap}
+  #nplan-topology .btn{font-size:12px;min-height:36px}
   #nplan-aircraft #acgal{display:none}
   #nplan-table th,#nplan-table td{padding-block:2px}
   .nplan-counts{font-size:12px}
@@ -839,7 +848,7 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
   body.net .cols{padding-top:8px}
   body.net header .calclinks{gap:0 10px}
   #nplan .nplan-card{padding:9px}
-  #nplan .nplan-editor select{padding-inline:5px;font-size:14px}
+  #nplan-topology .btn{padding-inline:5px;font-size:12px}
   body.net header #wsbtn{padding-inline:5px}
   .nplan-counts{gap:4px 8px}
 }
@@ -963,15 +972,19 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
           <button type="button" class="btn" id="nplan-copy" hidden></button>
         </div>
         <div class="nplan-fields">
-          <div class="field"><label for="nplan-base">База</label><select id="nplan-base"></select></div>
+          <div class="field np-lookup"><label for="nplan-base">База</label>
+            <input id="nplan-base" data-lookup="editor-base" role="combobox" autocomplete="off" spellcheck="false"
+              aria-expanded="false" aria-autocomplete="list" aria-controls="nplan-base-hits" placeholder="—">
+            <div class="hits" role="listbox" id="nplan-base-hits"></div>
+          </div>
           <div class="field"><label for="ac">Тип ВС</label><div id="nplan-aircraft"></div></div>
           <div class="field"><label for="nfleet">Бортов</label><input id="nfleet" type="number" min="1" step="1" value="4" required></div>
         </div>
-        <div class="field nplan-topology"><label for="nplan-topology">Линии сети</label>
-          <select id="nplan-topology">
-            <option value="base">Только от базы</option>
-            <option value="all">Все пары</option>
-          </select>
+        <div class="field nplan-topology"><span id="nplan-lines-title">Линии сети</span>
+          <div id="nplan-topology" class="nplan-scenarios" role="group" aria-labelledby="nplan-lines-title">
+            <button type="button" class="btn" data-topology="base">Только от базы</button>
+            <button type="button" class="btn" data-topology="all">Все пары</button>
+          </div>
         </div>
         <table id="nplan-table">
           <thead><tr><th scope="col">Линия</th><th scope="col"><span class="nplan-full">Оборотов в неделю</span><span class="nplan-short">Оборотов/нед.</span></th><th scope="col">В расчёт</th></tr></thead>
@@ -1115,6 +1128,7 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
     <!-- Кнопки и плашка наведения позиционируются от глобуса, а не от
          колонки: над глобусом теперь стоит строка показателей, и от
          колонки они попадали на неё. -->
+    <div id="np-map" hidden></div>
     <div class="gwrap" id="gwrap">
       <svg id="globe" viewBox="0 0 620 620" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="gtools">
@@ -1587,11 +1601,26 @@ function search(q, n = 12) {
 function code(a) { return a.key && a.key.length === 3 ? a.key : a.icao; }
 function aptLabel(a) { return `${code(a)} — ${(a.tr && a.tr.ru) || a.name}`; }
 
-function hitRow(a) {
+function markNetworkMatches(el, q) {
+  if (!q) return;
+  // Only touch text nodes, keeping SVG markup and escaped airport names intact.
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[];
+  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest("svg,.t3")) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const pos=node.data.toLowerCase().indexOf(q.toLowerCase());
+    if (pos<0) continue;
+    const part=node.splitText(pos);
+    part.splitText(q.length);
+    const mark=document.createElement("mark");
+    part.replaceWith(mark); mark.append(part);
+  }
+}
+
+function hitRow(a, name = a.tr?.ru || a.name) {
   // Ярус данных виден в списке: пользователь узнаёт, что тарифа нет, до
   // расчёта, а не из предупреждения после.
   return `<div class="hit" data-icao="${esc(a.icao)}" data-key="${esc(a.key)}">
-    <b>${esc(code(a))}</b>${esc(a.tr && a.tr.ru || a.name)}
+    <b>${esc(code(a))}</b>${esc(name)}
     <i>${esc(a.icao)} · ${esc(a.iso)}${a.tier === 1 ? "" :
       (' · ' + '<' + 'span class=' + '"' + 't3' + '"' + '>' + _t("тарифа нет, ярус 3") + '<' + '/span' + '>')}</i></div>`;
 }
@@ -1601,7 +1630,7 @@ function bindPick(id, hid) {
   let cur = -1;
   const show = () => {
     const list = search(inp.value);
-    box.innerHTML = list.map(hitRow).join("") ||
+    box.innerHTML = list.map(a=>hitRow(a)).join("") ||
       `<div class="hit" style="color:var(--dim)">${_t("ничего не нашлось")}</div>`;
     box.classList.add("on"); cur = -1;
     box.querySelectorAll(".hit[data-key]").forEach(el =>
@@ -1849,6 +1878,7 @@ function bindAcPick() {
     const q = now && inp.value === acLabel(now) ? "" : inp.value;
     box.innerHTML = acSearch(q).map(acRow).join("") ||
       `<div class="hit" style="color:var(--dim)">${_t("такого типа в хранилище нет")}</div>`;
+    if (NET.on) markNetworkMatches(box, q.trim());
     box.classList.add("on"); cur = -1;
     box.querySelectorAll(".hit[data-ac]").forEach(el =>
       el.addEventListener("mousedown", e => { e.preventDefault(); pick(el); }));
@@ -2042,6 +2072,23 @@ async function bootGlobe(){
     zoneClass: code => NET.on && NET.res && (NET.res.closed_zones || []).some(z => code.startsWith(z))
       ? "closed" : ""});
   G.draggable();
+  // Chrome may snap a tap on a route to a nearby airport, moving the click
+  // coordinates as well. Remember the original hit but still wait for click
+  // so dragging and scrolling never edit the network.
+  let touchHit=null;
+  $("#globe").addEventListener("pointerdown",e=>{
+    touchHit=null;
+    if (!NET.on || e.pointerType!=="touch") return;
+    const hits=document.elementsFromPoint(e.clientX,e.clientY);
+    const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());
+    const distance=dot=>Math.hypot(dot.cx.baseVal.value-pt.x,dot.cy.baseVal.value-pt.y);
+    const airport=hits.filter(el=>el.matches("#globe circle[data-apt]")).sort((a,b)=>distance(a)-distance(b))[0];
+    const target=airport || hits.find(el=>el.matches("#globe [data-pair],#globe [data-pair-hit]"));
+    if (target) touchHit={
+      kind:airport?"airport":"pair", id:target.dataset.apt || target.dataset.pair || target.dataset.pairHit,
+      event:{currentTarget:target,clientX:e.clientX,clientY:e.clientY}
+    };
+  });
   // Колесо над глобусом ПРИБЛИЖАЕТ. Без `preventDefault` браузер
   // прокручивает страницу, и вместо карты уезжает вёрстка — жест один,
   // а толкований два, и выигрывает не тот.
@@ -2087,8 +2134,13 @@ async function bootGlobe(){
   }).on("leave", () => { $("#gpop").style.display = "none"; })
    .on("pick", e => {
       if (NET.on) {
-        if (e.kind === "pair") netLineCard.show(e.id,e.event);
-        if (e.kind === "airport" && !networkPicker.active) netAdd(e.id);
+        const hit=touchHit || e;
+        touchHit=null;
+        if (hit.kind === "pair") netLineCard.show(hit.id,hit.event);
+        if (hit.kind === "airport") {
+          if (networkPicker.active) networkPicker.pickAirport(hit.id,hit.event);
+          else netAdd(hit.id);
+        }
         return;
       }
       // Щелчки ПО ОЧЕРЕДИ: первый — откуда, второй — куда, третий снова
@@ -4742,18 +4794,7 @@ function netPlanSetFrequency(key, value) {
 let netPlanRowsHTML = "";
 function netPlanRender() {
   const keys = netPlanPairs(), selected = keys.filter(key => !netFrequencyOff(key));
-  const base = $("#nplan-base");
-  const options = NET.airports.map(key => {
-    const airport = netApt(key);
-    const label = airport ? aptLabel(airport) : key;
-    return `<option value="${escA(key)}" title="${escA(label)}">${esc(compactNetwork.matches ? key : label)}</option>`;
-  }).join("");
-  const baseHTML = options || '<option value="">—</option>';
   $("#nadd").placeholder = NET.base ? _t("Добавить аэропорт") : _t("Добавьте базовый аэропорт");
-  if (base.dataset.options !== baseHTML) { base.innerHTML = baseHTML; base.dataset.options = baseHTML; }
-  base.disabled = NET.airports.length === 0;
-  base.value = NET.base || "";
-  $("#nplan-topology").value = NET.hubOnly ? "base" : "all";
   $("#nplan-seats-field").hidden = CHOSEN.op !== "own";
   $("#nplan-example").hidden = !networkPreset;
   networkPicker.editor();
@@ -4820,6 +4861,7 @@ compactNetwork.addEventListener("change", () => {
   if (!NET.on) return;
   const type = ACS.find(t => t.icao === CHOSEN.ac);
   if (type && document.activeElement !== $("#ac")) $("#ac").value = acLabel(type);
+  if (networkPicker.active) networkPicker.repaint();
   netPlanRender();
 });
 $("#nplan-compare").onclick = () => {
@@ -4831,9 +4873,10 @@ $("#nplan-compare").onclick = () => {
 };
 $("#nplan-example").onclick = () => netUsePlan("example");
 $("#nplan-own").onclick = () => netUsePlan("own");
-$("#nplan-base").onchange = e => { NET.base = e.target.value; netPlanEdit(true); };
-$("#nplan-topology").onchange = e => {
-  NET.hubOnly = e.target.value === "base";
+$("#nplan-topology").onclick = e => {
+  const button=e.target.closest("[data-topology]");
+  if (!button || button.getAttribute("aria-pressed")==="true") return;
+  NET.hubOnly=button.dataset.topology==="base";
   netPlanEdit(true);
 };
 $("#nplan-rows").addEventListener("change", e => {
@@ -4942,7 +4985,8 @@ async function netLoadMarketHints(){
   const inp = $("#nadd"), box = $("#naddh");
   const show = () => {
     const list = search(inp.value).filter(a => !NET.airports.includes(a.key));
-    box.innerHTML = list.map(hitRow).join("") || `<div class="hit" style="color:var(--dim)">${_t("ничего не нашлось")}</div>`;
+    box.innerHTML = list.map(a=>hitRow(a)).join("") || `<div class="hit" style="color:var(--dim)">${_t("ничего не нашлось")}</div>`;
+    if (list.length) markNetworkMatches(box, inp.value.trim());
     box.classList.add("on");
     box.querySelectorAll(".hit[data-key]").forEach(el => el.addEventListener("mousedown", e => {
       e.preventDefault(); netAdd(el.dataset.key); inp.value = ""; box.classList.remove("on");
@@ -5766,11 +5810,11 @@ function drawNetGlobe(){
     if (p.status === "rights" && !NET.showRights) continue;
     const key = `${p.a}-${p.b}`;
     const live = data.network && data.network.pairs.some(x => x.key === key);
-    const cls = p.status === "rights" ? "rights" : p.status === "airspace" ? "bad" : p.status === "range" ? "range"
+    const cls = p.draft ? "draft" : p.status === "rights" ? "rights" : p.status === "airspace" ? "bad" : p.status === "range" ? "range"
       : !live ? "nofare" : (p.via && p.via.length ? "detour" : "");
     routes.push({a: [a.lat, a.lon], b: [b.lat, b.lon], via: p.via || [], id: key, hitArea:true,
                  cls: cls + (NET.sel === key ? " sel" : ""),
-                 title: `${key}: ${p.status === "ok" ? (live ? _t("в сети") : netUnusedLabel(key)) : p.reasons.map(reasonText).join("; ")}`});
+                 title: p.draft ? key : `${key}: ${p.status === "ok" ? (live ? _t("в сети") : netUnusedLabel(key)) : p.reasons.map(reasonText).join("; ")}`});
   }
   G.draw({highlight: {}, routes, selected: (preview?.airports || NET.airports).map(netIcao).filter(Boolean)});
   if (preview) { $("#gnote").textContent = preview.caption + (routes.length ? " · " + _t("Нажмите на линию, чтобы увидеть показатели.") : ""); return; }
@@ -5779,13 +5823,20 @@ function drawNetGlobe(){
 }
 function netFit(){
   const airports = networkPicker.preview?.airports || NET.airports;
-  if (!G || airports.length < 2) return;
+  if (!G || !airports.length) return;
+  if (airports.length===1 && networkPicker.active) {
+    const a=GEO.airports[netIcao(airports[0])];
+    if (a?.lat!=null) PROJ.rotate(a.lat,a.lon);
+    drawGlobe();
+    return;
+  }
   // Кадр по двум самым далёким точкам сети.
   const pts = airports.map(k => GEO.airports[netIcao(k)]).filter(a => a && a.lat != null).map(a => [a.lat, a.lon]);
   let best = null, bd = -1;
   for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
     const d = gcd(pts[i], pts[j]); if (d > bd) { bd = d; best = [pts[i], pts[j]]; } }
-  if (best) { G.frame(best[0], best[1]); drawGlobe(); }
+  if (best) G.frame(best[0], best[1]);
+  drawGlobe();
 }
 function netZonesApply(){
   $("#globe").classList.toggle("nozones", NET.zones === "none");

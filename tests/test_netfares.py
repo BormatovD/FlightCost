@@ -62,6 +62,39 @@ class AnnualFares(unittest.TestCase):
         self.assertEqual(p.legs[0].fare_eur, 120)
         self.assertEqual(nf.observed(dict(quote,sparse=False), 20)["spread"], .3)
 
+    def test_check_search_revisits_unselected_lines_and_preserves_paid_fares(self):
+        # Only one destination fits. Marked-up offers beat paid fares at 1.6, not at 1.25.
+        cfg = dict(pickbase.config('{"max":1,"min":3,"maxFreq":3,"hours":500,"conv":1.6}'),
+                   ac="A320", base="FRA", resilience=True)
+        profiles = {key:dict(kind="paid", price=165, spread=.1, src="test")
+                    for key in ["FRA-LHR", "LHR-FRA"]}
+        blobs = [pickcache.pack(fixture(d), FLEET) for d in ["DEL", "LHR"]]
+        def checked(**updates):
+            return picksolve.solve_checked("A320", blobs, dict(cfg, **updates), dict(INPUTS, profiles=profiles))
+        rows, _, limited, best = checked()
+        self.assertFalse(limited)
+        self.assertEqual(rows[0]["F"], {"FRA-DEL": 3})
+        self.assertEqual(best["F"], {"FRA-LHR": 3})
+        self.assertGreater(best["v"], rows[0]["checkV"])
+        self.assertEqual(rows[0]["lines"][0]["checkConv"], 1.25)
+        self.assertAlmostEqual(best["v"], checked(conv=1.25)[0][0]["v"])
+        for cv in (1.25, 1.1):
+            capped, _, _, same = checked(conv=cv)
+            self.assertEqual(capped[0]["v"], same["v"])
+            self.assertEqual(capped[0]["v"], capped[0]["checkV"])
+        for mode in ("type", "fleet"):
+            locked, _, _, again = checked(mode=mode, initial={"FRA-DEL": 3}, locks=["FRA-DEL"], pax=100)
+            self.assertEqual(again["F"], {"FRA-DEL": 3})
+            self.assertEqual(locked[0]["checkV"], again["v"])
+        _, _, _, free = checked(mode="fleet", initial={"FRA-DEL": 3}, locks=[])
+        self.assertEqual(free["F"], {"FRA-LHR": 3})
+
+    def test_check_never_increases_a_low_custom_factor(self):
+        cfg = dict(pickbase.config('{"conv":1.1}'), ac="A320", base="FRA")
+        rows, _, _, best = picksolve.solve_checked("A320", [pickcache.pack(fixture("DEL"), FLEET)], cfg, INPUTS)
+        self.assertEqual(rows[0]["v"], best["v"])
+        self.assertEqual(best["lines"][0]["conv"], 1.1)
+
     def test_stress_optimizer_can_pick_a_different_route_and_reconciles(self):
         cfg = dict(pickbase.config('{"max":1,"min":3,"maxFreq":3,"hours":500,"conv":1.25}'),
                    ac="A320", base="FRA", resilience=True)

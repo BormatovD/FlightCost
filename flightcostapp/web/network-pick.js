@@ -53,7 +53,14 @@ const networkPicker = (() => {
     noticePattern("Для этой базы нет направлений с данными"),
     noticePattern("Данные обновились. Повторите расчёт.")
   ];
-  let index = 0, expanded = false;
+  let index = 0, expanded = false, choosingBase = false;
+  const mapTools = $("#np-map");
+  mapTools.addEventListener("click", e=>{
+    const button=e.target.closest("[data-map]");
+    if (!button || baseRun) return;
+    choosingBase=button.dataset.map==="base";
+    renderMapTools();
+  });
   const previous = new Map();
   let baseRun, baseResult, baseCancelled = false, rank = "result", rankType = "best";
   const allowed = code => /^[A-Z0-9]{3,4}$/.test(code);
@@ -68,6 +75,16 @@ const networkPicker = (() => {
   openButton.onclick = () => { if (!active) open(S?.mode || "fleet"); };
 
   function editor() {
+    const input=$("#nplan-base");
+    input.disabled=!NET.airports.length;
+    const label=NET.base?airportLabel(netApt(NET.base),NET.base):"";
+    if (input.defaultValue!==label || input!==document.activeElement) {
+      input.defaultValue=input.value=label;
+      input.title=label;
+      markClear(input);
+    }
+    for (const button of document.querySelectorAll("#nplan-topology button"))
+      button.setAttribute("aria-pressed",String((button.dataset.topology==="base")===NET.hubOnly));
     $("#nplan-copy").hidden = NET.plan !== "copy" && !netPlanDrafts.has("copy");
     const holder = $("#np-copy");
     holder.hidden = !NET.pickDemand;
@@ -81,6 +98,7 @@ const networkPicker = (() => {
   function toggle(on) {
     active = on;
     panel.hidden = !on;
+    mapTools.hidden = !on;
     document.body.classList.toggle("picking",on);
     edit.setAttribute("aria-pressed",String(!on));
     openButton.setAttribute("aria-pressed",String(on));
@@ -112,6 +130,15 @@ const networkPicker = (() => {
         basePax:null,model:false,fresh:false,allTypes:true,baseTypes:pool.length?[pool[0]]:[],
         marketMode:{base:{evidence:"all",noFormulaFares:false},fleet:{evidence:"all",noFormulaFares:false}},
         types:pool.slice(0,4),allCandidates:true,locks:{},initial:{},drafts:new Map()};
+      // Keep user-entered fleet and schedule assumptions apart from a new base search.
+      S.editorInputs=false;
+      S.profiles={
+        clean:{hours:2400,reserve:10,share:15,lf:90,conv:null,mult:1,basePax:null},
+        editor:{hours,reserve,share:S.share,lf:Math.round(st.lf*100),conv:S.conv,mult:S.mult,
+          basePax:st.pick_demand&&!st.pick_demand.unlimited?st.pick_demand.pax:null}
+      };
+      S.max=3;
+      S.baseTypes=[aircraft("A320")?"A320":pool[0]].filter(Boolean);
       previous.clear();
       S.original = {}; S.auto = [];
       S.nonHub = false;
@@ -127,8 +154,23 @@ const networkPicker = (() => {
     }
     selectMode(mode);
   }
+  const useEditor = () => S.mode!=="base" || S.editorInputs;
+  const conversionMode = cv => cv==null?"auto":cv===1.25?"fixed":"custom";
   function selectMode(mode) {
     S.mode=mode;
+    const profile=useEditor()?"editor":"clean";
+    if (profile!==S.profile) {
+      if (S.profile) {
+        const old=S.profiles[S.profile];
+        for (const k of Object.keys(old)) old[k]=S[k];
+        old.convMode=S.convMode;
+      }
+      S.profile=profile;
+      const next=S.profiles[profile];
+      Object.assign(S,next);
+      S.convMode=next.convMode || conversionMode(next.conv);
+    }
+    choosingBase=mode==="base";
     if (mode!=="base" && !S.drafts.has(S.base)) {
       const current=S.base===source.base;
       const routes=current?{...S.original}:{};
@@ -152,8 +194,8 @@ const networkPicker = (() => {
   function publish() {
     const row = answer?.rows[index];
     if (!row?.lines.length || row.why || busy) return;
-    const same = row.ac === source.ac;
-    const st = {...source,airports:[S.base,...row.lines.map(l=>l.k)],base:S.base,
+    const same = useEditor() && row.ac === source.ac;
+    const st = {...(useEditor()?source:{}),fare_conv:S.conv,fare_mult:S.mult,airports:[S.base,...row.lines.map(l=>l.k)],base:S.base,
       hub_only:true,ac:row.ac,fleet:row.n,util:S.hours*(1-S.reserve/100)/12,
       lf:S.lf/100,pick_demand:{pax:paxLimit(),
         share:S.share,reserve:S.reserve,hours:S.hours,unlimited:S.mode!=="type" && S.basePax===null},
@@ -168,8 +210,18 @@ const networkPicker = (() => {
 
   const paxLimit = () => S.mode==="type" ? S.pax : S.basePax ?? 1000;
   const marketMode = () => S.marketMode[S.mode];
+  function scenarioParams() {
+    // Whitelist the neutral context. No example fares, layouts or rates leak into the report either.
+    const p=useEditor()?new URLSearchParams(inputs):new URLSearchParams({
+      airports:S.base,ac:aircraft("A320")?"A320":S.baseTypes[0]||types()[0].icao,operator:"*",period:"year"
+    });
+    p.set("fare_conv",S.conv??"");
+    p.set("fare_mult",S.mult);
+    p.set("lf",S.lf/100);
+    return p;
+  }
   function baseParams() {
-    const p = new URLSearchParams(inputs);
+    const p = scenarioParams();
     const fleet=S.mode==="fleet", type=S.mode==="type";
     p.set("base",S.base);
     p.set("hub_only","1");
@@ -178,7 +230,7 @@ const networkPicker = (() => {
     const types=fleet?[S.ac]:type?(S.allCandidates?[]:S.types):(S.allTypes?[]:S.baseTypes);
     const market = marketMode();
     const all = market?.evidence==="all";
-    p.set("config",JSON.stringify({mode:S.mode,base:S.base,ac:source.ac,max:fleet?S.n:S.max,
+    p.set("config",JSON.stringify({mode:S.mode,base:S.base,ac:p.get("ac"),max:fleet?S.n:S.max,
       hours:S.hours,reserve:S.reserve,share:S.share,lf:S.lf,pax:paxLimit(),
       min:type?1:S.min,maxFreq:type?35:S.maxFreq,estimated:true,
       model:S.mode==="base"&&all&&S.model,fresh:S.fresh,conv:S.conv,mult:S.mult,
@@ -202,7 +254,7 @@ const networkPicker = (() => {
     clearInterval(run.timer);
     if (run.id) void cancelJob(run).catch(()=>{});
   }
-  function prepareBase(keepSettings) {
+  function prepareBase(keepSettings,fit=true) {
     baseResult=previous.get(S.mode);
     answer = baseResult?.key===baseParams().toString() ? baseResult.answer : null;
     error = ""; busy = ""; baseCancelled = false;
@@ -213,7 +265,7 @@ const networkPicker = (() => {
       if (S.mode==="type") panel.querySelector("[data-total-freq]").textContent=totalFrequency();
     }
     paint(keepSettings);
-    mapResult();
+    mapResult(fit);
   }
   const eligible = row => Boolean(row && !row.why && row.lines?.length);
   function bestIndex(rows) {
@@ -221,6 +273,8 @@ const networkPicker = (() => {
   }
   async function runBase() {
     if (baseRun) return;
+    const custom=panel.querySelector('[data-key="conv"]');
+    if (custom && !custom.reportValidity()) return;
     if (S.mode==="type" && !Object.keys(S.initial).length) {
       const dest=$("#np-dest");
       dest.setCustomValidity(_t("Добавьте хотя бы одну линию и задайте частоту."));
@@ -319,9 +373,9 @@ const networkPicker = (() => {
     } finally { button.disabled = false; }
   }
 
-  function refresh(keepSettings=false) {
+  function refresh(keepSettings=false,fit=true) {
     detachBaseRun();
-    prepareBase(keepSettings);
+    prepareBase(keepSettings,fit);
   }
   function draftSchedule() {
     if (S.mode==="base") return "";
@@ -340,32 +394,158 @@ const networkPicker = (() => {
       <div class="np-between"><h3>${fleet?_t("Исходные линии"):_t("Заданная сеть")}</h3><small>${_t("Оборотов в неделю")}</small></div>
       ${draft.suggested?`<p class="np-note">${_t("Для линий с автоматической частотой предложен минимум. Проверьте частоты перед расчётом.")}</p>`:""}
       <div class="np-draft-list">${rows}</div>
-      <div class="np-new-line"><input id="np-dest" list="np-dest-list" autocomplete="off" placeholder="${_t("Аэропорт назначения")}" aria-label="${_t("Аэропорт назначения")}">
-      <datalist id="np-dest-list"></datalist>
+      <div class="np-new-line">${lookup("dest","",_t("Аэропорт назначения"))}
       <input id="np-freq" type="number" min="1" max="99999" step="1" value="${S.min}" aria-label="${_t("Об./нед.")}">${btn("add-line",_t("Добавить"),"btn")}</div>
       ${fleet&&rows?`<div class="np-between"><small>${_t("Замок сохраняет частоту линии при подборе.")}</small>${Object.values(S.held).some(Boolean)?btn("free",_t("Снять фиксацию частот")):""}</div>`:""}
       ${S.nonHub?`<p class="negative">${_t("Показываем только прямые линии из базы. Остальные линии редактора не участвуют.")}</p>`:""}
       </div>`;
   }
   const field = (k,title,min,max,step=1,placeholder="") =>
-    `<label class="np-field">${title}<input type="number" data-key="${k}" min="${min}" max="${max}" step="${step}" value="${S[k] ?? ""}" placeholder="${escA(placeholder)}"></label>`;
-  const dropdown = (key,title,values,value,description="") =>
-    `<label class="np-field">${title}<select data-key="${key}"${description?` aria-describedby="${description}"`:""}>${values.map(([id,text])=>`<option value="${escA(id)}"${id===value?" selected":""}>${esc(text)}</option>`).join("")}</select></label>`;
+    `<label class="np-field">${title}<input type="number" data-key="${k}" ${k==="conv"?"required":""} min="${min}" max="${max}" step="${step}" value="${S[k] ?? ""}" placeholder="${escA(placeholder)}"></label>`;
+  // Reuse the calculator's airport and aircraft rows, including tier, ICAO and silhouette.
+  function lookup(key,title,placeholder="") {
+    const id="np-"+key;
+    const selected=key==="base"?airportLabel(netApt(S.base)):key==="ac"?acLabel(aircraft(S.ac)||{icao:S.ac}):"";
+    return `<div class="np-field np-lookup">${title?`<label for="${id}">${title}</label>`:""}
+      <input id="${id}" data-lookup="${key}" value="${escA(selected)}" role="combobox" autocomplete="off" spellcheck="false"
+        aria-label="${escA(title||placeholder)}" aria-autocomplete="list" aria-expanded="false"
+        aria-controls="${id}-hits" placeholder="${escA(placeholder)}">
+      <div class="hits" role="listbox" id="${id}-hits"></div></div>`;
+  }
+  const airportName = a => a.tr?.[LANG] || a.name || "";
+  const airportLabel = (a,fallback=S.base) => !a ? fallback : compactNetwork.matches ? code(a) : `${code(a)} — ${airportName(a)}`;
+  const chosenTypes = () => S.mode==="base"?S.baseTypes:S.types;
+  function bindLookup(input) {
+    const key=input.dataset.lookup, editorBase=key==="editor-base";
+    const base=key==="base" || editorBase, dest=key==="dest", airport=base||dest;
+    const box=document.getElementById(input.getAttribute("aria-controls"));
+    const restore=()=>{input.value=input.defaultValue; markClear(input);};
+    const value=a=>airport?a.key:a.icao;
+    function options(q) {
+      if (!airport) return acSearch(q,ACS.length).filter(a=>a.usable && !a.icao.includes(",") &&
+        (key!=="add" || !chosenTypes().includes(a.icao)));
+      const list=editorBase
+        ? NET.airports.map(netApt).filter(a=>a && a.find.includes(q.toLowerCase()))
+        : search(q,APTS.length).filter(a=>allowed(a.key) &&
+        (!dest || (a.key!==S.base && !S.initial[S.base+"-"+a.key])));
+      const term=q.toUpperCase();
+      const exact=list.findIndex(a=>a.key===term || a.icao===term);
+      if (exact>0) list.unshift(...list.splice(exact,1));
+      return editorBase?list:list.slice(0,12);
+    }
+    let rows=[], cursor=-1;
+    function hide() {
+      box.classList.remove("on");
+      input.setAttribute("aria-expanded","false");
+      input.removeAttribute("aria-activedescendant");
+      cursor=-1;
+    }
+    function choose(a) {
+      hide();
+      input.setCustomValidity("");
+      if (dest) { input.value=a.key; return; }
+      if (!input.isConnected) return;
+      restore();
+      if (editorBase) {
+        if (NET.base!==a.key) { NET.base=a.key; netPlanEdit(true); }
+        return;
+      }
+      if (base) return changeBase(a.key);
+      if (key==="add") chosenTypes().push(a.icao);
+      else S.ac=a.icao;
+      refresh();
+    }
+    function show(editing=false) {
+      const q=!editing && input.value===input.defaultValue?"":input.value.trim();
+      input.setCustomValidity("");
+      rows=options(q);
+      cursor=-1;
+      input.removeAttribute("aria-activedescendant");
+      box.innerHTML=rows.map(a=>airport?hitRow(a,airportName(a)):acRow(a)).join("") ||
+        `<div class="hit">${base?_t("База не найдена"):_t("ничего не нашлось")}</div>`;
+      rows.forEach((a,i)=>{
+        const el=box.children[i];
+        el.id=box.id+"-"+i;
+        el.setAttribute("role","option");
+        el.setAttribute("aria-selected","false");
+        el.onmousedown=e=>e.preventDefault();
+        el.onclick=()=>choose(a);
+        markNetworkMatches(el, q);
+      });
+      box.classList.add("on");
+      box.scrollTop=0;
+      input.setAttribute("aria-expanded","true");
+    }
+    input.onfocus=()=>{input.select(); show();};
+    input.onclick=()=>{if (!box.classList.contains("on")) {input.select();show();}};
+    input.oninput=()=>show(true);
+    input.onblur=()=>{
+      hide();
+      if (dest) return;
+      const term=input.value.trim().toUpperCase();
+      const exact=rows.find(a=>value(a)===term || (airport && a.icao===term));
+      if (exact && input.value!==input.defaultValue) choose(exact);
+      else restore();
+    };
+    input.onkeydown=e=>{
+      if (e.isComposing) return;
+      if (e.key==="Escape") { hide();restore();return; }
+      if (!["ArrowDown","ArrowUp","Enter"].includes(e.key)) return;
+      e.preventDefault();
+      if (!box.classList.contains("on")) show();
+      if (!rows.length) return;
+      if (e.key==="Enter") {
+        if (cursor<0 && input.defaultValue && input.value===input.defaultValue) return hide();
+        return choose(rows[Math.max(0,cursor)]);
+      }
+      if (cursor>=0) {
+        box.children[cursor].classList.remove("sel");
+        box.children[cursor].setAttribute("aria-selected","false");
+      }
+      cursor=(cursor+(e.key==="ArrowDown"?1:cursor<0?0:-1)+rows.length)%rows.length;
+      const el=box.children[cursor];
+      el.classList.add("sel");
+      el.setAttribute("aria-selected","true");
+      input.setAttribute("aria-activedescendant",el.id);
+      el.scrollIntoView({block:"nearest"});
+    };
+  }
+  bindLookup($("#nplan-base"));
+  function evidenceChoices(current) {
+    return `<div class="np-field"><span>${_t("Качество данных")}</span>
+      <div class="nplan-scenarios np-choices" role="group" aria-label="${_t("Качество данных")}" aria-describedby="np-market-note">
+        ${marketModes.map(([id,text])=>`<button type="button" class="btn" data-evidence="${escA(id)}" aria-pressed="${id===current}">${esc(text)}</button>`).join("")}
+      </div></div>`;
+  }
+  function ranking(key,title,values,current) {
+    const text=values.find(([k])=>k===current)?.[1] || values[0][1];
+    return `<div class="np-field"><span>${title}</span><details class="np-menu"><summary>${esc(text)}</summary>
+      <div class="hits on">${values.map(([id,name])=>`<button type="button" class="hit" data-${key}="${escA(id)}" aria-pressed="${id===current}">${esc(name)}</button>`).join("")}</div></details></div>`;
+  }
+  function fareSettings() {
+    const modes=[["auto",_t("По потоку")],["fixed","×"+f2(1.25)],["custom",_t("Свой")]];
+    const title=_t("Средний чек к минимуму");
+    return `<div class="np-market np-field"><span>${title}${S.mult!==1?" · "+_t("Цена к рынку")+" ×"+f2(S.mult):""}</span>
+      <div class="nplan-scenarios np-choices" role="group" aria-label="${title}">
+        ${modes.map(([key,label])=>`<button type="button" class="btn" data-conv="${key}" aria-pressed="${S.convMode===key}">${label}</button>`).join("")}
+      </div>
+      ${S.convMode==="custom"?field("conv",_t("Коэффициент от 0,5 до 3"),0.5,3,"any"):""}
+      ${S.mode==="base"&&S.editorInputs?`<span>${_t("С допущениями редактора")} · ${esc(source.ac)}</span>`:""}</div>`;
+  }
   function settingsSummary() {
     return `${f0(S.hours)} ${_t("ч/борт в год")} · ${_t("резерв")} ${S.reserve}% · ${_t("доля до")} ${S.share}%`;
   }
   const totalFrequency = () => Object.values(S.initial).reduce((a,b)=>a+b,0);
   function settings() {
     const m=S.mode, fromBase=m==="base", count=Object.keys(S.initial).length;
-    const available=types().map(a=>[a.icao,acLabel(a)]);
+    const available=types();
     const typeCount = S.allTypes ? _t("Все {1}").replace("{1}",f0(available.length)) : f0(S.baseTypes.length);
     const fixed=(title,value)=>`<div class="np-field">${title}<b>${value}</b></div>`;
-    const base=
-      `<label class="np-field">${_t("База")}<input id="np-base" list="np-ports" autocomplete="off" value="${escA(S.base)}" spellcheck="false"></label><datalist id="np-ports"></datalist>`;
-    const groups=m==="fleet"?dropdown("ac",_t("Тип ВС"),available,S.ac)+field("n",_t("Бортов"),1,Number.MAX_SAFE_INTEGER):
+    const base=lookup("base",_t("База"));
+    const groups=m==="fleet"?lookup("ac",_t("Тип ВС"))+field("n",_t("Бортов"),1,Number.MAX_SAFE_INTEGER):
       m==="type"?fixed(_t("Линий"),count)+fixed(_t("Оборотов/нед."),`<span data-total-freq>${totalFrequency()}</span>`):
       field("max",_t("Макс. бортов"),1,Number.MAX_SAFE_INTEGER)+fixed(_t("Типов ВС"),typeCount);
-    const chosen = fromBase ? S.baseTypes : S.types;
+    const chosen = chosenTypes();
     const chooseTypes = m!=="fleet" && !(fromBase?S.allTypes:S.allCandidates);
     const market = marketMode();
     const all = market?.evidence==="all";
@@ -374,9 +554,10 @@ const networkPicker = (() => {
       <fieldset class="np-inputs" ${baseRun?"disabled":""}>
       <div class="np-fields">${base}${groups}</div>
       ${market?`<div class="np-market">
-        ${dropdown("evidence",_t("Качество данных"),marketModes,market.evidence,"np-market-note")}
+        ${evidenceChoices(market.evidence)}
         <p id="np-market-note" class="np-note">${marketNotes[market.evidence]} ${m==="fleet"?_t("Требования к данным относятся к новым линиям."):""}</p>
         </div>`:""}
+      ${fareSettings()}
       ${draftSchedule()}
       ${m==="type"?`<div class="np-fields np-target">${field("pax",_t("Пасс./рейс, до"),1,1000)}${fixed(_t("Типов ВС"),S.allCandidates?f0(available.length):f0(S.types.length))}</div>`:""}
       ${fromBase&&all?check("model",_t("Искать линии без данных о рынке (дольше)")):""}
@@ -386,12 +567,14 @@ const networkPicker = (() => {
       ${m!=="type"?field("basePax",_t("Пасс./рейс, до"),1,1000,1,_t("Без ограничения")):""}${field("lf",_t("Загрузка до, %"),1,100)}
       ${m==="type"?"":field("min",_t("Мин. об./нед."),1,35)+field("maxFreq",_t("Макс. об./нед."),1,35)}
       </div>
+      ${fromBase?check("editorInputs",_t("Использовать допущения редактора")):""}
+      ${fromBase?`<p class="np-note">${S.editorInputs?_t("Из редактора взяты тарифы, спрос и параметры парка. Проверьте коэффициент чека."):_t("Типовые компоновки и ставки. Ручные значения из редактора не используются.")}</p>`:""}
       ${all?`<label class="np-check"><input type="checkbox" data-key="noFormulaFares"
         ${market.noFormulaFares?"checked":""}>${_t("Исключить расчётные тарифы и перенос с обратного рейса")}</label>`:""}
       ${m==="fleet"?"":check(fromBase?"allTypes":"allCandidates",_t("Проверять все доступные типы ВС"))}${check("fresh",_t("Пересчитать без кэша"))}
       ${chooseTypes?`<div class="np-types">${chosen.map(t=>chosen.length===1?`<b>${esc(t)}</b>`:
         `<button type="button" class="btn" data-remove="${escA(t)}" aria-label="${_t("Убрать")} ${escA(t)}">${esc(t)} ×</button>`).join("")}</div>
-        ${chosen.length<available.length?dropdown("add",_t("Типы для сравнения"),[["",_t("Добавить тип ВС")],...available.filter(([k])=>!chosen.includes(k))],""):""}`:""}
+        ${chosen.length<available.length?lookup("add",_t("Типы для сравнения"),_t("Добавить тип ВС")):""}`:""}
       <div class="np-note">${_t("Доля рынка ограничена также долей частот. Резерв вычитается из налёта до подбора.")}</div>
       </details></fieldset>
       <button type="button" class="btn np-go" data-np="start" ${baseRun?"disabled":""}>${m==="fleet"?_t("Подобрать сеть"):m==="type"?_t("Подобрать тип ВС"):_t("Рассчитать сеть")}</button></section>`;
@@ -448,6 +631,52 @@ const networkPicker = (() => {
       ${lost.length?_t("Линии без положительного вклада")+" · "+lost.join(", "):""}
       ${!alternative?_t("При сниженных тарифах ни одна линия не даёт положительного вклада."):""}</div>`;
   }
+  const ratioText = k => "×"+k.toLocaleString(LOCALE,{maximumFractionDigits:3,minimumFractionDigits:2});
+  function fareSummary(x) {
+    const passengers=x.lines.reduce((a,l)=>a+l.pax*l.f,0);
+    const gross=x.lines.reduce((a,l)=>a+l.pax*l.f*l.avgFare*l.conv*S.mult,0);
+    const quoted=x.lines.filter(l=>!l.fareKinds.every(k=>k==="paid"));
+    const ratios=quoted.map(l=>l.conv);
+    const low=Math.min(...ratios),high=Math.max(...ratios);
+    const sparse=x.lines.filter(l=>l.fareKinds.includes("sparse"));
+    const caption=!quoted.length?_t("Оплаченные тарифы"):ratioText(low)+(high===low?"":"–"+ratioText(high));
+    return `<div class="np-note np-fare-summary">${_t("Средний чек")} <b>${passengers?m0(gross/passengers)+" "+CUR.code:"—"}</b> · ${caption}
+      ${S.mult!==1?" · "+_t("Цена к рынку")+" "+ratioText(S.mult):""}
+      ${sparse.length?`<br>${_t("Неполная выборка тарифов")} · ${sparse.map(l=>esc(l.k)).join(", ")}`:""}</div>`;
+  }
+  function checkResult(x,metric,amount) {
+    if (!Number.isFinite(x.checkV)) return "";
+    const best=answer.conservative;
+    const changes=[];
+    if (best) {
+      const added=[],removed=[],updated=[];
+      for (const k of new Set([...Object.keys(x.F),...Object.keys(best.F)])) {
+        const code=esc(destination(k)),before=x.F[k],after=best.F[k];
+        if (!before) added.push(`${code} × ${after}`);
+        else if (!after) removed.push(code);
+        else if (before!==after) updated.push(`${code} ${before} → ${after}`);
+      }
+      for (const [label,items] of [[_t("Добавить"),added],[_t("Убрать"),removed],[_t("Изменить"),updated]]) {
+        if (items.length) changes.push(`<p>${label} · ${items.join(", ")}</p>`);
+      }
+    }
+    const same=best&&x.ac===best.ac&&x.n===best.n&&!changes.length;
+    const unchanged=x.lines.every(l=>l.conv===l.checkConv);
+    return `<div class="np-fare-check">
+      <h3>${_t("Проверка среднего чека")} · ${_t("до")} ×${f2(1.25)}</h3>
+      <dl class="nplan-values">
+        ${metric(_t("Тот же план"),amount(x.checkV))}
+        ${best?metric(_t("Повторный подбор"),amount(best.v)):""}
+      </dl>
+      <div class="np-note">${unchanged?_t("Чек уже в пределах проверки.")+" ":""}${same?_t("Парк и расписание не меняются."):best?
+        `<b>${fleet(best)}</b> · ${_t("Линий")} ${best.lines.length} · ${best.f} ${_t("об./нед.")}`:
+        _t("Нет линий с положительным вкладом.")}</div>
+      ${best&&best.v-x.checkV>0.05?`<div class="np-note">${_t("Выигрыш от смены плана")} · ${amount(best.v-x.checkV)}</div>`:""}
+      <details data-section="check"><summary>${changes.length?_t("Изменения частот и допущения"):_t("Как проверяем")}</summary>
+        ${changes.length?`<p class="np-note">${_t("Оборотов в неделю")}</p>${changes.join("")}`:""}
+        <p class="np-note">${_t("Ограничиваем коэффициент чека на каждой линии значением 1,25. Меньшие коэффициенты и оплаченные тарифы DB1C сохраняем. Сравниваем выбранный план с новым подбором при тех же ограничениях.")}</p>
+      </details></div>`;
+  }
   function result(x) {
     if (baseRun) return progressCard(baseRun);
     if (S.mode!=="base" && !answer && !error) {
@@ -496,7 +725,7 @@ const networkPicker = (() => {
       <div class="np-between"><h3>${S.mode==="type"?esc(aircraft(x.ac)?.name||x.ac):_t("Результат подбора")}</h3><b>${fleet(x)}</b></div>
       <div class="np-action">${action}</div>
       ${S.mode!=="base"?`<div class="np-note">${_t("Лизинг")} · ${m0(x.lease)} ${CUR.code} ${_t("на борт в месяц")} · ${leaseSource(x)}</div>`:""}
-      ${completion()}${scenarios(x)}
+      ${fareSummary(x)}${completion()}${scenarios(x)}
       <dl class="nplan-values">
       ${x.kind==="robust"?metric(_t("При снижении тарифов"),amount(x.stressV)):""}
       ${metric(x.kind==="robust"?_t("При базовых тарифах"):x.v<0?_t("Убыток за год"):_t("Итог за год"),amount(x.v))}
@@ -507,6 +736,7 @@ const networkPicker = (() => {
       ${metric(_t("Налёт парка"),f0(x.h)+" <small>"+_t("из")+" "+f0(budget)+" "+_t("ч")+"</small>")}
       </dl><div class="np-bar"><span style="width:${100*x.h/(x.n*S.hours)}%"></span><i style="width:${S.reserve}%"></i></div>
       <div class="np-between np-note"><span>${_t("Свободно")} ${f0(Math.max(0,budget-x.h))} ${_t("ч")}</span><span>${_t("Резерв")} ${f0(x.n*S.hours-budget)} ${_t("ч")}</span></div>
+      ${checkResult(x,metric,amount)}
       ${objective(x)<0?`<p class="negative">${_t("При этих условиях запуск убыточен.")}</p>`:""}
       ${btn("copy",_t("Открыть копию в редакторе"),"btn np-go")}
       ${baseResult?.job?btn("excel",_t("Скачать план в Excel"),"btn np-secondary")+`<div class="np-note np-export-error" role="alert"></div>`:""}
@@ -558,13 +788,9 @@ const networkPicker = (() => {
   }
   function evidence(x) {
       const estimates = x.lines.filter(l=>l.estimated).length;
-      const sparse = x.lines.filter(l=>l.fareKinds.includes("sparse"));
-      const sample = sparse.length
-        ? `<p class="np-note">${_t("Неполная выборка тарифов")} · ${sparse.map(l=>esc(l.k)).join(", ")}</p>`
-        : "";
       const modelled = x.lines.filter(l=>l.fareKinds.some(k=>["formula","paired"].includes(k)));
       const count = estimates ? " · "+_t("Линий с оценками: {1}").replace("{1}",f0(estimates)) : "";
-      return `${sample}<details data-section="data"><summary>${_t("Данные и допущения")}${count}</summary>
+      return `<details data-section="data"><summary>${_t("Данные и допущения")}${count}</summary>
         <p>${paxLimit()!==1000?`${_t("До")} ${f0(paxLimit())} ${_t("пасс./рейс")} · `:""}${_t("загрузка до")} ${number(S.lf)}% · ${_t("доля до")} ${number(S.share)}%</p>
         <p>${_t("Лизинг")} ${m0(x.lease)} ${CUR.code} ${_t("на борт в месяц")} · ${esc(answer.as_of||"")}</p>
         <p>${_t("При том же потоке снижаем тарифы на 10%, при неполной выборке на 20%, для обратной оценки на 25%, для формулы на 30%. Учитываем и более сильное снижение до нижнего квартиля или, при неполных данных, до оценки по региону. Предел снижения 50%.")}</p>
@@ -579,6 +805,7 @@ const networkPicker = (() => {
   }
   function evidenceLines(x) {
     return x.lines.map(l=>`<div class="np-why"><b>${esc(l.k)}</b> · ${f0(l.marketPax)} ${_t("пасс./год")} · ${number(l.pax)} ${_t("пасс./рейс")} · ${number(l.h)} ${_t("ч/год")}
+       <div>${_t("Средний чек")} · ${m0(l.avgFare*l.conv*S.mult)} ${CUR.code} · ${l.fareKinds.every(k=>k==="paid")?_t("Оплаченные тарифы"):ratioText(l.conv)}</div>
        ${l.via?.length?`<div>${_t("С обходом закрытого неба")} · +${number(l.detourKm)} ${_t("км")} ${_t("на рейс")}</div>`:""}
        <div class="np-note">${esc(noticeText(_t(l.marketSrc||"",false)))}<br>${[...new Set(l.fareSrc || [])].map(t=>esc(noticeText(_t(t||"",false)))).join(" · ")}</div></div>`).join("");
   }
@@ -610,7 +837,7 @@ const networkPicker = (() => {
     return comparison.rows;
   }
   function fleetReportLink(x, rows, lease) {
-    const p = new URLSearchParams(inputs);
+    const p = scenarioParams();
     const codes=rows.map(r=>r.ac);
     const params = {airports:[S.base,...x.lines.map(l=>l.k)].join(","),base:S.base,
       types:codes.join(","),fleet:x.n,mode:"fleet",period:"year",hub_only:1,
@@ -619,7 +846,7 @@ const networkPicker = (() => {
       freqs:pairsQ(x.F),lf:S.lf/100,pick_share:S.share/100,pick_pax:paxLimit(),
       util_h:S.hours*(1-S.reserve/100)/12,cur:CUR.code,lang:LANG};
     for (const [k,v] of Object.entries(params)) p.set(k,String(v));
-    if (!codes.includes(source.ac)) {
+    if (!codes.includes(p.get("ac"))) {
       p.set("ac",x.ac);
       for (const k of ["seats","lease","lease_observation","maint_fh","maint_fc"]) p.delete(k);
       const common=(p.get("set")||"").split("~").filter(v=>v &&
@@ -695,8 +922,8 @@ const networkPicker = (() => {
       <a class="btn np-secondary np-report" data-report target="_blank" rel="noopener"
          ${plans.length>1?`href="${escA(fleetReportLink(x,plans,null))}"`:'aria-disabled="true"'}>${_t("Сравнить")} · ${plans.map(r=>esc(r.ac)).join(" / ")} ↗</a>
       ${leaseCheck(x)}
-      <div class="np-fields np-ranking">${S.mode==="type"?"":dropdown("rankType",_t("Парк и тип ВС"),modeChoices,rankType)}
-      ${dropdown("rank",_t("Сортировать по"),Object.entries(answer.rows[index].kind==="robust"?{...rankings,result:_t("При снижении тарифов")}:rankings),rank)}</div>
+      <div class="np-fields np-ranking">${S.mode==="type"?"":ranking("rank-type",_t("Парк и тип ВС"),modeChoices,rankType)}
+      ${ranking("rank",_t("Сортировать по"),Object.entries(answer.rows[index].kind==="robust"?{...rankings,result:_t("При снижении тарифов")}:rankings),rank)}</div>
       ${rankType!=="best" && rows.length < S.max * new Set(rows.map(({row})=>row.ac)).size
         ? `<p class="np-note">${_t("Если линии и частоты совпадают, показываем наименьший парк. Вариант с заданным максимумом оставляем для сравнения.")}</p>`:""}
       ${shown.map(({row,i})=>`<div class="np-candidate">
@@ -725,52 +952,122 @@ const networkPicker = (() => {
   }
   function paint(keepSettings=false) {
     if (!active) return;
+    renderMapTools();
     netLineCard.close();
-    const opened = new Set([...panel.querySelectorAll("details[open]")].map(el=>el.dataset.section));
-    const focus=document.activeElement, key=["data-choice","data-np","data-lock","data-mode-pick","data-key"].find(k=>focus?.hasAttribute(k));
+    const opened = new Set([...panel.querySelectorAll("details[data-section][open]")].map(el=>el.dataset.section));
+    const focus=document.activeElement, key=["data-conv","data-choice","data-np","data-lock","data-mode-pick","data-key","data-evidence"].find(k=>focus?.hasAttribute(k));
     const x=answer?.rows[index];
     if (!panel.querySelector(".np-modes")) {
       panel.innerHTML=`<div class="nplan-scenarios np-modes">${Object.keys(modes).map(k=>
         `<button type="button" class="btn" data-mode-pick="${k}"><span class="nplan-full">${titles[k]}</span><span class="nplan-short">${modes[k]}</span></button>`).join("")}</div>
-        <div class="np-grid"></div><div class="np-note np-foot">${_t("Типовой год. Слоты, расписание по дням и смены экипажей требуют отдельной проверки.")}</div>`;
+        <div class="np-grid"><div class="np-input-column"></div><div class="np-output-column"></div></div><div class="np-note np-foot">${_t("Типовой год. Слоты, расписание по дням и смены экипажей требуют отдельной проверки.")}</div>`;
     }
     for (const b of panel.querySelectorAll("[data-mode-pick]")) b.setAttribute("aria-pressed",String(b.dataset.modePick===S.mode));
     const grid=panel.querySelector(".np-grid");
     grid.classList.toggle("np-type",S.mode==="type");
     grid.classList.toggle("np-base-grid",S.mode==="base");
+    const left=grid.querySelector(".np-input-column");
+    const right=grid.querySelector(".np-output-column");
     const html = settings();
     if (keepSettings) grid.dataset.settings=html;
     else if (grid.dataset.settings!==html) {
       grid.dataset.settings=html;
-      grid.innerHTML=html;
+      left.innerHTML=html;
+      left.querySelectorAll("[data-lookup]").forEach(bindLookup);
     }
-    for (const node of grid.querySelectorAll(".np-result,.np-lines,.np-compare")) node.remove();
-    grid.insertAdjacentHTML("beforeend",result(x)+lines(x)+compare());
+    left.querySelector(".np-lines")?.remove();
+    left.insertAdjacentHTML("beforeend",lines(x));
+    right.innerHTML=result(x)+compare();
     const rate=grid.querySelector("[data-lease-rate]");
     if (rate) updateLease(rate);
-    for (const d of grid.querySelectorAll("details")) d.open=opened.has(d.dataset.section);
+    for (const d of grid.querySelectorAll("details")) if (d.dataset.section) d.open=opened.has(d.dataset.section);
     if(key&&!focus.isConnected)panel.querySelector("["+key+"="+CSS.escape(focus.getAttribute(key))+"]")?.focus({preventScroll:true});
   }
-  function mapResult() {
+  function changeBase(code,fit=true) {
+    if (baseRun) return;
+    S.base=code;
+    selectMode(S.mode);
+    refresh(false,fit);
+  }
+  function addLine(code,frequency,fit=true) {
+    const key=S.base+"-"+code;
+    const draft=S.drafts.get(S.base);
+    draft.auto=draft.auto.filter(k=>k!==key);
+    S.initial[key]=frequency;
+    S.held[key]=true;
+    refresh(false,fit);
+  }
+  function pickAirport(icao,event) {
+    if (baseRun) return;
+    const code=APTS.find(a=>a.icao===icao)?.key;
+    if (!code || !allowed(code)) return;
+    $("#gpop").style.display="none";
+    if (choosingBase) return changeBase(code,false);
+    if (code===S.base) return;
+    const key=S.base+"-"+code;
+    if (preview.network.pairs.some(p=>p.key===key || p.key===netReversePair(key)))
+      return netLineCard.show(key,event);
+    if (!S.initial[key]) addLine(code,S.min,false);
+  }
+  function renderMapTools() {
+    const editable=S.mode!=="base" && !baseRun;
+    mapTools.innerHTML=`<b>${_t("База")} · ${esc(S.base)}</b>
+      ${editable?`<div class="nplan-scenarios">
+        <button type="button" class="btn" data-map="base" aria-pressed="${choosingBase}">${_t("Сменить базу")}</button>
+        <button type="button" class="btn" data-map="line" aria-pressed="${!choosingBase}">${_t("Добавить линии")}</button>
+      </div>`:""}
+      <span>${baseRun?_t("Считаем сеть…"):choosingBase?_t("Нажмите на аэропорт, чтобы выбрать базу."):_t("Нажмите на аэропорт, чтобы добавить линию.")}</span>`;
+  }
+  function mapResult(fit=true) {
     const row=answer?.rows[index];
-    const pairs = row?.kind==="unlocked" ? [] : baseMapPairs(row);
+    const draft=!row || !!row.why || row.kind==="unlocked";
+    const lines=draft?Object.keys(S.initial).map(key=>({key})):row.lines;
+    const pairs=lines.map(({key,via})=>{
+      const [a,b]=key.split("-");
+      return {a,b,a_icao:netIcao(a),b_icao:netIcao(b),status:"ok",draft,via:via || []};
+    });
     preview={airports:[S.base,...pairs.map(p=>p.a===S.base?p.b:p.a)],pairs,
       network:{pairs:pairs.map(p=>({key:p.a+"-"+p.b}))},
       caption:titles[S.mode]+" · "+S.base+" · "+_t("Линий")+" "+pairs.length};
     $("#hdr").textContent=preview.caption;
-    netFit();drawGlobe();
+    if (fit) netFit();
+    else drawGlobe();
   }
-  function baseMapPairs(row) {
-    if (!eligible(row)) return [];
-    return row.lines.map(line=>{
-      const [a,b] = line.key.split("-");
-      return {a,b,a_icao:netIcao(a),b_icao:netIcao(b),status:"ok",via:line.via || []};
-    });
-  }
+  document.addEventListener("click",e=>{
+    if (!active) return;
+    for (const menu of panel.querySelectorAll(".np-menu[open]"))
+      if (!menu.contains(e.target)) menu.open=false;
+  });
+  panel.addEventListener("keydown",e=>{
+    const menu=e.target.closest(".np-menu[open]");
+    if (e.key==="Escape" && menu) {menu.open=false;menu.querySelector("summary").focus();}
+  });
   panel.addEventListener("click",e=>{
-    if (e.target.id==="np-base") e.target.select();
     const b=e.target.closest("button"); if(!b||b.disabled)return;
     const d=b.dataset;
+    if (d.conv) {
+      if (S.convMode===d.conv) return;
+      S.convMode=d.conv;
+      S.conv=d.conv==="auto"?null:d.conv==="fixed"?1.25:S.customConv??1.25;
+      refresh(false,false);
+      if (d.conv==="custom") {
+        const field=panel.querySelector('[data-key="conv"]');
+        field.focus();field.select();
+      }
+      return;
+    }
+    if (d.evidence) {
+      if (marketMode().evidence===d.evidence) return;
+      marketMode().evidence=d.evidence;
+      return refresh();
+    }
+    if (d.rank || d.rankType) {
+      if (d.rank) rank=d.rank; else rankType=d.rankType;
+      expanded=false;
+      const rows=rankedBaseRows();
+      if (rows.length && !rows.some(({i})=>i===index)) index=rows[0].i;
+      paint(); mapResult(); return;
+    }
     if (d.modePick) {
       selectMode(d.modePick);
       return refresh();
@@ -798,11 +1095,7 @@ const networkPicker = (() => {
         dest.setCustomValidity(_t("Выберите другой аэропорт назначения."));dest.reportValidity();return;
       }
       if (!freq.value || !freq.reportValidity()) return;
-      const key=S.base+"-"+code;
-      const draft=S.drafts.get(S.base);
-      draft.auto=draft.auto.filter(k=>k!==key);
-      S.initial[key]=Number(freq.value);S.held[key]=true;
-      return refresh();
+      return addLine(code,Number(freq.value));
     }
     if (d.remove) {
       const key = S.mode==="base"?"baseTypes":"types";
@@ -825,10 +1118,6 @@ const networkPicker = (() => {
   });
   panel.addEventListener("input",e=>{
     if (e.target.hasAttribute("data-lease-rate")) return updateLease(e.target);
-    if (!["np-base","np-dest"].includes(e.target.id)) return;
-    const list=search(e.target.value,10).filter(a=>allowed(a.key));
-    $(e.target.id==="np-base"?"#np-ports":"#np-dest-list").innerHTML=list.map(a=>`<option value="${escA(a.key)}">${esc(aptLabel(a))}</option>`).join("");
-    e.target.setCustomValidity("");
   });
   panel.addEventListener("change",e=>{
     const el=e.target,k=el.dataset.key;
@@ -846,27 +1135,19 @@ const networkPicker = (() => {
       S.initial[el.dataset.freq]=Number(el.value);
       return refresh(true);
     }
-    if (k==="rank" || k==="rankType") {
-      if (k==="rank") rank=el.value; else rankType=el.value;
-      expanded = false;
-      const rows = rankedBaseRows();
-      if (!rows.some(({i})=>i===index) && rows.length) index = rows[0].i;
-      paint(); mapResult(); return;
+    if (k==="conv" && !el.validity.valid) {
+      answer=null;
+      paint(true);
+      mapResult(false);
+      el.reportValidity();
+      return;
     }
-    if (el.id==="np-base") {
-      const term=el.value.trim().toUpperCase();
-      const airport=APTS.find(a=>a.key===term||a.icao===term);
-      if (!airport||!allowed(airport.key)) { el.value=S.base; el.setCustomValidity(_t("База не найдена"));el.reportValidity();return; }
-      S.base=el.value=airport.key;
+    if (k==="editorInputs") {
+      S.editorInputs=el.checked;
       selectMode(S.mode);
-    } else if (k==="add") {
-      if(!el.value)return;
-      (S.mode==="base"?S.baseTypes:S.types).push(el.value);
-    } else if (k==="evidence") {
-      marketMode().evidence=el.value;
-      return refresh();
-    } else if (k==="noFormulaFares") marketMode().noFormulaFares=el.checked;
-    else if (k==="ac") S.ac=el.value;
+      return refresh(false,false);
+    }
+    if (k==="noFormulaFares") marketMode().noFormulaFares=el.checked;
     else if (el.type==="checkbox" && k) {
       S[k]=el.checked;
     } else if (k) {
@@ -874,15 +1155,18 @@ const networkPicker = (() => {
       else {
         if (!el.value || !el.reportValidity()) {el.value=S[k] ?? "";return;}
         S[k]=Number(el.value);
+        if (k==="conv") S.customConv=S.conv;
       }
     } else return;
-    refresh(el.id!=="np-base" && !["allTypes","allCandidates","add"].includes(k));
+    refresh(!["allTypes","allCandidates"].includes(k));
   });
   function lineInfo(key) {
     const row = answer?.rows[index];
     const line = row?.lines.find(l=>pair(l.key)===pair(key));
+    if (preview?.pairs.some(p=>p.draft && p.a+"-"+p.b===key)) return {message:
+      S.initial[pair(key)]+" "+_t("об./нед.")+" · "+_t("Рассчитайте сеть, чтобы увидеть показатели линии.")};
     if (!line) return {message:_t("Линия не входит в этот вариант сети.")};
     return {...line, ac:row.ac, mult:S.mult};
   }
-  return {open,close,editor,demandLabel,lineInfo,repaint:paint,get active(){return active;},get preview(){return preview;}};
+  return {open,close,editor,demandLabel,lineInfo,pickAirport,repaint:paint,get active(){return active;},get preview(){return preview;}};
 })();
