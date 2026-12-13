@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 from bisect import bisect_right
-from . import network as net, netfares
+from . import network as net, netfares, netfrequency
 from .pickcache import unpack
 
 WEEKS = 12 * net.WEEKS_PER_MONTH
@@ -78,7 +78,7 @@ def _lines(path, score="v"):
     return sorted(lines, key=lambda l: (-l[score], l["key"]))
 
 
-def choices(p, cfg, max_hours, estimated, stress=None, exact=None):
+def choices(p, cfg, max_hours, estimated, stress=None, exact=None, competition=None):
     legs = p.legs
     cv = net.pair_conv(p.market_pax_month, cfg["conv"])
     margin = sum(net._net_rev(l, cfg["mult"] * cv) - l.per_pax_eur for l in legs)
@@ -89,6 +89,7 @@ def choices(p, cfg, max_hours, estimated, stress=None, exact=None):
     hours = sum(l.block_h for l in legs)
     observations = [l.comp_week for l in legs if l.comp_week is not None]
     comp = sum(observations) / len(observations) if observations else 0
+    kind, source = competition or netfrequency.apply(p, {})
     best, safe_best, items = 0., 0., []
     frequencies = (exact,) if exact is not None else range(cfg["min"], cfg["maxFreq"] + 1)
     for f in frequencies:
@@ -109,7 +110,8 @@ def choices(p, cfg, max_hours, estimated, stress=None, exact=None):
                           fares=[l.fare_eur for l in legs], seatsPerFlight=sum(l.seats for l in legs)/2,
                           fareKinds=[l.fare_kind for l in legs],
                           marketEstimated=p.market_kind in ("adsb", "model"),
-                          risk=margin * m * pax * .1, estimated=estimated, comp=comp, conv=cv,
+                          risk=margin * m * pax * .1, estimated=estimated, comp=comp if observations else None, conv=cv,
+                          compKind=kind, compSrc=source,
                           marketPax=p.market_pax_month*12, marketSrc=p.market_src,
                           fareSrc=[l.fare_src for l in legs], avgFare=sum(l.fare_eur for l in legs)/2,
                           legs=[vars(l) for l in legs]))
@@ -256,6 +258,8 @@ def solve(ac, blobs, cfg, inputs):
             continue
         net.apply_inputs([p], inputs["fares"], inputs["market"])
         stress = netfares.apply(p, inputs.get("profiles", {}), cfg["conv"])
+        frequencies = inputs.get("frequencies", {})
+        competition = netfrequency.apply(p, frequencies)
         if ("maint_fh" in costs or "maint_fc" in costs):
             if fleet["maint_fh"] is None or fleet["maint_fc"] is None:
                 skip("fleet", "Нет исходной ставки ТОиР")
@@ -273,7 +277,11 @@ def solve(ac, blobs, cfg, inputs):
                 any(l.fare_kind in netfares.ESTIMATED for l in p.legs)):
             skip("fare", "Есть расчётный тариф хотя бы в одну сторону")
             continue
-        estimated = (p.market_kind not in ("published", "input") or
+        if (p.key not in initial and cfg.get("evidence") == "observed" and p.market_kind != "input"
+                and (p.market_kind != "published" or not frequencies.get(p.key, {}).get("airport", False))):
+            skip("estimate", "Нет численного ряда по паре аэропортов")
+            continue
+        estimated = (competition[0] != "observed" or p.market_kind not in ("published", "input") or
                      (p.market_kind != "input" and p.b in inputs["unverified"]) or
                      any(l.fare_kind in netfares.ESTIMATED or l.comp_week is None for l in p.legs))
         if estimated and not cfg["estimated"] and p.key not in initial:
@@ -282,13 +290,13 @@ def solve(ac, blobs, cfg, inputs):
         if fixed_mode and seats is None:
             seats = p.legs[0].seats
         if p.key in initial:
-            exact[p.key], = choices(p, cfg, math.inf, estimated, stress, exact=initial[p.key])
+            exact[p.key], = choices(p, cfg, math.inf, estimated, stress, exact=initial[p.key], competition=competition)
         if cfg.get("mode") == "type":
             continue
         if sum(l.block_h for l in p.legs) * WEEKS * cfg["min"] > max_hours + 1e-7:
             skip("hours", "Не хватает налёта для минимальной частоты")
             continue
-        options = choices(p, cfg, max_hours, estimated, stress)
+        options = choices(p, cfg, max_hours, estimated, stress, competition=competition)
         if options:
             groups.append(options)
         elif p.key not in initial:

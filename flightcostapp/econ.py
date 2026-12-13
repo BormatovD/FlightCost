@@ -1106,6 +1106,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                     aircraft_age: float | None = None,
                     lease_observation: dict | None = None,
                     _ctx_scope: bool = True,
+                    _picker_crossing=None,
                     ticket_fee_pax: int | None = None,
                     ticket_final: str | None = None,
                     ticket_initial_issue: str | None = None,
@@ -1499,7 +1500,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
     # Франция составляет три четверти пути и в счёт не попадала.
     # Полигон EUROCONTROL главнее там, где EUROCONTROL и выставляет счёт;
     # остальной мир — границы сообщества VATSIM (решение 162).
-    cross = _crossing_along(legs, billing_zones(store, as_of))
+    if _picker_crossing is None:
+        cross = _crossing_along(legs, billing_zones(store, as_of))
+    else:
+        # The picker varies payload and season repeatedly along the same path.
+        cross = _picker_crossing(tuple(map(tuple, legs)), frozenset(billing_zones(store, as_of)))
     zones = dict(cross.zones)
     community_nm = (getattr(cross, "by_layer", None) or {}).get("community", 0.0)
     if community_nm > dist * 0.02:
@@ -2296,6 +2301,8 @@ def route_economics(store: Store, origin: str, destination: str, *,
     from . import bench as _bench
 
     def band(metric, tail=""):
+        if _picker_crossing is not None:
+            return ""  # comparison notes are not used in annual coefficients
         t = _bench.note_for(store, ac.icao, metric)
         return f" · {t}{tail}" if t else ""
 

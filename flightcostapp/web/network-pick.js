@@ -5,6 +5,16 @@ const networkPicker = (() => {
   const titles = {base:_t("Сеть из базы"), fleet:_t("Сеть под парк"), type:_t("Тип ВС для сети")};
   const headings = {base:_t("Подбираем парк, линии и частоты"), fleet:_t("Подбираем линии и частоты"),
     type:_t("Сохраняем линии и частоты")};
+  const marketModes = [
+    ["all",_t("Все доступные данные")],
+    ["observed",_t("Наблюдаемый рынок")],
+    ["strict",_t("Строгий отбор")]
+  ];
+  const marketNotes = {
+    all:_t("Допускаем расчётные оценки спроса и тарифов."),
+    observed:_t("Нужны данные о пассажиропотоке между аэропортами и цены в обе стороны или средний оплаченный тариф DB1C. Подойдут вторичные сводки потока. Пропуски в частотах дополняем историей, если она есть."),
+    strict:_t("Нужны подтверждённый пассажиропоток, цены и наблюдения частот конкурентов в обе стороны.")
+  };
   const names = {service:_t("С наименьшим убытком"), best:_t("Лучший вариант"), one:_t("До одной новой линии"),
     existing:_t("Без новых линий"), original:_t("Исходный план")};
   const demandLabel = _t("Итог за год с учётом спроса");
@@ -98,8 +108,9 @@ const networkPicker = (() => {
       S = {mode,base,ac,n:st.fleet || 2,max:Math.max(3,st.fleet || 1),hours,
         reserve,share:st.pick_demand?.share ?? 15,lf:st.pick_demand ? Math.round(st.lf*100) : 90,
         pax:(!st.pick_demand?.unlimited && st.pick_demand?.pax) || Math.max(1,Math.round(seats*st.lf)),
-        min:3,maxFreq:14,estimated:true,conv:st.fare_conv || null,mult:st.fare_mult ?? 1,
-        basePax:null,baseEstimated:true,noFormulaFares:false,model:false,fresh:false,allTypes:true,baseTypes:pool.length?[pool[0]]:[],
+        min:3,maxFreq:14,conv:st.fare_conv || null,mult:st.fare_mult ?? 1,
+        basePax:null,model:false,fresh:false,allTypes:true,baseTypes:pool.length?[pool[0]]:[],
+        marketMode:{base:{evidence:"all",noFormulaFares:false},fleet:{evidence:"all",noFormulaFares:false}},
         types:pool.slice(0,4),allCandidates:true,locks:{},initial:{},drafts:new Map()};
       previous.clear();
       S.original = {}; S.auto = [];
@@ -156,6 +167,7 @@ const networkPicker = (() => {
   }
 
   const paxLimit = () => S.mode==="type" ? S.pax : S.basePax ?? 1000;
+  const marketMode = () => S.marketMode[S.mode];
   function baseParams() {
     const p = new URLSearchParams(inputs);
     const fleet=S.mode==="fleet", type=S.mode==="type";
@@ -164,11 +176,14 @@ const networkPicker = (() => {
     if (S.base!==source.base) p.set("airports",S.base);
     const locks=fleet?Object.keys(S.initial).filter(k=>S.held[k]):[];
     const types=fleet?[S.ac]:type?(S.allCandidates?[]:S.types):(S.allTypes?[]:S.baseTypes);
+    const market = marketMode();
+    const all = market?.evidence==="all";
     p.set("config",JSON.stringify({mode:S.mode,base:S.base,ac:source.ac,max:fleet?S.n:S.max,
       hours:S.hours,reserve:S.reserve,share:S.share,lf:S.lf,pax:paxLimit(),
-      min:type?1:S.min,maxFreq:type?35:S.maxFreq,estimated:fleet?S.estimated:type||S.baseEstimated,
-      model:S.mode==="base"&&S.model,fresh:S.fresh,conv:S.conv,mult:S.mult,
-      noFormulaFares:S.mode==="base"&&S.noFormulaFares,types,initial:S.initial,locks}));
+      min:type?1:S.min,maxFreq:type?35:S.maxFreq,estimated:true,
+      model:S.mode==="base"&&all&&S.model,fresh:S.fresh,conv:S.conv,mult:S.mult,
+      ...(market?{evidence:market.evidence}:{}),
+      noFormulaFares:all&&market.noFormulaFares,types,initial:S.initial,locks}));
     return p;
   }
   const baseJob = fields => fetchNetwork("/api/netpick",new URLSearchParams({hub_only:"1",...fields}));
@@ -196,13 +211,6 @@ const networkPicker = (() => {
     if (keepSettings) {
       panel.querySelector("[data-section=setup] > summary").textContent = settingsSummary();
       if (S.mode==="type") panel.querySelector("[data-total-freq]").textContent=totalFrequency();
-    }
-    if (keepSettings && S.mode==="base") {
-      panel.querySelector('[data-key="baseEstimated"]').checked = S.baseEstimated;
-      const fares = panel.querySelector('[data-key="noFormulaFares"]');
-      fares.disabled = !S.baseEstimated;
-      fares.checked = S.noFormulaFares || !S.baseEstimated;
-      panel.querySelector('[data-key="model"]').checked = S.model;
     }
     paint(keepSettings);
     mapResult();
@@ -341,8 +349,8 @@ const networkPicker = (() => {
   }
   const field = (k,title,min,max,step=1,placeholder="") =>
     `<label class="np-field">${title}<input type="number" data-key="${k}" min="${min}" max="${max}" step="${step}" value="${S[k] ?? ""}" placeholder="${escA(placeholder)}"></label>`;
-  const dropdown = (key,title,values,value) =>
-    `<label class="np-field">${title}<select data-key="${key}">${values.map(([id,text])=>`<option value="${escA(id)}"${id===value?" selected":""}>${esc(text)}</option>`).join("")}</select></label>`;
+  const dropdown = (key,title,values,value,description="") =>
+    `<label class="np-field">${title}<select data-key="${key}"${description?` aria-describedby="${description}"`:""}>${values.map(([id,text])=>`<option value="${escA(id)}"${id===value?" selected":""}>${esc(text)}</option>`).join("")}</select></label>`;
   function settingsSummary() {
     return `${f0(S.hours)} ${_t("ч/борт в год")} · ${_t("резерв")} ${S.reserve}% · ${_t("доля до")} ${S.share}%`;
   }
@@ -359,27 +367,31 @@ const networkPicker = (() => {
       field("max",_t("Макс. бортов"),1,Number.MAX_SAFE_INTEGER)+fixed(_t("Типов ВС"),typeCount);
     const chosen = fromBase ? S.baseTypes : S.types;
     const chooseTypes = m!=="fleet" && !(fromBase?S.allTypes:S.allCandidates);
+    const market = marketMode();
+    const all = market?.evidence==="all";
     const check = (key,label) => `<label class="np-check"><input type="checkbox" data-key="${key}" ${S[key]?"checked":""}>${label}</label>`;
     return `<section class="nplan-card np-settings"><h3>${headings[m]}</h3>
       <fieldset class="np-inputs" ${baseRun?"disabled":""}>
       <div class="np-fields">${base}${groups}</div>
+      ${market?`<div class="np-market">
+        ${dropdown("evidence",_t("Качество данных"),marketModes,market.evidence,"np-market-note")}
+        <p id="np-market-note" class="np-note">${marketNotes[market.evidence]} ${m==="fleet"?_t("Требования к данным относятся к новым линиям."):""}</p>
+        </div>`:""}
       ${draftSchedule()}
       ${m==="type"?`<div class="np-fields np-target">${field("pax",_t("Пасс./рейс, до"),1,1000)}${fixed(_t("Типов ВС"),S.allCandidates?f0(available.length):f0(S.types.length))}</div>`:""}
-      ${fromBase?`${check("baseEstimated",_t("Разрешить оценочные данные по наблюдаемым рынкам"))}
-        ${check("model",_t("Искать линии без данных о рынке (дольше)"))}`:""}
+      ${fromBase&&all?check("model",_t("Искать линии без данных о рынке (дольше)")):""}
       <details data-section="setup"><summary>${settingsSummary()}</summary>
       <div class="np-fields">
       ${field("hours",_t("Часов в год"),1,8760)}${field("reserve",_t("Резерв, %"),0,90)}${field("share",_t("Доля рынка, %"),1,100)}
       ${m!=="type"?field("basePax",_t("Пасс./рейс, до"),1,1000,1,_t("Без ограничения")):""}${field("lf",_t("Загрузка до, %"),1,100)}
       ${m==="type"?"":field("min",_t("Мин. об./нед."),1,35)+field("maxFreq",_t("Макс. об./нед."),1,35)}
       </div>
-      ${fromBase?`<label class="np-check"><input type="checkbox" data-key="noFormulaFares"
-        ${S.noFormulaFares || !S.baseEstimated?"checked":""} ${!S.baseEstimated?"disabled":""}>${_t("Исключить расчётные тарифы и перенос с обратного рейса")}</label>`:""}
+      ${all?`<label class="np-check"><input type="checkbox" data-key="noFormulaFares"
+        ${market.noFormulaFares?"checked":""}>${_t("Исключить расчётные тарифы и перенос с обратного рейса")}</label>`:""}
       ${m==="fleet"?"":check(fromBase?"allTypes":"allCandidates",_t("Проверять все доступные типы ВС"))}${check("fresh",_t("Пересчитать без кэша"))}
       ${chooseTypes?`<div class="np-types">${chosen.map(t=>chosen.length===1?`<b>${esc(t)}</b>`:
         `<button type="button" class="btn" data-remove="${escA(t)}" aria-label="${_t("Убрать")} ${escA(t)}">${esc(t)} ×</button>`).join("")}</div>
         ${chosen.length<available.length?dropdown("add",_t("Типы для сравнения"),[["",_t("Добавить тип ВС")],...available.filter(([k])=>!chosen.includes(k))],""):""}`:""}
-      ${m==="fleet"?check("estimated",_t("Включать новые линии с оценочными данными")):""}
       <div class="np-note">${_t("Доля рынка ограничена также долей частот. Резерв вычитается из налёта до подбора.")}</div>
       </details></fieldset>
       <button type="button" class="btn np-go" data-np="start" ${baseRun?"disabled":""}>${m==="fleet"?_t("Подобрать сеть"):m==="type"?_t("Подобрать тип ВС"):_t("Рассчитать сеть")}</button></section>`;
@@ -416,6 +428,14 @@ const networkPicker = (() => {
     return `${warning}<div class="np-note">${_t("Расчёт завершён за {1}").replace("{1}",time)}<br>${progressCounts(p,true)}</div>`;
   }
   const objective = x => x.kind==="robust" ? x.stressV : x.v;
+  function competitionCoverage(lines) {
+    if (S.mode==="type" || !lines.some(l=>l.compKind)) return "";
+    const observed = lines.filter(l=>l.compKind==="observed").length;
+    if (observed===lines.length) return "";
+    const text = _t("Наблюдения частот в обе стороны доступны для {1} из {2} линий.")
+      .replace("{1}",f0(observed)).replace("{2}",f0(lines.length));
+    return `<p class="np-note">${esc(text)}</p>`;
+  }
   function scenarios(x) {
     if (S.mode!=="base" || !Number.isFinite(x.stressV)) return "";
     const robust=x.kind==="robust";
@@ -433,13 +453,13 @@ const networkPicker = (() => {
     if (S.mode!=="base" && !answer && !error) {
       const fleet=S.mode==="fleet";
       return `<section class="nplan-card np-result" role="status"><h3>${baseCancelled?_t("Расчёт отменён"):fleet?_t("Сеть под парк"):_t("Тип ВС для сети")}</h3>
-      <p>${fleet?_t("Проверим все направления с данными о рынке и ваши линии. Лизинг учитывается для всего парка, включая простаивающие борта."):_t("Сохраним линии и частоты. Для каждого типа проверим вместимость и рассчитаем, сколько бортов нужно по налёту.")}</p>
+      <p>${fleet?_t("Подберём линии и частоты для заданного парка. Лизинг учитывается для всего парка, включая простаивающие борта."):_t("Сохраним линии и частоты. Для каждого типа проверим вместимость и рассчитаем, сколько бортов нужно по налёту.")}</p>
       <p class="np-note">${fleet?_t("Можно начать с пустой сети или закрепить обязательные рейсы."):_t("Предел пассажиров на рейс задаёт общий для всех типов объём перевозок с учётом спроса.")}</p></section>`;
     }
     if (S.mode==="base") {
       if (!answer && !error) {
         return `<section class="nplan-card np-result" role="status"><h3>${baseCancelled?_t("Расчёт отменён"):_t("Подбор сети из базы")}</h3>
-          <p>${S.model?_t("Проверим направления с наблюдаемым рынком и пары с расчётным спросом."):_t("Проверим все направления с наблюдаемым рынком из выбранной базы.")}</p></section>`;
+          <p>${marketMode().evidence==="all"&&S.model?_t("Проверим направления с наблюдаемым рынком и пары с расчётным спросом."):_t("Проверим направления из выбранной базы по заданным требованиям к данным.")}</p></section>`;
       }
     }
     if (busy) return `<section class="nplan-card np-result" role="status"><h3>${_t("Подбор")}</h3><div class="np-progress"></div>${esc(busy)}</section>`;
@@ -522,6 +542,7 @@ const networkPicker = (() => {
       ${x.kind==="robust"?`<p class="np-note">${_t("Вклад при сниженных тарифах, до лизинга.")}</p>`:""}
       ${isFleet&&beforeTotal?`<div class="np-note">${_t("Замок сохраняет частоту линии при подборе.")}</div>`:""}
       ${x.lines.some(l=>l.estimated)?`<p class="negative">* ${_t("В расчёте есть оценочные данные.")}</p>`:""}
+      ${competitionCoverage(x.lines)}
       ${isFleet&&marginal&&!x.why?`<p>${_t("Ещё один оборот в неделю")} · ${esc(marginal.k)} · ${number(marginal.h/marginal.f)} ${_t("ч/год")} · ${_t("не хватает")} ${number(marginal.h/marginal.f-left)} ${_t("ч")}</p>`:""}
       ${isFleet&&Object.values(S.held).some(Boolean)&&!x.why&&!best?.why&&delta>.1?`<div class="np-why">${_t("Если разрешить менять все частоты")} <b class="positive">${money(delta)} ${unit()}/${_t("год")}</b>
       <br>${btn("release",_t("Снять фиксацию и сравнить")+" →")}</div>`:""}
@@ -537,8 +558,13 @@ const networkPicker = (() => {
   }
   function evidence(x) {
       const estimates = x.lines.filter(l=>l.estimated).length;
+      const sparse = x.lines.filter(l=>l.fareKinds.includes("sparse"));
+      const sample = sparse.length
+        ? `<p class="np-note">${_t("Неполная выборка тарифов")} · ${sparse.map(l=>esc(l.k)).join(", ")}</p>`
+        : "";
       const modelled = x.lines.filter(l=>l.fareKinds.some(k=>["formula","paired"].includes(k)));
-      return `<details data-section="data"><summary>${_t("Данные и допущения")} · ${_t("Линий с оценками: {1}").replace("{1}",f0(estimates))}</summary>
+      const count = estimates ? " · "+_t("Линий с оценками: {1}").replace("{1}",f0(estimates)) : "";
+      return `${sample}<details data-section="data"><summary>${_t("Данные и допущения")}${count}</summary>
         <p>${paxLimit()!==1000?`${_t("До")} ${f0(paxLimit())} ${_t("пасс./рейс")} · `:""}${_t("загрузка до")} ${number(S.lf)}% · ${_t("доля до")} ${number(S.share)}%</p>
         <p>${_t("Лизинг")} ${m0(x.lease)} ${CUR.code} ${_t("на борт в месяц")} · ${esc(answer.as_of||"")}</p>
         <p>${_t("При том же потоке снижаем тарифы на 10%, при неполной выборке на 20%, для обратной оценки на 25%, для формулы на 30%. Учитываем и более сильное снижение до нижнего квартиля или, при неполных данных, до оценки по региону. Предел снижения 50%.")}</p>
@@ -836,11 +862,13 @@ const networkPicker = (() => {
     } else if (k==="add") {
       if(!el.value)return;
       (S.mode==="base"?S.baseTypes:S.types).push(el.value);
-    } else if (k==="ac") S.ac=el.value;
+    } else if (k==="evidence") {
+      marketMode().evidence=el.value;
+      return refresh();
+    } else if (k==="noFormulaFares") marketMode().noFormulaFares=el.checked;
+    else if (k==="ac") S.ac=el.value;
     else if (el.type==="checkbox" && k) {
       S[k]=el.checked;
-      if (k==="model" && S.model) S.baseEstimated = true;
-      if (k==="baseEstimated" && !S.baseEstimated) S.model = false;
     } else if (k) {
       if (k==="basePax" && el.value==="" && el.validity.valid) S[k]=null;
       else {

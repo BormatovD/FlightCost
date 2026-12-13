@@ -6,6 +6,20 @@ const netLineCard = (() => {
   const number = value => Number.isFinite(value) ? fUpTo1(value) : "—";
   const price = value => Number.isFinite(value) ? number(M(value))+" "+CUR.code : "—";
   const count = value => Number.isFinite(value) ? Math.round(value).toLocaleString(LOCALE) : "—";
+  const competitionStatus = {
+    observed:_t("Прямые наблюдения"),
+    historical:_t("Исторические частоты"),
+    partial:_t("Частичные данные")
+  };
+  const competitionSources = [
+    noticePattern("Наблюдения"),
+    noticePattern("Наблюдения за {1} дн. только в одну сторону"),
+    noticePattern("Наблюдения только в одну сторону"),
+    noticePattern("Наблюдения за {1} дн."),
+    noticePattern("для {1} использована история"),
+    noticePattern("{1} рейсов/мес. в обе стороны, разделено поровну"),
+    noticePattern("Частоты неизвестны. Долю ограничивает только заданный предел.")
+  ];
   let owner = null;
 
   function editorLine(key) {
@@ -18,7 +32,10 @@ const netLineCard = (() => {
     if (p.status!=="ok") return {message:p.reasons.map(reasonText).join(" · ") || _t("нет расчёта")};
     if (!x) return {message:p.legs.some(l=>!l.fare_eur) ? _t("нет цены") : _t("не летается")};
     const flights = 2*x.freq_week*weeks;
-    return {key:x.key, ac:n.aircraft, f:x.freq_week, seatsPerFlight:x.seats_year/flights,
+    const counts = p.legs.map(l=>l.comp_week).filter(Number.isFinite);
+    return {compKind:p.comp_kind, compSrc:p.comp_src,
+      comp:counts.length ? counts.reduce((a,b)=>a+b,0)/counts.length : null,
+      key:x.key, ac:n.aircraft, f:x.freq_week, seatsPerFlight:x.seats_year/flights,
       marketPax:p.market_pax_month==null ? null : p.market_pax_month*12,
       // pax_month is the threshold at break-even. Use plan traffic for the load factor.
       pax:x.carried_year/flights, fares:p.legs.map(l=>l.fare_eur), conv:x.fare_conv, mult:n.fare_mult,
@@ -61,11 +78,21 @@ const netLineCard = (() => {
     const sold = l.pax*2*l.f*weeks;
     const share = l.marketPax>0 ? sold/l.marketPax : null;
     const fare = (l.fares[0]+l.fares[1])/2*l.conv*l.mult;
+    const status = competitionStatus[l.compKind];
+    const missingFrequency = l.compKind==="missing";
+    const frequency = missingFrequency || !Number.isFinite(l.comp)
+      ? "—" : _t("{1} в неделю на сторону").replace("{1}",number(l.comp));
+    const rawSource = l.compSrc || (missingFrequency?_t("Частоты неизвестны. Долю ограничивает только заданный предел."):"");
+    const sources = rawSource.split(" · ").filter(Boolean)
+      .map(part=>part.replace(/^([0-9]+(?:[.][0-9]+)?) (?=рейсов[/]мес[.])/, (_,n)=>number(Number(n))+" "))
+      .map(part=>resultText(part,competitionSources,noticeArgument));
+    const frequencySource = (missingFrequency?sources:[status,...sources]).join(" · ");
     return heading+`<div class="nl-sub">${l.f} ${_t("об./нед.")} · ${number(l.seatsPerFlight)} ${_t("кресел")} · ${count(l.h)} ${_t("ч/год")}</div>
       <dl>
         ${row(_t("Поток рынка за год"),count(l.marketPax),l.marketEstimated?"nl-est":"")}
         ${row(_t("Пассажиры по плану"),count(sold))}
         ${row(_t("Доля рынка"),share==null?"—":number(share*100)+"%",share>1?"nl-warn":"")}
+        ${status||missingFrequency?row(_t("Рейсы конкурентов"),frequency)+`<div class="nl-source${l.compKind==="observed"?"":" nl-warn"}">${esc(frequencySource)}</div>`:""}
         ${row(_t("Загрузка"),number(l.pax/l.seatsPerFlight*100)+"% · "+number(l.pax)+" "+_t("пасс./рейс"))}
         ${fareRow(0,a,b)}${fareRow(1,b,a)}
         ${mixed?`<div class="nl-source nl-warn">${_t("Наблюдения есть только в одну сторону. Разница цен не подтверждена.")}</div>`:""}

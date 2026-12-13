@@ -276,7 +276,7 @@ def explain(store, pair: str, *, min_obs: int = MIN_OBS) -> list[str]:
         p = f"{m.get(o, o)}-{m.get(d, d)}"
     out = [f"пара {p}"]
     obs = store.db.execute(
-        """SELECT key, unit, COUNT(*), COUNT(DISTINCT substr(note, 1, 10)),
+        """SELECT key, unit, COUNT(DISTINCT observed_at), COUNT(DISTINCT substr(note, 1, 10)),
                   MIN(observed_at), MAX(observed_at)
            FROM observations WHERE kind = ? AND key LIKE ?
            GROUP BY key, unit ORDER BY key""", (KIND, p + "/%")).fetchall()
@@ -354,8 +354,11 @@ def aggregate(store, *, as_of=None, min_obs: int = MIN_OBS,
     rates: dict[str, float | None] = {}
     suspect = (report.setdefault("suspect", []) if report is not None else [])
     cur_by_key: dict[str, set[str]] = {}
-    for k, u in store.db.execute(
-            "SELECT key, unit FROM observations WHERE kind = ?", (KIND,)):
+    observer_keys = set()
+    for k, u, ref in store.db.execute(
+            "SELECT key, unit, ref FROM observations WHERE kind = ?", (KIND,)):
+        if (ref or "").startswith("observer:"):
+            observer_keys.add(k)
         cur_by_key.setdefault(k, set()).add((u or "").upper())
     for key, _n in store.observation_keys(KIND).items():
         curs = {c for c in cur_by_key.get(key, set()) if c}
@@ -365,7 +368,14 @@ def aggregate(store, *, as_of=None, min_obs: int = MIN_OBS,
             mixed.append(f"{key}: валюты {', '.join(sorted(curs))}")
             continue
         cur = next(iter(curs), "")
-        vals = sorted(store.observation_stats(KIND, key))
+        # Multiple archives may improve the minimum for the same departure.
+        # Keep the samples immutable, but count each departure only once.
+        if key in observer_keys:
+            vals = sorted(r[0] for r in store.db.execute(
+                "SELECT MIN(value) FROM observations WHERE kind=? AND key=? AND value>0 "
+                "AND note<=? GROUP BY observed_at", (KIND, key, as_of)))
+        else:
+            vals = sorted(store.observation_stats(KIND, key))
         if len(vals) < min_obs:
             thin.append(f"{key}: дат {len(vals)}, нужно {min_obs}")
             continue
@@ -389,6 +399,7 @@ def aggregate(store, *, as_of=None, min_obs: int = MIN_OBS,
             value=round(statistics.median(vals), 2),
             unit=cur, currency=cur, value_text=json.dumps(
                 {"n_days": len(vals), "min": vals[0], "max": vals[-1],
+                 **({"daily_min": True, "fx": "USD/EUR@checked_date"} if key in observer_keys else {}),
                  **({"p25": round(q[0], 2), "p75": round(q[2], 2)} if q else {})},
                 ensure_ascii=False),
             source_id=source_id, extracted_by="market_fare@1",

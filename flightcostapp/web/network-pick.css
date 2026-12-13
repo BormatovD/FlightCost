@@ -34,6 +34,8 @@ body.net.picking #gwrap{height:clamp(320px,44vw,500px);flex:none}
 #np input[type=checkbox]{width:17px;height:17px;accent-color:var(--doc);flex:none}
 #np .np-types .btn{width:auto;padding:5px 9px}
 #np .np-field:focus-within{color:var(--ink)}
+#np .np-market{margin-top:12px}
+#np .np-market select{max-width:320px}
 #np details{margin-top:9px}
 #np summary{cursor:pointer;color:var(--ink);min-height:24px;align-content:center}
 #np :is(summary,.np-link):hover{text-decoration:underline}

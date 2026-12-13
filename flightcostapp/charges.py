@@ -1014,13 +1014,14 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
                   or ctx[EVENT_COUNT_KEY[r.events]] != 0]
     candidates = [r for r in candidates if not LOCAL_MOVEMENT_TIMES.keys() <= r.when.keys()
                   or (ctx["landings"] and ctx["departures"])]
-    active = [r for r in candidates if r.matches(ctx)]
+    active = []
 
     # Правила, не сработавшие из-за неизвестного значения условия. Молча
     # их терять нельзя: статья исчезает из суммы, а сумма выглядит целой.
     unknown: dict[str, set] = {}
     for r in candidates:
-        if r in active:
+        if r.matches(ctx):
+            active.append(r)
             continue
         for k in r.unknown_keys(ctx):
             unknown.setdefault(k, set()).add(r.code)
