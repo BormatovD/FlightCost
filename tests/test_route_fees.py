@@ -56,7 +56,11 @@ class RouteFees(unittest.TestCase):
     def test_missing_partial_and_explicit_zero(self):
         missing = self.route()
         self.assertEqual(missing.charge_lines["LTFM/approach"], 74.4)
-        self.assertAlmostEqual(missing.cost["airport_charges"], sum(missing.charge_lines.values()) / 2)
+        self.assertIn("landing", missing.charge_estimates["LTFM"])
+        self.assertNotIn("passenger", missing.charge_estimates["OMDB"])
+        estimated = sum(sum(parts.values()) for parts in missing.charge_estimates.values())
+        self.assertGreater(estimated, 0)
+        self.assertAlmostEqual(missing.cost["airport_charges"], (sum(missing.charge_lines.values()) + estimated) / 2)
         for charge in missing.inputs["terminal_charges"].values():
             self.assertEqual(charge["status"], "missing_rate")
             self.assertIsNone(charge["eur_per_rotation"])

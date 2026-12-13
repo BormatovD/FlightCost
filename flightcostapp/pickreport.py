@@ -308,6 +308,7 @@ def _legs(sheet, lines, t, stress):
              "ground_handling": t("Наземное обслуживание", "Ground handling"),
              "other": t("Прочее", "Other")}
     parts = []
+    charge_rows = []
     first_part = FIRST_LINE + 2 * len(lines) + 3
     row = FIRST_LINE
     for line in lines:
@@ -333,7 +334,10 @@ def _legs(sheet, lines, t, stress):
                 _value(sheet, row, 20, line["stressFares"][direction], NUM, font=INPUT, fill=INPUT_FILL)
             components = leg.get("parts") or {}
             part_start = first_part + len(parts)
+            charge_rows.append({})
             for name, (fixed, variable) in components.items():
+                if name in ("airport_charges", "terminal") and fixed is not None and variable is not None:
+                    charge_rows[-1][name] = first_part + len(parts)
                 parts.append((line["key"], leg["origin"], leg["destination"],
                               costs.get(name, name), fixed, variable))
             if components:
@@ -353,6 +357,66 @@ def _legs(sheet, lines, t, stress):
                                    t("На пассажира, EUR", "Per passenger, EUR")))
         for part_row, item in enumerate(parts, first_part):
             _row(sheet, part_row, item, (None, None, None, None, NUM, RATE), font=SOURCE)
+    return charge_rows
+
+
+def _charges(book, annual, legs, charge_rows, t):
+    """Break out costs already included in the annual plan, using the same two leg coefficients."""
+    if not any(charge_rows):
+        return  # Historical snapshots may have no charge coefficients at all.
+    sheet = _sheet(book, t("Сборы", "Charges"),
+                   t("Начисленные сборы по линиям, EUR", "Charges included by route, EUR"),
+                   (17, 15, 15, 16, 20, 20, 20, 21, 20))
+    _note(sheet, 5, 10, t(
+        "Эти суммы уже учтены в расходах. За оборот складываются оба плеча с учётом пассажиров на рейс. За год результат умножается на число оборотов.",
+        "These charges are included in costs. Each round trip includes both legs at the modelled passenger count. Annual amounts use the number of round trips."))
+    _heading(sheet, 6, (t("Линия", "Route"), t("Оборотов в неделю", "Round trips/week"),
+                        t("Пассажиров на рейс", "Pax per flight"), t("Оборотов в год", "Round trips/year"),
+                        t("Аэропортовые за оборот", "Airport per round trip"),
+                        t("Терминальная навигация за оборот", "Terminal navigation per round trip"),
+                        t("Аэропортовые за год", "Annual airport charges"),
+                        t("Терминальная навигация за год", "Annual terminal navigation"),
+                        t("Всего за год", "Annual total")))
+    sheet.row_dimensions[6].height = 44
+    missing = t("нет данных", "n/a")
+    for i in range(0, len(charge_rows), 2):
+        row = FIRST_LINE + i // 2
+        for col, (letter, fmt) in enumerate((("B", None), ("C", COUNT), ("H", NUM), ("I", NUM)), 2):
+            _formula(sheet, row, col, _ref(annual, f"{letter}{row}"), fmt, cross=True)
+        for col, key in enumerate(("airport_charges", "terminal"), 6):
+            component_rows = [leg.get(key) for leg in charge_rows[i:i+2]]
+            if None in component_rows:
+                _value(sheet, row, col, missing, font=WARN_FONT, fill=WARN_FILL)
+                _formula(sheet, row, col + 2, f'IF(E{row}=0,0,"{missing}")', EUR)
+                continue
+            fixed, variable = ("+".join(_ref(legs, f"{letter}{r}") for r in component_rows)
+                               for letter in ("F", "G"))
+            _formula(sheet, row, col, f"{fixed}+D{row}*({variable})", DIFF, cross=True)
+            _formula(sheet, row, col + 2, f"E{row}*{get_column_letter(col)}{row}", EUR)
+        _formula(sheet, row, 10, f'IF(COUNT(H{row}:I{row})=2,SUM(H{row}:I{row}),"{missing}")', EUR)
+    last = FIRST_LINE + len(charge_rows) // 2 - 1
+    total = last + 1
+    _row(sheet, total, (t("Всего", "Total"),) + (None,) * 8, font=TOTAL, fill=TOTAL_FILL)
+    for col in (3, 5, 8, 9, 10):
+        letter = get_column_letter(col)
+        cells = f"{letter}{FIRST_LINE}:{letter}{last}"
+        expr = f"SUM({cells})"
+        if col >= 8:
+            expr = f'IF(COUNT({cells})=ROWS({cells}),{expr},"{missing}")'
+        _formula(sheet, total, col, expr, COUNT if col == 3 else NUM if col == 5 else EUR, total=True)
+    _note(sheet, total + 2, 10, t(
+        "Ставки на листе «Плечи» включают сезонность по числу дней действия. В аэропортовые сборы могут входить региональные оценки. Разбивка по услугам и доля оценок в плане не сохранены.",
+        "Rates on Flight legs are weighted by days in each season. Airport charges may include regional estimates. The plan does not store individual services or the estimated share."), height=36)
+    _note(sheet, total + 3, 10, t(
+        "Ноль отражает начисленную сумму и не подтверждает освобождение от сбора. Если у одного из плеч нет коэффициентов, для активной линии и соответствующего итога показано «нет данных».",
+        "Zero is the amount included and does not confirm an exemption. Missing coefficients on either leg give n/a for the active route and its affected totals."), height=36, warning=True)
+    sheet.freeze_panes = "C7"
+    sheet.print_title_rows = "6:6"
+    sheet.sheet_properties.pageSetUpPr.fitToPage = True
+    sheet.page_setup.orientation = sheet.ORIENTATION_LANDSCAPE
+    sheet.page_setup.paperSize = sheet.PAPERSIZE_A4
+    sheet.page_setup.fitToWidth, sheet.page_setup.fitToHeight = 1, 0
+    sheet.page_margins = PageMargins(left=.25, right=.25, top=.25, bottom=.25, header=.1, footer=.1)
 
 
 def _annual(sheet, inputs, legs, lines, refs, t, stress):
@@ -777,8 +841,9 @@ def report(payload: dict, index: int, lang: str = "ru") -> bytes:
                          (15, 18, 88, 12))
     refs = _assumptions(inputs, payload["config"], plan, t, stress)
     _lease_sources(inputs, plan, payload.get("leaseSources", {}).get(plan["ac"]), t)
-    _legs(legs, plan["lines"], t, stress)
+    charge_rows = _legs(legs, plan["lines"], t, stress)
     total = _annual(annual, inputs, legs, plan["lines"], refs, t, stress)
+    _charges(book, annual, legs, charge_rows, t)
     _comparison(comparison, payload, index, t)
     _exclusions(exclusions, payload, t)
     _summary(summary, payload, plan, annual, total, refs, t, stress)

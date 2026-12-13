@@ -51,7 +51,8 @@ def route_catalogue_keys() -> set[str]:
     """Подписи шагов, единицы и составные части, приходящие из API."""
     core = ast.parse((WEB.parent / "econ.py").read_text(encoding="utf-8"))
     charges = ast.parse((WEB.parent / "charges.py").read_text(encoding="utf-8"))
-    route = next(node for node in core.body if isinstance(node, ast.FunctionDef) and node.name == "route_economics")
+    route = ast.Module(body=[node for node in core.body if isinstance(node, ast.FunctionDef)
+                             and node.name in {"route_economics", "airport_rotation"}], type_ignores=[])
     keys = set()
     for tree, name in ((core, "COST_RU"), (charges, "CODE_RU"), (route, "RU_MODE")):
         assignment = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign)

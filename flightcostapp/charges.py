@@ -1188,6 +1188,9 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
             # говорило бы, что внутри, и первый, кто возьмёт поле по
             # названию, получил бы не то, что думает. Складывается на
             # месте — вычисленное объединение разойтись не может.
+            missing_by_code={code: sorted(k for group in (unknown, missing_basis)
+                                          for k, codes in group.items() if code in codes)
+                             for code in sorted(touched)},
             missing_data=by_origin.get("data", []),
             missing_input=by_origin.get("input", []),
             missing_derived=by_origin.get("derived", []),

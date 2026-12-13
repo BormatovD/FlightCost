@@ -68,7 +68,7 @@ jobs:
             python3 "$t"
           done
       - name: Расчёт маршрута, ссылки и полнота сборов
-        run: python3 -m unittest -v tests.test_route_verdict tests.test_route_url_ui tests.test_route_fees
+        run: python3 -m unittest -v tests.test_route_verdict tests.test_route_url_ui tests.test_route_fees tests.test_route_coverage_ui tests.test_airport_coverage tests.test_route_xlsx tests.test_pickreport_charges
       - name: Подбор маршрутной сети, тарифы и отчёты
         run: |
           node --check flightcostapp/web/network-pick.js
