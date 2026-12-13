@@ -1713,6 +1713,8 @@ class Context:
         # допускать.
         o = self.resolve(q.get("origin", "FRA"))
         d = self.resolve(q.get("destination", "BCN"))
+        if o == d:
+            return {"error": "Выберите другой аэропорт прилёта", "code": "same_airport"}
         with self.lock:
             res = route_economics(self.store, o, d, **kw)
             out = result_json(res)

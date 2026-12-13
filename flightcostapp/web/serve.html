@@ -126,7 +126,6 @@ header #hdr{color:var(--dim);font-size:12.5px}
 .left{border-right:1px solid var(--line)}
 .calc-example{margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px;
  background:var(--panel);font-size:13px;line-height:1.4}
-.calc-example h2{margin:0 0 4px;color:var(--ink2);font-size:14px;line-height:1.3}
 .calc-example p{margin:0;color:var(--dim)}
 .calc-example dl{margin:8px 0}
 .calc-example dl div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;
@@ -168,7 +167,7 @@ header #hdr{color:var(--dim);font-size:12.5px}
  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
  background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat}
 .kpi .cpick-search{position:relative}
-.kpi .cpick .hits{left:auto;right:0;min-width:0;width:360px;max-height:320px}
+.kpi .cpick .hits{left:0;right:auto;min-width:0;width:360px;max-height:320px}
 .kpi .cpick .hits.above{top:auto;bottom:100%;margin-top:0;margin-bottom:3px}
 .kpi .cpick-search>input{padding-left:37px;min-height:32px}
 .cpick-search>.carrier-emblem{position:absolute;left:5px;top:50%;transform:translateY(-50%);pointer-events:none;width:24px;height:24px}
@@ -178,7 +177,7 @@ header #hdr{color:var(--dim);font-size:12.5px}
 .carrier-emblem img{display:block;width:24px;height:24px;object-fit:contain}
 .carrier-emblem.fallback{background:var(--raise);color:var(--doc);border-color:var(--line);font:600 10px var(--sans)}
 .hit.carrier-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;padding:8px 10px}
-.carrier-name{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carrier-name{display:block;font-weight:600;overflow-wrap:anywhere;white-space:normal}
 .carrier-meta{display:block;color:var(--dim);font-size:11.5px;line-height:1.35;margin-top:2px}
 .carrier-code{font:600 11.5px var(--mono);color:var(--doc)}
 .hit.carrier-row.current{box-shadow:inset 2px 0 var(--accent)}
@@ -632,7 +631,6 @@ tr.sel td,tr:hover td.v{background:var(--select)}
   .mtoggle span{font:400 12px var(--sans);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mtoggle i{font-style:normal;color:var(--faint);transition:transform .15s}
   .left.open .mtoggle i{transform:rotate(180deg)}
-  .left:not(.open)>:not(.mtoggle):not(.calc-example){display:none}
   .left .calc-example{margin-top:10px}
   .calc-example .btn{display:flex;align-items:center;justify-content:center;min-height:44px}
   .left .mtoggle+.grp2{margin-top:14px}
@@ -852,14 +850,207 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
   body.net header #wsbtn{padding-inline:5px}
   .nplan-counts{gap:4px 8px}
 }
-/*NETWORK_PICK_CSS*/</style></head><body>
+/* One set of flight inputs for both layouts. The network owns its own grid. */
+.route-toolbar,.route-title,.route-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.route-toolbar{align-items:center;margin-bottom:12px}
+.route-toolbar b,.route-title b{font-size:14px}
+#route-copy{color:var(--accent);padding:5px 8px;font-size:12px}
+#route-copy:disabled{color:var(--dim);cursor:default}
+#route-state,#route-source,.route-formula,.route-title span{color:var(--dim);font-size:12px;line-height:1.4}
+#route-source{display:block;color:var(--dim)}
+#route-state{margin:0 0 12px}
+#route-error{padding:10px 0;margin-bottom:10px;font-size:14px;color:var(--warn)}
+#d[aria-invalid=true]{border-color:var(--warn)}
+#route-retry{grid-column:1/-1;margin:10px}
+.route-quick .field{margin-bottom:10px}
+.route-quick .field label{display:flex;justify-content:space-between}
+#lfv{font-weight:600;color:var(--ink)}
+#left .calc-example{background:none;border:none;padding:0 0 10px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.calc-example summary,#route-stress summary,#route-bench summary{cursor:pointer;color:var(--accent);font-size:13px}
+.calc-example details[open] summary,#route-stress[open] summary{margin-bottom:8px}
+body:not(.net) #left select,body:not(.net) header select{appearance:none;padding-right:24px;
+ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+ background-repeat:no-repeat;background-size:5px 5px;background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%}
+body:not(.net) header select#cur{padding-right:22px}
+.route-busy:not(.net) :is(#kpi,#main,#hdr,#globe){opacity:.42;pointer-events:none}
+body:not(.net) .kpi{grid-auto-rows:auto}
+body:not(.net) .kpi .n{overflow-wrap:anywhere;white-space:normal}
+body:not(.net) .kpi .s{font-size:12px;color:var(--dim)}
+body:not(.net) .kpi .bad+.s,.route-row.loss b{color:var(--warn)}
+.route-risk,#route-bench{grid-column:1/-1;border:0;border-top:1px solid var(--line);padding:7px 14px}
+.route-risk{cursor:pointer;text-align:left;background:var(--panel);color:var(--warn);font:13px var(--sans)}
+.route-risk:hover{text-decoration:underline}
+.route-compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:8px 0}
+.route-compare>div{min-width:0}
+.route-compare .cmp{line-height:1.6}
+.route-title{padding-bottom:8px}
+.route-row{padding:6px 0;font-size:14px;border-top:1px solid var(--line);color:var(--dim)}
+.route-row b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.route-row.loss,.route-row.gain{background:var(--raise);padding:8px;margin:0 -8px}
+.route-row.gain b{color:var(--calc)}
+.route-formula{margin:6px 0 10px}
+#route-stress{padding:8px 0;border-block:1px solid var(--line)}
+#route-stress-body .route-row{font-size:13px}
+@media(min-width:901px) and (max-width:1120px){
+  body:not(.net) .kpi{grid-template-columns:1fr 1fr}
+  .route-compare{grid-template-columns:1fr 1fr}
+  .route-compare>div:first-child{grid-row:span 2}
+}
+@media(max-width:900px){
+  body:not(.net) #left{order:0;padding:10px 12px 0}
+  body:not(.net) #left:not(.open)>:not(.route-quick):not(.mtoggle):not(#route-error){display:none}
+  body:not(.net) #left .mtoggle{padding:9px 0;border-top:1px solid var(--line);border-bottom:0}
+  body:not(.net) header .hp:nth-of-type(3){grid-column:1/3;margin-right:42px}
+  body:not(.net) header #acgal{grid-column:2;grid-row:5;justify-self:end;width:34px;height:34px;margin:0;font-size:16px}
+  body:not(.net) header #layout{font-size:13px;padding-left:5px}
+  body:not(.net) header #hdr{margin:0;color:var(--dim)}
+  body:not(.net) header .calclinks{margin:0;gap:0 12px}
+  body:not(.net) header .calclinks a.legal{min-height:26px}
+  .route-quick{position:relative}
+  .route-toolbar{margin:0 0 6px}
+  #route-state{font-size:12px;margin:2px 0 6px}
+  .route-quick .field{margin:0 0 6px}
+  .route-quick .field input[type=number]{font-size:16px}
+  .route-quick .field select{height:36px}
+  .route-compare{grid-template-columns:1fr 1fr}
+  .route-compare>div:first-child{grid-column:1/-1}
+  #route-bench,.route-risk{padding:9px 12px}
+  body:not(.net) .tabs{padding:0 6px}
+  body:not(.net) .tabs button{padding-inline:6px}
+  body:not(.net) .tabbody{padding:12px}
+}
+
+body:not(.net) header .pick{text-overflow:ellipsis;color:var(--ink)}
+body:not(.net) header #cur{background-color:var(--panel);background-size:4px 4px;background-position:calc(100% - 11px) 50%,calc(100% - 7px) 50%}
+body:not(.net) header #layout{color:var(--ink)}
+#route-state time{white-space:nowrap}
+#route-error:not([hidden]){padding:10px;border-left:2px solid var(--warn);background:var(--raise)}
+#route-source:not(:empty){margin-top:3px}
+#route-bench .cpick-search input{text-overflow:ellipsis}
+body:not(.net) .kpi .n small{white-space:normal}
+body:not(.net) .kpi>div:nth-child(4){border-right:0}
+body:not(.net) .hits mark{color:var(--ink2);background:var(--doc-f);box-shadow:inset 0 -1px var(--doc);font-weight:600}
+@media(min-width:901px){
+  body:not(.net) header{gap:0 8px}
+  body:not(.net) header .hp{flex:1 1 0;min-width:100px}
+  body:not(.net) header .hp input{width:100%!important}
+  body:not(.net) header #layout{width:clamp(128px,10vw,170px)}
+  body:not(.net) header #langs{margin-left:0}
+  body:not(.net) header #cur{margin-left:0}
+  body:not(.net) header .hp .hits{width:min(380px,40vw)}
+  body:not(.net) header #achits{left:auto;right:0}
+  body:not(.net) #left{padding:14px 16px 36px}
+}
+@media(max-width:1180px) and (min-width:901px){
+  body:not(.net) header #langs,body:not(.net) header button.ws{order:2;margin:5px 0 0}
+  body:not(.net) header .calclinks{gap:0 4px}
+  body:not(.net) header #stat{display:none}
+  body:not(.net) .right .tabs{padding-inline:6px}
+  body:not(.net) .right .tabs button{padding-inline:5px;font-size:13px}
+  body:not(.net) #left{padding-inline:10px}
+}
+@media(max-width:900px){
+  body:not(.net) header{grid-template-columns:minmax(0,1fr) auto 124px}
+  body:not(.net) header #langs{grid-column:3}
+  body:not(.net) #left .route-quick .field input[type=range]{margin:0}
+  body:not(.net) #route-copy{min-height:32px}
+  body:not(.net) #left .route-quick input,body:not(.net) #left .route-quick select{min-width:0}
+  body:not(.net) #route-state{line-height:1.5}
+  body:not(.net) header .hp .hits{min-width:0;max-width:calc(100vw - 24px)}
+}
+@media(max-width:365px){
+  body:not(.net) header #langs button{padding-inline:6px}
+  body:not(.net) header .mode button{padding-inline:10px}
+}
+#left .calc-example summary{font-size:12px}
+#left .calc-example details[open] summary{font-weight:600}
+#left .calc-example p{margin-block:7px}
+#left .calc-example .btn{font-size:13px}
+body:not(.net) .route-row span{min-width:0}
+body:not(.net) .route-row b{flex-shrink:0;max-width:52%}
+@media(min-width:901px){
+  body:not(.net) header .hp:nth-of-type(3){flex-grow:.84}
+  body:not(.net) header .hp:nth-of-type(1){flex-grow:.91;}
+  body:not(.net) header .hp:nth-of-type(2){flex-grow:1.1}
+}
+@media(max-width:365px){
+  body:not(.net) header{grid-template-columns:minmax(0,1fr) auto 116px}
+  body:not(.net) header #layout{font-size:12px}
+}
+/*NETWORK_PICK_CSS*/</style><!-- Локализованные подписи из research/charges-2026-10/build_report.py и
+     data/codes/tkp_codes.yaml, дополненные для городов с несколькими аэропортами. -->
+<script type="application/json" id="route-airport-names">
+{
+  "names": {
+    "DAAG": "Алжир", "DGAA": "Аккра", "DNAA": "Абуджа",
+    "DNMM": "Лагос", "DTTA": "Тунис", "EBBR": "Брюссель — Завентем",
+    "EBCI": "Брюссель — Шарлеруа", "EDDB": "Берлин — Бранденбург", "EDDF": "Франкфурт-на-Майне",
+    "EDDH": "Гамбург", "EDDL": "Дюссельдорф", "EDDM": "Мюнхен",
+    "EDFH": "Франкфурт — Хан", "EFHK": "Хельсинки", "EGCC": "Манчестер",
+    "EGKK": "Лондон — Гатвик", "EGLC": "Лондон — Сити", "EGLL": "Лондон — Хитроу",
+    "EGGW": "Лондон — Лутон", "EGSS": "Лондон — Станстед", "EHAM": "Амстердам — Схипхол",
+    "EIDW": "Дублин", "EKCH": "Копенгаген", "ENGM": "Осло",
+    "EPPO": "Познань", "EPWA": "Варшава — Шопен", "EPMO": "Варшава — Модлин",
+    "ESSA": "Стокгольм — Арланда", "ESSB": "Стокгольм — Бромма", "FACT": "Кейптаун",
+    "FAOR": "Йоханнесбург", "GCLP": "Гран-Канария", "GCXO": "Тенерифе — Северный",
+    "GCTS": "Тенерифе — Южный", "GMMN": "Касабланка", "HAAB": "Аддис-Абеба",
+    "HECA": "Каир", "HKJK": "Найроби", "LATI": "Тирана",
+    "LEAL": "Аликанте", "LEBL": "Барселона — Эль-Прат", "LEMD": "Мадрид — Барахас",
+    "LEMG": "Малага", "LEPA": "Пальма", "LFOB": "Париж — Бове",
+    "LFPB": "Париж — Ле-Бурже", "LFPG": "Париж — Шарль-де-Голль", "LFPO": "Париж — Орли",
+    "LGAV": "Афины", "LHBP": "Будапешт", "LIBR": "Бриндизи",
+    "LICJ": "Палермо", "LIMC": "Милан — Мальпенса", "LIME": "Бергамо — Орио-аль-Серио",
+    "LIML": "Милан — Линате", "LIRA": "Рим — Чампино", "LIRF": "Рим — Фьюмичино",
+    "LKPR": "Прага", "LOWW": "Вена", "LPFR": "Фару",
+    "LPPR": "Порту", "LPPT": "Лиссабон", "LSZH": "Цюрих",
+    "LTAI": "Анталья", "LTBA": "Стамбул — Ататюрк", "LTFJ": "Стамбул — Сабиха Гёкчен",
+    "LTFM": "Стамбул — Новый аэропорт", "OMDB": "Дубай — Международный аэропорт", "OMDW": "Дубай — Аль-Мактум",
+    "OTHH": "Доха — Хамад", "RJAA": "Токио — Нарита", "RJTT": "Токио — Ханэда",
+    "UAAA": "Алматы", "UACC": "Астана", "UBBB": "Баку",
+    "UGTB": "Тбилиси", "UDYZ": "Ереван — Звартноц", "UHBB": "Благовещенск",
+    "UHHH": "Хабаровск", "UHMM": "Магадан", "UHPP": "Петропавловск-Камчатский",
+    "UHSS": "Южно-Сахалинск", "UHWW": "Владивосток", "UIAA": "Чита",
+    "UIBB": "Братск", "UIII": "Иркутск", "UIUU": "Улан-Удэ — Байкал",
+    "ULLI": "Санкт-Петербург — Пулково", "UMKK": "Калининград — Храброво", "UMMS": "Минск",
+    "UNAA": "Абакан", "UNBB": "Барнаул", "UNBG": "Горно-Алтайск",
+    "UNKL": "Красноярск", "UNNT": "Новосибирск — Толмачёво", "UNTT": "Томск",
+    "UNWW": "Новокузнецк", "UOOO": "Норильск", "URKK": "Краснодар",
+    "URML": "Махачкала", "URMM": "Минеральные Воды", "URSS": "Сочи",
+    "USMU": "Новый Уренгой", "USSS": "Екатеринбург — Кольцово", "UUBW": "Москва — Жуковский",
+    "UUDD": "Москва — Домодедово", "UUEE": "Москва — Шереметьево", "UUWW": "Москва — Внуково",
+    "UEEE": "Якутск", "UELL": "Нерюнгри", "UWGG": "Нижний Новгород — Стригино",
+    "UWKD": "Казань", "UWUU": "Уфа", "UWWW": "Самара — Курумоч",
+    "VAAH": "Ахмадабад", "VABB": "Мумбаи", "VANM": "Нави-Мумбаи",
+    "VAPO": "Пуна", "VECC": "Калькутта", "VEGT": "Гувахати",
+    "VIDP": "Дели — Индира Ганди", "VIJP": "Джайпур", "VILK": "Лакхнау",
+    "VOBL": "Бангалор", "VOCI": "Кочин", "VOGA": "Гоа — Мопа",
+    "VOGO": "Гоа — Даболим", "VOHS": "Хайдарабад", "VOMM": "Ченнаи",
+    "ZBAA": "Пекин — Шоуду", "ZBAD": "Пекин — Дасин", "ZGGG": "Гуанчжоу",
+    "ZGSZ": "Шэньчжэнь", "ZHCC": "Чжэнчжоу", "ZHHH": "Ухань",
+    "ZSAM": "Сямынь", "ZSPD": "Шанхай — Пудун", "ZSSS": "Шанхай — Хунцяо",
+    "ZUUU": "Чэнду — Шуанлю", "ZUTF": "Чэнду — Тяньфу"
+  },
+  "cities": {
+    "EGGW": "London", "EGKK": "London", "EGSS": "London",
+    "LFOB": "Paris", "LFPB": "Paris", "LFPG": "Paris",
+    "LTFJ": "Istanbul", "UUBW": "Moscow", "UUEE": "Moscow",
+    "UUWW": "Moscow"
+  },
+  "aliases": {
+    "EHAM": ["Шипхол"], "LTAI": ["Анталия"], "ULLI": ["Питер"],
+    "UAAA": ["Алма-Ата"], "VIDP": ["Нью-Дели"], "VABB": ["Бомбей"],
+    "VOBL": ["Бенгалуру"], "ZBAA": ["Столичный"]
+  }
+}
+</script>
+</head><body>
   <aside id="net-line-card" role="dialog" aria-labelledby="nl-title" hidden></aside>
 <header><b><a href="/" id="homelink">FlightCost</a></b>
   <span class="mode" id="mode" role="tablist"><button data-mode="route" aria-selected="true">Маршрут</button><button data-mode="net" aria-selected="false">Сеть</button></span>
   <div class="hp"><input id="o" class="pick" autocomplete="off" placeholder="откуда — код или название" title="Откуда">
     <div class="hits" id="oh"></div></div>
   <span class="arrow">→</span>
-  <div class="hp"><input id="d" class="pick" autocomplete="off" placeholder="куда — код или название" title="Куда">
+  <div class="hp"><input id="d" aria-describedby="route-error" class="pick" autocomplete="off" placeholder="куда — код или название" title="Куда">
     <div class="hits" id="dh"></div></div>
   <!-- Тип ВС — из хранилища, а не из четырёх зашитых <option>: тот же
        класс дефекта, что 170 кресел в коде. Поиск по подстроке, как у
@@ -904,24 +1095,28 @@ body.net #nplan-thresholds #kpi{display:grid;grid-template-columns:repeat(2,minm
 </div></div>
 <div class="cols" id="cols">
   <aside class="pane left" id="left">
-    <button class="mtoggle" id="ptoggle" aria-expanded="false">Параметры расчёта<span id="psum"></span><i>▾</i></button>
+    <div id="route-error" role="alert" hidden></div>
+    <div class="route-quick">
+      <div class="route-toolbar"><b>Рейс</b><button type="button" class="chipb" id="route-copy" disabled>Скопировать ссылку</button></div>
+      <div id="routeforecast" hidden>
+        <p class="lede" id="routeforecastnote"></p>
+        <div class="field"><label for="routefreq">Обороты в неделю</label>
+          <input id="routefreq" type="number" min="1" max="999" step="1">
+          <output for="routefreq lf seatsv" id="routeschedule" class="src"></output></div>
+      </div>
+      <div class="field"><label for="lf">Загрузка <strong id="lfv">82%</strong></label>
+        <input id="lf" type="range" min="40" max="100" value="82">
+        <span id="paxv" class="rv"></span></div>
+      <div class="field pair">
+        <div><label for="fare">Чек, EUR</label>
+          <input id="fare" type="number" min="0" step="0.01" value="95" aria-describedby="route-source"><small id="route-source"></small></div>
+        <div><label for="month">Месяц</label>
+          <select id="month"><option value="">не задан</option></select></div>
+      </div>
+      <div id="route-state" role="status" aria-live="polite"></div>
+    </div>
+    <button class="mtoggle" id="ptoggle" aria-expanded="false">Дополнительные параметры<i>▾</i></button>
     <!-- route-worked-example -->
-    <div class="grp2">Рейс</div>
-    <div id="routeforecast" hidden>
-      <p class="lede" id="routeforecastnote"></p>
-      <div class="field"><label for="routefreq">Обороты в неделю</label>
-        <input id="routefreq" type="number" min="1" max="999" step="1">
-        <output for="routefreq lf seatsv" id="routeschedule" class="src"></output></div>
-    </div>
-    <div class="field"><label for="lf">Загрузка</label>
-      <input id="lf" type="range" min="40" max="100" value="82">
-      <div class="rv"><span id="lfv">82%</span><span id="paxv"></span></div></div>
-    <div class="field pair">
-      <div><label for="fare">Чек, EUR</label>
-        <input id="fare" type="number" step="0.01" value="95"></div>
-      <div><label for="month">Месяц</label>
-        <select id="month"><option value="">не задан</option></select></div>
-    </div>
     <div class="field"><label for="alt">До запасного аэродрома, nm<button type="button" class="hint" data-hk="alt" aria-label="пояснение">i</button></label>
       <input id="alt" type="number" placeholder="не задан" min="0" step="10">
     </div>
@@ -1529,10 +1724,14 @@ function leaseObservationId(){
 function setLeaseObservation(id){
   LEASE_OBSERVATION = id ? {id: String(id), icao: CHOSEN.ac, meta: null} : null;
   const url = new URL(location.href);
-  url.searchParams.set("ac", CHOSEN.ac);
-  if (id) url.searchParams.set("lease_observation", String(id));
-  else url.searchParams.delete("lease_observation");
-  history.replaceState(null, "", url);
+  const imported = url.searchParams.get("mode") === "net" || url.searchParams.get("net") === "1" ||
+    /^#(?:network|arena|route)=/.test(url.hash);
+  if (imported && !wsKey() && !CHOSEN.ac.startsWith("USER:")) {
+    url.searchParams.set("ac", CHOSEN.ac);
+    if (id) url.searchParams.set("lease_observation", String(id));
+    else url.searchParams.delete("lease_observation");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
   leaseObservationNotice(); leaseObservationNotice(null, true);
 }
 function leaseObservationNotice(metadata = null, network = false, error = ""){
@@ -1625,46 +1824,188 @@ function hitRow(a, name = a.tr?.ru || a.name) {
       (' · ' + '<' + 'span class=' + '"' + 't3' + '"' + '>' + _t("тарифа нет, ярус 3") + '<' + '/span' + '>')}</i></div>`;
 }
 
+const {names: routeAirportNames, cities: routeAirportCities, aliases: routeAirportAliases} =
+  JSON.parse($("#route-airport-names").textContent);
+const airportCountryNames = typeof Intl.DisplayNames === "function"
+  ? new Intl.DisplayNames([LOCALE], {type: "region", style: "short", fallback: "none"}) : null;
+
+function routeAirportFold(text) {
+  return text.normalize("NFD").replace(/\p{Script=Latin}\p{M}+/gu, s => s[0])
+    .normalize("NFC").toLowerCase().replace(/ё/g, "\u0435");
+}
+function routeAirportTerms(text) {
+  return routeAirportFold(text).match(/[\p{L}\p{N}]+/gu) || [];
+}
+function exactRouteAirportCode(a, query) {
+  return a.icao.toUpperCase() === query || code(a).toUpperCase() === query;
+}
+// Keep recent picks in this page only, without persisting user history.
+const recentRouteAirports = [];
+const routeAirportIndex = new WeakMap();
+function routeAirportSearch(q, n = 12) {
+  const terms = routeAirportTerms(q);
+  if (!terms.length) {
+    const recent = recentRouteAirports.map(key => APTS.find(a => a.key === key)).filter(Boolean);
+    return [...new Set([...recent, ...APTS.slice(0, n)])].slice(0, n);
+  }
+  const query = q.trim().toUpperCase();
+  const phrase = terms.join(" ");
+  const matches = [];
+  for (const a of APTS) {
+    let names = routeAirportIndex.get(a);
+    if (!names) {
+      names = [routeAirportNames[a.icao], a.tr?.ru, routeAirportCities[a.icao], a.name, a.find,
+        a.icao, code(a), ...(routeAirportAliases[a.icao] || [])]
+        .filter(Boolean).map(name => routeAirportTerms(name).join(" "));
+      routeAirportIndex.set(a, names);
+    }
+    if (!terms.every(term => names.some(name => name.includes(term)))) continue;
+    const score = exactRouteAirportCode(a, query) ? 3
+      : names.some(name => name.startsWith(phrase)) ? 2
+      : names.some(name => name.includes(" " + phrase)) ? 1 : 0;
+    matches.push({a, score});
+  }
+  return matches.sort((x, y) => y.score - x.score || x.a.tier - y.a.tier || (y.a.flights || 0) - (x.a.flights || 0))
+    .slice(0, n).map(({a}) => a);
+}
+
+function markRouteAirportText(text, terms) {
+  const label = text.normalize("NFC");
+  if (!terms.length) return esc(label);
+  const matches = routeAirportFold(label).matchAll(new RegExp(terms.join("|"), "gu"));
+  let highlighted = "", end = 0;
+  for (const match of matches) {
+    const start = match.index;
+    highlighted += esc(label.slice(end, start));
+    end = start + match[0].length;
+    highlighted += `<mark>${esc(label.slice(start, end))}</mark>`;
+  }
+  return highlighted + esc(label.slice(end));
+}
+
+function routeAirportName(a) {
+  return (LANG === "ru" && routeAirportNames[a.icao]) || a.tr?.[LANG] || a.name;
+}
+function routeAirportLabel(a) {
+  return `${code(a)} — ${routeAirportName(a)}`;
+}
+function routeAirportRow(a, terms, rowId) {
+  const ru = routeAirportNames[a.icao] || a.tr?.ru;
+  const city = routeAirportCities[a.icao];
+  const localName = routeAirportName(a);
+  const matches = value => value && terms.some(term => routeAirportFold(value).includes(term));
+  const alternate = [ru, city, a.name, ...(routeAirportAliases[a.icao] || [])]
+    .find(value => value !== localName && matches(value));
+  const displayName = !matches(localName) && alternate ? `${localName} · ${alternate}` : localName;
+  const country = /^[A-Z]{2}$/.test(a.iso) ? airportCountryNames?.of(a.iso) || a.iso : a.iso;
+  const mainCode = code(a);
+  const mark = value => markRouteAirportText(value, terms);
+  return `<div class="hit" id="${rowId}" role="option" aria-selected="false" data-icao="${esc(a.icao)}" data-key="${esc(a.key)}">
+    <b>${mark(mainCode)}</b>${mark(displayName)}
+    <i>${mainCode === a.icao ? "" : `${mark(a.icao)} · `}${esc(country)}${a.tier === 1 ? "" :
+      ` · <span class="t3">${_t("тарифа нет, ярус 3")}</span>`}</i></div>`;
+}
+
 function bindPick(id, hid) {
   const inp = $("#" + id), box = $("#" + hid);
+  inp.setAttribute("role", "combobox");
+  inp.setAttribute("aria-autocomplete", "list");
+  inp.setAttribute("aria-expanded", "false");
   let cur = -1;
-  const show = () => {
-    const list = search(inp.value);
-    box.innerHTML = list.map(a=>hitRow(a)).join("") ||
-      `<div class="hit" style="color:var(--dim)">${_t("ничего не нашлось")}</div>`;
-    box.classList.add("on"); cur = -1;
-    box.querySelectorAll(".hit[data-key]").forEach(el =>
-      el.addEventListener("mousedown", e => { e.preventDefault(); pick(el); }));
+  const chosen = () => APTS.find(a => a.key === CHOSEN[id]);
+  const commitCode = () => {
+    const q = inp.value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{3,4}$/.test(q)) return null;
+    const matches = APTS.filter(a => exactRouteAirportCode(a, q));
+    return matches.length === 1 ? matches[0] : null;
   };
-  const pick = el => {
-    CHOSEN[id] = el.dataset.key;
-    const a = APTS.find(x => x.key === el.dataset.key);
-    inp.value = aptLabel(a); markClear(inp);
+  const close = () => {
+    cur = -1;
     box.classList.remove("on");
+    inp.setAttribute("aria-expanded", "false");
+    inp.removeAttribute("aria-activedescendant");
+    inp.removeAttribute("aria-controls");
+  };
+  const restore = () => {
+    const a = chosen();
+    inp.value = a ? routeAirportLabel(a) : "";
+    markClear(inp);
+    close();
+  };
+  const pick = a => {
+    if (!a) return;
+    const prev = recentRouteAirports.indexOf(a.key);
+    if (prev >= 0) recentRouteAirports.splice(prev, 1);
+    recentRouteAirports.unshift(a.key);
+    if (recentRouteAirports.length > 5) recentRouteAirports.pop();
+    CHOSEN[id] = a.key;
+    inp.value = routeAirportLabel(a); markClear(inp);
+    close();
     NEXT = id === "o" ? "d" : "o"; markNext();
     drawCtx(); draw();
   };
+  const show = () => {
+    const a = chosen();
+    const q = a && inp.value === routeAirportLabel(a) ? "" : inp.value.trim();
+    const terms = routeAirportTerms(q);
+    const list = routeAirportSearch(q);
+    const exact = commitCode();
+    const prompt = _t("Выберите аэропорт");
+    const status = !list.length ? _t("ничего не нашлось") : q && list.length > 1 && !exact ? prompt : "";
+    box.innerHTML = `${status ? `<div class="hit" role="status" style="color:var(--dim);cursor:default">${status}</div>` : ""}
+      <div id="${hid}-options" role="listbox" aria-label="${prompt}">${list.map((a, i) =>
+        routeAirportRow(a, terms, `${hid}-${i}`)).join("")}</div>`;
+    cur = -1;
+    inp.removeAttribute("aria-activedescendant");
+    inp.setAttribute("aria-controls", hid + "-options");
+    inp.setAttribute("aria-expanded", "true");
+    box.classList.add("on");
+    box.querySelectorAll(".hit[data-key]").forEach((el, i) => {
+      el.addEventListener("mousedown", e => e.preventDefault());
+      el.addEventListener("click", () => pick(list[i]));
+    });
+  };
   inp.addEventListener("focus", () => { inp.select(); show(); });
+  inp.addEventListener("click", () => { if (!box.classList.contains("on")) show(); });
   inp.addEventListener("input", show);
   inp.addEventListener("blur", () => setTimeout(() => {
-    box.classList.remove("on");
-    // Поле, в котором осталось «гатв», выглядит как выбор и им не
-    // является: расчёт идёт по CHOSEN, а человек видит свой набор.
-    // Возвращаем подпись выбранного — несоответствие показанного
-    // посчитанному это тот же класс, что подпись не той величины.
-    if (CHOSEN[id]) setPick(id, (APTS.find(x => x.key === CHOSEN[id]) || {}).icao);
+    if (document.activeElement !== inp) restore();
   }, 140));
   inp.addEventListener("keydown", e => {
+    if (e.isComposing || !box.classList.contains("on")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      restore();
+      inp.select();
+      return;
+    }
+    if (e.key === "Tab") {
+      const a = commitCode();
+      if (a) pick(a);
+      return;
+    }
     const items = [...box.querySelectorAll(".hit[data-key]")];
     if (!items.length) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      cur = (cur + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-      items.forEach((x, i) => x.classList.toggle("sel", i === cur));
+      const down = e.key === "ArrowDown";
+      if (cur < 0) cur = down ? 0 : items.length - 1;
+      else cur = (cur + (down ? 1 : -1) + items.length) % items.length;
+      items.forEach((item, i) => {
+        item.classList.toggle("sel", i === cur);
+        item.setAttribute("aria-selected", String(i === cur));
+      });
+      inp.setAttribute("aria-activedescendant", items[cur].id);
       items[cur].scrollIntoView({block: "nearest"});
     } else if (e.key === "Enter") {
-      e.preventDefault(); pick(items[cur < 0 ? 0 : cur]);
-    } else if (e.key === "Escape") { box.classList.remove("on"); }
+      e.preventDefault();
+      if (cur >= 0) items[cur].click();
+      else if (items.length === 1) items[0].click();
+      else {
+        const a = commitCode();
+        if (a) pick(a);
+      }
+    }
   });
   return inp;
 }
@@ -1672,7 +2013,7 @@ function bindPick(id, hid) {
 function setPick(id, icao) {
   const a = APTS.find(x => x.icao === icao) || APTS[0];
   CHOSEN[id] = a.key;
-  $("#" + id).value = aptLabel(a);
+  $("#" + id).value = routeAirportLabel(a);
   markClear($("#" + id));
 }
 
@@ -1681,6 +2022,10 @@ function acLabel(t) {
   // Как у аэропортов: код и имя. Кресла стоят в шапке справа и в
   // селекторе компоновки — здесь они повторялись бы третий раз.
   if (NET.on && compactNetwork.matches) return t.icao;
+  if (!NET.on && innerWidth <= 520 && t.name) {
+    const short = t.name.replace(/^(Boeing|Airbus) /, "");
+    return short === t.icao ? t.name : `${t.icao} — ${short}`;
+  }
   return `${t.icao}${t.name ? ` — ${t.name}` : ""}`;
 }
 function acTier(t) {
@@ -1878,7 +2223,7 @@ function bindAcPick() {
     const q = now && inp.value === acLabel(now) ? "" : inp.value;
     box.innerHTML = acSearch(q).map(acRow).join("") ||
       `<div class="hit" style="color:var(--dim)">${_t("такого типа в хранилище нет")}</div>`;
-    if (NET.on) markNetworkMatches(box, q.trim());
+    markNetworkMatches(box, q.trim());
     box.classList.add("on"); cur = -1;
     box.querySelectorAll(".hit[data-ac]").forEach(el =>
       el.addEventListener("mousedown", e => { e.preventDefault(); pick(el); }));
@@ -2020,7 +2365,7 @@ function drawLayouts(t) {
   const def = t.layout_default;
   const opts = [];
   opts.push(`<option value="*">${def ? `${_t("типовая")} · ${def.seats}` :
-    `${_t("типовая из справочника")}${t.seats_typical ? " · " + t.seats_typical : ""}`}</option>`);
+    `${_t("типовая")}${t.seats_typical ? " · " + t.seats_typical : ""}`}</option>`);
   for (const l of ops) opts.push(`<option value="${esc(l.operator)}">${esc(l.operator)} · ${l.seats}</option>`);
   opts.push(t.seats_max
     ? `<option value="max">${_t("по сертификату")} · ${t.seats_max}</option>`
@@ -2341,7 +2686,7 @@ function drawGlobe(){
   // Набор точек пересчитывается на каждую перерисовку: приближение
   // меняется перетаскиванием и колесом, и список обязан следовать за ним.
   G.setAirports(visibleAirports());
-  const pts = routePts();
+  const pts = LAST && !document.body.classList.contains("route-busy") ? routePts() : null;
   // Пересечение зон считается в браузере ради отклика при вращении, и
   // это ОБЪЯВЛЕННОЕ дублирование `airspace.py` (решение 102), а не
   // случайное: показ здесь, а проверка — в разборе маршрута.
@@ -2372,6 +2717,86 @@ function drawGlobe(){
                   bad: LAST ? !LAST.answer.feasible : false} : null});
 }
 
+const routeExampleFareEur = Number($("#fare").defaultValue);
+let fareIsExample = true;
+$("#fare").addEventListener("input", () => { fareIsExample = false; });
+
+function routeLinkNumber(query, key, min = -Infinity, max = Infinity) {
+  const text = query.get(key);
+  if (!text || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return null;
+  const value = Number(text);
+  return Number.isFinite(value) && value >= min && value <= max ? value : null;
+}
+
+function readPublicRouteInputs(query) {
+  const layout = query.get("layout");
+  const select = $("#layout");
+  if ([...select.options].some(option => option.value === layout)) {
+    CHOSEN.op = select.value = layout;
+    if (layout === "own") {
+      const seats = routeLinkNumber(query, "seats", 1, Number.MAX_SAFE_INTEGER);
+      $("#seatsv").style.display = "";
+      if (Number.isSafeInteger(seats)) {
+        $("#seatsv").value = seats;
+        markClear($("#seatsv"));
+      }
+    }
+  }
+  for (const id of ["alt", "hours", "mfh", "mfc"]) {
+    const value = routeLinkNumber(query, id);
+    if (value === null) continue;
+    const el = $("#" + id);
+    el.value = value;
+    markClear(el);
+  }
+  for (const [id, key] of [["fare", "fare"], ["lease", "lease_eur"]]) {
+    const value = routeLinkNumber(query, key);
+    if (id === "fare" && query.get(key) === "") setRouteInput(id, "", "");
+    else if (value !== null) setRouteInput(id, value, +(M(value).toFixed(2)));
+    else continue;
+    if (id === "fare") fareIsExample = value === routeExampleFareEur && query.get("fare_src") === "example";
+  }
+}
+
+function syncRouteUrl() {
+  const origin = CHOSEN_ICAO("o") || CHOSEN.o;
+  const destination = CHOSEN_ICAO("d") || CHOSEN.d;
+  if (NET.on || wsKey() || CHOSEN.ac.startsWith("USER:") || arenaScenario ||
+      location.hash.startsWith("#route=") || !isAirportCode(origin) || !isAirportCode(destination)) return null;
+
+  const route = params();
+  const url = new URL(location.href);
+  if (PATH_LANG) url.pathname = "/" + LANG + "/calc";
+  url.search = "";
+  url.hash = "";
+  const query = url.searchParams;
+  if (!PATH_LANG) query.set("lang", LANG);
+  if (DEV_PROBE) query.set("probe", "dev");
+  query.set("o", origin);
+  query.set("d", destination);
+  query.set("ac", CHOSEN.ac);
+  query.set("layout", CHOSEN.op);
+  if (CHOSEN.op === "own" && route.get("seats")) query.set("seats", route.get("seats"));
+  query.set("load", $("#lf").value);
+  query.set("fare", route.get("fare"));
+  if (fareIsExample) query.set("fare_src", "example");
+  query.set("cur", CUR.code);
+  for (const key of ["month", "alt", "age", "lease_observation", "as_of", "ticket_final",
+    "ticket_initial_issue", "ticket_fee_event", "ticket_fee_pax", "ticket_connection_from"]) {
+    if (route.get(key)) query.set(key, route.get(key));
+  }
+  const lease = $("#lease").value;
+  if (lease !== "") query.set("lease_eur", routeInput("lease", toEur(lease)));
+  for (const id of ["hours", "mfh", "mfc"]) {
+    const value = $("#" + id).value;
+    if (value !== "") query.set(id, value);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  // Делимся только тем, что восстанавливают поля формы из ссылки.
+  const hasChargeContext = ctxAirports().some(code => Object.keys(ctxVal[code] || {}).length > 0);
+  return hasChargeContext ? null : url.href;
+}
+
 async function boot(){
   [APTS, ACS] = await Promise.all([
     pageFetch("/api/airports").then(r => r.json()),
@@ -2384,6 +2809,9 @@ async function boot(){
   const QP = new URLSearchParams(location.search);
   const qa = (k, ok, dflt) => { const v = (QP.get(k) || "").toUpperCase(); return v && ok(v) ? v : dflt; };
   const forecastRoute = location.hash.startsWith("#route=");
+  const forecastNetwork = location.hash.startsWith("#network=");
+  const directNetwork = QP.get("mode") === "net" || QP.get("net") === "1";
+  const routeMode = !forecastRoute && !forecastNetwork && !networkExample && !directNetwork;
   const arena = new URLSearchParams(location.hash.slice(1)).get("arena");
   if (arena) {
     arenaScenario = new URLSearchParams(arena);
@@ -2404,17 +2832,20 @@ async function boot(){
     }
   }
   if (!forecastRoute) {
-    setPick("o", qa("o", v => APTS.some(x => x.icao === v), "EDDF"));
-    setPick("d", qa("d", v => APTS.some(x => x.icao === v), "LEBL"));
+    const codes = ["o", "d"].map(key => (QP.get(key) || "").toUpperCase());
+    if (routeMode && !arena) await loadNetworkAirports(codes);
+    const airport = (code, fallback) => APTS.find(x => x.icao === code || x.key === code)?.icao || fallback;
+    setPick("o", airport(codes[0], "EDDF"));
+    setPick("d", airport(codes[1], "LEBL"));
     const layout = arena && QP.get("arena_layout");
     setAc(qa("ac", v => ACS.some(x => x.icao === v && x.usable), "A320"), layout === "own" ? null : layout);
+    if (routeMode && !arena) readPublicRouteInputs(QP);
   }
-  const loadPercent = Number(QP.get("load"));
-  if (Number.isInteger(loadPercent) && loadPercent >= 40 && loadPercent <= 100) $("#lf").value = loadPercent;
+  const loadPercent = routeLinkNumber(QP, "load", 40, 100);
+  if (Number.isInteger(loadPercent)) $("#lf").value = loadPercent;
   const month = QP.get("month") || "";
   if (!forecastRoute && /^(?:[1-9]|1[0-2])$/.test(month)) {
     $("#month").value = month;
-    psum();
   }
   const age = QP.get("age");
   if (!forecastRoute && age && Number.isFinite(Number(age)) && Number(age) >= 0 && Number(age) <= 40) {
@@ -2446,9 +2877,7 @@ async function boot(){
     if (NET.on) netPlanEdit(); else draw();
   });
   drawCtx();
-  const forecastNetwork = location.hash.startsWith("#network=");
-  const directNetwork = QP.get("mode") === "net" || QP.get("net") === "1";
-  if (!forecastRoute && !forecastNetwork && !networkExample && !directNetwork) {
+  if (routeMode) {
     readTicketLink(QP);
     draw();
   }
@@ -2693,7 +3122,7 @@ const BNE_CUSS_COUNTS = [
 const ctxVal = {};
 let ctxAt = null;
 
-function ctxAirports(){ return [CHOSEN.o, CHOSEN.d].filter(Boolean); }
+function ctxAirports(){ return [...new Set([CHOSEN.o, CHOSEN.d].filter(Boolean))]; }
 
 function drawCtx(){
   const aps = ctxAirports();
@@ -2722,6 +3151,9 @@ function drawCtx(){
        hint:_t("при подтверждённой паузе")},
     );
   }
+  if (icao === "OMDB") fields.push(
+    {k:"pfc_pax", n:_t("Пассажиры, облагаемые PFC"), t:"number"},
+  );
   if (icao === "LMML" || FRAPORT_GREECE_AIRPORTS.has(icao)) fields.push(
     {k:"pfc_pax", n:_t("Облагаемые пассажиры"), t:"number"},
   );
@@ -2856,15 +3288,220 @@ $("#maplink").addEventListener("click", ev => {
   ev.currentTarget.href = probeUrl("/map?" + q);
 });
 
+// Compare in the calculation currency before formatting. An empty field is not a zero fare.
+function routeVerdict(r) {
+  const {answer: a, route, inputs} = r;
+  const rate = inputs.distribution_rate;
+  const fare = inputs.fare_eur;
+  const valid = a.feasible && route.pax > 0;
+  const priced = valid && Number.isFinite(fare);
+  const gap = priced ? M(fare - a.breakeven_fare_eur) : null;
+  // Distribution varies with actual sales. The cost table uses break-even sales.
+  const balance = priced && Number.isFinite(rate) ? gap * route.pax * (1 - rate) : null;
+  const label = !a.feasible ? _t("рейс невыполним") : !route.pax ? _t("нет пассажиров")
+    : !priced ? _t("чек не задан") : gap === 0 ? _t("На уровне безубыточности")
+    : `${gap < 0 ? _t("не хватает") : _t("запас")} ${smallMoney(gap)} ${cu(_t("EUR с пассажира"))}`;
+  return {valid, priced, gap, balance, label, rate, fare: priced ? M(fare) : null};
+}
+function smallMoney(value) {
+  const n = Math.abs(value);
+  return n > 0 && n < 0.1 ? _t("менее") + " " + fUpTo1(0.1) : fUpTo1(n);
+}
+function routeTotal(value) {
+  if (value == null) return "—";
+  return (value < 0 ? "−" : value > 0 ? "+" : "") +
+    smallMoney(value);
+}
+function terminalInfo(r) {
+  const entries = Object.entries(r.inputs?.terminal_charges || {});
+  const gaps = entries.filter(([, fee]) => fee.status !== "applied");
+  const unavailable = gaps.length > 0 && gaps.length === entries.length;
+  const label = unavailable ? _t("нет данных") : gaps.length ? _t("учтён частично") : "";
+  const airportCode = icao => {
+    const airport = APTS.find(a => a.icao === icao);
+    return airport ? code(airport) : icao;
+  };
+  const names = gaps.map(([icao]) => airportCode(icao)).join(", ");
+  const lines = [];
+  if (gaps.length) {
+    for (const [icao, fee] of entries) {
+      const airport = airportCode(icao);
+      const reason = fee.status === "missing_fx" ? _t("нет курса валюты") + " " + fee.currency
+        : fee.status === "missing_rate" ? _t("в базе нет отдельной ставки за терминальное обслуживание")
+        : _t("терминальный сбор за оборот") + " " + fUpTo1(M(fee.eur_per_rotation)) + " " + CUR.code;
+      const approach = r.charge_lines?.[icao + "/approach"];
+      let text = airport + " · " + reason + ".";
+      if (approach != null) {
+        text += " " + _t("Заход на посадку уже включён в аэропортовые сборы") +
+          " · " + fUpTo1(M(approach)) + " " + CUR.code + " " + _t("за оборот") +
+          " · " + fUpTo1(M(approach / 2)) + " " + CUR.code + " " + _t("на рейс") + ".";
+      }
+      lines.push(text);
+    }
+    lines.push(_t("В итог входит половина известных сборов за оборот. Пропуск ставки не означает, что услуга бесплатна."));
+  }
+  return {unavailable, label, names, lines, warnings: new Set(gaps.map(([, fee]) => fee.warning))};
+}
+function routeRisks(r) {
+  const terminal = terminalInfo(r);
+  const missing = [], estimates = [], optional = [];
+  const pfc = r.charge_gaps?.OMDB?.missing_input?.includes("pfc_pax");
+  for (const warning of r.warnings) {
+    if (terminal.warnings.has(warning) || (pfc && warning.startsWith("OMDB:") && warning.includes("pfc_pax"))) continue;
+    if (/не начислен|не учт[её]н|сборы отсутствуют|без сборов/i.test(warning)) missing.push(warning);
+    else if (/не задан|не указан/i.test(warning)) optional.push(warning);
+    else estimates.push(warning);
+  }
+  if (pfc) missing.unshift(_t("DXB · сбор PFC не учтён. В «Условиях начисления» укажите число пассажиров, облагаемых PFC."));
+  return {missing, estimates, optional, terminal, pfc};
+}
+function routeRiskNote(r) {
+  const {missing: rows, terminal, pfc} = routeRisks(r);
+  if (!rows.length && !terminal.names) return "";
+  if (terminal.names || pfc) {
+    const summary = [_t("Итог предварительный")];
+    if (terminal.names) summary.push(_t("Терминальный сбор") + " — " + terminal.label + " (" + terminal.names + ")");
+    if (pfc) summary.push(_t("DXB без PFC"));
+    const extra = rows.length - Number(pfc);
+    return `<button type="button" class="route-risk" id="route-risk">${esc(summary.join(" · "))}${extra ? " · +" + extra : ""} ↘</button>`;
+  }
+  const first = noticeText(rows[0]).split(" — ")[0]
+    .replace(/^[A-Z]{4}(?=:)/, icao => { const airport = APTS.find(a => a.icao === icao); return airport ? code(airport) : icao; });
+  return `<button type="button" class="route-risk" id="route-risk">${esc(first)}${rows.length > 1 ? " · +" + (rows.length-1) : ""} ↘</button>`;
+}
+function routeHeader(r) {
+  const v = routeVerdict(r);
+  const {origin, destination, aircraft, pax} = r.route;
+  const row = (title, text, emphasis = "") =>
+    `<div class="route-row ${emphasis}"><span>${title}</span><b>${text}</b></div>`;
+  const money = n => `${fUpTo1(n)} ${CUR.code}`;
+  let html = `<section class="route-summary"><div class="route-title"><b>${esc(origin)} → ${esc(destination)} · ${esc(aircraft)}</b>
+    <span>${pax} ${_t("пасс.")}</span></div>`;
+  if (!v.valid) return html + `<div class="note">${esc(r.answer.feasible ? v.label : whyNot(r.answer))}</div></section>`;
+  html += row(_t("Безубыточный чек"), money(M(r.answer.breakeven_fare_eur)));
+  html += row(_t("Заданный чек"), v.priced ? money(v.fare) : "—");
+  if (v.balance != null) {
+    const revenue = v.fare * pax;
+    html += row(_t("Выручка за рейс"), money(revenue));
+    html += row(_t("Затраты при этом чеке"), money(revenue - v.balance));
+    html += row(_t("Итог при заданном чеке"), `${routeTotal(v.balance)} ${CUR.code}`, v.balance < 0 ? "loss" : "gain");
+    html += `<div class="route-formula">${_t("Продажи и бронирование")} · ${fUpTo1(v.rate*100)}% ${_t("от выручки")}</div>`;
+  } else html += `<p class="route-formula">${_t("Введите чек для оценки окупаемости")}</p>`;
+  return html + `<details id="route-stress"><summary>${_t("Если топливо подорожает или загрузка снизится")}</summary>
+    <div id="route-stress-body" aria-live="polite"></div></details></section>`;
+}
+// Extra run only on request. Fuel scenario changes the fuel bill at fixed burn.
+function bindSensitivity(r) {
+  const details = $("#route-stress");
+  if (!details) return;
+  const body = $("#route-stress-body");
+  details.ontoggle = async () => {
+    if (!details.open || body.hasChildNodes()) return;
+    const v = routeVerdict(r);
+    const fuel = r.cost.find(c => c.item === "fuel");
+    const line = (label, price) => `<div class="route-row"><span>${label}</span><b>${price == null ? "—" : fUpTo1(M(price)) + " " + CUR.code}</b></div>`;
+    body.innerHTML = `<div class="route-formula">${_t("Безубыточный чек")}</div>` +
+      line(_t("Топливо") + " +10%", fuel && v.rate < 1
+        ? r.answer.breakeven_fare_eur + fuel.eur * 0.1 / r.route.pax / (1 - v.rate) : null);
+    const lower = r.inputs.load_factor - 0.05;
+    if (lower <= 0 || !r.route.pax) return;
+    const query = params();
+    if (query.has("ticket_fee_event")) return;
+    query.set("lf", lower);
+    const pending = document.createElement("span");
+    pending.textContent = _t("считаю…");
+    body.append(pending);
+    try {
+      const other = await (await pageFetch("/api/route?" + query)).json();
+      if (!body.isConnected || LAST !== r) return;
+      if (!other.answer?.feasible || !other.route.pax) throw new Error();
+      pending.remove();
+      body.insertAdjacentHTML("beforeend", line(_t("Загрузка") + " " + fUpTo1(lower*100) + "% · " + other.route.pax + " " + _t("пасс."), other.answer.breakeven_fare_eur));
+    } catch {
+      pending.textContent = _t("Не удалось проверить загрузку");
+      details.addEventListener("toggle", () => body.replaceChildren(), {once:true});
+    }
+  };
+}
+function routeFailure(message, same = false) {
+  document.body.classList.remove("route-busy");
+  LAST = null;
+  routePending = false;
+  loaderHide("route");
+  if (NET.on) return;
+  if (CARRIER_PICK_CLEANUP) { CARRIER_PICK_CLEANUP(); CARRIER_PICK_CLEANUP = null; }
+  routeSchedule(null);
+  $("#maintf").replaceChildren();
+  for (const id of ["lease", "hours", "mfh", "mfc"]) $("#" + id).placeholder = "—";
+  setHint("maint", "");
+  fleetHints();
+  $("#d").setAttribute("aria-invalid", String(same));
+  $("#hdr").textContent = "";
+  $("#stat").textContent = "";
+  $("#route-state").textContent = "";
+  $("#route-error").textContent = message;
+  $("#route-error").hidden = false;
+  $("#left").scrollTop = 0;
+  if (same && $("#d").getBoundingClientRect().top < 0) $("#d").scrollIntoView({block:"center"});
+  $("#route-copy").disabled = true;
+  $("#route-copy").textContent = _t("Скопировать ссылку");
+  $("#arenalink").hidden = true;
+  $("#kpi").innerHTML = same ? "" : `<button type="button" id="route-retry" class="btn">${_t("Повторить")}</button>`;
+  if (!same) $("#route-retry").onclick = draw;
+  $("#main").replaceChildren();
+  drawGlobe();
+}
+function routeDone(r) {
+  const link = syncRouteUrl();
+  const copy = $("#route-copy");
+  copy.disabled = !link;
+  copy.title = link ? _t("Ссылка сохраняет параметры. При открытии данные обновятся.") : _t("Для этого сценария общая ссылка недоступна");
+  copy.textContent = _t("Скопировать ссылку");
+  const state = $("#route-state");
+  state.textContent = _t("Автопересчёт");
+  if (r.inputs.as_of) {
+    const day = document.createElement("time");
+    day.dateTime = r.inputs.as_of;
+    day.textContent = new Date(r.inputs.as_of + "T00:00:00Z").toLocaleDateString(LOCALE, {timeZone:"UTC"});
+    state.append(" · ", day);
+  }
+  $("#route-source").textContent = $("#fare").value && fareIsExample && $("#routeforecast").hidden ? _t("из примера") : "";
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      if (LAST === r) copy.textContent = _t("Ссылка скопирована");
+    } catch {
+      window.prompt(_t("Скопируйте ссылку"), link);
+    }
+  };
+}
+
 let timer = null, seq = 0, routePending = false;
 function draw(){
   if (NET.on) return;
   setArenaLink();
   const my = ++seq;
   clearTimeout(timer);
+  closeSheet();
+  $("#route-error").hidden = true;
+  $("#route-error").textContent = "";
+  $("#d").removeAttribute("aria-invalid");
+  $("#route-copy").disabled = true;
+  $("#route-copy").textContent = _t("Скопировать ссылку");
+  $("#route-state").textContent = _t("считаю…");
+  $("#lfv").textContent = $("#lf").value + "%";
+  $("#route-source").textContent = "";
+  document.body.classList.add("route-busy");
+  if (CHOSEN.o && CHOSEN.o === CHOSEN.d) {
+    routeFailure(_t("Выберите другой аэропорт прилёта"), true);
+    return;
+  }
+  if ($("#fare").validity.badInput || $("#fare").valueAsNumber < 0) {
+    routeFailure(_t("Укажите чек от нуля или оставьте поле пустым"));
+    return;
+  }
   timer = setTimeout(async () => {
-    $("#lfv").textContent = $("#lf").value + "%";
-    psum();
+    if (NET.on || my !== seq) return;
     // Пройденная часть дорожки — от минимума, не от нуля.
     const lf = $("#lf");
     lf.style.setProperty("--p", (lf.value - lf.min) / (lf.max - lf.min) * 100);
@@ -2893,14 +3530,16 @@ function draw(){
     }
     if (my !== seq) return;                 // поля изменились после запроса
     $("#stat").textContent = `${Math.round(performance.now()-t0)} ${_t("мс")}`;
-    if (r.error) {
-      routeSchedule(null);
-      if (!NET.on) {
-        leaseObservationNotice(null, false, r.error);
-        $("#main").innerHTML = `<div class="note"><b>${_t("Отказ расчёта.")}</b> ${esc(noticeText(r.error))}</div>`;
-      }
+    if (NET.on) return;
+    if (!r?.answer || r.error) {
+      const error = String(r?.error || "");
+      const message = /^(ValueError|KeyError): /.test(error) ? noticeText(error.replace(/^\w+Error: /, ""))
+        : error && !/^\w+(Error|Exception):/.test(error) ? noticeText(error) : _t("Проверьте параметры рейса и повторите расчёт");
+      routeFailure(message, r?.code === "same_airport");
+      leaseObservationNotice(null, false, message);
       return;
     }
+    document.body.classList.remove("route-busy");
     BENCH_ROUTE.set(r, {seq: my, workspace, revision: benchRevision,
       origin: query.get("origin"), destination: query.get("destination")});
     render(r);
@@ -2921,10 +3560,13 @@ function whyNot(a){
 function render(r){
   LAST = r;
   if (NET.on) { netRender(); return; }          // режим «Сеть» рисует своё
+  if (document.body.classList.contains("route-busy")) return;
+  routeDone(r);
   routeSchedule(r);
-  // Коды и тип уже стоят в полях слева от этой подписи — не повторяем.
-  $("#hdr").textContent = `${f0(r.route.distance_nm)} ${_t("nm · блок")} ${
-    f2(r.route.block_h)} ${_t("ч")} · ${r.route.pax} ${_t("из")} ${r.route.seats} ${_t("кресел")}${curLine()}`;
+  const minutes = Math.round(r.route.block_h * 60);
+  const duration = [minutes >= 60 ? Math.floor(minutes / 60) + " " + _t("ч") : "",
+    minutes % 60 ? minutes % 60 + " " + _t("мин") : ""].filter(Boolean).join(" ");
+  $("#hdr").textContent = `${f0(r.route.distance_nm * 1.852)} ${_t("км")} · ${f0(r.route.distance_nm)} nm · ${duration} · ${r.route.pax} ${_t("из")} ${r.route.seats} ${_t("кресел")}${curLine()}`;
   if (r.inputs.route_model && r.answer.feasible) {
     $("#hdr").textContent += ` · Designer · ${f1(r.route.fuel_kg)} ${_t("кг")} · ${f2(r.route.block_h * 60)} ${_t("мин")}`;
   }
@@ -2934,7 +3576,13 @@ function render(r){
   $("#main").innerHTML = ({route: tabRoute, trace: tabTrace,
                            solve: tabSolve, types: tabTypes, type: tabType,
                            data: tabData}[tab] || tabRoute)(r);
-  if (tab === "route") drawBench(r);
+  if (tab === "route") { drawBench(r); bindSensitivity(r); }
+  const risk = $("#route-risk");
+  if (risk) risk.onclick = () => {
+    if (tab !== "route") $('#tabs [data-tab="route"]').click();
+    const warnings = $("#main .warns");
+    if (warnings) { warnings.open = true; warnings.scrollIntoView({block:"center"}); }
+  };
   if (tab === "solve") drawSolve(r);
   if (tab === "types") drawTypes(r);
   if (tab === "type") drawType(r);
@@ -3144,7 +3792,7 @@ const reasonText = reason => noticeText(reason.text);
 // Оговорки — заголовком, а не абзацем: видно ЧТО не так (оно меняет
 // вывод и не прячется), а ПОЧЕМУ и что делать — по нажатию. Ядро пишет
 // оговорку как «что: почему», по двоеточию вне скобок она и делится.
-function warnBlock(title, list, open = false){
+function warnBlock(title, list, open = false, explanation = []){
   const items = list.map(w => {
     const t = noticeText(w);
     const i = [...t.matchAll(/: /g)].find(({index}) => {
@@ -3162,7 +3810,8 @@ function warnBlock(title, list, open = false){
       : `<div class="warn1 solo">${esc(head)}</div>`;
   }).join("");
   return `<details class="warns"${open ? " open" : ""}><summary><h3>${esc(title)}
-    <span class="cnt">${list.length}</span></h3></summary>${items}</details>`;
+    <span class="cnt">${list.length + Number(explanation.length > 0)}</span></h3></summary>
+    ${explanation.map(text => `<div class="warn1 solo">${esc(text)}</div>`).join("")}${items}</details>`;
 }
 
 // Поток пары (M10, решение 195) — рядом с ответом, в расчёт не входит.
@@ -3240,29 +3889,13 @@ function ticketFeeBlock(fees){
 
 function tabRoute(r){
   const a = r.answer, tot = a.cost_total;
-  const fare = +$("#fare").value || 0;                 // в валюте показа
-  const gap = M(a.breakeven_fare_eur) - fare;
-  const dead = !a.feasible;
   const km = r.route.distance_nm * 1.852;
-  let h = `<div class="hero">
-    <div><div class="cap">${_t("Безубыточный чек")}</div>
-      <div class="big num">${dead
-        ? `<span style="font-size:26px;color:var(--warn)">${_t("нельзя")}</span>`
-        : r.route.pax ? m0(a.breakeven_fare_eur) + `<small>${CUR.code}</small>` : "—"}</div></div>
-    <div><div class="cap">${_t("Задан")}</div><div class="big num" style="color:var(--dim)">${
-      f0(fare)}<small>${CUR.code}</small></div></div>
-    <div><span class="verdict${dead||gap>0.5?" bad":""}">${
-      // Причина длинная («расход не привязан: …решение 106») — в рамке
-      // она рвалась по строкам. Короткое слово остаётся, объяснение — в
-      // оранжевом ⓘ (решение 184: оранжевое не прячется целиком).
-      dead ? _t("рейс невыполним") + hint(esc(whyNot(a)), "o")
-           : !r.route.pax ? _t("нет пассажиров")
-           : gap>0.5 ? `${_t("не хватает")} ${f0(gap)} ${_t("с пассажира")}`
-                     : `${_t("запас")} ${f0(-gap)} ${_t("с пассажира")}`}</span></div>
-  </div>`;
-  h += `<h3 class="h3b">${_t("Из чего складывается рейс")}<button type="button" class="chipb" id="cmpopen">${_t("сравнить с другими типами")}</button></h3>
-    <p class="lede">${_t("Штриховка — параметрическая заготовка, а не документ. Сейчас")} ${Math.round(r.default_share*100)}% ${_t("суммы.")}</p>
-    <div class="stack">` + r.cost.map(c =>
+  const {missing, estimates, optional, terminal} = routeRisks(r);
+  const unknown = c => c.item === "terminal" && terminal.unavailable;
+  let h = routeHeader(r);
+  h += `<h3 class="h3b">${_t("Затраты при безубыточном чеке")}<button type="button" class="chipb" id="cmpopen">${_t("сравнить с другими типами")}</button></h3>
+    <p class="lede">${_t("Расходы по оценочным ставкам")} · ${Math.round(r.default_share*100)}% ${_t("от суммы")}</p>
+    <div class="stack">` + r.cost.filter(c => !unknown(c)).map(c =>
       `<i style="width:${c.eur/tot*100}%;background:${PROV[c.prov]||"var(--param)"}"
         class="${["default","fleet","estimated"].includes(c.prov)?"hatch":""}"
         title="${esc(_t(c.label || c.item, false))}: ${m0(c.eur)}"></i>`).join("") + `</div>
@@ -3274,13 +3907,16 @@ function tabRoute(r){
     </div>
     <table style="margin-top:10px"><tbody>` + r.cost.map(c =>
       `<tr><td><i class="dot" style="background:${PROV[c.prov]||"var(--param)"}"></i>${
-        esc(_t(c.label || c.item, false))}</td><td class="v">${m0(c.eur)}</td>
-       <td class="v" style="color:var(--dim)">${(c.eur/tot*100).toFixed(1)}%</td></tr>`)
+        esc(_t(c.label || c.item, false))}${c.item === "terminal" && terminal.label ? `<br><span style="color:var(--warn)">${terminal.label}</span>` : ""}</td>
+       <td class="v">${unknown(c) ? "—" : m0(c.eur)}</td>
+       <td class="v" style="color:var(--dim)">${unknown(c) ? "—" : fUpTo1(c.eur/tot*100) + "%"}</td></tr>`)
       .join("") + `<tr><td><b>${_t("Итого")}, ${CUR.code}</b></td><td class="v"><b>${m0(tot)}</b></td>
         <td class="v" style="color:var(--dim)">${
           caskFmt(tot/(r.route.seats*km)*100)}</td></tr></tbody></table>`;
   h += ticketFeeBlock(r.ticket_fees);
-  if (r.warnings.length) h += warnBlock(_t("Внимание"), r.warnings);
+  if (missing.length || terminal.names) h += warnBlock(_t("Неучтённые сборы"), missing, false, terminal.lines);
+  if (estimates.length) h += warnBlock(_t("Оценки и источники"), estimates);
+  if (optional.length) h += warnBlock(_t("Можно уточнить"), optional);
   h += flowBlock(r);
   h += `<h3>${_t("С чем сравнить")}</h3><div id="benchbox"><p class="lede">${_t("считаю…")}</p></div>`;
   return h;
@@ -3298,14 +3934,16 @@ function tabTrace(r){
   if (LANG !== "ru")
     h += `<div class="note quiet">${_t("Формулы и технические пояснения ядра показаны в оригинале.")}</div>`;
   let grp = "";
+  const terminal = terminalInfo(r);
   for (const s of r.trace) {
+    const incomplete = s.node === "c_term" && terminal.label;
     if (s.group !== grp) { grp = s.group; h += `<div class="grp">${esc(_t(grp, false))}</div>`; }
     h += `<div class="step" data-node="${escA(s.node)}" data-src="${escA(s.src)}" data-prov="${escA(s.prov || "")}"
         data-ref="${escA(s.ref || "")}" data-links="${escA(JSON.stringify(s.links || []))}" data-label="${escA(s.label)}"
         data-formula="${escA(s.formula||"")}" data-subst="${escA(s.subst||"")}">
-      <span class="n">${s.n}</span><div>${esc(resultText(s.label, ROUTE_STEP_LABELS))}</div>
-      <span class="val">${s.value==null?"—":f0(s.value)} <span
-        style="color:var(--faint);font-size:11px">${esc(_t(s.unit, false))}</span></span>
+      <span class="n">${s.n}</span><div>${esc(resultText(s.label, ROUTE_STEP_LABELS))}${incomplete ? " · " + terminal.label : ""}</div>
+      <span class="val">${incomplete && terminal.unavailable ? "—" : `${s.value==null?"—":f0(s.value)} <span
+        style="color:var(--faint);font-size:11px">${esc(_t(s.unit, false))}</span>`}</span>
     </div>`;
   }
   return h;
@@ -3359,18 +3997,22 @@ async function drawSolve(r){
   const box = $("#solvebox");
   if (!box) return;
   const my = ++SOLVE_SEQ;
+  const verdict = routeVerdict(r);
+  if (!verdict.priced || verdict.fare === 0) {
+    box.textContent = _t("Для подбора порогов укажите положительный чек");
+    return;
+  }
   const s = await loadSolve(my);
   if (!s || my !== SOLVE_SEQ || !$("#solvebox")) return;   // устарело или вкладку сменили
   if (s.error) { box.innerHTML = `<div class="note"><b>${_t("Отказ.")}</b> ${esc(noticeText(s.error))}</div>`; return; }
   if (!s.rows.length) { box.innerHTML = `<div class="note"><b>${_t("Порогов нет.")}</b> ${esc(_t(s.why || "", false))}</div>`; return; }
-  const a = r.answer, fare = +$("#fare").value || 0;
-  const deficit = M(a.breakeven_fare_eur) - fare > 0.5;
+  const deficit = verdict.gap < 0;
   const STATUS = {
     ok:          deficit ? _t("до нуля") : _t("запас"),
     unreachable: _t("недостижимо"),
     failed:      _t("не сошлось"),
   };
-  let h = `<div class="note quiet"><b>${deficit
+  let h = `<div class="note quiet"><b>${verdict.gap === 0 ? verdict.label : deficit
       ? _t("Маршрут убыточен при заданном чеке.") : _t("Маршрут прибылен при заданном чеке.")}</b>
     ${deficit ? _t("Порог — насколько надо улучшить параметр, чтобы выйти в ноль.")
               : _t("Порог — насколько параметр может ухудшиться, прежде чем рейс уйдёт в ноль.")}
@@ -3665,6 +4307,7 @@ function cmpTable(s){
   const val = (t, k) => { const x = (t.items || []).find(i => i.item === k); return x ? (CMP.per === "pax" ? x.eur / pax(t) : x.eur) : null; };
   const prov = (t, k) => ((t.items || []).find(i => i.item === k) || {}).prov;
   const keys = base.items.map(i => i.item);
+  const terminal = terminalInfo(LAST);
   const diff = (v, b) => { if (v == null || !b) return ""; const d = (v - b) / b;
     return `<small class="${d > 0.005 ? "up" : d < -0.005 ? "dn" : ""}">${d > 0 ? "+" : ""}${Math.round(d * 100)}%</small>`; };
   // Невыполнимый тип — одна плашка на весь столбец, с переносом: причина
@@ -3674,7 +4317,7 @@ function cmpTable(s){
     if (t.status !== "ok") return k === keys[0]
       ? `<td class="nacol" rowspan="${nRows}">${esc(noticeText(t.why) || _t("нельзя"))}</td>` : "";
     const v = val(t, k);
-    if (v == null) return `<td class="v">—</td>`;
+    if (v == null || (k === "terminal" && terminal.unavailable)) return `<td class="v">—</td>`;
     const hatch = ["default", "fleet", "estimated"].includes(prov(t, k));
     return `<td class="v${hatch ? " par" : ""}">${m0(v)}${t === base ? "" : diff(v, val(base, k))}</td>`;
   };
@@ -3682,7 +4325,7 @@ function cmpTable(s){
   return `<div class="itw"><table class="itab"><thead><tr><th>${cu(_t("статья, EUR"))}</th>${cols.map(t =>
       `<th class="v">${esc(acShort(t.icao))}${t === base ? ` <span class="t3">${_t("база")}</span>` : ""}${
         t.status === "ok" ? `<small>${Math.round(t.lf * 100)}% ${_t("загрузка")}</small>` : `<small class="up">${_t("нельзя")}</small>`}</th>`).join("")}</tr></thead><tbody>${
-      keys.map(k => `<tr><td>${esc(ITEM_RU[k] || k)}</td>${cols.map(t => cell(t, k)).join("")}</tr>`).join("")}
+      keys.map(k => `<tr><td>${esc(ITEM_RU[k] || k)}${k === "terminal" && terminal.label ? "<br>" + terminal.label : ""}</td>${cols.map(t => cell(t, k)).join("")}</tr>`).join("")}
       <tr class="itot"><td>${_t("Итого")}</td>${cols.map(t => t.status !== "ok" ? "" :
         `<td class="v"><b>${m0(tot(t))}</b>${t === base ? "" : diff(tot(t), tot(base))}</td>`).join("")}</tr></tbody></table></div>
     <p class="lede">${_t("Штриховка — параметрическая заготовка, а не данные: такая разница говорит о допущении, а не о типе. Своё число — в блоке «Флот» слева, для типа из расчёта.")}</p>`;
@@ -3893,10 +4536,11 @@ async function drawType(r){
 }
 
 function tabData(r){
+  const terminal = terminalInfo(r);
   let h = `<p class="lede">${_t("Что стоит на документе, а что на параметрике — по этому маршруту.")}</p><table><tbody>` + r.cost.map(c =>
     `<tr><td>${esc(_t(c.label || c.item, false))}</td>
-     <td style="color:var(--faint);font-size:11.5px">${RU[c.prov]||c.prov}</td>
-     <td class="v">${m0(c.eur)} ${CUR.code}</td></tr>`).join("") + `</tbody></table>`;
+     <td style="color:var(--faint);font-size:11.5px">${c.item === "terminal" && terminal.label || RU[c.prov] || c.prov}</td>
+     <td class="v">${c.item === "terminal" && terminal.unavailable ? "—" : m0(c.eur) + " " + CUR.code}</td></tr>`).join("") + `</tbody></table>`;
   for (const [ap, d] of Object.entries(r.charge_gaps || {})) {
     h += `<h3>${esc(ap)}</h3><table><tbody>
       <tr><td>${_t("начислено статей")}</td><td class="v">${(d.priced_codes||[]).length}</td></tr>
@@ -3965,37 +4609,27 @@ function kpiCell(k, n, sub, bad, cmpId){
 
 function drawKpi(r){
   $("#kpi").classList.remove("net");
-  const a = r.answer, fare = +$("#fare").value || 0, be = M(a.breakeven_fare_eur);
-  const why = whyNot(a);
-  // Нет поля — поломка, а не пустота (решение 77): показывается оранжевым,
-  // а не пропадает в NaN.
-  const seatsOk = Number.isFinite(r.route.seats) && r.route.seats > 0;
-  const cells = [];
-  // «Нельзя» — ответ, а не отсутствие ответа (решение 93): стоит там же,
-  // где стояло бы число.
-  cells.push(kpiCell(_t("Стоимость рейса"),
-    a.feasible ? m0(a.cost_total) + `<small>${CUR.code}</small>` : _t("нельзя"),
-    !a.feasible ? why
-      : !r.route.pax ? _t("нет пассажиров")
-      : seatsOk ? `${m0(a.cost_total / r.route.pax)} ${cu(_t("EUR на пассажира"))}`
-      : _t("в ответе нет кресел — перезапусти fca serve"),
-    !a.feasible || !seatsOk));
-  cells.push(kpiCell(_t("Безубыточный чек"),
-    a.feasible && r.route.pax ? f0(be) + `<small>${CUR.code}</small>` : "—",
-    !a.feasible ? "" : !r.route.pax ? _t("нет пассажиров") : !fare ? _t("чек не задан")
-      // Заданный чек виден в поле слева — здесь только разница с ним.
-      : be <= fare ? `${_t("запас")} ${f0(fare - be)} ${cu(_t("EUR с пассажира"))}`
-      : `${_t("не хватает")} ${f0(be - fare)} ${cu(_t("EUR с пассажира"))}`,
-    a.feasible && fare > 0 && be > fare, "kpi-yield"));
-  cells.push(kpiCell("CASK",
-    !a.feasible ? "—" : seatsOk ? caskVal(cask(r)) + `<small>${CUR.cents ? _t("ц / кресло-км") : CUR.code + " / " + _t("кресло-км")}</small>`
-      : _t("нет кресел"),
-    seatsOk ? `${r.route.seats} ${_t("кресел · плечо")} ${f0(r.route.distance_nm)} nm`
-            : _t("в ответе нет поля seats"),
-    a.feasible && !seatsOk, "kpi-cask"));
-  $("#kpi").innerHTML = cells.join("") + `<div><div class="k">${_t("Сравнить с")}</div>
-    <div id="kpichips"><span class="s">${_t("считаю…")}</span></div>
-    <div class="s" id="kpisub"></div></div>`;
+  const a = r.answer, v = routeVerdict(r);
+  const unit = `<small>${CUR.code}</small>`;
+  const cells = [
+    kpiCell(_t("Стоимость рейса"), a.feasible ? m0(a.cost_total) + unit : _t("нельзя"),
+      a.feasible ? _t("при безубыточном чеке") : whyNot(a), !a.feasible),
+    kpiCell(_t("Безубыточный чек"), v.valid ? fUpTo1(M(a.breakeven_fare_eur)) + unit : "—",
+      v.label, v.gap < 0),
+    kpiCell(_t("Итог за рейс"), v.balance == null ? "—" : routeTotal(v.balance) + unit,
+      v.priced ? `${_t("Чек")} ${fUpTo1(v.fare)} ${CUR.code} · ${r.route.pax} ${_t("пасс.")}` : v.label,
+      v.balance < 0),
+    kpiCell("CASK", a.feasible && r.route.seats ? caskVal(cask(r)) + `<small>${CUR.cents ? _t("ц / кресло-км") : CUR.code + " / " + _t("кресло-км")}</small>` : "—",
+      `${r.route.seats} ${_t("кресел")} · ${f0(r.route.distance_nm)} nm`, false)
+  ];
+  const expanded = $("#route-bench")?.open;
+  $("#kpi").innerHTML = cells.join("") + routeRiskNote(r) +
+    `<details id="route-bench"${expanded ? " open" : ""}><summary>${_t("Сравнить с рынком и перевозчиками")}</summary>
+      <div class="route-compare"><div><div class="k">${_t("Сравнить с")}</div>
+        <div id="kpichips"><span class="s">${_t("считаю…")}</span></div>
+        <div class="s" id="kpisub"></div></div>
+      <div class="s cmp" id="kpi-yield"></div><div class="s cmp" id="kpi-cask"></div></div>
+    </details>`;
   const route = currentBench(r);
   if (!route) return;
   Promise.all([loadBench(route), loadCarrierEmblems()]).then(([b]) => {
@@ -4116,15 +4750,22 @@ function bindCarrierPick(b, companies, selected, restoreFocus){
   const position = () => {
     if (!hits.classList.contains('on')) return;
     const viewport = window.visualViewport;
-    const top = viewport ? viewport.offsetTop : 0;
-    const bottom = top + (viewport ? viewport.height : innerHeight);
+    const stage = inp.closest('.stage');
+    const bounds = stage.getBoundingClientRect();
+    const clipped = getComputedStyle(stage).overflowY !== 'visible';
+    const y = viewport?.offsetTop ?? 0, x = viewport?.offsetLeft ?? 0;
+    const top = clipped ? Math.max(bounds.top, y) : y;
+    const bottom = Math.min(clipped ? bounds.bottom : Infinity, y + (viewport?.height ?? innerHeight));
+    const left = Math.max(bounds.left, x) + 10;
+    const right = Math.min(bounds.right, x + (viewport?.width ?? innerWidth)) - 10;
     const field = inp.getBoundingClientRect();
     if (field.bottom < top || field.top > bottom) { close(); return; }
     const below = bottom - field.bottom - 12;
     const above = field.top - top - 12;
     const upwards = below < 180 && above > below;
-    const stageWidth = inp.closest('.stage').getBoundingClientRect().width;
-    hits.style.width = Math.min(360, stageWidth - 28, innerWidth - 24) + 'px';
+    const width = Math.max(0, Math.min(360, right - left));
+    hits.style.width = width + 'px';
+    hits.style.left = Math.max(left - field.left, Math.min(0, right - width - field.left)) + 'px';
     hits.classList.toggle('above', upwards);
     hits.style.maxHeight = Math.max(0, Math.min(320, upwards ? above : below)) + 'px';
   };
@@ -4229,7 +4870,7 @@ function drawChips(b, restoreFocus = false){
   $("#kpi-cask").innerHTML = comparisonMarkup(b, observation, segment);
   const mk = marketParts(b);
   const yieldPart = !segment && cur && cur.yield_eur_pax
-    ? `${_t("бенчмарк")}: <b>${m0(cur.yield_eur_pax)}</b>${hint(esc(cur.yield_basis || "") + "<br>" + _t("Средний доход на пассажира по сети перевозчика зависит от состава маршрутов и дополнительных доходов."))}` : "";
+    ? `${_t("Доход на пассажира по сети")} ${esc(cur.name)} · <b>${m0(cur.yield_eur_pax)} ${CUR.code}</b>${hint(esc(cur.yield_basis || "") + "<br>" + _t("Средний доход на пассажира по сети перевозчика зависит от состава маршрутов и дополнительных доходов."))}` : "";
   $("#kpi-yield").innerHTML = `${yieldPart}${yieldPart ? "<br>" : ""}${mk.short}${mk.flag}${hint(mk.detail, mk.warn ? "o" : "g")}`;
   sub.textContent = !segment && !cur ? _t("полосы нет — отчётность не заведена") : "";
 }
@@ -4293,7 +4934,7 @@ function marketParts(b){
     ? ` <span class="faint">· ${_t("ещё полос")}: ${fares.length - 1} — ${_t("в строке «Видимая цена на линии»")}</span>` : "");
   const rev = b.fare_reverse;
   return {
-    short: `${_t("рынок")}: <b>${f0(fm.v)}</b> ${esc(fm.unit)}`,
+    short: `${_t("Медиана минимальных цен на линии")} · <b>${f0(fm.v)}</b> ${esc(fm.unit)}`,
     flag: rev ? ` <span class="warnw">${_t("обратное направление")}</span>` : "",
     detail: `${band}${rev ? `<br><span class="warnw">${_t("обратное направление")} ${esc(rev)}</span>` : ""}
       <br>${_t("минимум дешёвого класса, налоги внутри — не средний чек · по данным Aviasales")}`,
@@ -4428,7 +5069,10 @@ async function side(d){
     const LEDE = {default: _t("Заготовка: величина посчитана, но ставки в ней — связная оценка, а не данные. Своё число — в блоке «Флот» или в рабочем месте."),
       override: _t("Задано вами: в расчёт ушло ваше значение вместо справочного."),
       input: _t("Задано вами: в расчёт ушло ваше значение вместо справочного.")};
-    if (!links.length) h += `<p class="lede">${LEDE[d.prov] || _t("Расчётное значение: получено из других величин, а не взято из справочника.")}</p>`;
+    const terminal = d.node === "c_term" && terminalInfo(LAST);
+    if (terminal && terminal.label) {
+      h += terminal.lines.map(text => `<p class="lede">${esc(text)}</p>`).join("");
+    } else if (!links.length) h += `<p class="lede">${LEDE[d.prov] || _t("Расчётное значение: получено из других величин, а не взято из справочника.")}</p>`;
     h += `<dl class="kv">
         <dt>${_t("формула")}</dt><dd style="font-family:var(--mono)">${
           esc(d.formula || "—")}</dd>
@@ -4608,7 +5252,7 @@ function setCur(code, convertInputs = true){
   $("#nleasel").textContent = cu(_t("Лизинг, EUR в месяц на борт"));
   $("#nmfhl").textContent = cu(_t("ТОиР, EUR/ч"));
   $("#nmfcl").textContent = cu(_t("ТОиР, EUR/цикл"));
-  curOptions(); psum(); benchDraw();
+  curOptions(); benchDraw();
   if (NET.on) netRender(); else if (LAST) render(LAST);
   if (!$("#wspanel").hidden) wsDraw();
   return true;
@@ -4727,6 +5371,10 @@ function setMode(mode, {seedExample = true} = {}){
     b.setAttribute("aria-selected", String(b.dataset.mode === mode)));
   if (ROUTE_TABS_HTML === null) ROUTE_TABS_HTML = $("#tabs").innerHTML;
   if (net) {
+    ++seq;
+    clearTimeout(timer);
+    routePending = false;
+    document.body.classList.remove("route-busy");
     routeAircraftForm = netAircraftForm();
     clearTimeout(timer);
     if (networkAircraftForm) {
@@ -4758,7 +5406,6 @@ function setMode(mode, {seedExample = true} = {}){
     $("#tabs").innerHTML = ROUTE_TABS_HTML; bindTabs();
     $("#globe").classList.remove("closedonly");
     $("#gzones").textContent = _t("зоны");
-    if (LAST) render(LAST);
     draw();
     if (routePending) loaderShow(null, "route");
     drawGlobe();
@@ -6089,19 +6736,10 @@ $("#nload").addEventListener("change", async () => {
 });
 
 // ── телефон: параметры шторкой ──────────────────────────────────────────
-// На узком экране левая колонка свёрнута в строку «Параметры расчёта:
-// 82% · 95 EUR»; раскрывается нажатием. На десктопе кнопки нет (CSS).
-function psum(){
-  const m = $("#month");
-  const mo = m.value ? " · " + (m.selectedOptions[0] || {}).text : "";
-  $("#psum").textContent = `${$("#lf").value}% · ${$("#fare").value || "—"} ${CUR.code}${mo}`;
-}
 $("#ptoggle").onclick = () => {
   const open = $("#left").classList.toggle("open");
   $("#ptoggle").setAttribute("aria-expanded", String(open));
 };
-["fare", "month"].forEach(id => $("#" + id).addEventListener("change", psum));
-psum();
 
 // ── рабочее место гостя (решение 148) ──────────────────────────────────
 // Ключ живёт в cookie `fca_ws` и в ссылке /w#<ключ>; сервер хранит только

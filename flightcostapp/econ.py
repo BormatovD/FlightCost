@@ -845,6 +845,7 @@ _PUBLIC_REGULAR_OPERATION = {
 }
 _PUBLIC_REGULAR_DEFAULTS = {
     "EDDB": {"carrier_type": "passenger"},
+    "OMDB": {"carrier_type": "passenger"},
     "EGNX": {"carrier_type": "passenger"},
     **dict.fromkeys(("RKJJ", "RKJK", "RKJY", "RKNW", "RKNY", "RKPC", "RKPK", "RKPS",
                      "RKPU", "RKSS", "RKTH", "RKTN", "RKTU"),
@@ -1925,6 +1926,11 @@ def route_economics(store: Store, origin: str, destination: str, *,
         ctx = charge_context(ap, other, ac, pax=pax_pre, month=month,
                              events=rotation_events(ap["icao"], legs),
                              **context_inputs)
+        if ap["icao"] == "OMDB" and ctx.get("pfc_pax") is not None:
+            eligible = ctx["pfc_pax"]
+            if (isinstance(eligible, bool) or not isinstance(eligible, (int, float))
+                    or not 0 <= eligible <= ac.seats or int(eligible) != eligible):
+                raise ValueError("DXB: число пассажиров для PFC должно быть целым от 0 до числа кресел")
         if scoped_finavia and ctx["park_h"] == 0:
             ctx["park_h"] = None
         if scoped_brisbane:
@@ -2179,9 +2185,12 @@ def route_economics(store: Store, origin: str, destination: str, *,
     # (MTOW/50)^0,7 за вылет, у России — за тонну МВМ по аэродрому, ставка
     # своя у российских и иностранных эксплуатантов.
     term_cost, term_prov, term_parts = 0.0, "derived", []
+    # Пропуск ставки и подтверждённый ноль дают одинаковый вклад, но разный статус.
+    terminal_charges = {}
     _tcz = _tcz_map()
     for ap_t in (a, b):
         icao_t = ap_t["icao"]
+        terminal_charges[icao_t] = detail = {"eur_per_rotation": None}
         op_t = (cctx.get(icao_t, {}) or {}).get("operator") or (
             "national" if ap_t["country"] == a["country"] else "foreign")
         zone_t = _tcz.get(icao_t)
@@ -2202,6 +2211,7 @@ def route_economics(store: Store, origin: str, destination: str, *,
                    if zone_t else "аэродром не отнесён ни к зоне TCZ, ни к "
                    "справочнику терминальных ставок (config/tcz.yaml, "
                    "источник fas_ans_rates)"))
+            detail.update(status="missing_rate", warning=warnings[-1])
             continue
         try:
             prm = json.loads(row["value_text"] or "{}")
@@ -2213,12 +2223,14 @@ def route_economics(store: Store, origin: str, destination: str, *,
         units = (ac.mtow_t / m_div) ** m_exp if m_exp else 1.0
         rate, cur = row["value"], (row["currency"] or "EUR").upper()
         fx = 1.0 if cur == "EUR" else store.value("fx", cur, as_of)
-        if fx is None:
+        if fx is None or fx <= 0:
             term_prov = "default"
             warnings.append(f"нет курса {cur} для терминальной ставки {zone_t} — "
                             f"сбор в {icao_t} не начислен")
+            detail.update(status="missing_fx", currency=cur, warning=warnings[-1])
             continue
         amount = rate * units / fx
+        detail.update(status="applied", eur_per_rotation=amount)
         term_cost += amount
         term_parts.append(f"{icao_t} {amount:,.0f}")
         rec(G4, f"Терминальные единицы {icao_t}",
@@ -2232,13 +2244,15 @@ def route_economics(store: Store, origin: str, destination: str, *,
             node="d_terminal", ref=f"terminal_rate/{zone_t}")
     term_su = (ac.mtow_t / 50.0) ** 0.70
     tcz = ", ".join(term_parts) if term_parts else None
+    omitted = [icao for icao, data in terminal_charges.items() if data["status"] != "applied"]
     # Терминальный сбор берётся за ВЫЛЕТ: у Франкфурта — с этого рейса, у
     # Барселоны — с обратного. Сумма двух концов — оборот; на рейс половина,
     # по той же причине и с тем же допущением, что у аэропортовых сборов.
     item("terminal", term_cost / LEGS_PER_ROTATION, term_prov,
          "Σ по концам оборота ÷ 2 рейса: единицы · ставка аэродрома или зоны",
          (f"{tcz}; оборот {term_cost:,.0f} EUR ÷ {LEGS_PER_ROTATION}" if tcz
-          else "не начислен ни на одном конце"), node="c_term")
+          else "нет данных для расчёта")
+         + (f". Не учтено: {', '.join(omitted)}" if omitted else ""), node="c_term")
 
     # Экономика эксплуатации: раскладка на почасовую и поцикловую части,
     # владение через месячный налёт борта. Прежние плоские ставки были неверны
@@ -2437,8 +2451,10 @@ def route_economics(store: Store, origin: str, destination: str, *,
                  fuel_kg, cost, be_fare, be_lf, warnings=warnings,
                  trace=trace, cost_prov=prov, cost_default_part=default_part,
                  inputs={"load_factor": load_factor, "fare_eur": fare_eur,
+                         "distribution_rate": dist_rate,
                          **({"route_model": fr.tier_note} if design else {}),
                          "seats": seats, "as_of": as_of, "pax": pax,
+                         "terminal_charges": terminal_charges,
                          "origin_name": a["name"], "dest_name": b["name"],
                          "origin_icao": a["icao"], "dest_icao": b["icao"],
                          "month": month, "charge_ctx": cctx,
