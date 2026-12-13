@@ -614,6 +614,68 @@ def _summary(sheet, payload, plan, annual, total, refs, t, stress):
     sheet.page_margins = PageMargins(left=.25, right=.25, top=.25, bottom=.25, header=.1, footer=.1)
 
 
+def _average_fare_check(book, selected, alternative, t):
+    sheet = _sheet(book, t("Проверка среднего чека", "Average fare check"),
+                   t("Проверка консервативного среднего чека", "Conservative average fare check"),
+                   (47, 24, 25, 23, 24))
+    _note(sheet, 5, 6, t(
+        "По данным на момент подбора. Для каждой линии берём меньший из исходного коэффициента перевода тарифа в средний чек и 1,25. Фактически оплаченные тарифы DB1C сохраняем.",
+        "Search snapshot. Each route uses the lower of its original fare-to-average conversion and 1.25. Observed paid fares from DB1C are kept at their original values."),
+        height=28)
+    chosen_title = t("Выбранный план", "Selected plan")
+    rerun_title = t("Лучший повторный подбор", "Best plan from rerun")
+    _heading(sheet, 7, (t("Показатель", "Metric"), chosen_title, rerun_title))
+    for row, label in enumerate((
+        t("Тип самолёта", "Aircraft type"),
+        t("Самолётов", "Aircraft"),
+        t("Оборотов в неделю", "Round trips per week"),
+        t("Налёт парка за год, ч", "Annual fleet block hours"),
+        t("Лизинг борта в месяц, EUR", "Monthly lease per aircraft, EUR"),
+        t("Вклад линий за год до лизинга, EUR", "Annual route contribution before lease, EUR"),
+        t("Лизинг парка за год, EUR", "Annual fleet lease, EUR"),
+        t("Годовой итог после лизинга, EUR", "Annual result after lease, EUR"),
+        t("Годовой итог при подборе, EUR", "Annual result from search, EUR"),
+        t("Разница с итогом при подборе, EUR", "Difference from search result, EUR"),
+    ), 8):
+        _row(sheet, row, (label, None, None), font=TOTAL if row == 15 else TEXT,
+             fill=TOTAL_FILL if row == 15 else None)
+
+    route_row = 19
+    for col, title, plan, score, conversion in (
+        (3, chosen_title, selected, "checkV", "checkConv"),
+        (4, rerun_title, alternative, "v", "conv"),
+    ):
+        if not plan:
+            _value(sheet, 8, col, t("Нет допустимого варианта", "No feasible plan"), font=SOURCE)
+            sheet.row_dimensions[8].height = 28
+            continue
+        for row, key, fmt in ((8, "ac", None), (9, "n", COUNT), (10, "f", COUNT),
+                              (11, "h", NUM), (12, "lease", EUR), (16, score, EUR)):
+            _value(sheet, row, col, plan.get(key), fmt, font=SOURCE)
+        _note(sheet, route_row, 6, title, height=17)
+        _heading(sheet, route_row + 1, (t("Линия", "Route"),
+                                         t("Оборотов в неделю", "Round trips per week"),
+                                         t("Исходный коэффициент", "Original conversion"),
+                                         t("Коэффициент проверки", "Check conversion"),
+                                         t("Вклад за год до лизинга, EUR", "Annual contribution before lease, EUR")))
+        first = route_row + 2
+        lines = plan.get("lines") or []
+        for row, line in enumerate(lines, first):
+            _row(sheet, row, (line["key"], line["f"], line.get("conv") if col == 3 else None,
+                              line.get(conversion), line.get(score)),
+                 (None, COUNT, RATE, RATE, EUR), font=SOURCE)
+        route_row = first + len(lines) + 1
+        letter = get_column_letter(col)
+        if plan.get("lease") is not None and plan.get("n") is not None:
+            _formula(sheet, 14, col, f"{letter}9*{letter}12*12", EUR)
+            if lines and all(line.get(score) is not None for line in lines):
+                _formula(sheet, 13, col, f"SUM(F{first}:F{route_row-2})", EUR)
+                _formula(sheet, 15, col, f"{letter}13-{letter}14", EUR, total=True)
+                if plan.get(score) is not None:
+                    _formula(sheet, 17, col, f"{letter}15-{letter}16", DIFF)
+    sheet.freeze_panes = "C8"
+
+
 def _initial_schedule(book, cfg, t):
     if cfg.get("mode") not in ("type", "fleet"):
         return
@@ -721,6 +783,8 @@ def report(payload: dict, index: int, lang: str = "ru") -> bytes:
     _exclusions(exclusions, payload, t)
     _summary(summary, payload, plan, annual, total, refs, t, stress)
     _initial_schedule(book, payload["config"], t)
+    if "conservative" in payload or plan.get("checkV") is not None:
+        _average_fare_check(book, plan, payload.get("conservative"), t)
     book.calculation.calcMode = "autoNoTable"
     book.calculation.iterate = False
     book.calculation.fullCalcOnLoad = True

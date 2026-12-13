@@ -75,7 +75,7 @@ jobs:
             tests.test_pickbase tests.test_fixed_picker tests.test_pickmarkets \
             tests.test_network_pick tests.test_netfares tests.test_lease_observation \
             tests.test_network_evidence tests.test_pickreport_evidence \
-            tests.test_pickreport tests.test_cmpxlsx tests.test_stress_excel \
+            tests.test_pickreport tests.test_pickreport_check tests.test_cmpxlsx tests.test_stress_excel \
             tests.test_report_schedules tests.test_report_sources tests.test_spec_width
       - name: Панель владельца, очереди и прогноз
         run: >-

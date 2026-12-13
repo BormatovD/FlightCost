@@ -79,6 +79,10 @@ def config(raw):
     return out
 
 
+def _plan_order(plan):
+    return -plan["v"], plan["n"], plan["ac"]
+
+
 def _unique_exclusions(items):
     unique = {}
     for item in items:
@@ -94,7 +98,7 @@ class Job:
         self.id = secrets.token_urlsafe(24)
         self.start = self.touched = time.monotonic()
         self.progress = dict(done=0, total=0, cached=0, types=0, finished=0, markets=0)
-        self.result = self.public = None
+        self.result = self.public = self.conservative = None
         self.stop = threading.Event()
 
     def status(self):
@@ -205,8 +209,6 @@ class Picker:
         base = ctx.resolve(q.get("base", ""))
         cfg.update(base=base, ac=q.get("ac", "A320").upper())
         airports = {a["key"]:a["icao"] for a in ctx.airports()}
-        if base not in airports:
-            raise ValueError("Неизвестный базовый аэропорт")
         all_types = [a["icao"] for a in ctx.aircraft() if a["usable"] and "," not in a["icao"]]
         types = cfg["types"] or sorted(all_types, key=lambda a:a != cfg["ac"])
         if not types or not set(types).issubset(all_types):
@@ -224,6 +226,17 @@ class Picker:
                 self.market_store[1].db.close()
             self.market_store = (ver, cache.readonly(path))
         store = self.market_store[1]
+        # A copied plan may include destinations absent from the map's shortlist.
+        # Resolve only the requested codes against the same catalogue as the search.
+        catalogue = store._airport_icao_pairs(today)
+        by_icao = {icao:key for key, icao in catalogue}
+        requested = {base, *q.get("airports", "").upper().split(",")}
+        requested.update(pair.split("-")[1] for pair in cfg.get("initial", {}))
+        for key, icao in catalogue:
+            if key in requested:
+                airports.setdefault(key, icao)
+        if base not in airports:
+            raise ValueError("Неизвестный базовый аэропорт")
         initial = {}
         for pair in cfg.get("initial", {}):
             origin, dest = pair.split("-")
@@ -231,7 +244,6 @@ class Picker:
                 raise ValueError("Invalid route in schedule")
             initial[dest] = airports[dest]
         markets = [] if cfg["mode"] == "type" else pickmarkets.destinations(store, airports[base], limit=None)
-        by_icao = {icao:key for key, icao in store._airport_icao_pairs(today)}
         keys = {by_icao[m["icao"]]:m["icao"] for m in markets}
         unverified = {by_icao[m["icao"]] for m in markets if not m["published"]}
         if cfg["mode"] == "type":
@@ -340,6 +352,7 @@ class Picker:
         return dict(config=cfg, as_of=today, version=ver[:16], leaseSources=observations,
                     created=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     rows=rows, excluded=excluded, approximate=approximate,
+                    conservative=job.conservative,
                     unavailable=[a for a in types if a not in covered],
                     reasons=dict(Counter(e["code"] for e in excluded)),
                     airports=[dict(key=k,icao=keys[k]) for k in used])
@@ -372,7 +385,7 @@ class Picker:
         def schedule_solve(ac):
             found = loaded.pop(ac)
             blobs = [found[k] for k in keys]
-            active[pool.submit(picksolve.solve, ac, blobs, cfg, inputs)] = (ac, None)
+            active[pool.submit(picksolve.solve_checked, ac, blobs, cfg, inputs)] = (ac, None)
 
         tasks = iter(work())
         try:
@@ -400,7 +413,10 @@ class Picker:
                         if not pending[ac]:
                             schedule_solve(ac)
                     else:
-                        plans, skips, limited = f.result()
+                        plans, skips, limited, check = f.result()
+                        if check and (not job.conservative or
+                                      _plan_order(check) < _plan_order(job.conservative)):
+                            job.conservative = check
                         rows.extend(plans)
                         excluded.extend(skips)
                         approximate |= limited

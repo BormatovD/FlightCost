@@ -79,6 +79,26 @@ class BaseSearchTests(unittest.TestCase):
                 self.assertAlmostEqual(result.carried_month * 12,
                                        line["pax"] * 2 * line["f"] * picksolve.WEEKS)
 
+    def test_copied_schedule_accepts_airport_outside_map_shortlist(self):
+        picker = pickbase.Picker()
+        self.addCleanup(picker.queue.shutdown)
+        catalogue = [("IST", "LTFM"), ("ISB", "OPIS"), ("FRA", "EDDF")]
+        picker.market_store = ("v1", SimpleNamespace(_airport_icao_pairs=lambda today: catalogue))
+        ctx = SimpleNamespace(
+            store=SimpleNamespace(path=Path("snapshot")), ws=None, resolve=str.upper,
+            airports=lambda: [dict(key="IST", icao="LTFM")],
+            aircraft=lambda: [dict(icao="A320", usable=True)],
+            _pairs_q=lambda value: {}, _kwargs=lambda *a, **kw: {"operator": "*"})
+        job = pickbase.Job(None)
+        job.stop.set()  # Validate the schedule and count markets without starting workers.
+        with patch.object(pickcache, "version", return_value="v1"):
+            cfg = pickbase.config('{"mode":"type","types":["A320"],"initial":{"IST-ISB":3}}')
+            picker._search(job, ctx, cfg, {"base": "IST"})
+            self.assertEqual(job.progress["markets"], 1)
+            cfg["initial"] = {"IST-XYZ": 3}
+            with self.assertRaisesRegex(ValueError, "Invalid route"):
+                picker._search(job, ctx, cfg, {"base": "IST"})
+
     def test_full_scope_persistence_partial_and_bypass(self):
         with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(max_workers=2) as pool:
             path = Path(d) / "snapshot"

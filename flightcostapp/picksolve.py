@@ -8,6 +8,7 @@ from .pickcache import unpack
 
 WEEKS = 12 * net.WEEKS_PER_MONTH
 MAX_STATES = 6000
+CHECK_CAP = 1.25
 HOUR_EPSILON = 1e-7
 
 
@@ -82,6 +83,11 @@ def choices(p, cfg, max_hours, estimated, stress=None, exact=None, competition=N
     legs = p.legs
     cv = net.pair_conv(p.market_pax_month, cfg["conv"])
     margin = sum(net._net_rev(l, cfg["mult"] * cv) - l.per_pax_eur for l in legs)
+    # Paid averages have already been divided by cv in netfares.apply.
+    # Do not discount them when testing a smaller markup on quoted minima.
+    check_cv = cv if all(l.fare_kind == "paid" for l in legs) else min(cv, CHECK_CAP)
+    reduction = sum(l.fare_eur for l in legs if l.fare_kind != "paid") * (cv - check_cv)
+    check_margin = margin - reduction * cfg["mult"] * (1 - net.DIST_RATE)
     if stress is None:
         stress = netfares.apply(p, {}, cfg["conv"])
     stress_margin = sum(stress) * cfg["mult"] * cv * (1-net.DIST_RATE) - sum(l.per_pax_eur for l in legs)
@@ -90,7 +96,7 @@ def choices(p, cfg, max_hours, estimated, stress=None, exact=None, competition=N
     observations = [l.comp_week for l in legs if l.comp_week is not None]
     comp = sum(observations) / len(observations) if observations else 0
     kind, source = competition or netfrequency.apply(p, {})
-    best, safe_best, items = 0., 0., []
+    best, safe_best, check_best, items = 0., 0., 0., []
     frequencies = (exact,) if exact is not None else range(cfg["min"], cfg["maxFreq"] + 1)
     for f in frequencies:
         m = f * WEEKS
@@ -101,12 +107,14 @@ def choices(p, cfg, max_hours, estimated, stress=None, exact=None, competition=N
         v = m * (margin * pax - fixed)
         # A lower frequency with >= contribution always uses fewer hours.
         stress_v = m * (stress_margin * pax - fixed)
-        if exact is None and v <= best and stress_v <= safe_best:
+        check_v = m * (check_margin * pax - fixed)
+        if exact is None and v <= best and stress_v <= safe_best and check_v <= check_best:
             continue
         best = max(v, best)
         safe_best = max(stress_v, safe_best)
+        check_best = max(check_v, check_best)
         items.append(dict(key=p.key, k=p.b, f=f, h=m*hours, v=v, pax=pax, want=want,
-                          via=p.via, detourKm=p.detour_km, stressFares=stress, stressV=stress_v,
+                          checkV=check_v, checkConv=check_cv, via=p.via, detourKm=p.detour_km, stressFares=stress, stressV=stress_v,
                           fares=[l.fare_eur for l in legs], seatsPerFlight=sum(l.seats for l in legs)/2,
                           fareKinds=[l.fare_kind for l in legs],
                           marketEstimated=p.market_kind in ("adsb", "model"),
@@ -123,6 +131,7 @@ def _row(ac, n, lease, source, kind, lines, seats=None):
     return dict(ac=ac, n=n, seats=lines[0]["legs"][0]["seats"] if lines else seats,
                 lease=lease, leaseSrc=source, h=sum(l["h"] for l in lines),
                 f=sum(l["f"] for l in lines), v=sum(l["v"] for l in lines)-annual_lease,
+                checkV=sum(l["checkV"] for l in lines)-annual_lease,
                 stressV=sum(l["stressV"] for l in lines)-annual_lease,
                 risk=sum(l["risk"] for l in lines), kind=kind, why=None, lines=lines,
                 F={l["key"]: l["f"] for l in lines})
@@ -224,7 +233,21 @@ def _fixed(ac, cfg, unit, lease, source, seats, exact, groups, excluded):
     return rows, excluded, approximate
 
 
-def solve(ac, blobs, cfg, inputs):
+def solve_checked(ac, blobs, cfg, inputs):
+    """Reuse feasible frequencies and prices, including options absent from the winning plans."""
+    checks = []
+    rows, excluded, limited = solve(ac, blobs, cfg, inputs, checks=checks)
+    winner = min(checks, key=lambda r: (-r["checkV"], r["n"]), default=None)
+    plan = None
+    if winner and winner["lines"]:
+        plan = {k: winner[k] for k in ("ac", "n", "h", "f", "lease", "F")}
+        plan.update(v=winner["checkV"], lines=[
+            dict(key=l["key"], f=l["f"], v=l["checkV"], conv=l["checkConv"])
+            for l in winner["lines"]])
+    return rows, excluded, limited, plan
+
+
+def solve(ac, blobs, cfg, inputs, *, checks=None):
     costs = inputs["costs"] if ac == cfg["ac"] else {}
     unit = cfg["hours"] * (1 - cfg["reserve"]/100)
     max_hours = cfg["max"] * unit
@@ -301,17 +324,34 @@ def solve(ac, blobs, cfg, inputs):
             groups.append(options)
         elif p.key not in initial:
             skip("loss", "Нет частоты с положительным вкладом в пределах налёта")
+    changed = checks is not None and any(
+        l["checkV"] != l["v"] for group in groups for l in group)
     if fixed_mode:
-        return _fixed(ac, cfg, unit, lease, source, seats, exact, groups, excluded)
+        rows, excluded, limited = _fixed(ac, cfg, unit, lease, source, seats, exact, groups, excluded)
+        if checks is not None and rows and rows[0]["kind"] in ("type", "best"):
+            checks.append(rows[0])
+            if changed and cfg["mode"] == "fleet":
+                # Keep the original locks, aircraft count, and hours. Only the objective changes.
+                alt, _, trimmed = _fixed(ac, cfg, unit, lease, source, seats, exact,
+                    [[dict(l, v=l["checkV"]) for l in group] for group in groups], [])
+                limited |= trimmed
+                checks.extend(r for r in alt if r["kind"] == "best")
+        return rows, excluded, limited
     rows = []
     approximate = False
     objectives = [("base", "v")]
     if cfg.get("resilience"):
         objectives.append(("robust", "stressV"))
+    if changed:
+        objectives.append(("check", "checkV"))
     for kind, score in objectives:
         viable = [[l for l in group if l[score] > 0] for group in groups]
         plans, limited = optimize([g for g in viable if g], unit, cfg["max"], score)
         approximate |= limited
         for n, lines in plans.items():
-            rows.append(_row(ac, n, lease, source, kind, lines))
+            row = _row(ac, n, lease, source, kind, lines)
+            if kind != "check":
+                rows.append(row)
+            if checks is not None and row["checkV"] + 12*n*lease > 0:
+                checks.append(row)
     return rows, excluded, approximate
