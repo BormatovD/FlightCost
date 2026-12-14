@@ -38,10 +38,11 @@ from __future__ import annotations
 import math
 import pathlib
 from datetime import date
+from types import SimpleNamespace
 
 import yaml
 
-from .network import DIST_RATE, WEEKS_PER_MONTH, pair_conv
+from .network import DIST_RATE, WEEKS_PER_MONTH, _demand_pax, pair_conv
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data" / "types"
 AVAIL = DATA / "availability.yaml"
@@ -135,6 +136,7 @@ class TypePlan:
         self.icao = icao
         self.res = res
         self.net = res.get("network") or {}
+        self.demand = self.net.get("pick_demand")
         fl = res.get("fleet") or {}
         lease = self.net.get("lease_eur_month")
         self.lease = float(lease if lease is not None else fl.get("lease_eur_month") or 0.0)
@@ -241,6 +243,15 @@ class TypePlan:
                 "kg_per_seat_100km": fuel_kg / ask * 100 if ask else None,
                 "freq_week": sum(r["freq"] for r in rows)}
 
+    def _sold(self, pair, freq, lf):
+        """Use the same limit on both legs as the annual network simulation."""
+        if not self.demand:
+            return None
+        legs = [SimpleNamespace(seats=l["seats"], max_pax=l["max_pax"], comp_week=l.get("comp_week"))
+                for l in pair["legs"]]
+        route = SimpleNamespace(legs=legs, market_pax_month=pair["market"], key=pair["key"])
+        return _demand_pax(route, freq, lf, (self.demand["share"], self.demand["pax"]))
+
     def plan_fleet(self, a: dict, *, fuel_px=None) -> dict:
         """План «Мой парк»: борты и частоты — как на витрине сети.
 
@@ -255,6 +266,8 @@ class TypePlan:
         cost = {x: 0.0 for x in ARTICLES}
         rows, skipped = [], []
         rev = pax_m = seats_m = ask = hours = flights = fuel_kg = 0.0
+        discount_loss = pax_loss = 0.0
+        stress_known = True
         for p in self.pairs:
             f = freq.get(p["key"], 0)
             if f <= 0:
@@ -265,14 +278,22 @@ class TypePlan:
             prow = {"key": p["key"], "dist": p["dist"], "freq": f, "conv": cp, "freq_need": None,
                     "min_binds": False, "market": p["market"], "market_src": p["market_src"],
                     "legs": []}
-            vol = 0.0
+            vol = contribution = 0.0
+            sold = self._sold(p, f, a["lf_target"])
             for l in p["legs"]:
-                pax = min(a["lf_target"] * l["seats"], float(l["max_pax"]))
+                pax = sold if sold is not None else min(a["lf_target"] * l["seats"], float(l["max_pax"]))
                 c = leg_cost(l, pax, fuel_px)
                 r = pax * float(l["fare_eur"]) * a["price"] * cp
                 for x, v in c.items():
                     cost[x] += v * m
                 cost["distribution"] += r * DIST_RATE * m
+                contribution += (r * (1 - DIST_RATE) - sum(c.values())) * m
+                stress = l.get("stress_fare_eur")
+                if stress is None:
+                    stress_known = False
+                else:
+                    discount_loss += (r - pax * stress * a["price"] * cp) * m * (1 - DIST_RATE)
+                pax_loss += .1 * (r * (1 - DIST_RATE) - pax * l["per_pax_eur"]) * m
                 rev += r * m
                 vol += pax * m
                 seats_m += l["seats"] * m
@@ -285,6 +306,7 @@ class TypePlan:
                                      "lf": pax / l["seats"], "block_h": l["block_h"],
                                      "cap_lf": cap, "range_limited": cap < a["lf_target"] - 1e-9})
             pax_m += vol
+            prow["contribution"] = contribution
             prow["volume"] = vol
             prow["need_share"] = vol / float(p["market"]) if p["market"] else None
             prow["lf"] = sum(x["lf"] for x in prow["legs"]) / len(prow["legs"])
@@ -296,6 +318,8 @@ class TypePlan:
         total = sum(cost.values())
         market = sum(float(r["market"]) for r in rows if r["market"])
         return {"mode": "fleet", "share": (pax_m / market) if market else None, "conv": conv,
+                "stress_result": rev - total - discount_loss if stress_known else None,
+                "pax_down_result": rev - total - pax_loss,
                 "pairs": rows, "skipped": skipped, "revenue": rev, "cost": cost,
                 "cost_total": total, "result": rev - total, "pax": pax_m, "seats": seats_m,
                 "ask": ask, "hours": hours, "flights": flights, "fuel_kg": fuel_kg,
@@ -319,9 +343,15 @@ class TypePlan:
         Владение — через налёт: ставка ÷ налёт × блок, как у борта, который
         летает весь месяц. Это и есть «CASK на длине плеча»."""
         out = []
+        freq = {r["key"]: r.get("freq_week") for r in self.net.get("pairs") or []}
         for p in self.pairs:
+            sold = None
+            if self.demand and a["mode"] == "fleet":
+                if not freq.get(p["key"]):
+                    continue
+                sold = self._sold(p, freq[p["key"]], a["lf_target"])
             for l in p["legs"]:
-                pax = min(a["lf_target"] * l["seats"], float(l["max_pax"]))
+                pax = sold if sold is not None else min(a["lf_target"] * l["seats"], float(l["max_pax"]))
                 c = sum(leg_cost(l, pax).values())
                 r = pax * float(l["fare_eur"]) * a["price"] * pair_conv(
                     p["market"], a.get("fare_conv") if a.get("fare_conv") is not None else self.conv)
@@ -411,6 +441,9 @@ def build(results: dict, *, assume: dict | None = None, chosen: str = "",
     common = set.intersection(*({p["key"] for p in r["plan"]["pairs"]} for r in ok))
     partial = sorted({p["key"] for r in ok for p in r["plan"]["pairs"]} - common)
 
+    inputs = (context or {}).get("inputs") or {}
+    if fleet_mode and inputs.get("comparison") == "own":
+        partial = []  # Different destinations are intentional, not failed routes.
     by = sorted(ok, key=lambda r: -r["plan"]["result"])
     for i, r in enumerate(by):
         r["rank"] = i + 1

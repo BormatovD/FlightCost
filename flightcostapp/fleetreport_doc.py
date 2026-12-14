@@ -21,6 +21,7 @@ import urllib.parse
 from pathlib import Path
 
 from .network import pair_conv
+from .report_sources import availability_references, lease_references
 
 WEB = Path(__file__).parent / "web"
 _CAT = None
@@ -420,6 +421,51 @@ CSS = """
 .doc section{padding:38px 0 6px;border-top:1px solid var(--d-rule)}
 .doc .sec-head{margin-bottom:20px}.doc .sec-head p{color:var(--d-ink2);margin:0}
 .doc .small{font-size:13px;color:var(--d-ink2)}
+.doc .wrap:has(.decision){padding-top:22px}
+.doc p,.doc h1,.doc .lede,.doc .sec-head p{max-width:none}
+.doc .wrap:has(.decision) h1{font-size:24px}
+.doc .decision{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:26px;margin:0 0 15px;align-items:start}
+.doc .decision-note{border-left:3px solid var(--t1);background:var(--d-card);padding:12px 16px;display:grid;gap:7px;line-height:1.35}
+.doc .switch-net,.doc .trial span{display:flex;gap:6px;margin:6px 0}
+.doc .trial{display:block;color:var(--d-ink2);font-size:13px}
+.doc .switch-net button,.doc .trial :is(button,input){padding:7px 10px;border-radius:6px;border:1px solid var(--d-rule);font:inherit;color:var(--d-ink);background:var(--d-paper);cursor:pointer}
+.doc .switch-net [aria-pressed=true]{color:var(--doc);border-color:var(--doc);background:color-mix(in srgb,var(--doc) 9%,var(--d-paper))}
+.doc .trial input{width:0;min-width:0;flex:1;cursor:text}
+.doc .trial button{color:var(--doc)}
+.doc .fleet-score{margin-bottom:10px;font-size:15px}
+.doc .fleet-score>div{display:grid;grid-template-columns:1fr 1.15fr 1.1fr 1.1fr;gap:6px;align-items:center;
+  border-bottom:1px solid var(--d-rule);padding:9px 0}
+.doc .fleet-score>div:first-child,.doc .fleet-score small{color:var(--d-ink2);font-size:13px}
+.doc .fleet-score small{display:block}
+.doc .fleet-score>div>:not(:first-child){text-align:right}
+.doc .fleet-score .win,.doc .decision strong{color:var(--d-ok)}
+.doc .annual{margin:12px 0 18px}
+.doc .annual tr.total>*{font-weight:600;background:var(--d-paper);color:var(--d-head)}
+.doc .annual td.best{color:var(--d-ok)}
+.doc .delta{display:grid;grid-template-columns:23% 1fr 22%;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.doc .delta b{text-align:right}
+.doc .delta>div{position:relative;height:10px;background:linear-gradient(to right,transparent 49.9%,var(--d-ink2) 50%,transparent 50.1%)}
+.doc .delta i{position:absolute;height:100%;right:50%;background:var(--d-warn);border-radius:2px}
+.doc .delta.gain i{left:50%;background:var(--d-ok)}
+.doc .annual-detail .small{margin-top:8px}
+.doc .sources{overflow-wrap:anywhere}
+.doc .schedules span{white-space:nowrap}
+.doc .network-effect{border-top:1px solid var(--d-rule);padding:14px 0 6px}
+.doc .wrap:has(.decision) .meta{margin-bottom:12px}
+@media(max-width:900px){.doc .main-score{display:contents}.doc .schedules{order:3}.doc .fleet-score{margin-bottom:0}}
+@media(max-width:900px){.doc .decision{grid-template-columns:minmax(0,1fr);gap:12px}.doc .decision-note{padding:10px 12px}}
+@media(max-width:640px){
+ .doc .wrap:has(.decision) h1{font-size:20px}
+ .doc .switch-net button{flex:1;padding:6px 3px;font-size:13px}
+ .doc .fleet-score>div{gap:4px;grid-template-columns:1fr 1.1fr 1fr 1fr;font-size:13px;overflow-wrap:anywhere}
+ .doc .fleet-score>div:first-child,.doc .fleet-score small{font-size:12px}
+ .doc .delta{font-size:13px;grid-template-columns:32% 1fr 28%;overflow-wrap:anywhere}
+ .doc .annual table{min-width:100%;font-size:13px}.doc .annual th,.doc .annual td{padding:8px 6px}
+ .doc .annual tbody th{min-width:84px;overflow-wrap:anywhere}
+}
+@media print{.doc .decision{grid-template-columns:minmax(0,1fr);gap:10px}.doc .decision-note,.doc .fleet-score>div,.doc .delta{break-inside:avoid}
+ .doc .annual table{font-size:11px}.doc .annual th,.doc .annual td{padding:5px}}
+
 .doc .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:start}
 .doc .overlay{width:100%;height:auto;max-height:480px;display:block}
 .doc .legend{display:grid;gap:12px}
@@ -452,6 +498,8 @@ CSS = """
 .doc tr.group th{background:var(--d-paper);color:var(--d-head);font-weight:600;font-size:13px}
 .doc td .sm,.doc th .sm{display:block;font-size:12px;color:var(--d-ink2);font-weight:400}
 .doc td.r,.doc th.r{text-align:right;white-space:nowrap}
+.doc table.specs{table-layout:fixed;overflow-wrap:anywhere}
+.doc table.specs .spec-label{width:22%}
 .doc td.best{font-weight:600}
 .doc td.best::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
 /* Красный — плохо (убыток, полупустой борт); оранжевый — ограничение
@@ -527,6 +575,175 @@ def _tag(kind):
     return {"production": "ok", "waiting": "no", "restricted": "no", "ended": "no"}.get(kind, "mid")
 
 
+def _comparison(D, rep, ok, bad):
+    T = D.T
+    inputs = rep["context"]["inputs"]
+    demand = inputs["pick_demand"]
+    own = inputs.get("comparison") == "own"
+    sized = inputs.get("comparison") == "sized"
+    ref = inputs.get("reference") or ok[0]["icao"]
+    title = T("Своя сеть для каждого типа") if own else T("Единое расписание")
+    toggle = ""
+    if sized:
+        title = T("Заданная сеть")
+    elif inputs.get("schedules"):
+        def button(key, label, active):
+            return (f'<button type="submit" form="fleet-inputs" data-mode="{key}" '
+                    f'aria-pressed="{str(active).lower()}">{label}</button>')
+        toggle = ('<div class="switch-net noprint">' + button("own", T("Своя сеть для каждого типа"), own)
+                  + button("fixed", T("Единое расписание") + " · " + e(ref), not own) + '</div>')
+    explain = (T("Каждый тип выполняет свой план. При изменении ставок расписания сохраняются.")
+               if own else T("Линии, частоты и число бортов одинаковы.") + " " + T("График") + " " + e(ref) + ".")
+    if sized:
+        explain = T("Линии и частоты заданы. Число бортов рассчитано по налёту для каждого типа.")
+    if inputs.get("robust"):
+        explain += " " + T("Расписания подобраны при сниженных тарифах.")
+    issues, schedules = [], []
+    for t in ok:
+        p = t["plan"]
+        key = t["icao"]
+        schedule = {r["key"]: r["freq"] for r in p["pairs"]}
+        schedules.append(schedule)
+        expected = (inputs.get("schedules") or {}).get(key)
+        if p["overbooked"]:
+            issues.append(e(key) + " · " + T("по налёту нужно") + " " + str(p["n_op"]))
+        if t["cut"] or p["skipped"] or (expected and schedule != expected):
+            issues.append(e(key) + " · " + T("Выполнены не все рейсы"))
+    for t in bad:
+        issues.append(e(t["icao"]) + " · " + e(t.get("why") or T("Нет расчёта")))
+    if not own and any(s != schedules[0] for s in schedules[1:]):
+        issues.append(T("Частоты различаются"))
+    complete = not issues
+    stress = [t for t in ok if t["plan"].get("stress_result") is not None]
+    stressed = sorted(stress, key=lambda t: -t["plan"]["stress_result"])
+    notes = []
+    if not complete:
+        notes = [T("Проверьте доступность линий, частоты и налёт. Сравнение может быть неполным."), *issues]
+    elif len(ok) >= 2:
+        first, second = ok[:2]
+        gap = rep["leader_margin"]
+        def margin(label, leader, runner, delta):
+            if delta < .0001:
+                return f'{label} · {T("Результаты равны")}'
+            return (f'{label}<br><b>{e(leader["icao"])}</b> {T("опережает")} {e(runner["icao"])} '
+                    f'{T("на сумму")} <strong>{D.money(delta*12)}</strong>')
+        notes.append(margin(T("Базовый сценарий"), first, second, gap))
+        if len(stressed) == len(ok):
+            diff = stressed[0]["plan"]["stress_result"] - stressed[1]["plan"]["stress_result"]
+            notes.append(margin(T("При снижении тарифов"), stressed[0], stressed[1], diff))
+        anchor = next((t for t in ok if t["icao"] == ref), first)
+        rival = next(t for t in ok if t is not anchor)
+        ceiling = anchor["lease_eur_month"] + (anchor["plan"]["result"] - rival["plan"]["result"]) / anchor["plan"]["fleet"]
+        if ceiling >= 0:
+            notes.append(f'{T("При ставке лизинга")} {e(anchor["icao"])} '
+                         f'<b>{D.n(ceiling*D.rate)} {D.cur}</b> {T("за борт в месяц")} '
+                         f'{T("результаты сравняются с")} {e(rival["icao"])}.')
+        else:
+            notes.append(e(ref) + " · " + T("Даже при нулевом лизинге этот план уступает."))
+    origins = {"default": T("модельная ставка"), "source": T("из публикации"),
+               "input": T("задано"), "override": T("задано"), "store": T("справочник")}
+    cells = [f'<div><span>{T("Парк")}</span><span>{T("Лизинг")}<small>{D.cur}/{T("мес")}</small></span>'
+             f'<span>{T("База")}<small>{D.cur}/{T("год")}</small></span>'
+             f'<span>{T("Стресс")}<small>{D.cur}/{T("год")}</small></span></div>']
+    routes = []
+    for t, schedule in zip(ok, schedules):
+        p, code = t["plan"], e(t["icao"])
+        src = origins.get(t["prov"]["lease"], "—")
+        s = p.get("stress_result")
+        def value(x, best):
+            amount = D.money(12*x, True, unit=False) if x is not None else "—"
+            cls = "bad" if x is not None and x < 0 else "win" if complete and best and len(ok)>1 else ""
+            return f'<b class="{cls}">{amount}</b>'
+        cells.append(f'<div><b>{p["fleet"]} × {code}</b>'
+                     f'<span>{D.n(t["lease_eur_month"]*D.rate)}<small>{src}</small></span>'
+                     + value(p["result"], t is ok[0]) + value(s, len(stressed)==len(ok) and t is stressed[0]) + '</div>')
+        if own or not routes:
+            base = rep["context"].get("base") or ""
+            txt = " · ".join(f'<span>{e(k.removeprefix(base+"-"))} × {v}</span>' for k, v in sorted(schedule.items()))
+            routes.append((f'<b>{code}</b> · ' if own else '') + txt)
+    refrow = next((t for t in ok if t["icao"] == ref), None)
+    if refrow and (refrow.get("availability") or {}).get("kind") == "waiting":
+        notes.append(f'<span class="rng">{e(ref)} · {T("ещё не поставляется")} · {e(rep.get("availability_as_of") or "—")}</span>')
+    if refrow:
+        notes.append(f'<label class="trial noprint">{T("Лизинг")} {e(ref)} · {D.cur}/{T("мес")}'
+                     f'<span><input form="fleet-inputs" data-trial="{e(ref)}" data-rate="{D.rate}" '
+                     f'type="number" step="any" min="0" max="10000000000" placeholder="{D.n(refrow["lease_eur_month"]*D.rate)}">'
+                     f'<button type="submit" form="fleet-inputs">{T("Пересчитать")}</button></span></label>')
+    limits = (f'{T("Предел доли рынка")} {D.pct(demand["share"])} · {T("Предел загрузки")} '
+              f'{D.pct(rep["assume"]["lf_target"])} · {D.n(demand["pax"])} {T("пасс./рейс")}')
+    return (f'{toggle}<p class="meta">{explain}</p><div class="decision">'
+            f'<div class="main-score"><div class="fleet-score">{"".join(cells)}</div>'
+            f'<div class="small schedules">{T("Оборотов в неделю")}<br>{"<br>".join(routes)}</div></div>'
+            f'<aside class="decision-note">{"".join(f"<div>{n}</div>" for n in notes)}</aside></div>'
+            f'<p class="small">{limits}</p>'), title, complete
+
+
+def _annual_details(D, ok, complete):
+    T = D.T
+    def table(label, content):
+        cols = "".join(f'<th class="r" data-pick="{e(t["icao"])}" data-t="{t["slot"]}">{e(t["icao"])}</th>' for t in ok)
+        return (f'<div class="tblwrap annual"><table><thead><tr><th>{label}</th>{cols}</tr></thead>'
+                f'<tbody>{content}</tbody></table></div>')
+
+    def row(label, values, emphasis=False, best=False):
+        vals = [v for v in values if v is not None]
+        cells = []
+        for t, v in zip(ok, values):
+            text = D.money(12*v, True, unit=False) if v is not None else "—"
+            win = complete and best and len(vals) == len(ok) and len(vals)>1 and v == max(vals) and min(vals)<v
+            cells.append(f'<td data-t="{t["slot"]}" class="r{" best" if win else ""}">{text}</td>')
+        return f'<tr class="{"total" if emphasis else ""}"><th>{label}</th>{"".join(cells)}</tr>'
+    plans = [t["plan"] for t in ok]
+    cost = [(T("Топливо"), ("fuel",)), (T("ТОиР"), ("maintenance",)), (T("Экипаж"), ("crew",)),
+            (T("Аэропорт") + " · " + T("Обслуживание"), ("airport_charges", "terminal", "ground_handling")),
+            (T("Аэронавигация"), ("enroute",)), (T("Дистрибуция"), ("distribution",)),
+            (T("Прочее"), ("other",)), (T("Лизинг"), ("ownership",))]
+    components = [(T("Выручка"), [p["revenue"] for p in plans])]
+    for label, keys in cost:
+        values = [-sum(p["cost"][k] for k in keys) for p in plans]
+        if any(values):
+            components.append((label, values))
+    totals = [p["result"] for p in plans]
+    money = f'{D.cur}/{T("год")}'
+    summary = "".join(row(k, v) for k, v in components) + row(T("Итог за год"), totals, True, True)
+    bridge = ""
+    if complete and len(ok) >= 2:
+        diffs = [(k, v[0]-v[1]) for k,v in components]
+        scale = max(abs(x) for _,x in diffs) or 1
+        for label, x in sorted(diffs, key=lambda z: -abs(z[1])):
+            if abs(x) < .01:
+                continue
+            side = "gain" if x>0 else "loss"
+            bridge += (f'<div class="delta {side}"><span>{label}</span><div><i style="width:{50*abs(x)/scale:.3f}%"></i></div>'
+                       f'<b>{D.money(x*12, True, False)}</b></div>')
+        bridge = (f'<h3>{T("Разница за год")} · {e(ok[0]["icao"])} − {e(ok[1]["icao"])} · {money}</h3>{bridge}'
+                  f'<p class="small">{T("Плюс увеличивает преимущество первого типа, минус уменьшает.")}</p>')
+    routes = [{r["key"]:r for r in p["pairs"]} for p in plans]
+    lines = ""
+    for key in sorted(set().union(*routes)):
+        cells = []
+        for t, mapping in zip(ok, routes):
+            r = mapping.get(key)
+            text = (f'{D.money(12*r["contribution"], True, False)}'
+                    f'<span class="sm">{r["freq"]}/{T("нед")} · {D.pct(r["lf"])} · {D.n(12*r["volume"])} {T("пасс.")}</span>'
+                    if r else "—")
+            cells.append(f'<td class="r" data-t="{t["slot"]}">{text}</td>')
+        lines += f'<tr><th>{e(key)}</th>{"".join(cells)}</tr>'
+    cases = [row(T("Базовый сценарий"), totals, True, True),
+             row(T("При снижении тарифов"), [p.get("stress_result") for p in plans], best=True),
+             row(T("Пассажиры") + " −10%", [p["pax_down_result"] for p in plans], best=True),
+             row(T("Топливо") + " +10%", [p["result"]-.1*p["cost"]["fuel"] for p in plans], best=True)]
+    return (f'<section class="annual-detail"><div class="sec-head"><h2>{T("Из чего складывается результат")}</h2>'
+            f'<p>{T("Выручка и расходы за год с учётом лизинга.")}</p></div>{bridge}{table(money, summary)}</section>'
+            f'<section><div class="sec-head"><h2>{T("Экономика по направлениям")}</h2>'
+            f'<p>{T("Вклад за год до лизинга. Под суммой указаны обороты в неделю, загрузка и пассажиры за год.")}</p></div>'
+            f'{table(money, lines)}</section><section><div class="sec-head"><h2>{T("Устойчивость сети")}</h2>'
+            f'<p>{T("Каждый сценарий меняет один фактор. Стресс снижает тарифы на 10–50% в зависимости от качества данных. Частоты и парк сохраняются.")}</p></div>'
+            f'{table(money, "".join(cases))}</section>')
+
+
+
+
 def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
            toolbar: str = "", css_text: str = "", hl: str | None = None) -> str:
     """HTML документа целиком. `css_text` — ui.css (со шрифтами для PDF).
@@ -543,7 +760,8 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
     for i, t in enumerate(ok + bad):
         t["slot"] = (i % 5) + 1
         av = t.get("availability") or {}
-        t["short"] = av.get("name") or t["name"] or t["icao"]
+        t["short"] = (t["icao"] if (ctx.get("inputs") or {}).get("pick_demand")
+                      else av.get("name") or t["name"] or t["icao"])
     L = next(t for t in ok if t["icao"] == rep["leader"])
     pairs = rep.get("common_pairs") or []
     H = []
@@ -558,6 +776,15 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
     lede = [f'{T("Выгоднее всего")} <b>{e(L["short"])}</b>: {D.money(L["plan"]["result"], True)} '
             f'{T("в месяц")}, {L["plan"]["fleet"]} {T("бортов")}, {T("себестоимость пассажира")} '
             f'{D.money(L["plan"]["cost_per_pax"])}.']
+    scoreboard = ""
+    demand = (ctx.get("inputs") or {}).get("pick_demand")
+    picked = bool(demand and a["mode"] == "fleet")
+    if picked:
+        scoreboard, mode_title, complete = _comparison(D, rep, ok, bad)
+        title = f'{T("Сравнение")} · {e(ctx.get("base") or "—")}'
+        if not toolbar or not (ctx.get("inputs") or {}).get("schedules") or ctx["inputs"].get("comparison") == "sized":
+            title += " · " + mode_title
+        lede = []
     if len(ok) > 1 and a.get("mode") != "fleet":
         bands = rep.get("share_bands") or []
         if len(bands) > 1:
@@ -567,10 +794,12 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
                 for b in bands) + ".")
         elif bands:
             lede.append(T("Лидер не меняется при доле рынка от 2 до 60% — выбор устойчив к объёму."))
-    if (L.get("availability") or {}).get("kind") not in (None, "production"):
+    if not picked and (L.get("availability") or {}).get("kind") not in (None, "production"):
         lede.append(f'{T("При этом")} {e(L["short"])} — {e(L["availability"]["status"]).lower()}: '
                     f'{T("выгодность на бумаге не значит, что борт можно получить.")}')
-    H.append(f'<h1>{title}</h1><p class="lede">{" ".join(lede)}</p>')
+    H.append(f'<h1>{title}</h1>{scoreboard}')
+    if lede:
+        H.append(f'<p class="lede">{" ".join(lede)}</p>')
     month = f', {T("месяц")} {ctx["month"]}' if ctx.get("month") else ""
     fx = "" if D.cur == "EUR" else f' ({D.n(D.rate, 4)} {D.cur} {T("за")} 1 EUR)'
     H.append(f'<p class="meta">{T("База")} {e(ctx.get("base") or "—")}, {T("аэропорты")} '
@@ -578,13 +807,23 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
              f'{T("Расчёт FlightCostApp на")} {e(rep.get("as_of") or "")}; {T("ЛТХ и поставки — обзоры на")} '
              f'{e(rep.get("availability_as_of") or "—")}. {T("Деньги — в")} {D.cur}{fx}.</p>')
 
+    if picked:
+        effect = rep.get("schedule_effect")
+        if complete and effect:
+            H.append(f'<p class="network-effect"><b>{T("Влияние расписания")}</b> · '
+                     f'{e(effect["reference"])} − {e(effect["aircraft"])} · {T("Единое расписание")} '
+                     f'{D.money(12*effect["shared_gap"], True)}. '
+                     f'{T("Эффект своей сети для")} {e(effect["aircraft"])} '
+                     f'<b>{D.money(12*effect["own_gain"], True)}</b> {T("за год")}.</p>')
+        H.append(_annual_details(D, ok, complete))
+    profiles = []
     # ── силуэты и легенда
     leg = []
     for t in ok + bad:
         av = t.get("availability") or {}
         sub = av.get("tagline") or (f'{t.get("seats") or "—"} {T("кресел в расчёте")}')
         leg.append(f'<div class="item" data-t="{t["slot"]}" data-pick="{e(t["icao"])}"><span class="sw" style="background:var(--t{t["slot"]})"></span>'
-                   f'<div><b>{e(av.get("full_name") or t["name"])}</b><span>{e(sub)}</span></div></div>')
+                   f'<div><b>{e(t["name"] if picked else av.get("full_name") or t["name"])}</b><span>{e(sub)}</span></div></div>')
     g = lambda t, k: (t.get("geom") or {}).get(k)               # noqa: E731
     kf = [(T("Размах × длина, м"), lambda t: f'{D.n(g(t, "span"), 1)} × {D.n(g(t, "length"), 1)}' if g(t, "span") else "—"),
           (T("Взлётная масса, т"), lambda t: D.n(g(t, "mtow"), 1) if g(t, "mtow") else "—"),
@@ -595,7 +834,7 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
     keyf = ('<table class="kf"><thead><tr><th></th>' + hd + "</tr></thead><tbody>"
             + "".join(f"<tr><th>{k}</th>" + "".join(f'<td data-t="{t["slot"]}">{f(t)}</td>' for t in ok) + "</tr>" for k, f in kf)
             + "</tbody></table>")
-    H.append(f'<div class="hero"><div>{overlay_svg(ok, T("м"))}<p class="small">{T("Вид сверху, носы совмещены, один масштаб. Схема по размаху, длине, стреловидности и двигателям — узнаваемая, но не чертёж.")}</p></div>'
+    profiles.append(f'<div class="hero"><div>{overlay_svg(ok, T("м"))}<p class="small">{T("Вид сверху, носы совмещены, один масштаб. Схема по размаху, длине, стреловидности и двигателям — узнаваемая, но не чертёж.")}</p></div>'
              f'<div class="legend">{"".join(leg)}<div class="keyfacts">{keyf}</div></div></div>')
 
     # ── доступность
@@ -612,15 +851,18 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
                      f'<ul>{"".join(f"<li>{e(p)}</li>" for p in av["points"])}</ul>'
                      f'<p class="price">{e(av["price"])}<small>{e(av["price_note"])}</small></p></div>')
     stale = any((t.get("availability") or {}).get("stale") for t in ok)
-    H.append(f'<section><div class="keep"><div class="sec-head"><h2>{T("Что реально можно получить")}</h2><p>'
+    profiles.append(f'<section><div class="keep"><div class="sec-head"><h2>{T("Что реально можно получить")}</h2><p>'
              f'{T("Сведения о рынке поставок — не расчёт: производство, сертификация, двигатели, цены.")}'
              f'{" <b class=bad>" + T("Сведениям больше полугода — сверьте перед решением.") + "</b>" if stale else ""}'
              f'{" " + T("Тексты обзоров — на русском.") if D.lang != "ru" else ""}</p></div>'
              f'<div class="grid3">{"".join(cards)}</div></div></section>')
 
     # ── ЛТХ
-    H.append(_specs_section(D, ok + bad))
+    profiles.append(_specs_section(D, ok + bad))
 
+    # Picker reports lead with economics and keep the original profiles below.
+    if not picked:
+        H.extend(profiles)
     # ── экономика кресла
     chart = cask_chart(D, ok)
     arts = [("fuel", T("Топливо")), ("maintenance", T("ТОиР")), ("crew", T("Экипаж")),
@@ -647,8 +889,10 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
     trs.append(crow(T("Разница"), [t["plan"]["rask_ct"] - t["plan"]["cask_ct"] for t in ok], low=False, strong=True))
     cost_tbl = (f'<div class="tblwrap"><table><thead><tr><th>{T("Статья")}</th>{th}</tr></thead>'
                 f'<tbody>{"".join(trs)}</tbody></table></div>')
+    cask_label = (T("Себестоимость кресло-километра по линиям с учётом спроса. Предел загрузки") if picked else
+                  T("Себестоимость кресло-километра у каждого типа на плечах этой сети при плановой загрузке"))
     H.append(f'<section><div class="keep"><div class="sec-head"><h2>{T("Экономика кресла: CASK и RASK")}</h2><p>'
-             f'{T("Себестоимость кресло-километра у каждого типа на плечах этой сети при плановой загрузке")} '
+             f'{cask_label} '
              f'{D.pct(a["lf_target"])}, {T("с лизингом через налёт. Кружки — выручка на кресло-км на тех же плечах (RASK): где линия типа ниже кружков, плечо окупается.")}</p></div>'
              f'{chart}</div><p class="small">{T("Короткие плечи дороже на кресло-км у всех: взлёт, посадка и сборы приходятся на меньший пробег. Разница типов — в наклоне и уровне линии.")}</p>'
              f'<h3 style="margin-top:22px">{T("Из чего складывается кресло-км в плане")}</h3>'
@@ -656,14 +900,18 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
              f'{cost_tbl}<p class="small">{T("Точка — дешевле всех по статье; в строках выручки и разницы — больше всех.")}</p></section>')
 
     # ── примерка на сеть
-    H.append(_plan_section(D, rep, ok))
+    if not picked:
+        H.append(_plan_section(D, rep, ok))
 
     # ── цена и доля
     H.append(_sweep_section(D, rep, ok))
 
+    if picked:
+        H.extend(profiles)
+
     # ── плюсы и минусы
     pcs = []
-    for t in ok:
+    for t in ok if not picked or complete else []:
         pros = "".join(f"<li>{pc_text(D, x)}</li>" for x in t["pros"])
         cons = "".join(f"<li>{pc_text(D, x)}</li>" for x in t["cons"])
         pcs.append(f'<div class="card top" data-t="{t["slot"]}" data-pick="{e(t["icao"])}" style="--tc:var(--t{t["slot"]})"><h3>#{t["rank"]} {e(t["short"])}</h3>'
@@ -674,8 +922,9 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
     for t in bad:
         pcs.append(f'<div class="card top" data-t="{t["slot"]}" data-pick="{e(t["icao"])}" style="--tc:var(--t{t["slot"]})"><h3>{e(t["short"])}</h3>'
                    f'<p class="bad">{e(t.get("why") or "")}</p></div>')
-    H.append(f'<section><div class="keep"><div class="sec-head"><h2>{T("Плюсы и минусы на этой сети")}</h2><p>'
-             f'{T("Выведены из расчёта плана; поставки — из обзоров.")}</p></div><div class="grid3">{"".join(pcs)}</div></div></section>')
+    if pcs and (not picked or complete):
+        H.append(f'<section><div class="keep"><div class="sec-head"><h2>{T("Плюсы и минусы на этой сети")}</h2><p>'
+                 f'{T("Выведены из расчёта плана; поставки — из обзоров.")}</p></div><div class="grid3">{"".join(pcs)}</div></div></section>')
 
     # ── что важно понимать
     vs = []
@@ -688,17 +937,18 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
              f'<div class="verdict">{vs[0]}</div></div><div class="verdict">{"".join(vs[1:])}</div></section>')
 
     # ── источники
-    src, seen = [], set()
+    src = []
     for t in ok + bad:
-        av = t.get("availability") or {}
-        if av.get("review") and av["review"] not in seen:
-            seen.add(av["review"])
-            src.append(f'<li><b>{e(av.get("review_title") or "")}</b>. {e(av.get("basis") or "")}<ul>'
-                       + "".join(f"<li>{e(s)}</li>" for s in av.get("sources") or []) + "</ul></li>")
+        refs = [e(label) for label in availability_references(t, T)]
+        lease_source = _lease_source(D, t)
+        if lease_source:
+            refs.append(lease_source)
+        if refs:
+            src.append(f'<li><b>{e(t["icao"])}</b><ul>' + "".join(f"<li>{r}</li>" for r in refs) + "</ul></li>")
     src.append(f'<li>{T("Расчёт рейса — ядро FlightCostApp: сборы аэропортов и аэронавигации, топливо по типу, ставки флота; происхождение каждого числа — в разборе маршрута на flightcost.app.")}</li>')
     H.append(f'<section class="sources"><h2>{T("Источники")}</h2><ol>{"".join(src)}</ol></section>')
 
-    body = "".join(H)
+    body = "".join(H) + (TRIAL_SCRIPT if toolbar and picked else "")
     hl = (hl or "").strip().upper()
     hs = next((t for t in ok + bad if t["icao"].upper() == hl), None)
     hl_attr = f' data-hl="{hs["slot"]}" data-hlk="{e(hs["icao"])}"' if hs else ""
@@ -708,6 +958,37 @@ def render(rep: dict, *, theme="light", lang="ru", cur="EUR", rate=1.0,
             f'<style>{css_text}{CSS}</style></head>'
             f'<body class="doc{" light" if theme == "light" else ""}" style="margin:0"{hl_attr}>'
             f'{toolbar}<div class="wrap">{body}</div>{JS}</body></html>')
+
+
+def _lease_source(D: Doc, aircraft: dict) -> str:
+    T = D.T
+    obs = aircraft.get("lease_observation") or {}
+    if not obs.get("applied") or obs.get("icao") != aircraft["icao"]:
+        if aircraft.get("status") == "ok" and (aircraft.get("prov") or {}).get("lease") == "default":
+            return f'{T("Лизинг")} · {T("заготовка")}'
+        return ""
+
+    links = []
+    for ref in lease_references(aircraft):
+        label = e(ref["label"])
+        if ref["url"]:
+            label = f'<a href="{e(ref["url"])}" target="_blank" rel="noopener">{label}</a>'
+        links.append(label)
+    if not links:
+        links.append(T("источник"))
+        if obs.get("month"):
+            links.append(e(obs["month"]))
+
+    currency = e(obs.get("currency") or "")
+    amount = D.n(obs.get("low"))
+    if obs.get("low") != obs.get("high"):
+        amount += f'–{D.n(obs.get("high"))}'
+    details = [T("Лизинг"), ", ".join(links), f'{amount} {currency}/{T("мес")}']
+    fx = obs.get("fx") or {}
+    if currency != "EUR" and fx.get("rate"):
+        details.append(f'1 EUR = {e(str(fx["rate"]))} {currency}')
+        details.extend(e(fx[key]) for key in ("date", "source") if fx.get(key))
+    return " · ".join(details)
 
 
 def _specs_section(D: Doc, types: list) -> str:
@@ -733,39 +1014,9 @@ def _specs_section(D: Doc, types: list) -> str:
     out, grp = [], None
     # Своё: из справочника проекта — то, с чем считал расчёт.
     g = lambda t, k: (t.get("geom") or {}).get(k)               # noqa: E731
-    def lease_display(t):
-        shown = D.money(t.get("lease_eur_month"))
-        obs = t.get("lease_observation") or {}
-        if obs.get("applied"):
-            label = e(obs.get("publisher") or T("источник"))
-            url = obs.get("source") or ""
-            if url.startswith(("https://", "http://")):
-                label = f'<a href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
-            if obs.get("sources"):
-                refs = []
-                for row in obs["sources"]:
-                    url = row["source"]
-                    name = e(row.get("publisher") or url)
-                    if url.startswith(("https://", "http://")):
-                        name = f'<a href="{e(url)}" target="_blank" rel="noopener">{name}</a>'
-                    refs.append(f'{name} ({e(row["month"])})')
-                label = ", ".join(refs)
-            fx = obs.get("fx") or {}
-            detail = f'{label} · {e(obs.get("month"))}'
-            detail += f' · {D.n(obs.get("low"))}'
-            if obs.get("low") != obs.get("high"):
-                detail += f'–{D.n(obs.get("high"))}'
-            detail += f' {e(obs.get("currency"))}/{T("мес")}'
-            if obs.get("currency") != "EUR" and fx.get("rate"):
-                detail += f' · 1 EUR = {e(str(fx["rate"]))} {e(obs.get("currency"))}'
-                detail += f' · {e(fx.get("date") or "")} · {e(fx.get("source") or "")}'
-            shown += f'<br><span class="sm">{detail}</span>'
-        elif (t.get("prov") or {}).get("lease") == "default":
-            shown += f' <span class="sm">{T("заготовка")}</span>'
-        return shown
     own = [(T("Кресел в расчёте"), lambda t: t.get("seats")),
            (T("Взлётная масса в расчёте, т"), lambda t: D.n(g(t, "mtow"), 1) if g(t, "mtow") else None),
-           (T("Лизинг в расчёте, в месяц"), lease_display),
+           (T("Лизинг в расчёте, в месяц"), lambda t: D.money(t.get("lease_eur_month"))),
            (T("Налёт в расчёте, ч/мес"), lambda t: D.n(t.get("util_h_month"))),
            (T("ТОиР: за час / за цикл"), lambda t: f'{D.money((t.get("rates") or {}).get("maint_fh"))} / '
                                                     f'{D.money((t.get("rates") or {}).get("maint_fc"))}')]
@@ -800,11 +1051,13 @@ def _specs_section(D: Doc, types: list) -> str:
             i += 1
     out = body
     miss = [t["short"] for t in types if not t.get("specs")]
-    return (f'<section><div class="sec-head"><h2>{T("Лётно-технические характеристики")}</h2><p>'
+    return (f'<section><div class="sec-head"><h2 id="specs-heading">{T("Лётно-технические характеристики")}</h2><p>'
             f'{T("Сверху — с чем считал расчёт; ниже — таблицы обзоров, значения как в обзоре, пунктир — оценка.")}'
             f'{" " + T("Точка — лучшее в строке.") if one_review else " " + T("Типы из разных обзоров: лучшее в строке не отмечается.")}'
             f'{" " + T("Нет в обзорах:") + " " + e(", ".join(miss)) + "." if miss else ""}</p></div>'
-            f'<div class="tblwrap"><table><thead><tr><th>{T("Параметр")}</th>{head}</tr></thead>'
+            '<div class="tblwrap" tabindex="0" role="region" aria-labelledby="specs-heading">'
+            f'<table class="specs"><colgroup><col class="spec-label"><col span="{len(types)}"></colgroup>'
+            f'<thead><tr><th>{T("Параметр")}</th>{head}</tr></thead>'
             f'<tbody>{"".join(out)}</tbody></table></div></section>')
 
 
@@ -905,10 +1158,12 @@ def _plan_section_fleet(D: Doc, rep: dict, ok: list) -> str:
     sv = share_volume(rep)
     sh = (f' {T("Это")} {D.pct(sv["planned"] / sv["market"], 1)} {T("нынешнего потока пар")}'
           f' ({D.n(sv["planned"])} {T("из")} {D.n(sv["market"])} {T("пасс./мес")}).') if sv and sv["market"] else ""
+    if (rep.get("context", {}).get("inputs") or {}).get("pick_demand"):
+        explanation = T("Пассажиров ограничивают доля рынка, частоты конкурентов, вместимость и лимиты обоих плеч.")
+    else:
+        explanation = T("Борты и рейсы — как на витрине сети: заданное число бортов каждого типа, частоты — заданные, остальные разложены на остаток часов парка; пассажиров на рейс — по загрузке, не больше, чем борт поднимет на плече.") + sh
     head = (f'<div class="assume"><div class="kv">{"".join(f"<div><span>{k}</span><b>{v}</b></div>" for k, v in kv)}</div>'
-            f'<p class="small" style="margin:8px 0 0">'
-            f'{T("Борты и рейсы — как на витрине сети: заданное число бортов каждого типа, частоты — заданные, остальные разложены на остаток часов парка; пассажиров на рейс — по загрузке, не больше, чем борт поднимет на плече.")}'
-            f'{sh}</p></div>')
+            f'<p class="small" style="margin:8px 0 0">{explanation}</p></div>')
     return _plan_body(D, rep, ok, head, fleet=True)
 
 
@@ -1001,13 +1256,43 @@ def _sweep_section(D: Doc, rep: dict, ok: list) -> str:
             f'{lead} {D.cur}; '
             f'{T("точка — лучший тип в строке, красным — убыток.")}</p></div>'
             f'<div class="tblwrap"><table><thead><tr><th>{T("Цена к рынку")}</th>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
-            f'<p class="small">{T("Лучшая цена по итогу:")} {best_p}.</p>'
+            f'<p class="small">{T("При фиксированном числе пассажиров повышение цены всегда увеличивает выручку.") if fleet else T("Лучшая цена по итогу:") + " " + best_p + "."}</p>'
             f'<h3 style="margin-top:24px">{T("Тонкий и толстый рынок")}</h3>'
             f'<p class="small">{thick}</p>'
             f'<div class="tblwrap"><table><thead><tr><th>{T("Доля потока")}</th>{th2}</tr></thead><tbody>{"".join(trs2)}</tbody></table></div></section>')
 
 
 JS = '<div id="tip" hidden></div><script>(function(){\nvar b=document.body,tip=document.getElementById("tip"),slot={};\ndocument.querySelectorAll("[data-pick]").forEach(function(x){slot[x.dataset.pick]=x.dataset.t});\nfunction links(k){document.querySelectorAll("a.go,input[name=hl]").forEach(function(a){\n if(a.tagName==="INPUT"){a.value=k||"";return}var u=new URL(a.href,location.href);\n if(k)u.searchParams.set("hl",k);else u.searchParams.delete("hl");a.href=u.pathname+u.search});\n var u=new URL(location.href);if(k)u.searchParams.set("hl",k);else u.searchParams.delete("hl");\n history.replaceState(null,"",u.pathname+u.search);\n document.querySelectorAll(".tb .chip").forEach(function(c){c.classList.toggle("on",c.dataset.pick===k)})}\nfunction pick(k){if(!k||b.dataset.hlk===k){delete b.dataset.hl;delete b.dataset.hlk;links("");return}\n b.dataset.hl=slot[k];b.dataset.hlk=k;links(k)}\ndocument.addEventListener("click",function(ev){var x=ev.target.closest("[data-pick]");\n if(x){ev.preventDefault();pick(x.dataset.pick)}});\ndocument.addEventListener("mousemove",function(ev){var x=ev.target.closest("[data-tip]");\n if(!x){tip.hidden=true;return}tip.textContent=x.dataset.tip;tip.hidden=false;\n var w=tip.offsetWidth,h=tip.offsetHeight,l=ev.clientX+14,t=ev.clientY+14;\n if(l+w>innerWidth-8)l=ev.clientX-w-14;if(t+h>innerHeight-8)t=ev.clientY-h-14;\n tip.style.left=l+"px";tip.style.top=t+"px"});\n})();</script>'
+
+
+TRIAL_SCRIPT = '''<script>
+(() => {
+  const form=document.getElementById("fleet-inputs"), trial=document.querySelector("[data-trial]");
+  if (!form) return;
+  form.addEventListener("submit",ev=>{
+    if (ev.submitter?.dataset.mode) form.elements.namedItem("comparison").value=ev.submitter.dataset.mode;
+  });
+  if (!trial) return;
+  const set = form.elements.namedItem("tset") || document.createElement("input");
+  if (!set.name) { set.type="hidden"; set.name="tset"; form.append(set); }
+  const code=trial.dataset.trial;
+  const rows=set.value.split("|").filter(Boolean);
+  const own=rows.find(v=>v.startsWith(code+":"));
+  const keys=own ? own.slice(code.length+1).split(";") : [];
+  const old=keys.find(k=>k.startsWith("lease="));
+  if (old) trial.value=Number((Number(old.slice(6))*Number(trial.dataset.rate)).toFixed(2));
+  const initial=trial.value;
+  form.addEventListener("submit",()=>{
+    if (trial.value===initial) return;
+    const updated=keys.filter(k=>!k.startsWith("lease="));
+    if (trial.value!=="") updated.push("lease="+(trial.valueAsNumber/Number(trial.dataset.rate)));
+    const other=rows.filter(v=>v!==own);
+    if (updated.length) other.push(code+":"+updated.join(";"));
+    set.value=other.join("|");
+  });
+})();
+</script>
+'''
 
 
 def toolbar(D: Doc, query: dict, a: dict, types: list | None = None, share_hint: str = "") -> str:
@@ -1031,22 +1316,26 @@ def toolbar(D: Doc, query: dict, a: dict, types: list | None = None, share_hint:
     mode = (f'<label>{T("Режим")}<select name="mode" onchange="this.form.submit()">'
             f'<option value="fleet"{" selected" if fleet else ""}>{T("Мой парк")}</option>'
             f'<option value="share"{"" if fleet else " selected"}>{T("Доля рынка")}</option></select></label>')
+    if query.get("plans"):
+        mode = '<input type="hidden" name="mode" value="fleet">'
+    lf_label = T("Предел загрузки") if fleet and query.get("pick_share") else (
+        T("Загрузка") if fleet else T("Плановая загрузка"))
     share_only = ("" if fleet else
                   f'{fld("share", T("Доля потока"), round(a["share"] * 100, 1), "0.5", "%", sub=share_hint)}')
     share_tail = ("" if fleet else
                   f'{fld("elasticity", T("Эластичность"), a["elasticity"], "0.1")}'
                   f'{fld("min_freq", T("Рейсов в неделю не меньше"), a["min_freq"], "1")}'
                   f'{fld("reserve", T("Резерв парка"), round(a["reserve"] * 100), "1", "%")}')
-    return (f'<form class="tb noprint" method="get" action="/report">{hidden}{hidden_hl}{mode}'
+    return (f'<form id="fleet-inputs" class="tb noprint" method="get" action="/report">{hidden}{hidden_hl}{mode}'
             f'{share_only}'
             f'{fld("price", T("Цена к рынку"), a["price"], "0.01", "×")}'
             f'{fld("fare_conv", T("Чек к минимуму"), "" if a.get("fare_conv") is None else a["fare_conv"], "0.01", "×", T("авто"))}'
-            f'{fld("lf_target", T("Загрузка") if fleet else T("Плановая загрузка"), round(a["lf_target"] * 100), "1", "%")}'
+            f'{fld("lf_target", lf_label + ", %", round(a["lf_target"] * 100, 4), "any", "%")}'
             f'{share_tail}'
             f'<button class="go">{T("Пересчитать")}</button>'
             f'<a class="go" href="/api/fleetreport.pdf?{e(qs)}">PDF</a>'
             f'<a class="go" href="/api/fleetreport.xlsx?{e(qs)}">Excel</a>{chips}</form>'
-            f'<style>.tb{{display:flex;flex-wrap:wrap;gap:22px 14px;align-items:flex-end;padding:12px 24px 24px;'
+            f'<style>.tb{{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:10px max(16px,calc((100% - 1072px)/2));'
             f'border-bottom:1px solid var(--d-rule);background:var(--d-card);position:sticky;top:0;z-index:5}}'
             f'.tb label{{display:flex;flex-direction:column;font-size:11.5px;color:var(--d-ink2);gap:3px}}'
             f'.tb input,.tb select{{width:88px;background:var(--d-paper);color:var(--d-ink);border:1px solid var(--d-rule);'
@@ -1056,8 +1345,13 @@ def toolbar(D: Doc, query: dict, a: dict, types: list | None = None, share_hint:
             f'.tb label{{position:relative}}.tb label small{{position:absolute;top:100%;left:0;margin-top:3px;'
             f'font-size:11px;color:var(--d-ink2);white-space:nowrap}}'
             f'.tb select{{width:auto}}.tb .go:hover{{border-color:var(--t1)}}.tb .hlrow{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;'
-            f'width:100%;font-size:11.5px;color:var(--d-ink2)}}.tb .chip{{border:1px solid var(--d-rule);border-radius:12px;'
+            f'align-self:center;font-size:12px;color:var(--d-ink2)}}.tb .chip{{border:1px solid var(--d-rule);border-radius:12px;'
             f'padding:2px 10px;color:var(--d-ink);text-decoration:none;font:12px var(--sans)}}'
             f'.tb .chip.on{{background:var(--d-ink);color:var(--d-paper)}}'
             f'@media (max-width:640px){{.tb{{padding:10px 16px;position:static}}'
-            f'.tb input{{width:72px}}}}</style>')
+            f'.tb input{{width:72px}}'
+            f'.tb:has([name=pick_share]){{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}}'
+            f'.tb:has([name=pick_share]) label{{grid-column:span 3}}'
+            f'.tb:has([name=pick_share]) :is(input,select){{width:100%;box-sizing:border-box;min-height:34px}}'
+            f'.tb:has([name=pick_share]) .go{{grid-column:span 2;text-align:center;padding:8px 1px}}'
+            f'.tb:has([name=pick_share]) .hlrow{{grid-column:1/-1}}.tb:has([name=plans]) label{{grid-column:span 2;min-width:0}}}}</style>')

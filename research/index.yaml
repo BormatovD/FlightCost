@@ -5,6 +5,55 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: demand-series-10-2026-11
+    category: forecast-series
+    date: '2026-12-06'
+    report: demand-series-2026-11/10/report.html
+    lang: ru
+    title:
+      ru: № 10 · Помогают ли доход и цена билета прогнозировать спрос?
+      en: No. 10 · Do income and fares improve demand forecasts?
+      de: Nr. 10 · Helfen Einkommen und Ticketpreise bei der Nachfrageprognose?
+    lede:
+      ru: Чтобы оценить долю летавших в 2024 году по 27 территориям Бразилии, сравнили прогнозы по доходу и тарифу с
+        простым повторением доли 2023 года. Ошибка простого ориентира составила 0,24 процентного пункта, модели дохода
+        — 0,47. Варианты с ценой дали 0,48 и 0,54. Разбираем, почему результат меняется, если начать с прошлогодней доли
+        и оценивать только её изменение.
+      en: To estimate the share of residents who flew in 2024 across 27 Brazilian areas, we compared income- and fare-based
+        forecasts with carrying forward the 2023 survey share. The simple benchmark missed by 0.24 percentage points
+        on average, against 0.47 for the income model. The two fare variants came in at 0.48 and 0.54. We look at what
+        happens when we start from last year’s share and model only the change.
+      de: Für 27 brasilianische Gebiete haben wir den Anteil der Flugreisenden 2024 geschätzt. Modelle mit Einkommen
+        und Tarifen traten gegen eine einfache Fortschreibung des Anteils von 2023 an. Der mittlere Fehler lag bei 0,24
+        Prozentpunkten für die Fortschreibung und bei 0,47 für das Einkommensmodell. Die Varianten mit Ticketpreis kamen
+        auf 0,48 und 0,54. Wir zeigen auch, was passiert, wenn man beim Vorjahresanteil ansetzt und nur dessen Veränderung
+        schätzt.
+    tags:
+      ru:
+      - пассажирский спрос
+      - исследовательская серия
+      en:
+      - passenger demand
+      - research series
+      de:
+      - Passagiernachfrage
+      - Forschungsreihe
+    calc: planned
+    calc_note:
+      ru: Историческая проверка вклада дохода и тарифов в прогноз спроса.
+      en: Historical test of what income and fares add to a demand forecast.
+      de: Historische Prüfung des Beitrags von Einkommen und Ticketpreisen zur Nachfrageprognose.
+    site_chrome: true
+    assets:
+    - annual-traffic-changes.csv
+    - brazil-backtest-audit.json
+    - brazil-backtest-scores.csv
+    - brazil-backtest-states.csv
+    - brazil-return-fares.csv
+    - forecast-country-basis.csv
+    - income-horizons-scores.csv
+    - income-horizons-sources.json
+    - traffic-growth-drivers.csv
   - slug: demand-series-09-2026-11
     category: forecast-series
     date: '2026-12-02'
@@ -418,33 +467,6 @@ items:
       - macro-backtest.csv
       - route-entry-by-history.csv
       - verification.csv
-  - slug: demand-series-10-2026-11
-    category: forecast-series
-    date: '2026-11-17'
-    report: demand-series-2026-11/planned.html
-    calc: planned
-    calc_note: *id001
-    lang: ru
-    title:
-      ru: №10 · Доход на горизонтах 3, 5 и 10 лет
-      en: No. 10 · Income over 3, 5 and 10 years
-      de: Nr. 10 · Einkommen über 3, 5 und 10 Jahre
-    lede:
-      ru: Статья запланирована к релизу.
-      en: Article planned for release
-      de: Artikel zur Veröffentlichung vorgesehen
-    tags:
-      ru:
-      - пассажирский спрос
-      - исследовательская серия
-      en:
-      - passenger demand
-      - research series
-      de:
-      - Passagiernachfrage
-      - Forschungsreihe
-    planned_release: true
-    hide_from_feed: true
   - slug: demand-series-11-2026-11
     category: forecast-series
     date: '2026-11-17'
@@ -704,9 +726,9 @@ items:
       en: "Aircraft lease rates, market values and flight costs"
       de: "Leasingraten für Flugzeuge, Marktwerte und Flugkosten"
     lede:
-      ru: "Цены самолётов Airbus и Boeing по публикациям, диапазоны лизинга 2026 года, четыре исторических графика и пример стоимости владения на рейс."
-      en: "Published Airbus and Boeing appraisals, 2026 lease ranges, four history charts and an illustrative ownership cost per flight."
-      de: "Veröffentlichte Airbus- und Boeing-Bewertungen, Leasingspannen 2026, vier historische Diagramme und ein Beispiel der Besitzkosten je Flug."
+      ru: "Ставки лизинга A320neo и A321neo по оценкам IBA за I квартал 2026 года, историческая оценка ATR 72-600 от TrueNoord и расчёт лизинга на рейс."
+      en: "IBA’s Q1 2026 lease rates for new A320neo and A321neo aircraft, TrueNoord’s historical ATR 72-600 estimate and leasing cost per flight."
+      de: "IBA-Leasingraten für neue A320neo und A321neo im 1. Quartal 2026, historische ATR-72-600-Schätzung von TrueNoord und Leasingkosten je Flug."
     tags:
       ru: [стоимость ВС, лизинг, возраст, исследование]
       en: [aircraft value, leasing, age, research]
@@ -928,9 +950,9 @@ items:
       en: "Aircraft maintenance cost per block hour from Form 41"
       de: "Kosten der Flugzeugwartung pro Blockstunde nach Form 41"
     lede:
-      ru: "Прямые затраты на ТОиР за блок-час для 53 типов ВС по Form 41 перевозчиков США за 1991–2025 годы. Как учитывать накладные и сравнивать затраты с ценами из каталогов."
-      en: "Compare direct maintenance costs per block hour for 53 aircraft types from US carriers’ 1991–2025 Form 41 filings. See how overheads and catalogue prices affect comparisons."
-      de: "Direkte Wartungskosten je Blockstunde für 53 Flugzeugtypen nach Form 41 der US-Fluggesellschaften von 1991 bis 2025. Mit Hinweisen zu Gemeinkosten und Katalogpreisen."
+      ru: "Прямые и полные затраты на ТОиР A320neo и A321neo за блок-час по Form 41 перевозчиков США за 2025 год. Модель по 53 типам на данных за 1991–2025 годы."
+      en: "Direct and total maintenance costs per block hour for the A320neo and A321neo from 2025 U.S. airline Form 41 filings. Modelled rates for 53 types from 1991–2025 data."
+      de: "Direkte und gesamte Wartungskosten je Blockstunde für A320neo und A321neo aus den Form-41-Meldungen der US-Airlines für 2025. Modell für 53 Typen auf Basis der Daten von 1991–2025."
     tags:
       ru: [ТОиР, Form 41, двигатели, инфляция]
       en: [maintenance, Form 41, engines, inflation]

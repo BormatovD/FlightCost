@@ -1,10 +1,32 @@
 """Indexable illustration of the airline network calculator."""
 
+import json
+
 from . import seo
+from .probe import probe_url
 
 # Recorded from Context.network on the 2026-11-28 data snapshot. The
 # assumptions needed to rerun the comparison are shown on the page.
-FLEET_HOURS = 2 * 200
+EXAMPLE_FRAGMENT = "network-example=fra-a320"
+EXAMPLE_STATE = {
+    "airports": ["FRA", "BCN", "MAD"],
+    "base": "FRA",
+    "ac": "A320",
+    "layout": "own",
+    "seats": 180,
+    "fleet": 2,
+    "util": 200,
+    "window_h": 17,
+    "lease_eur": 250_000,
+    "month": 11,
+    "currency": "EUR",
+    "lf": 0.8,
+    "fare_conv": 1.25,
+    "fare_mult": 1,
+    "freqs": {"FRA-BCN": 7, "FRA-MAD": 7, "BCN-MAD": 0},
+    "fares_eur": {"FRA-BCN": 110, "BCN-FRA": 110, "FRA-MAD": 115, "MAD-FRA": 115},
+}
+FLEET_HOURS = EXAMPLE_STATE["fleet"] * EXAMPLE_STATE["util"]
 BLOCK_HOURS = (282.34469847761204, 337.69931486191666)
 BALANCE_EUR = (-385894.68297216855, -345537.6613439722)
 BREAK_EVEN_LF = (98.2077178034177, 93.47429378080232)
@@ -17,6 +39,7 @@ COPY = {
         "intro": "Калькулятор FlightCost оценивает, сколько часов займут рейсы, сколько останется у парка и при какой загрузке сеть покроет расходы.",
         "open": "Открыть калькулятор сети",
         "example": "Два Airbus A320 из Франкфурта",
+        "open_example": "Открыть готовый сценарий",
         "setup": ("База — Франкфурт (FRA / EDDF). Два самолёта по 180 кресел выполняют по одному рейсу туда и обратно в день в Барселону "
                   "(BCN / LEBL) и Мадрид (MAD / LEMD). В сценарии сравнения добавляем три рейса туда и обратно в неделю в Барселону."),
         "table": ("Показатель", "Исходная сеть", "Дополнительные рейсы в Барселону"),
@@ -49,6 +72,7 @@ COPY = {
         "intro": "The FlightCost calculator estimates how many hours your flights use, how much time the fleet has left and what load factor the network needs to break even.",
         "open": "Open the network calculator",
         "example": "Two Airbus A320s based in Frankfurt",
+        "open_example": "Open the worked scenario",
         "setup": ("The two 180-seat aircraft are based at Frankfurt (FRA / EDDF). Each route has one daily round trip, to Barcelona "
                   "(BCN / LEBL) and to Madrid (MAD / LEMD). In the second scenario, we add three weekly round trips to Barcelona."),
         "table": ("Metric", "Baseline", "Extra Barcelona flights"),
@@ -80,6 +104,7 @@ COPY = {
         "intro": "Der FlightCost-Rechner zeigt, wie viele Stunden die Flüge beanspruchen, welche Kapazität der Flotte noch frei ist und bei welcher Sitzplatzauslastung das Netz seine Kosten deckt.",
         "open": "Streckennetz-Rechner öffnen",
         "example": "Zwei Airbus A320 ab Frankfurt",
+        "open_example": "Beispielszenario öffnen",
         "setup": ("Die beiden Maschinen mit je 180 Sitzen sind in Frankfurt (FRA / EDDF) stationiert. Nach Barcelona (BCN / LEBL) und nach "
                   "Madrid (MAD / LEMD) gibt es jeweils täglich einen Hin- und Rückflug. Im Vergleichsszenario kommen drei Hin- und Rückflüge pro Woche nach Barcelona hinzu."),
         "table": ("Kennzahl", "Ausgangsnetz", "Zusätzliche Barcelona-Flüge"),
@@ -110,16 +135,24 @@ COPY = {
 }
 
 
-def page(lang: str) -> str:
+def calc_example_data() -> str:
+    state = json.dumps(EXAMPLE_STATE, separators=(",", ":")).replace("</", "<\\/")
+    return (f'<script type="application/json" id="network-example" data-fragment="#{EXAMPLE_FRAGMENT}">'
+            f'{state}</script>')
+
+
+def page(lang: str, *, probe: bool = False) -> str:
     t = COPY[lang]
 
     def n(value: float, digits: int = 0) -> str:
         return seo.num(value, lang, digits)
 
     pct = "%" if lang == "en" else " %"
+    bcn = EXAMPLE_STATE["freqs"]["FRA-BCN"]
+    mad = EXAMPLE_STATE["freqs"]["FRA-MAD"]
     values = [
-        ("7", "10"),
-        ("7", "7"),
+        (n(bcn), n(bcn + 3)),
+        (n(mad), n(mad)),
         tuple(n(h, 1) for h in BLOCK_HOURS),
         tuple(n(FLEET_HOURS - h, 1) for h in BLOCK_HOURS),
         tuple(n(e) for e in BALANCE_EUR),
@@ -129,18 +162,24 @@ def page(lang: str) -> str:
     rows = "".join(f'<tr><th scope="row">{seo.esc(label)}</th>'
                    f'<td class="r">{seo.esc(a)}</td><td class="r">{seo.esc(b)}</td></tr>'
                    for label, (a, b) in zip(t["rows"], values, strict=True))
-    inputs = "".join(f"<li>{seo.esc(step.format(lease=n(250000), conversion=n(1.25, 2)))}</li>"
-                     for step in t["inputs"])
+    input_values = {"lease": n(EXAMPLE_STATE["lease_eur"]), "conversion": n(EXAMPLE_STATE["fare_conv"], 2)}
+    inputs = "".join(f"<li>{seo.esc(step.format(**input_values))}</li>" for step in t["inputs"])
     result = t["result"].format(hours=n(BLOCK_HOURS[1] - BLOCK_HOURS[0], 1),
                                 balance=n(BALANCE_EUR[1] - BALANCE_EUR[0]))
     canonical = f"{seo.site()}/{lang}{seo.NETWORK_PATH}"
     metadata = seo.head(lang, t["title"], t["description"], canonical, seo.alternates(seo.NETWORK_PATH))
+    calc_url = f"/{lang}/calc?mode=net"
+    example_url = f"{calc_url}#{EXAMPLE_FRAGMENT}"
+    if probe:
+        calc_url = probe_url(calc_url)
+        example_url = probe_url(example_url)
     body = f"""
 <h1>{seo.esc(t["heading"])}</h1>
 <p class="lead">{seo.esc(t["intro"])}</p>
-<a class="cta" href="/{lang}/calc?mode=net">{seo.esc(t["open"])}</a>
+<a class="cta" href="{seo.esc(calc_url)}">{seo.esc(t["open"])}</a>
 <h2>{seo.esc(t["example"])}</h2>
 <p>{seo.esc(t["setup"])}</p>
+<a class="cta" href="{seo.esc(example_url)}">{seo.esc(t["open_example"])}</a>
 <div class="tw"><table><thead><tr>{header}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>{seo.esc(result)}</p>
 <h2>{seo.esc(t["repeat"])}</h2>

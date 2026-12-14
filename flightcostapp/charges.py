@@ -1014,13 +1014,14 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
                   or ctx[EVENT_COUNT_KEY[r.events]] != 0]
     candidates = [r for r in candidates if not LOCAL_MOVEMENT_TIMES.keys() <= r.when.keys()
                   or (ctx["landings"] and ctx["departures"])]
-    active = [r for r in candidates if r.matches(ctx)]
+    active = []
 
     # Правила, не сработавшие из-за неизвестного значения условия. Молча
     # их терять нельзя: статья исчезает из суммы, а сумма выглядит целой.
     unknown: dict[str, set] = {}
     for r in candidates:
-        if r in active:
+        if r.matches(ctx):
+            active.append(r)
             continue
         for k in r.unknown_keys(ctx):
             unknown.setdefault(k, set()).add(r.code)
@@ -1187,6 +1188,9 @@ def evaluate(rules: list[Rule], ctx: dict, fx=None,
             # говорило бы, что внутри, и первый, кто возьмёт поле по
             # названию, получил бы не то, что думает. Складывается на
             # месте — вычисленное объединение разойтись не может.
+            missing_by_code={code: sorted(k for group in (unknown, missing_basis)
+                                          for k, codes in group.items() if code in codes)
+                             for code in sorted(touched)},
             missing_data=by_origin.get("data", []),
             missing_input=by_origin.get("input", []),
             missing_derived=by_origin.get("derived", []),

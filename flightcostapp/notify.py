@@ -17,8 +17,10 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -28,25 +30,56 @@ from pathlib import Path
 SPOOL = Path(os.environ.get("FCA_SPOOL", "/srv/fca/spool"))
 LEVELS = ("info", "warn", "alert")
 QUIET_S = 1800
+MAX_DRAFTS_PER_MESSAGE = 256
+_TARIFF_DRAFT_NAME = re.compile(r"charges-[A-Z0-9]{4}-[0-9]{4}-[a-f0-9]{8,64}\.json")
+
+
+def tariff_draft_names(drafts: list[str] | tuple[str, ...]) -> tuple[str, ...]:
+    if not isinstance(drafts, (list, tuple)) or len(drafts) > MAX_DRAFTS_PER_MESSAGE:
+        raise ValueError(f"ожидается список не более чем из {MAX_DRAFTS_PER_MESSAGE} имён черновиков")
+    if any(not isinstance(name, str) or not _TARIFF_DRAFT_NAME.fullmatch(name) for name in drafts):
+        raise ValueError("ожидаются имена тарифных черновиков без путей")
+    return tuple(dict.fromkeys(drafts))
+
+
+def tariff_batch_filename(drafts: tuple[str, ...]) -> str:
+    fingerprint = sha256("\n".join(sorted(drafts)).encode("ascii")).hexdigest()
+    return f"tariff-batch-{fingerprint}.json"
 
 
 def post(text: str, *, level: str = "info", attach: str | None = None,
+         drafts: list[str] | tuple[str, ...] = (),
          spool: Path | None = None) -> Path:
+    drafts = tariff_draft_names(drafts)
+    if attach and drafts:
+        raise ValueError("укажите одиночное вложение или пачку тарифных черновиков")
     d = Path(spool or SPOOL)
     d.mkdir(parents=True, exist_ok=True)
     msg = {"text": text, "level": level if level in LEVELS else "info",
            "at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
     if attach:
         msg["attach"] = str(attach)
+    if drafts:
+        msg["drafts"] = drafts
     name = f"{time.time_ns()}-{uuid.uuid4().hex[:6]}.json"
     tmp = d / f".{name}.tmp"
+    destination = d / (tariff_batch_filename(drafts) if drafts else name)
     old = os.umask(0o007)
     try:
         tmp.write_text(json.dumps(msg, ensure_ascii=False), "utf-8")
-        tmp.replace(d / name)
+        if drafts:
+            try:
+                # Публикуем готовый файл, сохраняя первоначальный текст и состояние пачки.
+                os.link(tmp, destination)
+            except FileExistsError:
+                pass
+        else:
+            tmp.replace(destination)
     finally:
         os.umask(old)
-    return d / name
+        if drafts:
+            tmp.unlink(missing_ok=True)
+    return destination
 
 
 def unit_failed(unit: str, lines: int = 15) -> str:

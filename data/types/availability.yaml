@@ -327,20 +327,30 @@ types:
     price: "$18–28 млн"
     price_note: "2013–2018 г.в., оценка; лизинг ≈$230–260 тыс./мес"
   B39M:
-    name: 737 MAX 9 · MAX 10
-    full_name: "Boeing 737 MAX 9 · MAX 10"
-    tagline: "2018 / 2027 · LEAP-1B · 178–230 · MAX 10 — сертификат ожидается до конца 2026"
-    match: [B39M, B3XM]
+    name: 737 MAX 9
+    full_name: "Boeing 737 MAX 9"
+    tagline: "2018 · LEAP-1B · 178–220"
+    match: [B39M]
     review: mom
-    status: MAX 9 в серии; MAX 10 — 2027
+    status: MAX 9 в серии
     kind: production
     points:
       - "MAX 9 летает с 2018; после отрыва заглушки двери (Alaska 1282, январь 2024) FAA ограничило темп выпуска всей линии MAX."
+    price: "—"
+    price_note: "В обзоре цена указана для группы."
+  B3XM:
+    name: 737 MAX 10
+    full_name: "Boeing 737 MAX 10"
+    tagline: "LEAP-1B · 188–230 · сертификат ожидается до конца 2026"
+    match: [B3XM]
+    review: mom
+    status: "MAX 10 — первые поставки ожидаются в 2027 году"
+    kind: waiting
+    points:
       - "MAX 10: финальный сертификационный полёт выполнен, сертификат FAA ожидается до конца 2026; первые поставки — WestJet, Ryanair, United — весной 2027."
-      - "Ключевое: 230 кресел, но 3 300 миль — на 700 миль меньше A321neo и без ответа на XLR."
       - "Портфель MAX 10 — порядка 1 000 (United 167, Delta 100, Ryanair 150+, Alaska); задержка на 4+ года удержана скидками."
     price: "≈$58–65 млн"
-    price_note: "оценка по MAX 9 и ожидаемой премии за MAX 10; каталог 2019 — $128,9 / $134,9 млн"
+    price_note: "Оценка для группы с учётом ожидаемой премии за MAX 10."
   B752:
     name: 757-200
     full_name: "Boeing 757-200"

@@ -1,15 +1,16 @@
 """Public route examples rendered from dated FlightCost scenarios."""
 
-from math import fsum
+import json
+from math import fsum, isfinite
 from pathlib import Path
 from urllib.parse import urlencode
 
 import yaml
 
-from . import seo
+from . import arena_aircraft_example, seo
 from .fx import DISPLAY_CURRENCIES
 from .probe import PROBE_PARAM, PROBE_VALUE
-from .research import MONTHS, human_date
+from .research import MONTHS, asset_file, find, human_date, sitemap_ready
 
 ROOT = seo.ROUTES_PATH
 SNAPSHOT = yaml.safe_load(Path(__file__).with_name("route_cases.yaml").read_text(encoding="utf-8"))
@@ -158,6 +159,60 @@ def calc_links(lang: str) -> str:
     return f'<details class="more"><summary>{seo.esc(COPY[lang]["examples"])}</summary><ul>{links}</ul></details>'
 
 
+WORKED_EXAMPLE = {
+    "ru": ("Пример FRA–BCN", "{aircraft} · загрузка {load}% · {date}",
+           ("Себестоимость", "Тариф безубыточности"), "Источники", "Пересчёт по текущим данным."),
+    "en": ("FRA–BCN example", "{aircraft} · {load}% load factor · {date}",
+           ("Flight cost", "Break-even fare"), "Sources", "Uses current data."),
+    "de": ("Beispiel FRA–BCN", "{aircraft} · {load} % Auslastung · {date}",
+           ("Flugkosten", "Kostendeckender Tarif"), "Quellen", "Nutzt aktuelle Daten."),
+}
+
+
+def calc_worked_example(lang: str, *, probe: bool = False, show_snapshot: bool = True) -> str:
+    slug = "fra-bcn-a320"
+    case = find(slug)
+    if not case or not sitemap_ready(case):
+        return ""
+    heading, context, labels, sources, note = WORKED_EXAMPLE[lang]
+    case_link = f'<a href="/{lang}/research/{slug}">{seo.esc(sources)}</a>'
+    article = f'<a href="/{lang}/research/{slug}">{seo.esc(heading)}</a>'
+    if not show_snapshot:
+        return f'<p class="lede">{article}</p>'
+    fallback = f'<p class="lede calc-example">{article}</p>'
+    asset = asset_file(slug, "calculation.json")
+    if not asset:
+        return fallback
+    try:
+        snapshot = json.loads(asset[0].read_text(encoding="utf-8"))
+        scenario = snapshot["scenario"]
+        aircraft = scenario["aircraft"]
+        load = round(scenario["load_factor"] * 100)
+        month = scenario["month"]
+        inputs = {"o": scenario["origin"], "d": scenario["destination"], "ac": aircraft,
+                  "load": load, "month": month, "cur": "EUR"}
+        dated_context = context.format(aircraft=aircraft, load=load, date=human_date(scenario["as_of"], lang))
+        values = (float(snapshot["cost_total_eur"]), float(snapshot["breakeven_fare_eur"]))
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        return fallback
+    if not (40 <= load <= 100 and isinstance(month, int) and 1 <= month <= 12
+            and all(isfinite(value) and value >= 0 for value in values)):
+        return fallback
+    if probe:
+        inputs[PROBE_PARAM] = PROBE_VALUE
+    calc_href = seo.esc(f"/{lang}/calc?{urlencode(inputs)}")
+    metrics = "".join(
+        f'<div><dt aria-label="{seo.esc(full_label)}" title="{seo.esc(full_label)}">'
+        f'{seo.esc(label)}</dt><dd>{seo.num(value, lang, 0)} EUR</dd></div>'
+        for label, full_label, value in zip(labels, COPY[lang]["kpis"][:2], values, strict=True)
+    )
+    return (f'<section class="calc-example" aria-labelledby="calc-example-title">'
+            f'<details><summary id="calc-example-title">{seo.esc(heading)} · {seo.esc(human_date(scenario["as_of"], lang))}</summary><p>{seo.esc(dated_context)}</p>'
+            f'<dl>{metrics}</dl>'
+            f'<a class="btn" target="_blank" rel="noopener" href="{calc_href}">{seo.esc(COPY[lang]["repeat"])} · FRA–BCN ↗</a>'
+            f'<p class="calc-example-note">{seo.esc(note)} {case_link}</p></details></section>')
+
+
 def _month(month: int, lang: str) -> str:
     return (RU_MONTHS if lang == "ru" else MONTHS[lang])[month - 1]
 
@@ -216,6 +271,11 @@ def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> st
     calc_query = urlencode({"o": origin, "d": destination, "ac": case["aircraft"],
                             "load": SNAPSHOT["load"], "month": SNAPSHOT["month"], "cur": currency} | probe_args)
     repeat_href = seo.esc(f"/{lang}/calc?{calc_query}")
+    comparison = ""
+    if slug == arena_aircraft_example.ROUTE_SLUG:
+        href = seo.esc(arena_aircraft_example.guide_href(lang, probe=probe))
+        label = seo.esc(arena_aircraft_example.LINK_LABEL[lang])
+        comparison = f'<p><a href="{href}">{label}</a></p>'
     scenario = text["scenario"].format(aircraft=f'{aircraft} ({case["aircraft"]})', load=SNAPSHOT["load"],
                                       passengers=case["passengers"], seats=case["seats"])
     inputs = text["inputs"].format(month=_month(SNAPSHOT["month"], lang),
@@ -257,6 +317,7 @@ def page(lang: str, slug: str, currency: str = "", *, probe: bool = False) -> st
 <div class="kpis route-kpis">{kpis}</div>
 <a class="cta" href="{repeat_href}">{seo.esc(text["repeat"])}</a>
 <p class="dim">{seo.esc(text["repeat_note"])}</p>
+{comparison}
 <h2>{seo.esc(text["breakdown"])}</h2>
 <div class="tw"><table><thead><tr>
 <th scope="col">{seo.esc(text["columns"][0])}</th><th scope="col">{seo.esc(currency)}</th>

@@ -51,6 +51,18 @@ class Geometry(unittest.TestCase):
         for a, b in zip(r.waypoints, r.waypoints[1:]):
             self.assertFalse(D._arc_blocked(a, b, rr), f"участок {a}–{b} входит в зону")
 
+    def test_cached_arcs_are_scoped_to_exact_geometry(self):
+        D._visibility.cache_clear()
+        first = D.detour(W, E, BOX)
+        self.assertEqual(D.detour(W, E, BOX), first)
+        self.assertEqual(D._visibility.cache_info().hits, 1)
+        larger = {"XXXX": [[(40, 20), (55, 20), (55, 30), (40, 30), (40, 20)]]}
+        changed = D.detour(W, E, larger)
+        self.assertNotEqual(first.waypoints, changed.waypoints)
+        self.assertEqual(D._visibility.cache_info().misses, 2)
+        D._visibility.cache_clear()
+        self.assertEqual(D.detour(W, E, larger), changed)
+
     def test_buffer_is_respected(self):
         r = D.detour(W, E, BOX, buffer_km=40)
         rr = rings(BOX)[0]

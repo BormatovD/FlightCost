@@ -88,3 +88,124 @@ class TicketRouteRejection(unittest.TestCase):
             self.assertCountEqual(outcomes, [('unsupported_route', 0), ('http_400', 0),
                                              ('http_400', 0), ('empty', 0)])
             self.assertNotIn('TestCredential', output.getvalue() + ''.join(snapshots))
+
+
+
+class StreamingIngest(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.state = Path(temp.name)
+        self.spool = self.state / 'spool'
+        for stream in observe.STREAMS:
+            (self.spool / stream).mkdir(parents=True)
+        self.tickets = self.spool / 'tickets'
+
+    def run_import(self):
+        with redirect_stdout(StringIO()) as output:
+            observe.ingest(self.state, self.spool)
+        return json.loads(output.getvalue())['ingested']
+
+    def stats(self):
+        with closing(observe.connect(self.state / 'staging.sqlite3')) as db:
+            return db.execute('SELECT phase,count(*) FROM handoff GROUP BY phase ORDER BY phase').fetchall()
+
+    def test_ticket_totals_match_live_counts_and_survive_retries(self):
+        from flightcostapp.admin_status import _ticket_evidence
+
+        path = self.state / 'staging.sqlite3'
+        self.run_import()
+
+        def panel():
+            result = _ticket_evidence(path)
+            return tuple(result[k] for k in ('checked', 'with_prices', 'observations'))
+
+        with closing(observe.connect(path)) as db:
+            def totals():
+                return db.execute('SELECT checked,with_prices,observations FROM ticket_totals').fetchone()
+
+            self.assertEqual(totals(), (0, 0, 0))
+            with db:
+                db.executemany('INSERT INTO handoff(stream,filename,phase,target,rows) VALUES (?,?,?,?,?)', [
+                    ('tickets', 'a', 'staged', 'SAT-ORD', 3), ('tickets', 'b', 'staged', 'SAT-ORD', 2),
+                    ('tickets', 'c', 'staged', 'ORD-SAT', 0), ('tickets', 'd', 'rejected', '', 0),
+                    ('charges', 'e', 'staged', 'other', 2),
+                ])
+            self.assertIsNone(totals())
+            self.assertEqual(panel(), (2, 1, 5))
+            self.run_import()
+            self.assertEqual(totals(), panel())
+            # With a summary present the reader must not scan the history.
+            statements = []
+            with closing(observe.connect(path)) as reader:
+                reader.set_trace_callback(statements.append)
+                with patch('flightcostapp.admin_status._readonly', return_value=reader):
+                    self.assertEqual(panel(), (2, 1, 5))
+            self.assertTrue(any('FROM ticket_totals' in sql for sql in statements))
+            self.assertFalse(any('GROUP BY target' in sql for sql in statements))
+            with db:
+                db.execute("UPDATE handoff SET rows=1 WHERE filename='c'")
+            self.assertIsNone(totals())
+            self.run_import()
+            self.assertEqual(totals(), (2, 2, 6))
+            with db:
+                db.execute("DELETE FROM handoff WHERE filename='a'")
+            self.assertIsNone(totals())
+            self.assertEqual(panel(), (2, 2, 3))
+            self.run_import()
+            self.assertEqual(totals(), (2, 2, 3))
+
+    def test_scans_incrementally_and_preserves_known_and_invalid_entries(self):
+        for i in range(7):
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'SAT-ORD', 'empty', [])
+        (self.tickets / '.writing-temp').write_text('unfinished')
+        (self.tickets / ('0' * 32 + '.json')).write_text('invalid')
+        with patch.object(observe, 'SCAN_BATCH', 3), patch.object(observe, 'COMMIT_ROWS', 2):
+            self.assertEqual(self.run_import(), {'tickets:staged': 7, 'tickets:rejected': 1})
+            with patch.object(observe, 'read_regular', side_effect=AssertionError('reopened a known file')):
+                self.assertEqual(self.run_import(), {})
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'ORD-SAT', 'empty', [])
+            self.assertEqual(self.run_import(), {'tickets:staged': 1})
+        self.assertEqual(self.stats(), [('rejected', 1), ('staged', 8)])
+
+    def test_interruption_preserves_committed_progress_and_uses_byte_limit(self):
+        for i in range(6):
+            observe.publish(self.tickets, 'tickets', observe.utc_now(), 'SAT-ORD', 'empty', [])
+        read = observe.read_regular
+        seen = []
+
+        def interrupt(path, limit):
+            if len(seen) == 3:
+                raise InterruptedErrorForTest()
+            seen.append(path.name)
+            return read(path, limit)
+
+        class InterruptedErrorForTest(RuntimeError):
+            pass
+
+        with patch.object(observe, 'COMMIT_BYTES', 1), patch.object(observe, 'read_regular', interrupt):
+            with self.assertRaises(InterruptedErrorForTest):
+                self.run_import()
+        self.assertEqual(self.stats(), [('staged', 3)])
+        self.assertEqual(self.run_import(), {'tickets:staged': 3})
+        self.assertEqual(self.stats(), [('staged', 6)])
+
+    def test_bounded_scan_does_not_read_ahead_into_later_batches(self):
+        class Entries:
+            def __enter__(self):
+                return iter(self)
+
+            def __exit__(self, *exc):
+                pass
+
+            def __iter__(self):
+                yield Path('a' * 32 + '.json')
+                yield Path('b' * 32 + '.json')
+                raise AssertionError('eager directory traversal')
+
+        with closing(observe.connect(':memory:')) as db:
+            observe.initialize_staging(db)
+            with patch.object(observe.os, 'scandir', return_value=Entries()), patch.object(observe, 'SCAN_BATCH', 2):
+                paths = observe.pending_files(db, self.tickets, 'tickets')
+                self.assertEqual(next(paths).name, 'a' * 32 + '.json')
+                paths.close()

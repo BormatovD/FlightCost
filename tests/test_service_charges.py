@@ -393,6 +393,44 @@ class RouteChargeTests(unittest.TestCase):
         return context.route({"origin": start, "destination": end, "as_of": as_of,
                               "seats": "170", "lf": "0.85", "fare": "100", **fields})
 
+    def test_russia_cis_calibration_applies_to_airports_without_a_tariff(self):
+        from flightcostapp.econ import regional_charge_k, regional_no_tariff_k
+
+        self.store.commit_facts([
+            Fact("airport", "KEJ", "2024-01-01", value_text="55.280,86.107|UNEE|RU|Kemerovo"),
+        ])
+        early = "2026-12-04"
+        effective = "2026-12-05"
+        load_factor = str(148 / 170)
+        base_turnaround = 9.5 * 78 + 11 * 148
+        old_k, _, _ = regional_charge_k("UNEE")
+        new_k, _, calibration = regional_no_tariff_k("UNEE", effective)
+        unrelated_k, _, _ = regional_charge_k("KMCO")
+
+        def airport_cost(response):
+            return next(row["eur"] for row in response["cost"] if row["item"] == "airport_charges")
+
+        old = self.route("KEJ", "MCO", as_of=early, lf=load_factor)
+        new = self.route("KEJ", "MCO", as_of=effective, lf=load_factor)
+        self.assertAlmostEqual(old["route"]["pax"], 148)
+        self.assertAlmostEqual(airport_cost(old), (old_k + unrelated_k) * base_turnaround / 2)
+        self.assertAlmostEqual(airport_cost(new), (new_k + unrelated_k) * base_turnaround / 2)
+        self.assertAlmostEqual(new_k * base_turnaround, calibration["median_eur"])
+        self.assertGreater(new_k, old_k)
+
+        raw = dict(icao="UNEE", source_url="https://example.com/tariff", valid_from=early,
+                   rules=[dict(code="landing", base="per_turnaround", rate=0)],
+                   unpriced=[dict(code="parking", estimate=True, reason="Условия стоянки уточняются")])
+        self.store.commit_facts(airport_charges.parse(json.dumps(raw).encode(),
+                                                      {"source_id": "test", "node": "src_airport_tariff"}))
+        old = self.route("KEJ", "MCO", as_of=early, lf=load_factor)
+        new = self.route("KEJ", "MCO", as_of=effective, lf=load_factor)
+        self.assertIn("landing", new["charge_gaps"]["UNEE"]["calculated_codes"])
+        self.assertEqual(new["charge_lines"], old["charge_lines"])
+        self.assertEqual(new["charge_estimates"], old["charge_estimates"])
+        self.assertGreater(new["charge_estimates"]["UNEE"]["parking"], 0)
+        self.assertAlmostEqual(airport_cost(new), airport_cost(old))
+
     def test_ticket_estimate_and_exact_amount_do_not_change_operating_cost(self):
         raw = dict(icao="KLAS", source_url="https://example.com/tariff",
                    valid_from="2026-01-01", rules=[
@@ -589,6 +627,30 @@ class RouteChargeTests(unittest.TestCase):
         self.assertEqual(set(january["charge_estimates"]["YBBN"]), {"parking", "prm", "security"})
         self.assertFalse(quote("MEL", as_of="2027-07-01")["charge_lines"])
         self.assertFalse(quote("BNE", as_of="2026-06-30")["charge_lines"])
+
+    def test_uk_drafts_price_regular_passenger_flights_and_keep_partial_estimates(self):
+        day = "2024-01-01"
+        self.store.commit_facts([
+            Fact("airport", "STN", day, value_text="51.885,0.235|EGSS|GB|Stansted"),
+            Fact("airport", "EMA", day, value_text="52.831,-1.328|EGNX|GB|East Midlands"),
+            Fact("fx", "GBP", day, value=0.8),
+        ])
+        directory = Path(__file__).resolve().parents[1] / "data" / "charges"
+        for icao, amount, estimated in (
+            ("EGSS", 3091.68, {"landing", "parking"}),
+            ("EGNX", 2043.08, {"passenger", "parking", "prm"}),
+        ):
+            with self.subTest(icao=icao):
+                document = (directory / f"{icao}-2026.json").read_bytes()
+                self.store.commit_facts(airport_charges.parse(document,
+                                        {"source_id": "test", "node": "src_airport_tariff"}))
+                result = self.route(icao, "FRA", lf=str(148 / 170))
+                lines = [value for key, value in result["charge_lines"].items() if key.startswith(f"{icao}/")]
+                self.assertAlmostEqual(sum(lines) * 0.8, amount)
+                self.assertEqual(set(result["charge_estimates"][icao]), estimated)
+                for outside_term in ("2026-03-31", "2027-04-01"):
+                    historical = self.route(icao, "FRA", as_of=outside_term, lf=str(148 / 170))
+                    self.assertFalse(any(key.startswith(f"{icao}/") for key in historical["charge_lines"]))
 
     def test_male_uses_published_passenger_landing_for_regular_route(self):
         day = "2024-01-01"

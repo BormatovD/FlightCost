@@ -25,7 +25,7 @@ from flightcostapp import graph
 
 WEB = pathlib.Path(__file__).resolve().parents[1] / "flightcostapp" / "web"
 CYR = re.compile(r"[А-Яа-яЁё]")
-T_CALL = re.compile(r'(?<![\w$.])(?:_t|noticePattern)\("((?:[^"\\]|\\.)*)"\)')
+T_CALL = re.compile(r'(?<![\w$.])(?:_t|noticePattern|pickIssue)\("((?:[^"\\]|\\.)*)"\)')
 MAP_T_CALL = re.compile(r"""(?<![\w$.])(?:_t|local)\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*[,)]""")
 PARAMETER = re.compile(r"\{\d+\}")
 
@@ -51,7 +51,8 @@ def route_catalogue_keys() -> set[str]:
     """Подписи шагов, единицы и составные части, приходящие из API."""
     core = ast.parse((WEB.parent / "econ.py").read_text(encoding="utf-8"))
     charges = ast.parse((WEB.parent / "charges.py").read_text(encoding="utf-8"))
-    route = next(node for node in core.body if isinstance(node, ast.FunctionDef) and node.name == "route_economics")
+    route = ast.Module(body=[node for node in core.body if isinstance(node, ast.FunctionDef)
+                             and node.name in {"route_economics", "airport_rotation"}], type_ignores=[])
     keys = set()
     for tree, name in ((core, "COST_RU"), (charges, "CODE_RU"), (route, "RU_MODE")):
         assignment = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign)
@@ -139,7 +140,10 @@ class I18n(unittest.TestCase):
             script.append(html[a:html.rindex("</script>")])
         cls.markups, cls.scripts = markup, script
         cls.route_result = cls.ROUTE_RESULT.read_text(encoding="utf-8")
-        cls.common_script = "\n".join([*script, cls.route_result])
+        # The calculator also embeds the network picker and line card.
+        picker = [(WEB / name).read_text(encoding="utf-8")
+                  for name in ("network-pick.js", "network-line.js")]
+        cls.common_script = "\n".join([*script, cls.route_result, *picker])
         cls.common_keys = {norm(json.loads('"' + k + '"')) for k in T_CALL.findall(cls.common_script)}
         cls.map_keys = data_map_catalogue_keys(cls.MAP.read_text(encoding="utf-8"))
         cls.doc_keys = {norm(k) for k in cls.DOC_T.findall(cls.DOC.read_text(encoding="utf-8"))}

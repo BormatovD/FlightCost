@@ -33,9 +33,9 @@ class PriceSeoTest(unittest.TestCase):
                 for l in seo.LANGS:
                     self.assertIn(f'hreflang="{l}" href="{seo.seo_url(l)}"', html)
                 self.assertIn(f'href="https://flightcost.app/{lang}/calc"', html)
-                self.assertIn(f'href="https://flightcost.app/{lang}/type/A20N"', html)
-                self.assertIn(f'href="https://flightcost.app/{lang}/type/A21N"', html)
-                self.assertIn(f'href="https://flightcost.app/{lang}/type/AT76"', html)
+                self.assertIn(f'href="/{lang}/type/A20N"', html)
+                self.assertIn(f'href="/{lang}/type/A21N"', html)
+                self.assertIn(f'href="/{lang}/type/AT76"', html)
                 self.assertIn(seo.IBA_SOURCE, html)
                 self.assertEqual(seo.apply_to_html(html, lang), html)  # idempotence
                 self.assertLess(html.find('id="fca-seo-answer"'), html.find('class="verdict"'))
@@ -62,7 +62,7 @@ class PriceSeoTest(unittest.TestCase):
 
     def test_explanation_not_mislabelled_total_cost(self):
         html = (HERE / 'report.html').read_text(encoding='utf-8')
-        self.assertIn('Это только владение, а не полная себестоимость рейса', html)
+        self.assertIn('лизинговая часть затрат на рейс A320neo составляет 2 508–2 692 EUR', html.replace('\u00a0', ' '))
         self.assertIn('не объявленная цена сделки', html)
         self.assertNotIn('Черновик исследования', html)
 

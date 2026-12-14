@@ -83,6 +83,15 @@ class TariffProvenanceTests(unittest.TestCase):
                                            'rate': 99, 'currency': 'NOK', 'events': 'takeoff',
                                            'source_url': RATE, 'source_note': 'p. 7', **evidence}]}
 
+    def test_expiration_date_is_not_the_tariff_start(self):
+        quote = "This tariff is valid until 1 January 2027."
+        self.bodies[DECISION] = f"<p>{quote}</p>"
+        ws, process = self.workspace("ENBR")
+        path = ws / "out" / "draft.json"
+        path.write_text(json.dumps(self.draft("ENBR", NEXT, date_evidence=self.proof(NEXT, DECISION, quote))))
+        with self.assertRaises(EvidenceNeeded):
+            validate_charges_draft(path, "ENBR", provenance=process)
+
     def test_shared_source_verified_once_and_normalized_per_article(self):
         ws, first = self.workspace('ENBR')
         self.assertEqual(first.plan.airports, ('ENBO', 'ENBR'))
@@ -157,6 +166,43 @@ class TariffProvenanceTests(unittest.TestCase):
                     self.assertNotIn('file', entry)
                     self.assertNotIn('pdf_pages', entry)
                     self.assertEqual(list((ws / 'in').glob('*.pdf')), [])
+
+    def test_small_scanned_pdf_leaves_official_html_available_for_the_same_tariff(self):
+        url = 'https://airport.example/tariffs.pdf'
+        output = BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=400)
+        writer.write(output)
+        original = output.getvalue()
+        digest = sha256(original).hexdigest()
+
+        def fetch(address, hosts, destination):
+            self.calls.append(address)
+            destination.write_bytes(original if address == url else self.bodies[address].encode())
+            return address
+
+        self.bodies[RATE] += f'<p>{FEB_QUOTE}</p>'
+        with (patch.object(self.cache, 'fetch', side_effect=fetch),
+              patch.object(self.cache, 'extract', wraps=self.cache.extract) as extract):
+            _, scan_only = self.workspace('ENBR', 'scan', {'url': url})
+            self.assertFalse(scan_only.has_prepared_text)
+            ws, with_html = self.workspace('ENBR', 'with-html', {'url': url, 'date_sources': [RATE]})
+            self.assertTrue(with_html.has_prepared_text)
+            path = ws / 'out' / 'ENBR-2026.json'
+            path.write_text(json.dumps(self.draft('ENBR', date_evidence=self.proof(FEB, RATE, FEB_QUOTE))))
+            self.assertEqual(validate_charges_draft(path, 'ENBR', provenance=with_html), 1)
+
+        scan, html = with_html.manifest['sources']
+        self.assertTrue(scan['downloaded'])
+        self.assertEqual(scan['sha256'], digest)
+        self.assertEqual((ws / scan['file']).read_bytes(), original)
+        self.assertEqual(scan['text_error'], 'В PDF нет извлекаемого текста')
+        self.assertNotIn('text', scan)
+        self.assertEqual(html['url'], RATE)
+        self.assertIn('Passenger charge 99 NOK', (ws / html['text']).read_text('utf-8'))
+        self.assertEqual(list((ws / 'in').glob('*.txt')), [ws / html['text']])
+        self.assertEqual(self.calls, [url, RATE])
+        self.assertEqual([call.args[0].suffix for call in extract.call_args_list], ['.pdf', '.html'])
 
     def test_network_proof_cannot_cross_article_airport_or_date(self):
         ws, process = self.workspace('ENBR')

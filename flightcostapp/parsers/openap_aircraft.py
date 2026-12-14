@@ -118,4 +118,5 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
         ))
     if len({f.key.split("/")[0] for f in facts}) < 20:
         raise ValueError("типов меньше двадцати — openap не установлен или урезан")
-    return facts
+    from ..passports import apply_verified
+    return apply_verified(facts)
