@@ -468,7 +468,7 @@ def load_aircraft(store, icao: str, as_of, operator: str = "*") -> Aircraft:
         fsrc = "хранилище" + ("" if mfc_kg else "; ёмкость баков не задана")
     else:
         try:
-            frame = airframe_from_openap(icao)
+            frame = replace(airframe_from_openap(icao))
             frame.mtow_kg = float(mtow) * 1000.0   # масса из домена главнее
             fsrc = f"библиотека: в домене aircraft нет ключа {icao}/oew_t"
         except Exception:                          # noqa: BLE001
@@ -514,6 +514,10 @@ def load_aircraft(store, icao: str, as_of, operator: str = "*") -> Aircraft:
         mlw = float(mlw)
         if not math.isfinite(mlw) or not 0 < mlw <= float(mtow):
             mlw = None
+    if frame is not None:
+        mzfw = g("mzfw_t")
+        frame = replace(frame, mlw_kg=(mlw or 0) * 1000,
+                        mzfw_kg=mzfw * 1000 if mzfw and 0 < mzfw <= (mlw or mtow) else 0)
     return Aircraft(icao=icao, seats=int(seats), mtow_t=float(mtow), mlw_t=mlw,
                     cruise_kt=float(kt), seats_source=src,
                     frame=frame, frame_source=fsrc, burn_ref=ref, name=name,
@@ -1792,6 +1796,14 @@ def route_economics(store: Store, origin: str, destination: str, *,
         d_h = (t_new - TAXI_MIN) / 60.0
         fr.block_h += d_h
         fr.trip_kg += TAXI_KG_PER_H * d_h
+        if ac.frame and fr.method == "openap":
+            from .fuel import mass_limits
+            extra = [x for x in fr.feasible.limits
+                     if x["key"] not in ("mtow", "fuel_capacity", "mlw", "mzfw")]
+            fr.feasible = mass_limits(ac.frame, pax_pre, fr.trip_kg, fr.reserve_kg)
+            for limit in extra:
+                fr.feasible.limit(**limit)
+            fr.takeoff_mass_kg += TAXI_KG_PER_H * d_h
         fr.times["Руление"] = t_new / 60.0
         fr.phases["Руление"] = TAXI_KG_PER_H * t_new / 60.0
         rec(G2, "Руление", "половина руления рейса по аэропорту вылета + прилёта",

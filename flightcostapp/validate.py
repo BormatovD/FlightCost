@@ -73,12 +73,14 @@ def _check(facts, rules, store, domain, prev_count):
                             f"unit={f.unit!r}, ожидалось {want_unit!r}", f.key))
 
     # --- 3. диапазон ----------------------------------------------------
-    lo, hi = rules.get("value_min"), rules.get("value_max")
+    lo = rules.get("value_min")
+    unit_max = rules.get("value_max_by_unit", {})
     for f in facts:
         if f.value is None:
             continue
         if lo is not None and f.value < lo:
             out.append(Finding("error", "range.low", f"{f.value} < {lo}", f.key))
+        hi = unit_max.get(f.unit, rules.get("value_max"))
         if hi is not None and f.value > hi:
             out.append(Finding("error", "range.high", f"{f.value} > {hi}", f.key))
 

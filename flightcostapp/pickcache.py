@@ -29,12 +29,14 @@ def version(path):
     files.extend(dict.fromkeys((airspace.DEFAULT_PATH, airspace.WORLD_PATH, zones.ZONES_WORLD)))
     stamps = [(p.name, s.st_ino, s.st_size, s.st_mtime_ns) for p in files if p.exists()
               for s in [p.stat()]]
-    modules = ("network", "econ", "fuel", "charges", "charge_components", "charge_coverage", "passenger_fees", "traffic", "traffic_model", "fare_model",
+    modules = ("network", "econ", "fuel", "passports", "fleet", "toir", "cycles", "taxi", "charges", "charge_components", "charge_coverage", "passenger_fees", "traffic", "traffic_model", "fare_model",
                "airspace", "zones", "detour", "rights", "pickcache")
     sources = [hashlib.sha256((src / (m + ".py")).read_bytes()).hexdigest() for m in modules]
     for name in ("_component-shares.yaml", "_regional.yaml", "_regional_no_tariff.yaml",
                  "_ticket-fees.yaml", "_ticket-fees-exact.yaml"):
         sources.append(hashlib.sha256((src.parent / "data" / "charges" / name).read_bytes()).hexdigest())
+    for rel in ("data/aircraft/passports.json", "data/maintenance/_toir.yaml", "config/pax_mass.yaml"):
+        sources.append(hashlib.sha256((src.parent / rel).read_bytes()).hexdigest())
     return digest([stamps, sources, lease_revision()])
 
 
