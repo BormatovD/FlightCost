@@ -1,0 +1,394 @@
+{
+  "icao": "CYHY",
+  "valid_from": "2025-07-01",
+  "source": "Northwest Territories Public Airports Fees Regulations R-019-2006",
+  "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf",
+  "publisher": "Government of Northwest Territories",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Hay River / Merlyn Carter, CYHY. Территориальный оператор: https://www.inf.gov.nt.ca/en/services/airports. Регулярные рейсы: https://airtindi.com/wp-content/uploads/2026/10/Nov-2026-One-Pager.pdf.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1.53,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 3.47,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          21
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(2), Schedule A Part 2 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 2",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1.95,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 3.47,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          21,
+          45
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(2), Schedule A Part 2 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 2",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 2.29,
+      "currency": "CAD",
+      "events": "landing",
+      "minimum": 3.47,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "propulsion": [
+          "jet",
+          "turboprop"
+        ]
+      },
+      "source": "Public Airports Fees Regulations, subsection 2(2), Schedule A Part 2 §1",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=8",
+      "date_evidence": {
+        "date": "2025-07-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/northwest-territories-gazette/2025/06_2.pdf#page=18",
+        "where": "NWT Gazette June 2025 R-046-2025 §§3/5 и Schedule A, Part 2",
+        "quote": "These regulations come into force July 1, 2025."
+      },
+      "source_note": "За платную внутреннюю посадку турбореактивного или турбовинтового самолёта. Ставка диапазона применяется ко всей сертифицированной MTOW без отдельного округления."
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_movement",
+      "rate": 0,
+      "when": {
+        "park_h": [
+          -1,
+          6
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 6.26,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          0,
+          5
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 11.08,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          5,
+          10
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 20.49,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          10,
+          30
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 31.75,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          30,
+          60
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 47.92,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          60,
+          100
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 80.12,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          100,
+          200
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 111.93,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          200,
+          300
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "CAD",
+      "events": "turnaround",
+      "source": "Public Airports Fees Regulations, subsection 3(3), Schedule B Part 3",
+      "source_url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=14",
+      "valid_from": "2018-08-01",
+      "date_evidence": {
+        "date": "2018-08-01",
+        "url": "https://www.justice.gov.nt.ca/en/files/legislation/public-airports/public-airports.r2.pdf#page=1",
+        "where": "Public Airports Fees Regulations, титульный лист, R-096-2018; Schedule B, Part 3, лист 12",
+        "quote": "In force August 1, 2018"
+      },
+      "source_note": "Обычная стоянка без договора/лицензии длительного хранения: до 6 ч включительно бесплатно, при большей длительности — за каждые начатые 24 ч; MTOW по сертификату.",
+      "base": "per_day",
+      "rate": 144.46,
+      "when": {
+        "park_h": [
+          6,
+          10000
+        ],
+        "mtow_t": [
+          300,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

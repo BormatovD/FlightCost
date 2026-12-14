@@ -1,0 +1,184 @@
+{
+  "icao": "PAFA",
+  "valid_from": "2026-07-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "AIAS Rates and Fees, Landing Fee",
+  "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+  "publisher": "Alaska DOT&PF / AIAS",
+  "icao_note": "Fairbanks International Airport (PAFA)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "1000lb",
+      "rate": 1.75,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          2.72155422,
+          1000
+        ]
+      },
+      "source": "AIAS Rates and Fees, Landing Fee",
+      "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+      "source_note": "Certified maximum gross takeoff weight (CMGTW). No separate rounding specified.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+        "where": "AIAS Rates and Fees, Landing Fee",
+        "quote": "The rates are effective July 1, 2026."
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 102.68,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "body_class": "narrow",
+        "park_h": [
+          0,
+          4
+        ],
+        "parking_standard_rate": true
+      },
+      "source": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+      "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+      "source_note": "Per use, quoted for airport parking charged under the published standard. Scope limited to known chargeable stand and 24 hours.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+        "where": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+        "quote": "The rates are effective July 1, 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 410.72,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "body_class": "narrow",
+        "park_h": [
+          4,
+          24
+        ],
+        "parking_standard_rate": true
+      },
+      "source": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+      "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+      "source_note": "Per use, quoted for airport parking charged under the published standard. Scope limited to known chargeable stand and 24 hours.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+        "where": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+        "quote": "The rates are effective July 1, 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 205.36,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "body_class": "wide",
+        "park_h": [
+          0,
+          4
+        ],
+        "parking_standard_rate": true
+      },
+      "source": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+      "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+      "source_note": "Per use, quoted for airport parking charged under the published standard. Scope limited to known chargeable stand and 24 hours.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+        "where": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+        "quote": "The rates are effective July 1, 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 821.45,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "body_class": "wide",
+        "park_h": [
+          4,
+          24
+        ],
+        "parking_standard_rate": true
+      },
+      "source": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+      "source_url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+      "source_note": "Per use, quoted for airport parking charged under the published standard. Scope limited to known chargeable stand and 24 hours.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://dot.alaska.gov/aias/rates_fees.shtml",
+        "where": "AIAS Rates and Fees, Aircraft Parking Charge Rate",
+        "quote": "The rates are effective July 1, 2026."
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

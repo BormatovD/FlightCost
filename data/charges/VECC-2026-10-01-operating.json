@@ -1,0 +1,420 @@
+{
+  "icao": "VECC",
+  "valid_from": "2026-10-01",
+  "source": "AERA 43/2021-22, AIC 07/2022 Annexure I (Q4) и продление 19/2026-27",
+  "source_url": "https://aim-india.aai.aero.in/eaip/eaip-v2-06-2026/pdf/Official%20AIC/AIC2022/AIC_2022_07.pdf",
+  "review_scope": "AERA 43/2021-22, AIC 07/2022, Annexure I Q4, с. 202–206. Механика посадки сохраняется AERA 19/2026-27 до 31.03.2027 или более раннего ордера. Только платная посадка в подтверждённой тарифной ветви.",
+  "rules": [
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_mass",
+      "rate": 468,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          25,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 11700,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          25,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 544,
+      "threshold": 25,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 25300,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 633,
+      "threshold": 50,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 56950,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 722,
+      "threshold": 100,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          200,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 129150,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          200,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 130, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 836,
+      "threshold": 200,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          25
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_mass",
+      "rate": 905,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "nearest_unit",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          25,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 22625,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          25,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 1000,
+      "threshold": 25,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 47625,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 1096,
+      "threshold": 50,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 102425,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          100,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 1203,
+      "threshold": 100,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          200,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_movement",
+      "rate": 222725,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          200,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "AERA Order 43/2021-22, Annexure I Table 131, Q4 01.01–31.03.2026, продлено Order 19/2026-27; ближайшая тонна MTOW, стандартная платная посадка.",
+      "base": "per_tonne_above",
+      "rate": 1329,
+      "threshold": 200,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "partial": true
+}

@@ -1,0 +1,16 @@
+# Опубликованные дневные котировки CLP за EUR.
+# Последняя котировка на 5 декабря датирована 4 декабря.
+currency: CLP
+source: Banco Central de Chile, ежедневная серия Euro (pesos por euro)
+source_url: https://si3.bcentral.cl/Bdemovil/BDE/Series/MOV_ID_TC2?nombreItem=Euro%20%28pesos%20por%20euro%29&nombrePadre=Indicadores%20diarios&parametroMenu=IndicadoresDiarios&idMenuTree=MI_TC2
+quotes:
+  - {date: "2026-12-04", per_eur: 1109.66, kind: spot}
+  - {date: "2026-12-03", per_eur: 1110.57, kind: spot}
+  - {date: "2026-12-02", per_eur: 1120.57, kind: spot}
+  - {date: "2026-12-01", per_eur: 1125.21, kind: spot}
+  - {date: "2026-11-30", per_eur: 1130.63, kind: spot}
+  - {date: "2026-11-27", per_eur: 1138.56, kind: spot}
+  - {date: "2026-11-26", per_eur: 1146.84, kind: spot}
+  - {date: "2026-11-25", per_eur: 1124.46, kind: spot}
+  - {date: "2026-11-24", per_eur: 1107.84, kind: spot}
+  - {date: "2026-11-23", per_eur: 1116.54, kind: spot}

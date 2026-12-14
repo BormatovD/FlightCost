@@ -1,0 +1,125 @@
+{
+  "icao": "YLRE",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Longreach Airport — QAL Conditions of Use FY27 and Airport Charges",
+  "publisher": "Queensland Airports Limited",
+  "source_url": "https://www.longreachairport.com.au/corporate-partnerships/operations-regulations/flight-operations/airport-charges",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 33.21,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.longreachairport.com.au/corporate-partnerships/operations-regulations/flight-operations/airport-charges",
+      "source_note": "Aeronautical: инфраструктура аэродрома. Сбор с авиаперевозчика за каждого прибывшего и вылетающего местного пассажира RPT. Цена без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://cdn.intelligencebank.com/au/share/gvLrlP/blNKA/yE3Ww/original/QMSPL%2BCOU%2BFY27%2B-%2BFinal#page=36",
+        "where": "Schedule 1, Effective Date, и Schedule 2, ставки на эту дату",
+        "quote": "1. Effective Date 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 19.88,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.longreachairport.com.au/corporate-partnerships/operations-regulations/flight-operations/airport-charges",
+      "source_note": "Terminal usage: основной сбор с перевозчика за обслуживание пассажира в терминале. Сбор с авиаперевозчика за каждого прибывшего и вылетающего местного пассажира RPT. Цена без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://cdn.intelligencebank.com/au/share/gvLrlP/blNKA/yE3Ww/original/QMSPL%2BCOU%2BFY27%2B-%2BFinal#page=36",
+        "where": "Schedule 1, Effective Date, и Schedule 2, ставки на эту дату",
+        "quote": "1. Effective Date 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.longreachairport.com.au/fly/Flight-Schedules"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Тип начисления, авиакомпания-плательщик и цены без GST",
+      "source_url": "https://cdn.intelligencebank.com/au/share/gvLrlP/blNKA/yE3Ww/original/QMSPL%2BCOU%2BFY27%2B-%2BFinal#page=39"
+    },
+    {
+      "code": "landing",
+      "where": "BITRE, статистика перевозок RPT",
+      "source_url": "https://www.bitre.gov.au/resource/aviation/airport-traffic-data"
+    }
+  ],
+  "doubts": [
+    "Стандартные публичные сборы за обычный регулярный пассажирский рейс без отдельного письменного соглашения. Суммы без GST.",
+    "Без изменяемого сбора за досмотр, аэропортовых ИТ-сборов и стоянки. Транзитные пассажиры требуют отдельной проверки."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

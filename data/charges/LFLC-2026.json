@@ -1,0 +1,81 @@
+{
+  "icao": "LFLC",
+  "valid_from": "2026-04-01",
+  "map_node": "src_airport_tariff",
+  "source": "SEACFA / VINCI Airports – published airport tariff",
+  "source_url": "https://www.clermont-aeroport.com/sites/default/files/2026%20GUIDE%20TARIFAIRE%20AVIATION%20COMMERCIALE_0.pdf",
+  "publisher": "SEACFA / VINCI Airports",
+  "checked_at": "2026-12-05",
+  "icao_note": "Clermont-Ferrand Auvergne (LFLC)",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0.3232,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "park_h": [
+          0,
+          24
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 1,
+      "round_mtow": "ceil_tonne",
+      "source": "Commercial aviation parking charges",
+      "source_url": "https://www.clermont-aeroport.com/sites/default/files/2026%20GUIDE%20TARIFAIRE%20AVIATION%20COMMERCIALE_0.pdf#page=26",
+      "source_note": "Standard parking, first hour free. Every ensuing started hour charged; general basis § requires certified MTOW rounded up to whole tonnes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.clermont-aeroport.com/sites/default/files/2026%20GUIDE%20TARIFAIRE%20AVIATION%20COMMERCIALE_0.pdf#page=4",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "En vigueur au 1er avril 2026"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

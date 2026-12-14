@@ -27,15 +27,17 @@ from __future__ import annotations
 
 import copy
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from itertools import combinations
 
+from .charge_coverage import MONTH_DAYS
 from . import netutil
 from .rights import closed_zones, load_closures, pair_rights
 from .zones import closed_polygons, load_world
 
-WEEKS_PER_MONTH = 365.25 / 12 / 7
+# Типовой год той же продолжительности, что и в модели недельных частот.
+WEEKS_PER_MONTH = sum(MONTH_DAYS) / 12 / 7
 
 # Доля дистрибуции от выручки — та же величина, что в безубыточности
 # ядра. Вторая запись объявлена (решение 102) и сверяется тестом с
@@ -132,6 +134,7 @@ class Leg:
     # отчёту по парку (Ф5): из чего сложена разница типов и живые формулы
     # Excel. У плеч, сложенных до этой версии, пусто — отчёт так и скажет.
     parts: dict = field(default_factory=dict)
+    limits: list = field(default_factory=list)  # причины, если не взлетит и без пассажиров
 
 
 @dataclass
@@ -323,21 +326,55 @@ def _leg(econ, store, o, d, *, aircraft, as_of, month, overrides, operator, via=
         kw["seats"] = int(seats)
     r_full = econ(store, o, d, load_factor=1.0, **kw)
     seats = int(r_full.inputs["seats"])
-    cap = int(r_full.max_pax) if r_full.max_pax else seats
-    p_hi = max(0, min(seats, cap))
+    samples = {seats: r_full}
+
+    def at_pax(pax):
+        if pax not in samples:
+            samples[pax] = econ(store, o, d, load_factor=pax / seats, **kw)
+        return samples[pax]
+
+    p_hi, r1 = seats, r_full
+    cap = r_full.max_pax
+    if not r_full.feasible or (cap is not None and cap < seats):
+        # В оценке ядра max_pax используется топливо при текущей загрузке.
+        # При меньшей загрузке могут влезть и топливо, и дополнительные пассажиры.
+        high = seats - 1
+        p_hi = max(0, min(high, int(cap))) if cap is not None else 0
+        r1 = at_pax(p_hi)
+        if not r1.feasible:
+            high = p_hi - 1 if p_hi > 0 else high
+            p_hi, r1 = 0, at_pax(0)
+        if not r1.feasible:
+            limits = (getattr(r1, "feasibility", None) or {}).get("limits", [])
+            return Leg(o, d, r1.block_h, seats, 0, 0, 0, r1.fuel_kg, 0, None,
+                       warnings=list(r1.warnings), limits=limits), r1
+        while high > p_hi:
+            if r1.max_pax is not None:
+                high = min(high, int(r1.max_pax))
+            if high <= p_hi:
+                break
+            candidate = (p_hi + high + 1) // 2
+            result = at_pax(candidate)
+            if result.feasible:
+                p_hi, r1 = candidate, result
+            else:
+                high = candidate - 1
     if p_hi == 0:
-        return Leg(o, d, r_full.block_h, seats, 0, 0, 0, r_full.fuel_kg, 0,
-                   None, warnings=list(r_full.warnings)), r_full
-    r1 = r_full if p_hi == seats else econ(store, o, d, load_factor=p_hi / seats, **kw)
-    r2 = econ(store, o, d, load_factor=p_hi / seats / 2, **kw)
+        return Leg(o, d, r1.block_h, seats, 0, 0, 0, r1.fuel_kg, 0, None,
+                   warnings=list(r1.warnings)), r1
+    p_mid = p_hi // 2
+    r2 = at_pax(p_mid)
     p1, p2 = float(r1.inputs["pax"]), float(r2.inputs["pax"])
+    span = p1 - p2
+    if span <= 0:
+        raise ValueError(f"{o}→{d}: ядро вернуло одинаковую загрузку для двух расчётов")
     b1, b2 = _base_cost(r1), _base_cost(r2)
-    v = (b1 - b2) / (p1 - p2)
-    fpp = (r1.fuel_kg - r2.fuel_kg) / (p1 - p2)
+    v = (b1 - b2) / span
+    fpp = (r1.fuel_kg - r2.fuel_kg) / span
     parts = {}
     for k in LEG_PARTS:
         c1, c2 = float(r1.cost.get(k, 0.0)), float(r2.cost.get(k, 0.0))
-        pp = (c1 - c2) / (p1 - p2)
+        pp = (c1 - c2) / span
         parts[k] = [c1 - pp * p1, pp]
     # Статьи вне списка (новая статья ядра) — одной строкой «прочее», чтобы
     # сумма статей всегда сходилась с рейсом.
@@ -349,15 +386,60 @@ def _leg(econ, store, o, d, *, aircraft, as_of, month, overrides, operator, via=
     warn = list(dict.fromkeys(r1.warnings))
     # Третья точка: линейность — свойство статей, но ступени тарифов (полосы
     # массы, минимумы) могут её сломать. Расхождение — оговорка у плеча.
-    r3 = econ(store, o, d, load_factor=p_hi / seats * 0.75, **kw)
-    p3 = float(r3.inputs["pax"])
-    pred = b1 - v * (p1 - p3)
-    if b1 and abs(_base_cost(r3) - pred) > 0.01 * abs(_base_cost(r3)):
-        warn.append(f"{o}→{d}: стоимость рейса нелинейна по пассажирам "
-                    f"({_base_cost(r3):,.0f} против {pred:,.0f} по прямой) — "
-                    f"ступень тарифа; сеть считает по прямой")
+    p_check = (3 * p_hi + 2) // 4
+    if p_mid < p_check < p_hi:
+        r3 = at_pax(p_check)
+        p3, b3 = float(r3.inputs["pax"]), _base_cost(r3)
+        pred = b1 - v * (p1 - p3)
+        if b1 and abs(b3 - pred) > 0.01 * abs(b3):
+            warn.append(f"{o}→{d}: стоимость рейса нелинейна по пассажирам "
+                        f"({b3:,.0f} против {pred:,.0f} по прямой) — "
+                        f"ступень тарифа; сеть считает по прямой")
     return Leg(o, d, r1.block_h, seats, p_hi, b1 - v * p1, v,
                r1.fuel_kg - fpp * p1, fpp, price, warnings=warn, parts=parts), r1
+
+
+def _season_masks(store, icao, as_of):
+    """Месяц в ядре меняет только правила аэропортовых сборов.
+
+    Оставляем условие месяца отдельно от остальных условий каждого правила.
+    Все остальные условия проверит само ядро на конкретном рейсе.
+    """
+    from .charges import load_rules
+
+    masks = set()
+    for rule in load_rules(store, icao, as_of):
+        if "month" in rule.when:
+            test = replace(rule, when={"month": rule.when["month"]})
+            masks.add(tuple(test.matches({"month": m}) for m in range(1, 13)))
+    return masks
+
+
+def _annual_leg(econ, store, o, d, masks, **kw):
+    """Стоимость рейса при равномерном недельном расписании за типовой год.
+
+    Группируем месяцы с одинаковым набором сезонных правил на обоих концах.
+    Линейные коэффициенты взвешиваем до поиска порога безубыточности.
+    """
+    groups = {}
+    for month, days in enumerate(MONTH_DAYS, 1):
+        key = tuple(mask[month - 1] for mask in masks)
+        group = groups.setdefault(key, [month, 0.0])
+        group[1] += days
+    seasons = [(_leg(econ, store, o, d, month=month, **kw)[0], days)
+               for month, days in groups.values()]
+    first = seasons[0][0]
+    if len(seasons) == 1:
+        return first
+
+    def mean(value):
+        return math.fsum(value(leg) * days for leg, days in seasons) / sum(MONTH_DAYS)
+
+    parts = {k: [mean(lambda leg: leg.parts.get(k, (0, 0))[i]) for i in (0, 1)]
+             for k in sorted({k for leg, _ in seasons for k in leg.parts})}
+    return replace(first, fixed_eur=mean(lambda leg: leg.fixed_eur),
+                   per_pax_eur=mean(lambda leg: leg.per_pax_eur), parts=parts,
+                   warnings=list(dict.fromkeys(w for leg, _ in seasons for w in leg.warnings)))
 
 
 def fleet_from_core(econ, store, o, d, *, aircraft, as_of, month, overrides,
@@ -389,7 +471,7 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
                  closures=None, econ=None, crossing_fn=None, airport_fn=None,
                  gc_nm=None, world_zones=None, detour_fn=None,
                  leg_cache: dict | None = None, detour_cache: dict | None = None,
-                 progress=None, seats=None, aircraft_age=None, hub_only=False) -> list[Pair]:
+                 progress=None, seats=None, aircraft_age=None, hub_only=False, annual=False) -> list[Pair]:
     """Пары выбранных аэропортов с причиной, почему пара в сети или нет.
 
     При `hub_only` формируются только пары, в которых есть база.
@@ -413,6 +495,14 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
         world_zones = load_world()
     no_world = not world_zones
 
+    if annual:
+        # Для потока берём доступное среднее последних 12 месяцев, без фильтра ноября и т.п.
+        month = None
+    # Штатное ядро само взвешивает начисления и оценки при month=None.
+    # Внешние функции расчёта могут требовать конкретный месяц.
+    from .econ import route_economics
+    split_seasons = annual and getattr(econ, "func", econ) is not route_economics
+    seasons = {}
     codes = [c.strip().upper() for c in airports if c.strip()]
     base = base.strip().upper()
     if base not in codes:
@@ -445,7 +535,7 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
             # а не считается по прямой.
             if no_world:
                 p.status = "airspace"
-                p.reasons = shut + [{"kind": "no_detour", "text":
+                p.reasons = shut + [{"kind": "no_detour", "missing_boundaries": True, "text":
                                      "нет файла границ data/geo/zones_world.json — "
                                      "fca refresh --only fir_world"}]
                 pairs.append(p)
@@ -472,12 +562,19 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
         try:
             for o, d in ((x, y), (y, x)):
                 via = p.via if (o, d) == (x, y) else list(reversed(p.via))
-                lkey = (o, d, tuple(via), aircraft, as_of, month, operator, ov_key, seats, aircraft_age)
+                lkey = (o, d, tuple(via), aircraft, as_of, "year" if annual else month,
+                        operator, ov_key, seats, aircraft_age)
                 leg = leg_cache.get(lkey) if leg_cache is not None else None
                 if leg is None:
-                    leg, _r = _leg(econ, store, o, d, aircraft=aircraft, as_of=as_of,
-                                   month=month, overrides=overrides, operator=operator,
-                                   via=via or None, seats=seats, aircraft_age=aircraft_age)
+                    args = dict(aircraft=aircraft, as_of=as_of, overrides=overrides,
+                                operator=operator, via=via or None, seats=seats, aircraft_age=aircraft_age)
+                    if split_seasons:
+                        for code in (o, d):
+                            if code not in seasons:
+                                seasons[code] = _season_masks(store, info[code]["icao"], as_of)
+                        leg = _annual_leg(econ, store, o, d, seasons[o] | seasons[d], **args)
+                    else:
+                        leg, _ = _leg(econ, store, o, d, month=month, **args)
                     if leg_cache is not None:
                         leg_cache[lkey] = leg
                 leg = copy.deepcopy(leg)          # своё у каждой сети: цены накладываются
@@ -493,12 +590,18 @@ def form_network(store, airports, *, base: str, aircraft: str, as_of=None,
                         leg.market_fare_eur, leg.market_fare_src = est, esrc
                 leg.comp_week = comp.get(f"{oi}-{di}") if comp else None
                 p.legs.append(leg)
-        except (KeyError, ValueError, RuntimeError) as exc:
-            p.status, p.reasons = "error", [{"kind": "error", "text": str(exc)}]
+        except (ArithmeticError, KeyError, ValueError, RuntimeError) as exc:
+            p.status = "error"
+            p.reasons.append({"kind": "error", "text": f"{o}→{d}: {exc}"})
             pairs.append(p)
             continue
-        worst = min(p.legs, key=lambda l: l.max_pax / l.seats if l.seats else 0)
-        if worst.max_pax < MIN_CAP_SHARE * worst.seats:
+        worst = min(p.legs, key=lambda l: (l.max_pax / l.seats if l.seats else 0, not l.limits))
+        if worst.limits:
+            p.status = "range"
+            p.reasons.extend({"kind": "range", "text":
+                              f"{worst.origin}→{worst.destination}: {limit['text']}"}
+                             for limit in worst.limits)
+        elif worst.max_pax < MIN_CAP_SHARE * worst.seats:
             p.status = "range"
             p.reasons = p.reasons + [{"kind": "range", "text":
                           f"{worst.origin}→{worst.destination}: поднимет {worst.max_pax} "
@@ -606,6 +709,8 @@ class PairResult:
     s_share: float | None
     comp_week: float | None
     fare_conv: float = 1.0         # средний чек к минимуму, применённый к паре
+    # pax_month is demand at network break-even, not the selected plan's traffic.
+    carried_month: float = 0.0
 
 
 @dataclass
@@ -660,14 +765,28 @@ def _net_rev(leg: Leg, k: float) -> float:
     return leg.fare_eur * k * (1 - DIST_RATE)
 
 
-def _profit(flown, fleet_n, lease, lf, k, dfuel=0.0, cv=None) -> float:
+def _demand_pax(pair, freq, max_lf, demand):
+    """Passengers per leg for a picked round trip, matching picksolve.choices."""
+    share, limit = demand
+    if not (0 < share <= 1 and 0 < limit <= 1000):
+        raise ValueError("проверьте ограничения спроса")
+    if pair.market_pax_month is None:
+        raise ValueError(f"{pair.key} — нет данных о пассажиропотоке")
+    observations = [leg.comp_week for leg in pair.legs if leg.comp_week is not None]
+    competition = sum(observations) / len(observations) if observations else 0
+    share = min(share, freq / (freq + competition))
+    return min(limit, pair.market_pax_month * share / (2 * freq * WEEKS_PER_MONTH),
+               *(_pax(leg, max_lf) for leg in pair.legs))
+
+
+def _profit(flown, fleet_n, lease, lf, k, dfuel=0.0, cv=None, sold=None) -> float:
     """`k` — множитель к рыночной цене; `cv` — средний чек к минимуму по парам."""
     total = -fleet_n * lease
     for p, f in flown:
         m = f * WEEKS_PER_MONTH
         kp = k * (cv.get(p.key, 1.0) if cv else 1.0)
         for l in p.legs:
-            pax = _pax(l, lf)
+            pax = sold[p.key] if sold is not None else _pax(l, lf)
             fuel = l.fuel_kg0 + l.fuel_kg_per_pax * pax
             total += m * (pax * (_net_rev(l, kp) - l.per_pax_eur) - l.fixed_eur - dfuel * fuel)
     return total
@@ -692,7 +811,7 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
              fare_conv=None, lf_ref=0.80, alpha=ALPHA,
              maint_fh=None, maint_fc=None, net_kind=None,
              window_h=None, turn_min=netutil.TURN_MIN,
-             pilot_h=netutil.PILOT_H_YEAR, base=None) -> NetResult:
+             pilot_h=netutil.PILOT_H_YEAR, base=None, annual=False, demand=None) -> NetResult:
     if fleet_n < 1:
         raise ValueError("бортов меньше одного")
     warnings = []
@@ -767,6 +886,11 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
         H = fleet_n * util - sum(f * WEEKS_PER_MONTH * rt_h[k] for k, f in f_of.items())
         f_eq = int(max(H, 0) // (WEEKS_PER_MONTH * sum(rt_h[p.key] for p in rest)))
         if f_eq < 1 and not f_of:
+            if annual:
+                raise ValueError(
+                    f"Парк из {fleet_n} ВС при налёте {12 * util:.0f} ч/год на борт не обеспечит "
+                    f"еженедельный оборот на каждой из {len(live)} линий. "
+                    f"Задайте частоты вручную или увеличьте парк.")
             raise ValueError(
                 f"{fleet_n} бортов при налёте {util:.0f} ч/мес не хватает даже на "
                 f"рейс в неделю на каждой из {len(live)} пар — задайте частоты "
@@ -786,18 +910,33 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
                          "часы парка — добавьте борты или уменьшите частоты")
     hours = sum(f * WEEKS_PER_MONTH * rt_h[p.key] for p, f in flown)
     if hours > fleet_n * util * 1.0001:
-        warnings.append(f"налёт {hours / fleet_n:,.0f} ч/мес на борт выше принятого "
-                        f"{util:,.0f}: расписание с такими частотами {fleet_n} бортами "
-                        f"не выполнить — либо больше бортов, либо меньше рейсов")
+        if annual:
+            warnings.append(f"На борт требуется {12 * hours / fleet_n:.0f} ч/год при лимите "
+                            f"{12 * util:.0f} ч/год. Увеличьте парк или сократите частоты.")
+        else:
+            warnings.append(f"налёт {hours / fleet_n:,.0f} ч/мес на борт выше принятого "
+                            f"{util:,.0f}: расписание с такими частотами {fleet_n} бортами "
+                            f"не выполнить — либо больше бортов, либо меньше рейсов")
 
     cv = {p.key: pair_conv(p.market_pax_month, fare_conv) for p, _ in flown}
     be_lf = _bisect(lambda x: _profit(flown, fleet_n, lease, x, fare_mult, cv=cv), 0.0, 1.0)
-    pr_ref = _profit(flown, fleet_n, lease, lf_ref, fare_mult, cv=cv)
-    be_k = _bisect(lambda k: _profit(flown, fleet_n, lease, lf_ref, k, cv=cv), 0.0, 20.0)
+    # The break-even load remains a theoretical uniform threshold. Realised
+    # revenue, fuel and price thresholds use the individual line loads.
+    sold = ({p.key: _demand_pax(p, f, lf_ref, demand) for p, f in flown}
+            if demand is not None else None)
+
+    def carried(p, leg):
+        return sold[p.key] if sold is not None else _pax(leg, lf_ref)
+
+    if sold is not None:
+        lf_ref = (sum(f * len(p.legs) * sold[p.key] for p, f in flown)
+                  / sum(f * sum(leg.seats for leg in p.legs) for p, f in flown))
+    pr_ref = _profit(flown, fleet_n, lease, lf_ref, fare_mult, cv=cv, sold=sold)
+    be_k = _bisect(lambda k: _profit(flown, fleet_n, lease, lf_ref, k, cv=cv, sold=sold), 0.0, 20.0)
     be_lease = lease + pr_ref / fleet_n
-    fuel_kg = sum(f * WEEKS_PER_MONTH * (l.fuel_kg0 + l.fuel_kg_per_pax * _pax(l, lf_ref))
+    fuel_kg = sum(f * WEEKS_PER_MONTH * (l.fuel_kg0 + l.fuel_kg_per_pax * carried(p, l))
                   for p, f in flown for l in p.legs)
-    cost_fuel = sum(f * WEEKS_PER_MONTH * (l.fuel_kg0 + l.fuel_kg_per_pax * _pax(l, lf_ref))
+    cost_fuel = sum(f * WEEKS_PER_MONTH * (l.fuel_kg0 + l.fuel_kg_per_pax * carried(p, l))
                     * (l.fuel_price or 0.0) for p, f in flown for l in p.legs)
     p_now = cost_fuel / fuel_kg if fuel_kg else None
     p_be = (p_now + pr_ref / fuel_kg) if (p_now is not None and fuel_kg) else None
@@ -806,11 +945,10 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
     out_pairs = []
     for p, f in flown:
         m = f * WEEKS_PER_MONTH
-        lf_use = lf_need if lf_need is not None else lf_ref
-        pax = sum(_pax(l, lf_use) * m for l in p.legs)
+        pax = sum((_pax(l, lf_need) if lf_need is not None else carried(p, l)) * m for l in p.legs)
         kp = fare_mult * cv[p.key]
-        rev = sum(_pax(l, lf_ref) * m * _net_rev(l, kp) for l in p.legs)
-        contrib = sum(m * (_pax(l, lf_ref) * (_net_rev(l, kp) - l.per_pax_eur)
+        rev = sum(carried(p, l) * m * _net_rev(l, kp) for l in p.legs)
+        contrib = sum(m * (carried(p, l) * (_net_rev(l, kp) - l.per_pax_eur)
                            - l.fixed_eur) for l in p.legs)
         cw = None
         if all(l.comp_week is not None for l in p.legs):
@@ -828,7 +966,7 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
                        0.0, 1.0)
         out_pairs.append(PairResult(p.key, f, sum(l.seats for l in p.legs) * m, pax, rev,
                                     contrib, lf_p, p.market_pax_month, need, fs, ss, cw,
-                                    cv[p.key]))
+                                    cv[p.key], carried_month=m * sum(carried(p, l) for l in p.legs)))
 
     est_legs = [f"{l.origin}→{l.destination}" for p, _ in flown for l in p.legs
                 if (l.fare_src or "").startswith("оценка по формуле")]
@@ -882,6 +1020,19 @@ def simulate(pairs: list[Pair], *, fleet: Fleet, fleet_n: int, freq=None,
                      m_fh, m_fc, m_prov, util_note,
                      netutil.crews(hours / fleet_n, pilot_h), pilot_h,
                      nu.kind if nu else None, nu.shares if nu else None)
+
+
+def annual_totals(net: NetResult) -> dict:
+    """Годовые объёмы для сети с сезонно взвешенными плечами.
+
+    Ставки и поля старого API остаются в расчёте на средний месяц.
+    Пороговые загрузки, доли и множители уже найдены на годовой структуре затрат.
+    """
+    lease = 12 * net.fleet * net.lease_eur_month
+    contribution = 12 * math.fsum(p.contribution_month for p in net.pairs)
+    return dict(profit_at_ref=contribution - lease, contribution=contribution,
+                fleet_lease=lease, hours_used=12 * net.hours_used,
+                util_h=12 * net.util_h_month, seats=12 * math.fsum(p.seats_month for p in net.pairs))
 
 
 # ── отчёт ───────────────────────────────────────────────────────────────

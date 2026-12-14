@@ -1,0 +1,38 @@
+{
+  "icao": "MKJS",
+  "source": "JCAA, Aeronautical Charges, Sangster International Airport, effective January 1, 2027",
+  "source_url": "https://www.jcaa.gov.jm/wp-content/uploads/2026/08/MBJ-Aeronautical-Charges-Effective-January-1-2027-1.pdf",
+  "publisher": "Jamaica Civil Aviation Authority / MBJ Airports Limited",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2027-01-01",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 5.47,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          15.999999999999998,
+          650
+        ]
+      },
+      "source_note": "JCAA, Commercial Flights, Air Navigation and Landing Charges, с. 1. Паспортная MTOW применяется как в GAP Form 20-F, с. 46."
+    }
+  ],
+  "unpriced": [],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1347557/000119312526161714/pac-20251231.htm",
+      "where": "GAP Form 20-F, fiscal 2025, pp. 46–47"
+    }
+  ],
+  "review_scope": "Посадка пассажирского коммерческого воздушного судна от 16 т. Ранее опубликованные стоянка и телетрап сохраняются."
+}

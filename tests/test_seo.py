@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 from unittest import mock
 
 import yaml
@@ -100,6 +101,7 @@ class SeoHttp(unittest.TestCase):
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], expected)
 
     def test_fra_bcn_case_links_indexable_translations_and_reproducible_numbers(self):
+        from html import unescape
         from urllib.parse import parse_qs, urlsplit
 
         slug = "fra-bcn-a320"
@@ -108,12 +110,25 @@ class SeoHttp(unittest.TestCase):
             "en": ("How much does a Frankfurt–Barcelona flight cost", "138.94 EUR", "10.4 euro cents", "806,777"),
             "de": ("Was kostet ein Flug von Frankfurt", "138,94 EUR", "10,4 Eurocent", "806.777"),
         }
+        example = {
+            "ru": ("загрузка 82%", "29 ноября 2026", "19 313 EUR", "Повторить расчёт"),
+            "en": ("82% load factor", "November 29, 2026", "19,313 EUR", "Repeat the calculation"),
+            "de": ("82 % Auslastung", "29. November 2026", "19.313 EUR", "Berechnung wiederholen"),
+        }
+        inputs = {"o": ["EDDF"], "d": ["LEBL"], "ac": ["A320"], "load": ["82"], "month": ["11"], "cur": ["EUR"]}
         for lang, expected in localized.items():
             with self.subTest(lang=lang):
                 url = f"/{lang}/research/{slug}"
                 status, calc, _ = self.get(f"/{lang}/calc")
                 self.assertEqual(status, 200)
-                self.assertIn(f'href="{url}"', calc)
+                block = re.search(r'<section class="calc-example"[^>]*>(.*?)</section>', calc, re.S)
+                self.assertIsNotNone(block)
+                self.assertIn(f'href="{url}"', block[1])
+                for text in (*example[lang], "139 EUR"):
+                    self.assertIn(text, block[1])
+                link = re.search(rf'href="(/{lang}/calc\?[^"]+)"', block[1])
+                self.assertIsNotNone(link)
+                self.assertEqual(parse_qs(urlsplit(unescape(link[1])).query), inputs | {"probe": ["dev"]})
                 status, page, _ = self.get(url)
                 self.assertEqual(status, 200)
                 head = self.head_of(page)
@@ -125,8 +140,7 @@ class SeoHttp(unittest.TestCase):
                 match = re.search(rf'href="(/{lang}/calc\?o=[^"]+)"', page)
                 self.assertIsNotNone(match)
                 query = parse_qs(urlsplit(match[1].replace("&amp;", "&")).query)
-                self.assertEqual(query, {"o": ["EDDF"], "d": ["LEBL"], "ac": ["A320"],
-                                         "load": ["82"], "month": ["11"], "cur": ["EUR"]})
+                self.assertEqual(query, inputs)
         self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=True)
         status, body, _ = self.get(f"/research/assets/{slug}/calculation.json")
         self.assertEqual(status, 200)
@@ -135,6 +149,19 @@ class SeoHttp(unittest.TestCase):
         self.assertAlmostEqual(cost, sum(item["eur"] for item in data["cost"]))
         self.assertAlmostEqual(data["breakeven_fare_eur"], cost / route["pax"])
         self.assertAlmostEqual(data["cask_euro_cents"], 100 * cost / (route["seats"] * data["distance_km"]))
+
+    def test_fra_bcn_case_link_in_legacy_calculator_and_with_missing_snapshot(self):
+        article = 'href="/en/research/fra-bcn-a320"'
+        status, legacy, _ = self.get("/?o=EDDF&d=LEBL&ac=A320")
+        self.assertEqual(status, 200)
+        self.assertIn(article, legacy)
+        self.assertNotIn('<section class="calc-example"', legacy)
+
+        with mock.patch("flightcostapp.route_pages.asset_file", return_value=None):
+            status, calc, _ = self.get("/en/calc")
+        self.assertEqual(status, 200)
+        self.assertIn(f'<p class="lede calc-example"><a {article}', calc)
+        self.assertNotIn('<section class="calc-example"', calc)
 
     def test_fra_bcn_case_draft_is_hidden(self):
         from flightcostapp import research
@@ -154,6 +181,7 @@ class SeoHttp(unittest.TestCase):
                         status, calc, _ = self.get(f"/{lang}/calc")
                         self.assertEqual(status, 200)
                         self.assertNotIn(f'href="{url}"', calc)
+                        self.assertNotIn('<section class="calc-example"', calc)
                 self.assert_sitemap_has_release(self.sitemap_entries(), slug, ready=False)
                 self.assertEqual(self.get(f"/research/assets/{slug}/calculation.json")[0], 404)
 
@@ -232,8 +260,6 @@ class SeoHttp(unittest.TestCase):
         h = self.head_of(body)
         self.assertIn("lease rate and operating cost", h)
         self.assertNotRegex(h, r"Lease rate about EUR|maintenance about EUR")
-        st, body, _ = self.get("/de/")
-        self.assertIn("<title>Flugkosten-Rechner", body)
 
     def test_language_calc(self):
         for lg in seo.LANGS:
@@ -251,7 +277,7 @@ class SeoHttp(unittest.TestCase):
             self.assertNotIn('href="ui.css"', body)
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h).group(1))
             self.assertEqual((ld["@type"], ld["offers"]["price"]), ("WebApplication", "0"))
-            self.assertIn('<h1 class="vh">', body)
+            self.assertIn(f'<h1 class="vh">{seo.esc(seo.T[lg]["calc_h1"])}</h1>', body)
         # Проверяем точные заголовки Location для обычных запросов к локальной витрине.
         st, _, loc = self.get("/en", probe=False)
         self.assertEqual((st, loc), (301, "/en/"))
@@ -262,12 +288,175 @@ class SeoHttp(unittest.TestCase):
             st, body, _ = self.get(f"/{lg}/")
             self.assertEqual(st, 200)
             self.assertIn(f"<title>{seo.esc(seo.T[lg]['home_title'])}</title>", body)
+            self.assertIn(f'<h1>{seo.esc(seo.T[lg]["home_h1"])}</h1>', body)
             self.assertIn(f'href="/{lg}/calc"', body)
             self.assertIn(f'href="/{lg}/types"', body)
             self.assertIn(f'href="/{lg}/calc?mode=net"', body)
             self.assertNotIn("I18N", body, "главная — не витрина")
         # старая ссылка с параметрами на языковой главной — в калькулятор
         self.assertEqual(self.get("/en/?ac=A320&o=EDDF", probe=False)[2], "/en/calc?ac=A320&o=EDDF")
+
+    def test_arena_routes_and_packaged_data(self):
+        for lang, title in (("ru", "Арена"), ("en", "Arena"), ("de", "Arena")):
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<html lang="{lang}">', body)
+                self.assertIn(f'<h1>{title}</h1>', body)
+                self.assertIn(f'<a href="/{lang}/arena"', body)
+                self.assertIn('src="/arena.js?probe=dev"', body)
+        self.assertEqual(self.get("/arena", "de")[:1], (302,))
+        self.assertEqual(self.get("/en/arena/")[2], "/en/arena?probe=dev")
+        status, data, _ = self.get("/arena-data.json")
+        self.assertEqual(status, 200)
+        payload = json.loads(data)
+        self.assertEqual(payload["schema"], 1)
+        self.assertEqual({row["category"] for row in payload["organizations"]},
+                         {"airlines", "manufacturers", "lessors", "mro"})
+
+    def test_arena_section_guides_are_discoverable_without_javascript(self):
+        examples = {
+            "airlines": ("ryanair", "revenue", "Ryanair"),
+            "manufacturers": ("airbus", "deliveries", "Airbus"),
+            "lessors": ("aercap", "owned_aircraft", "AerCap"),
+            "mro": ("lufthansa-technik", "revenue", "Lufthansa Technik"),
+        }
+        sections = (*examples, "aircraft")
+        organizations = json.loads(self.get("/arena-data.json")[1])["organizations"]
+        urls = set()
+        titles = set()
+        for lang in seo.LANGS:
+            home = self.get(f"/{lang}/arena", probe=False)[1]
+            for section in sections:
+                with self.subTest(lang=lang, section=section):
+                    tail = f"/arena/{section}"
+                    path = f"/{lang}{tail}"
+                    canonical = seo.site() + path
+                    urls.add(canonical)
+                    self.assertIn(f'href="{path}"', home)
+                    status, body, _ = self.get(f"{path}?utm_source=test")
+                    self.assertEqual(status, 200)
+                    head = self.head_of(body)
+                    self.assertIn(f'<html lang="{lang}">', head)
+                    self.assertIn(f'<link rel="canonical" href="{canonical}">', head)
+                    self.assertCountEqual(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head), seo.alternates(tail))
+                    self.assertNotIn("noindex", head)
+                    self.assertNotIn('src="/arena.js', body)
+                    self.assertIn(f'href="/{lang}/arena?tab={section}&amp;probe=dev"', body)
+                    title = re.search(r"<title>([^<]+)</title>", head).group(1)
+                    headings = re.findall(r"<h1>([^<]+)</h1>", body)
+                    self.assertEqual(len(headings), 1)
+                    self.assertIn(headings[0], title)
+                    self.assertNotIn(title, titles)
+                    titles.add(title)
+                    if section == "aircraft":
+                        for aircraft in ("A320", "A21N", "T204"):
+                            self.assertIn(f'href="/{lang}/type/{aircraft}?probe=dev"', body)
+                    else:
+                        key, metric, name = examples[section]
+                        org = next(org for org in organizations if org["id"] == key)
+                        row = max((row for row in org["observations"]
+                                   if row["metric"] == metric and row["period"] == "year" and not row.get("family")),
+                                  key=lambda row: row["end"])
+                        self.assertIn(name, body)
+                        self.assertIn(f'<time datetime="{row["end"]}">', body)
+                        self.assertIn(f'href="{seo.esc(row["source"]["url"])}"', body)
+                        self.assertIn(seo.num(row["value"], lang, 0), body)
+                        if row["currency"]:
+                            self.assertIn(f'&nbsp;{row["currency"]}', body)
+
+        entries = self.sitemap_entries()
+        matching = [entry for entry in entries if "/arena/" in entry.findtext("sm:loc", namespaces=SITEMAP_NS)]
+        self.assertCountEqual([entry.findtext("sm:loc", namespaces=SITEMAP_NS) for entry in matching], urls)
+        for entry in matching:
+            section = entry.findtext("sm:loc", namespaces=SITEMAP_NS).rsplit("/", 1)[-1]
+            links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
+            self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links],
+                                  seo.alternates(f"/arena/{section}"))
+        self.assertCountEqual([url for url in seo.urls([]) if "/arena/" in url], urls)
+        self.assertEqual(self.get("/arena/aircraft", "de")[::2], (302, "/de/arena/aircraft?probe=dev"))
+        self.assertEqual(self.get("/en/arena/mro/")[::2], (301, "/en/arena/mro?probe=dev"))
+        for path in ("/ru/arena/unknown", "/en/arena/mro/overview", "/de/arena/aircraft//"):
+            self.assertEqual(self.get(path)[0], 404, path)
+
+    def test_arena_airline_cask_comparison_in_initial_html(self):
+        reports = (
+            "https://investor.ryanair.com/wp-content/uploads/2026/06/20F-Statement-2026.pdf",
+            "https://s204.q4cdn.com/169340705/files/doc_news/Final-Results-2026.pdf",
+        )
+        labels = {
+            "ru": ("База расчёта", "CASK с топливом", "CASK без топлива", "Операционные расходы", "По отчёту Wizz Air"),
+            "en": ("Calculation basis", "CASK with fuel", "CASK excluding fuel", "Operating expenses", "As reported by Wizz Air"),
+            "de": ("Berechnungsbasis", "CASK mit Treibstoff", "CASK ohne Treibstoff", "Betriebliche Aufwendungen", "Laut Wizz Air"),
+        }
+        for lang, (basis_label, total_label, ex_fuel_label, operating, reported) in labels.items():
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena/airlines")
+                self.assertEqual(status, 200)
+                marker = '<section aria-labelledby="cask-comparison">'
+                self.assertIn(marker, body)
+                section = ET.fromstring(marker + body.split(marker, 1)[1].split('</section>', 1)[0] + '</section>')
+                self.assertEqual([time.get("datetime") for time in section.findall(".//time")],
+                                 ["2025-04-01", "2026-03-31"])
+                self.assertEqual([cell.text for cell in section.findall(".//thead/tr/th")][1:4],
+                                 [basis_label, total_label, ex_fuel_label])
+                rendered = []
+                for row in section.findall(".//tbody/tr"):
+                    basis, total, ex_fuel, report = row.findall("td")
+                    rendered.append((row.findtext("th/a"), basis.text, total.text, ex_fuel.text,
+                                     report.find("a").get("href")))
+                expected = [("Ryanair", operating, "4.70", "2.77", reports[0]),
+                            ("Wizz Air", operating, "4.20", "2.87", reports[1]),
+                            ("Wizz Air", reported, "4.35", "3.02", reports[1] + "#page=9")]
+                if lang != "en":
+                    expected = [(name, basis, total.replace(".", ","), ex_fuel.replace(".", ","), report)
+                                for name, basis, total, ex_fuel, report in expected]
+                self.assertEqual(rendered, expected)
+                self.assertIn("194.2" if lang == "en" else "194,2", "".join(section.itertext()))
+                self.assertEqual(len(section.findall(".//td[@class='r cask-lower']")), 2)
+                self.assertIsNone(section.find(".//tbody/tr[last()]/td[@class='r cask-lower']"))
+                self.assertIsNotNone(section.find(f".//a[@href='/{lang}/research/benchmarks-2026-10?probe=dev']"))
+
+    def test_haneda_sapporo_aircraft_comparison_and_repeat_preset(self):
+        presets = {"origin": ["HND"], "destination": ["CTS"], "types": ["A21N,B738"],
+                   "load_pct": ["82"], "annual_mode": ["passengers"], "annual_pax": ["180000"],
+                   "month": ["11"], "age": ["8"]}
+        labels = {"ru": "Повторить сравнение", "en": "Repeat comparison", "de": "Vergleich wiederholen"}
+        anchor = "hnd-cts-aircraft-comparison"
+        for lang, label in labels.items():
+            with self.subTest(lang=lang):
+                status, body, _ = self.get(f"/{lang}/arena/aircraft")
+                self.assertEqual(status, 200)
+                marker = f'<section aria-labelledby="{anchor}">'
+                section = ET.fromstring(marker + body.split(marker, 1)[1].split("</section>", 1)[0] + "</section>")
+                self.assertEqual([link.text for link in section.findall(".//thead//a")],
+                                 ["Airbus A321neo", "Boeing 737-800"])
+                self.assertEqual(section.find(".//time").get("datetime"), "2026-12-08")
+                rows = [[cell.text for cell in row.findall("td")] for row in section.findall(".//tbody/tr")]
+                self.assertEqual(rows[3], [seo.num(1000, lang, 0), seo.num(1169, lang, 0)])
+                href = section.find(".//a[@class='cta']")
+                self.assertEqual(href.text, label)
+                link = urlsplit(href.get("href"))
+                self.assertEqual(link.path, f"/{lang}/arena")
+                self.assertEqual(parse_qs(link.query), {"tab": ["aircraft"], "probe": ["dev"]})
+                self.assertEqual(parse_qs(parse_qs(link.fragment)["aircraft"][0]), presets)
+                guide = f'/{lang}/arena/aircraft?probe=dev#{anchor}'
+                status, route, _ = self.get(f"/{lang}/routes/hnd-cts")
+                self.assertEqual(status, 200)
+                self.assertIn(f'href="{guide}"', route)
+                for icao in ("A21N", "B738", "A320"):
+                    aircraft = {"icao": icao, "usable": True}
+                    card = seo.type_page(lang, {}, aircraft, [aircraft], probe=True)
+                    self.assertEqual(f'href="{guide}"' in card, icao != "A320")
+
+    def test_cask_comparison_link_from_arena_and_benchmarks(self):
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                link = f"/{lang}/arena/airlines#cask-comparison"
+                for path, target in (("/arena", probe_url(link)), ("/research/benchmarks-2026-10", link)):
+                    status, body, _ = self.get(f"/{lang}{path}")
+                    self.assertEqual(status, 200)
+                    self.assertIn(f'href="{target}"', body)
 
     def test_network_example_is_indexable_and_linked_in_each_language(self):
         urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
@@ -291,7 +480,7 @@ class SeoHttp(unittest.TestCase):
                 self.assertIn(f"<h1>{local_text[lang][0]}</h1>", body)
                 for token in (*local_text[lang][1:], "EDDF", "LEBL", "LEMD", "BCN–MAD"):
                     self.assertIn(token, body)
-                self.assertIn(f'href="/{lang}/calc?mode=net"', body)
+                self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev"', body)
                 self.assertIn(f'href="/{lang}/research/network-2026-10"', body)
                 self.assertEqual(self.get(f"/{lang}/research/network-2026-10")[0], 200)
                 self.assertRegex(body, fr'href="{path}"[^>]*aria-current="page"')
@@ -313,6 +502,128 @@ class SeoHttp(unittest.TestCase):
             links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], alternates)
         self.assertCountEqual([url for url in seo.urls([]) if url.endswith("/network")], urls.values())
+
+    def test_network_example_opens_the_same_baseline_in_all_languages(self):
+        labels = {"ru": "Открыть готовый сценарий", "en": "Open the worked scenario",
+                  "de": "Beispielszenario öffnen"}
+        fragment = "#network-example=fra-a320"
+        expected = {
+            "airports": ["FRA", "BCN", "MAD"], "base": "FRA", "ac": "A320",
+            "layout": "own", "seats": 180, "fleet": 2, "util": 200,
+            "window_h": 17, "lease_eur": 250_000, "month": 11, "currency": "EUR",
+            "lf": 0.8, "fare_conv": 1.25, "fare_mult": 1,
+            "freqs": {"FRA-BCN": 7, "FRA-MAD": 7, "BCN-MAD": 0},
+            "fares_eur": {"FRA-BCN": 110, "BCN-FRA": 110, "FRA-MAD": 115, "MAD-FRA": 115},
+        }
+        for lang, label in labels.items():
+            with self.subTest(lang=lang):
+                status, network, _ = self.get(f"/{lang}/network")
+                self.assertEqual(status, 200)
+                self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev{fragment}">{label}</a>', network)
+                status, calc, _ = self.get(f"/{lang}/calc?mode=net")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/calc">', calc)
+                script = re.search(r'<script type="application/json" id="network-example" '
+                                   fr'data-fragment="{fragment}">(.*?)</script>', calc)
+                self.assertIsNotNone(script)
+                self.assertEqual(json.loads(script[1]), expected)
+
+    def test_route_pilot_pages_are_indexable_and_reproducible(self):
+        from html import unescape
+        from urllib.parse import parse_qs, urlsplit
+
+        cases = {
+            "del-bom": ("VIDP", "VABB", "A20N", "INR"),
+            "jfk-ams": ("KJFK", "EHAM", "B789", "USD"),
+            "bom-dxb": ("VABB", "OMDB", "B77W", "INR"),
+            "hnd-cts": ("RJTT", "RJCC", "A21N", "USD"),
+            "jnb-cpt": ("FAOR", "FACT", "B738", "USD"),
+        }
+        expected_sitemap = {}
+        for slug in cases:
+            alternates = seo.alternates(f"/routes/{slug}")
+            for lang, url in alternates:
+                if lang in seo.LANGS:
+                    expected_sitemap[url] = alternates
+
+        for lang in seo.LANGS:
+            status, calc, _ = self.get(f"/{lang}/calc")
+            self.assertEqual(status, 200)
+            self.assertIn(f'href="/{lang}/research/fra-bcn-a320"', calc)
+            for slug, (origin, destination, aircraft, currency) in cases.items():
+                with self.subTest(lang=lang, slug=slug):
+                    path = f"/{lang}/routes/{slug}"
+                    canonical = f"{seo.site()}{path}"
+                    self.assertIn(f'href="{path}"', calc)
+                    status, body, _ = self.get(path)
+                    self.assertEqual(status, 200)
+                    head = self.head_of(body)
+                    self.assertIn(f'<html lang="{lang}">', head)
+                    self.assertEqual(re.findall(r'rel="canonical" href="([^"]+)"', head), [canonical])
+                    self.assertCountEqual(
+                        re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head),
+                        expected_sitemap[canonical],
+                    )
+                    self.assertNotIn("noindex", head)
+                    self.assertRegex(body, r"<h1\b[^>]*>[^<]+</h1>")
+                    main = body.partition("<main>")[2].partition("</main>")[0]
+                    currencies = re.findall(r'<button name="cur" value="([A-Z]{3})"', main)
+                    self.assertEqual(currencies, list(S.Context.DISPLAY_CURRENCIES))
+                    visible = unescape(re.sub(r"<[^>]*>", " ", main))
+                    start, end = slug.upper().split("-")
+                    self.assertIn(f"{start} → {end}", visible)
+                    link = re.search(rf'<a\b[^>]*href="(/{lang}/calc\?[^"]*\bo=[^"]+)"', main)
+                    self.assertIsNotNone(link)
+                    query = parse_qs(urlsplit(unescape(link[1])).query)
+                    self.assertEqual(query, {"o": [origin], "d": [destination], "ac": [aircraft],
+                                             "load": ["82"], "month": ["11"], "cur": [currency], "probe": ["dev"]})
+
+        entries = [(entry.findtext("sm:loc", namespaces=SITEMAP_NS), entry)
+                   for entry in self.sitemap_entries()]
+        routes = [(url, entry) for url, entry in entries if "/routes/" in url]
+        self.assertCountEqual([url for url, _ in routes], list(expected_sitemap))
+        for url, entry in routes:
+            with self.subTest(url=url):
+                links = entry.findall("xhtml:link[@rel='alternate']", SITEMAP_NS)
+                self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links],
+                                      expected_sitemap[url])
+
+    def test_route_pilot_rejects_unknown_pairs_and_normalizes_slashes(self):
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                path = f"/{lang}/routes/del-bom"
+                status, _, location = self.get(path + "/?source=test")
+                self.assertEqual((status, location), (301, probe_url(path + "?source=test")))
+                self.assertEqual(self.get(f"/{lang}/routes/zzz-yyy")[0], 404)
+
+    def test_route_pilot_currency_updates_snapshot_values_and_repeat_link(self):
+        path = "/en/routes/del-bom"
+        expected = {
+            "eur": ("EUR", "18,020", "122", "7,658", None),
+            "USD": ("USD", "19,510", "132", "8,291", "ECB rate on December 3, 2026"),
+            "RUB": ("RUB", "1,620,517", "10,949", "688,687", "Bank of Russia rate on December 4, 2026"),
+            "INR": ("INR", "1,813,936", "12,256", "770,886", "ECB rate on December 3, 2026"),
+            "CNY": ("CNY", "129,913", "878", "55,210", "ECB rate on December 3, 2026"),
+            "invalid": ("INR", "1,813,936", "12,256", "770,886", "ECB rate on December 3, 2026"),
+        }
+        for requested, (currency, total, fare, fuel, quote) in expected.items():
+            with self.subTest(currency=requested):
+                status, body, _ = self.get(f"{path}?cur={requested}")
+                self.assertEqual(status, 200)
+                self.assertIn(f'<link rel="canonical" href="{seo.site()}{path}">', self.head_of(body))
+                self.assertIn(f'value="{currency}" type="submit" aria-pressed="true"', body)
+                self.assertIn('<input type="hidden" name="probe" value="dev">', body)
+                self.assertIn(f"<b>{total} {currency}</b>", body)
+                self.assertIn(f"<b>{fare} {currency}</b>", body)
+                self.assertIn(f'<th scope="col">{currency}</th>', body)
+                self.assertIn(f'<td class="r">{fuel}</td>', body)
+                self.assertIn(f"&amp;cur={currency}&amp;probe=dev", body)
+                if currency != "INR":
+                    self.assertIn(f'href="/de/routes/del-bom?cur={currency}&amp;probe=dev" hreflang="de"', body)
+                if quote:
+                    self.assertIn(quote, body)
+                else:
+                    self.assertNotIn("1 EUR =", body)
 
     def test_head(self):
         """Роботы превью спрашивают HEAD: тот же код и заголовки, без тела."""
@@ -348,6 +659,21 @@ class SeoHttp(unittest.TestCase):
         self.assertEqual(st, 200)
         faq = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body)]
         self.assertIn("FAQPage", [x["@type"] for x in faq])
+
+    def test_public_contact_email(self):
+        email = S._legal_values()["email"]
+        link = f'<a href="mailto:{email}">{email}</a>'
+        for lang, heading in (("ru", "Связаться со мной"), ("en", "Contact me"), ("de", "Kontakt")):
+            with self.subTest(lang=lang):
+                st, body, _ = self.get(f"/{lang}/about")
+                self.assertEqual(st, 200)
+                self.assertIn(f'<section id="contact"><h2>{heading}</h2>', body)
+                self.assertIn(link, body)
+        for path in ("/impressum", "/datenschutz"):
+            with self.subTest(path=path):
+                st, body, _ = self.get(path)
+                self.assertEqual(st, 200)
+                self.assertEqual(body.count(link), 3)
 
     def test_type_pages(self):
         st, body, _ = self.get("/en/type/A320")
@@ -462,17 +788,66 @@ class SeoHttp(unittest.TestCase):
                     if code == "AT76":
                         self.assertIn("2019-12", self.head_of(page))
 
+    def test_cost_benchmarks_are_visible_in_localised_research_html(self):
+        lease_periods = {
+            "ru": ("I квартал 2026", "декабрь 2019", " "),
+            "en": ("Q1 2026", "December 2019", ","),
+            "de": ("1. Quartal 2026", "Dezember 2019", "."),
+        }
+        links = self.get("/llms.txt")[1]
+        for lang, (quarter, month, group) in lease_periods.items():
+            lease_path = f"/{lang}/research/aircraft-prices-2026-11"
+            mro_path = f"/{lang}/research/toir"
+            for path, anchor in ((lease_path, "fca-seo-answer"), (mro_path, "form41-benchmarks")):
+                with self.subTest(path=path):
+                    status, page, _ = self.get(path)
+                    self.assertEqual(status, 200)
+                    start = page.index(f'<section id="{anchor}"')
+                    block = ET.fromstring(page[start:page.index("</section>", start) + len("</section>")])
+                    self.assertIn(f"{seo.site()}{path}#{anchor}", links)
+                    self.assertNotIn("data-nosnippet", ET.tostring(block, encoding="unicode"))
+                    rows = [[" ".join("".join(cell.itertext()).split()) for cell in row]
+                            for row in block.findall(".//tbody/tr")]
+                    refs = [a.attrib["href"] for a in block.findall(".//a")]
+                    if path == lease_path:
+                        self.assertEqual([row[1:3] for row in rows], [
+                            [f"395{group}000–424{group}000", quarter],
+                            [f"456{group}000–488{group}000", quarter],
+                            [f"≈ 180{group}000", month],
+                        ])
+                        self.assertEqual([row[3].split(",")[0] for row in rows], ["IBA / ICLG", "IBA / ICLG", "TrueNoord"])
+                        self.assertIn(f"{mro_path}#form41-benchmarks", refs)
+                        self.assertTrue(any(url.endswith("Large_Turboprop_Report.pdf#page=10") for url in refs))
+                    else:
+                        self.assertIn("2025", "".join(block.itertext()))
+                        self.assertEqual(rows, [
+                            ["Airbus A320neo", "402", "559", "2", f"456{group}412"],
+                            ["Airbus A321neo", "825", f"1{group}190", "7", f"1{group}347{group}771"],
+                        ])
+                        self.assertIn(f"{lease_path}#fca-seo-answer", refs)
+                        sources = {a.text for a in block.findall(".//a") if a.attrib["href"].startswith(
+                            "https://www.transtats.bts.gov/")}
+                        self.assertEqual(sources, {"BTS Form 41 Schedule P-5.2", "Schedule T-2"})
+
     def test_demand_series_publication(self):
         """The published series has public pages, unique covers and unlisted placeholders."""
         intro = "demand-series-intro-2026-11"
         first = "demand-series-01-2026-11"
         second = "demand-series-02-2026-11"
-        planned = [f"demand-series-{number:02d}-2026-11" for number in range(5, 19)]
+        sixth = "demand-series-06-2026-11"
+        seventh = "demand-series-07-2026-11"
+        eighth = "demand-series-08-2026-11"
+        ninth = "demand-series-09-2026-11"
+        tenth = "demand-series-10-2026-11"
+        survey_waves = f"/research/assets/{ninth}/pnad-survey-waves.csv"
+        horizon_scores = f"/research/assets/{tenth}/income-horizons-scores.csv"
+        published = [f"demand-series-{number:02d}-2026-11" for number in range(10, 0, -1)] + [intro]
+        planned = [f"demand-series-{number:02d}-2026-11" for number in range(11, 19)]
         planned.append("demand-series-results-2026-11")
         for path in ("/ru/research", "/research/feed.xml", "/sitemap.xml"):
             status, body, _ = self.get(path)
             self.assertEqual(status, 200)
-            for slug in (intro, first, second):
+            for slug in published:
                 self.assertIn(f"/ru/research/{slug}", body)
             for slug in planned:
                 self.assertNotIn(f"/ru/research/{slug}", body)
@@ -494,8 +869,8 @@ class SeoHttp(unittest.TestCase):
                 self.assertEqual(response.getheader("Content-Type"), "image/jpeg")
                 self.assertTrue(response.read().startswith(b"\xff\xd8\xff"))
 
-        for lang, title in (("ru", "От демографии к спросу"), ("en", "From demography to demand"),
-                            ("de", "Von der Demografie zur Nachfrage")):
+        for lang, title in (("ru", "№ 2 · От демографии к спросу"), ("en", "No. 2 · From demography to demand"),
+                            ("de", "Nr. 2 · Von der Demografie zur Nachfrage")):
             with self.subTest(lang=lang):
                 path = f"/{lang}/research/{second}"
                 status, body, _ = self.get(path)
@@ -510,9 +885,83 @@ class SeoHttp(unittest.TestCase):
                 teaser = previous.split('<p class="next-tease">', 1)[1].split('</p>', 1)[0]
                 self.assertIn(f'href="{path}"', teaser)
 
+        for lang, prefix in (("ru", "№"), ("en", "No."), ("de", "Nr.")):
+            for number in range(1, 11):
+                slug = f"demand-series-{number:02d}-2026-11"
+                with self.subTest(lang=lang, chapter=number):
+                    status, article, _ = self.get(f"/{lang}/research/{slug}")
+                    self.assertEqual(status, 200)
+                    self.assertRegex(article, fr"<h1\b[^>]*>{re.escape(prefix)} {number} · ")
+                    self.assertNotIn('name="robots" content="noindex', article)
+                    if number < 10:
+                        next_slug = f"demand-series-{number + 1:02d}-2026-11"
+                        self.assertIn(f'href="/{lang}/research/{next_slug}"', article)
+                    if number >= 6:
+                        self.assertNotIn("/series-review/", article)
+                        self.assertNotIn("/research/demand-series-tickets-", article)
+                    if number == 6:
+                        self.assertIn(f'href="/{lang}/research/demand-series-05-2026-11"', article)
+                        self.assertIn(f'href="/research/assets/{slug}/holdout-by-scale.csv"', article)
+                        self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 26)
+                    if number == 7:
+                        self.assertIn(f'href="/{lang}/research/{sixth}"', article)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{seventh}">', article)
+                        self.assertIn(f'href="/research/assets/{seventh}/income-and-trips.csv"', article)
+                        self.assertIn('<caption>2019</caption>', article)
+                        self.assertIn('<caption>2024</caption>', article)
+                    if number == 8:
+                        self.assertIn(f'href="/{lang}/research/{seventh}"', article)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{eighth}">', article)
+                        self.assertIn(f'href="/research/assets/{eighth}/fare-scenario.csv"', article)
+                        self.assertIn('id="latam-scenario-fare" type="range"', article)
+                        self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 15)
+                    if number == 9:
+                        self.assertIn(f'href="/{lang}/research/{eighth}"', article)
+                        self.assertIn(f'class="series-forward" href="/{lang}/research/{tenth}"', article)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{ninth}">', article)
+                        self.assertIn(f'href="{survey_waves}"', article)
+                        self.assertIn('id="chart-1"', article)
+                        self.assertEqual(article.count('class="cards series-data-table"'), 2)
+                        self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 28)
+                    if number == 10:
+                        self.assertIn(f'href="/{lang}/research/{ninth}"', article)
+                        self.assertNotIn(f'href="/{lang}/research/{planned[0]}"', article)
+                        self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/research/{tenth}">', article)
+                        self.assertIn(f'href="{horizon_scores}"', article)
+                        for chart in (1, 2):
+                            self.assertIn(f'id="chart-{chart}"', article)
+                            self.assertIn(f'download="flightcost-10-chart-{chart}.csv"', article)
+                        self.assertEqual(article.count('class="cards series-data-table"'), 1)
+                        self.assertEqual(len(re.findall(r'id="source-\d+"', article)), 22)
+
         status, body, _ = self.get(f"/research/assets/{first}/historical-2010-2024.csv")
         self.assertEqual(status, 200)
         self.assertIn("icao_passengers_billion", body)
+        status, body, _ = self.get(f"/research/assets/{sixth}/holdout-by-scale.csv")
+        self.assertEqual(status, 200)
+        self.assertIn("weighted_forecast_wape_pct", body)
+        status, body, _ = self.get(f"/research/assets/{seventh}/income-and-trips.csv")
+        self.assertEqual(status, 200)
+        self.assertIn("trips_per_resident_3_months,annualized_trips_per_resident", body)
+        self.assertEqual(len(body.splitlines()), 17)
+        status, body, _ = self.get(f"/research/assets/{eighth}/fare-scenario.csv")
+        self.assertEqual(status, 200)
+        self.assertIn("latam_fare_usd,tam_share,dal_share,aal_share", body)
+        self.assertEqual(len(body.splitlines()), 254)
+        status, body, _ = self.get(survey_waves)
+        self.assertEqual(status, 200)
+        rows = body.splitlines()
+        self.assertEqual(len(rows), 6)
+        self.assertIn("weighted_travellers,weighted_person_trips,travellers_pct", rows[0])
+        status, body, _ = self.get(horizon_scores)
+        self.assertEqual(status, 200)
+        self.assertIn("world,10,All,1904,118.0", body)
+        entries = self.sitemap_entries()
+        self.assert_sitemap_has_release(entries, seventh, ready=True)
+        self.assert_sitemap_has_release(entries, eighth, ready=True)
+        self.assert_sitemap_has_release(entries, ninth, ready=True)
+        self.assert_sitemap_has_release(entries, tenth, ready=True)
+        self.assert_sitemap_has_release(entries, planned[0], ready=False)
         for slug in planned:
             status, body, _ = self.get(f"/ru/research/{slug}")
             self.assertEqual(status, 200)
@@ -530,11 +979,47 @@ class SeoHttp(unittest.TestCase):
         self.assertIn('lang="de"', body)
         self.assertIn("Artikel zur Veröffentlichung vorgesehen", body)
 
+    def test_research_catalogue_links_articles_from_newest_to_oldest(self):
+        forecast = [f"demand-series-{number:02d}-2026-11" for number in range(10, 0, -1)]
+        forecast.append("demand-series-intro-2026-11")
+        sample = {"flight-economics": "fra-bcn-a320", "aircraft": "aircraft-prices-2026-11",
+                  "routes": "network-2026-10", "validation": "verify-2026-11"}
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                status, page, _ = self.get(f"/{lang}/research")
+                self.assertEqual(status, 200)
+                self.assertIn('<nav class="rtopics"', page)
+                self.assertIn('href="/research-catalogue.css"', page)
+                self.assertIn('src="/research-catalogue.js"', page)
+                headlines = page.split('<ol class="research-headlines">', 1)[1].split("</ol>", 1)[0]
+                rows = re.findall(fr'<li data-topic="([^"]+)"[^>]*>'
+                                  fr'<a class="research-headline" href="/{lang}/research/([^"]+)"[^>]*>'
+                                  r'<span>.*?</span><time datetime="([^"]+)"', headlines)
+                self.assertEqual(len(rows), headlines.count("<li "))
+                dates = [d for _, _, d in rows]
+                self.assertEqual(dates, sorted(dates, reverse=True))
+                preview = page.split('id="research-preview"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'href="/{lang}/research/{rows[0][1]}"', preview)
+                for key in ("forecast-series", *sample):
+                    self.assertIn(f'href="#topic-{key}"', page)
+                    self.assertIn(f'id="topic-{key}"', headlines)
+                    slugs = [slug for topic, slug, _ in rows if topic == key]
+                    if key == "forecast-series":
+                        self.assertEqual(slugs, forecast)
+                    else:
+                        self.assertIn(sample[key], slugs)
+
     def test_withdrawn_demand_releases_stay_unavailable_with_legacy_overlay(self):
+        from flightcostapp import research
+
         with tempfile.TemporaryDirectory() as tmp:
             overlay = pathlib.Path(tmp)
-            # Include the next registered placeholder to exercise the same overlay.
-            for number in range(2, 6):
+            index = yaml.safe_load(research.INDEX.read_text(encoding="utf-8"))
+            index["items"] = [item for item in index["items"] if item["slug"] not in WITHDRAWN_DEMAND_RELEASES]
+            withdrawn_index = overlay / "index.yaml"
+            withdrawn_index.write_text(yaml.safe_dump(index, allow_unicode=True), encoding="utf-8")
+            # Exercise the withdrawn articles, the canonical public edition and the next placeholder.
+            for number in range(2, 9):
                 folder = overlay / f"{number:02d}"
                 folder.mkdir()
                 (folder / "article.json").write_text(json.dumps({
@@ -548,7 +1033,8 @@ class SeoHttp(unittest.TestCase):
                 (folder / "cover.jpg").write_bytes(b"\xff\xd8\xff")
 
             for location in ("", str(overlay)):
-                with mock.patch.dict(os.environ, {"FCA_EDITORIAL_PUBLISHED": location}):
+                with (mock.patch.object(research, "INDEX", withdrawn_index),
+                      mock.patch.dict(os.environ, {"FCA_EDITORIAL_PUBLISHED": location})):
                     entries = self.sitemap_entries()
                     self.assert_sitemap_has_release(entries, "demand-series-01-2026-11", ready=True)
                     for slug in WITHDRAWN_DEMAND_RELEASES:
@@ -569,7 +1055,19 @@ class SeoHttp(unittest.TestCase):
                     if location:
                         status, body, _ = self.get("/ru/research/demand-series-05-2026-11")
                         self.assertEqual(status, 200)
-                        self.assertIn("Архивная редакция №5", body)
+                        self.assertNotIn("Архивная редакция №5", body)
+                        status, body, _ = self.get("/ru/research/demand-series-06-2026-11")
+                        self.assertEqual(status, 200)
+                        self.assertIn("№ 6 · Как сверять прогноз после шока", body)
+                        self.assertNotIn("Архивная редакция №6", body)
+                        status, body, _ = self.get("/ru/research/demand-series-07-2026-11")
+                        self.assertEqual(status, 200)
+                        self.assertIn("№ 7 · Как доход связан с возможностью полететь", body)
+                        self.assertNotIn("Архивная редакция №7", body)
+                        status, body, _ = self.get("/ru/research/demand-series-08-2026-11")
+                        self.assertEqual(status, 200)
+                        self.assertIn("№ 8 · Как авиакомпания управляет ценой билета", body)
+                        self.assertNotIn("Архивная редакция №8", body)
 
     def test_sitemap_requires_an_indexable_trilingual_research_release(self):
         from flightcostapp import research
@@ -721,8 +1219,7 @@ class SeoHttp(unittest.TestCase):
                         parser.feed(body)
                         self.assertIsNone(CYR.search(" ".join(parser.text)))
                         self.assertNotIn('/ru/research/demand-series-', main)
-                    for withdrawn in WITHDRAWN_DEMAND_RELEASES:
-                        self.assertNotIn(f"/research/{withdrawn}", main)
+                    self.assertNotIn("/research/demand-series-06-2026-11", main)
                     other = slugs[1] if slug == slugs[0] else slugs[0]
                     self.assertIn(f'/{lang}/research/{other}', main)
                     if slug == slugs[1]:
@@ -796,6 +1293,25 @@ class SeoHttp(unittest.TestCase):
         self.assertEqual(self.get(f"/{seo.INDEXNOW_KEY}.txt")[1], seo.INDEXNOW_KEY)
         self.assertEqual(self.get("/og.png")[0], 200)
         self.assertEqual(self.get("/favicon.svg")[0], 200)
+
+    def test_llms_links_to_public_arena_and_route_cases(self):
+        from flightcostapp import arena_seo, route_pages
+
+        status, body, _ = self.get("/llms.txt")
+        self.assertEqual(status, 200)
+        links = re.findall(r"\]\(([^)]+)\)", body)
+        sitemap = {entry.findtext("sm:loc", namespaces=SITEMAP_NS) for entry in self.sitemap_entries()}
+        self.assertNotIn("probe=dev", body)
+        for lang in seo.LANGS:
+            for path in ("/arena", *arena_seo.PATHS, *route_pages.PATHS, "/research/fra-bcn-a320"):
+                url = f"{seo.site()}/{lang}{path}"
+                with self.subTest(url=url):
+                    self.assertIn(url, sitemap)
+                    self.assertEqual(links.count(url), 1)
+            cask_link = f"{seo.site()}/{lang}/arena/airlines#cask-comparison"
+            with self.subTest(url=cask_link):
+                self.assertEqual(links.count(cask_link), 1)
+                self.assertNotIn(cask_link, sitemap)
 
 
 class SiteNavigation(unittest.TestCase):

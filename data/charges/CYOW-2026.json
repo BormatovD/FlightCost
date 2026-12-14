@@ -1,0 +1,134 @@
+{
+  "icao": "CYOW",
+  "valid_from": "2026-02-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+  "source_url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+  "publisher": "Ottawa International Airport Authority",
+  "icao_note": "Ottawa International Airport (CYOW)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 6.82,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          21
+        ]
+      },
+      "source": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+      "source_url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+      "source_note": "Charge per landing, maximum permissible takeoff weight in TCDS, rounded up to 1000 kg.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+        "where": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+        "quote": "Effective date: February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 30
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 8.56,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          45
+        ]
+      },
+      "source": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+      "source_url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+      "source_note": "Charge per landing, maximum permissible takeoff weight in TCDS, rounded up to 1000 kg.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+        "where": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+        "quote": "Effective date: February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 30
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 10.18,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          1000
+        ]
+      },
+      "source": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+      "source_url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+      "source_note": "Charge per landing, maximum permissible takeoff weight in TCDS, rounded up to 1000 kg.",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://www.yow.ca/business/air-service/aeronautical-fees-and-charges",
+        "where": "Aeronautical Fees and Charges, §§2.3–2.5/2.23 and Schedule I",
+        "quote": "Effective date: February 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 30
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

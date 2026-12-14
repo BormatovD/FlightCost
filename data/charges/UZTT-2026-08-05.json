@@ -1,0 +1,98 @@
+{
+  "icao": "UZTT",
+  "partial": true,
+  "publisher": "Узаэронавигация и Кабинет министров Республики Узбекистан",
+  "checked_at": "2026-11-30",
+  "source": "AIP Uzbekistan GEN 4.1 и постановление Кабинета министров №218",
+  "source_url": "https://uzaeronavigation.com/media/file/gen41_R6Bs428.pdf",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2026-08-05",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 12,
+      "currency": "USD",
+      "events": "landing",
+      "certainty": "exact",
+      "when": {
+        "operator": "foreign",
+        "carrier_type": "cargo",
+        "revenue_landing": true
+      },
+      "source_url": "https://uzaeronavigation.com/media/file/gen41_R6Bs428.pdf",
+      "valid_from": "2026-08-05",
+      "source_note": "AIP GEN 4.1-1 §§1.1, 1.3: 12 USD за метрическую тонну сертифицированной MTOW для грузового рейса иностранного эксплуатанта. §15 №218: MTOW вверх до целой тонны, одно начисление на посадке на пару посадка-взлёт. Ставка относится к базовой дневной части, надбавка отдельно.",
+      "date_evidence": {
+        "date": "2026-08-05",
+        "url": "https://www.lex.uz/docs/-8171128",
+        "where": "Карточка постановления №218, Кучга кириш санаси; §15",
+        "quote": "Кучга кириш санаси 05.08.2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-08-05"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-08-05"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-08-05"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-08-05"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-08-05"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.lex.uz/docs/-8171128",
+      "where": "Карточка, дата действия; §15, порядок начисления и округления"
+    },
+    {
+      "source_url": "https://uzaeronavigation.com/media/file/AIRAC_AMDT_0126_eff_date_22_JAN_26.pdf#page=37",
+      "where": "AIRAC 01/26, AD 1.3, Tashkent Intl UZTT"
+    },
+    {
+      "source_url": "https://uzaeronavigation.com/ais/",
+      "where": "Указатель, AIP GEN 4.1"
+    }
+  ],
+  "doubts": [
+    "Только подтверждённый грузовой рейс иностранного эксплуатанта с платной посадкой. Известная AIP ставка с 01.05.2024. Граница публикуемого правила выбрана по вступлению в силу формального порядка расчёта №218.",
+    "В действующем §15 до 3 часов стоянки входят при наличии груза или почты для фактической обработки. Сценарий такой обработки и дополнительная стоянка остаются оценочными. Ночная доплата и сборы за обслуживание отдельно не оценивались числом.",
+    "TAS указан как UZTT в действующем справочнике. Миграция старого UTTT для предыдущих дат не выполняется."
+  ]
+}

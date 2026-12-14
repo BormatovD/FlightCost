@@ -1,0 +1,82 @@
+{
+  "icao": "LIEA",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "SOGEAAL – published regulated airport charges",
+  "source_url": "https://www.aeroportodialghero.it/wp-content/uploads/2026/04/AHO_Diritti_Aeroportuali_dal_01_gennaio_2026.pdf",
+  "publisher": "SOGEAAL",
+  "checked_at": "2026-12-05",
+  "icao_note": "Alghero Fertilia (LIEA)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 2.38,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.5
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.aeroportodialghero.it/wp-content/uploads/2026/04/AHO_Diritti_Aeroportuali_dal_01_gennaio_2026.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportodialghero.it/wp-content/uploads/2026/04/AHO_Diritti_Aeroportuali_dal_01_gennaio_2026.pdf",
+        "where": "in vigore dal 01 gennaio 2026",
+        "quote": "in vigore dal 01 gennaio 2026"
+      },
+      "source_note": "Progressive bands: EUR 2.38 per tonne up to 25, EUR 3.57 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1)."
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

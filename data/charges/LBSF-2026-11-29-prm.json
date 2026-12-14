@@ -1,0 +1,58 @@
+{
+  "icao": "LBSF",
+  "valid_from": "2026-11-29",
+  "source": "SOF Connect AD, Charges and incentives, section PRM fee and CUTE fee",
+  "source_url": "https://sofia-airport.eu/en/business/for-airlines/charges-and-incentives/",
+  "publisher": "SOF Connect AD",
+  "checked_at": "2026-11-29",
+  "icao_note": "Дата наблюдения действующих отдельных сборов. Сам каталог не содержит их исторической даты начала. База — фактические облагаемые вылетающие. Ставки без НДС.",
+  "rules": [
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "rate": 0.55,
+      "currency": "EUR",
+      "events": "takeoff",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "terminal": [
+          "1",
+          "2"
+        ]
+      },
+      "source_note": "Опубликованная оператором ставка для Терминалов 1 и 2. Дата юридического начала до наблюдения не установлена."
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Сохранить региональный компонент вне условия точной ставки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Сохранить региональный компонент вне условия точной ставки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Сохранить региональный компонент вне условия точной ставки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Сохранить региональный компонент вне условия точной ставки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Сохранить региональный компонент вне условия точной ставки."
+    }
+  ],
+  "review_scope": "Только PRM для местного облагаемого вылетающего из T1/T2. Дата наблюдения 29.11.2026 по согласованному решению."
+}

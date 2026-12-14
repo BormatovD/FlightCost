@@ -1,0 +1,38 @@
+{
+  "title": "FlightCost recovery backtest using World Bank World Development Indicators",
+  "code": {
+    "rebound.py": {
+      "MacroHistory.growth": "def growth(self, year):\n        model = train(self.panel, year)\n        trends = trend_table(self.panel, self.countries, year)\n        return {c: float(projected_growth(model, factors(*(v for v, _ in values))))\n                for c, values in trends.items()}",
+      "catch_up": "def catch_up(base, reference, horizon, half_life=DEFAULT_LIFE):\n    \"\"\"Close a fixed share of the positive gap between the two level forecasts.\"\"\"\n    return base + max(0., reference - base) * (1 - 2 ** (-horizon / half_life))"
+    },
+    "model.py": {
+      "train": "def train(panel, cutoff):\n    x, y = [], []\n    for s in panel.values():\n        for year in range(1991, cutoff+1):\n            a, v = change(s.get('airlines', {}), year), drivers(s, year)\n            if a is not None and v is not None:\n                x.append(v[1:])\n                y.append(a-v[0])\n    x = np.asarray(x)\n    y = np.asarray(y)\n    lo, hi = np.quantile(x, [.025, .975], axis=0)\n    x = np.clip(x, lo, hi)\n    y = np.clip(y, *np.quantile(y, [.025, .975]))\n    center, scale = x.mean(axis=0), x.std(axis=0)\n    z = (x-center)/scale\n    result = lsq_linear(np.vstack((z, np.sqrt(5)*np.eye(3))), np.r_[y-y.mean(),np.zeros(3)],bounds=(0,np.inf))\n    coef = result.x/scale\n    return dict(intercept=float(y.mean()-center@coef), coef=coef.tolist(), n=len(y), lo=lo.tolist(), hi=hi.tolist())",
+      "projected_growth": "def projected_growth(fit, rates):\n    return rates[0] + fit['intercept'] + np.dot(fit['coef'], np.clip(rates[1:],fit['lo'],fit['hi']))",
+      "long_supply": "def long_supply(series, origin):\n    # Net growth over a full cycle includes both the collapse and the recovery.\n    obs=sorted((y,v) for y,v in series.items() if origin-10<=y<=origin and v>0)\n    if len(obs)<6 or obs[-1][0]-obs[0][0]<5:\n        return None\n    return log(obs[-1][1]/obs[0][1])/(obs[-1][0]-obs[0][0])",
+      "trend_table": "def trend_table(panel, countries, origin, supply=\"long\"):\n\n    \"\"\"Borrow a regional median first and then the world median for missing drivers.\"\"\"\n    features = ('pop','gdp','consumption','departures')\n    all_trends = {c:[(long_supply if m=='departures' and supply=='long' else trend)(panel.get(c,{}).get(m,{}),origin)\n                     for m in features] for c in countries}\n    groups = defaultdict(list)\n    for c,v in all_trends.items():\n        groups[countries[c]['region']].append(v)\n    def middle(rows, j):\n        obs = [r[j] for r in rows if r[j] is not None]\n        return median(obs) if obs else None\n    global_rates = [middle(all_trends.values(),j) for j in range(4)]\n    centers = {reg:[middle(rows,j) for j in range(4)] for reg,rows in groups.items()}\n    return {c:[(v,'country') if v is not None else (regional,'region') if regional is not None else (global_rates[j],'world')\n               for j,(v,regional) in enumerate(zip(vals,centers[countries[c]['region']]))] for c,vals in all_trends.items()}",
+      "factors": "def factors(pop,gdp,cons,dep):\n    return [pop,gdp-pop,cons,dep-pop]"
+    }
+  },
+  "coverage": {
+    "origin_year": 2020,
+    "target_year": 2023,
+    "countries_and_territories": 145,
+    "subregions": 22,
+    "half_lives_years": [
+      1,
+      2,
+      4
+    ],
+    "pre_shock_reference_year": 2019
+  },
+  "application": "Add the specified share of the positive gap if traffic in 2020 was below its 2019 level. The reference trajectory starts from the 2019 level and advances by the same number of steps.",
+  "wdi": {
+    "IS.AIR.PSGR": "https://data.worldbank.org/indicator/IS.AIR.PSGR",
+    "SP.POP.TOTL": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+    "NY.GDP.MKTP.KD": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD",
+    "NE.CON.PRVT.PC.KD": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.CON.PRVT.PC.KD",
+    "IS.AIR.DPRT": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IS.AIR.DPRT"
+  },
+  "regional_results": "archive-2020-2023-regions.csv",
+  "historical_test_scores": "archive-history-scores.csv"
+}

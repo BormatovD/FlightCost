@@ -1,0 +1,455 @@
+{
+  "icao": "RPSP",
+  "valid_from": "2025-06-16",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "CAAP/DOTr Bohol-Panglao International Airport signed concession agreement, Annex 7 §3.2",
+  "publisher": "Civil Aviation Authority of the Philippines and Department of Transportation",
+  "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 0,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          -1,
+          2
+        ],
+        "mtow_t": [
+          0,
+          650
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Первые 2 часа бесплатны.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 25,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2,
+          6
+        ],
+        "mtow_t": [
+          0,
+          50
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Первый платный получас, внутренняя операция.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 20,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2.5,
+          6
+        ],
+        "mtow_t": [
+          0,
+          50
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 2.5,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 20,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          0,
+          50
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 206.55,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2,
+          6
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Первый платный получас, внутренняя операция.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 47.5,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2.5,
+          6
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 2.5,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 47.5,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 206.55,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2,
+          6
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Первый платный получас, внутренняя операция.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 55,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          2.5,
+          6
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 2.5,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "events": "turnaround",
+      "currency": "PHP",
+      "rate": 55,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "parking_start_local_minute": [
+          359,
+          719
+        ],
+        "park_h": [
+          3,
+          6
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/20241218_AIR_USP_TAG_Redacted-CA-and-Annexes-1.pdf",
+      "source_note": "Annex 7, §3.2. Каждый последующий начатый получас, внутренняя операция. Два ряда часовых интервалов смещены друг относительно друга на 30 минут.",
+      "date_evidence": {
+        "date": "2025-06-16",
+        "url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/",
+        "where": "Провинция Bohol, дата официальной передачи эксплуатации аэропорта оператору.",
+        "quote": "On June 16, 2025, the management of Bohol-Panglao International Airport (PIA) officially transitioned"
+      },
+      "valid_to": "2028-06-16",
+      "certainty": "exact",
+      "threshold": 3,
+      "requires_parking_duration": true
+    }
+  ],
+  "evidence": [
+    {
+      "code": "parking",
+      "where": "Официальное подтверждение передачи с 16 июня 2025 г.",
+      "source_url": "https://boholinvest.bohol.gov.ph/2025/06/19/aboitiz-infracapital-takes-over-bohol-panglao-international-airport-management/"
+    },
+    {
+      "code": "parking",
+      "where": "Расписание Philippine Airlines, зима 2026–27, ежедневные рейсы Manila–Tagbilaran",
+      "source_url": "https://www.philippineairlines.com/content/dam/palportal/migration/feature/timetable/261112-Domestic-W29-as-of-Nov-12-2026.pdf#page=4"
+    },
+    {
+      "code": "parking",
+      "where": "CAAP, ИКАО RPSP и расчётный тип A321",
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2023/09/AREA-7.pdf#page=1"
+    },
+    {
+      "code": "parking",
+      "where": "Текущий оператор",
+      "source_url": "https://pia.gov.ph/news/bohol-panglao-airport-gets-p340-m-fuel-farm-under-ppp-deal/"
+    },
+    {
+      "code": "parking",
+      "where": "Показатели CAAP, стр. 3, завершение передачи по подписанному договору.",
+      "source_url": "https://www.caap.gov.ph/wp-content/uploads/2026/04/CAAP-2025-Performance-Scorecard-Whole-Year-Monitoring-Report-1.pdf#page=3"
+    },
+    {
+      "code": "parking",
+      "where": "Подписанный договор §22.3.3 устанавливает право брать опубликованные ставки из Annex 7.",
+      "source_url": "https://caap.gov.ph/wp-content/uploads/2025/04/Signed-Concession-Agreement-and-Annexes-Date-Signed-18-December-2024-2.pdf#page=130"
+    },
+    {
+      "code": "parking",
+      "where": "ЕЦБ, PHP 69,213 за евро на 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-php.et.html"
+    }
+  ],
+  "doubts": [
+    "Открытая дневная стоянка до 6 часов для регулярного внутреннего пассажирского рейса. Применяется опубликованная договорная ставка без вывода налогового режима. Ночной период и другие виды сборов требуют отдельных источников.",
+    "Проверенная ставка ограничена первыми тремя годами концессии. Первая индексация по Annex 7 относится к Contract Year 4."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка за пределами проверенного интервала стоянки или сценария.",
+      "valid_from": "2025-06-16"
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

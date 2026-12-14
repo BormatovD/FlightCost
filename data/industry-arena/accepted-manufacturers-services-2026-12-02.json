@@ -1,0 +1,1836 @@
+{
+  "organizations": [
+    {
+      "slug": "dae-capital",
+      "name": "DAE Capital",
+      "category": "lessors",
+      "aliases": [
+        "Dubai Aerospace Enterprise",
+        "DAE"
+      ],
+      "scope": "Aircraft leasing segment of Dubai Aerospace Enterprise (DAE) Ltd and its disclosed aircraft portfolio. DAE Engineering is outside the segment.",
+      "sources": [
+        {
+          "url": "https://dubaiaerospace.com/investors/",
+          "title": "DAE Capital — financial disclosures",
+          "locator": "Issuer or regulator filings archive"
+        }
+      ]
+    },
+    {
+      "slug": "aircastle",
+      "name": "Aircastle",
+      "category": "lessors",
+      "aliases": [
+        "Aircastle Limited",
+        "AYR"
+      ],
+      "scope": "Aircastle Limited and subsidiaries under US GAAP and the aircraft portfolio reported in Item 7 of its Form 10-K. Fiscal year ends on the last day of February.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/edgar/browse/?CIK=1362988",
+          "title": "Aircastle — financial disclosures",
+          "locator": "Issuer or regulator filings archive"
+        }
+      ]
+    },
+    {
+      "slug": "calc",
+      "name": "China Aircraft Leasing Group",
+      "category": "lessors",
+      "aliases": [
+        "CALC",
+        "China Aircraft Leasing Group Holdings Limited",
+        "1848.HK"
+      ],
+      "scope": "China Aircraft Leasing Group Holdings Limited and subsidiaries under HKFRS, and the aircraft-only portfolio reported by CALC.",
+      "sources": [
+        {
+          "url": "https://www.calc.aero/?lang=1&route=ir_financial_report",
+          "title": "China Aircraft Leasing Group — financial disclosures",
+          "locator": "Issuer or regulator filings archive"
+        }
+      ]
+    },
+    {
+      "slug": "aviation-capital-group",
+      "name": "Aviation Capital Group",
+      "category": "lessors",
+      "aliases": [
+        "ACG",
+        "Aviation Capital Group LLC"
+      ],
+      "scope": "Aviation Capital Group LLC and subsidiaries and its commercial aircraft portfolio. Financial reporting years end on December 31.",
+      "sources": [
+        {
+          "url": "https://www.aviationcapitalgroup.com/investors/",
+          "title": "Aviation Capital Group — financial disclosures",
+          "locator": "Issuer or regulator filings archive"
+        }
+      ]
+    },
+    {
+      "slug": "mtu-commercial-mro",
+      "name": "MTU Commercial MRO",
+      "category": "mro",
+      "scope": "Commercial maintenance (MRO) segment of MTU Aero Engines AG, including engine MRO, engine leasing and asset management as reported in the group accounts.",
+      "aliases": [
+        "MTU Maintenance"
+      ],
+      "sources": [
+        {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Note 39, Commercial maintenance"
+        }
+      ]
+    },
+    {
+      "slug": "aersale-techops",
+      "name": "AerSale TechOps",
+      "category": "mro",
+      "scope": "AerSale Corporation Technical Operations (TechOps) segment, including MRO, engineered solutions, product sales and reported asset sales.",
+      "aliases": [
+        "AerSale Technical Operations"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+          "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+          "locator": "Business and segment reporting"
+        }
+      ]
+    },
+    {
+      "slug": "storm-aviation",
+      "name": "Storm Aviation",
+      "category": "mro",
+      "scope": "Storm Aviation Limited, UK legal entity, statutory FRS 101 accounts. Line and base maintenance, component manufacturing and repairs, plus other services.",
+      "aliases": [
+        "Storm Aviation Limited"
+      ],
+      "sources": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business"
+        }
+      ]
+    },
+    {
+      "slug": "joramco",
+      "name": "Joramco",
+      "category": "mro",
+      "scope": "Joramco as reported in the DAE Engineering maintenance segment. DAE holds an 80% interest and the segment figures include purchase price accounting.",
+      "aliases": [
+        "DAE Engineering",
+        "Jordan Aircraft Maintenance"
+      ],
+      "sources": [
+        {
+          "url": "https://www.joramco.com.jo/cmsdev/about-us",
+          "title": "Joramco — About Us",
+          "locator": "Company profile"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering",
+      "scope_key": "dae-aircraft-leasing-pre-nac",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=85",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+        "locator": "Note 29, Segment reporting, Aircraft leasing column for 2023: Total segment revenue and other income, Segment profit for the year and Adjusted EBITDA, USD thousands",
+        "published_at": "2025-02-05"
+      },
+      "values": {
+        "revenue": 1137783000,
+        "lease_revenue": 1119795000,
+        "revenue_and_other_income": 1175350000,
+        "net_profit": 328327000,
+        "adjusted_ebitda": 1112594000
+      },
+      "definitions": {
+        "revenue": "Sum of IFRS lease rental income and finance lease and loan receivables income in Note 3, excluding engineering maintenance and separately disclosed other income.",
+        "lease_revenue": "Reported IFRS Lease rental income, including maintenance reserve releases under the issuer policy, excluding the separately reported finance lease and loan receivables income.",
+        "revenue_and_other_income": "Reported Total segment revenue and other income in the Aircraft leasing column, excluding Engineering maintenance.",
+        "net_profit": "Reported Aircraft leasing segment profit for the period after tax, excluding Engineering maintenance, including insurance recoveries and other items allocated to the segment.",
+        "adjusted_ebitda": "Issuer-reconciled Aircraft leasing segment adjusted EBITDA before finance costs net, income tax, depreciation and amortization, loss allowance and insurance recoveries."
+      },
+      "currency": "USD",
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=52",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+          "locator": "Note 3, Revenue, 2023 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2025-02-05"
+        },
+        "lease_revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=52",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+          "locator": "Note 3, Revenue, 2023 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2025-02-05"
+        }
+      }
+    },
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering; reported aircraft portfolio",
+      "scope_key": "dae-aircraft-leasing-pre-nac-fleet",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=4",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+        "locator": "PDF p. 4, Operational Highlights, December 31, 2023 breakdown of owned, managed and committed aircraft",
+        "published_at": "2025-02-05"
+      },
+      "values": {
+        "owned_aircraft": 318,
+        "managed_aircraft": 106,
+        "aircraft_on_order": 69
+      },
+      "definitions": {
+        "owned_aircraft": "Aircraft in the issuer-reported owned portfolio at period end, including aircraft classified in financial receivables and held for sale when included by the issuer.",
+        "managed_aircraft": "Aircraft managed for third-party investors, excluding DAE-owned aircraft and future commitments.",
+        "aircraft_on_order": "Commitments to acquire future aircraft for the owned portfolio at the reporting date, as classified by DAE."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering",
+      "scope_key": "dae-aircraft-leasing-pre-nac",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=85",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+        "locator": "Note 29, Segment reporting, Aircraft leasing column for 2024: Total segment revenue and other income, Segment profit for the year and Adjusted EBITDA, USD thousands",
+        "published_at": "2025-02-05"
+      },
+      "values": {
+        "revenue": 1203570000,
+        "lease_revenue": 1182973000,
+        "revenue_and_other_income": 1243200000,
+        "net_profit": 434311000,
+        "adjusted_ebitda": 1221572000
+      },
+      "definitions": {
+        "revenue": "Sum of IFRS lease rental income and finance lease and loan receivables income in Note 3, excluding engineering maintenance and separately disclosed other income.",
+        "lease_revenue": "Reported IFRS Lease rental income, including maintenance reserve releases under the issuer policy, excluding the separately reported finance lease and loan receivables income.",
+        "revenue_and_other_income": "Reported Total segment revenue and other income in the Aircraft leasing column, excluding Engineering maintenance.",
+        "net_profit": "Reported Aircraft leasing segment profit for the period after tax, excluding Engineering maintenance, including insurance recoveries and other items allocated to the segment.",
+        "adjusted_ebitda": "Issuer-reconciled Aircraft leasing segment adjusted EBITDA before finance costs net, income tax, depreciation and amortization, loss allowance and insurance recoveries."
+      },
+      "currency": "USD",
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=52",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+          "locator": "Note 3, Revenue, 2024 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2025-02-05"
+        },
+        "lease_revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=52",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+          "locator": "Note 3, Revenue, 2024 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2025-02-05"
+        }
+      }
+    },
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering; reported aircraft portfolio",
+      "scope_key": "dae-aircraft-leasing-pre-nac-fleet",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=4",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2024",
+        "locator": "PDF p. 4, Operational Highlights, December 31, 2024 breakdown of owned, managed and committed aircraft",
+        "published_at": "2025-02-05"
+      },
+      "values": {
+        "owned_aircraft": 329,
+        "managed_aircraft": 110,
+        "aircraft_on_order": 67
+      },
+      "definitions": {
+        "owned_aircraft": "Aircraft in the issuer-reported owned portfolio at period end, including aircraft classified in financial receivables and held for sale when included by the issuer.",
+        "managed_aircraft": "Aircraft managed for third-party investors, excluding DAE-owned aircraft and future commitments.",
+        "aircraft_on_order": "Commitments to acquire future aircraft for the owned portfolio at the reporting date, as classified by DAE."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering; Nordic Aviation Capital consolidated from May 7, 2025",
+      "scope_key": "dae-aircraft-leasing-nac-part-year",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=83",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2025",
+        "locator": "Note 29, Segment reporting, Aircraft leasing column for 2025: Total segment revenue and other income, Segment profit for the year and Adjusted EBITDA, USD thousands",
+        "published_at": "2026-02-04"
+      },
+      "values": {
+        "revenue": 1490061000,
+        "lease_revenue": 1467512000,
+        "revenue_and_other_income": 1514103000,
+        "net_profit": 638564000,
+        "adjusted_ebitda": 1530470000
+      },
+      "definitions": {
+        "revenue": "Sum of IFRS lease rental income and finance lease and loan receivables income in Note 3, excluding engineering maintenance and separately disclosed other income.",
+        "lease_revenue": "Reported IFRS Lease rental income, including maintenance reserve releases under the issuer policy, excluding the separately reported finance lease and loan receivables income.",
+        "revenue_and_other_income": "Reported Total segment revenue and other income in the Aircraft leasing column, excluding Engineering maintenance.",
+        "net_profit": "Reported Aircraft leasing segment profit for the period after tax, excluding Engineering maintenance, including insurance recoveries and other items allocated to the segment.",
+        "adjusted_ebitda": "Issuer-reconciled Aircraft leasing segment adjusted EBITDA before finance costs net, income tax, depreciation and amortization, loss allowance and insurance recoveries."
+      },
+      "currency": "USD",
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=50",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2025",
+          "locator": "Note 3, Revenue, 2025 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2026-02-04"
+        },
+        "lease_revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=50",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2025",
+          "locator": "Note 3, Revenue, 2025 column: Lease rental income and Finance lease and loan receivables income, USD thousands",
+          "published_at": "2026-02-04"
+        }
+      }
+    },
+    {
+      "slug": "dae-capital",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "DAE Capital / Aircraft leasing reporting segment of Dubai Aerospace Enterprise (DAE) Ltd, excluding DAE Engineering; Nordic Aviation Capital consolidated from May 7, 2025; reported aircraft portfolio",
+      "scope_key": "dae-aircraft-leasing-nac-part-year-fleet",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=4",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — results for the year ended December 31, 2025",
+        "locator": "PDF p. 4, Operational Highlights, December 31, 2025 breakdown of owned, managed and committed aircraft",
+        "published_at": "2026-02-04"
+      },
+      "values": {
+        "owned_aircraft": 492,
+        "managed_aircraft": 112,
+        "aircraft_on_order": 74
+      },
+      "definitions": {
+        "owned_aircraft": "Aircraft in the issuer-reported owned portfolio at period end, including aircraft classified in financial receivables and held for sale when included by the issuer.",
+        "managed_aircraft": "Aircraft managed for third-party investors, excluding DAE-owned aircraft and future commitments.",
+        "aircraft_on_order": "Commitments to acquire future aircraft for the owned portfolio at the reporting date, as classified by DAE."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2022-03-01",
+      "end": "2023-02-28",
+      "scope": "Aircastle Limited and subsidiaries, consolidated US GAAP; fiscal year closes on the last day of February",
+      "scope_key": "aircastle-us-gaap",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+        "locator": "Consolidated Statements of Income and Comprehensive Income, fiscal year ended 2023-02-28 column, total revenues, total lease revenue and net income, USD thousands (F-6)"
+      },
+      "values": {
+        "revenue": 796033000,
+        "lease_revenue": 713063000,
+        "net_profit": 62759000,
+        "ebitda": 646068000,
+        "adjusted_ebitda": 732327000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated total revenues including gain on sale or disposition of flight equipment and other revenues.",
+        "lease_revenue": "Reported Total lease revenue, including rental, direct financing and sales-type lease revenue, amortization of lease premiums, discounts and incentives, and maintenance revenue.",
+        "net_profit": "Reported consolidated net income before preference share dividends.",
+        "ebitda": "Aircastle’s disclosed EBITDA in its reconciliation from consolidated net income, including the reported amortization adjustment.",
+        "adjusted_ebitda": "Aircastle’s disclosed adjusted EBITDA after covenant-related adjustments, including impairment of flight equipment and debt extinguishment gains/losses as applicable."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2023-02-28, USD thousands"
+        },
+        "adjusted_ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2023-02-28, USD thousands"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2022-03-01",
+      "end": "2023-02-28",
+      "scope": "Aircastle reported commercial aircraft portfolio",
+      "scope_key": "aircastle-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+        "locator": "Item 7, Aircastle Aircraft Information, owned and managed aircraft and weighted average age at 2023-02-28"
+      },
+      "values": {
+        "owned_aircraft": 239,
+        "managed_aircraft": 9,
+        "aircraft_on_order": 20,
+        "average_age_years": 9.7
+      },
+      "definitions": {
+        "owned_aircraft": "Number of aircraft in the issuer’s Owned Aircraft table, excluding the separate managed portfolio.",
+        "managed_aircraft": "Number of separately disclosed aircraft managed for third parties or on behalf of the joint venture.",
+        "aircraft_on_order": "Number of aircraft subject to signed purchase commitments at the fiscal year-end, including aircraft acquisitions beyond direct OEM orders.",
+        "average_age_years": "Weighted average age of Aircastle’s owned aircraft measured by net book value."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000136298823000019/ayr-20230228.htm",
+          "title": "Aircastle Limited — Form 10-K for year ended 2023-02-28",
+          "locator": "Item 7, Acquisitions and Sales, and Commitments and Contingencies note, signed aircraft acquisitions at period end"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2023-03-01",
+      "end": "2024-02-29",
+      "scope": "Aircastle Limited and subsidiaries, consolidated US GAAP; fiscal year closes on the last day of February",
+      "scope_key": "aircastle-us-gaap",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+        "locator": "Consolidated Statements of Income and Comprehensive Income, fiscal year ended 2024-02-29 column, total revenues, total lease revenue and net income, USD thousands (F-6)"
+      },
+      "values": {
+        "revenue": 855416000,
+        "lease_revenue": 731833000,
+        "net_profit": 83316000,
+        "ebitda": 704280000,
+        "adjusted_ebitda": 759520000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated total revenues including gain on sale or disposition of flight equipment and other revenues.",
+        "lease_revenue": "Reported Total lease revenue, including rental, direct financing and sales-type lease revenue, amortization of lease premiums, discounts and incentives, and maintenance revenue.",
+        "net_profit": "Reported consolidated net income before preference share dividends.",
+        "ebitda": "Aircastle’s disclosed EBITDA in its reconciliation from consolidated net income, including the reported amortization adjustment.",
+        "adjusted_ebitda": "Aircastle’s disclosed adjusted EBITDA after covenant-related adjustments, including impairment of flight equipment and debt extinguishment gains/losses as applicable."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2024-02-29, USD thousands"
+        },
+        "adjusted_ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2024-02-29, USD thousands"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2023-03-01",
+      "end": "2024-02-29",
+      "scope": "Aircastle reported commercial aircraft portfolio",
+      "scope_key": "aircastle-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2024-02-29",
+        "locator": "Item 7, Aircastle Aircraft Information, owned and managed aircraft and weighted average age at 2024-02-29"
+      },
+      "values": {
+        "owned_aircraft": 243,
+        "managed_aircraft": 9,
+        "aircraft_on_order": 17,
+        "average_age_years": 9.3
+      },
+      "definitions": {
+        "owned_aircraft": "Number of aircraft in the issuer’s Owned Aircraft table, excluding the separate managed portfolio.",
+        "managed_aircraft": "Number of separately disclosed aircraft managed for third parties or on behalf of the joint venture.",
+        "aircraft_on_order": "Number of aircraft subject to signed purchase commitments at the fiscal year-end, including aircraft acquisitions beyond direct OEM orders.",
+        "average_age_years": "Weighted average age of Aircastle’s owned aircraft measured by net book value."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828024018039/ayr-20240229.htm",
+          "title": "Aircastle Limited — Form 10-K for year ended 2024-02-29",
+          "locator": "Item 7, Acquisitions and Sales, and Commitments and Contingencies note, signed aircraft acquisitions at period end"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2024-03-01",
+      "end": "2025-02-28",
+      "scope": "Aircastle Limited and subsidiaries, consolidated US GAAP; fiscal year closes on the last day of February",
+      "scope_key": "aircastle-us-gaap",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+        "locator": "Consolidated Statements of Income and Comprehensive Income, fiscal year ended 2025-02-28 column, total revenues, total lease revenue and net income, USD thousands (F-5)"
+      },
+      "values": {
+        "revenue": 820975000,
+        "lease_revenue": 742482000,
+        "net_profit": 123613000,
+        "ebitda": 770832000,
+        "adjusted_ebitda": 789938000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated total revenues including gain on sale or disposition of flight equipment and other revenues.",
+        "lease_revenue": "Reported Total lease revenue, including rental, direct financing and sales-type lease revenue, amortization of lease premiums, discounts and incentives, and maintenance revenue.",
+        "net_profit": "Reported consolidated net income before preference share dividends.",
+        "ebitda": "Aircastle’s disclosed EBITDA in its reconciliation from consolidated net income, including the reported amortization adjustment.",
+        "adjusted_ebitda": "Aircastle’s disclosed adjusted EBITDA after covenant-related adjustments, including impairment of flight equipment and debt extinguishment gains/losses as applicable."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2025-02-28, USD thousands"
+        },
+        "adjusted_ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2025-02-28, USD thousands"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2024-03-01",
+      "end": "2025-02-28",
+      "scope": "Aircastle reported commercial aircraft portfolio",
+      "scope_key": "aircastle-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+        "locator": "Item 7, Aircastle Aircraft Information, owned and managed aircraft and weighted average age at 2025-02-28"
+      },
+      "values": {
+        "owned_aircraft": 265,
+        "managed_aircraft": 8,
+        "aircraft_on_order": 20,
+        "average_age_years": 9.1
+      },
+      "definitions": {
+        "owned_aircraft": "Number of aircraft in the issuer’s Owned Aircraft table, excluding the separate managed portfolio.",
+        "managed_aircraft": "Number of separately disclosed aircraft managed for third parties or on behalf of the joint venture.",
+        "aircraft_on_order": "Number of aircraft subject to signed purchase commitments at the fiscal year-end, including aircraft acquisitions beyond direct OEM orders.",
+        "average_age_years": "Weighted average age of Aircastle’s owned aircraft measured by net book value."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828025019189/ayr-20250228.htm",
+          "title": "Aircastle Limited — Form 10-K for year ended 2025-02-28",
+          "locator": "Item 7, Acquisitions and Sales, and Commitments and Contingencies note, signed aircraft acquisitions at period end"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2025-03-01",
+      "end": "2026-02-28",
+      "scope": "Aircastle Limited and subsidiaries, consolidated US GAAP; fiscal year closes on the last day of February",
+      "scope_key": "aircastle-us-gaap",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+        "locator": "Consolidated Statements of Income and Comprehensive Income, fiscal year ended 2026-02-28 column, total revenues, total lease revenue and net income, USD thousands (F-5)"
+      },
+      "values": {
+        "revenue": 975119000,
+        "lease_revenue": 876580000,
+        "net_profit": 194048000,
+        "ebitda": 888798000,
+        "adjusted_ebitda": 945094000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated total revenues including gain on sale or disposition of flight equipment and other revenues.",
+        "lease_revenue": "Reported Total lease revenue, including rental, direct financing and sales-type lease revenue, amortization of lease premiums, discounts and incentives, and maintenance revenue.",
+        "net_profit": "Reported consolidated net income before preference share dividends.",
+        "ebitda": "Aircastle’s disclosed EBITDA in its reconciliation from consolidated net income, including the reported amortization adjustment.",
+        "adjusted_ebitda": "Aircastle’s disclosed adjusted EBITDA after covenant-related adjustments, including impairment of flight equipment and debt extinguishment gains/losses as applicable."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2026-02-28, USD thousands"
+        },
+        "adjusted_ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+          "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+          "locator": "Item 7, Management’s Use of EBITDA and Adjusted EBITDA, reconciliation rows for the year ended 2026-02-28, USD thousands"
+        }
+      }
+    },
+    {
+      "slug": "aircastle",
+      "period": "year",
+      "start": "2025-03-01",
+      "end": "2026-02-28",
+      "scope": "Aircastle reported commercial aircraft portfolio",
+      "scope_key": "aircastle-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+        "title": "Aircastle Limited — Form 10-K for the year ended 2026-02-28",
+        "locator": "Item 7, Aircastle Aircraft Information, owned and managed aircraft and weighted average age at 2026-02-28"
+      },
+      "values": {
+        "owned_aircraft": 277,
+        "managed_aircraft": 5,
+        "aircraft_on_order": 17,
+        "average_age_years": 9.0
+      },
+      "definitions": {
+        "owned_aircraft": "Number of aircraft in the issuer’s Owned Aircraft table, excluding the separate managed portfolio.",
+        "managed_aircraft": "Number of separately disclosed aircraft managed for third parties or on behalf of the joint venture.",
+        "aircraft_on_order": "Number of aircraft subject to signed purchase commitments at the fiscal year-end, including aircraft acquisitions beyond direct OEM orders.",
+        "average_age_years": "Weighted average age of Aircastle’s owned aircraft measured by net book value."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1362988/000162828026026216/ayr-20260228.htm",
+          "title": "Aircastle Limited — Form 10-K for year ended 2026-02-28",
+          "locator": "Item 7, Acquisitions and Sales, and Commitments and Contingencies note, signed aircraft acquisitions at period end"
+        }
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "China Aircraft Leasing Group Holdings Limited and subsidiaries, consolidated HKFRS",
+      "scope_key": "calc-hkfrs-net-trading",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041601817.pdf",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2024",
+        "locator": "Consolidated Statement of Profit or Loss, 2023 column: Total revenue, Lease income and Profit for the year, HKD thousands",
+        "published_at": "2025-04-16"
+      },
+      "values": {
+        "revenue": 4763697000,
+        "lease_revenue": 4199203000,
+        "net_profit": 220157000
+      },
+      "definitions": {
+        "revenue": "Total revenue on the pre-FY2025 presentation, where net income from aircraft transactions and aircraft components trading was presented together.",
+        "lease_revenue": "Reported total operating and finance lease income, before other operating income.",
+        "net_profit": "Reported consolidated profit for the year after income tax, including the portion attributable to holders of perpetual capital securities and other non-controlling interests."
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "CALC aircraft-only portfolio reported at December 31",
+      "scope_key": "calc-aircraft-portfolio",
+      "source": {
+        "url": "https://www.calc.aero/Product_Photo/files/financial-report/2023/en_Annual_Report.pdf#page=4",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2023",
+        "locator": "At a Glance and CEO’s Statement, year-end fleet and order book"
+      },
+      "values": {
+        "owned_aircraft": 165,
+        "managed_aircraft": 27,
+        "aircraft_on_order": 141
+      },
+      "definitions": {
+        "owned_aircraft": "Issuer-reported owned aircraft, including operating and finance lease aircraft and aircraft classified as held for sale when included by CALC.",
+        "managed_aircraft": "Aircraft reported as managed in the year-end fleet, excluding owned aircraft and the order book.",
+        "aircraft_on_order": "Total outstanding aircraft in the calendar year-end order book, including Airbus and COMAC commitments."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.calc.aero/Product_Photo/files/financial-report/2023/en_Annual_Report.pdf",
+          "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2023",
+          "locator": "At a Glance or MD&A Capital Commitments: total aircraft in the order book, including Airbus and COMAC"
+        }
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "China Aircraft Leasing Group Holdings Limited and subsidiaries, consolidated HKFRS",
+      "scope_key": "calc-hkfrs-gross-trading",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf#page=95",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2025",
+        "locator": "Consolidated Statement of Profit or Loss, 2024 column: Total revenue, Lease income and Profit for the year, HKD thousands",
+        "published_at": "2026-04-23"
+      },
+      "values": {
+        "revenue": 5204074000,
+        "lease_revenue": 4349689000,
+        "net_profit": 325609000,
+        "aircraft_lease_revenue": 4281047000
+      },
+      "definitions": {
+        "revenue": "Total revenue as presented in the FY2025 financial statements, which presents aircraft and components trading income and costs separately. The FY2024 value uses the comparative FY2025 presentation.",
+        "lease_revenue": "Reported total operating and finance lease income, before other operating income.",
+        "net_profit": "Reported consolidated profit for the year after income tax, including the portion attributable to holders of perpetual capital securities and other non-controlling interests.",
+        "aircraft_lease_revenue": "Finance lease income from aircraft plus operating lease income from aircraft. Operating lease income from engines is disclosed separately."
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "aircraft_lease_revenue": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf#page=163",
+          "title": "CALC — Annual Report 2025, note 23",
+          "locator": "PDF p. 163, 2024 column, finance lease income from aircraft 608,828 plus operating lease income from aircraft 3,672,219, HKD thousands",
+          "published_at": "2026-04-23"
+        }
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "CALC aircraft-only portfolio reported at December 31",
+      "scope_key": "calc-aircraft-portfolio",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041601817.pdf",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2024",
+        "locator": "At a Glance and CEO’s Statement, year-end fleet and order book"
+      },
+      "values": {
+        "owned_aircraft": 159,
+        "managed_aircraft": 30,
+        "aircraft_on_order": 124
+      },
+      "definitions": {
+        "owned_aircraft": "Issuer-reported owned aircraft, including operating and finance lease aircraft and aircraft classified as held for sale when included by CALC.",
+        "managed_aircraft": "Aircraft reported as managed in the year-end fleet, excluding owned aircraft and the order book.",
+        "aircraft_on_order": "Total outstanding aircraft in the calendar year-end order book, including Airbus and COMAC commitments."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041601817.pdf",
+          "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2024",
+          "locator": "At a Glance or MD&A Capital Commitments: total aircraft in the order book, including Airbus and COMAC"
+        }
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "China Aircraft Leasing Group Holdings Limited and subsidiaries, consolidated HKFRS",
+      "scope_key": "calc-hkfrs-gross-trading",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf#page=95",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2025",
+        "locator": "Consolidated Statement of Profit or Loss, 2025 column: Total revenue, Lease income and Profit for the year, HKD thousands",
+        "published_at": "2026-04-23"
+      },
+      "values": {
+        "revenue": 5015121000,
+        "lease_revenue": 3787264000,
+        "net_profit": 375344000,
+        "aircraft_lease_revenue": 3690928000
+      },
+      "definitions": {
+        "revenue": "Total revenue as presented in the FY2025 financial statements, which presents aircraft and components trading income and costs separately. The FY2024 value uses the comparative FY2025 presentation.",
+        "lease_revenue": "Reported total operating and finance lease income, before other operating income.",
+        "net_profit": "Reported consolidated profit for the year after income tax, including the portion attributable to holders of perpetual capital securities and other non-controlling interests.",
+        "aircraft_lease_revenue": "Finance lease income from aircraft plus operating lease income from aircraft. Operating lease income from engines is disclosed separately."
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "aircraft_lease_revenue": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf#page=163",
+          "title": "CALC — Annual Report 2025, note 23",
+          "locator": "PDF p. 163, 2025 column, finance lease income from aircraft 635,766 plus operating lease income from aircraft 3,055,162, HKD thousands",
+          "published_at": "2026-04-23"
+        }
+      }
+    },
+    {
+      "slug": "calc",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "CALC aircraft-only portfolio reported at December 31",
+      "scope_key": "calc-aircraft-portfolio",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf",
+        "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2025",
+        "locator": "At a Glance and CEO’s Statement, year-end fleet and order book"
+      },
+      "values": {
+        "owned_aircraft": 149,
+        "managed_aircraft": 27,
+        "aircraft_on_order": 130
+      },
+      "definitions": {
+        "owned_aircraft": "Issuer-reported owned aircraft, including operating and finance lease aircraft and aircraft classified as held for sale when included by CALC.",
+        "managed_aircraft": "Aircraft reported as managed in the year-end fleet, excluding owned aircraft and the order book.",
+        "aircraft_on_order": "Total outstanding aircraft in the calendar year-end order book, including Airbus and COMAC commitments."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft",
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments"
+      },
+      "metric_sources": {
+        "aircraft_on_order": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300454.pdf",
+          "title": "China Aircraft Leasing Group Holdings Limited — Annual Report 2025",
+          "locator": "At a Glance or MD&A Capital Commitments: total aircraft in the order book, including Airbus and COMAC"
+        }
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Aviation Capital Group LLC and subsidiaries, consolidated",
+      "scope_key": "acg-consolidated-pre-fy2025-basis",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2024/02/ACG-2023-Financial-Statements-Final.pdf#page=5",
+        "title": "Aviation Capital Group LLC and Subsidiaries — 2023 Consolidated Financial Statements",
+        "locator": "PDF p. 5, Consolidated Statements of Income and Comprehensive Income, 2023 column: Total revenues, Operating lease revenue and Net income, USD thousands"
+      },
+      "values": {
+        "revenue": 1210185000,
+        "lease_revenue": 1058566000,
+        "net_profit": 152768000
+      },
+      "definitions": {
+        "revenue": "Total revenues. As disclosed in ACG’s audited FY2023 statements, USD thousands. FY2025 reporting changed the treatment of certain assets with the FY2024 comparative restated.",
+        "lease_revenue": "Operating lease revenue, before separately reported amortization of lease incentives and premiums, excluding separately reported maintenance revenue. As disclosed in ACG’s audited FY2023 statements, USD thousands. FY2025 reporting changed the treatment of certain assets with the FY2024 comparative restated.",
+        "net_profit": "Total net income after income taxes. As disclosed in ACG’s audited FY2023 statements, USD thousands. FY2025 reporting changed the treatment of certain assets with the FY2024 comparative restated."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Aviation Capital Group commercial aircraft portfolio as reported in investor presentation",
+      "scope_key": "acg-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2024/02/Q4-2023-Investor-Presentation-Final.pdf#page=6",
+        "title": "Aviation Capital Group — Q4 2023 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "managed_aircraft": 59,
+        "aircraft_on_order": 120,
+        "average_age_years": 6.1
+      },
+      "definitions": {
+        "managed_aircraft": "Managed Aircraft column total, excluding the separately reported owned and committed aircraft.",
+        "aircraft_on_order": "Committed Aircraft column total, including signed commitments at December 31. Subsequent orders and acquisitions are outside the reporting date.",
+        "average_age_years": "Weighted average age of owned aircraft based on net book value, as disclosed by ACG."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Aviation Capital Group reported owned commercial aircraft portfolio",
+      "scope_key": "acg-owned-aircraft-issuer",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2024/02/Q4-2023-Investor-Presentation-Final.pdf#page=6",
+        "title": "Aviation Capital Group — Q4 2023 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "owned_aircraft": 309
+      },
+      "definitions": {
+        "owned_aircraft": "Owned Aircraft column total as reported by ACG."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Aviation Capital Group LLC and subsidiaries, consolidated",
+      "scope_key": "acg-consolidated-fy2025-basis",
+      "source": {
+        "url": "https://www.tokyocentury.co.jp/en/newsroom/news/pdf/5338c373e59223804cf3a1ae865eed0aa8f6e6f3.pdf#page=22",
+        "title": "Tokyo Century — Q3 FY2025 IR presentation, updated February 26, 2026",
+        "locator": "ACG’s Financial Performance, ACG’s Result, FY2024 column of calendar year table. Total revenues, operating lease revenue and net income, USD million",
+        "published_at": "2026-02-26"
+      },
+      "values": {
+        "revenue": 1242000000,
+        "lease_revenue": 1040000000,
+        "net_profit": 161000000
+      },
+      "definitions": {
+        "revenue": "Total revenues. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets.",
+        "lease_revenue": "Operating lease revenue, before separately reported amortization of lease incentives and premiums, excluding separately reported maintenance revenue. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets.",
+        "net_profit": "Total net income after income taxes. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Aviation Capital Group commercial aircraft portfolio as reported in investor presentation",
+      "scope_key": "acg-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2025/02/Q4-2024-Aviation-Capital-Group-Final.pdf#page=5",
+        "title": "Aviation Capital Group — Q4 2024 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "managed_aircraft": 54,
+        "aircraft_on_order": 171,
+        "average_age_years": 6.2
+      },
+      "definitions": {
+        "managed_aircraft": "Managed Aircraft column total, excluding the separately reported owned and committed aircraft.",
+        "aircraft_on_order": "Committed Aircraft column total, including signed commitments at December 31. Subsequent orders and acquisitions are outside the reporting date.",
+        "average_age_years": "Weighted average age of owned aircraft based on net book value, as disclosed by ACG."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Aviation Capital Group reported owned commercial aircraft portfolio",
+      "scope_key": "acg-owned-aircraft-issuer",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2025/02/Q4-2024-Aviation-Capital-Group-Final.pdf#page=5",
+        "title": "Aviation Capital Group — Q4 2024 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "owned_aircraft": 271
+      },
+      "definitions": {
+        "owned_aircraft": "Owned Aircraft column total as reported by ACG."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Aviation Capital Group LLC and subsidiaries, consolidated",
+      "scope_key": "acg-consolidated-fy2025-basis",
+      "source": {
+        "url": "https://www.tokyocentury.co.jp/en/newsroom/news/pdf/5338c373e59223804cf3a1ae865eed0aa8f6e6f3.pdf#page=22",
+        "title": "Tokyo Century — Q3 FY2025 IR presentation, updated February 26, 2026",
+        "locator": "ACG’s Financial Performance, ACG’s Result, FY2025 column of calendar year table. Total revenues, operating lease revenue and net income, USD million",
+        "published_at": "2026-02-26"
+      },
+      "values": {
+        "revenue": 1287000000,
+        "lease_revenue": 1049000000,
+        "net_profit": 701000000,
+        "pretax_profit": 751000000,
+        "pretax_profit_excluding_insurance": 200000000
+      },
+      "definitions": {
+        "revenue": "Total revenues. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets.",
+        "lease_revenue": "Operating lease revenue, before separately reported amortization of lease incentives and premiums, excluding separately reported maintenance revenue. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets.",
+        "net_profit": "Total net income after income taxes, including the effect of insurance settlements related to Russia exposure. Amounts as disclosed by Tokyo Century in USD millions, with the FY2024 comparative restated for ACG’s change in accounting treatment for certain assets.",
+        "pretax_profit": "Consolidated pre-tax net income, including the USD 551 million net benefit of insurance settlements.",
+        "pretax_profit_excluding_insurance": "Consolidated pre-tax net income excluding the USD 551 million net benefit of insurance settlements, as disclosed by ACG."
+      },
+      "currency": "USD",
+      "benchmark_groups": {
+        "revenue": "lessor-consolidated-revenue",
+        "net_profit": "lessor-consolidated-net-profit"
+      },
+      "metric_sources": {
+        "pretax_profit": {
+          "url": "https://www.aviationcapitalgroup.com/press/2026/02/25/aviation-capital-group-announces-record-2025-financial-results/",
+          "title": "Aviation Capital Group — 2025 financial results",
+          "locator": "Financial Results, total pre-tax net income and total pre-tax net income excluding insurance proceeds in USD millions",
+          "published_at": "2026-02-25"
+        },
+        "pretax_profit_excluding_insurance": {
+          "url": "https://www.aviationcapitalgroup.com/press/2026/02/25/aviation-capital-group-announces-record-2025-financial-results/",
+          "title": "Aviation Capital Group — 2025 financial results",
+          "locator": "Financial Results, total pre-tax net income and total pre-tax net income excluding insurance proceeds in USD millions",
+          "published_at": "2026-02-25"
+        }
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Aviation Capital Group commercial aircraft portfolio as reported in investor presentation",
+      "scope_key": "acg-reported-aircraft-portfolio",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2026/02/Q4-2025-ACG-Investor-Presentation.pdf#page=6",
+        "title": "Aviation Capital Group — Q4 2025 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "managed_aircraft": 33,
+        "aircraft_on_order": 135,
+        "average_age_years": 5.4
+      },
+      "definitions": {
+        "managed_aircraft": "Managed Aircraft column total, excluding the separately reported owned and committed aircraft.",
+        "aircraft_on_order": "Committed Aircraft column total, including signed commitments at December 31. Subsequent orders and acquisitions are outside the reporting date.",
+        "average_age_years": "Weighted average age of owned aircraft based on net book value, as disclosed by ACG."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft",
+        "aircraft_on_order": "aircraft-purchase-commitments",
+        "average_age_years": "owned-aircraft-average-age"
+      }
+    },
+    {
+      "slug": "aviation-capital-group",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Aviation Capital Group reported owned commercial aircraft portfolio",
+      "scope_key": "acg-owned-and-finance-leased",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2026/02/Q4-2025-ACG-Investor-Presentation.pdf#page=6",
+        "title": "Aviation Capital Group — Q4 2025 Investor Presentation",
+        "locator": "Scale Portfolio of Liquid Aircraft, Aircraft Family table, Total row and weighted average fleet age"
+      },
+      "values": {
+        "owned_aircraft": 278
+      },
+      "definitions": {
+        "owned_aircraft": "Issuer’s Owned Aircraft column. The 2025 Sustainability Report labels the same total as owned and finance-leased aircraft."
+      },
+      "related_sources": [
+        {
+          "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2026/03/Aviation-Capital-Group-Sustainability-Report-2025.pdf#page=8",
+          "title": "Aviation Capital Group — Sustainability Report 2025",
+          "locator": "p. 8, Our Fleet, total owned and finance-leased"
+        }
+      ]
+    },
+    {
+      "slug": "mtu-commercial-mro",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Commercial maintenance (MRO) segment of MTU Aero Engines AG, including engine MRO, engine leasing and asset management as reported in the group accounts.",
+      "scope_key": "mtu-commercial-maintenance",
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+        "title": "MTU Aero Engines AG — Annual Report 2024",
+        "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million)"
+      },
+      "values": {
+        "revenue": 4225000000,
+        "external_revenue": 4183000000,
+        "operating_income": 346000000,
+        "operating_margin": 8.189349112426035,
+        "adjusted_operating_income": 329000000,
+        "adjusted_operating_margin": 7.8
+      },
+      "definitions": {
+        "revenue": "Reported total commercial maintenance segment revenue before consolidation, including intersegment sales.",
+        "external_revenue": "Reported commercial maintenance segment external revenue after excluding intersegment sales.",
+        "operating_income": "Reported segment EBIT before corporate consolidation adjustments.",
+        "operating_margin": "Reported EBIT divided by total segment revenue before consolidation × 100. Calculated on disclosed values rounded to EUR million.",
+        "adjusted_operating_income": "Adjusted segment EBIT as published by MTU; special items are reconciled in the segment report.",
+        "adjusted_operating_margin": "Issuer-reported adjusted EBIT divided by adjusted segment revenue, in percent."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million), Total revenue"
+        },
+        "external_revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million), External revenue"
+        },
+        "operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million), Earnings before interest and taxes"
+        },
+        "operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million), EBIT and Total revenue"
+        },
+        "adjusted_operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=235",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 235, Consolidated segment report, Commercial maintenance, 2023 column (EUR million), Adjusted EBIT"
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/MTUAeroEnginesAG_AnnualReport_2024_en_locked.pdf#page=68",
+          "title": "MTU Aero Engines AG — Annual Report 2024",
+          "locator": "PDF p. 68, Revenue and adjusted EBIT – MRO, FY2023 adjusted EBIT margin"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://www.mtu.de/newsroom/press/press-archive/press-archive-detail/mtu-maintenances-2023-continued-growth-and-record-shop-visits/",
+          "title": "MTU Maintenance’s 2023 network results",
+          "locator": "Over 1,300 inducted shop visits across the network, including joint ventures"
+        }
+      ]
+    },
+    {
+      "slug": "mtu-commercial-mro",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Commercial maintenance (MRO) segment of MTU Aero Engines AG, including engine MRO, engine leasing and asset management as reported in the group accounts.",
+      "scope_key": "mtu-commercial-maintenance",
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+        "title": "MTU Aero Engines AG — Annual Report 2025",
+        "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million)"
+      },
+      "values": {
+        "revenue": 5066000000,
+        "external_revenue": 5032000000,
+        "operating_income": 438000000,
+        "operating_margin": 8.645874457165416,
+        "adjusted_operating_income": 438000000,
+        "adjusted_operating_margin": 8.7
+      },
+      "definitions": {
+        "revenue": "Reported total commercial maintenance segment revenue before consolidation, including intersegment sales.",
+        "external_revenue": "Reported commercial maintenance segment external revenue after excluding intersegment sales.",
+        "operating_income": "Reported segment EBIT before corporate consolidation adjustments.",
+        "operating_margin": "Reported EBIT divided by total segment revenue before consolidation × 100. Calculated on disclosed values rounded to EUR million.",
+        "adjusted_operating_income": "Adjusted segment EBIT as published by MTU; special items are reconciled in the segment report.",
+        "adjusted_operating_margin": "Issuer-reported adjusted EBIT divided by adjusted segment revenue, in percent."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million), Total revenue"
+        },
+        "external_revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million), External revenue"
+        },
+        "operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million), Earnings before interest and taxes"
+        },
+        "operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million), EBIT and Total revenue"
+        },
+        "adjusted_operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2024 column (EUR million), Adjusted EBIT"
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=63",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 63, Revenue and adjusted EBIT – MRO, FY2024 adjusted EBIT margin"
+        }
+      }
+    },
+    {
+      "slug": "mtu-commercial-mro",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Commercial maintenance (MRO) segment of MTU Aero Engines AG, including engine MRO, engine leasing and asset management as reported in the group accounts.",
+      "scope_key": "mtu-commercial-maintenance",
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+        "title": "MTU Aero Engines AG — Annual Report 2025",
+        "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million)"
+      },
+      "values": {
+        "revenue": 5960000000,
+        "external_revenue": 5927000000,
+        "operating_income": 477000000,
+        "operating_margin": 8.003355704697986,
+        "adjusted_operating_income": 478000000,
+        "adjusted_operating_margin": 8.0
+      },
+      "definitions": {
+        "revenue": "Reported total commercial maintenance segment revenue before consolidation, including intersegment sales.",
+        "external_revenue": "Reported commercial maintenance segment external revenue after excluding intersegment sales.",
+        "operating_income": "Reported segment EBIT before corporate consolidation adjustments.",
+        "operating_margin": "Reported EBIT divided by total segment revenue before consolidation × 100. Calculated on disclosed values rounded to EUR million.",
+        "adjusted_operating_income": "Adjusted segment EBIT as published by MTU; special items are reconciled in the segment report.",
+        "adjusted_operating_margin": "Issuer-reported adjusted EBIT divided by adjusted segment revenue, in percent."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million), Total revenue"
+        },
+        "external_revenue": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million), External revenue"
+        },
+        "operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million), Earnings before interest and taxes"
+        },
+        "operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million), EBIT and Total revenue"
+        },
+        "adjusted_operating_income": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=345",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 345, Consolidated segment report, Commercial maintenance, 2025 column (EUR million), Adjusted EBIT"
+        },
+        "adjusted_operating_margin": {
+          "url": "https://www.mtu.de/fileadmin/DE/5_Investoren/Financial_Report/2025_Results/MTUAeroEnginesAG_AnnualReport_2025_en_locked.pdf#page=63",
+          "title": "MTU Aero Engines AG — Annual Report 2025",
+          "locator": "PDF p. 63, Revenue and adjusted EBIT – MRO, FY2025 adjusted EBIT margin"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://www.mtu.de/newsroom/press/latest-press-releases/press-release-detail/mtu-maintenances-2025-growth-readies-mro-network-for-future-success/",
+          "title": "MTU Maintenance’s 2025 network results",
+          "locator": "About 1,500 engines processed across the network, including EME Aero and industrial gas turbine activity"
+        }
+      ]
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "AerSale Corporation Technical Operations (TechOps) segment, including MRO, engineered solutions, product sales and reported asset sales.",
+      "scope_key": "aersale-techops-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2023 column (USD thousand), segment gross profit to operating income reconciliation"
+      },
+      "values": {
+        "revenue": 119336000,
+        "operating_income": -3531000,
+        "operating_margin": -2.958872427431789
+      },
+      "definitions": {
+        "revenue": "Reported TechOps revenue including services, product sales and any whole asset sales in TechOps.",
+        "operating_income": "TechOps segment operating income or loss, before unallocated corporate costs.",
+        "operating_margin": "TechOps operating income divided by total TechOps revenue × 100."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+          "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+          "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2023 column (USD thousand), total in Revenue table"
+        }
+      }
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "AerSale TechOps reportable MRO services line, excluding product and whole asset sales.",
+      "scope_key": "aersale-reported-mro-services",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2023 column (USD thousand), revenue and gross profit tables, MRO services line"
+      },
+      "values": {
+        "mro_service_revenue": 102535000,
+        "mro_service_gross_profit": 20428000
+      },
+      "definitions": {
+        "mro_service_revenue": "Only the reported TechOps MRO services revenue line. Excludes product sales and whole asset sales.",
+        "mro_service_gross_profit": "Gross profit on the TechOps MRO services line, after its cost of sales and before operating expenses and unallocated corporate costs."
+      }
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "AerSale Corporation Technical Operations (TechOps) segment, including MRO, engineered solutions, product sales and reported asset sales.",
+      "scope_key": "aersale-techops-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2024 column (USD thousand), segment gross profit to operating income reconciliation"
+      },
+      "values": {
+        "revenue": 129599000,
+        "operating_income": -8322000,
+        "operating_margin": -6.42134584371793
+      },
+      "definitions": {
+        "revenue": "Reported TechOps revenue including services, product sales and any whole asset sales in TechOps.",
+        "operating_income": "TechOps segment operating income or loss, before unallocated corporate costs.",
+        "operating_margin": "TechOps operating income divided by total TechOps revenue × 100."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+          "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+          "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2024 column (USD thousand), total in Revenue table"
+        }
+      }
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "AerSale TechOps reportable MRO services line, excluding product and whole asset sales.",
+      "scope_key": "aersale-reported-mro-services",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2024 column (USD thousand), revenue and gross profit tables, MRO services line"
+      },
+      "values": {
+        "mro_service_revenue": 107970000,
+        "mro_service_gross_profit": 16460000
+      },
+      "definitions": {
+        "mro_service_revenue": "Only the reported TechOps MRO services revenue line. Excludes product sales and whole asset sales.",
+        "mro_service_gross_profit": "Gross profit on the TechOps MRO services line, after its cost of sales and before operating expenses and unallocated corporate costs."
+      }
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "AerSale Corporation Technical Operations (TechOps) segment, including MRO, engineered solutions, product sales and reported asset sales.",
+      "scope_key": "aersale-techops-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2025 column (USD thousand), segment gross profit to operating income reconciliation"
+      },
+      "values": {
+        "revenue": 123703000,
+        "operating_income": 7560000,
+        "operating_margin": 6.11141201102641
+      },
+      "definitions": {
+        "revenue": "Reported TechOps revenue including services, product sales and any whole asset sales in TechOps.",
+        "operating_income": "TechOps segment operating income or loss, before unallocated corporate costs.",
+        "operating_margin": "TechOps operating income divided by total TechOps revenue × 100."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+          "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+          "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2025 column (USD thousand), total in Revenue table"
+        }
+      }
+    },
+    {
+      "slug": "aersale-techops",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "AerSale TechOps reportable MRO services line, excluding product and whole asset sales.",
+      "scope_key": "aersale-reported-mro-services",
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm",
+        "title": "AerSale Corporation — 2025 Form 10-K at the SEC",
+        "locator": "Part II, Item 8, segment reporting, printed pp. 73–74, TechOps, FY2025 column (USD thousand), revenue and gross profit tables, MRO services line"
+      },
+      "values": {
+        "mro_service_revenue": 93743000,
+        "mro_service_gross_profit": 19625000
+      },
+      "definitions": {
+        "mro_service_revenue": "Only the reported TechOps MRO services revenue line. Excludes product sales and whole asset sales.",
+        "mro_service_gross_profit": "Gross profit on the TechOps MRO services line, after its cost of sales and before operating expenses and unallocated corporate costs."
+      }
+    },
+    {
+      "slug": "storm-aviation",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Storm Aviation Limited, UK legal entity, statutory FRS 101 accounts. Line and base maintenance, component manufacturing and repairs, plus other services.",
+      "scope_key": "storm-aviation-uk-company",
+      "currency": "GBP",
+      "source": {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzQ4MDUzNDQzOWFkaXF6a2N4/document#page=11",
+        "title": "Storm Aviation Limited — Annual Report and Financial Statements 2024",
+        "locator": "PDF p. 11, Statement of comprehensive income, 2023 column (GBP)"
+      },
+      "values": {
+        "revenue": 38489846,
+        "operating_income": 1226004,
+        "operating_margin": 3.1852660569231688,
+        "net_profit": 537370,
+        "line_maintenance_revenue": 24171372,
+        "base_maintenance_revenue": 8949831
+      },
+      "definitions": {
+        "revenue": "Total statutory revenue of Storm Aviation Limited across its lines of business.",
+        "operating_income": "Operating profit after administrative expenses and the allowance or reversal for expected credit losses.",
+        "operating_margin": "Reported operating profit divided by legal-entity revenue × 100.",
+        "net_profit": "Profit for the financial year after tax of Storm Aviation Limited.",
+        "line_maintenance_revenue": "Reported revenue for the line maintenance class of business, including AOG activity.",
+        "base_maintenance_revenue": "Reported revenue for the base maintenance class of business."
+      },
+      "metric_sources": {
+        "line_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzQ4MDUzNDQzOWFkaXF6a2N4/document#page=23",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2024",
+          "locator": "PDF p. 23, Note 4, revenue by class of business, 2023 column (GBP)"
+        },
+        "base_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzQ4MDUzNDQzOWFkaXF6a2N4/document#page=23",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2024",
+          "locator": "PDF p. 23, Note 4, revenue by class of business, 2023 column (GBP)"
+        }
+      }
+    },
+    {
+      "slug": "storm-aviation",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Storm Aviation Limited, UK legal entity, statutory FRS 101 accounts. Line and base maintenance, component manufacturing and repairs, plus other services.",
+      "scope_key": "storm-aviation-uk-company",
+      "currency": "GBP",
+      "source": {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=11",
+        "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+        "locator": "PDF p. 11, Statement of comprehensive income, 2024 column (GBP)"
+      },
+      "values": {
+        "revenue": 43648762,
+        "operating_income": 2369372,
+        "operating_margin": 5.42826850392687,
+        "net_profit": 1443885,
+        "line_maintenance_revenue": 26085260,
+        "base_maintenance_revenue": 11300543,
+        "component_manufacture_repair_revenue": 2034391
+      },
+      "definitions": {
+        "revenue": "Total statutory revenue of Storm Aviation Limited across its lines of business.",
+        "operating_income": "Operating profit after administrative expenses and the allowance or reversal for expected credit losses.",
+        "operating_margin": "Reported operating profit divided by legal-entity revenue × 100.",
+        "net_profit": "Profit for the financial year after tax of Storm Aviation Limited.",
+        "line_maintenance_revenue": "Reported revenue for the line maintenance class of business, including AOG activity.",
+        "base_maintenance_revenue": "Reported revenue for the base maintenance class of business.",
+        "component_manufacture_repair_revenue": "Reported revenue for component manufacture and repair together."
+      },
+      "metric_sources": {
+        "line_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2024 column (GBP)"
+        },
+        "base_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2024 column (GBP)"
+        },
+        "component_manufacture_repair_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2024 column (GBP)"
+        }
+      }
+    },
+    {
+      "slug": "storm-aviation",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Storm Aviation Limited, UK legal entity, statutory FRS 101 accounts. Line and base maintenance, component manufacturing and repairs, plus other services.",
+      "scope_key": "storm-aviation-uk-company",
+      "currency": "GBP",
+      "source": {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=11",
+        "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+        "locator": "PDF p. 11, Statement of comprehensive income, 2025 column (GBP)"
+      },
+      "values": {
+        "revenue": 50124049,
+        "operating_income": 1834507,
+        "operating_margin": 3.6599337774967062,
+        "net_profit": 1144833,
+        "line_maintenance_revenue": 30313454,
+        "base_maintenance_revenue": 13346401,
+        "component_manufacture_repair_revenue": 3909675
+      },
+      "definitions": {
+        "revenue": "Total statutory revenue of Storm Aviation Limited across its lines of business.",
+        "operating_income": "Operating profit after administrative expenses and the allowance or reversal for expected credit losses.",
+        "operating_margin": "Reported operating profit divided by legal-entity revenue × 100.",
+        "net_profit": "Profit for the financial year after tax of Storm Aviation Limited.",
+        "line_maintenance_revenue": "Reported revenue for the line maintenance class of business, including AOG activity.",
+        "base_maintenance_revenue": "Reported revenue for the base maintenance class of business.",
+        "component_manufacture_repair_revenue": "Reported revenue for component manufacture and repair together."
+      },
+      "metric_sources": {
+        "line_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2025 column (GBP)"
+        },
+        "base_maintenance_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2025 column (GBP)"
+        },
+        "component_manufacture_repair_revenue": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, revenue by class of business, 2025 column (GBP)"
+        }
+      }
+    },
+    {
+      "slug": "joramco",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Joramco as reported in the DAE Engineering maintenance segment. DAE holds an 80% interest and the segment figures include purchase price accounting.",
+      "scope_key": "dae-joramco-engineering-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=85",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2024 audited consolidated results",
+        "locator": "PDF p. 85, Note 29, Engineering maintenance segment, 2023 column (USD thousand)"
+      },
+      "values": {
+        "revenue": 140374000,
+        "adjusted_ebitda": 31622000,
+        "adjusted_ebitda_margin": 22.52696368273327,
+        "net_profit": 22252000
+      },
+      "definitions": {
+        "revenue": "DAE consolidated engineering maintenance services revenue, equal to total engineering segment revenue and other income for this year. Includes USD 16.5 million in sales to companies under common control.",
+        "adjusted_ebitda": "DAE segment adjusted EBITDA before net finance costs, tax, D&A, loss allowance and insurance recoveries.",
+        "adjusted_ebitda_margin": "DAE reported engineering segment adjusted EBITDA divided by revenue of the same segment × 100.",
+        "net_profit": "DAE segment profit for the year after finance income and finance costs, measured consistently with consolidated net profit. Includes purchase price accounting."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=52",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2024 audited consolidated results",
+          "locator": "PDF p. 52, Note 3, Engineering maintenance services revenue, 2023 column (USD thousand)"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2025/02/DAE-FY-2024-Financial-Statement.pdf#page=74",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2024 audited consolidated results",
+          "locator": "PDF p. 74, Related-party transactions, 2023 engineering service sales of USD 16.5 million to companies under common control"
+        }
+      ]
+    },
+    {
+      "slug": "joramco",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Joramco as reported in the DAE Engineering maintenance segment. DAE holds an 80% interest and the segment figures include purchase price accounting.",
+      "scope_key": "dae-joramco-engineering-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=83",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+        "locator": "PDF p. 83, Note 29, Engineering maintenance segment, 2024 column (USD thousand)"
+      },
+      "values": {
+        "revenue": 186382000,
+        "adjusted_ebitda": 51117000,
+        "adjusted_ebitda_margin": 27.425931688682383,
+        "net_profit": 43179000
+      },
+      "definitions": {
+        "revenue": "DAE consolidated engineering maintenance services revenue, equal to total engineering segment revenue and other income for this year. Includes USD 37.2 million in sales to companies under common control.",
+        "adjusted_ebitda": "DAE segment adjusted EBITDA before net finance costs, tax, D&A, loss allowance and insurance recoveries.",
+        "adjusted_ebitda_margin": "DAE reported engineering segment adjusted EBITDA divided by revenue of the same segment × 100.",
+        "net_profit": "DAE segment profit for the year after finance income and finance costs, measured consistently with consolidated net profit. Includes purchase price accounting."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=50",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+          "locator": "PDF p. 50, Note 3, Engineering maintenance services revenue, 2024 column (USD thousand)"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=72",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+          "locator": "PDF p. 72, Related-party transactions, 2024 engineering service sales of USD 37.2 million to companies under common control"
+        },
+        {
+          "url": "https://icd.gov.ae/wp-content/uploads/2025/05/ICD-AR2024-Full-Report.pdf#page=36",
+          "title": "Investment Corporation of Dubai — Annual Report 2024",
+          "locator": "PDF p. 36, Joramco booked more than 1.5 million man-hours in 2024. The annual throughput description is approximate."
+        },
+        {
+          "url": "https://dubaiaerospace.com/2025/01/02/dae-announces-full-year-2024-business-and-operational-highlights/",
+          "title": "DAE — Full Year 2024 Business and Operational Highlights",
+          "locator": "DAE Engineering performed more than 300 aircraft checks and booked more than 1.5 million man-hours in 2024."
+        }
+      ]
+    },
+    {
+      "slug": "joramco",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Joramco as reported in the DAE Engineering maintenance segment. DAE holds an 80% interest and the segment figures include purchase price accounting.",
+      "scope_key": "dae-joramco-engineering-segment",
+      "currency": "USD",
+      "source": {
+        "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=83",
+        "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+        "locator": "PDF p. 83, Note 29, Engineering maintenance segment, 2025 column (USD thousand)"
+      },
+      "values": {
+        "revenue": 211067000,
+        "adjusted_ebitda": 71196000,
+        "adjusted_ebitda_margin": 33.73146915434435,
+        "net_profit": 63674000
+      },
+      "definitions": {
+        "revenue": "DAE consolidated engineering maintenance services revenue, equal to total engineering segment revenue and other income for this year. Includes USD 17.0 million in sales to companies under common control.",
+        "adjusted_ebitda": "DAE segment adjusted EBITDA before net finance costs, tax, D&A, loss allowance and insurance recoveries.",
+        "adjusted_ebitda_margin": "DAE reported engineering segment adjusted EBITDA divided by revenue of the same segment × 100.",
+        "net_profit": "DAE segment profit for the year after finance income and finance costs, measured consistently with consolidated net profit. Includes purchase price accounting."
+      },
+      "metric_sources": {
+        "revenue": {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=50",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+          "locator": "PDF p. 50, Note 3, Engineering maintenance services revenue, 2025 column (USD thousand)"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://dubaiaerospace.com/wp-content/uploads/2026/02/DAE-Results-for-the-year-ended-31-December-2025.pdf#page=72",
+          "title": "Dubai Aerospace Enterprise (DAE) Ltd — 2025 audited consolidated results",
+          "locator": "PDF p. 72, Related-party transactions, 2025 engineering service sales of USD 17.0 million to companies under common control"
+        },
+        {
+          "url": "https://dubaiaerospace.com/2026/01/05/dae-announces-full-year-2025-business-and-operational-highlights/",
+          "title": "DAE — Full Year 2025 Business and Operational Highlights",
+          "locator": "DAE Engineering reported more than 320 aircraft checks in 2025, including parking and storage transactions. It also booked more than 1.8 million man-hours."
+        }
+      ]
+    },
+    {
+      "slug": "aviation-capital-group",
+      "start": "2025-01-01",
+      "end": "2025-06-30",
+      "period": "half",
+      "currency": "USD",
+      "scope": "Aviation Capital Group LLC and subsidiaries, consolidated US GAAP, 2025 comparative as adjusted in 2026.",
+      "scope_key": "acg-consolidated-fy2025-basis",
+      "source": {
+        "url": "https://www.aviationcapitalgroup.com/wp-content/uploads/2026/08/Q2-2026-ACG-Financial-Statements.pdf#page=3",
+        "title": "Aviation Capital Group — unaudited condensed financial statements for the six months ended June 30, 2026",
+        "locator": "PDF p. 3, Consolidated Statements of Income and Comprehensive Income, 2025 As Adjusted, six months ended June 30, USD thousands"
+      },
+      "values": {
+        "revenue": 612489000,
+        "lease_revenue": 511019000,
+        "net_profit": 580754000
+      },
+      "definitions": {
+        "revenue": "Total revenues, 2025 comparative as adjusted.",
+        "lease_revenue": "Operating lease revenue, 2025 comparative as adjusted.",
+        "net_profit": "Net income after taxes, 2025 comparative as adjusted."
+      }
+    }
+  ],
+  "missing": [
+    {
+      "slug": "storm-aviation",
+      "years": [
+        2023
+      ],
+      "metrics": [
+        "component_manufacture_repair_revenue"
+      ],
+      "reason": "За 2023 год опубликованы выручка линейного ТО, базового ТО и объединённая строка Other. Производство и ремонт компонентов выделены в отчётности 2025 года с сравнением за 2024 год.",
+      "sources": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzQzODEzMjE0MWFkaXF6a2N4/document#page=24",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2023",
+          "locator": "PDF p. 24, Note 4, revenue by class of business, 2023 column"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05229468/filing-history/MzU0NzQwMDIzM2FkaXF6a2N4/document#page=22",
+          "title": "Storm Aviation Limited — Annual Report and Financial Statements 2025",
+          "locator": "PDF p. 22, Note 4, separate components line in 2025 and 2024"
+        }
+      ]
+    }
+  ]
+}

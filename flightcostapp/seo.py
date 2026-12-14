@@ -12,6 +12,7 @@
   но canonical у неё — языковая версия; x-default — `/en/`.
 - `/<язык>/about` — что считает сервис, откуда данные, вопросы и ответы.
 - `/<язык>/network` — пример расчёта частот, налёта и экономики сети.
+- `/<язык>/routes/<пара>` — снимки расчёта одного рейса с проверенными входами.
 - `/<язык>/types` и `/<язык>/type/<ИКАО>` — страница каждого типа ВС из
   справочника: паспорт с источником у каждой величины и заготовка
   калькулятора (лизинг, ТОиР, экипаж). Это единственное содержание сайта,
@@ -35,10 +36,11 @@ from pathlib import Path
 from statistics import median
 from urllib.parse import quote, urlencode
 
-from . import forecast_site
+from . import arena_aircraft_example, forecast_site
 
 LANGS = ("ru", "en", "de")
 NETWORK_PATH = "/network"
+ROUTES_PATH = "/routes"
 REPO = "https://github.com/BormatovD/FlightCost"
 OPENAP = "https://github.com/TUDelft-CNS-ATM/openap"
 # Ключ IndexNow — не секрет: по протоколу он и должен лежать открытым файлом
@@ -64,17 +66,15 @@ def esc(s) -> str:
 T = {
     "ru": {
         "brand_tag": "расчёт экономики авиамаршрута",
-        "home_title": "Расчёт экономики авиамаршрута бесплатно — стоимость рейса и безубыточная загрузка | FlightCost",
-        "home_desc": ("Бесплатный онлайн-калькулятор экономики авиарейса: топливо, сборы аэропортов и аэронавигации, "
-                      "экипаж, ТОиР, лизинг, безубыточный чек и загрузка. Любой маршрут и тип ВС, источник у каждой цифры. "
-                      "Без регистрации, открытый код."),
-        "home_h1": "Бесплатный расчёт экономики авиамаршрута",
-        "calc_title": "Калькулятор экономики авиарейса: стоимость рейса и безубыточность | FlightCost",
+        "home_title": "FlightCost — экономика рейсов, маршрутная сеть и прогноз спроса",
+        "home_desc": ("Рассчитайте себестоимость рейса, сравните сценарии маршрутной сети и изучите прогноз "
+                      "пассажиропотока. Бесплатные инструменты для планирования авиаперевозок с открытым кодом."),
+        "home_h1": "Планирование рейсов и маршрутной сети",
+        "calc_title": "Калькулятор себестоимости авиарейса и безубыточного тарифа | FlightCost",
         "calc_desc": ("Посчитайте рейс по статьям: топливо, сборы аэропортов и аэронавигации, экипаж, ТОиР, лизинг; "
                       "безубыточный чек и загрузка. Любой маршрут и тип ВС, бесплатно и без регистрации."),
-        "calc_h1": "Калькулятор экономики авиарейса",
-        "hero_h": "Экономика авиамаршрута — бесплатно",
-        "hero_p": "Стоимость рейса по статьям, безубыточный чек и загрузка — с источником у каждой цифры.",
+        "calc_h1": "Калькулятор себестоимости авиарейса",
+        "hero_p": "Рассчитайте себестоимость рейса, проверьте частоты и налёт парка и изучите прогноз пассажиропотока.",
         "hero_tags": ["Бесплатно · открытый код", "Любой маршрут", "60+ типов ВС", "RU · EN · DE"],
         "go_calc": "Посчитать маршрут", "go_types": "Сравнить типы ВС",
         "doors_h": "С чего начать",
@@ -100,6 +100,7 @@ T = {
         "no_model": "Расход топлива этого типа пока не моделируется — расчёт на маршруте недоступен.",
         "infeasible": "На этом маршруте рейс невыполним с загрузкой 80%: {why}. Числа ниже — справочные.",
         "lim": {"mtow": "упирается во взлётную массу — поднимет {mp} пассажиров",
+                "mlw": "превышена посадочная масса", "mzfw": "превышена масса без топлива",
                 "fuel_capacity": "не хватает ёмкости топливных баков", "range": "не хватает дальности"},
         "cmp_h": "Типы класса на этом маршруте",
         "cmp_lead": "Тот же маршрут, загрузка и допущения — отличается только тип.",
@@ -109,7 +110,7 @@ T = {
         "dev_burn": "Расход топлива — оценка разработчика FlightCost: {src}",
         "dev_field": "оценка разработчика",
         "nav_calc": "Расчёт", "nav_network": "Сеть", "nav_types": "Типы ВС", "nav_research": "Исследования",
-        "nav_about": "О сервисе", "nav_data": "Данные",
+        "nav_about": "О сервисе", "nav_data": "Данные", "nav_arena": "Арена",
         "nav_map": "Карта данных", "nav_database": "База данных", "nav_forecast_map": "Мировой прогноз", "nav_monitor": "План",
         "nav_series": "Показатели", "nav_forecast": "Прогноз",
         "about_title": "О сервисе: бесплатный калькулятор экономики авиарейса | FlightCost",
@@ -267,17 +268,15 @@ T = {
     },
     "en": {
         "brand_tag": "airline route economics",
-        "home_title": "Free airline route economics calculator — flight cost & break-even load factor | FlightCost",
-        "home_desc": ("Free online calculator for the cost of a flight: fuel, airport and air navigation charges, crew, "
-                      "maintenance, leasing, break-even fare and load factor. Any route and aircraft type, a source "
-                      "for every number. No sign-up, open source."),
-        "home_h1": "Free airline route economics calculator",
-        "calc_title": "Flight cost calculator: cost per flight and break-even | FlightCost",
+        "home_title": "FlightCost — Airline Route and Network Planning",
+        "home_desc": ("Estimate flight costs, compare route network scenarios and explore air passenger demand "
+                      "forecasts. Free, open-source tools for airline planning."),
+        "home_h1": "Plan airline routes and networks",
+        "calc_title": "Airline Route Cost Calculator and Break-Even Fare | FlightCost",
         "calc_desc": ("Calculate a flight by item: fuel, airport and air navigation charges, crew, maintenance, lease; "
                       "break-even fare and load factor. Any route and aircraft type, free and without sign-up."),
-        "calc_h1": "Airline flight cost calculator",
-        "hero_h": "Airline route economics, free",
-        "hero_p": "Cost of a flight by item, break-even fare and load factor — with a source for every number.",
+        "calc_h1": "Airline route cost calculator",
+        "hero_p": "Estimate flight costs, test flight frequencies and fleet utilisation, and explore passenger demand forecasts.",
         "hero_tags": ["Free · open source", "Any route", "60+ aircraft types", "RU · EN · DE"],
         "go_calc": "Calculate a route", "go_types": "Compare aircraft types",
         "doors_h": "Where to start",
@@ -303,6 +302,7 @@ T = {
         "no_model": "Fuel burn for this type is not modelled yet — the route calculation is not available.",
         "infeasible": "The flight is not feasible on this route at 80% load factor: {why}. Figures below are for reference.",
         "lim": {"mtow": "limited by take-off weight — carries {mp} passengers",
+                "mlw": "landing weight exceeded", "mzfw": "zero fuel weight exceeded",
                 "fuel_capacity": "fuel tank capacity is insufficient", "range": "range is insufficient"},
         "cmp_h": "Types of this class on the same route",
         "cmp_lead": "Same route, load factor and assumptions — only the aircraft type differs.",
@@ -312,7 +312,7 @@ T = {
         "dev_burn": "Fuel burn is a FlightCost developer estimate: {src}",
         "dev_field": "developer estimate",
         "nav_calc": "Calculator", "nav_network": "Network", "nav_types": "Aircraft types", "nav_research": "Research",
-        "nav_about": "About", "nav_data": "Data",
+        "nav_about": "About", "nav_data": "Data", "nav_arena": "Arena",
         "nav_map": "Data map", "nav_database": "Database", "nav_forecast_map": "World forecast", "nav_monitor": "Plan",
         "nav_series": "Indicators", "nav_forecast": "Forecast",
         "about_title": "About: free airline flight cost calculator | FlightCost",
@@ -471,17 +471,16 @@ T = {
     },
     "de": {
         "brand_tag": "Streckenwirtschaftlichkeit",
-        "home_title": "Flugkosten-Rechner kostenlos — Kosten eines Fluges und Break-even-Auslastung | FlightCost",
-        "home_desc": ("Kostenloser Online-Rechner für die Kosten eines Fluges: Treibstoff, Flughafen- und "
-                      "Flugsicherungsgebühren, Crew, Wartung, Leasing, Break-even-Preis und -Auslastung. Jede Strecke "
-                      "und jeder Flugzeugtyp, mit Quelle für jede Zahl. Ohne Anmeldung, Open Source."),
-        "home_h1": "Flugkosten-Rechner: Streckenwirtschaftlichkeit kostenlos berechnen",
-        "calc_title": "Flugkostenrechner: Kosten je Flug und Break-even | FlightCost",
+        "home_title": "FlightCost — Flugstrecken, Streckennetze und Nachfrageprognosen",
+        "home_desc": ("Berechnen Sie Flugkosten, vergleichen Sie Szenarien für Ihr Streckennetz und prüfen Sie "
+                      "Prognosen zum Fluggastaufkommen. Kostenlose Open-Source-Werkzeuge für die Flugplanung."),
+        "home_h1": "Flugstrecken und Streckennetze planen",
+        "calc_title": "Flugkostenrechner für Airlines | FlightCost",
         "calc_desc": ("Einen Flug nach Positionen berechnen: Treibstoff, Flughafen- und Flugsicherungsgebühren, Crew, "
                       "Wartung, Leasing; Break-even-Preis und -Auslastung. Jede Strecke, jeder Typ, kostenlos."),
-        "calc_h1": "Flugkostenrechner",
-        "hero_h": "Streckenwirtschaftlichkeit, kostenlos",
-        "hero_p": "Flugkosten nach Positionen, Break-even-Preis und -Auslastung — mit Quelle für jede Zahl.",
+        "calc_h1": "Flugkostenrechner für Airlines",
+        "hero_p": ("Berechnen Sie Flugkosten, prüfen Sie Flugfrequenzen und Flottennutzung und sehen Sie sich "
+                   "Prognosen zum Fluggastaufkommen an."),
         "hero_tags": ["Kostenlos · Open Source", "Jede Strecke", "60+ Flugzeugtypen", "RU · EN · DE"],
         "go_calc": "Strecke berechnen", "go_types": "Flugzeugtypen vergleichen",
         "doors_h": "Wo anfangen",
@@ -507,6 +506,7 @@ T = {
         "no_model": "Der Treibstoffverbrauch dieses Typs ist noch nicht modelliert — keine Streckenrechnung verfügbar.",
         "infeasible": "Auf dieser Strecke ist der Flug bei 80 % Auslastung nicht durchführbar: {why}. Die Zahlen unten dienen nur zur Orientierung.",
         "lim": {"mtow": "durch die Startmasse begrenzt — befördert {mp} Passagiere",
+                "mlw": "Landemasse überschritten", "mzfw": "Höchstmasse ohne Kraftstoff überschritten",
                 "fuel_capacity": "Tankvolumen reicht nicht", "range": "Reichweite reicht nicht"},
         "cmp_h": "Typen dieser Klasse auf derselben Strecke",
         "cmp_lead": "Gleiche Strecke, Auslastung und Annahmen — nur der Typ unterscheidet sich.",
@@ -516,7 +516,7 @@ T = {
         "dev_burn": "Treibstoffverbrauch ist eine Schätzung der FlightCost-Entwickler: {src}",
         "dev_field": "Schätzung der Entwickler",
         "nav_calc": "Rechner", "nav_network": "Streckennetz", "nav_types": "Flugzeugtypen", "nav_research": "Recherchen",
-        "nav_about": "Über", "nav_data": "Daten",
+        "nav_about": "Über", "nav_data": "Daten", "nav_arena": "Arena",
         "nav_map": "Datenkarte", "nav_database": "Datenbank", "nav_forecast_map": "Weltprognose", "nav_monitor": "Plan",
         "nav_series": "Kennzahlen", "nav_forecast": "Prognose",
         "about_title": "Über FlightCost: kostenloser Flugkostenrechner",
@@ -684,9 +684,11 @@ SPEC = [
     ("seats_max", ("Кресел, максимум", "Seats, maximum", "Sitze, maximal")),
     ("mtow_t", ("Максимальная взлётная масса (MTOW), т", "Maximum take-off weight (MTOW), t",
                 "Höchstabflugmasse (MTOW), t")),
+    ("mzfw_t", ("Максимальная масса без топлива, т", "Maximum zero fuel weight, t", "Höchstmasse ohne Kraftstoff, t")),
     ("mlw_t", ("Максимальная посадочная масса, т", "Maximum landing weight, t", "Höchstlandemasse, t")),
     ("oew_t", ("Масса пустого снаряжённого (OEW), т", "Operating empty weight (OEW), t",
                "Betriebsleermasse (OEW), t")),
+    ("fuel_capacity_l", ("Ёмкость баков, л", "Fuel capacity, L", "Tankvolumen, l")),
     ("fuel_capacity_t", ("Запас топлива, т", "Fuel capacity, t", "Treibstoffkapazität, t")),
     ("range_km", ("Дальность, км", "Range, km", "Reichweite, km")),
     ("cruise_mach", ("Крейсерское число Маха", "Cruise Mach", "Reise-Machzahl")),
@@ -875,7 +877,7 @@ tr.me td{background:var(--select)}tr.me td:first-child{box-shadow:inset 3px 0 0 
 
 
 NAV = (("calc", "/calc", "nav_calc"), ("network", NETWORK_PATH, "nav_network"),
-       ("types", "/types", "nav_types"), ("research", "/research", "nav_research"),
+       ("types", "/types", "nav_types"), ("arena", "/arena", "nav_arena"), ("research", "/research", "nav_research"),
        ("forecast", "/forecast", "nav_forecast"), ("data", "/map", "nav_data"), ("about", "/about", "nav_about"))
 SECTION_TABS = {
     "data": (("map", "/map", "nav_map"), ("data", "/data", "nav_database"),
@@ -917,7 +919,7 @@ def site_header(lang: str | None, on: str = "", path_tail: str = "/") -> str:
         subnav = (f'<nav class="section-tabs" aria-label="{esc(T[L][title])}"'
                   f' data-aria="{labels(title)}">{tabs}</nav>')
     if lang:
-        lg = "".join(f'<a href="/{x}{path_tail}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
+        lg = "".join(f'<a href="{esc(f"/{x}{path_tail}")}" hreflang="{x}"{on_attr if x == lang else ""}>{x.upper()}</a>'
                      for x in LANGS)
     else:
         lg = "".join(f'<a href="?lang={x}" data-x="{x}">{x.upper()}</a>' for x in LANGS)
@@ -966,17 +968,22 @@ def shell(lang: str, path_tail: str, head_html: str, body: str, on: str = "") ->
 
 # ── витрина на языковом адресе ─────────────────────────────────────────────
 
-def calc_page(lang: str | None, page: str) -> str:
+def calc_page(lang: str | None, page: str, *, probe: bool = False) -> str:
     """Калькулятор (витрина) с заголовком для поисковика.
 
     `lang=None` — калькулятор по старому адресу `/` с параметрами маршрута
     или по ссылке рабочего места: язык выбирает браузер. Иначе язык задан
     адресом `/<язык>/calc`.
     """
+    from .network_page import calc_example_data
+    from .route_pages import calc_links, calc_worked_example
+
     lg = lang or "en"
     t = T[lg]
     canon = f"{site()}/{lg}/calc"
     h = head(lg, t["calc_title"], t["calc_desc"], canon, alternates("/calc"), [app_ld(lg)])
+    if lang:
+        h += "\n" + calc_example_data()
     page = re.sub(r"<title>.*?</title>", lambda _m: h, page, count=1, flags=re.S)
     page = page.replace('<html lang="ru">', f'<html lang="{lg}">', 1)
     # Относительные адреса ломаются под /en/: ui.css и модули — от корня.
@@ -994,17 +1001,11 @@ def calc_page(lang: str | None, page: str) -> str:
     seo = (f'<h1 class="vh">{esc(t["calc_h1"])}</h1>'
            f'<noscript><div class="nojs"><h1>{esc(t["calc_h1"])}</h1><p>{esc(t["calc_desc"])}</p>'
            f'<p>{esc(t["noscript"])} {links}</p></div></noscript>')
-    from .research import find, sitemap_ready
-    case = find("fra-bcn-a320")
-    case_link = ""
-    if case and sitemap_ready(case):
-        case_text = {
-            "ru": "Пример расчёта на A320 · Франкфурт — Барселона",
-            "en": "A320 worked example · Frankfurt–Barcelona",
-            "de": "A320-Rechenbeispiel · Frankfurt–Barcelona",
-        }[lg]
-        case_link = f'<p class="lede"><a href="/{lg}/research/{case["slug"]}">{esc(case_text)}</a></p>'
-    page = page.replace("<!-- route-cost-case -->", case_link, 1)
+    example = calc_worked_example(lg, probe=probe, show_snapshot=lang is not None)
+    if lang:
+        page = page.replace("<!-- route-worked-example -->", example, 1)
+    links = calc_links(lg) if lang else example + calc_links(lg)
+    page = page.replace("<!-- route-cost-case -->", links, 1)
     return page.replace("<body>", "<body>\n" + seo, 1) if "<body>" in page else page
 
 
@@ -1051,7 +1052,7 @@ def landing(lang: str, sample: dict | None) -> str:
     всегда языковой: «/» и «/en/» с одинаковым текстом и разными canonical
     Google считал копиями и выбирал сам (Search Console, ноябрь 2026)."""
     t, a = T[lang], ABOUT[lang]
-    hero = (f'<section class="hero">{ARCS}<div class="in"><h1>{esc(t["hero_h"])}</h1><p>{esc(t["hero_p"])}</p>'
+    hero = (f'<section class="hero">{ARCS}<div class="in"><h1>{esc(t["home_h1"])}</h1><p>{esc(t["hero_p"])}</p>'
             f'<div class="btns"><a class="btn1" href="/{lang}/calc">{esc(t["go_calc"])}</a>'
             f'<a class="btn2" href="/{lang}/types">{esc(t["go_types"])}</a></div>'
             f'<div class="tags">' + "".join(f"<span>{esc(x)}</span>" for x in t["hero_tags"]) + "</div></div></section>")
@@ -1113,6 +1114,7 @@ ABOUT = {
         "who": ("Сетевым планировщикам и аналитикам авиакомпаний для первой оценки маршрута; лизингодателям и "
                 "консультантам; студентам и преподавателям авиационной экономики; игрокам авиасимуляторов, "
                 "которым нужна реалистичная экономика рейса."),
+        "contact_h": "Связаться со мной",
         "faq_h": "Вопросы и ответы",
         "faq": [
             ("Это бесплатно?", "Да. Сайт бесплатный, без регистрации и рекламы; код открыт под лицензией Apache 2.0."),
@@ -1155,6 +1157,7 @@ ABOUT = {
         "who_h": "Who it is for",
         "who": ("Airline network planners and analysts for a first look at a route; lessors and consultants; students "
                 "and teachers of air transport economics; airline simulator players who want realistic flight economics."),
+        "contact_h": "Contact me",
         "faq_h": "FAQ",
         "faq": [
             ("Is it free?", "Yes. The site is free, with no sign-up and no ads; the code is open source under Apache 2.0."),
@@ -1199,6 +1202,7 @@ ABOUT = {
         "who": ("Netzplaner und Analysten von Airlines für eine erste Streckenbewertung; Leasinggeber und Berater; "
                 "Studierende und Lehrende der Luftverkehrsökonomie; Spieler von Airline-Simulationen, die realistische "
                 "Flugkosten wollen."),
+        "contact_h": "Kontakt",
         "faq_h": "Häufige Fragen",
         "faq": [
             ("Ist es kostenlos?", "Ja. Ohne Anmeldung und ohne Werbung; der Code ist Open Source unter Apache 2.0."),
@@ -1216,7 +1220,7 @@ ABOUT = {
 }
 
 
-def about_page(lang: str) -> str:
+def about_page(lang: str, *, email: str | None = None) -> str:
     t, a = T[lang], ABOUT[lang]
     body = [f'<div class="crumbs"><a href="/{lang}/">FlightCost</a> › {esc(t["nav_about"])}</div>',
             f"<h1>{esc(a['h1'])}</h1>", f'<p class="lead">{esc(a["lead"])}</p>',
@@ -1225,6 +1229,10 @@ def about_page(lang: str) -> str:
         body.append(f"<h2>{esc(h)}</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>")
     body.append(f"<h2>{esc(a['how_h'])}</h2><p>{esc(a['how'])}</p>")
     body.append(f"<h2>{esc(a['who_h'])}</h2><p>{esc(a['who'])}</p>")
+    if email:
+        address = esc(email)
+        body.append(f'<section id="contact"><h2>{esc(a["contact_h"])}</h2>'
+                    f'<p><a href="mailto:{address}">{address}</a></p></section>')
     body.append(f"<h2>{esc(a['faq_h'])}</h2>" + "".join(
         f"<details open><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>" for q, ans in a["faq"]))
     body.append(f'<p class="dim"><a href="/{lang}/types">{esc(t["nav_types"])}</a> · '
@@ -1534,7 +1542,8 @@ def econ_sections(lang: str, entry: dict, by: dict, econ: dict | None, cls: str,
 
 
 def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict | None = None,
-              *, designer_enabled: bool = False, designer_origin: str | None = None, lease_market=None) -> str:
+              *, designer_enabled: bool = False, designer_origin: str | None = None, lease_market=None,
+              probe: bool = False) -> str:
     """Страница одного типа. `info` — Context.aircraft_type, `entry` — строка Context.aircraft,
     `econ` — расчёты класса на типовом маршруте (Context.seo_econ) или None, пока не готовы."""
     t = T[lang]
@@ -1572,6 +1581,9 @@ def type_page(lang: str, info: dict, entry: dict, types: list[dict], econ: dict 
     else:
         gaps = by.get("calc_gaps", {}).get("text") or "—"
         body.append(f'<p class="dim">{esc(t["type_card"].format(gaps=gaps))}</p>')
+    if icao in arena_aircraft_example.AIRCRAFT:
+        href = esc(arena_aircraft_example.guide_href(lang, probe=probe))
+        body.append(f'<p><a href="{href}">{esc(arena_aircraft_example.LINK_LABEL[lang])}</a></p>')
     me_seats = seats_of(entry) or 0
     near = sorted((x for x in public_types(types) if x["icao"] != icao and cls_of(x) == cls and x.get("geom")),
                   key=lambda x: abs((seats_of(x) or 0) - me_seats))[:2]
@@ -2492,9 +2504,20 @@ def _research_tails() -> list[str]:
     return [f"/research/{it['slug']}" for it in items() if sitemap_ready(it)]
 
 
+def _arena_tails() -> tuple[str, ...]:
+    from .arena_seo import PATHS
+    return PATHS
+
+
+def _route_tails() -> tuple[str, ...]:
+    from .route_pages import PATHS
+    return PATHS
+
+
 def sitemap(types: list[dict], *, public: bool = False) -> str:
     """Все адреса с языковыми парами (xhtml:link) — так Google связывает версии."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor",
+              *_arena_tails(), *_route_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2513,16 +2536,54 @@ def sitemap(types: list[dict], *, public: bool = False) -> str:
 
 def urls(types: list[dict], *, public: bool = False) -> list[str]:
     """Все адреса сайта для IndexNow."""
-    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/research", "/monitor"] + _research_tails()
+    tails = (["/", "/calc", NETWORK_PATH, "/about", "/types", "/arena", "/research", "/monitor",
+              *_arena_tails(), *_route_tails()] + _research_tails()
              + [f"/type/{quote(x['icao'])}" for x in public_types(types)])
     return [f"{site()}/{lg}{tl}" for tl in tails + _forecast_search_tails(public) for lg in LANGS] + [site() + p for p in ("/data", "/map")]
 
 
 def llms(types: list[dict]) -> str:
     """llms.txt — краткое описание сайта для ИИ-ассистентов (llmstxt.org)."""
+    from .arena import COPY as ARENA_COPY, PATH as ARENA_PATH
+    from .arena_seo import COPY as GUIDE_COPY
+    from .arena_seo import CASK_PATH, CASK_PERIOD, PATHS as GUIDE_PATHS, SECTIONS
+    from .research import find, sitemap_ready
+    from .route_pages import CASES, COPY as ROUTE_COPY, route_name
+
     base = site()
+    langs = ("en", "ru", "de")
     example = "o=EDDF&d=LEBL&ac=A320&load=82&cur=EUR"
     type_count = len(public_types(types))
+
+    arena_links = [
+        f"- [{GUIDE_COPY[lang]['hub']}]({base}/{lang}{ARENA_PATH}) — {ARENA_COPY[lang][1]}"
+        for lang in langs
+    ]
+    for lang in langs:
+        guide = GUIDE_COPY[lang]
+        period = guide["cask_period"].format(start=CASK_PERIOD[0], end=CASK_PERIOD[1])
+        arena_links.append(f"- [{guide['cask_heading']}]({base}/{lang}{CASK_PATH}) — {period}")
+    for section, path in zip(SECTIONS, GUIDE_PATHS, strict=True):
+        for lang in langs:
+            title, desc, *_ = GUIDE_COPY[lang][section]
+            arena_links.append(f"- [{title}]({base}/{lang}{path}) — {desc}")
+    arena_markdown = "\n".join(arena_links)
+
+    route_links = []
+    worked_example = find("fra-bcn-a320")
+    if worked_example and sitemap_ready(worked_example):
+        for lang in langs:
+            title = worked_example["title"][lang]
+            desc = worked_example["lede"][lang]
+            route_links.append(f"- [{title}]({base}/{lang}/research/{worked_example['slug']}) — {desc}")
+    for slug, case in CASES.items():
+        codes = slug.upper().replace("-", "–")
+        for lang in langs:
+            title = ROUTE_COPY[lang]["heading"].format(pair=route_name(case, lang))
+            desc = ROUTE_COPY[lang]["description"].format(codes=codes, aircraft=case["aircraft_name"])
+            route_links.append(f"- [{title}]({base}/{lang}{ROUTES_PATH}/{slug}) — {desc}")
+    route_markdown = "\n".join(route_links)
+
     return f"""# FlightCost
 
 > Free, open-source calculator for passenger flight costs, break-even fares,
@@ -2564,6 +2625,14 @@ The URL uses ICAO airport and aircraft codes.
 - [Открыть расчёт FRA–BCN на русском]({base}/ru/calc?{example})
 - [FRA–BCN auf Deutsch berechnen]({base}/de/calc?{example})
 
+## Published route calculations
+
+Worked one-way flight estimates show the aircraft, scenario inputs, operating costs,
+break-even fare and cost per available seat-kilometre (CASK). The pages identify
+assumptions and link to the calculator with the inputs selected.
+
+{route_markdown}
+
 ## Airline route network calculator
 
 Set a base, aircraft type, fleet size, destinations and weekly round trips.
@@ -2577,6 +2646,13 @@ break-even load factor for the planned network.
 - [English — airline network costs and fleet utilisation]({base}/en/calc?mode=net)
 - [Русский — экономика маршрутной сети и налёт парка]({base}/ru/calc?mode=net)
 - [Deutsch — Streckennetz, Betriebskosten und Flottenauslastung]({base}/de/calc?mode=net)
+
+## FlightCost Arena benchmarks
+
+Compare reported industry metrics and model aircraft economics on a route.
+The guides explain the reporting periods and link to published sources.
+
+{arena_markdown}
 
 ## Air passenger demand and fleet forecast
 
@@ -2593,10 +2669,10 @@ geography and scenario when quoting a projection.
 
 ## Aircraft purchase prices and monthly lease rates
 
-Find dated market appraisals and monthly lease estimates for selected aircraft
-types and ages, with sources and published ranges where available. The worked
-example shows how monthly rent is allocated to the cost of a flight using
-assumed aircraft utilisation.
+Find monthly lease estimates for new Airbus A320neo and A321neo aircraft from
+IBA (Q1 2026) and a historical ATR 72-600 estimate from TrueNoord (December
+2019). The table gives the currency, reference period and publication for each
+rate. The worked example allocates monthly rent to the cost of a flight.
 
 - [English — aircraft market values and monthly lease rates]({base}/en/research/aircraft-prices-2026-11#fca-seo-answer)
 - [Русский — цены самолётов и ставки лизинга в месяц]({base}/ru/research/aircraft-prices-2026-11#fca-seo-answer)
@@ -2607,14 +2683,14 @@ assumed aircraft utilisation.
 
 ## Aircraft maintenance costs (MRO)
 
-The maintenance, repair and overhaul study compares historical maintenance
-costs by aircraft type and reports costs per block hour using U.S. airline
-Form 41 data. Rates used in flight calculations may be modelled for the
-selected aircraft type and age.
+The maintenance, repair and overhaul study gives direct and total costs per
+block hour for the A320neo and A321neo from 2025 U.S. airline Form 41 filings.
+It links the expense and block-hour tables and reports the coverage by type.
+The study also models maintenance rates by aircraft type and age.
 
-- [English — aircraft maintenance costs per block hour]({base}/en/research/toir)
-- [Русский — расходы на ТОиР самолётов на блок-час]({base}/ru/research/toir)
-- [Deutsch — Wartungskosten von Flugzeugen je Blockstunde]({base}/de/research/toir)
+- [English — A320neo and A321neo maintenance costs per block hour]({base}/en/research/toir#form41-benchmarks)
+- [Русский — расходы на ТОиР A320neo и A321neo на блок-час]({base}/ru/research/toir#form41-benchmarks)
+- [Deutsch — Wartungskosten für A320neo und A321neo je Blockstunde]({base}/de/research/toir#form41-benchmarks)
 
 ## Methodology and published research
 

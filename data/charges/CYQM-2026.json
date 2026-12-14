@@ -1,0 +1,224 @@
+{
+  "icao": "CYQM",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+  "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+  "publisher": "Greater Moncton Airport Authority",
+  "icao_note": "Greater Moncton Roméo LeBlanc International Airport (CYQM)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 10.14,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          20.999999999999996
+        ],
+        "fee_status": "signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 35.49,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 12.76,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          44.99999999999999
+        ],
+        "fee_status": "signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 35.49,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 15.16,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "fee_status": "signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 35.49,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 14.03,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          20.999999999999996
+        ],
+        "fee_status": "non_signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 49.17,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 17.67,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          44.99999999999999
+        ],
+        "fee_status": "non_signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 49.17,
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 21.01,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "fee_status": "non_signatory"
+      },
+      "source": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+      "source_url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+      "source_note": "Requires respective published operator status. Individually contracted airport airline partners are a distinct fee category. The printed boundary at exactly 21 or 45 t is ambiguous and excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.cyqm.ca/wp-content/uploads/2026/01/Schedule-of-Services-and-Facilities.pdf#page=3",
+        "where": "2026 Schedule of Services and Facilities, §§2.a and 3.a, pp. 2–3",
+        "quote": "Effective January 1, 2026"
+      },
+      "minimum": 49.17,
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

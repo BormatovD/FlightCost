@@ -419,7 +419,7 @@ class Store:
                 f"значение из реестра как есть")
         return str(value)
 
-    def commit_facts(self, facts: Iterable[Fact]) -> dict[str, int]:
+    def commit_facts(self, facts: Iterable[Fact], *, commit: bool = True) -> dict[str, int]:
         """Вставка с закрытием интервала предыдущего значения.
 
         Возвращает счётчики: added / unchanged. Значение считается
@@ -468,7 +468,8 @@ class Store:
                  self._flat(f.note, "note", f.key), now),
             )
             stats["added"] += 1
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return stats
 
     def select(self, domain: str, *, suffix: str | None = None,
@@ -726,7 +727,7 @@ class Store:
     # ---------- состояние источников ----------
 
     def mark_source(self, source_id: str, *, status: str, message: str = "",
-                    changed: bool = False) -> None:
+                    changed: bool = False, commit: bool = True) -> None:
         now = datetime.utcnow().isoformat(timespec="seconds")
         row = self.db.execute(
             "SELECT * FROM source_state WHERE source_id = ?", (source_id,)
@@ -741,7 +742,8 @@ class Store:
                  last_ok=excluded.last_ok, status=excluded.status, message=excluded.message""",
             (source_id, now, last_changed, last_ok, status, message),
         )
-        self.db.commit()
+        if commit:
+            self.db.commit()
 
     def source_state(self, source_id: str) -> sqlite3.Row | None:
         return self.db.execute(

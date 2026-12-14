@@ -1,0 +1,54 @@
+{
+  "icao": "LFMN",
+  "publisher": "COHOR",
+  "valid_from": "2026-04-01",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "source_url": "https://www.cohor.org/en/coordination-service-fee/",
+  "source": "Coordination Service Fee, New service fee rate from April 1st 2026, Level 3 Nice Côte d’Azur",
+  "icao_note": "Оператор воздушного судна платит €1,90 за подтверждённую коммерческую посадку. Доля администрации аэропорта отдельно.",
+  "rules": [
+    {
+      "code": "slot_coordination",
+      "base": "per_movement",
+      "events": "landing",
+      "rate": 1.9,
+      "currency": "EUR",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "COHOR, таблица с 01.04.2026, Nice Côte d’Azur (NCE/LFMN), Level 3. Независимая операторская доля за фактически совершённую посадку."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления."
+    }
+  ]
+}

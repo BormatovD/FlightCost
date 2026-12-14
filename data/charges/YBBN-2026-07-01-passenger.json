@@ -1,0 +1,187 @@
+{
+  "icao": "YBBN",
+  "valid_from": "2026-07-01",
+  "partial": true,
+  "checked_at": "2026-12-01",
+  "publisher": "Brisbane Airport Corporation",
+  "source": "Brisbane Airport Aviation Services Agreement v1.1, Schedule 2",
+  "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=33",
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+      "where": "Aviation Services Agreement (v1.1), дата начала и стандартные условия"
+    },
+    {
+      "source_url": "https://www.bne.com.au/passenger/passenger-information/transferring-between-flights",
+      "where": "International Terminal T1/I"
+    },
+    {
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=17",
+      "where": "§9.10(6)(b)(ii), S3 и остальные расходы GMS начисляются совместно"
+    },
+    {
+      "source_url": "https://www.bne.com.au/media/29613/download?inline=#page=42",
+      "where": "FY26 annual report, действующий подряд BAC по досмотру"
+    }
+  ],
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "rate": 31.79,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1"
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=33",
+      "source_note": "Schedule 2, Terminal Charges Table 1, International Terminal. 31,79 AUD без GST за прибывающего и вылетающего.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+        "where": "Aviation Services Agreement (v1.1)",
+        "quote": "Commencing from 01 July 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "rate": 22.48,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2026-09-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=38",
+      "source_note": "Schedule 2, Airfield Charges Table 1. Международный RPT. Ставка без GST на пассажира каждого движения. До 1 сентября 2026 применяется минимум 64,50 AUD за движение.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+        "where": "Aviation Services Agreement (v1.1)",
+        "quote": "Commencing from 01 July 2026"
+      },
+      "minimum": 64.5
+    },
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "rate": 22.48,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "pax": [
+          4,
+          1000
+        ]
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=38",
+      "source_note": "Schedule 2, Airfield Charges Table 1. Международный RPT. Ставка без GST на пассажира каждого движения. При пяти пассажирах сумма выше обоих опубликованных минимумов 64,50 и 96,75 AUD. При меньшей загрузке нужен признак выделенного пикового слота.",
+      "date_evidence": {
+        "date": "2026-09-01",
+        "url": "https://www.bne.com.au/media/25319/download?inline=#page=37",
+        "where": "PDF с. 37, Airfield Charges Table 1, Note",
+        "quote": "will not commence until 1 September 2026"
+      },
+      "minimum": 64.5
+    },
+    {
+      "code": "security",
+      "base": "per_pax_per_movement",
+      "rate": 4.17,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1"
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=36",
+      "source_note": "Schedule 2, GMS Charges, International Terminal, S3 Upgrade. Начисляется вместе с All other GMS Services по §9.10(6)(b)(ii). Обычная услуга BAC.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+        "where": "Aviation Services Agreement (v1.1)",
+        "quote": "Commencing from 01 July 2026"
+      },
+      "variant": "gms_s3"
+    },
+    {
+      "code": "security",
+      "base": "per_pax_per_movement",
+      "rate": 6.33,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-01-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "1"
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=36",
+      "source_note": "Schedule 2, GMS Charges, International Terminal, All other GMS Services. Обычная услуга BAC.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+        "where": "Aviation Services Agreement (v1.1)",
+        "quote": "Commencing from 01 July 2026"
+      },
+      "variant": "gms_other"
+    }
+  ],
+  "icao_note": "Региональные оценки посадки, стоянки, пассажирской статьи, безопасности и PRM действуют на те же даты из базового файла YBBN-2026-07-01.json. Дополнительные услуги и новое полугодие GMS требуют отдельной сверки."
+}

@@ -1,0 +1,102 @@
+{
+  "icao": "HTLM",
+  "valid_from": "2026-12-01",
+  "source": "Tanzania Civil Aviation Authority, AIC 03/13, Landing Charges",
+  "source_url": "https://www.tcaa.go.tz/uploads/aim-documents/en-1781707473-3-13.pdf",
+  "publisher": "Tanzania Civil Aviation Authority",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Lake Manyara Airport (LKY, HTLM), Tanzania Airports Authority.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 4,
+      "currency": "USD",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "valid_from": "2026-12-01",
+      "source": "Tanzania Civil Aviation Authority, AIC 03/13, Landing Charges",
+      "source_url": "https://www.tcaa.go.tz/uploads/aim-documents/en-1781707473-3-13.pdf#page=1",
+      "source_note": "Базовая посадка регулярного рейса, строка Lake Manyara. Начисление за каждую начатую тонну паспортной MTOW. Для ВС танзанийской регистрации регулятор выставляет эквивалент в TZS по опубликованному расчётному курсу. Долларовая база обеих колонок одинакова.",
+      "date_evidence": {
+        "date": "2026-12-01",
+        "url": "https://www.tcaa.go.tz/uploads/documents/en-1796157627-AIP%20SUP%2034%202026%20Exchange%20Rate%20Calculation%20for%20Aeronautical%20charges.pdf#page=1",
+        "where": "AIP SUP 34/26, S34 and reference line.",
+        "quote": "With effect from 1st December 2026 … Ref: … AIC 03/13"
+      }
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.tcaa.go.tz/uploads/documents/en-1796157627-AIP%20SUP%2034%202026%20Exchange%20Rate%20Calculation%20for%20Aeronautical%20charges.pdf#page=1",
+      "where": "AIP SUP 34/26, p. 1. December 2026 applicability of AIC 03/13 and fixed TZS equivalent."
+    },
+    {
+      "source_url": "https://eservices.tcaa.go.tz/notams/notam.php?id=B0267%2F26",
+      "where": "Series B checklist, AIC 03/13 and AIC 12/05."
+    },
+    {
+      "source_url": "https://www.tcaa.go.tz/uploads/aim-documents/en-1781715075-12-05.pdf#page=1",
+      "where": "AIC 12/05, TAA billing for landing at its airports, IATA for scheduled airlines."
+    },
+    {
+      "source_url": "https://esa.afdb.org/sites/default/files/Tanzania_Msalato%20International%20Airport%20Construction%20Project_ESIA_P-TZ-DA0-003_TRANSPORT.pdf#page=152",
+      "where": "Government project ESIA, section 5.2.2, p. 107. Maximum permissible take-off weight from certificate and single landing."
+    },
+    {
+      "source_url": "https://www.taa.go.tz/uploads/documents/sw-1755260849-Client%20Service%20Charter%202025.pdf#page=12",
+      "where": "TAA 2025 service charter, airport network."
+    },
+    {
+      "source_url": "https://coastal.co.tz/wp-content/uploads/2026/11/Coastal_Schedule_2023-2027-updated-September-2026.pdf#page=2",
+      "where": "Published regular passenger timetable."
+    }
+  ],
+  "doubts": [
+    "Ставка введена 01.01.2012. Дата начала выбранного среза привязана к свежему подтверждению действия AIC 03/13 и текущего состава аэропортов.",
+    "Декабрьский курс TCAA 2 693 TZS/USD применяется при выставлении местного эквивалента до 31.12.2026. Ставка в модели задана в USD и действующий валютный курс конвертации в EUR берётся из FlightCost.",
+    "Суммы отражают базовый опубликованный тариф. Налоги, дополнительные сборы и специальные операции находятся вне покрытия этой записи."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Факт выставления подтверждён, действующая числовая ставка требует источника."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

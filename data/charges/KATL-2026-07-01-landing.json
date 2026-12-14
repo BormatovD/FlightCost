@@ -1,0 +1,97 @@
+{
+  "icao": "KATL",
+  "valid_from": "2026-07-01",
+  "source": "Hartsfield-Jackson Atlanta International Airport, FY 2027 Rates and Charges Summary",
+  "source_url": "https://www.atl.com/wp-content/uploads/2026/09/FY27-Rates-Summary.pdf",
+  "publisher": "City of Atlanta Department of Aviation",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 1.8369,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "FY27 Rates Summary, стр. 1, Landing Fees, с 01.07.2026. Городской §22-87(a,b) и ATL Series 2020 A/B Official Statement, Rates and Charges, определяют за посадку по FAA-certified maximum gross landed weight. ac_class=1 означает подтверждённую MLW выше 12 500 lb; при MLW до 12 500 lb включительно действует отдельная плоская ставка. Округление массы не указано. Действующий опубликованный ATL AULA, пп. 1.01 и 8.02, стр. 14 и 47: FAA-сертифицированная предельная посадочная масса. Non-signatory платят не менее 105% signatory; для FY2027 берётся своя ставка из таблицы.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "signatory",
+        "ac_class": 1,
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 1.9449,
+      "events": "landing",
+      "currency": "USD",
+      "source_note": "FY27 Rates Summary, стр. 1, Landing Fees, с 01.07.2026. Городской §22-87(a,b) и ATL Series 2020 A/B Official Statement, Rates and Charges, определяют за посадку по FAA-certified maximum gross landed weight. ac_class=1 означает подтверждённую MLW выше 12 500 lb; при MLW до 12 500 lb включительно действует отдельная плоская ставка. Округление массы не указано. Действующий опубликованный ATL AULA, пп. 1.01 и 8.02, стр. 14 и 47: FAA-сертифицированная предельная посадочная масса. Non-signatory платят не менее 105% signatory; для FY2027 берётся своя ставка из таблицы.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "fee_status": "non_signatory",
+        "ac_class": 1,
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mlw",
+      "rate_unit": "1000lb",
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "doubts": [
+    "Граница срока в пакете ограничивает применение подтверждённым отчётным периодом. Продление требует проверки следующей опубликованной редакции."
+  ],
+  "partial": true
+}

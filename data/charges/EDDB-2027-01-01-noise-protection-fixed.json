@@ -1,0 +1,45 @@
+{
+  "icao": "EDDB",
+  "publisher": "Flughafen Berlin Brandenburg GmbH",
+  "source_url": "https://corporate.berlin-airport.de/content/dam/corporate/no-language/geschaeftspartner/entgelte/entgeltordnung-ber.pdf",
+  "source": "FBB, Entgeltordnung Flughafen Berlin Brandenburg, 01.01.2027, §1.4, с. 29–30, годовые колонки 2027–29",
+  "checked_at": "2026-11-30",
+  "valid_from": "2027-01-01",
+  "partial": true,
+  "rules": [
+    {
+      "code": "noise_program",
+      "base": "per_movement",
+      "rate": 37.51,
+      "events": "movement",
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          0,
+          60
+        ]
+      },
+      "source_note": "FBB §1.4, с. 29–30. Только фиксированная часть, EUR за каждую посадку и каждый взлёт. Масса MTOM сертифицированная. Колонка 2027."
+    },
+    {
+      "code": "noise_program",
+      "base": "per_movement",
+      "rate": 75.03,
+      "events": "movement",
+      "currency": "EUR",
+      "when": {
+        "mtow_t": [
+          60,
+          650
+        ]
+      },
+      "source_note": "FBB §1.4, с. 29–30. Только фиксированная часть, EUR за каждую посадку и каждый взлёт. Масса MTOM сертифицированная. Колонка 2027."
+    }
+  ],
+  "icao_note": "Датированная смена фиксированной части Schallschutzentgelt. Приведена сумма в EUR без НДС за каждую посадку и взлёт, пользователь платит FBB.",
+  "doubts": [
+    "Для переменной части по пассажирам и фрахту, а также стоянки требуется отдельный переход.",
+    "Строка PRM 0,89 EUR остаётся в действующем файле.",
+    "Расчёт парковочных линий будущей редакции пока требует отдельного согласования."
+  ]
+}

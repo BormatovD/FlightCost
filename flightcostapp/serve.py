@@ -33,6 +33,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import mimetypes
 import sys
@@ -45,15 +46,35 @@ import time
 import traceback
 import sqlite3
 import urllib.parse
+import zlib
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .probe import PROBE_PARAM, PROBE_VALUE
+from .passenger_fees import exact_ticket_airports
+from .probe import PROBE_PARAM, PROBE_VALUE, is_probe
 
-from . import forecast_site
+from . import forecast_site, fx
 
 WEB = Path(__file__).resolve().parent / "web"
+ARENA_XLSX_MAX_DECODED_BYTES = 4_000_000
+SEO_WEB_ASSETS = {
+    "/arena.css": "text/css; charset=utf-8",
+    "/arena-comparison.css": "text/css; charset=utf-8",
+    "/arena.js": "text/javascript; charset=utf-8",
+    "/arena-chart.js": "text/javascript; charset=utf-8",
+    "/arena-model.js": "text/javascript; charset=utf-8",
+    "/arena-copy.js": "text/javascript; charset=utf-8",
+    "/arena-export.js": "text/javascript; charset=utf-8",
+    "/arena-export-data.js": "text/javascript; charset=utf-8",
+    "/arena-profile.js": "text/javascript; charset=utf-8",
+    "/arena-profile.css": "text/css; charset=utf-8",
+    "/arena-aircraft.js": "text/javascript; charset=utf-8",
+    "/arena-aircraft.css": "text/css; charset=utf-8",
+    "/arena-data.json": "application/json; charset=utf-8",
+    "/research-catalogue.css": "text/css; charset=utf-8",
+    "/research-catalogue.js": "text/javascript; charset=utf-8",
+}
 FORECAST_OUTPUTS = forecast_site.OUTPUTS
 FORECAST_INDEX = forecast_site.INDEX
 # Files linked from the local forecast and its review report.
@@ -270,6 +291,13 @@ def network_pair_hints(rating: dict, airport_rows: list[dict], airport_codes: li
     return out
 
 
+def _route_revision(result):
+    """Tie a download to the displayed inputs, costs and charge coverage."""
+    payload = {key: result.get(key) for key in
+               ("route", "inputs", "cost", "answer", "charge_lines", "charge_estimates", "charge_gaps")}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def result_json(res) -> dict:
     """Единственный сериализатор `Result`. Им пользуются и CLI, и сервер.
 
@@ -321,6 +349,8 @@ def result_json(res) -> dict:
                    # пробел (решение 67).
                    "ref": s.ref, **({"links": s.links} if s.links else {})} for s in res.trace],
         "charge_lines": res.charge_lines,
+        "charge_estimates": res.charge_estimates,
+        "ticket_fees": res.ticket_fees,
         # `None` и `{}` здесь значат разное, и сериализатор обязан это
         # сохранить: «не считалось» против «считалось, пропусков нет».
         "charge_gaps": res.charge_gaps,
@@ -439,8 +469,11 @@ class _Handler(BaseHTTPRequestHandler):
                 default_page = (site_lang is not None and asset == forecast_site.OUTPUTS / forecast_site.WEB_INDEX
                                 and all(key == PROBE_PARAM or key.startswith("utm_") for key in query))
                 search = forecast_site.search_edition(indexable and default_page)
+                workbook = None
+                if site_lang and relative == FORECAST_INDEX:
+                    workbook = forecast_site.workbook_link(site_lang, probe=PROBE_VALUE in query.get(PROBE_PARAM, ()))
                 try:
-                    body, etag = forecast_site.web_page(asset, site_lang, forecast_site._version(asset), search)
+                    body, etag = forecast_site.web_page(asset, site_lang, forecast_site._version(asset), search, workbook)
                 except (OSError, ValueError):
                     if site_lang is None:
                         raise
@@ -588,9 +621,19 @@ class _Handler(BaseHTTPRequestHandler):
                 path, content_type = asset
                 self._public(path.read_bytes(), content_type, revalidate=True)
             return True
-        if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/research", "/monitor", "/forecast", forecast_site.MAP_PATH):
+        if u.path in SEO_WEB_ASSETS:
+            self._public((WEB / u.path[1:]).read_bytes(), SEO_WEB_ASSETS[u.path], revalidate=True)
+            return True
+        if u.path in ("/about", "/types", "/calc", seo.NETWORK_PATH, "/arena", "/research",
+                      "/monitor", "/forecast", forecast_site.MAP_PATH):
             self._redirect(f"/{self._pref_lang()}{u.path}" + (f"?{u.query}" if u.query else ""), 302)
             return True
+        if u.path.startswith("/arena/"):
+            from .arena_seo import PATHS
+            path = u.path.removesuffix("/")
+            if path in PATHS:
+                self._redirect(f"/{self._pref_lang()}{path}" + (f"?{u.query}" if u.query else ""), 302)
+                return True
         m = seo.LANG_PATH.match(u.path)
         if not m:
             return False
@@ -605,11 +648,45 @@ class _Handler(BaseHTTPRequestHandler):
                 return True
             self._public(seo.landing(lang, ctx.seo_sample()).encode("utf-8"), html_t)
             return True
+        if tail == "/arena/":
+            self._redirect(f"/{lang}/arena" + (f"?{u.query}" if u.query else ""))
+            return True
+        if tail == "/arena":
+            from .arena import page
+            probe = PROBE_VALUE in urllib.parse.parse_qs(u.query).get(PROBE_PARAM, ())
+            self._public(page(lang, probe=probe).encode("utf-8"), html_t, revalidate=True)
+            return True
+        if tail.startswith("/arena/"):
+            from .arena_seo import PATHS, page
+            path = tail.removesuffix("/")
+            if path not in PATHS:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            elif tail != path:
+                self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
+            else:
+                probe = PROBE_VALUE in urllib.parse.parse_qs(u.query).get(PROBE_PARAM, ())
+                self._public(page(lang, path.rsplit("/", 1)[-1], probe=probe).encode("utf-8"), html_t, revalidate=True)
+            return True
         if tail in ("/forecast", "/forecast/"):
             if forecast_site.forecast_available():
                 self._forecast_asset(FORECAST_INDEX, site_lang=lang, indexable=ctx.public)
             else:
                 self._send(404, b"Forecast edition is not installed", "text/plain; charset=utf-8")
+            return True
+        if tail == forecast_site.WORKBOOK_PATH:
+            from .forecast_xlsx import CONTENT_TYPE, build_xlsx
+
+            workbook = forecast_site.workbook_edition()
+            if workbook is None:
+                self._send(404, b"Forecast dataset is not available", "text/plain; charset=utf-8")
+            else:
+                demand, routes = workbook
+                source = f"{seo.site()}/{lang}/forecast#scenario-methods"
+                name = f"flightcost-passenger-forecast-{demand.issued}-{lang}.xlsx"
+                self._send(200, build_xlsx(demand, routes, lang, source), CONTENT_TYPE, headers=(
+                    ("Content-Disposition", f'attachment; filename="{name}"'),
+                    ("X-Robots-Tag", "noindex"),
+                ))
             return True
         if tail in (forecast_site.MAP_PATH, forecast_site.MAP_PATH + "/"):
             if not forecast_site.forecast_map_available():
@@ -624,17 +701,33 @@ class _Handler(BaseHTTPRequestHandler):
                 self._public(page, html_t, revalidate=True)
             return True
         if tail in ("/calc", "/calc/"):
-            self._send(200, seo.calc_page(lang, _page().decode("utf-8")).encode("utf-8"), html_t)
+            page = seo.calc_page(lang, _page().decode("utf-8"), probe=is_probe(u.query))
+            self._send(200, page.encode("utf-8"), html_t)
+            return True
+        if tail.startswith(seo.ROUTES_PATH + "/"):
+            from .route_pages import CASES, page
+            path = tail.removesuffix("/")
+            slug = path.removeprefix(seo.ROUTES_PATH + "/")
+            if slug not in CASES:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            elif tail != path:
+                self._redirect(f"/{lang}{path}" + (f"?{u.query}" if u.query else ""))
+            else:
+                query = urllib.parse.parse_qs(u.query)
+                currency = query.get("cur", ("",))[0]
+                probe = PROBE_VALUE in query.get(PROBE_PARAM, ())
+                self._public(page(lang, slug, currency, probe=probe).encode("utf-8"), html_t, revalidate=True)
             return True
         if tail == seo.NETWORK_PATH + "/":
             self._redirect(f"/{lang}{seo.NETWORK_PATH}" + (f"?{u.query}" if u.query else ""))
             return True
         if tail == seo.NETWORK_PATH:
             from .network_page import page
-            self._public(page(lang).encode("utf-8"), html_t)
+            self._public(page(lang, probe=is_probe(u.query)).encode("utf-8"), html_t)
             return True
         if tail in ("/about", "/about/"):
-            self._public(seo.about_page(lang).encode("utf-8"), html_t)
+            email = _legal_values().get("email")
+            self._public(seo.about_page(lang, email=email).encode("utf-8"), html_t)
             return True
         if tail in ("/types", "/types/"):
             self._public(seo.types_index(lang, ctx.seo_types()).encode("utf-8"), html_t)
@@ -725,7 +818,8 @@ class _Handler(BaseHTTPRequestHandler):
                 enabled = os.environ.get("FCA_AIRCRAFT_DESIGNER", "0") == "1"
                 origin = None if ctx.public else os.environ.get("FCA_DESIGNER_ORIGIN")
                 self._public(seo.type_page(lang, info, entry, types, econ, designer_enabled=enabled,
-                                           designer_origin=origin, lease_market=ctx.current_lease(icao)).encode("utf-8"), html_t, revalidate=True)
+                                           designer_origin=origin, lease_market=ctx.current_lease(icao),
+                                           probe=is_probe(u.query)).encode("utf-8"), html_t, revalidate=True)
                 return True
         self._send(404, seo.not_found(lang).encode("utf-8"), html_t)
         return True
@@ -783,17 +877,35 @@ class _Handler(BaseHTTPRequestHandler):
         него. У гостя то же разбор ложится в его слой (решение 148).
         """
         u = urllib.parse.urlparse(self.path)
+        arena_export = u.path == "/api/arena.xlsx"
         try:
+            if arena_export:
+                if self.headers.get_content_type() != "application/json":
+                    return self._json({"error": "JSON required"}, 415)
+                if not self.server.ctx.allow(self._client_ip()):
+                    return self._json({"error": "Too many calculation or export requests"}, 429)
             n = int(self.headers.get("Content-Length") or 0)
+            if n < 0:
+                return self._json({"error": "Invalid content length"}, 400)
             if n > 1_000_000:
                 return self._json({"error": "тело запроса больше 1 МБ"}, 413)
-            body = json.loads(self.rfile.read(n) or b"{}")
+            request = self.rfile.read(n)
+            if arena_export:
+                if len(request) != n:
+                    return self._json({"error": "Incomplete request body"}, 400)
+                return self._arena_xlsx(request)
+            body = json.loads(request or b"{}")
             ctx = self._ctx()
-            if u.path in ("/api/network", "/api/netcompare"):
+            if u.path in ("/api/network", "/api/netcompare", "/api/netpick"):
                 if self.headers.get_content_type() != "application/json":
                     return self._json({"error": "JSON required"}, 415)
                 if not isinstance(body, dict) or any(not isinstance(v, str) for v in body.values()):
                     return self._json({"error": "Parameters must be strings"}, 400)
+                if u.path == "/api/netpick":
+                    try:
+                        return self._json(ctx.picker.request(ctx, body, self._client_ip()))
+                    except (ValueError, KeyError) as exc:
+                        return self._json({"error": str(exc)}, 400)
                 calculate = ctx.network if u.path == "/api/network" else ctx.net_compare
                 return self._json(calculate(body, ip=self._client_ip()))
             if u.path == "/api/aircraft/designer-save":
@@ -820,8 +932,38 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._ws_post(u.path, body, ctx)
             return self._send(404, b"not found", "text/plain")
         except Exception as exc:                          # noqa: BLE001
+            if arena_export:
+                if isinstance(exc, (ValueError, RecursionError)):
+                    return self._json({"error": "Invalid JSON request"}, 400)
+                self.log_error("Arena workbook could not be generated: %s", type(exc).__name__)
+                return self._json({"error": "Workbook generation failed"}, 500)
             return self._json({"error": f"{type(exc).__name__}: {exc}",
                                "trace": traceback.format_exc()}, 400)
+
+    def _arena_xlsx(self, request: bytes) -> None:
+        from .arena_xlsx import CONTENT_TYPE, InvalidExport, build_xlsx
+
+        encoding = self.headers.get("Content-Encoding", "").strip().lower()
+        if encoding == "gzip":
+            decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            try:
+                request = decoder.decompress(request, ARENA_XLSX_MAX_DECODED_BYTES + 1)
+            except zlib.error:
+                return self._json({"error": "Invalid gzip request"}, 400)
+            if len(request) > ARENA_XLSX_MAX_DECODED_BYTES:
+                return self._json({"error": "Export request exceeds 4 MB after decompression"}, 413)
+            if not decoder.eof or decoder.unused_data:
+                return self._json({"error": "Invalid gzip request"}, 400)
+        elif encoding not in ("", "identity"):
+            return self._json({"error": "Unsupported content encoding"}, 415)
+
+        try:
+            name, xlsx = build_xlsx(json.loads(request))
+        except InvalidExport as exc:
+            return self._json({"error": str(exc)}, 400)
+        return self._send(200, xlsx, CONTENT_TYPE, headers=(
+            ("Content-Disposition", f'attachment; filename="{name}"'),
+        ))
 
     def _ws_post(self, path: str, body: dict, ctx):
         gdb = self.server.ctx.gdb
@@ -915,11 +1057,16 @@ class _Handler(BaseHTTPRequestHandler):
             # строка «/en/type», чтобы перебор адресов не раздувал таблицу.
             tail = (m.group(2) or "/").rstrip("/")
             kind = {"": "/", "/calc": "/calc", "/about": "/about", "/types": "/types",
-                    "/research": "/research", "/monitor": "/monitor", "/forecast": "/forecast"}.get(tail)
+                    "/research": "/research", "/monitor": "/monitor", "/forecast": "/forecast",
+                    "/arena": "/arena"}.get(tail)
             if kind is None and tail.startswith("/type/"):
                 kind = "/type"
             if kind is None and tail.startswith("/research/"):
                 kind = "/research/item"
+            if kind is None and tail.startswith("/arena/"):
+                from .arena_seo import PATHS
+                if tail in PATHS:
+                    kind = tail
             page = f"/{m.group(1)}{kind}".replace("//", "/") if kind else None
         v = getattr(self.server.ctx, "visits", None)
         if page and v is not None:
@@ -975,7 +1122,7 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(self.server.ctx.health())
             if self._seo(u):
                 return
-            if u.path in ("/api/solve", "/api/compare") and not self.server.ctx.allow(
+            if u.path in ("/api/solve", "/api/compare", "/api/arena-aircraft") and not self.server.ctx.allow(
                     self._client_ip()):
                 return self._json({"error": "слишком часто: тяжёлые расчёты — не чаще "
                                             f"{self.server.ctx.HEAVY_PER_MIN} в минуту с адреса"},
@@ -998,6 +1145,15 @@ class _Handler(BaseHTTPRequestHandler):
                 if q.get("include"):
                     return self._json(ctx.airports_by_code(q["include"].split(",")))
                 return self._json(ctx.airports())
+            if u.path == "/api/network-candidates":
+                from .pickmarkets import destinations
+                key = ctx.resolve(q.get("base", ""))
+                airport = next((a for a in ctx.airports() if a["key"] == key), None)
+                if not airport:
+                    return self._json({"error": "Unknown base"}, 400)
+                with ctx.lock:
+                    options = destinations(ctx.store, airport["icao"], limit=20)
+                return self._json({"base": key, "destinations": options})
             if u.path == "/api/network-hints":
                 return self._json(ctx.network_hints(q))
             if u.path == "/api/fx":
@@ -1031,6 +1187,13 @@ class _Handler(BaseHTTPRequestHandler):
                 return
             if u.path == "/api/fleetreport":
                 return self._json(ctx.fleet_report(q, ip=self._client_ip())[0])
+            if u.path == "/api/netpick.xlsx":
+                try:
+                    body = ctx.picker.export(ctx, q)
+                except (ValueError, KeyError) as exc:
+                    return self._json({"error": str(exc)}, 400)
+                return self._send(200, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                  headers=(("Content-Disposition", 'attachment; filename="flightcost-network.xlsx"'),))
             if u.path == "/api/fleetreport.xlsx":
                 rep, results = ctx.fleet_report(q, ip=self._client_ip())
                 if results is None or rep.get("error"):
@@ -1049,8 +1212,21 @@ class _Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if u.path == "/api/route":
+            if u.path in ("/api/route", "/api/route.xlsx"):
                 result = ctx.route(q)
+                if "answer" in result:
+                    result["route_revision"] = _route_revision(result)
+                if u.path == "/api/route.xlsx":
+                    if result.get("error"):
+                        return self._json(result, 400)
+                    if q.get("revision") and q["revision"] != result["route_revision"]:
+                        return self._json({"error": "route_changed"}, 409)
+                    from .route_xlsx import build_xlsx
+                    body = build_xlsx(result, q.get("lang", "ru"))
+                    name = "-".join(re.sub(r"[^A-Za-z0-9_-]", "", str(result["route"][key]))[:32]
+                                    for key in ("origin", "destination", "aircraft"))
+                    return self._send(200, body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                      headers=(("Content-Disposition", f'attachment; filename="flightcost-{name}.xlsx"'),))
                 revision = ctx.bench_revision()
                 return self._json(result, headers=(
                     ("X-FlightCost-Bench-Revision", revision),) if revision else ())
@@ -1102,6 +1278,13 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(ctx.solve(q))
             if u.path == "/api/compare":
                 return self._json(ctx.compare(q))
+            if u.path == "/api/arena-aircraft":
+                from .arena_aircraft import BadRequest, compare_aircraft
+                try:
+                    result = compare_aircraft(ctx, q)
+                except BadRequest as exc:
+                    return self._json({"error": str(exc), "kind": "bad_request", "field": exc.field}, 400)
+                return self._json(result)
             if u.path == "/api/aircraft/type":
                 return self._json(ctx.aircraft_type(q))
             if u.path == "/api/aircraft/draft":
@@ -1232,6 +1415,8 @@ class Context:
                 self._catalog_file = (current.st_dev, current.st_ino)
             except OSError:
                 pass
+        from .pickbase import Picker
+        self.picker = Picker()
         self._net_cache: dict = {}
         self._net_jobs: dict = {}
         self._net_lock = threading.Lock()
@@ -1295,13 +1480,12 @@ class Context:
     # пересчёт — только на экране, курсом с датой и провенансом рядом.
     # Нет курса — валюта остаётся в списке выключенной, а не исчезает:
     # «нет курса» — состояние, а не поломка (решение 70).
-    DISPLAY_CURRENCIES = ("EUR", "USD", "RUB", "INR", "CNY")
+    DISPLAY_CURRENCIES = fx.DISPLAY_CURRENCIES
 
     def fx(self, q: dict) -> dict:
-        from .fx import quote
         as_of = q.get("as_of") or date.today().isoformat()
         with self.lock:
-            rates = {c: quote(self.store, c, as_of) for c in self.DISPLAY_CURRENCIES}
+            rates = {c: fx.quote(self.store, c, as_of) for c in self.DISPLAY_CURRENCIES}
         return {"base": "EUR", "as_of": as_of, "rates": rates}
 
     def fleet_bench(self, q: dict) -> dict:
@@ -1436,7 +1620,8 @@ class Context:
                 watch = {r[0] for r in self.store.db.execute(
                     "SELECT DISTINCT key FROM facts WHERE domain='airport_watch' "
                     "AND valid_to IS NULL")}
-            keep = tariffed | seen | watch
+            # Билетный сбор тоже делает аэропорт доступным для расчёта.
+            keep = tariffed | seen | watch | exact_ticket_airports()
             for a in out:
                 a["tier"] = 1 if a["icao"] in tariffed else 3
                 a["seen"] = a["icao"] in seen
@@ -1536,6 +1721,11 @@ class Context:
     def route(self, q: dict) -> dict:
         from .econ import route_economics
         kw = self._kwargs(q)
+        if q.get("ticket_fee_pax") not in (None, ""):
+            kw["ticket_fee_pax"] = int(str(q["ticket_fee_pax"]))
+        for name in ("ticket_final", "ticket_initial_issue", "ticket_fee_event", "ticket_connection_from"):
+            if q.get(name):
+                kw[name] = str(q[name]).strip()
         # Разрешение кодов ДО замка. Прежде `resolve` стоял аргументом
         # внутри `with self.lock`, звал `airports`, который берёт тот же
         # замок, — а `Lock` не реентрантный, и сервер вставал намертво,
@@ -1544,6 +1734,8 @@ class Context:
         # допускать.
         o = self.resolve(q.get("origin", "FRA"))
         d = self.resolve(q.get("destination", "BCN"))
+        if o == d:
+            return {"error": "Выберите другой аэропорт прилёта", "code": "same_airport"}
         with self.lock:
             res = route_economics(self.store, o, d, **kw)
             out = result_json(res)
@@ -1660,8 +1852,8 @@ class Context:
         from . import netutil
         from . import prices
         from .netpool import GuestSnapshot
-        from .network import ALPHA, apply_inputs, load_closures, simulate
-        NET_ONLY = ("fares", "freqs", "market", "util_h", "lf", "fleet", "lease", "maint_fh", "maint_fc",
+        from .network import ALPHA, annual_totals, apply_inputs, load_closures, simulate
+        NET_ONLY = ("pick_share", "pick_pax", "period", "fares", "freqs", "market", "util_h", "lf", "fleet", "lease", "maint_fh", "maint_fc",
                     "fare_mult", "fare_conv", "alpha", "airports", "base", "net_kind", "window_h", "hub_only")
         guest = None
         if self.ws:
@@ -1673,6 +1865,9 @@ class Context:
                           manual_lease=q.get("lease") not in (None, ""),
                           settings=guest.settings() if guest is not None else None)
         kw["hub_only"] = q.get("hub_only") == "1"
+        kw["annual"] = q.get("period") == "year"
+        if kw["annual"]:
+            kw["month"] = None
         airports = [self.resolve(c) for c in (q.get("airports") or "").split(",") if c.strip()]
         base = self.resolve(q.get("base") or (airports[0] if airports else "FRA"))
         airport_count = len(set(airports) | {base})
@@ -1689,7 +1884,7 @@ class Context:
         scope = ((version, lease_revision, guest.ws, guest.revision())
                  if guest is not None else (version, lease_revision, "shared"))
         form_key = (self.ws, scope, tuple(sorted(set(airports) | {base})), base, kw["aircraft"],
-                    kw.get("month"), kw.get("operator"),
+                    "year" if kw["annual"] else kw.get("month"), kw.get("operator"),
                     tuple(sorted((k, str(v)) for k, v in ov.items())), as_of, kw.get("seats"),
                     kw.get("aircraft_age"), kw["hub_only"])
         with self._net_lock:
@@ -1708,6 +1903,23 @@ class Context:
         pairs, fleet, formed_ms = deepcopy(cached[0]), deepcopy(cached[1]), cached[2]
 
         apply_inputs(pairs, self._pairs_q(q.get("fares", "")), self._pairs_q(q.get("market", "")))
+        if kw["annual"]:
+            import math
+            from . import netfares, netfrequency
+            routes = [(p.a, p.b, p.a_icao, p.b_icao) for p in pairs if p.status == "ok" and p.legs]
+            with self.lock:
+                profiles = netfares.profiles(self.store, routes, as_of) if routes else {}
+                frequencies = netfrequency.profiles(self.store, routes, as_of) if routes else {}
+            for pair in pairs:
+                if pair.status == "ok" and pair.legs:
+                    pair.comp_kind, pair.comp_src = netfrequency.apply(pair, frequencies)
+            try:
+                conv = float(q["fare_conv"]) if q.get("fare_conv") not in (None, "") else None
+            except (TypeError, ValueError):
+                return {"error": "Проверьте множитель среднего чека"}
+            if conv is not None and (not math.isfinite(conv) or conv <= 0):
+                return {"error": "Проверьте множитель среднего чека"}
+            stress_fares = [netfares.apply(p, profiles, conv) for p in pairs]
         carrier = next((p.ca for p in pairs if p.a == base), "") or next((p.cb for p in pairs if p.b == base), "")
         closures = load_closures()
         closed = sorted({z for c in closures if c.active(as_of) and c.applies_to(carrier)
@@ -1727,7 +1939,9 @@ class Context:
         freq = self._pairs_q(q.get("freqs", ""), int) or None
         try:
             net = simulate(pairs, fleet=fleet, fleet_n=int(float(q.get("fleet") or 1)),
-                           freq=freq,
+                           freq=freq, annual=kw["annual"],
+                           demand=(float(q["pick_share"]), float(q["pick_pax"]))
+                           if q.get("pick_share") and q.get("pick_pax") else None,
                            util_h_month=float(q["util_h"]) if q.get("util_h") else None,
                            lease_eur_month=float(q["lease"]) if q.get("lease") not in (None, "") else None,
                            maint_fh=float(q["maint_fh"]) if q.get("maint_fh") else None,
@@ -1745,10 +1959,22 @@ class Context:
             out["fleet"] = fleet_json
             return out
         out["network"] = _jsonable(net)
+        if q.get("pick_share") and q.get("pick_pax"):
+            out["network"]["pick_demand"] = dict(share=float(q["pick_share"]), pax=float(q["pick_pax"]))
+        if kw["annual"]:
+            out["network"]["annual"] = annual_totals(net)
+            for pair in out["network"]["pairs"]:
+                pair["seats_year"] = 12 * pair["seats_month"]
+                pair["carried_year"] = 12 * pair["carried_month"]
+                pair["contribution_year"] = 12 * pair["contribution_month"]
         if selection:
             out["network"]["lease_observation"] = {
                 **selection, "applied": selection["applied"] and q.get("lease") in (None, "")}
         out["pairs"] = [_jsonable(p) for p in pairs]
+        if kw["annual"]:
+            for pair, fares in zip(out["pairs"], stress_fares):
+                for leg, fare in zip(pair["legs"], fares):
+                    leg["stress_fare_eur"] = fare
         out["fleet"] = fleet_json
         return out
 
@@ -1776,7 +2002,7 @@ class Context:
         if len(types) > self.NET_CMP_MAX:
             return {"error": f"типов {len(types)}, предел {self.NET_CMP_MAX} за одно сравнение"}
         key = (self.ws, ip, tuple(types), q.get("airports"), q.get("base"), q.get("month"),
-               q.get("tset"), q.get("seats"))
+               q.get("period"), q.get("tset"), q.get("seats"))
         seen = self.__dict__.setdefault("_netcmp_seen", {})
         if key not in seen:
             if ip and not self.allow(ip):
@@ -1819,7 +2045,45 @@ class Context:
                     out.setdefault(t, {})[k] = v
         return out
 
-    def _net_by_type(self, q: dict, chosen: str, types: list) -> tuple[dict, dict, list]:
+    @staticmethod
+    def _report_schedules(q, types):
+        """Decode only schedules. Prices, costs and demand always come from network()."""
+        raw = q.get("plans")
+        if not raw:
+            if q.get("comparison") in ("own", "sized"):
+                raise ValueError
+            return {}
+        base = q.get("base", "")
+        if (q.get("period") != "year" or q.get("hub_only") != "1" or not q.get("pick_share")
+                or not q.get("pick_pax") or not re.fullmatch("[A-Z0-9]{3,4}", base)
+                or q.get("comparison") not in ("own", "fixed", "sized") or q.get("mode", "fleet") != "fleet"):
+            raise ValueError
+        schedules = {}
+        for plan in raw.split("|"):
+            ac, n, routes = plan.split(":")
+            if ac not in types or ac in schedules or not re.fullmatch("[1-9][0-9]{0,5}", n):
+                raise ValueError
+            freqs = {}
+            for route in routes.split(","):
+                dest, f = route.split("=")
+                if (not re.fullmatch("[A-Z0-9]{3,4}", dest) or dest in freqs or dest == base
+                        or not re.fullmatch("[1-9][0-9]{0,4}", f)):
+                    raise ValueError
+                freqs[dest] = f
+            if len(freqs) > 1000:
+                raise ValueError
+            schedules[ac] = dict(fleet=n, airports=",".join([base, *freqs]),
+                                 freqs=",".join(f"{base}-{k}:{v}" for k, v in freqs.items()))
+        if set(schedules) != set(types):
+            raise ValueError
+        if q["comparison"] == "sized":
+            if len({frozenset(s["freqs"].split(",")) for s in schedules.values()}) != 1:
+                raise ValueError
+        if q["comparison"] == "fixed":
+            return dict.fromkeys(types, schedules[types[0]])
+        return schedules
+
+    def _net_by_type(self, q: dict, chosen: str, types: list, *, schedules=None) -> tuple[dict, dict, list]:
         """Сеть на каждом типе: {тип: ответ `network` | None, пока считается}."""
         ts = self.tset(q.get("tset", ""))
         own_sets = [x for x in (q.get("set") or "").split("~") if x]
@@ -1836,8 +2100,15 @@ class Context:
                 # его собственная, если в панели не задана своя.
                 for k in ("util_h", "lease", "lease_observation", "maint_fh", "maint_fc", "seats"):
                     q2.pop(k, None)
+                # A picked plan has a common usable-hours budget after reserve.
+                if q.get("pick_share") and q.get("pick_pax") and q.get("util_h"):
+                    q2["util_h"] = q["util_h"]
                 q2["set"] = "~".join(foreign_sets)
             q2.update(ts.get(t) or {})
+            if schedules:
+                q2.update(schedules[t])
+                q2.pop("plans", None)
+                q2.pop("comparison", None)
             r = self.network(q2, ip="")
             if r.get("pending"):
                 pr = r.get("progress") or {}
@@ -1868,8 +2139,12 @@ class Context:
             return {"error": "не выбрано ни одного типа"}, None
         if len(types) > self.NET_CMP_MAX:
             return {"error": f"типов {len(types)}, предел {self.NET_CMP_MAX} за один отчёт"}, None
-        key = (self.ws, ip, tuple(types), q.get("airports"), q.get("base"), q.get("month"),
-               q.get("tset"), q.get("seats"))
+        try:
+            schedules = self._report_schedules(q, types)
+        except ValueError:
+            return {"error": "Проверьте состав парка и расписания сравнения"}, None
+        key = (self.ws, ip, tuple(types), q.get("plans"), q.get("comparison"), q.get("airports"), q.get("base"), q.get("month"),
+               q.get("period"), q.get("tset"), q.get("seats"))
         seen = self.__dict__.setdefault("_netcmp_seen", {})
         if key not in seen:
             if ip and not self.allow(ip):
@@ -1878,13 +2153,13 @@ class Context:
             if len(seen) > 200:
                 seen.clear()
             seen[key] = True
-        results, pend, dropped = self._net_by_type(q, chosen, types)
+        results, pend, dropped = self._net_by_type(q, chosen, types, schedules=schedules)
         if pend["types_left"]:
             return {"pending": True, "progress": pend}, None
         acs = self.aircraft()
         names = {a["icao"]: a["name"] for a in acs}
         geom = {a["icao"]: a.get("geom") for a in acs}
-        any_r = next((r for r in results.values() if r), {}) or {}
+        any_r = next((r for r in results.values() if r and r.get("network")), {}) or {}
         # Допущения плана — из запроса; цена к рынку по умолчанию та же,
         # что у сети на витрине.
         assume = {k: q.get(k) for k in ("share", "price", "elasticity", "lf_target", "min_freq",
@@ -1906,23 +2181,53 @@ class Context:
                   "fares": self._pairs_q(q.get("fares", "")),
                   "market": self._pairs_q(q.get("market", "")),
                   "lf": float(q.get("lf") or 0.8)}
+        if schedules:
+            inputs["fleet"] = {t: int(s["fleet"]) for t, s in schedules.items()}
+            inputs["schedules"] = {t: self._pairs_q(s["freqs"], int) for t, s in schedules.items()}
+            inputs["freqs"] = {} if q["comparison"] == "own" else inputs["schedules"][types[0]]
+        if (any_r.get("network") or {}).get("pick_demand"):
+            inputs["comparison"] = q.get("comparison") if schedules else "fixed"
+            inputs["reference"] = types[0]
+            inputs["robust"] = q.get("scenario") == "robust"
+            inputs["pick_demand"] = any_r["network"]["pick_demand"]
         chosen_result = results.get(chosen) or {}
         selection = (chosen_result.get("network") or chosen_result.get("fleet") or {}).get("lease_observation")
         if selection:
             inputs["lease_observation"] = dict(selection)
         rep = build(results, assume=assume, chosen=chosen, names=names, geom=geom, context={
             "base": any_r.get("base"), "carrier": any_r.get("carrier"),
-            "airports": sorted({p.get("a") for p in any_r.get("pairs") or []}
-                               | {p.get("b") for p in any_r.get("pairs") or []} - {None}),
+            "airports": sorted({p[k] for r in results.values() if r for p in r.get("pairs") or []
+                                for k in ("a", "b") if p.get(k)}),
             "month": int(q["month"]) if q.get("month") else None,
             "as_of": any_r.get("as_of"), "dropped_ctx": dropped,
             "market_given": bool(q.get("market")), "fares_given": bool(q.get("fares")),
             "freqs_given": bool(q.get("freqs")), "inputs": inputs})
+        # Decompose the reference-vs-rival gap only with the same fleet size.
+        # This is one extra network calculation, using the existing cost cache.
+        if inputs.get("comparison") == "own" and not rep.get("error"):
+            from .fleetreport import TypePlan
+            anchor = next(t for t in rep["types"] if t["icao"] == types[0])
+            rivals = [t for t in rep["types"] if t is not anchor and t["status"] == "ok"]
+            if rivals and anchor["status"] == "ok":
+                rival = min(rivals, key=lambda t: t["rank"])
+                ac = rival["icao"]
+                if (schedules[ac]["fleet"] == schedules[types[0]]["fleet"]
+                        and inputs["schedules"][ac] != inputs["schedules"][types[0]]):
+                    check, wait, _ = self._net_by_type(q, chosen, [ac], schedules={ac: schedules[types[0]]})
+                    if wait["types_left"]:
+                        return {"pending": True, "progress": wait}, None
+                    if check[ac].get("network"):
+                        tp = TypePlan(ac, check[ac])
+                        shared = tp.plan_fleet(rep["assume"])
+                        actual = {p["key"]: p["freq"] for p in shared["pairs"]}
+                        if not tp.cut and not shared["overbooked"] and actual == inputs["schedules"][types[0]]:
+                            rep["schedule_effect"] = dict(aircraft=ac, reference=types[0],
+                                shared_gap=anchor["plan"]["result"] - shared["result"],
+                                own_gain=rival["plan"]["result"] - shared["result"])
         return rep, results
 
     def fleet_report_html(self, q: dict, ip: str = "", *, theme="dark") -> tuple[int, str]:
         """Документ отчёта: тёмный — страница сайта, светлый — для PDF."""
-        from .fleetreport import assumptions
         from .fleetreport_doc import Doc, back_to_fleet, render, share_line, toolbar
         from .ui import css
         lang = q.get("lang") if q.get("lang") in ("ru", "en", "de") else "ru"
@@ -1963,7 +2268,7 @@ class Context:
                          f'<body style="margin:0;min-height:100vh;background:var(--bg)">'
                          f'{LOADER_SVG.format(ph=html_escape(ph), sub=html_escape(sub))}</body></html>')
         types = [t["icao"] for t in rep.get("types") or [] if t.get("status") == "ok"]
-        tb = toolbar(D, q, assumptions(q), types, share_line(D, rep)) if theme == "dark" else ""
+        tb = toolbar(D, q, rep["assume"], types, share_line(D, rep)) if theme == "dark" else ""
         return 200, render(rep, theme=theme, lang=lang, cur=cur, rate=rate, toolbar=tb,
                            css_text=css(inline_fonts=(theme == "light")), hl=q.get("hl"))
 
@@ -1987,6 +2292,8 @@ class Context:
                "maint_prov": (n or fl).get("maint_prov")}
         if not n:
             return row
+        if "annual" in n:
+            row["annual"] = n["annual"]
         np_ = n.get("pairs") or []
         row.update(
             pairs_in=len(np_),
@@ -2096,7 +2403,8 @@ class Context:
                                              overrides=ov or None, operator=kw.get("operator", "*"),
                                              leg_cache=seed, detour_cache=detours,
                                              progress=progress, seats=kw.get("seats"),
-                                             aircraft_age=kw.get("aircraft_age"), hub_only=kw["hub_only"])
+                                             aircraft_age=kw.get("aircraft_age"), hub_only=kw["hub_only"],
+                                             annual=kw.get("annual", False))
                         ok = [p for p in pairs if p.status == "ok"]
                         fleet = None
                         if ok:
@@ -2210,6 +2518,8 @@ class Context:
         try:
             with self.lock:
                 ac = load_aircraft(self.store, t, kw.get("as_of"), kw.get("operator", "*"))
+            if kw.get("seats") is not None:
+                ac.seats, ac.seats_source = int(kw["seats"]), "задано"
             row.update(name=ac.name, seats=ac.seats, seats_source=ac.seats_source)
             if any(lg["pax"] <= 0 for lg in legs):
                 row.update(why="не задано число пассажиров")
@@ -2277,6 +2587,7 @@ class Context:
                 cask=cost / seat_km * 100 if seat_km else None,
                 fuel_kg=fuel, fuel_per_pax=fuel / pax_sum,
                 block_h=sum(p["res"].block_h for p in per),
+                lease_eur_month=first["res"].inputs.get("fleet", {}).get("lease_eur_month"),
                 max_pax=first["res"].max_pax if len(per) == 1 else (
                     tight["res"].max_pax if tight else None),
                 headroom=tight["head"] if tight else None,
@@ -3482,7 +3793,7 @@ def _page(name: str = "serve.html") -> bytes:
 
 
 def _i18n(html: str) -> str:
-    """Вшить каталог переводов на место `/*I18N*/{}/*/I18N*/`."""
+    """Вшить каталог переводов и общие подписи расчёта в страницы."""
     cat_path = WEB / "i18n.json"
     if cat_path.exists():
         cat = json.dumps(json.loads(cat_path.read_text(encoding="utf-8")),
@@ -3490,6 +3801,14 @@ def _i18n(html: str) -> str:
         # «</» внутри <script> закрыл бы его раньше времени
         cat = cat.replace("</", "<\\/")
         html = html.replace("/*I18N*/{}/*/I18N*/", "/*I18N*/" + cat + "/*/I18N*/", 1)
+    if "/*NETWORK_PICK*/" in html:
+        for marker, name in (("/*NETWORK_PICK_CSS*/", "network-pick.css"),
+                             ("/*NETWORK_PICK*/", "network-pick.js"),
+                             ("/*NETWORK_LINE*/", "network-line.js")):
+            html = html.replace(marker, (WEB / name).read_text(encoding="utf-8"), 1)
+    if "/*ROUTE_RESULT_TEXT*/" in html:
+        script = (WEB / "route-result-text.js").read_text(encoding="utf-8")
+        html = html.replace("/*ROUTE_RESULT_TEXT*/", script, 1)
     return html
 
 

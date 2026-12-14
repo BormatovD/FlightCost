@@ -1,0 +1,90 @@
+{
+  "icao": "SBNM",
+  "valid_from": "2026-08-28",
+  "source": "ON8 Concessões / ECB Aeroportos S.A., Tarifa de Pouso Grupo I",
+  "source_url": "https://aeroportopassofundo.com.br/wp-content/uploads/2026/07/Tarifas-agosto-2026.pdf#page=1",
+  "publisher": "ON8 Concessões / ECB Aeroportos S.A.",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Santo Ângelo Airport (GEL, SBNM).",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "rate": 16.02,
+      "currency": "BRL",
+      "when": {
+        "ac_group": 1,
+        "operator": "national",
+        "flight": "domestic"
+      },
+      "source": "ON8 Concessões / ECB Aeroportos S.A., Tarifa de Pouso Grupo I",
+      "source_url": "https://aeroportopassofundo.com.br/wp-content/uploads/2026/07/Tarifas-agosto-2026.pdf#page=1",
+      "valid_from": "2026-08-28",
+      "date_evidence": {
+        "date": "2026-08-28",
+        "url": "https://aeroportosantoangelo.com.br/tarifas/",
+        "where": "Действующая таблица и дата её применения",
+        "quote": "Tarifas válidas a partir de 28/08/2026"
+      },
+      "source_note": "Опубликованная посадочная ставка Grupo I за тонну расчётной PMD. Модель использует массу из карточки ВС и воспроизводит начисление при совпадении с принятой оператором аэропорта расчётной PMD."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/2017/resolucao-no-432-13-06-2017",
+      "where": "Resolução 432, artigos 2, 6 e 7. Grupo I and Arrecadação da Tarifa de Pouso."
+    },
+    {
+      "source_url": "https://aisweb.decea.mil.br/eaip/20-2026_2026_10_01/eAIP/GEN%204.1-pt-BR.html",
+      "where": "GEN 4.1, section 8.5. PMD convention, including airline by-type weighted fleet mass when submitted."
+    },
+    {
+      "source_url": "https://www.voegol.com.br/br/voos-para-santo-angelo",
+      "where": "Operator reference confirming regular passenger service."
+    },
+    {
+      "source_url": "https://aeroportosantoangelo.com.br/tarifas/",
+      "where": "Operator policy, landing calculation or airport scope."
+    },
+    {
+      "source_url": "https://www.estado.rs.gov.br/concessionaria-assume-a-operacao-dos-aeroportos-de-passo-fundo-e-santo-angelo",
+      "where": "Operator policy, landing calculation or airport scope."
+    }
+  ],
+  "doubts": [
+    "Условия Grupo II, льготы и индивидуальные соглашения находятся вне покрытия.",
+    "Тариф отражает базовую опубликованную посадочную ставку в BRL. Индивидуальная расчётная PMD авиакомпании и налоговые корректировки требуют данных оператора.",
+    "Пассажирские билеты, пересадки и стоянка находятся вне покрытия."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Тарификация стоянки зависит от площадки и длительности."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

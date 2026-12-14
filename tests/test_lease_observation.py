@@ -266,7 +266,8 @@ class LeaseObservation(unittest.TestCase):
         self.assertFalse(changed.inputs["fleet"]["lease_observation"]["applied"])
 
     def network_result(self, *, automatic=False, **extra):
-        def start(key, airports, base, kw, ov, as_of):
+        def start(key, airports, base, kw, ov, scope, guest):
+            as_of = kw["as_of"]
             if automatic:
                 f = network.fleet_from_core(econ.route_economics, self.store, "FRA", "BCN",
                     aircraft=kw["aircraft"], as_of=as_of, month=kw.get("month"), overrides=ov,
@@ -279,13 +280,16 @@ class LeaseObservation(unittest.TestCase):
                     for a, b in (("EDDF", "LEBL"), ("LEBL", "EDDF"))]
             pairs = [network.Pair("FRA", "BCN", "EDDF", "LEBL", "DE", "ES", dist_km=1100, legs=legs)]
             self.ctx._net_cache[key] = (pairs, f, 1)
-            return {"done": True}
+            return {"progress": {}}
         with mock.patch.object(self.ctx, "_start_net_job", side_effect=start):
             q = self.query(airports="FRA,BCN", base="FRA", fleet="2", util_h="300",
                            freqs="FRA-BCN:14", **extra)
             if automatic:
                 q.pop("lease_observation", None)
-            return self.ctx.network(q)
+            result = self.ctx.network(q)
+            if result.get("pending"):
+                result = self.ctx.network(q)
+            return result
 
     @unittest.skipUnless(importlib.util.find_spec("openap"), "openap не установлен")
     def test_auto_network_cache_age_source_zero_and_report(self):
@@ -321,6 +325,19 @@ class LeaseObservation(unittest.TestCase):
         self.assertIn(revised["source"], html)
         self.assertIn("2026-11", html)
         self.assertIn("1 EUR = 1.25 USD", html)
+
+    def test_annual_network_keeps_monthly_lease_and_separate_cache(self):
+        monthly = self.network_result()
+        annual = self.network_result(period="year")
+        self.assertNotIn("annual", monthly["network"])
+        self.assertEqual(len(self.ctx._net_cache), 2)
+        row = serve.Context._net_summary("CRJ9", annual, True)
+        self.assertEqual(row["lease_eur_month"], 86000)
+        self.assertEqual(row["annual"]["fleet_lease"], 2 * 86000 * 12)
+        self.assertAlmostEqual(row["annual"]["profit_at_ref"], monthly["network"]["profit_at_ref"] * 12)
+        free = self.network_result(period="year", lease="0")
+        self.assertAlmostEqual(free["network"]["annual"]["profit_at_ref"]
+                               - row["annual"]["profit_at_ref"], 2 * 86000 * 12)
 
     def test_network_midpoint_profit_manual_zero_and_cache_metadata(self):
         selected = self.network_result()
@@ -386,10 +403,13 @@ class LeaseSelectionFrontend(unittest.TestCase):
             start = html.index(f"function {name}(")
             return html[start:html.index("\n}", start) + 2]
         funcs = "\n".join(function(n) for n in ("leaseObservationId", "setLeaseObservation",
-            "leaseObservationNotice", "leaseOrigin", "setAircraftAge", "setAc", "params", "netParams", "netState"))
+            "leaseObservationNotice", "leaseOrigin", "setAircraftAge", "setAc", "routeInput", "params", "netParams", "netState"))
+        funcs += "\n" + "\n".join(line for line in html.splitlines()
+                                    if line.startswith(("function netLoadFactor()", "const netMonthlyHours =")))
         self.assertIn('id="nage" type="number"', html)
         script = r'''
 const assert = require("node:assert/strict");
+const exactRouteInputs = new Map(), linkedTicket = null, arenaScenario = null;
 const CHOSEN = {ac:"CRJ9", o:"FRA", d:"BCN", op:"*"};
 const ACS = [{icao:"CRJ9",usable:true},{icao:"A320",usable:true}];
 let LEASE_OBSERVATION = null, FBENCH = null;
@@ -397,6 +417,8 @@ const NET = {on:false,airports:["FRA","BCN"],base:"FRA",fares:{},market:{},freqs
 const ctxVal = {}, CUR = {code:"EUR"};
 const location = {href:"https://flightcost.app/ru/calc?ac=CRJ9&o=EDDF&mode=net"};
 const history = {replaceState(a,b,url){location.href=String(url);}};
+let workspace = null;
+const wsKey = () => workspace;
 const nodes = {};
 function $(key){
   return nodes[key] ||= {value:"",placeholder:"",options:[1],open:false,content:{},button:{},
@@ -408,7 +430,12 @@ let redraws=0; const draw=()=>{redraws++;}, netSoft=()=>{redraws++;};
 '''
         script += funcs + "\nconst id = " + json.dumps(prices.observation_id(OBS)) + ";\n"
         script += r'''
-$("#acage").value="12"; $("#month").value="5";
+$("#acage").value="12"; $("#month").value="5"; $("#nutil").value="2401";
+assert.equal(netParams().get("period"), "year");
+assert.equal(netParams().has("month"), false);
+assert.equal(params().get("month"), "5");
+assert.equal(Number(netParams().get("util_h")), 2401 / 12);
+assert.equal(netState().util, 2401 / 12);
 setLeaseObservation(id);
 assert.equal(params().get("lease_observation"), id);
 assert.equal(netParams().get("lease_observation"), id);
@@ -462,6 +489,18 @@ setAircraftAge(null);
 assert.equal($("#nage").value, ""); assert.equal($("#acage").value, "");
 assert.equal(netParams().get("age"), "");
 leaseObservationNotice(); assert.equal($("#leaseobs").hidden, true);
+
+location.href = "https://flightcost.app/ru/calc?o=EDDF&ac=CRJ9&probe=dev";
+setAc("A320");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
+assert.equal(new URL(location.href).searchParams.get("probe"), "dev");
+location.href += "&mode=net";
+workspace = "private-workspace";
+ACS.push({icao:"USER:PRIVATE",usable:true});
+setAc("USER:PRIVATE");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
+setAc("A320");
+assert.equal(new URL(location.href).searchParams.get("ac"), "CRJ9");
 '''
         result = subprocess.run([shutil.which("node"), "-e", script], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

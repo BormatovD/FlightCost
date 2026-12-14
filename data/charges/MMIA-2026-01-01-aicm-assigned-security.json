@@ -1,0 +1,100 @@
+{
+  "icao": "MMIA",
+  "valid_from": "2026-01-01",
+  "source": "Aeropuerto Internacional de la Ciudad de México, Aviso REF:570999 de 1 de diciembre de 2025, sección 1 E y reglas generales §9 (CLQ, MMIA)",
+  "source_url": "https://sidof.segob.gob.mx/notas/docFuente/5774734",
+  "publisher": "Aeropuerto Internacional de la Ciudad de México",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Licenciado Miguel de la Madrid International Airport (CLQ, MMIA). Операторский сбор за досмотр.",
+  "doubts": [
+    "Ставки в MXN без IVA. Сбор за досмотр выставляется перевозчику по числу облагаемых вылетающих пассажиров.",
+    "Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа.",
+    "Терминальный сбор TUA относится к билету.",
+    "Редакция ограничена календарным 2026 годом по текущей странице AICM. Подтверждение исторической даты начала оператором AICM относится к выпуску в DOF 1 декабря 2025 года. Годовой диапазон не расширен на 2025 и 2027 годы. Вертолётные льготы и отдельные надбавки за продление часов работы не входят в правило."
+  ],
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Aeropuerto Internacional de la Ciudad de México, Aviso REF:570999 de 1 de diciembre de 2025, sección 1 E y reglas generales §9 (CLQ, MMIA)",
+      "source_url": "https://sidof.segob.gob.mx/notas/docFuente/5774734",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aicm.com.mx/aicm/negocios/tarifas-de-aeropuertos-asignados",
+        "where": "Раздел 1, тарифы операторских услуг 2026",
+        "quote": "TARIFAS DE SERVICIOS AEROPORTUARIOS 2026"
+      },
+      "valid_to": "2027-01-01",
+      "rate": 4.99,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Nacional). MXN за каждого облагаемого пассажира без IVA. Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа. Применяется к числу, указанному в pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Aeropuerto Internacional de la Ciudad de México, Aviso REF:570999 de 1 de diciembre de 2025, sección 1 E y reglas generales §9 (CLQ, MMIA)",
+      "source_url": "https://sidof.segob.gob.mx/notas/docFuente/5774734",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aicm.com.mx/aicm/negocios/tarifas-de-aeropuertos-asignados",
+        "where": "Раздел 1, тарифы операторских услуг 2026",
+        "quote": "TARIFAS DE SERVICIOS AEROPORTUARIOS 2026"
+      },
+      "valid_to": "2027-01-01",
+      "rate": 5.81,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": [
+          "INTL",
+          "EEA"
+        ]
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Internacional). MXN за каждого облагаемого пассажира без IVA. Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа. Применяется к числу, указанному в pfc_pax."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.aicm.com.mx/aicm/negocios/tarifas-de-aeropuertos-asignados",
+      "where": "Список шести назначенных аэропортов и действующие тарифы 2026"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила посадки для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила стоянки для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Для расчёта досмотра укажите подтверждённое число облагаемых пассажиров и, где требуется, режим работы аэропорта."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила обслуживания маломобильных пассажиров для сценария."
+    }
+  ]
+}

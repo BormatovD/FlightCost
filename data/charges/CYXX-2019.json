@@ -1,0 +1,134 @@
+{
+  "icao": "CYXX",
+  "valid_from": "2019-02-25",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+  "source_url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+  "publisher": "City of Abbotsford / Abbotsford International Airport",
+  "icao_note": "Abbotsford International Airport (CYXX)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 3.54,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          6,
+          21
+        ],
+        "propulsion": "jet"
+      },
+      "source": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+      "source_url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+      "source_note": "Dedicated jet column. Published rates of this section are unchanged by the latest 2021 amendment and still shown on the airport aeronautical fee page.",
+      "date_evidence": {
+        "date": "2019-02-25",
+        "url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+        "where": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+        "quote": "Adopted on February 25, 2019"
+      },
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 4.49,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          45
+        ],
+        "propulsion": "jet"
+      },
+      "source": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+      "source_url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+      "source_note": "Dedicated jet column. Published rates of this section are unchanged by the latest 2021 amendment and still shown on the airport aeronautical fee page.",
+      "date_evidence": {
+        "date": "2019-02-25",
+        "url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+        "where": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+        "quote": "Adopted on February 25, 2019"
+      },
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 5.31,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "propulsion": "jet"
+      },
+      "source": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+      "source_url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+      "source_note": "Dedicated jet column. Published rates of this section are unchanged by the latest 2021 amendment and still shown on the airport aeronautical fee page.",
+      "date_evidence": {
+        "date": "2019-02-25",
+        "url": "https://laws.abbotsford.ca/civix/document/id/coa/coabylaws/2018b2893",
+        "where": "Abbotsford Airport Fee Bylaw, Schedule B §1(a) and §1(b)",
+        "quote": "Adopted on February 25, 2019"
+      },
+      "round_mass": "ceil_unit"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "icao": "YBBN",
+  "valid_from": "2026-07-01",
+  "partial": true,
+  "checked_at": "2026-11-30",
+  "publisher": "Brisbane Airport Corporation",
+  "source": "Brisbane Airport Aviation Services Agreement v1.1, Schedule 2, Airfield Charges Table 1",
+  "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=38",
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+      "where": "Commencing from 01 July 2026, отдельные соглашения"
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 14.01,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "carrier_type": "cargo",
+        "fee_status": "non_signatory",
+        "revenue_landing": true,
+        "mtow_t": [
+          7,
+          1000
+        ]
+      },
+      "source_url": "https://www.bne.com.au/media/25319/download?inline=#page=38",
+      "source_note": "Table 1 и условия (I)–(II). Грузовой эксплуатант на стандартных условиях BAC: 14,01 AUD без GST за тонну MTOW отдельно на прилёт и на вылет. Свыше 7 т расчёт превосходит как 64,50 AUD, так и пиковый минимум 96,75 AUD. Парковка и отдельные услуги учитываются отдельно.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.bne.com.au/corporate/partner-with-us/aviation-services-and-charges",
+        "where": "Aviation Services Agreement (v1.1)",
+        "quote": "Commencing from 01 July 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01"
+    }
+  ]
+}

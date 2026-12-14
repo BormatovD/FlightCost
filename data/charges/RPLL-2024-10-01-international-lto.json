@@ -1,0 +1,56 @@
+{
+  "icao": "RPLL",
+  "source": "Только исследовательский контроль дельты",
+  "source_url": "https://www.miaa.gov.ph/images/stories/miaa-mc-oo-2024/20240909-ao-no-1-s-2024.pdf",
+  "valid_from": "2024-10-01",
+  "partial": true,
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 794,
+      "currency": "USD",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "operator": "foreign",
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source_note": "MIAA Administrative Order No. 1, Part III §§3.3–3.5, Year 1. Одна ставка за посадку и взлёт, включая свет и шум."
+    },
+    {
+      "code": "landing",
+      "rate": 10,
+      "currency": "USD",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 50,
+      "events": "turnaround",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "operator": "foreign",
+        "revenue_landing": true,
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source_note": "MIAA Administrative Order No. 1, Part III §§3.3–3.5, Year 1. Одна ставка за посадку и взлёт, включая свет и шум."
+    }
+  ],
+  "review_scope": "Стандартный коммерческий международный оборот иностранного пассажирского перевозчика, от свыше 50 до 100 т включительно. Два слагаемых одного LTO. Стоянка отдельно."
+}

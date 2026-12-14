@@ -1,0 +1,131 @@
+{
+  "icao": "YSSY",
+  "valid_from": "2026-07-01",
+  "source": "Sydney Airport Conditions of Use v5.5, Schedule 5, с 01.07.2026",
+  "publisher": "Sydney Airport Corporation Limited",
+  "source_url": "https://assets.ctfassets.net/v228i5y5k0x4/6Ufzb4atyU2D8i3TzB8iNy/07a18aac0508a418a5a0f9c568048d83/SYD_COU_v5.5.pdf",
+  "checked_at": "2026-12-01",
+  "partial": true,
+  "icao_note": "Международная стоянка пассажирского ВС в обозначенной платной авиационной зоне в открытом режиме. Ввод parking_chargeable подтверждает режим и исключение частной позиции.",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 36.77,
+      "base": "per_15min",
+      "events": "turnaround",
+      "currency": "AUD",
+      "source_note": "Schedule 5, item 6(c)–(d), с. 13–14. Первые 180 мин на обозначенной позиции, каждые начатые 15 мин. Ввод parking_chargeable подтверждает, что позиция и режим подпадают под item 6(c)–(d).",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          3
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://assets.ctfassets.net/v228i5y5k0x4/2jv8CDy6wg4kV0Ubdjux6R/49bd3ebf9e45e14b848a28dbfb99639e/SYD_Letter_of_Variation_COU_v5.5.pdf",
+        "where": "Notice of Variation, p. 3, 3. Other Charges",
+        "quote": "The following Charges will apply effective 1 July 2026:"
+      },
+      "source_url": "https://assets.ctfassets.net/v228i5y5k0x4/6Ufzb4atyU2D8i3TzB8iNy/07a18aac0508a418a5a0f9c568048d83/SYD_COU_v5.5.pdf"
+    },
+    {
+      "code": "parking",
+      "rate": 52.53,
+      "base": "per_15min",
+      "events": "turnaround",
+      "currency": "AUD",
+      "source_note": "Schedule 5, item 6(c)–(d), с. 13–14. Когда дольше 180 мин, за начатые четверти часа сверх порога. Для полной длительности вычитается разница за первые 12 интервалов второй строкой.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          3,
+          240
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://assets.ctfassets.net/v228i5y5k0x4/2jv8CDy6wg4kV0Ubdjux6R/49bd3ebf9e45e14b848a28dbfb99639e/SYD_Letter_of_Variation_COU_v5.5.pdf",
+        "where": "Notice of Variation, p. 3, 3. Other Charges",
+        "quote": "The following Charges will apply effective 1 July 2026:"
+      },
+      "source_url": "https://assets.ctfassets.net/v228i5y5k0x4/6Ufzb4atyU2D8i3TzB8iNy/07a18aac0508a418a5a0f9c568048d83/SYD_COU_v5.5.pdf"
+    },
+    {
+      "code": "parking",
+      "rate": -189.12,
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "AUD",
+      "source_note": "Schedule 5, item 6(c)–(d), с. 13–14. Поправка с тем же кодом: 12 × (36,77 − 52,53) AUD, чтобы сохранить ставку первых 180 мин.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          3,
+          240
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "valid_from": "2026-07-01",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://assets.ctfassets.net/v228i5y5k0x4/2jv8CDy6wg4kV0Ubdjux6R/49bd3ebf9e45e14b848a28dbfb99639e/SYD_Letter_of_Variation_COU_v5.5.pdf",
+        "where": "Notice of Variation, p. 3, 3. Other Charges",
+        "quote": "The following Charges will apply effective 1 July 2026:"
+      },
+      "source_url": "https://assets.ctfassets.net/v228i5y5k0x4/6Ufzb4atyU2D8i3TzB8iNy/07a18aac0508a418a5a0f9c568048d83/SYD_COU_v5.5.pdf"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "parking",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "passenger",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "security",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    },
+    {
+      "code": "prm",
+      "when": {},
+      "estimate": true,
+      "reason": "Региональная оценка сохраняется, пока подтверждённая статья не применима к заданному обороту."
+    }
+  ]
+}

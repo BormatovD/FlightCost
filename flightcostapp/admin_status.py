@@ -12,7 +12,7 @@ import stat
 import subprocess
 import sys
 from collections import defaultdict
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from datetime import date, datetime, timedelta, timezone
 from itertools import islice
 from pathlib import Path
@@ -26,6 +26,7 @@ from .ticket_controls import TICKET_CONTROL, select_tickets, ticket_controls
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = Path("/var/lib/fca-admin-snapshot/status.json")
 AGENT_HOME = Path("/srv/fca/agent")
+ARENA_QUEUE = ROOT / "data" / "industry-arena" / "collection-queue.json"
 MASTER_DB = Path("/srv/fca/master/flightcost.db")
 FARE_DB = Path("/var/lib/fca-fo-ingest/staging.sqlite3")
 TICKET_QUEUE = Path("/var/lib/fca-fo-tickets/queue.sqlite3")
@@ -67,8 +68,8 @@ def _iso(moment):
     return moment.isoformat(timespec="seconds") if moment else None
 
 
-def _read(path: Path, limit: int):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+def _read(path: Path, limit: int, *, dir_fd=None):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dir_fd)
     with os.fdopen(fd, "rb") as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
@@ -123,8 +124,8 @@ def _next_timer(unit):
     return _iso(_systemd_timestamp(value))
 
 
-def _charges_timer(now):
-    timer = _properties("fca-agent-charges.timer", "ActiveState", "NextElapseUSecRealtime")
+def _timer_state(unit, now):
+    timer = _properties(unit, "ActiveState", "NextElapseUSecRealtime")
     if timer.get("ActiveState") in {"inactive", "failed"}:
         return None, "inactive"
     if timer.get("ActiveState") != "active":
@@ -136,6 +137,10 @@ def _charges_timer(now):
     if next_at or value in {"", "n/a"}:
         return None, "unscheduled"
     return None, "unavailable"
+
+
+def _charges_timer(now):
+    return _timer_state("fca-agent-charges.timer", now)
 
 
 _CHARGES_REASONS = {
@@ -207,6 +212,139 @@ def _agent(home, now):
                               "last_model": newest_model, "outcome": outcome}
 
 
+_ARENA_STOP_REASONS = {"budget", "budget_unavailable", "time_limit", "auth", "quota", "missing_cost", "provider"}
+_ARENA_SERVICE_STATES = {"active", "activating", "deactivating", "inactive", "failed"}
+_ARENA_UNITS = ("fca-agent@arena.service", "fca-agent@arena-scheduled.service")
+
+
+def _arena_batches(queue_file):
+    from .arena_collection_contract import MAX_COLLECTION_INPUT_BYTES, prepare_batches
+
+    queue, _ = _document(queue_file, MAX_COLLECTION_INPUT_BYTES)
+    known, _ = _document(queue_file.with_name("collection-known.json"), MAX_COLLECTION_INPUT_BYTES)
+    assignments = prepare_batches(queue, known)
+    return queue["as_of"], {job["id"]: len(job["organizations"]) for job in assignments}
+
+
+def _arena_state(home, edition, now):
+    # The worker owns these directories. Open each component relative to a
+    # pinned directory descriptor so a rename or symlink cannot escape its tree.
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    try:
+        with ExitStack() as stack:
+            parent = os.open(home, flags)
+            stack.callback(os.close, parent)
+            for part in ("drafts", "industry-arena", edition):
+                parent = os.open(part, flags, dir_fd=parent)
+                stack.callback(os.close, parent)
+            raw, mtime = _read(Path("_state.json"), 64 * 1024, dir_fd=parent)
+        state = json.loads(raw)
+        updated = datetime.fromtimestamp(mtime, timezone.utc)
+        if not isinstance(state, dict) or updated > now + timedelta(seconds=5):
+            raise ValueError("invalid Arena checkpoint")
+    except FileNotFoundError:
+        return None, None, False
+    except (OSError, ValueError, OverflowError, RecursionError):
+        return None, None, True
+    return state, updated, False
+
+
+def _arena_service():
+    def priority(service):
+        native = service.get("ActiveState")
+        changed = _systemd_timestamp(service.get("StateChangeTimestamp", ""))
+        started = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
+        return (native in _ACTIVE_SERVICE_STATES, changed or started or datetime.min.replace(tzinfo=timezone.utc),
+                native == "failed", native in _ARENA_SERVICE_STATES)
+
+    properties = ("ActiveState", "Result", "StateChangeTimestamp", "ExecMainStartTimestamp")
+    return max((_properties(unit, *properties) for unit in _ARENA_UNITS), key=priority)
+
+
+def _arena_queue_matches_checkpoint(queued, batches):
+    if not isinstance(queued, list) or not all(isinstance(batch, str) for batch in queued):
+        return False
+    queued_ids = set(queued)
+    if len(queued_ids) != len(queued):
+        return False
+    # Within one edition, the queue can retire accepted work and add fresh gaps.
+    shared = [batch for batch in queued if batch in batches]
+    return (not batches or bool(shared)) and shared == [batch for batch in batches if batch in queued_ids]
+
+
+def _arena_collector(home, now, queue_file=ARENA_QUEUE):
+    service = _arena_service()
+    native = service.get("ActiveState")
+    service_state = native if native in _ARENA_SERVICE_STATES else "unknown"
+    active = service_state in {"active", "activating", "deactivating"}
+    start = _systemd_timestamp(service.get("ExecMainStartTimestamp", ""))
+    changed = _systemd_timestamp(service.get("StateChangeTimestamp", ""))
+    counts = dict.fromkeys(("total", "pending", "finished", "failed", "running"), 0)
+    next_at, timer_state = _timer_state("fca-agent-arena.timer", now)
+    result = {"status": "unavailable", "reason": "queue_unavailable", "service_state": service_state,
+              "queue_date": None, "updated_at": None, "batches": counts.copy(),
+              "organizations": counts.copy(), "current": None, "next": next_at, "timer_state": timer_state}
+    try:
+        edition, batches = _arena_batches(queue_file)
+    except (OSError, ValueError, KeyError, TypeError):
+        return result
+
+    state, updated, invalid = _arena_state(home, edition, now)
+    if state is not None and (not _arena_queue_matches_checkpoint(state.get("queued"), batches)
+                              or not isinstance(state.get("finished"), list)
+                              or not isinstance(state.get("failed"), dict)):
+        state, updated, invalid = None, None, True
+    state = state or {}
+    stale = bool(updated and start and updated < start)
+    finished = {batch for batch in state.get("finished", []) if isinstance(batch, str) and batch in batches}
+    failed = set() if stale else (set(state.get("failed", {})) & batches.keys()) - finished
+    saved_running = state.get("running")
+    if not isinstance(saved_running, str) or saved_running not in batches or saved_running in finished:
+        saved_running = None
+    running = saved_running if active and not stale else None
+    if running:
+        failed.discard(running)
+    stop = state.get("stop")
+    reason = stop if isinstance(stop, str) and stop in _ARENA_STOP_REASONS else "failed_run" if stop else None
+
+    if active:
+        status, reason = "running", "state_unavailable" if invalid else None
+    elif service_state == "failed":
+        status = "failed"
+        if stale or reason not in {"auth", "quota", "budget_unavailable"}:
+            reason = "time_limit" if service.get("Result") == "timeout" else "failed_run"
+    elif invalid or (saved_running and service_state == "unknown") or (
+            not state and start and start.date().isoformat() >= edition):
+        status, reason = "unavailable", "state_unavailable"
+    elif stale or saved_running:
+        status, reason = "failed", "interrupted"
+    elif reason in {"auth", "quota", "budget_unavailable", "failed_run"}:
+        status = "failed"
+    elif reason:
+        status = "paused"
+    elif failed:
+        status, reason = "failed", "invalid_drafts"
+    elif len(finished) == len(batches):
+        status = "complete"
+    else:
+        status = "ready"
+
+    result.update(status=status, reason=reason, queue_date=edition)
+    if service_state == "failed" or active:
+        updated = max((value for value in (updated, changed or start) if value), default=None)
+    result["updated_at"] = _iso(updated)
+    if running:
+        result["current"] = {"id": running, "organizations": batches[running]}
+    for batch, size in batches.items():
+        key = ("finished" if batch in finished else "running" if batch == running
+               else "failed" if batch in failed else "pending")
+        result["batches"]["total"] += 1
+        result["organizations"]["total"] += size
+        result["batches"][key] += 1
+        result["organizations"][key] += size
+    return result
+
+
 def _airport_queue(todo, have, state, directory):
     from .agent_run import manual_charge_candidate, pick_charges, region_of
     from .airport_queue import queue_airports
@@ -261,9 +399,14 @@ def _airports(home, charges_dir, master):
     have = {name.split("-", 1)[0] for name in names if re.fullmatch(r"[A-Z0-9]{4}-.+\.json", name)}
     queued, manual, deferred = _airport_queue(todo, have, state, home / "queue" / "airport-admin")
 
-    accepted = {}
+    accepted = None
+    pending_acceptance = None
     try:
         with _readonly(master, 1) as db:
+            pending_acceptance = db.execute("""
+                SELECT count(*) FROM proposals WHERE status='pending'
+                  AND source_id IN ('airport_charges_tier1','tkp_charges')
+            """).fetchone()[0]
             accepted = dict(db.execute("""
                 SELECT substr(key,1,4),max(created_at) FROM facts
                 WHERE domain='airport_charge' AND source_id='airport_charges_tier1'
@@ -272,6 +415,10 @@ def _airports(home, charges_dir, master):
             """))
     except (OSError, sqlite3.Error):
         pass
+    result = {"queued": queued, "manual": manual, "deferred": deferred, "drafts": [],
+              "waiting_review": None, "pending_acceptance": pending_acceptance}
+    if accepted is None:
+        return result
     out = home / "out"
     candidates = defaultdict(list)
     for name in _entries(out, 4096):
@@ -294,8 +441,11 @@ def _airports(home, charges_dir, master):
         if isinstance(rules, list) and rules:
             drafts.append({"icao": icao, "updated_at": _iso(datetime.fromtimestamp(mtime, timezone.utc)),
                            "rules": len(rules)})
-    return {"queued": queued, "manual": manual, "deferred": deferred, "drafts": drafts[:LIMIT],
-            "waiting_review": len(drafts)}
+    # Older standalone files still require parsing. Network files have a
+    # validated per-airport record, so a large batch can be counted in full.
+    remaining_network = sum(1 for (_, name), icao in latest[:-128]
+                            if state[icao].get("network") and state[icao].get("file") == name[8:])
+    return result | {"drafts": drafts[:LIMIT], "waiting_review": len(drafts) + remaining_network}
 
 
 @contextmanager
@@ -329,42 +479,48 @@ def _charge_review(master, now):
             continue
         if stat.S_ISREG(info.st_mode):
             candidates.append((info.st_mtime, path, match[1]))
-    result, seen = [], set()
+    result, comparisons, seen = [], [], set()
     today = now.date().isoformat()
+    for _, path, code in sorted(candidates, reverse=True):
+        if len(result) >= 12:
+            break
+        if code in seen:
+            continue
+        seen.add(code)
+        document, _ = _document(path, 1536 * 1024)
+        row = {"icao": code, "file": path.name}
+        result.append(row)
+        metadata = {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}
+        try:
+            if document.get("icao") != code:
+                raise ValueError("wrong airport")
+            facts = parse(json.dumps(document, ensure_ascii=False).encode(), metadata)
+            rates = [f for f in facts if (f.value_text or f.unit == "minimum")
+                     and f.key.startswith(code + "/") and "/_" not in f.key]
+            starts = [date.fromisoformat(f.valid_from).isoformat() for f in rates]
+            if not starts:
+                raise ValueError("no rates")
+            day = max(today, min(starts))
+            until = document.get("valid_to")
+            if until and date.fromisoformat(until).isoformat() <= day:
+                row.update(status="expired", date=day)
+                continue
+            current = {f.key: (f.value, f.currency, f.unit) for f in rates if f.valid_from <= day
+                       and (f.valid_to is None or day < f.valid_to)}
+            link = urlsplit(document.get("source_url", ""))
+            source = link.geturl() if (link.scheme in ("http", "https")
+                                      and link.hostname and not link.username) else None
+        except (TypeError, ValueError, RecursionError):
+            row["status"] = "needs_review"
+            continue
+        row.update(date=day, source=source, unpriced=sum("/_unpriced/" in f.key for f in facts))
+        comparisons.append((row, current))
+    # Only the database comparison counts against the SQLite deadline.
+    # Parsing several operator documents can exceed it under the snapshot service's CPU quota.
     try:
         with _readonly(master, 2) as db:
-            for _, path, code in sorted(candidates, reverse=True):
-                if len(result) >= 12:
-                    break
-                if code in seen:
-                    continue
-                seen.add(code)
-                document, _ = _document(path, 1536 * 1024)
-                row = {"icao": code, "file": path.name}
-                result.append(row)
-                metadata = {"source_id": "airport_charges_tier1", "node": "src_airport_tariff"}
-                try:
-                    if document.get("icao") != code:
-                        raise ValueError("wrong airport")
-                    facts = parse(json.dumps(document, ensure_ascii=False).encode(), metadata)
-                    rates = [f for f in facts if (f.value_text or f.unit == "minimum")
-                             and f.key.startswith(code + "/") and "/_" not in f.key]
-                    starts = [date.fromisoformat(f.valid_from).isoformat() for f in rates]
-                    if not starts:
-                        raise ValueError("no rates")
-                    day = max(today, min(starts))
-                    until = document.get("valid_to")
-                    if until and date.fromisoformat(until).isoformat() <= day:
-                        row.update(status="expired", date=day)
-                        continue
-                    current = {f.key: (f.value, f.currency, f.unit) for f in rates if f.valid_from <= day
-                               and (f.valid_to is None or day < f.valid_to)}
-                    link = urlsplit(document.get("source_url", ""))
-                    source = link.geturl() if (link.scheme in ("http", "https")
-                                              and link.hostname and not link.username) else None
-                except (TypeError, ValueError, RecursionError):
-                    row["status"] = "needs_review"
-                    continue
+            for row, current in comparisons:
+                code, day = row["icao"], row["date"]
                 before = {}
                 for key, value, currency, unit in db.execute("""
                     SELECT key, value, currency, unit FROM facts
@@ -384,10 +540,8 @@ def _charge_review(master, now):
                                     "before": before[key][0] if key in before else None,
                                     "after": amount, "currency": currency,
                                     "base": "минимум" if unit == "minimum" else BASE_RU.get(unit, unit)})
-                row.update(status="compared", date=day, source=source,
-                           added=len(added), changed=len(altered), omitted=len(before.keys() - current.keys()),
-                           published=len(before), unpriced=sum("/_unpriced/" in f.key for f in facts),
-                           samples=samples)
+                row.update(status="compared", added=len(added), changed=len(altered),
+                           omitted=len(before.keys() - current.keys()), published=len(before), samples=samples)
     except (OSError, sqlite3.Error):
         return []
     return result
@@ -529,6 +683,8 @@ def _ticket_evidence(staging):
     result = {"checked": None, "with_prices": None, "observations": None, "recent": []}
     try:
         with _readonly(staging, 4) as db:
+            # Keep recent prices and totals on the same committed snapshot.
+            db.execute("BEGIN")
             # SQLite can prefer the older status index and build a temporary
             # B-tree even when a serving index already provides every column.
             indexes = {row[1] for row in db.execute("PRAGMA index_list('handoff')")}
@@ -541,6 +697,12 @@ def _ticket_evidence(staging):
                                     WHERE stream='tickets' AND phase='staged' AND rows>0
                                     ORDER BY checked_at DESC LIMIT ?
                                 """, (LIMIT,)) if ROUTE.fullmatch(route)]
+            # Older stores and interrupted imports can lack a complete summary.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ticket_totals'").fetchone():
+                totals = db.execute("SELECT checked,with_prices,observations FROM ticket_totals WHERE id=1").fetchone()
+                if totals:
+                    result["checked"], result["with_prices"], result["observations"] = totals
+                    return result
             result["checked"], result["with_prices"], result["observations"] = db.execute(f"""
                 SELECT count(*), count(CASE WHEN observations>0 THEN 1 END), coalesce(sum(observations),0)
                 FROM (SELECT target,sum(rows) AS observations FROM handoff {totals_index}
@@ -575,12 +737,12 @@ def _tickets(queue, staging):
 
 
 def build_snapshot(*, home=AGENT_HOME, charges_dir=ROOT / "data" / "charges", master=MASTER_DB,
-                   ticket_queue=TICKET_QUEUE, fare_db=FARE_DB, now=None):
+                   ticket_queue=TICKET_QUEUE, fare_db=FARE_DB, arena_queue=ARENA_QUEUE, now=None):
     now = now or datetime.now(timezone.utc)
     budget, agent = _agent(home, now)
     tickets = _tickets(ticket_queue, fare_db)
     return {"as_of": _iso(now), "budget": budget, "agent": agent, "airports": _airports(home, charges_dir, master),
-            "charge_review": _charge_review(master, now),
+            "charge_review": _charge_review(master, now), "arena_collector": _arena_collector(home, now, arena_queue),
             "updates": _updates(master, now), "tickets": tickets, "work": _work(master, agent, tickets, now)}
 
 

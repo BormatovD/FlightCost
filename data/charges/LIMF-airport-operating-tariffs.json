@@ -1,0 +1,280 @@
+{
+  "icao": "LIMF",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "SAGAT – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2026/sagat-spa---dinamica-2026-2027-ita_1.pdf",
+  "publisher": "SAGAT",
+  "checked_at": "2026-12-05",
+  "icao_note": "Torino Caselle (LIMF)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 2.45,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.114285714285714
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2026/sagat-spa---dinamica-2026-2027-ita_1.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "TARIFFARIO IN VIGORE DAL 01/01/2026",
+        "quote": "TARIFFARIO IN VIGORE DAL 01/01/2026"
+      },
+      "source_note": "Progressive bands: EUR 2.45 per tonne up to 25, EUR 2.73 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.6,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.1125
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          3,
+          9
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2026/sagat-spa---dinamica-2026-2027-ita_1.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "TARIFFARIO IN VIGORE DAL 01/01/2026",
+        "quote": "TARIFFARIO IN VIGORE DAL 01/01/2026"
+      },
+      "source_note": "Progressive bands: EUR 1.60 per tonne up to 25, EUR 1.78 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.45,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.114285714285714
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          9,
+          12
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2026/sagat-spa---dinamica-2026-2027-ita_1.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "TARIFFARIO IN VIGORE DAL 01/01/2026",
+        "quote": "TARIFFARIO IN VIGORE DAL 01/01/2026"
+      },
+      "source_note": "Progressive bands: EUR 2.45 per tonne up to 25, EUR 2.73 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.27,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.1101321585903083
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          0,
+          3
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2027/sagat-spa---dinamica-2027-dal-01-01-2027-v.2.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027",
+        "quote": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027"
+      },
+      "source_note": "Progressive bands: EUR 2.27 per tonne up to 25, EUR 2.52 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.6,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.10625
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          3,
+          9
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2027/sagat-spa---dinamica-2027-dal-01-01-2027-v.2.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027",
+        "quote": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027"
+      },
+      "source_note": "Progressive bands: EUR 1.60 per tonne up to 25, EUR 1.77 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.27,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.1101321585903083
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          9,
+          12
+        ]
+      },
+      "source_url": "https://www.aeroportoditorino.it/diritti-e-tariffe/2027/sagat-spa---dinamica-2027-dal-01-01-2027-v.2.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.aeroportoditorino.it/it/sagat/business-partners/aviation/diritti-e-tariffe",
+        "where": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027",
+        "quote": "Le nuove tariffe aeroportuali ART per il 2027 entreranno in vigore il 1° gennaio 2027"
+      },
+      "source_note": "Progressive bands: EUR 2.27 per tonne up to 25, EUR 2.52 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

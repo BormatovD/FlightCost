@@ -1,0 +1,86 @@
+{
+  "icao": "SBCZ",
+  "valid_from": "2026-11-22",
+  "source": "Concessionária dos Aeroportos da Amazônia / VINCI, Tarifa de Pouso Grupo I",
+  "source_url": "https://www.cruzeirodosul-airport.com.br/sites/default/files/2026-10/SBCZ_Tarifas%20Aeroportu%C3%A1rias%20-%20Vigentes%20a%20partir%20de%2022-11-2026.pdf#page=1",
+  "publisher": "Concessionária dos Aeroportos da Amazônia / VINCI",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Cruzeiro do Sul Airport (CZS, SBCZ).",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "rate": 14.98,
+      "currency": "BRL",
+      "when": {
+        "ac_group": 1,
+        "operator": "national",
+        "flight": "domestic"
+      },
+      "source": "Concessionária dos Aeroportos da Amazônia / VINCI, Tarifa de Pouso Grupo I",
+      "source_url": "https://www.cruzeirodosul-airport.com.br/sites/default/files/2026-10/SBCZ_Tarifas%20Aeroportu%C3%A1rias%20-%20Vigentes%20a%20partir%20de%2022-11-2026.pdf#page=1",
+      "valid_from": "2026-11-22",
+      "date_evidence": {
+        "date": "2026-11-22",
+        "url": "https://www.cruzeirodosul-airport.com.br/sites/default/files/2026-10/SBCZ_Tarifas%20Aeroportu%C3%A1rias%20-%20Vigentes%20a%20partir%20de%2022-11-2026.pdf#page=1",
+        "where": "Действующая таблица и дата её применения",
+        "quote": "Vigência a partir de 22/11/2026"
+      },
+      "source_note": "Опубликованная посадочная ставка Grupo I за тонну расчётной PMD. Модель использует массу из карточки ВС и воспроизводит начисление при совпадении с принятой оператором аэропорта расчётной PMD."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/2017/resolucao-no-432-13-06-2017",
+      "where": "Resolução 432, artigos 2, 6 e 7. Grupo I and Arrecadação da Tarifa de Pouso."
+    },
+    {
+      "source_url": "https://aisweb.decea.mil.br/eaip/20-2026_2026_10_01/eAIP/GEN%204.1-pt-BR.html",
+      "where": "GEN 4.1, section 8.5. PMD convention, including airline by-type weighted fleet mass when submitted."
+    },
+    {
+      "source_url": "https://www.cruzeirodosul-airport.com.br/pt-br/todos-os-destinos",
+      "where": "Operator reference confirming regular passenger service."
+    },
+    {
+      "source_url": "https://www.tefe-airport.com.br/sites/default/files/2025-07/SBTF_Pol%C3%ADtica%20Tarif%C3%A1ria%20Aeroportos%20da%20Amaz%C3%B4nia%20-%202022.pdf#page=14",
+      "where": "Operator policy, landing calculation or airport scope."
+    }
+  ],
+  "doubts": [
+    "Условия Grupo II, льготы и индивидуальные соглашения находятся вне покрытия.",
+    "Тариф отражает базовую опубликованную посадочную ставку в BRL. Индивидуальная расчётная PMD авиакомпании и налоговые корректировки требуют данных оператора.",
+    "Пассажирские билеты, пересадки и стоянка находятся вне покрытия."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Тарификация стоянки зависит от площадки и длительности."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

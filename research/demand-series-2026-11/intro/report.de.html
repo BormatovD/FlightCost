@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Was braucht man, um eine Fluggesellschaft zu gründen? · FlightCost</title>
+<title>Prolog · Was braucht man, um eine Fluggesellschaft zu gründen?</title>
 
 
 
@@ -765,7 +765,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     <div>
      <p class="research-breadcrumb"><a href="/de/">← FlightCost</a></p>
      <p class="eyebrow">FlightCost · Prolog der Forschungsreihe</p>
-     <h1>Was braucht man, um eine Fluggesellschaft zu gründen?</h1>
+     <h1>Prolog · Was braucht man, um eine Fluggesellschaft zu gründen?</h1>
      <p class="hero-lead"><strong>Spoiler:</strong> Zuerst müssen wir wissen, wer fliegen möchte, von wo und wohin.</p>
     </div>
     <aside class="hero-side" aria-label="Umfang der Forschung">
@@ -815,7 +815,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
      <h2>Was wir aus Fehlern lernen</h2>
      <div class="prose">
       <p>Eine historische Kurve lässt sich leicht verlängern und als Prognose ausgeben. Für eine praktische Entscheidung müssen wir prüfen, ob das Modell mit früheren Beobachtungen vorhersagen konnte, was später tatsächlich geschah.</p>
-      <p>Für jeden Startzeitpunkt des historischen Tests trainierten wir das Modell mit Beobachtungen bis einschließlich des Startjahres und verglichen die Prognose mit den späteren Istwerten. Dabei stellten wir einem einfachen Bevölkerungsmodell ein aufwendigeres Modell mit Wirtschaftsindikatoren und Abflugtrends gegenüber.</p>
+      <p>Für jedes Ausgangsjahr schrieben wir die beobachteten Passagierzahlen der Weltbankreihe IS.AIR.PSGR nach Sitz der Fluggesellschaft um fünf Jahre fort. In einer Rechnung änderte sich nur die Bevölkerung. Die zweite nutzte zusätzlich die Länderreihen der Weltbank zu BIP, Konsum und Abflügen. Deren Einfluss schätzten wir anhand der Jahresdaten bis einschließlich des Ausgangsjahrs und verglichen die Prognosen mit dem später beobachteten Aufkommen.</p>
      </div>
      <div class="chart-card story-chart" id="forecast-check">
       <div class="chart-head">
@@ -831,13 +831,13 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
        <div class="plot-row"><span class="label">Makromodell</span><div class="track"><span class="bar other" data-error-bar="macro" style="width:44.75%"></span></div><b data-error-value="macro">17,9 %</b></div>
       </div>
       <p class="plot-hint" id="backtest-explainer" aria-live="polite">Zieljahre 2008–2019. In dieser Stichprobe war der Fehler des komplexeren Modells geringer. Der WAPE gibt die Summe der absoluten Fehler über alle Länder im Verhältnis zum tatsächlichen Verkehrsaufkommen an. Je niedriger, desto besser.</p>
-      <p class="chart-note">Quelle: <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>Daten des historischen Tests (CSV)</a>. Die Kennzahlen beziehen sich auf eine frühere Version des Makromodells und historische Tests mit einem Fünfjahreshorizont. Daraus lässt sich die Genauigkeit künftiger Streckenprognosen nicht ablesen.</p>
+      <p class="chart-note"><a href="/de/research/demand-series-01-2026-11#formula">Ausgabe 1</a> erläutert die Länderdaten und die Schätzung der Gewichte. Mit der <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>CSV-Datei</a> lassen sich die Fehler für 1.687 Länderbeobachtungen von 2008 bis 2019 und für 2.272 von 2008 bis 2023 nachrechnen.</p>
      </div>
      <div class="prose"><p>In einer Phase relativ gleichmäßigen Wachstums war der Fehler des komplexeren Modells kleiner. Mit den Krisenjahren verschwand dieser Vorteil. Das Makromodell schnitt nun schlechter ab als das Bevölkerungsmodell. Ein genaues Ergebnis in einem historischen Zeitraum garantiert keine verlässliche Prognose unter neuen Bedingungen.</p><p>Deshalb veröffentlicht FlightCost neben Prognosen auch ihre Testergebnisse, einschließlich der Fälle mit hohen Fehlern. Für die Strategie einer Fluggesellschaft ist die Größe des Fehlers ebenso wichtig wie die prognostizierte Passagierzahl.</p></div>
     </section>
     <section id="routes">
      <h2>Das weltweite Passagieraufkommen sagt uns nicht, wohin wir fliegen sollen</h2>
-     <div class="prose"><p>Auch eine deutliche Wachstumsprognose für eine Region zeigt nicht automatisch, welche Nonstopverbindung profitabel wäre. Ein Markt wächst über große Drehkreuze, ein anderer durch neue Strecken und ein dritter durch mehr Flüge auf bestehenden Verbindungen.</p><p>Eine Pilotstudie zu internationalen Flughafenpaaren mit einem Flughafen in den USA untersuchte, wie die Vorgeschichte einer Strecke mit der Aufnahme von Nonstopflügen zusammenhängt. Die Stichprobe umfasste Paare ohne Verbindung in den beiden letzten veröffentlichten Berichtsjahren. Die Häufigkeiten der ersten beobachteten Aufnahme und der Wiederaufnahme unterschieden sich deutlich.</p></div>
+     <div class="prose"><p>Auch eine deutliche Wachstumsprognose für eine Region zeigt nicht automatisch, welche Nonstopverbindung profitabel wäre. Ein Markt wächst über große Drehkreuze, ein anderer durch neue Strecken und ein dritter durch mehr Flüge auf bestehenden Verbindungen.</p><p>Der Pilotversuch verwendet internationale <a href="https://data.transportation.gov/resource/xgub-n9bw.csv">Passagierdaten</a> und <a href="https://data.transportation.gov/resource/innc-gbgc.csv">Abflugdaten</a> des Bureau of Transportation Statistics für 1998–2025. Je Paar liegt ein Flughafen in den USA oder ihren Gebieten. Als bedient galt eine Strecke ab 120 Passagieren und 12 Abflügen, wenn in mindestens drei Monaten des Jahres Passagiere befördert wurden. Unter Paaren ohne diesen Verkehr in den letzten zwei veröffentlichten Jahren begannen innerhalb von drei Jahren 1.648 von 220.817 Beobachtungen ohne frühere Verbindung und 908 von 7.184 mit früherer Verbindung. Ein Paar konnte in mehreren Testjahren vorkommen.</p></div>
      <div class="route-compare" aria-label="Historische Häufigkeit der Aufnahme oder Wiederaufnahme einer Nonstopverbindung innerhalb von drei Jahren in der US-Pilotstudie">
       <div class="route-tile"><strong>0,75 %</strong><span class="track"><span style="width:5.93%"></span></span><p>der Paare ohne dokumentierte Nonstopverbindung erhielten innerhalb von drei Jahren eine Verbindung</p></div>
       <div class="route-tile"><strong class="secondary">12,64 %</strong><span class="track"><span class="secondary" style="width:100%"></span></span><p>der Paare mit früherer Nonstopverbindung wurden innerhalb von drei Jahren wieder bedient</p></div>
@@ -857,6 +857,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     <section id="design">
      <h2>Von der Prognose zur Flugzeugtechnik</h2>
      <div class="prose"><p>Die nächste Frage betrifft die Eigenschaften der Flugzeuge: Welche Muster eignen sich für Strecken, auf denen die Nachfrage voraussichtlich wächst?</p><p>Besonders interessant ist das Segment mit 200–299 Sitzen auf Strecken über 4.000 Kilometer. In einer Streckenanalyse von FlightCost entfallen bei einer angenommenen Auslastung von 90 % darauf <strong>17,1 % der zusätzlichen Flugstunden und 8,25 % der zusätzlichen Einstiege</strong> auf den wachsenden Strecken bis 2036. Das Segment ist groß genug, um zu prüfen, ob ein eigens darauf ausgelegter Flugzeugtyp die Nachfrage besser bedienen könnte. Ob die vorhandenen Muster ausreichen, erfordert eine separate Analyse von Flugzeugangebot und Wirtschaftlichkeit.</p></div>
+     <div class="prose"><p>Das Szenario mit 90 % Auslastung prüft, wie vollere Flüge die benötigte Sitzplatzzahl verändern. Bei gleicher Frequenz teilen wir die beobachteten Einstiege durch die Zahl der Flüge und durch 0,90. Geeignete Eingaben für 45.294 von 45.365 gerichteten Verbindungen und beidseitig erfassten Paaren stammen von Eurostat für 2024 und von BTS, ANAC und BITRE für 2025. Für Etappen über 4.000 km addieren wir den Zuwachs der Flugstunden und der Einstiege gegenüber 2026 in den Gruppen mit 200–250 und 251–299 Sitzen. Jede Summe teilen wir durch den entsprechenden Zuwachs aller wachsenden Strecken der Stichprobe.</p></div>
      <div class="aircraft-note"><span class="badge-line">Technische Hypothese, keine Kaufempfehlung</span><strong>Was könnte die Lücke zwischen Schmalrumpfflugzeugen und Langstrecken schließen?</strong><p>In weiteren Untersuchungen sollen moderne Konfigurationen der Boeing 757-200 und des Airbus A321XLR mit einer umfassend modernisierten Tu-214 verglichen werden. Auf denselben Strecken werden wir Reichweite mit kommerzieller Nutzlast, Kosten pro Sitzplatz, Möglichkeiten der Flugplanung und die tatsächliche Nachfrage bewerten. Derzeit lässt sich keine der Varianten als beste einstufen.</p></div>
     </section>
     <section id="next">
@@ -872,31 +873,21 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
     </section>
     <section class="research-series" id="research-list">
      <h2>Studien der Reihe</h2>
-     <p class="series-note">Die Artikel erscheinen nach und nach. Noch unveröffentlichte Beiträge sind als geplant gekennzeichnet. Die Daten der im Prolog beschriebenen historischen Tests stehen unten als CSV-Dateien bereit.</p>
+     <p class="series-note">Die Daten der im Prolog beschriebenen historischen Tests stehen unten als CSV-Dateien bereit.</p>
      <ol>
       <li><a href="/de/research/demand-series-01-2026-11">Nr. 1 · Was lässt sich in der Luftfahrt vorhersagen?</a></li>
-<li value="5"><a href="/de/research/demand-series-05-2026-11">Nr. 5 · Regionales Makromodell</a></li>
-<li><a href="/de/research/demand-series-06-2026-11">Nr. 6 · Schocks und Prognosevergleiche</a></li>
-<li><a href="/de/research/demand-series-07-2026-11">Nr. 7 · Bezahlbarkeit von Flugreisen</a></li>
-<li><a href="/de/research/demand-series-08-2026-11">Nr. 8 · Flugpreise in Brasilien</a></li>
-<li><a href="/de/research/demand-series-09-2026-11">Nr. 9 · Überprüfung brasilianischer Befragungen</a></li>
-<li><a href="/de/research/demand-series-10-2026-11">Nr. 10 · Einkommen im Horizont von 3, 5 und 10 Jahren</a></li>
-<li><a href="/de/research/demand-series-11-2026-11">Nr. 11 · Einkommen und Zugang zu Flugverbindungen</a></li>
-<li><a href="/de/research/demand-series-12-2026-11">Nr. 12 · Übertragung des Modells auf andere Regionen</a></li>
-<li><a href="/de/research/demand-series-13-2026-11">Nr. 13 · Nachfrage im Bundesstaat des Abflugs</a></li>
-<li><a href="/de/research/demand-series-14-2026-11">Nr. 14 · Aufnahme einer Nonstopverbindung</a></li>
-<li><a href="/de/research/demand-series-15-2026-11">Nr. 15 · Ein Gravitationsmodell für Flugstrecken</a></li>
-<li><a href="/de/research/demand-series-16-2026-11">Nr. 16 · Streckenhistorie und Beginn des Ticketverkaufs</a></li>
-<li><a href="/de/research/demand-series-17-2026-11">Nr. 17 · Nonstopverbindungen und Konzessionen</a></li>
-<li><a href="/de/research/demand-series-18-2026-11">Nr. 18 · Überprüfung von Investitionen</a></li>
+      <li><a href="/de/research/demand-series-02-2026-11">Nr. 2 · Von der Demografie zur Nachfrage</a></li>
+      <li><a href="/de/research/demand-series-03-2026-11">Nr. 3 · Welches Wachstum ist nach einem Einbruch plausibel?</a></li>
+      <li><a href="/de/research/demand-series-04-2026-11">Nr. 4 · Welche Flugstrecken haben wir untersucht?</a></li>
+      <li><a href="/de/research/demand-series-05-2026-11">Nr. 5 · Warum wachsen Regionen mit ähnlichem Ausgangsvolumen unterschiedlich?</a></li>
      </ol>
     </section>
     <section id="sources" style="margin-top:55px">
      <details class="data-disclosure"><summary>Definitionen, Quellen und Grenzen der Ergebnisse</summary>
       <p>Der Text ist ein Gedankenexperiment zur Gründung einer Fluggesellschaft. Er kündigt keine tatsächliche Fluggesellschaft an und stellt keine Anlageempfehlung dar.</p>
-      <p>Zu den 22 Subregionen und den Zieljahren 2029, 2031 und 2036 siehe <a href="/de/research/demand-series-01-2026-11#formula">Fragestellung und Annahmen</a>. Die Zahl von 45.365 Einzelrichtungen und Paaren sowie das Beispiel zu Flugstunden von Flugzeugen mit 200–299 Sitzen wurden anhand der gespeicherten Berechnungen überprüft. Die Kennzahlen stehen in der <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>CSV-Datei zur Überprüfung</a>. Die <a href="/de/research/demand-series-results-2026-11">Veröffentlichung der vollständigen Studie ist geplant</a>. Die Streckenstichprobe betrifft überwiegend die USA und Europa. Bevor sich diese Anteile weltweit übertragen lassen, müssen sie für weitere Märkte geprüft werden.</p>
+      <p>Der <a href="/de/research/demand-series-01-2026-11#formula">Untersuchungsrahmen</a> umfasst 22 Teilregionen und die Zieljahre 2029, 2031 und 2036. Die <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>CSV-Datei</a> enthält Abdeckung sowie Anteile an zusätzlichen Flugstunden und Einstiegen. Strecken mit Bezug zu den USA und Europa überwiegen. Für andere Märkte sind eigene Prüfungen erforderlich.</p>
       <p>Die Fehler der Fünfjahrestests von 23,9 %/17,9 % und 29,3 %/34,1 % sowie die Häufigkeiten der Aufnahme oder Wiederaufnahme von Nonstopverbindungen von 0,75 %/12,64 % sind in den <a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>Testbeobachtungen auf Länderebene</a> und im <a href="/research/assets/demand-series-intro-2026-11/route-entry-by-history.csv" download>Streckentest</a>dokumentiert. Der WAPE teilt die Summe der absoluten Länderfehler durch das tatsächlich beobachtete Gesamtaufkommen. Er unterscheidet sich vom Fehler nach der Aggregation auf Regionsebene.</p>
-      <p>In der weltweiten Prognose werden Passagiere dem Registrierungsland der Fluggesellschaft zugeordnet. In der Streckenanalyse wird jeder Einstieg pro Flugabschnitt gezählt. Die Verfügbarkeit historischer und künftiger Flugpläne sowie Lücken in der regionalen Abdeckung begrenzen die Aussagekraft der Ergebnisse.</p>
+      <p>Die Ländertests mit Weltbankdaten ordnen Passagiere nach Sitz der Fluggesellschaft zu. Die aktuelle Weltsumme geht von ICAO aus. In der Streckenrechnung zählen die Segmente am Abflugflughafen. Die Abdeckung von Flugplänen und Abflugdaten beeinflusst die Genauigkeit der Streckenschätzung.</p>
       <p>Die Studie untersucht Szenarien. Die Prognose des Passagieraufkommens, die Abschätzung neuer Nonstopverbindungen und die Berechnung des Flugzeuglieferbedarfs beruhen auf unterschiedlichen Daten. Daraus folgt keine Aussage über die Rentabilität einer bestimmten Fluggesellschaft.</p>
      <p><a href="/research/assets/demand-series-intro-2026-11/macro-backtest.csv" download>Beobachtungen des historischen Tests auf Länderebene (CSV)</a> · <a href="/research/assets/demand-series-intro-2026-11/route-entry-by-history.csv" download>Häufigkeit neuer Nonstopverbindungen nach Streckenvorgeschichte (CSV)</a> · <a href="/research/assets/demand-series-intro-2026-11/verification.csv" download>Kennzahlen des Prologs und Grenzen der Stichproben (CSV)</a></p></details>
     </section>
@@ -908,7 +899,7 @@ body{--story-bg:#0e0e0e;color-scheme:dark}
 (function(){
  const cases={
    pre:{demo:23.9,macro:17.9,detail:'Zieljahre 2008–2019. In dieser Stichprobe war der Fehler des komplexeren Modells geringer. Der WAPE gibt die Summe der absoluten Fehler über alle Länder im Verhältnis zum tatsächlichen Verkehrsaufkommen an. Je niedriger, desto besser.'},
-   all:{demo:29.3,macro:34.1,detail:'Zieljahre 2008–2023. Mit den Krisenjahren war das Bevölkerungsmodell genauer als das frühere Makromodell. Der Vergleich bezieht sich auf historische Tests.'}
+   all:{demo:29.3,macro:34.1,detail:'Zieljahre 2008–2023. Mit den Krisenjahren war die reine Bevölkerungsprognose genauer als die Prognose mit Wirtschaftsdaten und Abflügen. Gemessen wurden Fünfjahresprognosen je Land.'}
  };
  const buttons=Array.from(document.querySelectorAll('[data-backtest]'));
  const percent = new Intl.NumberFormat('de-DE', {style:'percent', minimumFractionDigits:1, maximumFractionDigits:1});

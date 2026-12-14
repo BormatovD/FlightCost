@@ -1,0 +1,149 @@
+{
+  "icao": "NZCH",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Christchurch — Standard Aeronautical Prices FY27",
+  "publisher": "Christchurch International Airport Limited",
+  "source_url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "NZD",
+      "rate": 5.83,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source_url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+      "source_note": "Airfield price – passenger aircraft. Сбор с перевозчика на прибывающего и вылетающего местного пассажира. Без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+        "where": "Schedule of Standard Aeronautical Prices, колонка FY27 действующей пятилетней шкалы",
+        "quote": "Price Method of pricing … FY23 FY24 FY25 FY26 FY27"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "NZD",
+      "rate": 9.26,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "INTL"
+      },
+      "source_url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+      "source_note": "Terminal price. Международные рейсы подпадают под основную ставку, каждое направление на местного пассажира. Без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+        "where": "Schedule of Standard Aeronautical Prices, колонка FY27 действующей пятилетней шкалы",
+        "quote": "Price Method of pricing … FY23 FY24 FY25 FY26 FY27"
+      },
+      "valid_to": "2027-07-01"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "NZD",
+      "rate": 9.26,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "other": [
+          "NZAA",
+          "NZWN"
+        ]
+      },
+      "source_url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+      "source_note": "Terminal price. На рейсах до/из Auckland или Wellington применяется основная ставка. Без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.christchurchairport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf#page=2",
+        "where": "Schedule of Standard Aeronautical Prices, колонка FY27 действующей пятилетней шкалы",
+        "quote": "Price Method of pricing … FY23 FY24 FY25 FY26 FY27"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://www.aip.net.nz/"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.christchurchairport.co.nz/travellers/flights/flight-schedules"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Действующий стандартный тариф на странице оператора",
+      "source_url": "https://www.christchurchairport.co.nz/about-us/doing-business-with-us/aeronautical-development/aeronautical-charges/"
+    },
+    {
+      "code": "landing",
+      "where": "Commerce Commission: период PSE4 до 30 июня 2027",
+      "source_url": "https://www.comcom.govt.nz/regulated-industries/airports/regulated-airports-performance-and-data/christchurch-international-airports-performance/"
+    }
+  ],
+  "doubts": [
+    "Регулярный пассажирский рейс и местные пассажиры. Основная терминальная ставка на всех международных и на внутренних с Auckland или Wellington. Для других внутренних нужен факт использования Integrated Terminal Building или Regional Lounge."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

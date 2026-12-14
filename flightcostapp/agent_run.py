@@ -1,7 +1,7 @@
 """Запуск агента обновления данных — OpenAI Responses через OpenClaw в клетке.
 
     python -m flightcostapp.agent_run submissions   # разобрать присланное боту
-    python -m flightcostapp.agent_run charges       # следующий тариф из data/charges/_todo.yaml
+    python -m flightcostapp.agent_run charges       # опубликованные тарифы сети или отдельного аэропорта
     python -m flightcostapp.agent_run --check       # конфиг, ключ, бюджет — без вызова модели
     python -m flightcostapp.agent_run smoke         # два коротких платных прогона, без документов
 
@@ -51,7 +51,10 @@ from .agent_budget import Budget, BudgetError, MONTH_USD
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("FCA_AGENT_HOME", "/srv/fca/agent"))
 OPENCLAW = os.environ.get("FCA_OPENCLAW", "/srv/fca/openclaw/node_modules/.bin/openclaw")
-CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", str(ROOT / "deploy" / "agent" / "openclaw.json5"))
+DEFAULT_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw.json5")
+CONFIG = os.environ.get("FCA_OPENCLAW_CONFIG", DEFAULT_OPENCLAW_CONFIG)
+ARENA_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw-arena.json5")
+CHARGES_OPENCLAW_CONFIG = str(ROOT / "deploy" / "agent" / "openclaw-charges.json5")
 RUN_USD = float(os.environ.get("FCA_AGENT_RUN_USD", "2"))
 KEEP_DAYS = 30
 UA = "FlightCostApp/1.0 (+https://flightcost.app)"
@@ -70,6 +73,7 @@ JOBS = {
     "night": {"model": "openai/gpt-6-luna", "timeout": 900},
     "prices": {"model": "openai/gpt-6-luna", "timeout": 1200},
     "reports": {"model": "openai/gpt-6-luna", "timeout": 1200},
+    "arena": {"model": "openai/gpt-6-luna", "timeout": 240},
     "smoke": {"model": "openai/gpt-6-luna", "timeout": 120},
 }
 
@@ -93,8 +97,7 @@ RULES = """# Общие правила (для любого задания)
 7. Ты ничего не принимаешь в справочник и ничего не публикуешь. Записывай результат в `out/`
    в файлы, указанные в задании. Его проверяет программа и принимает человек.
 8. В конце ответь одной-двумя фразами: что сделано и в чём сомневаешься.
-9. Для PDF и XLSX сначала читай подготовленный рядом `*.txt`. Инструмент `pdf`
-   используй, если текста нет, он не извлечён или для ответа требуется сама таблица/изображение.
+9. Для PDF и XLSX сначала читай подготовленный рядом `*.txt`.
 """
 
 SUBMISSION_TASK = """# Задание: черновик разбора присланного
@@ -130,9 +133,7 @@ SUBMISSION_TASK = """# Задание: черновик разбора прис�
 CHARGES_MIN_PER_REGION = 2
 CHARGES_MAX_TRIES = 2        # столько раз без файла — и кандидат «не найден», берётся следующий
 DRAFT_DAYS = 30
-# Аэропортов за прогон (решение владельца 09.11.2026): прогон стоит 0,1–0,5 USD,
-# один аэропорт дважды в неделю — 40 тарифов за 20 недель. Узкое место —
-# приёмка, а не деньги: число — в /etc/fca/agent.env.
+# Заданий за прогон. Одно задание разбирает общий документ сети или один ИКАО.
 CHARGES_PER_RUN = int(os.environ.get("FCA_AGENT_CHARGES_PER_RUN", "3"))
 # Проверка свежести заведённых тарифов: раз в месяц, столько аэропортов за прогон,
 # каждый — не чаще раза в WATCH_DAYS.
@@ -163,16 +164,18 @@ def pick_charges(doc: dict, have: set, state: dict, want: list | None = None, *,
     blocked = {k for sec, v in doc.items() if sec.startswith("not_found") and isinstance(v, dict) for k in v}
     regions = doc.get("regions") or {}
 
-    def usable(icao):
+    def usable(icao, *, explicit=False):
         st = state.get(icao) or {}
         a = airports.get(icao) or {}
+        awaiting_source = st.get("reason") in ("needs_effective_date", "needs_official_source")
+        skipped = st.get("status") == "not_found" and not (explicit and awaiting_source)
         return (icao not in excluded and icao not in have and icao not in blocked
-                and st.get("status") not in ("draft", "not_found")
+                and st.get("status") != "draft" and not skipped
                 and not str(a.get("status", "")).startswith("заведён"))
 
     if want:
         for icao in want:
-            if usable(icao):
+            if usable(icao, explicit=True):
                 return icao, airports.get(icao) or {"city": ""}, region_of(icao, regions)
         return None
     # Новая редакция уже заведённого тарифа (её нашла проверка свежести) —
@@ -189,9 +192,9 @@ def pick_charges(doc: dict, have: set, state: dict, want: list | None = None, *,
     fresh = (_d.today() - _td(days=DRAFT_DAYS)).isoformat()
     drafts = {k for k, v in state.items()
               if (v or {}).get("status") == "draft" and str((v or {}).get("at", "")) >= fresh}
+    covered_by_region = Counter(region_of(icao, regions) for icao in have | drafts)
     for rid, r in regions.items():
-        got = {i for i in have | drafts if region_of(i, regions) == rid}
-        if len(got) >= int(r.get("min", CHARGES_MIN_PER_REGION)):
+        if covered_by_region[rid] >= int(r.get("min", CHARGES_MIN_PER_REGION)):
             continue
         for c in r.get("candidates") or []:
             icao = c["icao"]
@@ -295,14 +298,50 @@ CHARGES_TASK = """# Задание: тариф аэропорта {icao} ({city}
 Издатель: {publisher}. Документ: {url}
 {have_doc}
 
+Открой in/charge-sources.json. В списке sources есть локальные копии и официальные адреса.
+Для PDF читай подготовленные in/charge-source-*.txt. Если в источнике есть pdf_pages,
+файл в рабочей папке содержит только эти страницы оригинала в указанном порядке.
+В source_note ссылайся на номер в оригинале. Для большого PDF пользуйся подготовленным
+текстом и страницами. Если текста нет, ищи официальную текстовую версию или укажи
+недоступность текста в doubts.
+Если действующая редакция не называет день, ищи его на официальной странице оператора,
+в действующем решении регулятора, AIP GEN 4.1 или AIC. Используй web_fetch и ссылки с
+официальной страницы. Поле official_hosts перечисляет подтверждённые в плане домены.
+Для нового домена укажи, почему он принадлежит оператору или регулятору. Такой черновик
+будет отмечен для ручной проверки источника.
+Если в in/charge-sources.json есть source_registry, начни с его ссылок и области применения.
+Для ставки используй первичный тарифный лист, для даты — норму о вступлении или продлении.
+Каталог, предельная ставка и дата публикации сами по себе не подтверждают действующий тариф.
+Дата публикации, год в имени файла и дата скачивания хранятся отдельно от даты действия.
+Цитируй только фрагмент о начале действия с одним точным днём.
+
+Если network_check=ready, используй verified_dates. Для общей статьи укажи date_ref с ключом
+из этого списка и её valid_from. Проверяй охват ICAO и условия статьи. Новое официальное
+свидетельство ищи для аэропортовых исключений или отсутствующей статьи. Если найдена новая
+общая дата, добавь её в out/network-dates.json под новым ключом.
+Если network_check=requested, проверь общее издание один раз и запиши out/network-dates.json.
+Формат {{ "records": {{ "имя": {{ "code": "security", "airports": ["ИКАО"],
+  "date": "ГГГГ-ММ-ДД", "url": "https://...", "where": "номер или пункт",
+  "quote": "дословная цитата со словами о вступлении в силу и точным днём" }} }} }}.
+code="*" годится для общей даты всего документа, когда это прямо указано.
+Используй отдельные записи для отличающихся сроков и областей применения.
+Если общий документ прочитан и не даёт точных дат, запиши {{"records": {{}}, "no_shared_date": true}}.
+
 Разложи тариф по закрытой схеме проекта — правила в `schema.md`, полный пример готового файла —
 `examples/`. Процедура и пять частых ошибок — `SKILL.md` (шаги 2–4; шаг 1 и шаг 5 сделает
 программа). Командной строки у тебя нет: `fca` не запускай, просто запиши файл.
 
 Запиши `out/{icao}-{year}.json` в формате примера. Поле `source_url` обязательно: это адрес, с которого ты
 взял документ; без него файл отвергается целиком, и вся работа пропадёт. У каждого правила —
-`source_note` с разделом документа. Чего нет в схеме — опиши в `doubts` (массив строк в том же
-файле, верхний уровень).
+`source_url` и `source_note` с разделом документа со ставкой. Если date_ref отсутствует,
+добавь date_evidence с полями date, url, where и quote. Для частичного покрытия задай partial=true.
+Редакции одной ставки с одинаковыми условиями укажи с непересекающимися датами, без variant.
+valid_to — первый день, когда старая ставка уже не действует. При смене ставки это valid_from
+следующей редакции. variant используй только для отдельных суммируемых начислений из источника.
+В unpriced каждую пару code и when записывай один раз. date_ref относится только к rules.
+Если дату подтвердить не удалось, сохрани найденные данные в отчёте с rules=[], valid_from=null,
+report_reason="date_unconfirmed" и пояснением в doubts. Если в официальном источнике нет
+применимых денежных правил, сохрани проблему в doubts. Отчёт не заменяет тариф.
 """
 
 
@@ -545,8 +584,10 @@ def extract_text(src: Path) -> str | None:
     try:
         if ext == ".pdf":
             from pypdf import PdfReader
-            r = PdfReader(str(src))
-            return "\n".join(f"=== стр. {i} ===\n{(p.extract_text() or '')}" for i, p in enumerate(r.pages, 1))
+            with src.open("rb") as stream:
+                reader = PdfReader(stream)
+                return "\n".join(f"=== стр. {i} ===\n{(p.extract_text() or '')}"
+                                 for i, p in enumerate(reader.pages, 1))
         if ext == ".xlsx":
             from openpyxl import load_workbook
             wb = load_workbook(str(src), read_only=True, data_only=True)
@@ -574,6 +615,7 @@ QUOTA_ERRORS = ("insufficient_quota", "billing_hard_limit_reached", "project_spe
                 "credit_balance_exhausted")
 EXTRACT_TIMEOUT = 120
 EXTRACT_MEM = 1024 * 1024 * 1024
+MAX_SAMPLE_PDF_PAGES = 12
 
 
 def _limits():                                   # в дочернем процессе, до exec
@@ -600,17 +642,64 @@ def extract_text_safe(src: Path) -> str | None:
     if src.suffix.lower() not in (".pdf", ".xlsx", ".csv"):
         return None
     try:
-        r = subprocess.run([sys.executable, "-m", "flightcostapp.agent_run", "--extract", str(src)],
-                           capture_output=True, timeout=EXTRACT_TIMEOUT + 10, preexec_fn=_limits,
-                           env={k: v for k, v in os.environ.items()
-                                if k not in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY",
-                                             "FCA_OPENAI_KEY_FILE", "CREDENTIALS_DIRECTORY"}},
-                           cwd=str(ROOT))
+        r = _run_extractor("--extract", str(src))
     except subprocess.TimeoutExpired:
         return f"(текст не извлечён: разбор дольше {EXTRACT_TIMEOUT} с)"
     if r.returncode != 0:
         return f"(текст не извлечён: код {r.returncode})"
     return r.stdout.decode("utf-8", "replace")
+
+
+def _run_extractor(*args, limits=_limits):
+    return subprocess.run([sys.executable, "-m", "flightcostapp.agent_run", *args],
+                          capture_output=True, timeout=EXTRACT_TIMEOUT + 10, preexec_fn=limits,
+                          env={k: v for k, v in os.environ.items()
+                               if k not in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY",
+                                            "FCA_OPENAI_KEY_FILE", "CREDENTIALS_DIRECTORY"}},
+                          cwd=str(ROOT))
+
+
+def pdf_sample_pages(values) -> tuple[int, ...]:
+    if (not isinstance(values, (list, tuple)) or not 1 <= len(values) <= MAX_SAMPLE_PDF_PAGES
+            or any(type(page) is not int or page < 1 for page in values)):
+        return ()
+    return tuple(sorted(set(values)))
+
+
+def _pdf_sample_limits():
+    import resource
+
+    _limits()
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_DOC, MAX_DOC))
+
+
+def extract_pdf_pages_safe(src: Path, destination: Path, pages) -> bool:
+    pages = pdf_sample_pages(pages)
+    if not pages:
+        return False
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        sample = Path(temp) / "sample.pdf"
+        try:
+            result = _run_extractor("--extract-pdf-pages", str(src), str(sample),
+                                    ",".join(map(str, pages)), limits=_pdf_sample_limits)
+        except (OSError, subprocess.SubprocessError):
+            return False
+        if result.returncode or not sample.is_file() or not 0 < sample.stat().st_size <= MAX_DOC:
+            return False
+        sample.replace(destination)
+        return True
+
+
+def _extract_pdf_pages(src: Path, destination: Path, pages: tuple[int, ...]) -> None:
+    from pypdf import PdfReader, PdfWriter
+
+    with src.open("rb") as stream:
+        reader = PdfReader(stream)
+        writer = PdfWriter()
+        for page in pages:
+            writer.add_page(reader.pages[page - 1], excluded_keys=("/Annots", "/AA"))
+        with destination.open("wb") as target:
+            writer.write(target)
 
 
 def check_quotes(proposal: dict, corpus: str) -> list[str]:
@@ -644,9 +733,11 @@ def validate_submission(p: dict) -> list[str]:
 # ── прогон ───────────────────────────────────────────────────────────────
 def _task_text(job: str, task: str) -> str:
     """Передать навыки модели в тексте задания, без доступа к репозиторию."""
-    base = RULES + "\n" + task
     if job != "charges":
-        return base
+        return (RULES + "   Инструмент `pdf` используй, если текста нет или нужны таблица или изображение.\n"
+                "\n" + task)
+    base = (RULES + "   Для тарифов используй извлечённый текст и официальные источники по ссылкам.\n"
+            "   Если PDF нечитаем, найди официальную текстовую редакцию или опиши пропуск.\n\n" + task)
     skill_path = ROOT / "skills" / "SKILL-collect-charges.md"
     # Отсутствие файла должно остановить запуск до платного API-вызова.
     skill = skill_path.read_text("utf-8")
@@ -666,7 +757,17 @@ def charges_schema() -> str:
         return json.dumps(value, ensure_ascii=False)
 
     lines = ["# Закрытая схема правил тарифа", "",
-             "Обязательный верхний уровень: icao, valid_from, source, source_url, map_node, rules.",
+             "Обязательный верхний уровень: icao, valid_from, source, source_url, rules.",
+             "map_node можно указать, если для документа нужен другой узел карты. "
+             "По умолчанию используется узел источника из реестра.",
+             "valid_from — подтверждённая источником дата вступления в силу, строка ГГГГ-ММ-ДД.",
+             "Если установлены только месяц редакции или дата просмотра, сохрани ставки и "
+             "доказательства в отчёте о пробеле. Не подставляй условную дату в расчётный файл.",
+             "Даты отдельных строк rules и unpriced используют тот же формат. "
+             "valid_to — первый день вне периода действия. "
+             "Если документ оставляет срок открытым, valid_to можно опустить.",
+             "У каждого расчётного правила укажи source_url, source_note и date_evidence "
+             "с ключами date, url, where и quote. Для проверенной общей даты правила можно указать date_ref.",
              "rules — непустой массив расчётных правил. `rules: []` — отчёт о поиске, не тариф.",
              "Сомнения — doubts (массив строк). Доказательства — evidence верхнего уровня:",
              '`"evidence": [{"code": "landing", "when": {}, "quote": "дословная цитата", '
@@ -716,18 +817,49 @@ def charges_schema() -> str:
     return "\n".join(lines) + "\n"
 
 
-def validate_charges_draft(path: Path, icao: str) -> int:
-    """Тот же парсер, что при приёмке; число фактов только после полного успеха."""
+def prepare_charge_workspace(workspace: Path) -> None:
+    (workspace / "schema.md").write_text(charges_schema(), "utf-8")
+    examples = workspace / "examples"
+    examples.mkdir()
+    for name in ("EDDF-2026.json", "EIDW-2026.json"):
+        source = ROOT / "data" / "charges" / name
+        if source.exists():
+            shutil.copy2(source, examples / name)
+    shutil.copy2(ROOT / "skills" / "SKILL-collect-charges.md", workspace / "SKILL.md")
+
+
+def read_charge_sources(directory: Path):
+    import yaml
+
+    dates = directory / "_date_sources.yaml"
+    supplements = yaml.safe_load(dates.read_text("utf-8")) if dates.is_file() else {}
+    try:
+        registry = yaml.safe_load((directory / "_source_registry.yaml").read_text("utf-8"))
+    except (OSError, yaml.YAMLError):
+        registry = None
+    return registry, supplements or {}
+
+
+def validate_charges_draft(path: Path, icao: str, *, provenance=None) -> int:
+    """Парсер и настройки источника берутся из того же контура, что при импорте."""
     from .parsers import airport_charges
+    from .refresh import load_registry
 
     blob = path.read_bytes()
     doc = json.loads(blob)
     if not isinstance(doc, dict) or doc.get("icao", "").upper() != icao:
         raise ValueError(f"ожидается один объект тарифа с icao={icao}")
-    ctx = {"source_id": "airport_charges_tier1", "url": None, "fetched_at": _now().date().isoformat()}
+    if provenance is not None:
+        doc = provenance.verify_draft(doc, icao)
+        blob = json.dumps(doc, ensure_ascii=False, indent=1).encode()
+    source_id = "airport_charges_tier1"
+    source = load_registry()["sources"][source_id]
+    ctx = {**source, "source_id": source_id, "url": None, "fetched_at": _now().date().isoformat()}
     facts = airport_charges.parse(blob, ctx)
     if ctx.get("rejected"):
         raise ValueError("\n".join(ctx["rejected"]))
+    if provenance is not None:
+        path.write_bytes(blob)
     return len(facts)
 
 
@@ -777,7 +909,8 @@ class Runner:
         except OSError:
             pass
         note = ("Учёт расходов недоступен" if unavailable else
-                f"За месяц потрачено {state.spent:.2f} USD, ещё {state.reserved:.2f} USD в резерве. "
+                f"В местном журнале за месяц учтено {state.spent:.2f} USD с оценками, "
+                f"ещё {state.reserved:.2f} USD в активном резерве. "
                 f"Доступно {state.available:.2f} USD из {state.limit:.2f} USD, на следующий запуск "
                 f"нужно {self.run_usd:.2f} USD")
         self.say(f"Агент «{job}» остановлен. {note}.", "warn")
@@ -838,7 +971,12 @@ class Runner:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(self.home / "home"),
                "OPENAI_API_KEY": key, "DO_NOT_TRACK": "1", "NO_COLOR": "1", "LANG": "C.UTF-8",
                "TZ": "UTC"}
-        cmd = [self.openclaw, "agent", "exec", "--config", self.config, "--cwd", str(ws),
+        config = self.config
+        if job == "arena":
+            config = ARENA_OPENCLAW_CONFIG
+        elif job == "charges":
+            config = CHARGES_OPENCLAW_CONFIG
+        cmd = [self.openclaw, "agent", "exec", "--config", config, "--cwd", str(ws),
                "--model", selected_model, "--json", "--timeout", str(spec["timeout"]),
                "--message-file", str(task_path)]
         now = _now()
@@ -1069,17 +1207,21 @@ class Runner:
         и датой позже действующей — аэропорт встаёт первым в очередь агента
         «тарифы» (состояние refresh), сам тариф агент разложит обычным порядком."""
         from datetime import date as _d, timedelta as _td
+        from .tariff_network_runner import recently_loaded
+
         files = {}
         for f in sorted((ROOT / "data" / "charges").glob("*-*.json")):
             icao, _, yr = f.stem.partition("-")
             if len(icao) == 4 and yr.isdigit():
                 files.setdefault(icao, []).append((int(yr), f))
         ws_state, ch_state = self.watch_state(), self.charges_state()
-        since = (_d.today() - _td(days=WATCH_DAYS)).isoformat()
+        today = _d.today()
+        cutoff = today - _td(days=WATCH_DAYS)
+        fresh = recently_loaded(ROOT / "data" / "charges", files, cutoff, today)
         due = []
         for icao, fs in files.items():
             yr, f = max(fs)
-            if str((ws_state.get(icao) or {}).get("at", "")) >= since:
+            if icao in fresh or str((ws_state.get(icao) or {}).get("at", "")) >= cutoff.isoformat():
                 continue
             if (ch_state.get(icao) or {}).get("status") in ("refresh", "draft"):
                 continue
@@ -1776,8 +1918,7 @@ class Runner:
         return None if result.get("status") == "ok" else "run_error"
 
     def charges(self, model: str | None = None, only: str | None = None, per_run: int | None = None) -> int:
-        """До `per_run` аэропортов за прогон; останавливается, когда кандидаты
-        кончились, кончился бюджет или ключ не принят."""
+        """До `per_run` сетевых или индивидуальных заданий за прогон."""
         started_at = _now()
         made = 0
         attempted = False
@@ -1803,13 +1944,18 @@ class Runner:
         return made
 
     def charges_one(self, model: str | None = None, only: str | None = None) -> int | None:
-        """Один аэропорт. None — дальше в этом прогоне не идти."""
+        """Разобрать одну публикацию или один аэропорт. None завершает прогон."""
         import yaml
         from .airport_queue import consume_airport, queue_airports, request_identity
+        from .tariff_network_runner import collect_network_tariffs, recently_loaded
+        from .tariff_provenance import EvidenceNeeded, Provenance, SourceNeeded, source_plan
+        from .tariff_sources import SourceCache
 
         self.charges_reason = None
-        doc = yaml.safe_load((ROOT / "data" / "charges" / "_todo.yaml").read_text("utf-8"))
-        have = {p.name.split("-")[0] for p in (ROOT / "data" / "charges").glob("*-*.json")}
+        charge_directory = ROOT / "data" / "charges"
+        doc = yaml.safe_load((charge_directory / "_todo.yaml").read_text("utf-8"))
+        have = {p.name.split("-")[0] for p in charge_directory.glob("*-*.json")}
+        registry, supplements = read_charge_sources(charge_directory)
         want = [s.strip().upper() for s in (only or os.environ.get("FCA_AGENT_CHARGES_ONLY", "")).split(",") if s.strip()]
         state = self.charges_state()
         manual_request = None
@@ -1833,7 +1979,20 @@ class Runner:
         if pick is None:
             # An explicitly targeted CLI repair remains available regardless of the scheduled queue.
             excluded = () if only and want else set(deferred)
+            if not want:
+                refreshing = {code for code, row in state.items() if row.get("status") == "refresh"}
+                today = _now().date()
+                excluded |= recently_loaded(charge_directory, refreshing, today - timedelta(days=WATCH_DAYS), today)
             pick = pick_charges(doc, have, state, want, excluded=excluded)
+            if not want:
+                priority = pick[0] if pick and state.get(pick[0], {}).get("status") == "refresh" else None
+                made, covered_by_network = collect_network_tariffs(
+                    self, doc, registry, supplements, have, state, deferred, model,
+                    _now().date(), charge_directory, priority)
+                if made is not None:
+                    return made
+                if pick and not priority and pick[0] in covered_by_network:
+                    pick = pick_charges(doc, have, state, want, excluded=set(excluded) | covered_by_network)
         if pick is None:
             self.say("Агент «тарифы»: во всех регионах _todo.yaml хватает тарифов, а кандидаты с адресом кончились.")
             return None
@@ -1843,36 +2002,16 @@ class Runner:
         icao, a, rid = pick
         rname = ((doc.get("regions") or {}).get(rid) or {}).get("name", rid or "—")
         ws = self.workspace("charges", icao)
-        have_doc, corpus = "", ""
-        try:
-            if not a.get("url"):
-                raise ValueError("адрес документа не задан в _todo.yaml")
-            req = urllib.request.Request(a["url"], headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                blob = r.read(MAX_DOC + 1)
-            if len(blob) > MAX_DOC:
-                raise ValueError("документ больше 30 МБ")
-            ext = ".pdf" if blob[:5] == b"%PDF-" else ".html"
-            doc = ws / "in" / f"doc{ext}"
-            doc.write_bytes(blob)
-            corpus = extract_text_safe(doc) or ""
-            if corpus:
-                (ws / "in" / "doc.txt").write_text(corpus, "utf-8")
-            have_doc = (f"Документ уже скачан: `in/{doc.name}`" + (", текст — `in/doc.txt`." if corpus else "."))
-        except Exception as e:                                     # noqa: BLE001
-            have_doc = (f"Скачать документ программой не удалось ({e}). Найди его через web_fetch "
-                        "на сайте издателя; не нашёл — так и напиши в doubts, файл не выдумывай.")
-        (ws / "schema.md").write_text(charges_schema(), "utf-8")
-        (ws / "examples").mkdir()
-        for ex in ("EDDF-2026.json", "EIDW-2026.json"):
-            src = ROOT / "data" / "charges" / ex
-            if src.exists():
-                shutil.copy2(src, ws / "examples" / ex)
-        shutil.copy2(ROOT / "skills" / "SKILL-collect-charges.md", ws / "SKILL.md")
+        plan = source_plan(doc, a, icao, supplements, registry)
+        provenance = Provenance(plan, SourceCache(self.home / "tariff-source-cache"),
+                                self.home / "tariff-network-dates", ws)
+        provenance.prepare()
+        prepare_charge_workspace(ws)
         year = _now().year
         task = CHARGES_TASK.format(icao=icao, city=a.get("city", ""), publisher=a.get("publisher", "—"),
                                    url=a.get("url") or "не задан — найди сам (SKILL.md, шаг 1)",
-                                   have_doc=have_doc, year=year)
+                                   have_doc="Копии источников и адреса подготовлены в in/charge-sources.json.",
+                                   year=year)
         try:
             res = self.exec("charges", ws, task, model)
         except Exception as e:                                     # noqa: BLE001
@@ -1882,6 +2021,9 @@ class Runner:
         self.charges_reason = self._charges_execution_reason(res)
         outs = sorted((ws / "out").glob(f"{icao}-*.json"))
         if not outs:
+            provenance.learn_network()
+            if self.charges_reason == "missing_cost":
+                return 0
             rec = state.setdefault(icao, {})
             rec["tries"] = int(rec.get("tries", 0)) + 1
             rec["at"] = _now().date().isoformat()
@@ -1896,24 +2038,38 @@ class Runner:
                      + ("\nПопыток " + str(rec["tries"]) + " — помечен «не найден», следующий прогон возьмёт "
                         "следующего кандидата региона." if gave_up else ""), "warn")
             return 0
-        draft = outs[0]
+        expected = ws / "out" / f"{icao}-{year}.json"
+        draft = expected if expected.is_file() else outs[0]
         url_note = fill_source_url(draft, a.get("url"), res, ws)
         costs = [res.get("costUsd")]
         checks = []
 
         def preflight():
             try:
-                count = validate_charges_draft(draft, icao)
+                provenance.learn_network()
+                count = validate_charges_draft(draft, icao, provenance=provenance)
                 checks.append({"accepted": True, "facts": count})
                 return True, f"парсер принял: фактов {count}"
             except Exception as e:                                 # noqa: BLE001
                 error = str(e)
                 checks.append({"accepted": False, "error": error})
+                if isinstance(e, EvidenceNeeded) or "valid_from: нужна подтверждённая дата" in error:
+                    checks[-1]["reason"] = "needs_effective_date"
+                elif isinstance(e, SourceNeeded):
+                    checks[-1]["reason"] = "needs_official_source"
                 return False, error
 
+        try:
+            report = json.loads(draft.read_bytes())
+        except (OSError, ValueError):
+            report = None
+        unresolved = (isinstance(report, dict) and report.get("report_reason") == "date_unconfirmed"
+                      and report.get("rules") == [])
         valid, verdict = preflight()
         repair_note = ""
-        if not valid and not self.stop and self.budget_ok("charges"):
+        if not valid and unresolved:
+            repair_note = "Для следующей проверки нужен официальный документ с датой действия."
+        elif not valid and not self.stop and self.budget_ok("charges"):
             # Один и тот же документ и папка: повторного поиска и скачивания нет.
             # Исходный брак остаётся для сравнения, отдельный run — для учёта денег.
             shutil.copyfile(draft, ws / "rejected-original.json")
@@ -1938,21 +2094,39 @@ class Runner:
             valid, verdict = preflight()
         elif not valid:
             self.charges_reason = self._charges_execution_reason(res) or ("run_error" if self.stop else "budget")
-            repair_note = "Исправление не запущено: остановка агента или исчерпан бюджет."
+            blocker = {
+                "missing_cost": "OpenClaw не передал полную стоимость прогона",
+                "budget": "в местном лимите агента не хватает суммы на следующий вызов",
+                "budget_unavailable": "местный журнал расходов недоступен",
+                "quota": "OpenAI API остановил запросы по лимиту или балансу",
+                "auth": "OpenAI API не принял ключ или отклонил доступ",
+                "run_timeout": "прогон остановлен по времени",
+            }.get(self.charges_reason, "выполнение агента прервано")
+            if (self.charges_reason == "missing_cost"
+                    and res.get("costIncompleteReason") == "pdf_auxiliary_usage_not_reported"):
+                blocker = "OpenClaw не учёл вспомогательную обработку PDF в стоимости прогона"
+            repair_note = f"Исправление отложено. Причина — {blocker}."
         (ws / "validation.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), "utf-8")
+        interrupted = not valid and not unresolved and self.charges_reason == "missing_cost"
         if valid:
             state[icao] = {"status": "draft", "at": _now().date().isoformat(), "region": rid}
-        else:
+        elif not interrupted:
             tries = int((state.get(icao) or {}).get("tries", 0)) + 1
-            state[icao] = {"status": "not_found" if tries >= CHARGES_MAX_TRIES else "rejected",
+            reason = checks[-1].get("reason")
+            disposition = "not_found" if reason or tries >= CHARGES_MAX_TRIES else "rejected"
+            state[icao] = {"status": disposition,
                            "tries": tries, "at": _now().date().isoformat(), "region": rid,
                            "error": verdict}
-            verdict = "парсер отверг: " + verdict
+            if reason:
+                state[icao]["reason"] = reason
             if manual_request:
                 state[icao]["admin_request"] = request_identity(manual_request)
                 if refresh_url:
                     state[icao]["admin_refresh_url"] = refresh_url
-        self.save_charges_state(state)
+        if not valid:
+            verdict = "Черновик не прошёл предварительную проверку.\n" + verdict
+        if not interrupted:
+            self.save_charges_state(state)
         self.out.mkdir(parents=True, exist_ok=True)
         dst = self.out / f"charges-{draft.name}"
         # copyfile, не copy2: права файла агента (OpenClaw пишет 0600) не
@@ -1973,7 +2147,7 @@ class Runner:
                  + "\nДома: fca master drafts — скачает, проверит парсером и оборотом A320; "
                    "чистые — fca master drafts --accept-clean.",
                  "info" if valid else "warn", attach=str(dst))
-        if manual_request and state[icao]["status"] in ("draft", "not_found"):
+        if manual_request and not interrupted and state[icao]["status"] in ("draft", "not_found"):
             consume_airport(manual_queue, manual_request)
         return int(valid)
 
@@ -2022,15 +2196,17 @@ def fill_source_url(path: Path, known: str | None, res: dict, ws: Path) -> str:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m flightcostapp.agent_run")
-    p.add_argument("job", nargs="?", choices=sorted(JOBS) + ["check"])
+    p.add_argument("job", nargs="?", choices=sorted(JOBS) + ["arena-scheduled", "check"])
     p.add_argument("--model", help="модель OpenAI на один прогон, напр. openai/gpt-6-astra")
-    p.add_argument("--only", help="charges: ИКАО; reports и prices: коды через запятую")
+    p.add_argument("--only", help="charges: ИКАО; reports и prices: коды через запятую; arena: id пакета")
     p.add_argument("--finish-run", help="prices: собрать сохранённый прогон без вызова модели")
     p.add_argument("--check", action="store_true")
     p.add_argument("--extract", help=argparse.SUPPRESS)       # служебное: текст файла в stdout
+    p.add_argument("--extract-pdf-pages", nargs=3, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if a.finish_run is not None and (a.job != "prices" or a.only is not None or a.model is not None
-                                     or a.check or a.extract or not PRICE_RUN_NAME.fullmatch(a.finish_run)):
+                                     or a.check or a.extract or a.extract_pdf_pages
+                                     or not PRICE_RUN_NAME.fullmatch(a.finish_run)):
         p.error("--finish-run принимает имя сохранённого прогона prices")
     price_types = None
     if a.job == "prices" and a.only is not None:
@@ -2039,6 +2215,16 @@ def main(argv=None) -> int:
             p.error("prices --only принимает коды типов из списка PRICE_TYPES через запятую")
     if a.extract:
         sys.stdout.write(extract_text(Path(a.extract)) or "")
+        return 0
+    if a.extract_pdf_pages:
+        src, destination, numbers = a.extract_pdf_pages
+        try:
+            pages = pdf_sample_pages([int(page) for page in numbers.split(",")])
+        except ValueError:
+            return 2
+        if not pages:
+            return 2
+        _extract_pdf_pages(Path(src), Path(destination), pages)
         return 0
     r = Runner()
     if a.check or a.job in (None, "check"):
@@ -2075,6 +2261,17 @@ def main(argv=None) -> int:
             print(f"бюджет:   {budget.spent:.2f} учтено, {budget.reserved:.2f} зарезервировано, "
                   f"{budget.available:.2f} доступно из {budget.limit:.2f} USD за месяц")
         return 0 if ok and valid_config and _api_key() else 2
+    if a.job in {"arena", "arena-scheduled"}:
+        from .arena_collection import run_queue
+        directory = ROOT / "data" / "industry-arena"
+        try:
+            run_queue(r, directory / "collection-queue.json", directory / "collection-known.json", only=a.only,
+                      model=a.model, scheduled=a.job == "arena-scheduled",
+                      call_seconds=JOBS["arena"]["timeout"] + 420)
+        except (OSError, ValueError) as error:
+            print(f"Очередь Арены: {error}", file=sys.stderr)
+            return 2
+        return 2 if r.stop_reason in {"auth", "quota", "budget_unavailable"} else 0
     started_at = _now()
     HOME.mkdir(parents=True, exist_ok=True)
     lock = open(HOME / ".lock", "w")

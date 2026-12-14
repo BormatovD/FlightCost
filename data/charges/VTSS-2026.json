@@ -1,0 +1,785 @@
+{
+  "icao": "VTSS",
+  "valid_from": "2026-11-26",
+  "source": "CAAT actual tariffs at Airports of Thailand PCL airports",
+  "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+  "publisher": "Civil Aviation Authority of Thailand",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Hat Yai, ICAO и оператор в AIP AD 2.2 https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-AD-2.VTSS-en-GB.html. Сборы для регулярного пассажирского рейса по стандартному тарифу.",
+  "rules": [
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          10
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 575.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          50
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 575.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          50
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 67.5,
+      "threshold": 10,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 3275.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 77.5,
+      "threshold": 50,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 7150.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 87.5,
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "currency": "THB",
+      "events": "turnaround",
+      "rate": 0,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          -1,
+          3
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          0,
+          50
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 440.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 440.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_tonne_above",
+      "rate": 7.0,
+      "threshold": 50,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 790.0,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_tonne_above",
+      "rate": 3.5,
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          10
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 1150,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          10,
+          50
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 1150,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          10,
+          50
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 135,
+      "threshold": 10,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 6550,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 155,
+      "threshold": 50,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_movement",
+      "rate": 14300,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "THB",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual landing charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/landing-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT: действующая стандартная платная посадка, паспортная MTOW с округлением начатой тонны; международный тариф указан целиком. Для обычного внутреннего рейса применяется 50%.",
+      "base": "per_tonne_above",
+      "rate": 175,
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.2.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §2.2, дата листа 9 июля 2026, стр. 4.1-1; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "currency": "THB",
+      "events": "turnaround",
+      "rate": 0,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          -1,
+          3
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          0,
+          50
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 880,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 880,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_tonne_above",
+      "rate": 14,
+      "threshold": 50,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_movement",
+      "rate": 1580,
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "currency": "THB",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "park_h": [
+          3,
+          24
+        ],
+        "mtow_t": [
+          100,
+          1000
+        ]
+      },
+      "source": "CAAT actual parking charges for Airports of Thailand PCL",
+      "source_url": "https://www.caat.or.th/en/aviation/aviation-fees-and-charges/parking-charge/charges-for-airport-operated-by-airport-of-thailand-public-company-limited-aot/",
+      "source_note": "CAAT и CAB 102, ст. 5: за первые 3 ч плата 0; при стоянке свыше 3 и до 24 ч один суточный тариф, начисление за начатую тонну, для внутреннего рейса 50%.",
+      "base": "per_tonne_above",
+      "rate": 7,
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "date_evidence": {
+        "date": "2026-11-26",
+        "url": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/VT-GEN-4.1-en-GB.html#GEN-4.1.5.1.2",
+        "where": "AIRAC 26.11.2026, GEN 4.1 §5.1.2, дата листа 6 августа 2026, стр. 4.1-3; применимость подтверждена действующей таблицей начислений CAAT",
+        "quote": "Rates for airport of Airports of Thailand are as follows"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

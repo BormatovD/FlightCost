@@ -1,0 +1,124 @@
+{
+  "icao": "VNBJ",
+  "valid_from": "2022-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "CAAN Airport Service Charge Regulation 2078, Schedule 1, Bhojpur",
+  "publisher": "Civil Aviation Authority of Nepal",
+  "source_url": "https://caanepal.gov.np/storage/app/media/air-transport/air%20fair%20updated20230313.pdf#page=38",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "NPR",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2022-07-01",
+        "url": "https://e-aip.caanepal.gov.np/_uploads/_pdf/33dae975e2026910de4b84d7b98c301e.pdf#page=2",
+        "where": "Дата на страницах GEN 4.1-1 и 4.1-2, ссылки на них сохраняет действующий каталог AIP CAAN.",
+        "quote": "01 JULY 2022"
+      },
+      "source_url": "https://caanepal.gov.np/storage/app/media/air-transport/air%20fair%20updated20230313.pdf#page=39",
+      "source_note": "CAAN Regulation 2078, Rule 3 и Schedule 1. Стандартная регулярная посадка, до НДС. Неполная тонна округляется вверх, Schedule 1 Note (3).",
+      "base": "per_movement",
+      "rate": 250,
+      "when": {
+        "flight": "domestic"
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "NPR",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2022-07-01",
+        "url": "https://e-aip.caanepal.gov.np/_uploads/_pdf/33dae975e2026910de4b84d7b98c301e.pdf#page=2",
+        "where": "Дата на страницах GEN 4.1-1 и 4.1-2, ссылки на них сохраняет действующий каталог AIP CAAN.",
+        "quote": "01 JULY 2022"
+      },
+      "source_url": "https://caanepal.gov.np/storage/app/media/air-transport/air%20fair%20updated20230313.pdf#page=39",
+      "source_note": "CAAN Regulation 2078, Rule 3 и Schedule 1. Стандартная регулярная посадка, до НДС. Неполная тонна округляется вверх, Schedule 1 Note (3).",
+      "base": "per_mass",
+      "rate": 1.0,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          50
+        ],
+        [
+          20,
+          75
+        ]
+      ],
+      "when": {
+        "flight": "domestic"
+      }
+    }
+  ],
+  "doubts": [
+    "Опубликован стандартный тариф на посадку. Отдельные действующие льготы, техвозвраты и чартеры не входят."
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "source_url": "https://e-aip.caanepal.gov.np/_uploads/_pdf/33dae975e2026910de4b84d7b98c301e.pdf",
+      "where": "AIP GEN 4.1-1 и 4.1-2, базовые ставки совпадают с Schedule 1."
+    },
+    {
+      "code": "landing",
+      "source_url": "https://e-aip.caanepal.gov.np/welcome/listall/1",
+      "where": "Текущий указатель CAAN публикует эти страницы в GEN 4.1."
+    },
+    {
+      "code": "applicability",
+      "source_url": "https://www.nepalairlines.com.np/schedule/domestic",
+      "where": "Bhojpur, действующее регулярное расписание."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

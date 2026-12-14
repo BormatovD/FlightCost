@@ -1,0 +1,591 @@
+{
+  "icao": "EFKK",
+  "valid_from": "2026-01-01",
+  "source": "Finavia Terms of Services, 1.1.2026",
+  "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+  "publisher": "Finavia Oyj",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "next_edition": "2027-01-01",
+  "icao_note": "Kokkola-Pietarsaari: ICAO код по §1 Finavia Terms of Services. Обычная регулярная пассажирская перевозка, базовый тариф без скидок.",
+  "rules": [
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          2
+        ]
+      },
+      "base": "per_movement",
+      "rate": 14.1,
+      "minimum": 40,
+      "source_note": "§7.1, регулярный пассажирский рейс: постоянная часть 14.1 EUR, общий минимум 40 EUR.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          0,
+          2
+        ]
+      },
+      "base": "per_mass",
+      "rate": 0.221,
+      "mass_basis": "mtow",
+      "rate_unit": "100kg",
+      "round_mass": "ceil_unit",
+      "threshold": 0,
+      "source_note": "§7.1, 2.21 EUR за тонну сверх нижней границы 0 т, MTOW округляется вверх с шагом 100 кг.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          2,
+          5.7
+        ]
+      },
+      "base": "per_movement",
+      "rate": 18.57,
+      "minimum": 40,
+      "source_note": "§7.1, регулярный пассажирский рейс: постоянная часть 18.57 EUR, общий минимум 40 EUR.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          2,
+          5.7
+        ]
+      },
+      "base": "per_mass",
+      "rate": 0.204,
+      "mass_basis": "mtow",
+      "rate_unit": "100kg",
+      "round_mass": "ceil_unit",
+      "threshold": 2,
+      "source_note": "§7.1, 2.04 EUR за тонну сверх нижней границы 2 т, MTOW округляется вверх с шагом 100 кг.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          5.7,
+          35
+        ]
+      },
+      "base": "per_movement",
+      "rate": 26.18,
+      "minimum": 40,
+      "source_note": "§7.1, регулярный пассажирский рейс: постоянная часть 26.18 EUR, общий минимум 40 EUR.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          5.7,
+          35
+        ]
+      },
+      "base": "per_mass",
+      "rate": 0.515,
+      "mass_basis": "mtow",
+      "rate_unit": "100kg",
+      "round_mass": "ceil_unit",
+      "threshold": 5.7,
+      "source_note": "§7.1, 5.15 EUR за тонну сверх нижней границы 5.7 т, MTOW округляется вверх с шагом 100 кг.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          35,
+          200
+        ]
+      },
+      "base": "per_movement",
+      "rate": 178.9,
+      "minimum": 40,
+      "source_note": "§7.1, регулярный пассажирский рейс: постоянная часть 178.9 EUR, общий минимум 40 EUR.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          35,
+          200
+        ]
+      },
+      "base": "per_mass",
+      "rate": 0.733,
+      "mass_basis": "mtow",
+      "rate_unit": "100kg",
+      "round_mass": "ceil_unit",
+      "threshold": 35,
+      "source_note": "§7.1, 7.33 EUR за тонну сверх нижней границы 35 т, MTOW округляется вверх с шагом 100 кг.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          200,
+          1000
+        ]
+      },
+      "base": "per_movement",
+      "rate": 1401.83,
+      "minimum": 40,
+      "source_note": "§7.1, регулярный пассажирский рейс: постоянная часть 1401.83 EUR, общий минимум 40 EUR.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "landing",
+      "currency": "EUR",
+      "events": "landing",
+      "valid_to": "2027-01-01",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "mtow_t": [
+          200,
+          1000
+        ]
+      },
+      "base": "per_mass",
+      "rate": 0.574,
+      "mass_basis": "mtow",
+      "rate_unit": "100kg",
+      "round_mass": "ceil_unit",
+      "threshold": 200,
+      "source_note": "§7.1, 5.74 EUR за тонну сверх нижней границы 200 т, MTOW округляется вверх с шагом 100 кг.",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 11.76,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§7.4, местный вылетающий пассажир, подлежащий оплате",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 12.11,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§7.4, местный вылетающий пассажир, подлежащий оплате",
+      "valid_from": "2027-01-01",
+      "source": "Finavia’s Decision on Aviation Charges for 2027, 30.10.2026",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+        "where": "решение Finavia от 30.10.2026, стр. 1",
+        "quote": "Finavia’s airport charges that apply starting from 1.1.2027."
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 5.59,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "transfer"
+      },
+      "source_note": "§7.4, пересадочный вылетающий пассажир, подлежащий оплате",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 5.98,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "transfer"
+      },
+      "source_note": "§7.4, пересадочный вылетающий пассажир, подлежащий оплате",
+      "valid_from": "2027-01-01",
+      "source": "Finavia’s Decision on Aviation Charges for 2027, 30.10.2026",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+        "where": "решение Finavia от 30.10.2026, стр. 1",
+        "quote": "Finavia’s airport charges that apply starting from 1.1.2027."
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 6.27,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§7.5, местный вылетающий пассажир, подлежащий оплате",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 6.46,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§7.5, местный вылетающий пассажир, подлежащий оплате",
+      "valid_from": "2027-01-01",
+      "source": "Finavia’s Decision on Aviation Charges for 2027, 30.10.2026",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+        "where": "решение Finavia от 30.10.2026, стр. 1",
+        "quote": "Finavia’s airport charges that apply starting from 1.1.2027."
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 0.55,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§8.4, местный вылетающий пассажир, подлежащий оплате по §7.4",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 0.55,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "local"
+      },
+      "source_note": "§8.4, местный вылетающий пассажир, подлежащий оплате по §7.4",
+      "valid_from": "2027-01-01",
+      "source": "Finavia’s Decision on Aviation Charges for 2027, 30.10.2026",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+        "where": "решение Finavia от 30.10.2026, стр. 1",
+        "quote": "Finavia’s airport charges that apply starting from 1.1.2027."
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 0.55,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "transfer"
+      },
+      "source_note": "§8.4, пересадочный вылетающий пассажир, подлежащий оплате по §7.4",
+      "valid_to": "2027-01-01",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Terms%20of%20services%20Finavia%201.1.2026_0.pdf",
+        "where": "Обложка Finavia Terms of Services",
+        "quote": "valid from 1.1.2026"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "currency": "EUR",
+      "rate": 0.55,
+      "when": {
+        "carrier_type": "passenger",
+        "flight": [
+          "domestic",
+          "EEA"
+        ],
+        "pax_type": "transfer"
+      },
+      "source_note": "§8.4, пересадочный вылетающий пассажир, подлежащий оплате по §7.4",
+      "valid_from": "2027-01-01",
+      "source": "Finavia’s Decision on Aviation Charges for 2027, 30.10.2026",
+      "source_url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.finavia.fi/sites/default/files/documents/Finavia%C2%B4s%20Pricing%20Decision%20on%202027%20Airport%20Charges.pdf",
+        "where": "решение Finavia от 30.10.2026, стр. 1",
+        "quote": "Finavia’s airport charges that apply starting from 1.1.2027."
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

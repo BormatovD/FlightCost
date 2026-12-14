@@ -1,0 +1,98 @@
+{
+  "icao": "MMEP",
+  "valid_from": "2026-11-01",
+  "source": "Grupo Aeroportuario Turístico Mexicano, p. 1, Servicio de revisión de pasajeros por pasajero en abordaje (TPQ, MMEP)",
+  "source_url": "https://www.gatm.gob.mx/files/Tarifas_GATM_TPQ_SAE_2026.pdf",
+  "publisher": "Grupo Aeroportuario Turístico Mexicano",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Amado Nervo National Airport (TPQ, MMEP). Операторский сбор за досмотр.",
+  "doubts": [
+    "Ставки в MXN без IVA. Сбор за досмотр выставляется перевозчику по числу облагаемых вылетающих пассажиров.",
+    "Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа.",
+    "Терминальный сбор TUA относится к билету.",
+    "Для обычного и дополнительного времени действуют одинаковые ставки досмотра."
+  ],
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario Turístico Mexicano, p. 1, Servicio de revisión de pasajeros por pasajero en abordaje (TPQ, MMEP)",
+      "source_url": "https://www.gatm.gob.mx/files/Tarifas_GATM_TPQ_SAE_2026.pdf",
+      "valid_from": "2026-11-01",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.gatm.gob.mx/files/Tarifas_GATM_TPQ_SAE_2026.pdf",
+        "where": "Страница 1, заголовок таблицы",
+        "quote": "1° de noviembre de 2026"
+      },
+      "rate": 6.49,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Nacional). MXN за каждого облагаемого пассажира без IVA. Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа. Применяется к числу, указанному в pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario Turístico Mexicano, p. 1, Servicio de revisión de pasajeros por pasajero en abordaje (TPQ, MMEP)",
+      "source_url": "https://www.gatm.gob.mx/files/Tarifas_GATM_TPQ_SAE_2026.pdf",
+      "valid_from": "2026-11-01",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.gatm.gob.mx/files/Tarifas_GATM_TPQ_SAE_2026.pdf",
+        "where": "Страница 1, заголовок таблицы",
+        "quote": "1° de noviembre de 2026"
+      },
+      "rate": 6.49,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": [
+          "INTL",
+          "EEA"
+        ]
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Internacional). MXN за каждого облагаемого пассажира без IVA. Из манифеста исключены транзитные пассажиры и дети в возрасте до двух лет по определению тарифа. Применяется к числу, указанному в pfc_pax."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://sidofqa.segob.gob.mx/notas/getNewsletter/23-12-2025/Matutina/324806#page=338",
+      "where": "Регистрация действующих условий в DOF, раздел E, исключение транзитных пассажиров и детей до двух лет."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила посадки для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила стоянки для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Для расчёта досмотра укажите подтверждённое число облагаемых пассажиров и, где требуется, режим работы аэропорта."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила обслуживания маломобильных пассажиров для сценария."
+    }
+  ]
+}

@@ -1,0 +1,952 @@
+{
+  "organizations": [
+    {
+      "slug": "de-havilland-canada",
+      "name": "De Havilland Canada",
+      "category": "manufacturers",
+      "scope": "Гражданские программы De Havilland Aircraft of Canada Limited.",
+      "aliases": [
+        "DHC",
+        "De Havilland Aircraft of Canada"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "slug": "aeroflot-group",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидация МСФО.",
+      "scope_key": "aeroflot-group",
+      "currency": "RUB",
+      "source": {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+        "locator": "Profit and Loss, OCI!Q16 (колонка 2023)"
+      },
+      "values": {
+        "operating_expense": 429941000000,
+        "traffic_revenue": 596579000000,
+        "cask_ex_fuel": 1.4947342689600216,
+        "fuel_expense": 219172000000,
+        "fuel_mass": 2941554.282,
+        "employees": 31490,
+        "operating_expense_before_other_income": 624750000000
+      },
+      "definitions": {
+        "operating_expense": "Операционные расходы МСФО после зачёта прочих операционных доходов и расходов нетто.",
+        "traffic_revenue": "Общая выручка от перевозок по МСФО, включает пассажирские и грузовые перевозки.",
+        "cask_ex_fuel": "Публикуемый CASK без топлива с зачётом прочих операционных доходов. Абсолютное значение расходов в рублях на кресло-километр.",
+        "fuel_expense": "Расходы на авиационный керосин, стоимость в отчётном периоде.",
+        "fuel_mass": "Общий объём потребленного авиатоплива для перевозок Группы «Аэрофлот».",
+        "employees": "Численность персонала группы, включая неавиационные предприятия, как раскрыто в справочнике.",
+        "operating_expense_before_other_income": "Валовые операционные расходы до зачёта прочих операционных доходов и расходов нетто."
+      },
+      "metric_sources": {
+        "traffic_revenue": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Profit and Loss, OCI!Q8 (колонка 2023)"
+        },
+        "cask_ex_fuel": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "RASK-CASK!Q118 (колонка 2023)"
+        },
+        "fuel_expense": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "RASK-CASK!Q92 (колонка 2023)"
+        },
+        "fuel_mass": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Fuel Consumption!Q8 (колонка 2023)"
+        },
+        "employees": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Headcount!Q13 (колонка 2023)"
+        },
+        "operating_expense_before_other_income": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Profit and Loss, OCI!Q12:Q14"
+        }
+      }
+    },
+    {
+      "slug": "aeroflot-group",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидация МСФО.",
+      "scope_key": "aeroflot-group",
+      "currency": "RUB",
+      "source": {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+        "locator": "Profit and Loss, OCI!R16 (колонка 2024)"
+      },
+      "values": {
+        "operating_expense": 757248000000,
+        "traffic_revenue": 838980000000,
+        "cask_ex_fuel": 2.725694190361066,
+        "fuel_expense": 303877000000,
+        "fuel_mass": 3522246.0,
+        "employees": 33253,
+        "operating_expense_before_other_income": 796033000000
+      },
+      "definitions": {
+        "operating_expense": "Операционные расходы МСФО после зачёта прочих операционных доходов и расходов нетто.",
+        "traffic_revenue": "Общая выручка от перевозок по МСФО, включает пассажирские и грузовые перевозки.",
+        "cask_ex_fuel": "Публикуемый CASK без топлива с зачётом прочих операционных доходов. Абсолютное значение расходов в рублях на кресло-километр.",
+        "fuel_expense": "Расходы на авиационный керосин, стоимость в отчётном периоде.",
+        "fuel_mass": "Общий объём потребленного авиатоплива для перевозок Группы «Аэрофлот».",
+        "employees": "Численность персонала группы, включая неавиационные предприятия, как раскрыто в справочнике.",
+        "operating_expense_before_other_income": "Валовые операционные расходы до зачёта прочих операционных доходов и расходов нетто."
+      },
+      "metric_sources": {
+        "traffic_revenue": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Profit and Loss, OCI!R8 (колонка 2024)"
+        },
+        "cask_ex_fuel": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "RASK-CASK!R118 (колонка 2024)"
+        },
+        "fuel_expense": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "RASK-CASK!R92 (колонка 2024)"
+        },
+        "fuel_mass": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Fuel Consumption!R8 (колонка 2024)"
+        },
+        "employees": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Headcount!R13 (колонка 2024)"
+        },
+        "operating_expense_before_other_income": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Profit and Loss, OCI!R12:R14"
+        }
+      }
+    },
+    {
+      "slug": "aeroflot-group",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Группа «Аэрофлот» (Аэрофлот, Россия, Победа), консолидация МСФО.",
+      "scope_key": "aeroflot-group",
+      "currency": "RUB",
+      "source": {
+        "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+        "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+        "locator": "Profit and Loss, OCI!S16 (колонка 2025)"
+      },
+      "values": {
+        "operating_expense": 763623000000,
+        "traffic_revenue": 881329000000,
+        "cask_ex_fuel": 2.690729106437999
+      },
+      "definitions": {
+        "operating_expense": "Операционные расходы МСФО после зачёта прочих операционных доходов и расходов нетто.",
+        "traffic_revenue": "Общая выручка от перевозок по МСФО, включает пассажирские и грузовые перевозки.",
+        "cask_ex_fuel": "Публикуемый CASK без топлива с зачётом прочих операционных доходов. Абсолютное значение расходов в рублях на кресло-километр."
+      },
+      "metric_sources": {
+        "traffic_revenue": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "Profit and Loss, OCI!S8 (колонка 2025)"
+        },
+        "cask_ex_fuel": {
+          "url": "https://ir.aeroflot.ru/fileadmin/user_upload/files/mfso2026/2026-08__Databook_Aeroflot_RUS.xlsx",
+          "title": "Аэрофлот, Справочник аналитика, редакция от 31 августа 2026",
+          "locator": "RASK-CASK!S118 (колонка 2025)"
+        }
+      }
+    },
+    {
+      "slug": "s7-airlines",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "АО «Авиакомпания „Сибирь“», отдельное юридическое лицо, ИНН 5448100656, бухгалтерская (финансовая) отчетность по РСБУ.",
+      "scope_key": "s7-airlines",
+      "currency": "RUB",
+      "source": {
+        "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024#page=4",
+        "title": "ФНС России, выписка ГИР БО по отчетности АО «Авиакомпания „Сибирь“» за 2024",
+        "locator": "ОФР 0710002, стр. 4, строка 2110, колонка 2023 г."
+      },
+      "values": {
+        "revenue": 186541662000,
+        "operating_profit": 9631215000,
+        "operating_expense": 176910447000,
+        "operating_margin": 5.163036984199272,
+        "net_profit": 20965539000
+      },
+      "definitions": {
+        "revenue": "Вся выручка юрлица по строке 2110 РСБУ.",
+        "operating_profit": "Прибыль от продаж, строка 2200 РСБУ. Отдельная методика от операционной прибыли МСФО.",
+        "operating_expense": "Сумма себестоимости продаж, коммерческих и управленческих расходов по РСБУ. Не брать в числитель CASK вместе с ASK из SASB.",
+        "operating_margin": "Рентабельность продаж по РСБУ, отдельна от операционной маржи по МСФО.",
+        "net_profit": "Чистая прибыль юрлица, строка 2400 РСБУ."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-ras-entity",
+        "operating_profit": "airline-ras-sales-profit",
+        "operating_expense": "airline-ras-sales-op-expense",
+        "operating_margin": "airline-ras-sales-profit",
+        "net_profit": "airline-ras-entity"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024#page=4",
+          "title": "ФНС России, выписка ГИР БО по отчетности АО «Авиакомпания „Сибирь“» за 2024",
+          "locator": "ОФР 0710002, стр. 4, строка 2200, колонка 2023 г."
+        },
+        "operating_expense": {
+          "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024#page=4",
+          "title": "ФНС России, выписка ГИР БО по отчетности АО «Авиакомпания „Сибирь“» за 2024",
+          "locator": "ОФР 0710002, стр. 4, строка 2120/2210/2220, колонка 2023 г."
+        },
+        "operating_margin": {
+          "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024#page=4",
+          "title": "ФНС России, выписка ГИР БО по отчетности АО «Авиакомпания „Сибирь“» за 2024",
+          "locator": "ОФР 0710002, стр. 4, строка 2200/2110, колонка 2023 г."
+        },
+        "net_profit": {
+          "url": "https://bo.nalog.gov.ru/download/bfo/pdf/5986825?detailId=52264173&period=2024#page=4",
+          "title": "ФНС России, выписка ГИР БО по отчетности АО «Авиакомпания „Сибирь“» за 2024",
+          "locator": "ОФР 0710002, стр. 4, строка 2400, колонка 2023 г."
+        }
+      }
+    },
+    {
+      "slug": "s7-airlines",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "АО «Авиакомпания „Сибирь“», отдельное юридическое лицо, ИНН 5448100656, бухгалтерская (финансовая) отчетность по РСБУ.",
+      "scope_key": "s7-airlines",
+      "currency": "RUB",
+      "source": {
+        "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+        "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+        "locator": "КНД 0710099, ОФР 0710002, строка 2110, колонка 2024 г. Сравнительные данные в форме за 2025 год."
+      },
+      "values": {
+        "revenue": 188067891000,
+        "operating_profit": 24913544000,
+        "operating_expense": 163154347000,
+        "operating_margin": 13.24710128216411,
+        "net_profit": 13391497000
+      },
+      "definitions": {
+        "revenue": "Вся выручка юрлица по строке 2110 РСБУ.",
+        "operating_profit": "Прибыль от продаж, строка 2200 РСБУ. Отдельная методика от операционной прибыли МСФО.",
+        "operating_expense": "Сумма себестоимости продаж, коммерческих и управленческих расходов по РСБУ. Не брать в числитель CASK вместе с ASK из SASB.",
+        "operating_margin": "Рентабельность продаж по РСБУ, отдельна от операционной маржи по МСФО.",
+        "net_profit": "Чистая прибыль юрлица, строка 2400 РСБУ."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-ras-entity",
+        "operating_profit": "airline-ras-sales-profit",
+        "operating_expense": "airline-ras-sales-op-expense",
+        "operating_margin": "airline-ras-sales-profit",
+        "net_profit": "airline-ras-entity"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2200, колонка 2024 г. Сравнительные данные в форме за 2025 год."
+        },
+        "operating_expense": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2120/2210/2220, колонка 2024 г. Сравнительные данные в форме за 2025 год."
+        },
+        "operating_margin": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2200/2110, колонка 2024 г. Сравнительные данные в форме за 2025 год."
+        },
+        "net_profit": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2400, колонка 2024 г. Сравнительные данные в форме за 2025 год."
+        }
+      }
+    },
+    {
+      "slug": "s7-airlines",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "АО «Авиакомпания „Сибирь“», отдельное юридическое лицо, ИНН 5448100656, бухгалтерская (финансовая) отчетность по РСБУ.",
+      "scope_key": "s7-airlines",
+      "currency": "RUB",
+      "source": {
+        "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+        "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+        "locator": "КНД 0710099, ОФР 0710002, строка 2200, колонка 2025 г."
+      },
+      "values": {
+        "operating_profit": 23615522000,
+        "operating_margin": 11.337991013759293,
+        "net_profit": 51830499000
+      },
+      "definitions": {
+        "operating_profit": "Прибыль от продаж, строка 2200 РСБУ. Отдельная методика от операционной прибыли МСФО.",
+        "operating_margin": "Рентабельность продаж по РСБУ, отдельна от операционной маржи по МСФО.",
+        "net_profit": "Чистая прибыль юрлица, строка 2400 РСБУ."
+      },
+      "benchmark_groups": {
+        "operating_profit": "airline-ras-sales-profit",
+        "operating_margin": "airline-ras-sales-profit",
+        "net_profit": "airline-ras-entity"
+      },
+      "metric_sources": {
+        "operating_margin": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2200/2110, колонка 2025 г."
+        },
+        "net_profit": {
+          "url": "https://bo.nalog.gov.ru/organizations-card/5986825",
+          "title": "ФНС России, ГИР БО, отчётность АО «Авиакомпания „Сибирь“» за 2025",
+          "locator": "КНД 0710099, ОФР 0710002, строка 2400, колонка 2025 г."
+        }
+      }
+    },
+    {
+      "slug": "air-canada",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Air Canada consolidated including Aeroplan, Rouge, Air Canada Vacations and cargo. Operating statistics include third-party Air Canada Express CPA operators, including Jazz and PAL, under footnote 4; those operators are not acquired subsidiaries. Group financial costs include freighters, vacation packages and capacity-purchase fees.",
+      "scope_key": "air-canada",
+      "currency": "CAD",
+      "source": {
+        "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+        "title": "Air Canada Annual Report 2025",
+        "locator": "PDF p. 53, MD&A §10 Annual information, 2023 full-year column"
+      },
+      "values": {
+        "revenue": 21833000000,
+        "operating_expense": 19554000000,
+        "operating_profit": 2279000000,
+        "net_profit": 2276000000,
+        "adjusted_ebitda": 3982000000,
+        "operating_margin": 10.438327302706911,
+        "ebitda": 3982000000,
+        "fuel_expense": 5318000000,
+        "capacity_ask": 159344368128,
+        "traffic_rpk": 138084933888,
+        "passengers": 44790000,
+        "load_factor": 86.7,
+        "depreciation": 1703000000
+      },
+      "definitions": {
+        "revenue": "Operating revenues",
+        "operating_expense": "Operating expenses",
+        "operating_profit": "Operating income",
+        "net_profit": "Group net income after income taxes",
+        "adjusted_ebitda": "Company non-GAAP adjusted EBITDA, reconciled from operating income before depreciation, amortization, impairment and other issuer adjustments",
+        "operating_margin": "Consolidated operating income ÷ consolidated operating revenue × 100",
+        "ebitda": "Consolidated operating income plus depreciation and amortization, before issuer adjustments; impairment charges zero",
+        "fuel_expense": "Aircraft fuel expense; deduction presented as a negative in reconciliation",
+        "capacity_ask": "Available seat kilometres including third-party CPA operations",
+        "traffic_rpk": "Revenue passenger kilometres including third-party CPA operations",
+        "passengers": "Revenue passengers, counted on a flight-number basis; includes third-party capacity purchase",
+        "load_factor": "Passenger load factor, RPM/ASM including third-party CPA operations; issuer-rounded",
+        "depreciation": "Reported depreciation and amortization, including right-of-use assets. No asset impairment charge was reported for the year."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "net_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "load_factor": "passenger-distance-load"
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Non-GAAP Financial Measures, Adjusted EBITDA and Adjusted EBITDA Margin reconciliation, Full Year 2023 column, rendered lines 133–139; zero impairment lines 105–108"
+        },
+        "fuel_expense": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Adjusted CASM reconciliation, Full Year 2023 column, lines 118–123"
+        },
+        "capacity_ask": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Operating Statistics, Full Year 2023 column, rendered line 289 and footnote 4"
+        },
+        "traffic_rpk": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Operating Statistics, Full Year 2023 column, rendered line 288 and footnote 4"
+        },
+        "passengers": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Operating Statistics, Full Year 2023 column, rendered line 303 and footnotes 4 and 7"
+        },
+        "load_factor": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Operating Statistics, Full Year 2023 column, rendered line 290 and footnote 4"
+        },
+        "depreciation": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Non-GAAP Financial Measures, Adjusted EBITDA and Adjusted EBITDA Margin reconciliation, Full Year 2023 column, rendered lines 133–139; zero impairment lines 105–108"
+        }
+      }
+    },
+    {
+      "slug": "air-canada",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Air Canada consolidated including Aeroplan, Rouge, Air Canada Vacations and cargo. Operating statistics include third-party Air Canada Express CPA operators, including Jazz and PAL, under footnote 4; those operators are not acquired subsidiaries. Group financial costs include freighters, vacation packages and capacity-purchase fees.",
+      "scope_key": "air-canada",
+      "currency": "CAD",
+      "source": {
+        "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+        "title": "Air Canada Annual Report 2025",
+        "locator": "PDF p. 53, MD&A §10 Annual information, 2024 full-year column"
+      },
+      "values": {
+        "revenue": 22255000000,
+        "operating_expense": 20992000000,
+        "operating_profit": 1263000000,
+        "net_profit": 1720000000,
+        "adjusted_ebitda": 3586000000,
+        "operating_margin": 5.675129184452932,
+        "fuel_expense": 5118000000,
+        "staff_expense": 4880000000,
+        "maintenance_expense": 1237000000,
+        "capacity_ask": 167984936064,
+        "traffic_rpk": 142657080192,
+        "passengers": 45886000,
+        "load_factor": 84.9,
+        "fleet_size": 354,
+        "rask": 0.13248211727461767,
+        "cask": 0.12496358597298468,
+        "cask_ex_fuel": 0.09449656839439591,
+        "ebitda": 3062000000,
+        "depreciation": 1799000000
+      },
+      "definitions": {
+        "revenue": "Operating revenues",
+        "operating_expense": "Operating expenses",
+        "operating_profit": "Operating income",
+        "net_profit": "Group net income after income taxes",
+        "adjusted_ebitda": "Company non-GAAP adjusted EBITDA, reconciled from operating income before depreciation, amortization, impairment and other issuer adjustments",
+        "operating_margin": "Consolidated operating income ÷ consolidated operating revenue × 100",
+        "fuel_expense": "Aircraft fuel",
+        "staff_expense": "Wages, salaries and benefits",
+        "maintenance_expense": "Aircraft maintenance",
+        "capacity_ask": "Available seat kilometres including third-party CPA operations; 1 statute mile = 1.609344 km",
+        "traffic_rpk": "Revenue passenger kilometres including third-party CPA operations; 1 statute mile = 1.609344 km",
+        "passengers": "Revenue passengers carried, counted by flight number (not by itinerary or by leg), includes CPA",
+        "load_factor": "Passenger load factor, RPM/ASM, including CPA; issuer-rounded",
+        "fleet_size": "Aircraft in operating fleet at period end, including aircraft operated by third-party CPA carriers",
+        "rask": "Total group operating revenue, including cargo and other revenue, divided by network ASK including CPA",
+        "cask": "Total group operating expenses, including freighters and vacation packages, divided by network ASK including CPA",
+        "cask_ex_fuel": "Consolidated operating expenses less aircraft fuel divided by network ASK including CPA, without the other exclusions in adjusted CASM",
+        "ebitda": "Consolidated operating income plus depreciation and amortization, before issuer adjustments; impairment charges zero",
+        "depreciation": "Reported depreciation and amortization, including right-of-use assets. No asset impairment charge was reported for the year."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "net_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "load_factor": "passenger-distance-load"
+      },
+      "metric_sources": {
+        "fuel_expense": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations, 2024 full-year column"
+        },
+        "staff_expense": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations, 2024 full-year column"
+        },
+        "maintenance_expense": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations, 2024 full-year column"
+        },
+        "capacity_ask": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2024 full-year column"
+        },
+        "traffic_rpk": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2024 full-year column"
+        },
+        "passengers": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2024 full-year column"
+        },
+        "load_factor": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2024 full-year column"
+        },
+        "fleet_size": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2024 full-year column"
+        },
+        "rask": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2024 full-year column"
+        },
+        "cask": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2024 full-year column"
+        },
+        "cask_ex_fuel": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2024 full-year column"
+        },
+        "ebitda": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Non-GAAP Financial Measures, Adjusted EBITDA and Adjusted EBITDA Margin reconciliation, Full Year 2024 column, rendered lines 133–139; zero impairment lines 105–108"
+        },
+        "depreciation": {
+          "url": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2024-financial-results/",
+          "title": "Air Canada Reports Fourth Quarter and Full Year 2024 Financial Results",
+          "locator": "Non-GAAP Financial Measures, Adjusted EBITDA and Adjusted EBITDA Margin reconciliation, Full Year 2024 column, rendered lines 133–139; zero impairment lines 105–108"
+        }
+      }
+    },
+    {
+      "slug": "air-canada",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Air Canada consolidated including Aeroplan, Rouge, Air Canada Vacations and cargo. Operating statistics include third-party Air Canada Express CPA operators, including Jazz and PAL, under footnote 4; those operators are not acquired subsidiaries. Group financial costs include freighters, vacation packages and capacity-purchase fees.",
+      "scope_key": "air-canada",
+      "currency": "CAD",
+      "source": {
+        "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+        "title": "Air Canada Annual Report 2025",
+        "locator": "PDF p. 53, MD&A §10 Annual information, 2025 full-year column"
+      },
+      "values": {
+        "revenue": 22372000000,
+        "operating_profit": 918000000,
+        "net_profit": 644000000,
+        "adjusted_ebitda": 3124000000,
+        "operating_margin": 4.103343465045593,
+        "staff_expense": 5005000000,
+        "maintenance_expense": 1343000000,
+        "load_factor": 84.6,
+        "fleet_size": 353,
+        "rask": 0.13217445673582479,
+        "cask": 0.1267508848028958,
+        "cask_ex_fuel": 0.09879999284789906,
+        "ebitda": 2930000000,
+        "depreciation": 2012000000
+      },
+      "definitions": {
+        "revenue": "Operating revenues",
+        "operating_profit": "Operating income",
+        "net_profit": "Group net income after income taxes",
+        "adjusted_ebitda": "Company non-GAAP adjusted EBITDA, reconciled from operating income before depreciation, amortization, impairment and other issuer adjustments",
+        "operating_margin": "Consolidated operating income ÷ consolidated operating revenue × 100",
+        "staff_expense": "Wages, salaries and benefits",
+        "maintenance_expense": "Aircraft maintenance",
+        "load_factor": "Passenger load factor, RPM/ASM, including CPA; issuer-rounded",
+        "fleet_size": "Aircraft in operating fleet at period end, including aircraft operated by third-party CPA carriers",
+        "rask": "Total group operating revenue, including cargo and other revenue, divided by network ASK including CPA",
+        "cask": "Total group operating expenses, including freighters and vacation packages, divided by network ASK including CPA",
+        "cask_ex_fuel": "Consolidated operating expenses less aircraft fuel divided by network ASK including CPA, without the other exclusions in adjusted CASM",
+        "ebitda": "Consolidated operating income plus depreciation and amortization, before issuer adjustments; impairment charges zero",
+        "depreciation": "Reported depreciation and amortization, including right-of-use assets. No asset impairment charge was reported for the year."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "net_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "load_factor": "passenger-distance-load"
+      },
+      "metric_sources": {
+        "staff_expense": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations, 2025 full-year column"
+        },
+        "maintenance_expense": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations, 2025 full-year column"
+        },
+        "load_factor": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2025 full-year column"
+        },
+        "fleet_size": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 26, MD&A §1 Highlights, Operating Statistics, 2025 full-year column"
+        },
+        "rask": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2025 full-year column"
+        },
+        "cask": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2025 full-year column"
+        },
+        "cask_ex_fuel": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF p. 81, Consolidated Statements of Operations; p. 26 network operating statistics, 2025 full-year column"
+        },
+        "ebitda": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF pp. 69–70, MD&A §20 Non-GAAP Financial Measures, no impairment statement and Adjusted EBITDA reconciliation, Full Year 2025 column; p.81 consolidated statement"
+        },
+        "depreciation": {
+          "url": "https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf",
+          "title": "Air Canada Annual Report 2025",
+          "locator": "PDF pp. 69–70, MD&A §20 Non-GAAP Financial Measures, no impairment statement and Adjusted EBITDA reconciliation, Full Year 2025 column; p.81 consolidated statement"
+        }
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "currency": "EUR",
+      "scope": "Finnair Group consolidated IFRS. Includes travel services and wet-lease-out operations.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+        "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+        "locator": "PDF p. 27, Consolidated income statement, annual column"
+      },
+      "metric_sources": {
+        "depreciation": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 33, note 7, Depreciation and impairment, annual Depreciation line"
+        },
+        "ebitda": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF pp. 27 and 33, annual Operating result and note 7 annual Depreciation"
+        },
+        "adjusted_ebitda": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 11, annual Comparable EBITDA"
+        }
+      },
+      "values": {
+        "revenue": 2988500000,
+        "operating_profit": 191400000,
+        "operating_margin": 6.404550777982266,
+        "net_profit": 254300000,
+        "depreciation": 332600000,
+        "ebitda": 524000000,
+        "adjusted_ebitda": 516500000,
+        "operating_expense": 2927600000,
+        "fuel_expense": 898900000,
+        "staff_expense": 498100000,
+        "maintenance_expense": 200100000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated revenue, including travel services.",
+        "operating_profit": "Reported consolidated operating result before financial items and taxes.",
+        "operating_margin": "Reported operating result divided by revenue × 100.",
+        "net_profit": "Reported profit for the period after corporate income tax.",
+        "depreciation": "Reported depreciation including right-of-use assets, excluding separately reported impairment. Positive expense.",
+        "ebitda": "Calculated EBITDA: reported operating result (€191.4m) plus depreciation (€332.6m). Impairment remains in the operating result. The calculation uses rounded published amounts.",
+        "adjusted_ebitda": "Issuer's Comparable EBITDA alternative performance measure. Reconciles to the comparable operating result plus depreciation.",
+        "operating_expense": "Calculated total operating expenses, positive: reported revenue (€2988.5m) plus other operating income (€130.5m) less reported operating result (€191.4m). The calculation uses rounded published amounts.",
+        "fuel_expense": "Reported fuel costs including hedging and emission costs, expressed as a positive expense.",
+        "staff_expense": "Reported staff and other crew-related costs, including leased and outsourced crew, expressed as a positive expense.",
+        "maintenance_expense": "Reported aircraft materials and overhaul costs, expressed as a positive expense."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-group"
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Finnair Group reported traffic. ASK excludes wet-lease-out capacity.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+        "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+        "locator": "PDF p. 23, key figures, annual Traffic columns"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 9, annual passenger revenue and traffic data by area, Total row"
+        },
+        "traffic_rpk": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 9, annual passenger revenue and traffic data by area, Total row"
+        }
+      },
+      "values": {
+        "passengers": 10983000,
+        "flights": 101201,
+        "capacity_ask": 36154500000,
+        "traffic_rpk": 27626400000,
+        "load_factor": 76.4
+      },
+      "definitions": {
+        "passengers": "Passengers in the annual traffic table, converted from the published thousands to passenger counts.",
+        "flights": "Number of flights from the annual traffic table.",
+        "capacity_ask": "Available seat-kilometres excluding wet-lease-out capacity, based on great-circle distances.",
+        "traffic_rpk": "Revenue passenger-kilometres based on great-circle distances, from the annual traffic totals.",
+        "load_factor": "Passenger load factor as published, equal to revenue passenger-kilometres divided by available seat-kilometres."
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "currency": "EUR",
+      "scope": "Finnair Group consolidated IFRS. Includes travel services and wet-lease-out operations.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+        "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+        "locator": "PDF p. 27, Consolidated income statement, annual column"
+      },
+      "metric_sources": {
+        "depreciation": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 33, note 7, Depreciation and impairment, annual Depreciation line"
+        },
+        "ebitda": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF pp. 27 and 33, annual Operating result and note 7 annual Depreciation"
+        },
+        "adjusted_ebitda": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 11, annual Comparable EBITDA"
+        }
+      },
+      "values": {
+        "revenue": 3048800000,
+        "operating_profit": 114200000,
+        "operating_margin": 3.7457360272894253,
+        "net_profit": 37000000,
+        "depreciation": 329500000,
+        "ebitda": 443700000,
+        "adjusted_ebitda": 480900000,
+        "operating_expense": 3074600000,
+        "fuel_expense": 894400000,
+        "staff_expense": 559500000,
+        "maintenance_expense": 223000000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated revenue, including travel services.",
+        "operating_profit": "Reported consolidated operating result before financial items and taxes.",
+        "operating_margin": "Reported operating result divided by revenue × 100.",
+        "net_profit": "Reported profit for the period after corporate income tax.",
+        "depreciation": "Reported depreciation including right-of-use assets, excluding separately reported impairment. Positive expense.",
+        "ebitda": "Calculated EBITDA: reported operating result (€114.2m) plus depreciation (€329.5m). Impairment remains in the operating result. The calculation uses rounded published amounts.",
+        "adjusted_ebitda": "Issuer's Comparable EBITDA alternative performance measure. Reconciles to the comparable operating result plus depreciation.",
+        "operating_expense": "Calculated total operating expenses, positive: reported revenue (€3048.8m) plus other operating income (€140.0m) less reported operating result (€114.2m). The calculation uses rounded published amounts.",
+        "fuel_expense": "Reported fuel costs including hedging and emission costs, expressed as a positive expense.",
+        "staff_expense": "Reported staff and other crew-related costs, including leased and outsourced crew, expressed as a positive expense.",
+        "maintenance_expense": "Reported aircraft materials and overhaul costs, expressed as a positive expense."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-group"
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Finnair Group reported traffic. ASK excludes wet-lease-out capacity.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+        "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+        "locator": "PDF p. 23, key figures, annual Traffic columns"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 9, annual passenger revenue and traffic data by area, Total row"
+        },
+        "traffic_rpk": {
+          "url": "https://mb.cision.com/Main/3718/4104971/3263146.pdf",
+          "title": "Finnair Group Financial Statements Release 2024 (13 February 2025)",
+          "locator": "PDF p. 9, annual passenger revenue and traffic data by area, Total row"
+        }
+      },
+      "values": {
+        "passengers": 11654000,
+        "flights": 111722,
+        "capacity_ask": 38259300000,
+        "traffic_rpk": 29000200000,
+        "load_factor": 75.8
+      },
+      "definitions": {
+        "passengers": "Passengers in the annual traffic table, converted from the published thousands to passenger counts.",
+        "flights": "Number of flights from the annual traffic table.",
+        "capacity_ask": "Available seat-kilometres excluding wet-lease-out capacity, based on great-circle distances.",
+        "traffic_rpk": "Revenue passenger-kilometres based on great-circle distances, from the annual traffic totals.",
+        "load_factor": "Passenger load factor as published, equal to revenue passenger-kilometres divided by available seat-kilometres."
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "currency": "EUR",
+      "scope": "Finnair Group consolidated IFRS. Includes travel services and wet-lease-out operations.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+        "title": "Finnair Group Financial Statements Release 2025 (11 February 2026)",
+        "locator": "PDF p. 27, Consolidated income statement, annual column"
+      },
+      "metric_sources": {
+        "depreciation": {
+          "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+          "title": "Finnair Group Financial Statements Release 2025 (11 February 2026)",
+          "locator": "PDF p. 33, note 7, Depreciation and impairment, annual Depreciation line"
+        },
+        "ebitda": {
+          "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+          "title": "Finnair Group Financial Statements Release 2025 (11 February 2026)",
+          "locator": "PDF pp. 27 and 33, annual Operating result and note 7 annual Depreciation"
+        },
+        "adjusted_ebitda": {
+          "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+          "title": "Finnair Group Financial Statements Release 2025 (11 February 2026)",
+          "locator": "PDF p. 13, annual Comparable EBITDA"
+        }
+      },
+      "values": {
+        "revenue": 3106200000,
+        "operating_profit": 64200000,
+        "operating_margin": 2.0668340737879083,
+        "net_profit": 18400000,
+        "depreciation": 343600000,
+        "ebitda": 407800000,
+        "adjusted_ebitda": 403700000,
+        "staff_expense": 568100000,
+        "maintenance_expense": 212100000
+      },
+      "definitions": {
+        "revenue": "Reported consolidated revenue, including travel services.",
+        "operating_profit": "Reported consolidated operating result before financial items and taxes.",
+        "operating_margin": "Reported operating result divided by revenue × 100.",
+        "net_profit": "Reported profit for the period after corporate income tax.",
+        "depreciation": "Reported depreciation including right-of-use assets, excluding separately reported impairment. Positive expense.",
+        "ebitda": "Calculated EBITDA: reported operating result (€64.2m) plus depreciation (€343.6m). Impairment remains in the operating result. The calculation uses rounded published amounts.",
+        "adjusted_ebitda": "Issuer's Comparable EBITDA alternative performance measure. Reconciles to the comparable operating result plus depreciation.",
+        "staff_expense": "Reported staff and other crew-related costs, including leased and outsourced crew, expressed as a positive expense.",
+        "maintenance_expense": "Reported aircraft materials and overhaul costs, expressed as a positive expense."
+      },
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-group"
+      }
+    },
+    {
+      "slug": "finnair",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Finnair Group reported traffic. ASK excludes wet-lease-out capacity.",
+      "scope_key": "finnair",
+      "source": {
+        "url": "https://investors.finnair.com/files/documents/Finnair%20Q4%202025.pdf",
+        "title": "Finnair Group Financial Statements Release 2025 (11 February 2026)",
+        "locator": "PDF p. 5, key figures, annual Traffic columns"
+      },
+      "metric_sources": {},
+      "values": {
+        "flights": 113281,
+        "load_factor": 76.9
+      },
+      "definitions": {
+        "flights": "Number of flights from the annual traffic table.",
+        "load_factor": "Passenger load factor as published, equal to revenue passenger-kilometres divided by available seat-kilometres."
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "de-havilland-canada",
+      "start": "2026-06-18",
+      "end": "2026-06-18",
+      "period": "snapshot",
+      "family": "Twin Otter Classic 300-G",
+      "scope": "Поставка Twin Otter Classic 300-G авиакомпании Ethiopian Airlines.",
+      "scope_key": "dhc-twin-otter-classic-300-g-ethiopian",
+      "values": {
+        "deliveries": 1
+      },
+      "source": {
+        "url": "https://dehavilland.com/aircraft-sales/de-havilland-canada-delivers-first-twin-otter-classic-300-g-to-ethiopian-airlines/",
+        "title": "De Havilland Canada, поставка первого Twin Otter Classic 300-G Ethiopian Airlines",
+        "locator": "Сообщение от 18 июня 2026 года, первый абзац."
+      },
+      "definitions": {
+        "deliveries": "Отдельная передача первого из двух заказанных самолётов, объявленная производителем 18 июня 2026 года."
+      }
+    }
+  ]
+}

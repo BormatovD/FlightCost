@@ -1,0 +1,342 @@
+{
+  "assignment_id": "lessors-fleet-leading",
+  "status": "partial",
+  "as_of": "2026-11-30",
+  "organizations": [
+    {
+      "slug": "avolon",
+      "name": "Avolon",
+      "category": "lessors",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded.",
+      "site": "https://www.avolon.aero/",
+      "scope_events": [
+        {
+          "url": "https://avolon.aero/news/avolon-completes-castlelake-acquisition",
+          "title": "Avolon completes the acquisition of Castlelake Aviation Limited",
+          "published_at": "2025-01-17",
+          "locator": "Opening paragraphs and post-transaction fleet",
+          "date": "2025-01-17",
+          "detail": "Completed Castlelake Aviation Limited purchase after 2024 year-end. Transaction added 106 aircraft on lease and commitments for 10 new aircraft."
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "slug": "avolon",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period_kind": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "observations": [
+        {
+          "metric": "owned_aircraft",
+          "value": 533,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Owned commercial aircraft at December 31.",
+          "comparability_group": "owned-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+            "title": "Avolon Annual Report & Accounts 2023",
+            "published_at": "2024-02-08",
+            "publisher_page": "https://www.avolon.aero/news/2023-annual-report",
+            "locator": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16",
+            "evidence": "Delivered / Owned: 533"
+          },
+          "reported_value": 533,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "managed_aircraft",
+          "value": 44,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft.",
+          "comparability_group": "managed-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+            "title": "Avolon Annual Report & Accounts 2023",
+            "published_at": "2024-02-08",
+            "publisher_page": "https://www.avolon.aero/news/2023-annual-report",
+            "locator": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16",
+            "evidence": "Delivered / Managed: 44"
+          },
+          "reported_value": 44,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "new_aircraft_commitments",
+          "value": 458,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Binding purchase commitments for NEW aircraft, including sale-leaseback. Excludes pending portfolio acquisitions.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+            "title": "Avolon Annual Report & Accounts 2024",
+            "published_at": "2025-02-13",
+            "publisher_page": "https://avolon.aero/news/annual-report-2024",
+            "locator": "Note 21(A), Capital commitments, p. F-56. Use the calendar-year column.",
+            "evidence": "458 new aircraft purchase commitments"
+          },
+          "reported_value": 458,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "owned_managed_committed_aircraft",
+          "value": 1035,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Issuer's own combined fleet total. The 2024 published total includes 116 pending Castlelake aircraft.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+            "title": "Avolon Annual Report & Accounts 2023",
+            "published_at": "2024-02-08",
+            "publisher_page": "https://www.avolon.aero/news/2023-annual-report",
+            "locator": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16",
+            "evidence": "Portfolio total: 1035"
+          },
+          "reported_value": 1035,
+          "reported_unit": "aircraft"
+        }
+      ]
+    },
+    {
+      "slug": "avolon",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period_kind": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Before the January 2025 Castlelake acquisition. The broader reported portfolio includes 116 pending Castlelake assets as commitments, not delivered aircraft.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "observations": [
+        {
+          "metric": "owned_aircraft",
+          "value": 523,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Owned commercial aircraft at December 31.",
+          "comparability_group": "owned-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+            "title": "Avolon Annual Report & Accounts 2024",
+            "published_at": "2025-02-13",
+            "publisher_page": "https://avolon.aero/news/annual-report-2024",
+            "locator": "Our Fleet p. 8, table totals",
+            "evidence": "Delivered / Owned: 523"
+          },
+          "reported_value": 523,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "managed_aircraft",
+          "value": 35,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft.",
+          "comparability_group": "managed-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+            "title": "Avolon Annual Report & Accounts 2024",
+            "published_at": "2025-02-13",
+            "publisher_page": "https://avolon.aero/news/annual-report-2024",
+            "locator": "Our Fleet p. 8, table totals",
+            "evidence": "Delivered / Managed: 35"
+          },
+          "reported_value": 35,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "new_aircraft_commitments",
+          "value": 455,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Binding purchase commitments for NEW aircraft, including sale-leaseback. Excludes pending portfolio acquisitions.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+            "title": "Avolon Annual Report & Accounts 2024",
+            "published_at": "2025-02-13",
+            "publisher_page": "https://avolon.aero/news/annual-report-2024",
+            "locator": "Note 21(A), Capital commitments, p. F-56. Use the calendar-year column.",
+            "evidence": "455 new aircraft purchase commitments"
+          },
+          "reported_value": 455,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "owned_managed_committed_aircraft",
+          "value": 1129,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Issuer's own combined fleet total. The 2024 published total includes 116 pending Castlelake aircraft.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+            "title": "Avolon Annual Report & Accounts 2024",
+            "published_at": "2025-02-13",
+            "publisher_page": "https://avolon.aero/news/annual-report-2024",
+            "locator": "Our Fleet p. 8, table totals",
+            "evidence": "Portfolio total: 1129"
+          },
+          "reported_value": 1129,
+          "reported_unit": "aircraft"
+        }
+      ]
+    },
+    {
+      "slug": "avolon",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period_kind": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Includes Castlelake Aviation Limited acquired on 17 January 2025.",
+      "scope_key": "avolon-aircraft-post-castlelake",
+      "observations": [
+        {
+          "metric": "owned_aircraft",
+          "value": 596,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Owned commercial aircraft at December 31.",
+          "comparability_group": "owned-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+            "title": "Avolon Annual Report & Accounts 2025",
+            "published_at": "2026-02-12",
+            "publisher_page": "https://www.avolon.aero/newsrooms/2025-annual-report",
+            "locator": "Our Fleet p. 7, table totals",
+            "evidence": "Delivered / Owned: 596"
+          },
+          "reported_value": 596,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "managed_aircraft",
+          "value": 36,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft.",
+          "comparability_group": "managed-commercial-aircraft",
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+            "title": "Avolon Annual Report & Accounts 2025",
+            "published_at": "2026-02-12",
+            "publisher_page": "https://www.avolon.aero/newsrooms/2025-annual-report",
+            "locator": "Our Fleet p. 7, table totals",
+            "evidence": "Delivered / Managed: 36"
+          },
+          "reported_value": 36,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "new_aircraft_commitments",
+          "value": 500,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "New-technology aircraft committed for future delivery. Public annual release does not split direct manufacturer orders and other purchase commitments.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+            "title": "Avolon Annual Report & Accounts 2025",
+            "published_at": "2026-02-12",
+            "publisher_page": "https://www.avolon.aero/newsrooms/2025-annual-report",
+            "locator": "2025 Transaction Highlights p. 6 and Our Fleet p. 7",
+            "evidence": "500 future aircraft commitments; A320neo 335, B737 MAX 117, A330neo 48"
+          },
+          "reported_value": 500,
+          "reported_unit": "aircraft"
+        },
+        {
+          "metric": "owned_managed_committed_aircraft",
+          "value": 1132,
+          "unit": "aircraft",
+          "currency": null,
+          "definition": "Issuer's own combined fleet total. The 2024 published total includes 116 pending Castlelake aircraft.",
+          "comparability_group": null,
+          "source": {
+            "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+            "title": "Avolon Annual Report & Accounts 2025",
+            "published_at": "2026-02-12",
+            "publisher_page": "https://www.avolon.aero/newsrooms/2025-annual-report",
+            "locator": "Our Fleet p. 7, table totals",
+            "evidence": "Portfolio total: 1132"
+          },
+          "reported_value": 1132,
+          "reported_unit": "aircraft"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "slug": "avolon",
+      "metric": "aircraft_on_order",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+        "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf"
+      ],
+      "detail": "Issuer reports purchase obligations/commitments with both manufacturer and third-party contracts or without a contract-channel split. A direct, stand-alone OEM order stock could not be separated."
+    },
+    {
+      "slug": "avolon",
+      "metric": "aircraft_on_order",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+        "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf"
+      ],
+      "detail": "Issuer reports purchase obligations/commitments with both manufacturer and third-party contracts or without a contract-channel split. A direct, stand-alone OEM order stock could not be separated."
+    },
+    {
+      "slug": "avolon",
+      "metric": "aircraft_on_order",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "reason": "scope_mismatch",
+      "attempted_sources": [
+        "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+        "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf"
+      ],
+      "detail": "Issuer reports purchase obligations/commitments with both manufacturer and third-party contracts or without a contract-channel split. A direct, stand-alone OEM order stock could not be separated."
+    }
+  ],
+  "search_log": [
+    {
+      "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+      "status": "opened",
+      "result": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16"
+    },
+    {
+      "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+      "status": "opened",
+      "result": "Our Fleet p. 8, table totals"
+    },
+    {
+      "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+      "status": "opened",
+      "result": "Our Fleet p. 7, table totals"
+    },
+    {
+      "url": "https://avolon.aero/news/avolon-completes-castlelake-acquisition",
+      "status": "opened",
+      "result": "Verified January 2025 closing and distinction between 106 delivered and 10 committed aircraft."
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-02-13/1224979123.PDF",
+      "status": "opened",
+      "result": "Bohai Leasing's regulatory filing about Avolon corroborates the 2025 fleet split."
+    }
+  ],
+  "review_notes": [
+    "Only Avolon was assigned in this pilot. Other targets in lessors-fleet-leading remain open.",
+    "The separate purchase-commitments observations preserve the reported facts without placing Avolon's order stock in the comparable aircraft_on_order benchmark.",
+    "Totals reconcile: 533 + 44 + 458 = 1,035; 523 + 35 + 455 + 116 pending Castlelake = 1,129; 596 + 36 + 500 = 1,132."
+  ]
+}

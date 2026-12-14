@@ -1,0 +1,466 @@
+{
+  "icao": "OODQ",
+  "valid_from": "2026-07-13",
+  "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+  "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+  "publisher": "Civil Aviation Authority of Oman",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "Duqm International Airport (DQM, OODQ).",
+  "rules": [
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 0,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          -1,
+          2
+        ]
+      },
+      "source_note": "Первые два часа на удалённой стоянке без отдельного сбора.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 13.54,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          2,
+          6
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 43.78,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          2,
+          6
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 27.08,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          6,
+          10
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 87.56,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          6,
+          10
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 40.62,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          10,
+          14
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 131.34,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          10,
+          14
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 54.16,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          14,
+          18
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 175.12,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          14,
+          18
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 67.7,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          18,
+          22
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 218.9,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          18,
+          22
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 81.24,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          22,
+          26
+        ],
+        "ac_class": [
+          1,
+          2,
+          3
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "OMR",
+      "valid_from": "2026-07-13",
+      "source": "Oman CAA Decision 474/2026, Official Gazette 1656, Article 4 and Annex 1",
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2223#page=7",
+      "date_evidence": {
+        "date": "2026-07-13",
+        "url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+        "where": "Official Gazette 1656, public issue 12 July 2026; Decision Article 3 and Regulation Article 4.",
+        "quote": "Entry into force on the day following publication except Articles 1–3 of the regulation."
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 262.68,
+      "when": {
+        "stand": "apron",
+        "park_h": [
+          22,
+          26
+        ],
+        "ac_class": [
+          4,
+          5,
+          6
+        ]
+      },
+      "source_note": "Удалённая стоянка после двух бесплатных часов. Класс ВС соответствует букве ICAO A–F в порядке 1–6.",
+      "requires_parking_duration": true
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://mjla.gov.om/decisions/ar/1093/show/2223/",
+      "where": "Official Ministry of Justice and Legal Affairs publication record dated 12 July 2026."
+    },
+    {
+      "source_url": "https://www.mjla.gov.om/modules/decisions/download.php?file=2236",
+      "where": "Corrigendum affects airport certificate charges in Annex 11."
+    },
+    {
+      "source_url": "https://www.omanairports.co.om/en/our-airports",
+      "where": "Current Oman Airports airport network and operator scope."
+    },
+    {
+      "source_url": "https://www.omanairports.co.om/pdf/TermsOfService2025-1.pdf#page=9",
+      "where": "Terms of Service Section 1. Operating authority and each airport."
+    },
+    {
+      "source_url": "https://www.omanairports.co.om/pdf/2025_AIRPORT_CHARGES.pdf",
+      "where": "Oman Airports published operational distinction between remote and contact stands."
+    },
+    {
+      "source_url": "https://aim.caa.gov.om/eAIP_Oman/history-en-GB.html",
+      "where": "Current Oman AIRAC amendment 04/26."
+    },
+    {
+      "source_url": "https://www.salamair.com/en/plan/flight-schedule",
+      "where": "Scheduled public passenger service."
+    }
+  ],
+  "doubts": [
+    "Расчёт посадки включает обычные международные рейсы. Для внутренних рейсов возможны индивидуально согласованные льготы.",
+    "Точная стоянка требует указать удалённую площадку, фактическое время до 26 часов и класс A–F при стоянке свыше двух часов.",
+    "Сборы за контактную стоянку, VGDS, пассажирские сборы и аэронавигация находятся вне покрытия."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Точная ставка подтверждена для удалённой площадки при заданной длительности."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "На регулярном внутреннем рейсе возможна согласованная льгота."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "icao": "BGSS",
+  "valid_from": "2026-01-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Greenland Airports, Takster og betalinger, version 1.2/2026, Sisimiut",
+  "publisher": "Greenland Airports",
+  "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "DKK",
+      "rate": 247,
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          0,
+          24.999
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=10",
+      "source_note": "§2 и приложение 2. Базовые 247 DKK и 85 DKK за начатую тонну сверх 3 т по нижней шкале.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "takeoff",
+      "currency": "DKK",
+      "rate": 1,
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          0,
+          24.999
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=10",
+      "source_note": "§2 и приложение 2. Начатая тонна сверх 3 т по нижней шкале.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          85
+        ]
+      ]
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "events": "takeoff",
+      "currency": "DKK",
+      "rate": 4258,
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          25,
+          650
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=10",
+      "source_note": "§2 и приложение 2. Базовые 4258 DKK и 178 DKK за начатую тонну сверх 25 т по верхней шкале.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "takeoff",
+      "currency": "DKK",
+      "rate": 1,
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          25,
+          650
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=10",
+      "source_note": "§2 и приложение 2. Начатая тонна сверх 25 т по верхней шкале.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          0
+        ],
+        [
+          25,
+          178
+        ]
+      ]
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 0,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          0,
+          6
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=5",
+      "source_note": "§7. Первые 6 часов открытой стоянки бесплатны.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 151,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          6,
+          30
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 14,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          6,
+          30
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 302,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          30,
+          54
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 28,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          30,
+          54
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 453,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          54,
+          78
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 42,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          54,
+          78
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 604,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          78,
+          102
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 56,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          78,
+          102
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 755,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          102,
+          126
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 70,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          102,
+          126
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 906,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          126,
+          150
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 84,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          126,
+          150
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 1057,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          150,
+          167.999999
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 151 DKK за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_mass",
+      "events": "turnaround",
+      "currency": "DKK",
+      "rate": 98,
+      "when": {
+        "carrier_type": "passenger",
+        "parking_chargeable": true,
+        "stand": "apron",
+        "park_h": [
+          150,
+          167.999999
+        ]
+      },
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=11",
+      "source_note": "§7 и приложение 5. 14 DKK за каждую начатую тонну сверх 3 т за каждые начатые 24 ч после 6 бесплатных часов.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=8",
+        "where": "Стр. 8, заключительная норма о вступлении в силу",
+        "quote": "Dette regulativ træder i kraft den 1. januar 2026."
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 3,
+      "requires_parking_duration": true
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Оператор публикует действующий тариф v1.2/2026",
+      "source_url": "https://www.airports.gl/aviation/"
+    },
+    {
+      "code": "landing",
+      "where": "Одинаковые эксплуатационные ставки в первоначальной редакции 2026 года, приложения 2 и 5",
+      "source_url": "https://www.airports.gl/app/uploads/2025/12/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.1-med-Bilag-1.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "Приложение 1B, соответствие аэропорта области действия регламента",
+      "source_url": "https://www.airports.gl/app/uploads/2026/04/DK-Takster-og-betalinger-ved-benyttelse-af-helikopterflyvepladser-og-lufthavne-i-Gronland-01-jan-2026-ver.1.2-med-Bilag.pdf#page=9"
+    },
+    {
+      "code": "landing",
+      "where": "AIP Greenland, код ИКАО аэропорта",
+      "source_url": "https://aim.naviair.dk/media/files/ofkixbmp1p5/BG_AD_1_3_en.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "ICAO NAT eANP Vol II, таблица AOP II-1",
+      "source_url": "https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/_eANP%20NAT%20Doc9634/Doc9634-NAT-eANP-Vol-II_v2026.pdf#page=11"
+    },
+    {
+      "code": "landing",
+      "where": "Текущая регулярная самолётная линия",
+      "source_url": "https://www.airgreenland.com/routemap/"
+    },
+    {
+      "code": "landing",
+      "where": "Расписание Air Greenland на зиму 2026–27",
+      "source_url": "https://agent.airgreenland.com/hc/en-us/articles/28426841053596-FLIGHTSCHEDULE-WINTER-2026-SUMMER-2027"
+    },
+    {
+      "code": "landing",
+      "where": "Оператор сообщил об отдельном изменении международного пассажирского сбора с 2027 г.",
+      "source_url": "https://www.airports.gl/en/press-release/new-passenger-fees-for-international-travellers/"
+    },
+    {
+      "code": "landing",
+      "where": "Справочный курс ЕЦБ DKK 7,4731 за EUR на 4 декабря 2026 г.",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-dkk.en.html"
+    }
+  ],
+  "doubts": [
+    "Регулярный пассажирский рейс самолёта, стандартные эксплуатационные ставки. Взлётный сбор начисляется в аэропорту вылета. Публичный расчёт использует паспортную MTOW.",
+    "При массе ровно 25 000 кг верхняя и нижняя формулировки приложения 2 пересекаются. Сценарий оставлен оценочным до разъяснения оператора.",
+    "Открытая стоянка короче недели. Для недели и более §7 предусматривает возможность отдельного договора. Сборы за открытие аэропорта вне рабочего времени требуют отдельной проверки."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если опубликованная ставка не применима к сценарию. На отметке 25 000 кг нужна проверка оператора.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "За пределами подтверждённого сценария открытой стоянки.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

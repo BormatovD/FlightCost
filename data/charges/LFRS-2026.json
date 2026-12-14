@@ -1,0 +1,2060 @@
+{
+  "icao": "LFRS",
+  "valid_from": "2026-04-01",
+  "map_node": "src_airport_tariff",
+  "source": "VINCI Airports / Aéroports du Grand Ouest – published airport tariff",
+  "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf",
+  "publisher": "VINCI Airports / Aéroports du Grand Ouest",
+  "checked_at": "2026-12-05",
+  "icao_note": "Nantes Atlantique (LFRS)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 93.8631,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.0355,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.6074,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.5754,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 156.3972,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.2481,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 291.9969,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.8499,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 542.2749,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.0891,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 187.7262,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.071,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 225.2148,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.1508,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 312.7944,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.4962,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 583.9938,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 13.6998,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1084.5498,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 24.1782,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 187.7262,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.071,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 225.2148,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.1508,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 312.7944,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.4962,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 583.9938,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 13.6998,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1084.5498,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 24.1782,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 45.0755,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.9775,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 54.077,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.717,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 75.106,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.0005,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 140.2245,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.2895,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 260.4145,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.8055,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 93.8631,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.0355,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.6074,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.5754,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 156.3972,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.2481,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 291.9969,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.8499,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 542.2749,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.0891,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 93.8631,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.0355,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 7,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 112.6074,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.5754,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          24
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 13,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 156.3972,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.2481,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          24,
+          46
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 291.9969,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.8499,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          46,
+          74
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 47,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 542.2749,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.0891,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 5,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          74,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "Atterrissage, tableau des masses et modulation acoustique",
+      "source_url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+      "source_note": "Standard public before new-route incentives. Local landing time and published acoustic group required; 5 means 5A and 5B, identical in this table.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.nantes.aeroport.fr/sites/default/files/2026-08/TARIFS%202026%20NANTES%20ATLANTIQUE%2027082026%20Services%20Publics%20A%C3%A9roportuaires.pdf#page=5",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Mise à jour du 01/04/2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

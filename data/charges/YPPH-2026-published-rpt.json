@@ -1,0 +1,117 @@
+{
+  "icao": "YPPH",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Perth — non-contract airline schedule from 1 July 2026",
+  "publisher": "Perth Airport",
+  "source_url": "https://www.perthairport.com.au/-/media/Files/CORPORATE/Work-with-us/Airport-charges/COU-Charges-FY27.pdf?hash=46F192CDE2287B0BFB963478D404A5F7&rev=01bb3d36a03e4d7cb822520cbde266eb#page=1",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_pax_per_movement",
+      "events": "movement",
+      "currency": "AUD",
+      "rate": 10.8,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "fee_status": "non_signatory",
+        "pax": [
+          39,
+          900
+        ]
+      },
+      "source_url": "https://www.perthairport.com.au/-/media/Files/CORPORATE/Work-with-us/Airport-charges/COU-Charges-FY27.pdf?hash=46F192CDE2287B0BFB963478D404A5F7&rev=01bb3d36a03e4d7cb822520cbde266eb#page=1",
+      "source_note": "Airfield Component на каждого прибывающего и вылетающего пассажира. При 40 и более пассажирах сумма выше любого из двух минимумов по времени. Цена без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.perthairport.com.au/-/media/Files/CORPORATE/Work-with-us/Airport-charges/COU-Charges-FY27.pdf?hash=46F192CDE2287B0BFB963478D404A5F7&rev=01bb3d36a03e4d7cb822520cbde266eb#page=1",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_pax_per_movement",
+      "events": "takeoff",
+      "currency": "AUD",
+      "rate": 10.725,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "fee_status": "non_signatory"
+      },
+      "source_url": "https://www.perthairport.com.au/-/media/Files/CORPORATE/Work-with-us/Airport-charges/COU-Charges-FY27.pdf?hash=46F192CDE2287B0BFB963478D404A5F7&rev=01bb3d36a03e4d7cb822520cbde266eb#page=1",
+      "source_note": "Domestic Passenger & Bag Screening 8,464 и Domestic Airfield Security Recovery 2,261 на вылетающего пассажира, без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.perthairport.com.au/-/media/Files/CORPORATE/Work-with-us/Airport-charges/COU-Charges-FY27.pdf?hash=46F192CDE2287B0BFB963478D404A5F7&rev=01bb3d36a03e4d7cb822520cbde266eb#page=1",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.perthairport.com.au/home/corporate/articles/2026/07/15/01/44/perth-airport-sets-new-annual-passenger-record-in-fy26"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    }
+  ],
+  "doubts": [
+    "Стандартная ставка для перевозчика без действующего Aeronautical Services Agreement. Не добавлены зависящие от терминала сборы и требующее местного времени начисление при меньшем количестве пассажиров."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "icao": "VEPU",
+  "valid_from": "2026-06-01",
+  "next_edition": "2027-04-01",
+  "checked_at": "2026-12-02",
+  "partial": true,
+  "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+  "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf",
+  "publisher": "Airports Authority of India",
+  "icao_note": "PURNEA, кластер 2, DGCA AIC 07/2026, PDF стр. 2: https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2. Гражданский анклав эксплуатирует AAI: https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU877_Y1sVTZ.pdf?source=lsapps#page=1. Документация AAI по только что построенному перрону: https://www.aai.aero/system/files_force/tender/nit_286.pdf?download=1#page=7.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "turnaround",
+      "when": {
+        "park_h": [
+          0,
+          1.5
+        ],
+        "terminal_apron": true,
+        "park_h_over_free": true
+      },
+      "valid_from": "2026-06-01",
+      "valid_to": "2027-04-01",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5",
+      "source_note": "§2, примечания 1 и 8. Два бесплатных часа включают два интервала руления по 15 минут. Правило требует подтверждённый перрон AAI и явно известную положительную длительность на месте до 90 минут. Перрон AAI Phase I: https://www.aai.aero/system/files_force/tender/nit_286.pdf?download=1#page=7.",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://www.aai.aero/en/services/airport-charges",
+        "where": "указатель тарифов AAI, смена кластеров",
+        "quote": "Change of Cluster from Ist June 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Посадочный сбор на военном аэродроме выставляет оборонное ведомство. Для расчёта используется региональная оценка.",
+      "source": "AAI, Landing Charges at Civil Enclaves",
+      "source_url": "https://www.aai.aero/sites/default/files/Airport-Charges-2016-17_0.pdf#page=24"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Для расчёта по тарифу нужны подтверждённый перрон AAI и длительность стоянки. Применимость платной ставки зависит также от времени суток и льгот рейса.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Отдельная числовая ставка PRM перевозчика в опубликованной карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Раздел 4 устанавливает билетный ASF. Цена отдельной услуги безопасности перевозчика в этой карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=6"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Операционная статья остаётся оценкой. Применимость билетного UDF требует отдельного подтверждения.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5"
+    }
+  ],
+  "doubts": [
+    "Подтверждена только короткая стоянка на перроне, построенном AAI. Назначение места на конкретном рейсе требует подтверждения.",
+    "Билетные сборы продолжают проверяться отдельно."
+  ]
+}

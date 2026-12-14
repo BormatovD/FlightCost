@@ -1,0 +1,1477 @@
+# Passenger-paid charges evidenced for a confirmed ticket. No per-load estimate.
+MMMX:
+- id: mmmx_domestic
+  code: tua
+  name: TUA AICM
+  rate: '30.59'
+  currency: USD
+  valid_from: '2026-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country: MX
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-01'
+  source: https://sidof.segob.gob.mx/notas/docFuente/5783884
+- id: mmmx_international
+  code: tua
+  name: TUA AICM
+  rate: '58.09'
+  currency: USD
+  valid_from: '2026-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country_not: MX
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-01'
+  source: https://sidof.segob.gob.mx/notas/docFuente/5783884
+MMUN:
+- id: mmun_domestic
+  code: tua
+  name: TUA ASUR
+  rate: '328.88'
+  currency: MXN
+  valid_from: '2026-06-01'
+  dated_by: issue_and_travel
+  tax_basis: before_iva
+  conditions:
+    final_country: MX
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://sidof.segob.gob.mx/notas/docFuente/5789928
+SAEZ:
+- id: saez_domestic_ars
+  code: tua_xr
+  name: TUA XR Ezeiza
+  rate: '5685'
+  currency: ARS
+  valid_from: '2026-05-29'
+  dated_by: issue_and_travel
+  tax_basis: published_xr_includes_iva
+  conditions:
+    final_country: AR
+    direct: true
+  event: local_departure
+  collection: ticket
+  valid_to: '2026-12-08'
+  source: https://ais.anac.gob.ar/descarga/aic-6a1986a33b972
+- id: saez_domestic_usd
+  code: tua_xr
+  name: TUA XR Ezeiza
+  rate: '9'
+  currency: USD
+  valid_from: '2026-12-10'
+  dated_by: initial_issue
+  tax_basis: published_xr_includes_iva
+  conditions:
+    final_country: AR
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.sec.gov/Archives/edgar/data/1717393/000110465926129103/tm2630072d1_ex99-1.htm
+SCEL:
+- id: scel_domestic_short
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '3210'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SCCV
+    - SCSD
+    - SCSN
+    - SCTL
+    - SCVM
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_domestic_other
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '8122'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SCAR
+    - SCAT
+    - SCBA
+    - SCCF
+    - SCCI
+    - SCDA
+    - SCFA
+    - SCIE
+    - SCIP
+    - SCJO
+    - SCQP
+    - SCSE
+    - SCTE
+    - SCVD
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_international_short
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '8122'
+  currency: CLP
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - SAME
+    - SAMM
+    - SAMR
+    - SANU
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/red-aeroportuaria/tasa-embarque
+- id: scel_international_long
+  code: boarding_duty
+  name: Derecho de embarque DGAC
+  rate: '25'
+  currency: USD
+  valid_from: '2026-10-10'
+  dated_by: issue_and_travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_airports:
+    - KJFK
+    - KLAX
+    - KMIA
+    - LEMD
+    - LFPG
+    - MMMX
+    - MMUN
+    - MPTO
+    - NZAA
+    - SABE
+    - SACO
+    - SAEZ
+    - SASA
+    - SBGL
+    - SBGR
+    - SEGU
+    - SEQM
+    - SGAS
+    - SKBO
+    - SLLP
+    - SLVR
+    - SPJC
+    - SUMU
+    - YSSY
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-01-10'
+  source: https://www.dgac.gob.cl/wp-content/uploads/2024/04/Adjunto-N2-Texto-Tarifario-Internacional-para-actualizar-link.pdf
+VHHH:
+- id: vhhh_security
+  code: hkg_security
+  name: Hong Kong Passenger Security Charge
+  rate: '65'
+  currency: HKD
+  valid_from: '2025-01-01'
+  dated_by: initial_issue
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.hongkongairport.com/en/media-centre/press-release/2024/pr-1716
+SPJC:
+- id: spjc_transfer
+  code: tuua_transfer
+  name: Международный пересадочный TUUA LAP
+  rate: '11.86'
+  currency: USD
+  valid_from: '2025-12-07'
+  dated_by: travel
+  tax_basis: includes_igv
+  conditions:
+    matched_connection: true
+  event: international_connection
+  collection: direct_to_airport
+  valid_to: '2027-01-01'
+  source: https://www.lima-airport.com/cms/pasajeros/tarifa-aeroportuaria
+VOGA:
+- id: voga_udf_domestic_local_departure_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '910'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_arrival_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '390'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_local_departure_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '1270'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country_not: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_arrival_2026
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '530'
+  currency: INR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country_not: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2027-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_local_departure_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '985'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_domestic_arrival_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '415'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_local_departure_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '1340'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    final_country_not: IN
+  event: local_departure
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+- id: voga_udf_international_arrival_2027
+  code: udf
+  name: Manohar International Airport UDF
+  rate: '560'
+  currency: INR
+  valid_from: '2027-04-01'
+  dated_by: travel
+  tax_basis: published_nominal
+  conditions:
+    direct: true
+    origin_country_not: IN
+  event: arrival
+  collection: ticket
+  valid_to: '2028-04-01'
+  source: https://aim-india.aai.aero/eaip-v2-01-2025/pdf/Official%20AIC/AIC2023/AIC14_2023.pdf
+
+# Notice 3720, §§1, 6, 8(o) and Annexure C. The airline collects PSC in the ticket.
+# Quote only a direct departure ending where passengers leave this aircraft.
+# The confirmed count excludes crew, children aged two or under, and through
+# passengers who stay on board at the airport. Rates include published VAT.
+FAOR:
+- &acsa_hub_domestic
+  id: faor_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf#page=8
+  replace_operating_charge:
+    code: passenger
+    currency: ZAR
+    source_note_prefix: 'Annexure C '
+- &acsa_hub_regional
+  <<: *acsa_hub_domestic
+  id: faor_acsa_psc_regional
+  rate: '250.47'
+  conditions:
+    direct: true
+    final_countries: [BW, LS, NA, SZ]
+- &acsa_hub_other
+  <<: *acsa_hub_domestic
+  id: faor_acsa_psc_other
+  rate: '330.05'
+  conditions:
+    direct: true
+    excluded_final_countries: [ZA, BW, LS, NA, SZ]
+FACT:
+- <<: *acsa_hub_domestic
+  id: fact_acsa_psc_domestic
+- <<: *acsa_hub_regional
+  id: fact_acsa_psc_regional
+- <<: *acsa_hub_other
+  id: fact_acsa_psc_other
+
+# ACSA domestic PSC previously confirmed at six other airports.
+FABL:
+- id: fabl_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAEL:
+- id: fael_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAGG:
+- id: fagg_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAKM:
+- id: fakm_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAPE:
+- id: fape_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+FAUP:
+- id: faup_acsa_psc_domestic
+  code: psc
+  name: Passenger Service Charge ACSA
+  rate: '120.81'
+  currency: ZAR
+  valid_from: '2026-04-01'
+  dated_by: travel
+  tax_basis: published_includes_vat
+  conditions:
+    direct: true
+    final_country: ZA
+    domestic_segment: true
+  event: local_departure
+  collection: ticket
+  source: https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf
+VIDP:
+- id: vidp_udf_domestic_departure
+  code: udf
+  name: Delhi Airport User Development Fee
+  rate: '129'
+  currency: INR
+  valid_from: '2025-04-16'
+  valid_to: '2029-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_gst
+  conditions:
+    direct: true
+    domestic_segment: true
+    final_country: IN
+  event: local_departure
+  collection: ticket
+  source: https://aera.gov.in/uploads/airports/17431676123962.pdf#page=421
+  legacy_airport_charge: passenger
+- id: vidp_udf_domestic_arrival
+  code: udf
+  name: Delhi Airport User Development Fee
+  rate: '56'
+  currency: INR
+  valid_from: '2025-04-16'
+  valid_to: '2029-04-01'
+  dated_by: issue_and_travel
+  tax_basis: before_gst
+  conditions:
+    direct: true
+    domestic_segment: true
+    final_country: IN
+  event: arrival
+  collection: ticket
+  source: https://aera.gov.in/uploads/airports/17431676123962.pdf#page=421
+
+# Stable AAI airports, FY 2026–27. Ticket issuance cut-off: https://www.aai.aero/sites/default/files/corrigendum_to_AIC09_2023.pdf
+VAAU:
+- id: vaau_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABO:
+- id: vabo_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABP:
+- id: vabp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VABV:
+- id: vabv_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VADU:
+- id: vadu_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAHS:
+- id: vahs_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAJB:
+- id: vajb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAKP:
+- id: vakp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VASU:
+- id: vasu_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VAUD:
+- id: vaud_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEAT:
+- id: veat_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEGY:
+- id: vegy_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEHO:
+- id: veho_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEIM:
+- id: veim_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEJH:
+- id: vejh_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEKO:
+- id: veko_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEMN:
+- id: vemn_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VEMR:
+- id: vemr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VERC:
+- id: verc_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VERW:
+- id: verw_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VIGG:
+- id: vigg_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOAT:
+- id: voat_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOBM:
+- id: vobm_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOBZ:
+- id: vobz_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOCP:
+- id: vocp_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOGB:
+- id: vogb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOHB:
+- id: vohb_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOMD:
+- id: vomd_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOMY:
+- id: vomy_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VORY:
+- id: vory_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOSM:
+- id: vosm_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+VOTK:
+- id: votk_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+
+# Confirmed AAI cluster changes and civil enclaves, FY 2026–27.
+# VABJ: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VABJ:
+- id: vabj_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VAJL: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VAJL:
+- id: vajl_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VAJM: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VAJM:
+- id: vajm_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VAKS: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
+VAKS:
+- id: vaks_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VAPR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
+VAPR:
+- id: vapr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VEAB: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VEAB:
+- id: veab_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VEAY: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VEAY:
+- id: veay_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VECX: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VECX:
+- id: vecx_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VEDH: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VEDH:
+- id: vedh_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VEDO: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VEDO:
+- id: vedo_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VEJT: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VEJT:
+- id: vejt_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VEKU: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VEKU:
+- id: veku_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VELR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VELR:
+- id: velr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIAG: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIAG:
+- id: viag_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VIAX: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIAX:
+- id: viax_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIBK: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIBK:
+- id: vibk_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VIBY: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIBY:
+- id: viby_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIDX: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VIDX:
+- id: vidx_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VIGR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIGR:
+- id: vigr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIJO: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VIJO:
+- id: vijo_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIJR: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIJR:
+- id: vijr_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIJU: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VIJU:
+- id: viju_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VIKG: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VIKG:
+- id: vikg_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VILH: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=2
+VILH:
+- id: vilh_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '782'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+  operating_passenger_inapplicable: true
+# VISM: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=4
+VISM:
+- id: vism_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '203'
+  currency: INR
+  valid_from: '2026-04-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2023-04-29'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5
+# VOPC: AIC 07/2026 https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3
+VOPC:
+- id: vopc_aai_udf_departure_2026
+  code: udf
+  name: Airports Authority of India User Development Fee
+  rate: '689'
+  currency: INR
+  valid_from: '2026-06-01'
+  valid_to: '2027-04-01'
+  dated_by: travel
+  initial_issue_from: '2026-06-01'
+  tax_basis: before_gst
+  conditions:
+    direct: true
+  event: local_departure
+  collection: ticket
+  source: https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5

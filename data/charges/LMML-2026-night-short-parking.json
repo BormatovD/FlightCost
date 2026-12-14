@@ -1,0 +1,42 @@
+{
+  "icao": "LMML",
+  "valid_from": "2026-08-05",
+  "checked_at": "2026-12-04",
+  "partial": true,
+  "source": "Malta International Airport plc, Airport Charges / Tariff Regulations, редакция страницы 05.08.2026",
+  "source_url": "https://maltairport.com/corporate/traffic-development/airport-charges/",
+  "publisher": "Malta International Airport plc",
+  "map_node": "src_airport_tariff",
+  "valid_from_note": "Граница наблюдаемой редакции по метаданным страницы, а не дата первого введения ставок.",
+  "scales": {"ac_group": 1},
+  "evidence": [
+    {
+      "code": "landing_night",
+      "where": "Airport Charges § Night Surcharge и Landing Fee Calculator",
+      "source_url": "https://maltairport.com/flights/landing-fees-calculator/",
+      "note": "Калькулятор подтверждает один коэффициент 1,25 для двух смешанных оборотов."
+    }
+  ],
+  "doubts": [
+    "Два ночных движения, точные границы ночного окна и неизвестное время сохраняют прежнюю отметку о неполноте.",
+    "Для стоянок свыше 24 ч требуется подтверждение начала следующего расчётного периода."
+  ],
+  "rules": [
+    {"code": "parking", "rate": 0, "currency": "EUR", "base": "per_movement", "events": "turnaround", "when": {"park_h": [0, 6]}, "source_note": "Aircraft Parking Charges. При известной положительной длительности до шести часов включительно сбор не взимается."},
+    {"code": "landing_night", "rate": 0, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [0, 3], "arrival_local_minute": [360, 1139], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневные посадка и взлёт. Дневной оборот без надбавки."},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [0, 3], "arrival_local_minute": [360, 1139], "departure_local_minute": [-1, 359]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [0, 3], "arrival_local_minute": [360, 1139], "departure_local_minute": [1140, 1439]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [0, 3], "arrival_local_minute": [-1, 359], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [0, 3], "arrival_local_minute": [1140, 1439], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [3, 10], "arrival_local_minute": [300, 1199], "departure_local_minute": [300, 1199]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, апрель–октябрь, дневные посадка и взлёт. Дневной оборот без надбавки."},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [3, 10], "arrival_local_minute": [300, 1199], "departure_local_minute": [-1, 299]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, апрель–октябрь, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [3, 10], "arrival_local_minute": [300, 1199], "departure_local_minute": [1200, 1439]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, апрель–октябрь, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [3, 10], "arrival_local_minute": [-1, 299], "departure_local_minute": [300, 1199]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, апрель–октябрь, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [3, 10], "arrival_local_minute": [1200, 1439], "departure_local_minute": [300, 1199]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, апрель–октябрь, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [10, 12], "arrival_local_minute": [360, 1139], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневные посадка и взлёт. Дневной оборот без надбавки."},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [10, 12], "arrival_local_minute": [360, 1139], "departure_local_minute": [-1, 359]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [10, 12], "arrival_local_minute": [360, 1139], "departure_local_minute": [1140, 1439]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, дневная посадка, ночной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [10, 12], "arrival_local_minute": [-1, 359], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"},
+    {"code": "landing_night", "rate": 0.25, "currency": "EUR", "base": "per_movement", "events": "landing", "when": {"ac_group": 1, "month": [10, 12], "arrival_local_minute": [1140, 1439], "departure_local_minute": [360, 1139]}, "resolves_unpriced": "LMML/_unpriced/848513d2", "source_note": "Night Surcharge, ноябрь–март, ночная посадка, дневной взлёт. Однократно 25% базового посадочного сбора за оборот. Смешанный оборот подтверждён калькулятором аэропорта.", "pct_of": "landing"}
+  ]
+}

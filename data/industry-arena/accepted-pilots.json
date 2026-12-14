@@ -1,0 +1,955 @@
+{
+  "organizations": [
+    {
+      "slug": "atr",
+      "category": "manufacturers",
+      "name": "ATR",
+      "scope": "ATR GIE joint venture (Airbus 50%, Leonardo 50%), commercial ATR 42 and 72 regional turboprops.",
+      "sources": [
+        {
+          "url": "https://www.atr-aircraft.com/",
+          "title": "ATR",
+          "locator": "Official site"
+        }
+      ]
+    },
+    {
+      "slug": "avolon",
+      "category": "lessors",
+      "name": "Avolon",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. The 2025 year-end includes Castlelake Aviation, acquired on 17 January 2025.",
+      "sources": [
+        {
+          "url": "https://www.avolon.aero/",
+          "title": "Avolon",
+          "locator": "Official site"
+        },
+        {
+          "url": "https://avolon.aero/news/avolon-completes-castlelake-acquisition",
+          "title": "Avolon completes the acquisition of Castlelake Aviation Limited",
+          "locator": "Opening paragraphs and post-transaction fleet"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "category": "mro",
+      "name": "SIA Engineering Company",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "sources": [
+        {
+          "url": "https://www.siaec.com.sg/",
+          "title": "SIA Engineering Company",
+          "locator": "Official site"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "slug": "atr",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "values": {
+        "deliveries": 36
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.atr-aircraft.com/wp-content/uploads/2024/02/2024.02.14-ATR-Results-2023-EN.pdf",
+        "title": "ATR achieves robust growth in 2023",
+        "locator": "p. 1, lead and deliveries paragraph"
+      },
+      "definitions": {
+        "deliveries": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery."
+      },
+      "benchmark_groups": {
+        "deliveries": "reported-commercial-deliveries"
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "values": {
+        "deliveries": 35
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2024-sales-growth-meets-delivery-forecast/",
+        "title": "ATR reports full-year 2024 results",
+        "locator": "Deliveries paragraph"
+      },
+      "definitions": {
+        "deliveries": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery."
+      },
+      "benchmark_groups": {
+        "deliveries": "reported-commercial-deliveries"
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "values": {
+        "deliveries": 32
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+        "title": "ATR reports full-year 2025 results",
+        "locator": "Deliveries paragraph"
+      },
+      "definitions": {
+        "deliveries": "Delivered new ATR aircraft. Excludes pre-owned aircraft transactions, aerostructures deliveries and aircraft ready for delivery."
+      },
+      "benchmark_groups": {
+        "deliveries": "reported-commercial-deliveries"
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-09-30",
+      "period": "ytd",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "values": {
+        "deliveries": 11
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf",
+        "title": "Leonardo Board approves 9M2026 results",
+        "locator": "Aeronautics, Revenues and industrial performance, GIE ATR paragraph"
+      },
+      "definitions": {
+        "deliveries": "Completed ATR aircraft deliveries in the first nine months. Leonardo discloses fuselage deliveries separately."
+      },
+      "benchmark_groups": {
+        "deliveries": "reported-commercial-deliveries"
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2026-01-01",
+      "end": "2026-09-30",
+      "period": "ytd",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "scope_key": "atr_gie_new_aircraft_deliveries",
+      "values": {
+        "deliveries": 16
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.emarketstorage.it/sites/default/files/comunicati/2026-11/20261105_191342.pdf",
+        "title": "Leonardo Board approves 9M2026 results",
+        "locator": "Aeronautics, Revenues and industrial performance, GIE ATR paragraph"
+      },
+      "definitions": {
+        "deliveries": "Completed ATR aircraft deliveries in the first nine months. Leonardo discloses fuselage deliveries separately."
+      },
+      "benchmark_groups": {
+        "deliveries": "reported-commercial-deliveries"
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2023-12-31",
+      "end": "2023-12-31",
+      "period": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "values": {
+        "backlog": 111
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf#page=19",
+        "title": "Airbus Report of the Board of Directors 2024",
+        "locator": "Section 1.2, ATR, p. 18"
+      },
+      "definitions": {
+        "backlog": "Year-end aircraft backlog in Airbus shareholder reporting. Airbus FY2024 shows 111 for 2023 and 95 for 2024 as secured backlog; FY2025 repeats 95 and reports 134 for 2025 without that qualifier. ATR press releases report broader lower bounds, so this series is not used as a comparable firm-order baseline."
+      },
+      "benchmark_groups": {
+        "backlog": null
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "atr",
+      "start": "2024-12-31",
+      "end": "2024-12-31",
+      "period": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "values": {
+        "backlog": 95
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-02/airbus_report_of_the_board_of_directors_2024.pdf#page=19",
+        "title": "Airbus Report of the Board of Directors 2024",
+        "locator": "Section 1.2, ATR, p. 18"
+      },
+      "definitions": {
+        "backlog": "Year-end aircraft backlog in Airbus shareholder reporting. Airbus FY2024 shows 111 for 2023 and 95 for 2024 as secured backlog; FY2025 repeats 95 and reports 134 for 2025 without that qualifier. ATR press releases report broader lower bounds, so this series is not used as a comparable firm-order baseline."
+      },
+      "benchmark_groups": {
+        "backlog": null
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "atr",
+      "start": "2025-12-31",
+      "end": "2025-12-31",
+      "period": "snapshot",
+      "scope": "ATR year-end aircraft backlog in Airbus's shareholder report.",
+      "scope_key": "atr_airbus_shareholder_backlog",
+      "values": {
+        "backlog": 134
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf",
+        "title": "Airbus Report of the Board of Directors 2025",
+        "locator": "Section 1.2, ATR, p. 19"
+      },
+      "definitions": {
+        "backlog": "Year-end aircraft backlog in Airbus shareholder reporting. Airbus FY2024 shows 111 for 2023 and 95 for 2024 as secured backlog; FY2025 repeats 95 and reports 134 for 2025 without that qualifier. ATR press releases report broader lower bounds, so this series is not used as a comparable firm-order baseline."
+      },
+      "benchmark_groups": {
+        "backlog": null
+      },
+      "annual_snapshot": true
+    },
+    {
+      "slug": "atr",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "values": {
+        "revenue": 1033000000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=19",
+        "title": "Airbus FY2024 Financial Statements",
+        "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2023 column, Revenue"
+      },
+      "definitions": {
+        "revenue": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "values": {
+        "revenue": 1101000000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=19",
+        "title": "Airbus FY2024 Financial Statements",
+        "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2024 column, Revenue"
+      },
+      "definitions": {
+        "revenue": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "atr",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "ATR GIE consolidated IFRS financials, 100% of the joint venture. Airbus and Leonardo each own 50%. Includes ATR support and services.",
+      "scope_key": "atr_gie_ifrs_consolidated",
+      "values": {
+        "revenue": 1077000000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+        "title": "Airbus FY2025 Financial Statements",
+        "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2025 column, Revenue"
+      },
+      "definitions": {
+        "revenue": "ATR GIE consolidated revenue in EUR, in the Airbus note summarising IFRS financial statements of material joint ventures."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "owned_aircraft": 533
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+        "title": "Avolon Annual Report & Accounts 2023",
+        "locator": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16"
+      },
+      "definitions": {
+        "owned_aircraft": "Delivered / Owned commercial aircraft at December 31."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "managed_aircraft": 44
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/17-05-2024_14%3A33%3A34.pdf",
+        "title": "Avolon Annual Report & Accounts 2023",
+        "locator": "Our Fleet pp. 10–11, fleet table totals; CFO Statement p. 16"
+      },
+      "definitions": {
+        "managed_aircraft": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "new_aircraft_commitments": 458
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+        "title": "Avolon Annual Report & Accounts 2024",
+        "locator": "Note 21(A), Capital commitments, p. F-56. Use the calendar-year column."
+      },
+      "definitions": {
+        "new_aircraft_commitments": "Binding purchase commitments for NEW aircraft, including sale-leaseback. Excludes pending portfolio acquisitions. This series includes contractual acquisition channels beyond direct orders and excludes the unclosed Castlelake acquisition in the FY2024 figure."
+      },
+      "benchmark_groups": {
+        "new_aircraft_commitments": null
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Before the January 2025 Castlelake acquisition. The broader reported portfolio includes 116 pending Castlelake assets as commitments, not delivered aircraft.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "owned_aircraft": 523
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+        "title": "Avolon Annual Report & Accounts 2024",
+        "locator": "Our Fleet p. 8, table totals"
+      },
+      "definitions": {
+        "owned_aircraft": "Delivered / Owned commercial aircraft at December 31."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Before the January 2025 Castlelake acquisition. The broader reported portfolio includes 116 pending Castlelake assets as commitments, not delivered aircraft.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "managed_aircraft": 35
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+        "title": "Avolon Annual Report & Accounts 2024",
+        "locator": "Our Fleet p. 8, table totals"
+      },
+      "definitions": {
+        "managed_aircraft": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Before the January 2025 Castlelake acquisition. The broader reported portfolio includes 116 pending Castlelake assets as commitments, not delivered aircraft.",
+      "scope_key": "avolon-aircraft-pre-castlelake",
+      "values": {
+        "new_aircraft_commitments": 455
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+        "title": "Avolon Annual Report & Accounts 2024",
+        "locator": "Note 21(A), Capital commitments, p. F-56. Use the calendar-year column."
+      },
+      "definitions": {
+        "new_aircraft_commitments": "Binding purchase commitments for NEW aircraft, including sale-leaseback. Excludes pending portfolio acquisitions. This series includes contractual acquisition channels beyond direct orders and excludes the unclosed Castlelake acquisition in the FY2024 figure."
+      },
+      "benchmark_groups": {
+        "new_aircraft_commitments": null
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Includes Castlelake Aviation Limited acquired on 17 January 2025.",
+      "scope_key": "avolon-aircraft-post-castlelake",
+      "values": {
+        "owned_aircraft": 596
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+        "title": "Avolon Annual Report & Accounts 2025",
+        "locator": "Our Fleet p. 7, table totals"
+      },
+      "definitions": {
+        "owned_aircraft": "Delivered / Owned commercial aircraft at December 31."
+      },
+      "benchmark_groups": {
+        "owned_aircraft": "owned-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Includes Castlelake Aviation Limited acquired on 17 January 2025.",
+      "scope_key": "avolon-aircraft-post-castlelake",
+      "values": {
+        "managed_aircraft": 36
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+        "title": "Avolon Annual Report & Accounts 2025",
+        "locator": "Our Fleet p. 7, table totals"
+      },
+      "definitions": {
+        "managed_aircraft": "Delivered / Managed commercial aircraft at December 31; excludes owned aircraft."
+      },
+      "benchmark_groups": {
+        "managed_aircraft": "managed-commercial-aircraft"
+      }
+    },
+    {
+      "slug": "avolon",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Commercial aircraft delivered and owned or managed by Avolon Holdings Limited and subsidiaries. Engines excluded. Includes Castlelake Aviation Limited acquired on 17 January 2025.",
+      "scope_key": "avolon-aircraft-post-castlelake",
+      "values": {
+        "new_aircraft_commitments": 500
+      },
+      "currency": null,
+      "source": {
+        "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+        "title": "Avolon Annual Report & Accounts 2025",
+        "locator": "2025 Transaction Highlights p. 6 and Our Fleet p. 7"
+      },
+      "definitions": {
+        "new_aircraft_commitments": "New-technology aircraft committed for future delivery. Public annual release does not split direct manufacturer orders and other purchase commitments. This series includes contractual acquisition channels beyond direct orders and excludes the unclosed Castlelake acquisition in the FY2024 figure."
+      },
+      "benchmark_groups": {
+        "new_aircraft_commitments": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "revenue": 1094217000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "title": "SIA Engineering Company Annual Report FY2024/25",
+        "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column"
+      },
+      "definitions": {
+        "revenue": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover. Sales to the parent and other related entities are included. Associates and joint venture results are accounted for separately."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_income": 2356000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "title": "SIA Engineering Company Annual Report FY2024/25",
+        "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column"
+      },
+      "definitions": {
+        "operating_income": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit."
+      },
+      "benchmark_groups": {
+        "operating_income": "siaec-operating-profit-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_margin": 0.21531378145285623
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "title": "SIA Engineering Company Annual Report FY2024/25",
+        "locator": "p. 103, Consolidated Income Statement, FY ending March 2024 column"
+      },
+      "definitions": {
+        "operating_margin": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation."
+      },
+      "benchmark_groups": {
+        "operating_margin": "siaec-operating-margin-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "base_maintenance_checks": 89
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "title": "SIA Engineering Company Annual Report FY2024/25",
+        "locator": "p. 20, Number of Checks Performed at Singapore Base, FY ending March 2024"
+      },
+      "definitions": {
+        "base_maintenance_checks": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites."
+      },
+      "benchmark_groups": {
+        "base_maintenance_checks": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "line_maintenance_events": 146289
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+        "title": "SIA Engineering Company Annual Report FY2024/25",
+        "locator": "p. 20, Flights Handled at Changi Airport, FY ending March 2024"
+      },
+      "definitions": {
+        "line_maintenance_events": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check."
+      },
+      "benchmark_groups": {
+        "line_maintenance_events": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "revenue": 1245149000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column"
+      },
+      "definitions": {
+        "revenue": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover. Sales to the parent and other related entities are included. Associates and joint venture results are accounted for separately."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_income": 14648000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column"
+      },
+      "definitions": {
+        "operating_income": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit."
+      },
+      "benchmark_groups": {
+        "operating_income": "siaec-operating-profit-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_margin": 1.1764053940532417
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2025 column"
+      },
+      "definitions": {
+        "operating_margin": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation."
+      },
+      "benchmark_groups": {
+        "operating_margin": "siaec-operating-margin-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "base_maintenance_checks": 75
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 22, Number of Checks Performed at Singapore Base, FY ending March 2025"
+      },
+      "definitions": {
+        "base_maintenance_checks": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites."
+      },
+      "benchmark_groups": {
+        "base_maintenance_checks": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "line_maintenance_events": 157358
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 22, Flights Handled at Changi Airport, FY ending March 2025"
+      },
+      "definitions": {
+        "line_maintenance_events": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check."
+      },
+      "benchmark_groups": {
+        "line_maintenance_events": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "revenue": 1422850000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column"
+      },
+      "definitions": {
+        "revenue": "Consolidated revenue, after eliminating inter-segment sales. Includes sales to related corporations outside the SIAEC consolidation boundary; excludes unconsolidated investee turnover. Sales to the parent and other related entities are included. Associates and joint venture results are accounted for separately."
+      },
+      "benchmark_groups": {
+        "revenue": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_income": 29362000
+      },
+      "currency": "SGD",
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column"
+      },
+      "definitions": {
+        "operating_income": "Reported operating profit; excludes the separately disclosed equity-accounted shares of associates and joint venture profit."
+      },
+      "benchmark_groups": {
+        "operating_income": "siaec-operating-profit-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SIA Engineering Company Limited and consolidated subsidiaries, MRO for airframes, line maintenance, engines and components. Singapore Airlines is the immediate parent and outside this consolidation perimeter. Associates and the joint venture are accounted for using the equity method.",
+      "scope_key": "siaec_group_consolidated",
+      "values": {
+        "operating_margin": 2.063604736971571
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 105, Consolidated Income Statement, FY ending March 2026 column"
+      },
+      "definitions": {
+        "operating_margin": "Operating profit divided by consolidated revenue. Investee turnover and equity-accounted profit are both outside the calculation."
+      },
+      "benchmark_groups": {
+        "operating_margin": "siaec-operating-margin-before-equity-method"
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "base_maintenance_checks": 78
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 22, Number of Checks Performed at Singapore Base, FY ending March 2026"
+      },
+      "definitions": {
+        "base_maintenance_checks": "Heavy airframe checks performed at Singapore Base; excludes light checks and checks at other sites."
+      },
+      "benchmark_groups": {
+        "base_maintenance_checks": null
+      }
+    },
+    {
+      "slug": "sia-engineering",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "SIAEC Singapore operations only. Heavy checks at Singapore Base and flights handled at Changi Airport are independent activity measures.",
+      "scope_key": "siaec_singapore_changi_activity",
+      "values": {
+        "line_maintenance_events": 162608
+      },
+      "currency": null,
+      "source": {
+        "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+        "title": "SIA Engineering Company Annual Report FY2025/26",
+        "locator": "p. 22, Flights Handled at Changi Airport, FY ending March 2026"
+      },
+      "definitions": {
+        "line_maintenance_events": "Flights handled at Singapore Changi Airport, as reported under line maintenance. One flight handled is the counting unit; it is not a heavy airframe check."
+      },
+      "benchmark_groups": {
+        "line_maintenance_events": null
+      }
+    }
+  ],
+  "plans": [
+    {
+      "slug": "atr",
+      "metric": "delivery_guidance",
+      "family": "total",
+      "issued": "2026-02-18",
+      "end": "2026-12-31",
+      "value": 20,
+      "low": null,
+      "high": null,
+      "unit": "percent",
+      "qualification": "ATR management delivery target: 20% growth in full-year 2026 versus the 32 aircraft delivered in 2025. Kept in original percentage units.",
+      "scope": "ATR GIE new regional turboprops, ATR 42 and ATR 72 families worldwide.",
+      "source": {
+        "url": "https://www.atr-aircraft.com/presspost/atr-reports-strong-2025-demand-prepares-2026-ramp-up/",
+        "title": "ATR reports full-year 2025 results",
+        "locator": "Industrial ramp-up paragraph, statement by SVP Operations & Procurement"
+      },
+      "approximate": false
+    }
+  ],
+  "missing": [
+    {
+      "slug": "atr",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "metrics": [
+        "operating_income",
+        "operating_margin",
+        "ebitda"
+      ],
+      "reason": "Airbus Note 9.1 gives ATR GIE consolidated IFRS revenue and some financial lines without a stand-alone operating profit reconciliation. The equity-accounting contribution disclosed by a shareholder is a different perimeter.",
+      "sources": [
+        {
+          "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=19",
+          "title": "Airbus FY2024 Financial Statements",
+          "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2023 column, Revenue"
+        },
+        {
+          "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+          "title": "Airbus FY2025 Financial Statements",
+          "locator": "Note 9.1, financial summary for joint ventures, ATR GIE 2025 column, Revenue"
+        }
+      ]
+    },
+    {
+      "slug": "avolon",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "metrics": [
+        "aircraft_on_order"
+      ],
+      "reason": "The disclosed commitments include or do not separate purchase-and-leaseback and direct manufacturer orders. The stand-alone direct order stock cannot be isolated consistently from the cited reports.",
+      "sources": [
+        {
+          "url": "https://dm1es2gjsclbk.cloudfront.net/files/13-02-2025_07%3A03%3A02.pdf",
+          "title": "Avolon Annual Report & Accounts 2024",
+          "locator": "Note 21(A), Capital commitments, p. F-56. Use the calendar-year column."
+        },
+        {
+          "url": "https://dm1es2gjsclbk.cloudfront.net/files/12-02-2026_07%3A08%3A32.pdf",
+          "title": "Avolon Annual Report & Accounts 2025",
+          "locator": "2025 Transaction Highlights p. 6 and Our Fleet p. 7"
+        }
+      ]
+    },
+    {
+      "slug": "sia-engineering",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "metrics": [
+        "external_revenue"
+      ],
+      "reason": "The issuer’s external revenue includes sales to the parent and other related corporations and duplicates total consolidated revenue. No comparable unrelated-customer revenue series was identified.",
+      "sources": [
+        {
+          "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2024.pdf",
+          "title": "SIA Engineering Company Annual Report FY2024/25",
+          "locator": "p. 184, Note 38 Segment Information, FY ending March 2024, consolidated column"
+        },
+        {
+          "url": "https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/our-company/investor-relations/annual-reports/AnnualReport_2025.pdf",
+          "title": "SIA Engineering Company Annual Report FY2025/26",
+          "locator": "p. 179, Note 35 Segment Information, FY ending March 2025, consolidated column"
+        }
+      ]
+    }
+  ]
+}

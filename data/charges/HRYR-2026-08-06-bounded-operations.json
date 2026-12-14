@@ -1,0 +1,201 @@
+{
+  "icao": "HRYR",
+  "source": "eAIP Rwanda 01/26 GEN 4.1.2 §1, Kigali",
+  "source_url": "https://aim.asecna.aero/eAIP_Rwanda/01-26_2026_08_06/eAIP/HR-GEN%204.1-en-GB.html",
+  "partial": true,
+  "review_scope": "Стандартная стоянка с известной применимостью и фактическим временем до 30 ч, первые 6 ч бесплатны. Ангар и долгосрочное хранение отдельно.",
+  "valid_from": "2026-08-06",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 6,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          0,
+          9
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (0; 9] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 9,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          9,
+          27
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (9; 27] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 13,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          27,
+          70
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (27; 70] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 21,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          70,
+          115
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (70; 115] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 31,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          115,
+          165
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (115; 165] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 41,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          165,
+          270
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (165; 270] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 6,
+      "rate": 101,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          270,
+          650
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          30
+        ]
+      },
+      "source_note": "GEN 4.1.2 §1, Kigali, MTOW: (270; 650] т, первые 6 часов бесплатно, затем каждые начатые 24 часа как сутки.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Для непроверенной области или неизвестной применимости сохраняется региональная посадка.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Без подтверждённого времени, позиции или применимости сохраняется региональная стоянка.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "В оценке остаётся обслуживание пассажиров. Платёж с путешественника хранится отдельно.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Без подтверждённых условий и фактической облагаемой группы сохраняется оценка досмотра.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Подтверждённая применимая ставка PRM в этой подвыборке отсутствует.",
+      "valid_from": "2026-08-06",
+      "valid_to": "2027-01-21"
+    }
+  ]
+}

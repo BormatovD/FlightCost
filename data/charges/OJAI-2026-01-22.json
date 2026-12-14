@@ -1,0 +1,194 @@
+{
+  "icao": "OJAI",
+  "partial": true,
+  "publisher": "Jordan CARC",
+  "checked_at": "2026-12-01",
+  "source": "Jordan AIP, GEN 4.1-1, AIRAC AMDT 25/26",
+  "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2026-01-22",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 2.563,
+      "currency": "JOD",
+      "events": "landing",
+      "source_note": "GEN 4.1-1, §1a, первые 25 т паспортной MTOW, за начатую тонну, минимум 30 JOD.",
+      "when": {
+        "mtow_t": [
+          0,
+          25
+        ],
+        "ferry": false,
+        "revenue_landing": true
+      },
+      "round_mtow": "ceil_tonne",
+      "minimum": 30,
+      "certainty": "exact",
+      "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf#page=9",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+        "where": "PDF p. 1, AIRAC amendment cover",
+        "quote": "EFFECTIVE DATE: 22 JAN 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 64.075,
+      "currency": "JOD",
+      "events": "landing",
+      "source_note": "GEN 4.1-1, §1a, первые 25 т по 2,563 JOD/т при MTOW более 25 т.",
+      "when": {
+        "mtow_t": [
+          25,
+          2000
+        ],
+        "ferry": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf#page=9",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+        "where": "PDF p. 1, AIRAC amendment cover",
+        "quote": "EFFECTIVE DATE: 22 JAN 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 3.845,
+      "currency": "JOD",
+      "events": "landing",
+      "source_note": "GEN 4.1-1, §1a, с 25 до 100 т за начатую тонну.",
+      "when": {
+        "mtow_t": [
+          25,
+          100
+        ],
+        "ferry": false,
+        "revenue_landing": true
+      },
+      "threshold": 25,
+      "round_mtow": "ceil_tonne",
+      "certainty": "exact",
+      "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf#page=9",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+        "where": "PDF p. 1, AIRAC amendment cover",
+        "quote": "EFFECTIVE DATE: 22 JAN 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 288.375,
+      "currency": "JOD",
+      "events": "landing",
+      "source_note": "GEN 4.1-1, §1a, следующие 75 т по 3,845 JOD/т при MTOW более 100 т.",
+      "when": {
+        "mtow_t": [
+          100,
+          2000
+        ],
+        "ferry": false,
+        "revenue_landing": true
+      },
+      "certainty": "exact",
+      "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf#page=9",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+        "where": "PDF p. 1, AIRAC amendment cover",
+        "quote": "EFFECTIVE DATE: 22 JAN 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 4.357,
+      "currency": "JOD",
+      "events": "landing",
+      "source_note": "GEN 4.1-1, §1a, за начатую тонну паспортной MTOW сверх 100 т.",
+      "when": {
+        "mtow_t": [
+          100,
+          2000
+        ],
+        "ferry": false,
+        "revenue_landing": true
+      },
+      "threshold": 100,
+      "round_mtow": "ceil_tonne",
+      "certainty": "exact",
+      "source_url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf#page=9",
+      "valid_from": "2026-01-22",
+      "date_evidence": {
+        "date": "2026-01-22",
+        "url": "https://carc.gov.jo/pdf/AIS/AIRAC%20AIP%20AMDT%2025-2026.pdf",
+        "where": "PDF p. 1, AIRAC amendment cover",
+        "quote": "EFFECTIVE DATE: 22 JAN 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2026-01-22",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.icao.int/sites/default/files/MID/MeetingDocs/2024/Airports%20and%20Air%20Navigation%20Charges%20Workshop/PPT/8-PPT-Jordan-experience.pdf#page=8",
+      "where": "CARC Jordan, с. 8, собственная презентация регулятора о той же сетке Queen Alia и AIG"
+    }
+  ],
+  "doubts": [
+    "Номинал обычной платной коммерческой посадки. Отдельные ATC, фактическое освещение при посадке или взлёте, льготные рейсы и стоянка не входят. Пассажирский налог 40 JOD взимается в билете на регулярном международном вылете."
+  ]
+}

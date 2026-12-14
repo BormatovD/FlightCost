@@ -1,0 +1,380 @@
+[
+  {
+    "slug": "lufthansa",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Deutsche Lufthansa AG and subsidiaries, consolidated IFRS continuing operations, including logistics and MRO segments.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 35442000000,
+      "operating_income": 2456000000
+    },
+    "metric_definitions": {
+      "operating_income": "Profit/loss from operating activities, excluding financial result and results of equity investments."
+    },
+    "documents": [
+      {
+        "url": "https://report.lufthansagroup.com/2024/annual-report/en/consolidated-financial-statements/consolidated-income-statement/",
+        "label": "Lufthansa Group Annual Report 2024",
+        "evidence": "Consolidated income statement, table T084, 2023 column, Total revenue and Profit/loss from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lufthansa",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Deutsche Lufthansa AG and subsidiaries, consolidated IFRS continuing operations, including logistics and MRO segments.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 37581000000,
+      "operating_income": 1542000000
+    },
+    "metric_definitions": {
+      "operating_income": "Profit/loss from operating activities, excluding financial result and results of equity investments."
+    },
+    "documents": [
+      {
+        "url": "https://report.lufthansagroup.com/2025/annual-report/en/consolidated-financial-statements/consolidated-income-statement/",
+        "label": "Lufthansa Group Annual Report 2025",
+        "evidence": "Consolidated income statement, table T085, 2024 column, Total revenue and Profit/loss from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lufthansa",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Deutsche Lufthansa AG and subsidiaries, consolidated IFRS continuing operations, including logistics and MRO segments.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 39597000000,
+      "operating_income": 1769000000
+    },
+    "metric_definitions": {
+      "operating_income": "Profit/loss from operating activities, excluding financial result and results of equity investments."
+    },
+    "documents": [
+      {
+        "url": "https://report.lufthansagroup.com/2025/annual-report/en/consolidated-financial-statements/consolidated-income-statement/",
+        "label": "Lufthansa Group Annual Report 2025",
+        "evidence": "Consolidated income statement, table T085, 2025 column, Total revenue and Profit/loss from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "iag",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "International Consolidated Airlines Group, S.A. and subsidiaries, consolidated IFRS, including IAG Loyalty.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 29453000000,
+      "operating_income": 3507000000
+    },
+    "metric_definitions": {
+      "operating_income": "Operating profit from the consolidated income statement, including exceptional items as reported."
+    },
+    "documents": [
+      {
+        "url": "https://www.iairgroup.com/media/lg1n0hec/iag-cnmv-annual-financial-report-2024.pdf",
+        "label": "IAG Annual Report and Accounts 2024",
+        "evidence": "Consolidated income statement, year to 31 December, 2023 column, Total revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "iag",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "International Consolidated Airlines Group, S.A. and subsidiaries, consolidated IFRS, including IAG Loyalty.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 32100000000,
+      "operating_income": 4283000000
+    },
+    "metric_definitions": {
+      "operating_income": "Operating profit from the consolidated income statement, including exceptional items as reported."
+    },
+    "documents": [
+      {
+        "url": "https://www.iairgroup.com/media/vdghgv15/iag-annual-report-and-accounts-2025.pdf",
+        "label": "IAG Annual Report and Accounts 2025",
+        "evidence": "Consolidated income statement, year to 31 December, 2024 column, Total revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "iag",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "International Consolidated Airlines Group, S.A. and subsidiaries, consolidated IFRS, including IAG Loyalty.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 33213000000,
+      "operating_income": 5024000000
+    },
+    "metric_definitions": {
+      "operating_income": "Operating profit from the consolidated income statement, including exceptional items as reported."
+    },
+    "documents": [
+      {
+        "url": "https://www.iairgroup.com/media/vdghgv15/iag-annual-report-and-accounts-2025.pdf",
+        "label": "IAG Annual Report and Accounts 2025",
+        "evidence": "Consolidated income statement, year to 31 December, 2025 column, Total revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "air-france-klm",
+    "fiscal_year_start": "2023-01-01",
+    "fiscal_year_end": "2023-12-31",
+    "scope": "Air France-KLM Group consolidated IFRS, including Transavia and the maintenance segment.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 30019000000,
+      "operating_income": 1677000000
+    },
+    "metric_definitions": {
+      "operating_income": "Income from operating activities after sales of aircraft equipment and other non-current income and expenses."
+    },
+    "documents": [
+      {
+        "url": "https://www.airfranceklm.com/sites/default/files/2025-03/2024.12-consolidated-financial-statements-and-notes-afkl-as-of-december-31-2024.pdf",
+        "label": "Air France-KLM Consolidated Financial Statements 2024",
+        "evidence": "Page 3, consolidated income statement, 2023 column, Revenues from ordinary activities and Income from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "air-france-klm",
+    "fiscal_year_start": "2024-01-01",
+    "fiscal_year_end": "2024-12-31",
+    "scope": "Air France-KLM Group consolidated IFRS, including Transavia and the maintenance segment.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 31459000000,
+      "operating_income": 1466000000
+    },
+    "metric_definitions": {
+      "operating_income": "Income from operating activities after sales of aircraft equipment and other non-current income and expenses."
+    },
+    "documents": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2026/02/FCMKW115511_20260219.pdf",
+        "label": "Air France-KLM Consolidated Financial Statements 2025",
+        "evidence": "Page 3, consolidated income statement, 2024 column, Revenues from ordinary activities and Income from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "air-france-klm",
+    "fiscal_year_start": "2025-01-01",
+    "fiscal_year_end": "2025-12-31",
+    "scope": "Air France-KLM Group consolidated IFRS, including Transavia and the maintenance segment.",
+    "currency": "EUR",
+    "values": {
+      "revenue": 33007000000,
+      "operating_income": 2002000000
+    },
+    "metric_definitions": {
+      "operating_income": "Income from operating activities after sales of aircraft equipment and other non-current income and expenses."
+    },
+    "documents": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2026/02/FCMKW115511_20260219.pdf",
+        "label": "Air France-KLM Consolidated Financial Statements 2025",
+        "evidence": "Page 3, consolidated income statement, 2025 column, Revenues from ordinary activities and Income from operating activities.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "singapore-airlines",
+    "fiscal_year_start": "2023-04-01",
+    "fiscal_year_end": "2024-03-31",
+    "scope": "Singapore Airlines Limited and subsidiaries consolidated, including Scoot and engineering services.",
+    "currency": "SGD",
+    "values": {
+      "revenue": 19012700000,
+      "operating_income": 2727500000
+    },
+    "metric_definitions": {
+      "operating_income": "Group operating profit before financing, non-operating items and equity-accounted results."
+    },
+    "documents": [
+      {
+        "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/annual-report/annualreport2425.pdf",
+        "label": "Singapore Airlines Financial Statements FY2024/25",
+        "evidence": "Page 117, consolidated profit and loss account, Group FY2023/24 column, Revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "singapore-airlines",
+    "fiscal_year_start": "2024-04-01",
+    "fiscal_year_end": "2025-03-31",
+    "scope": "Singapore Airlines Limited and subsidiaries consolidated, including Scoot and engineering services.",
+    "currency": "SGD",
+    "values": {
+      "revenue": 19539800000,
+      "operating_income": 1709100000
+    },
+    "metric_definitions": {
+      "operating_income": "Group operating profit before financing, non-operating items and equity-accounted results."
+    },
+    "documents": [
+      {
+        "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/FS-fy2526.pdf",
+        "label": "Singapore Airlines Financial Statements FY2025/26",
+        "evidence": "Page 16, consolidated profit and loss account, Group FY2024/25 column, Revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "singapore-airlines",
+    "fiscal_year_start": "2025-04-01",
+    "fiscal_year_end": "2026-03-31",
+    "scope": "Singapore Airlines Limited and subsidiaries consolidated, including Scoot and engineering services.",
+    "currency": "SGD",
+    "values": {
+      "revenue": 20522000000,
+      "operating_income": 2374500000
+    },
+    "metric_definitions": {
+      "operating_income": "Group operating profit before financing, non-operating items and equity-accounted results."
+    },
+    "documents": [
+      {
+        "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/FS-fy2526.pdf",
+        "label": "Singapore Airlines Financial Statements FY2025/26",
+        "evidence": "Page 16, consolidated profit and loss account, Group FY2025/26 column, Revenue and Operating profit.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "emirates",
+    "fiscal_year_start": "2023-04-01",
+    "fiscal_year_end": "2024-03-31",
+    "scope": "Emirates and its subsidiaries, consolidated IFRS, including Emirates SkyCargo and non-transport operations. The separate dnata consolidation is excluded.",
+    "currency": "AED",
+    "values": {
+      "revenue": 119872000000,
+      "operating_income": 19964000000
+    },
+    "metric_definitions": {
+      "revenue": "Revenue as reported in the consolidated income statement, excluding other operating income.",
+      "operating_income": "Operating profit after costs and including other operating income, before finance and income tax."
+    },
+    "documents": [
+      {
+        "url": "https://c.ekstatic.net/ecl/documents/annual-report/2024-2025.pdf",
+        "label": "The Emirates Group Annual Report 2024–2025",
+        "evidence": "Emirates consolidated income statement, p. 138, 2024 column. Headline metrics include AED 1,349 million in other operating income, excluded from the revenue denominator here.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "emirates",
+    "fiscal_year_start": "2024-04-01",
+    "fiscal_year_end": "2025-03-31",
+    "scope": "Emirates and its subsidiaries, consolidated IFRS, including Emirates SkyCargo and non-transport operations. The separate dnata consolidation is excluded.",
+    "currency": "AED",
+    "values": {
+      "revenue": 125827000000,
+      "operating_income": 22197000000
+    },
+    "metric_definitions": {
+      "revenue": "Revenue as reported in the consolidated income statement, excluding other operating income.",
+      "operating_income": "Operating profit after costs and including other operating income, before finance and income tax."
+    },
+    "documents": [
+      {
+        "url": "https://c.ekstatic.net/ecl/documents/annual-report/2025-2026.pdf",
+        "label": "The Emirates Group Annual Report 2025–2026",
+        "evidence": "Emirates consolidated income statement, p. 156, 2025 column. Headline metrics include AED 2,109 million in other operating income, excluded from the revenue denominator here.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "emirates",
+    "fiscal_year_start": "2025-04-01",
+    "fiscal_year_end": "2026-03-31",
+    "scope": "Emirates and its subsidiaries, consolidated IFRS, including Emirates SkyCargo and non-transport operations. The separate dnata consolidation is excluded.",
+    "currency": "AED",
+    "values": {
+      "revenue": 128750000000,
+      "operating_income": 22722000000
+    },
+    "metric_definitions": {
+      "revenue": "Revenue as reported in the consolidated income statement, excluding other operating income.",
+      "operating_income": "Operating profit after costs and including other operating income, before finance and income tax."
+    },
+    "documents": [
+      {
+        "url": "https://c.ekstatic.net/ecl/documents/annual-report/2025-2026.pdf",
+        "label": "The Emirates Group Annual Report 2025–2026",
+        "evidence": "Emirates consolidated income statement, p. 156, 2026 column. Headline metrics include AED 2,101 million in other operating income, excluded from the revenue denominator here.",
+        "metrics": [
+          "revenue",
+          "operating_income"
+        ]
+      }
+    ]
+  }
+]

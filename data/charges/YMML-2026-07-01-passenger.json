@@ -1,0 +1,263 @@
+{
+  "icao": "YMML",
+  "valid_from": "2026-07-01",
+  "partial": true,
+  "checked_at": "2026-12-01",
+  "publisher": "Australia Pacific Airports (Melbourne) Pty Ltd",
+  "source": "Melbourne Airport FY27 Schedule of Charges for Non-Signatories, RPT T2",
+  "source_url": "https://www.melbourneairport.com.au/_assets/be08d7b0-97a1-02f9-2be6-a0c139c3c337/5b0eb171-67fe-4ad9-8d36-6ea1b6661040/Schedule%20of%20Charges_2026.04.15_Final.pdf",
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.melbourneairport.com.au/corporate/airlines",
+      "where": "Airline charges, FY27, дата начала и тарифы"
+    },
+    {
+      "source_url": "https://assets-au-01.kc-usercontent.com/be08d7b0-97a1-02f9-2be6-a0c139c3c337/c297b5f8-ef07-4e1c-b485-ba473b32e2e4/FY27%20Std%20Terms%20Conditions%20Price%20Letter_15%20April%202026.pdf#page=1",
+      "where": "Table 1, ставки без GST"
+    },
+    {
+      "source_url": "https://www.melbourneairport.com.au/_assets/be08d7b0-97a1-02f9-2be6-a0c139c3c337/2b767c0c-ebcb-4b7e-aa2d-9fa3fb301371/061124%20Intl%20Dom%20TCs%20of%20Use%20FINAL.pdf",
+      "where": "Schedule 1 §2(g)(ii), терминальные услуги и доступ при посадке"
+    },
+    {
+      "source_url": "https://www.melbourneairport.com.au/melbourne-airports-experience-ambassadors",
+      "where": "Международные рейсы в T2"
+    },
+    {
+      "source_url": "https://www.melbourneairport.com.au/special-assistance-contact",
+      "where": "Бесплатная Airport Assist, персональная помощь перевозчика"
+    }
+  ],
+  "rules": [
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "rate": 37.98,
+      "currency": "AUD",
+      "events": "movement",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://assets-au-01.kc-usercontent.com/be08d7b0-97a1-02f9-2be6-a0c139c3c337/c297b5f8-ef07-4e1c-b485-ba473b32e2e4/FY27%20Std%20Terms%20Conditions%20Price%20Letter_15%20April%202026.pdf#page=1",
+      "source_note": "Table 1, прим. 1. 37,98 AUD без GST за прибывающего и вылетающего. Schedule of Charges, RPT T2, прим. 2 включает T2, общие услуги и M3R.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      }
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": 1.3,
+      "currency": "AUD",
+      "events": "takeoff",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://assets-au-01.kc-usercontent.com/be08d7b0-97a1-02f9-2be6-a0c139c3c337/c297b5f8-ef07-4e1c-b485-ba473b32e2e4/FY27%20Std%20Terms%20Conditions%20Price%20Letter_15%20April%202026.pdf#page=1",
+      "source_note": "Table 1, прим. 3, 1,30 AUD за вылетающего международного пассажира.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      },
+      "variant": "security"
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "rate": 9.2,
+      "currency": "AUD",
+      "events": "takeoff",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://assets-au-01.kc-usercontent.com/be08d7b0-97a1-02f9-2be6-a0c139c3c337/c297b5f8-ef07-4e1c-b485-ba473b32e2e4/FY27%20Std%20Terms%20Conditions%20Price%20Letter_15%20April%202026.pdf#page=1",
+      "source_note": "Table 1, прим. 6, 9,20 AUD за досмотр вылетающего международного пассажира и багажа.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      },
+      "variant": "screening"
+    },
+    {
+      "code": "landing",
+      "base": "per_turnaround",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://www.melbourneairport.com.au/_assets/be08d7b0-97a1-02f9-2be6-a0c139c3c337/5b0eb171-67fe-4ad9-8d36-6ea1b6661040/Schedule%20of%20Charges_2026.04.15_Final.pdf#page=1",
+      "source_note": "Schedule of Charges, строка RPT T2. Отдельная ставка за посадку 0.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://www.melbourneairport.com.au/_assets/be08d7b0-97a1-02f9-2be6-a0c139c3c337/5b0eb171-67fe-4ad9-8d36-6ea1b6661040/Schedule%20of%20Charges_2026.04.15_Final.pdf#page=1",
+      "source_note": "Schedule of Charges, строка RPT T2. Отдельная ставка за стоянку 0.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      }
+    },
+    {
+      "code": "prm",
+      "base": "per_turnaround",
+      "rate": 0,
+      "currency": "AUD",
+      "events": "turnaround",
+      "certainty": "exact",
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "ferry": false,
+        "return_technical": false,
+        "revenue_landing": true,
+        "terminal": "2"
+      },
+      "source_url": "https://www.melbourneairport.com.au/_assets/be08d7b0-97a1-02f9-2be6-a0c139c3c337/2b767c0c-ebcb-4b7e-aa2d-9fa3fb301371/061124%20Intl%20Dom%20TCs%20of%20Use%20FINAL.pdf",
+      "source_note": "Schedule 1 §2(g)(ii). Аэропортовый доступ при посадке маломобильных пассажиров входит в использование терминала. В полной шкале RPT T2 отдельной аэропортовой ставки нет.",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.melbourneairport.com.au/corporate/airlines",
+        "where": "Airline charges, строка FY27",
+        "quote": "effective 1 July 2026"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "До расчёта подтверждённой статьи для условий данного рейса."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "До расчёта подтверждённой статьи для условий данного рейса."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "До расчёта подтверждённой статьи для условий данного рейса."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "До расчёта подтверждённой статьи для условий данного рейса."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "reason": "До расчёта подтверждённой статьи для условий данного рейса."
+    }
+  ]
+}

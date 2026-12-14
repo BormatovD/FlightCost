@@ -1,0 +1,69 @@
+{
+  "icao": "EVRA",
+  "publisher": "RIX Riga Airport",
+  "valid_from": "2024-04-12",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "source_url": "https://www.riga-airport.com/en/media/4236/download#page=2",
+  "source": "RIX Airport Charges 2026, page 2; RIX 11 April 2024, pages 2–3",
+  "icao_note": "PRM €0,38 за фактически облагаемого вылетающего, без НДС. В pfc_pax передаётся число после исключения детей младше двух лет. Подтверждена ставка на период до конца 2026.",
+  "rules": [
+    {
+      "code": "prm",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.38,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": [
+          "local",
+          "transfer"
+        ]
+      },
+      "source_note": "RIX 2026 с. 2, PRM Charge. Операторская таблица от 11.04.2024 подтверждает €0,38 в редакции с 12.04.2024; сумма действовала и ранее, предыдущую начальную дату не переносили.",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Сохраняется прежняя региональная оценка статьи при отсутствии полного подтверждённого начисления.",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.riga-airport.com/en/media/2813/download#page=3",
+      "where": "AIRPORT CHARGES 2024, p. 3",
+      "note": "Таблица для 12.04.2024 и предыдущая сумма с той же ставкой."
+    }
+  ]
+}

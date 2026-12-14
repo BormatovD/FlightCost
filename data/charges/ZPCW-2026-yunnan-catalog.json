@@ -1,0 +1,292 @@
+{
+  "icao": "ZPCW",
+  "valid_from": "2017-04-01",
+  "partial": true,
+  "checked_at": "2026-12-05",
+  "source": "Yunnan Airport Group, 2026 operator fee catalogue, domestic commercial passenger aircraft, class 3",
+  "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+  "publisher": "Yunnan Airport Group",
+  "map_node": "src_airport_tariff",
+  "evidence": [
+    {
+      "code": "landing",
+      "source_url": "https://www.ynairport.com/notice/7161.jhtml",
+      "where": "Каталог опубликован 12.01.2026; отдельная дата введения в нём отсутствует"
+    },
+    {
+      "code": "landing",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=87",
+      "where": "Проспект оператора, определение 架次 и округление паспортной MTOW"
+    },
+    {
+      "code": "landing",
+      "source_url": "https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201801/t20180111_48509.html",
+      "where": "Дата вступления в силу распоряжения CAAC 18/2017"
+    },
+    {
+      "code": "landing",
+      "source_url": "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/TJSJ/201702/t20170224_42760.html",
+      "where": "Подтверждение работы аэропорта до начала тарифа"
+    },
+    {
+      "code": "landing",
+      "source_url": "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/TJSJ/202602/t20260226_230119.html",
+      "where": "Подтверждение регулярного пассажирского использования"
+    }
+  ],
+  "doubts": [
+    "Обычный платный оборот национального пассажирского перевозчика на внутреннем рейсе. Персональные договоры, особые условия, стоянка, международные рейсы и правила отдельной аэропортовой инфраструктуры требуют своей проверки."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка, если сценарий лежит вне проверенных опубликованных правил.",
+      "estimate": true,
+      "valid_from": "2017-04-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          0,
+          25.499999999999996
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_movement",
+      "rate": 270,
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          25.499999999999996,
+          50.49999999999999
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_movement",
+      "rate": 800,
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          50.49999999999999,
+          100.49999999999999
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_movement",
+      "rate": 1400,
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          50.49999999999999,
+          100.49999999999999
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_tonne_above",
+      "rate": 26,
+      "threshold": 50,
+      "round_mtow": "nearest_tonne",
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет. По проспекту оператора, паспортную MTOW округляют до целой тонны."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          100.49999999999999,
+          200.49999999999997
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_movement",
+      "rate": 2700,
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          100.49999999999999,
+          200.49999999999997
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_tonne_above",
+      "rate": 26,
+      "threshold": 100,
+      "round_mtow": "nearest_tonne",
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет. По проспекту оператора, паспортную MTOW округляют до целой тонны."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          200.49999999999997,
+          999.4999999999999
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_movement",
+      "rate": 5300,
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет."
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "mtow_t": [
+          200.49999999999997,
+          999.4999999999999
+        ]
+      },
+      "currency": "CNY",
+      "certainty": "exact",
+      "source_url": "https://www.ynairport.com/u/cms/www/202601/12135808yxp6.pdf",
+      "date_evidence": {
+        "date": "2017-04-01",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202403111626264510_1.pdf#page=85",
+        "where": "Проспект оператора 2024, с. 85 и таблица внутренних ставок, дата фактического применения",
+        "quote": "自2017年4月1日起发行人航空性业务收入按以下标准执行"
+      },
+      "base": "per_tonne_above",
+      "rate": 33,
+      "threshold": 200,
+      "round_mtow": "nearest_tonne",
+      "source_note": "Тарифный каталог оператора, с. 1, строка 1, внутренний пассажирский рейс, класс 3. Сбор за один прилёт и последующий вылет. По проспекту оператора, паспортную MTOW округляют до целой тонны."
+    }
+  ]
+}

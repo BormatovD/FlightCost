@@ -1,0 +1,407 @@
+{
+  "icao": "FALE",
+  "source": "Government Gazette 53922, Notice 3720, §5 and Annexure B, pp. 6, 9",
+  "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf",
+  "partial": true,
+  "review_scope": "Дурбан входит в сеть ACSA. Стандартная стоянка на явно выбранной удалённой позиции без работающего моста. Фактическое время на позиции до 28 ч, первые 4 ч бесплатно, первый платный период 24 ч.",
+  "valid_from": "2026-04-01",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 61.85,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          0,
+          2
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 2000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 127.15,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          2,
+          3
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 3000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 181.06,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          3,
+          4
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 4000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 248.6,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          4,
+          5
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 5000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 366.03,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          5,
+          10
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 10000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 481.29,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          10,
+          15
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 15000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 606.7,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          15,
+          20
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 20000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 724.18,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          20,
+          25
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 25000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 958.0,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          25,
+          50
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 50000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1192.4,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          50,
+          75
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 75000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1429.6,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          75,
+          100
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 100000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1798.45,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          100,
+          150
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 150000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 2170.23,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          150,
+          200
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 200000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 2481.24,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          200,
+          300
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 300000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 3125.13,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          300,
+          400
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B, MTOW до 400000 кг включительно, Per 24 hours or part thereof, VAT Exclusive; бесплатно первые 4 ч, далее за каждые 24 ч или часть от 4-го часа (cl. 5)",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          400,
+          500
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B и §5, без НДС: 3 125,13 ZAR за первые 400 т и 1 × 481,29 ZAR за следующие начатые ступени по 100 т. Первые 4 ч бесплатно.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 3606.42,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          500,
+          600
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B и §5, без НДС: 3 125,13 ZAR за первые 400 т и 2 × 481,29 ZAR за следующие начатые ступени по 100 т. Первые 4 ч бесплатно.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 4087.71,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          600,
+          650
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          28
+        ]
+      },
+      "source_note": "Annexure B и §5, без НДС: 3 125,13 ZAR за первые 400 т и 3 × 481,29 ZAR за следующие начатые ступени по 100 т. Первые 4 ч бесплатно.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 4569.0,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01"
+    }
+  ],
+  "unpriced": []
+}

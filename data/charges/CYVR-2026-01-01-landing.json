@@ -1,0 +1,77 @@
+{
+  "icao": "CYVR",
+  "valid_from": "2026-01-01",
+  "source": "Vancouver Airport Authority, Schedule of Fees and Charges – Aeronautical, January 1, 2026",
+  "source_url": "https://www.yvr.ca/-/media/yvr/schedules-of-fees-and-charges-2025/oct-31---2025-update/2026-schedule-of-fees-and-charges---aeronautical.pdf",
+  "publisher": "Vancouver Airport Authority",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 7.02,
+      "events": "landing",
+      "currency": "CAD",
+      "source_note": "Стр. 2/7, Landing Fees / Standard Fees и Minimum Fees, прим. 1–5. ac_class=1 — Jet; ac_class=2 — Turboprop, Piston, Helicopter. Внутренние и международные операции, за каждую посадку. Неполная тонна паспортной MTOW округляется вверх. Исключены государственные ВС и вынужденная посадка при описанной в прим. 4 непосредственной опасности. Индивидуальное письменное соглашение может менять условия (стр. 1, п. 11).",
+      "when": {
+        "ac_class": 1,
+        "mtow_t": [
+          45,
+          1000
+        ],
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true,
+        "return_technical": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "minimum": 58.49,
+      "round_mass": "ceil_unit",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}

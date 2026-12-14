@@ -1,0 +1,161 @@
+{
+  "icao": "EPKK",
+  "valid_from": "2025-12-31",
+  "source": "MPL Kraków-Balice, Airport charges 2026, тариф с 31.12.2025",
+  "source_url": "https://krakowairport.pl/storage/2025-12/20251229-en-tariffforms-1767015484PKlQV.pdf",
+  "publisher": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków-Balice Sp. z o.o.",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Частичный тариф обычного коммерческого пассажирского рейса. PLN без НДС. Для опубликованного номинала посадки указать carrier_type=passenger и revenue_landing=true, для PSC/security — однородный pax_type и pfc_pax. Применение скидок §7 требует отдельной сверки. Остаток строится только для нерассчитанных статей.",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 32,
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "PLN",
+      "source_note": "§3.1–3.2, с. 5. Единожды за посадку, включая взлёт, за каждую начатую тонну MTOW.",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true
+      }
+    },
+    {
+      "code": "passenger",
+      "rate": 45.0,
+      "base": "per_quantity",
+      "events": "takeoff",
+      "currency": "PLN",
+      "source_note": "§5, с. 5. Вылетающий пассажир; прямой транзит и дети до 2 лет без отдельного места освобождены.",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1
+    },
+    {
+      "code": "passenger",
+      "rate": 45.0,
+      "base": "per_quantity",
+      "events": "takeoff",
+      "currency": "PLN",
+      "source_note": "§5, с. 5. Вылетающий пассажир; прямой транзит и дети до 2 лет без отдельного места освобождены.",
+      "when": {
+        "pax_type": "transfer",
+        "carrier_type": "passenger"
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1
+    },
+    {
+      "code": "security",
+      "rate": 12.01,
+      "base": "per_quantity",
+      "events": "takeoff",
+      "currency": "PLN",
+      "source_note": "§6, с. 5. Вылетающий пассажир; прямой транзит и дети до 2 лет без отдельного места освобождены.",
+      "when": {
+        "pax_type": "local",
+        "carrier_type": "passenger"
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1
+    },
+    {
+      "code": "security",
+      "rate": 12.01,
+      "base": "per_quantity",
+      "events": "takeoff",
+      "currency": "PLN",
+      "source_note": "§6, с. 5. Вылетающий пассажир; прямой транзит и дети до 2 лет без отдельного места освобождены.",
+      "when": {
+        "pax_type": "transfer",
+        "carrier_type": "passenger"
+      },
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1
+    },
+    {
+      "code": "passenger",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "transit"
+      },
+      "source_note": "§5.2 exempts confirmed direct transit continuing on the same flight number without disembarking. §6 refers to the same exemption."
+    },
+    {
+      "code": "security",
+      "base": "per_departing_pax",
+      "events": "takeoff",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "transit"
+      },
+      "source_note": "§5.2 exempts confirmed direct transit continuing on the same flight number without disembarking. §6 refers to the same exemption."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "reason": "§4.1–4.3, с. 5. 12,20 PLN за начатую тонну MTOW и каждые начатые 24 часа блок-времени, взимается с 120 минут. Нет прямой комбинированной базы.",
+      "estimate": true,
+      "when": {
+        "park_h": [
+          1.9999999999999998,
+          240
+        ]
+      }
+    },
+    {
+      "code": "prm",
+      "reason": "Основной тариф оператора (§§3–6) не содержит опубликованной ставки PRM. Прежняя оценка компонента сохраняется при отсутствии отдельной цены. Оценка не утверждает положительного тарифа PRM.",
+      "estimate": true
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "§§2.8, 3.1–3.2 and 7. Outside a confirmed standard chargeable landing, retain the existing estimate until exemptions and discounts are known."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "§5.2. Retain the existing estimate unless a single confirmed passenger category and number of chargeable departures are supplied."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "§6 and §5.2. Retain the existing estimate unless a single confirmed passenger category and number of chargeable departures are supplied."
+    }
+  ],
+  "scales": {
+    "pax_type": 2
+  },
+  "doubts": [
+    "Применяется опубликованный стандартный прейскурант с 31.12.2025. В §2.8 освобождены специальные рейсы. Скидки §7 не переносятся на обычный рейс.",
+    "§§1.5 и 5.2 различно описывают детей до двух лет с отдельным местом. Операторское толкование нужно для такого пассажира. Расчёт использует фактически облагаемое число.",
+    "С 120 минут опубликована ставка за начатые сутки и тонну. Форма тарифа требует обоих округлений. Служебная оценка остаётся для неизвестной или длительной стоянки. Уплаченная скидка или договорная сумма отдельно не подтверждены."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://krakowairport.pl/en/fees",
+      "where": "Airport Charges 2026; list of editions",
+      "note": "Ранее проверена дата действия 31.12.2025."
+    },
+    {
+      "source_url": "https://edziennik.ulc.gov.pl/DU_ULC/2025/70/akt.pdf",
+      "where": "Решение ULC 20/2025",
+      "note": "Регуляторная сверка режима PL."
+    }
+  ],
+  "partial": true
+}

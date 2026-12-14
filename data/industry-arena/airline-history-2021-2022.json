@@ -1,0 +1,365 @@
+[
+  {
+    "slug": "ryanair",
+    "start": "2020-04-01",
+    "end": "2021-03-31",
+    "period": "year",
+    "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+    "scope_key": "ryanair",
+    "currency": "EUR",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1038683/000155837023012118/tmb-20230331xex99d1.pdf#page=170",
+      "title": "Ryanair Group Annual Report 2023",
+      "locator": "Printed p. 167 (PDF p. 170), consolidated income statement, 2021 column (EUR millions)"
+    },
+    "values": {
+      "revenue": 1635800000,
+      "operating_profit": -839400000,
+      "operating_margin": -51.31434160655337,
+      "net_profit": -1015100000,
+      "ebitda": -268400000
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "net_profit": "Reported consolidated result after tax, all attributable to parent shareholders.",
+      "ebitda": "Calculated EBITDA: consolidated operating result EUR -839.4m plus reported depreciation EUR 571m, including exceptional items in operating result."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group"
+    }
+  },
+  {
+    "slug": "ryanair",
+    "start": "2021-04-01",
+    "end": "2022-03-31",
+    "period": "year",
+    "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+    "scope_key": "ryanair",
+    "currency": "EUR",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1038683/000155837023012118/tmb-20230331xex99d1.pdf#page=170",
+      "title": "Ryanair Group Annual Report 2023",
+      "locator": "Printed p. 167 (PDF p. 170), consolidated income statement, 2022 column (EUR millions)"
+    },
+    "values": {
+      "revenue": 4800900000,
+      "operating_profit": -339600000,
+      "operating_margin": -7.073673686183841,
+      "net_profit": -240800000,
+      "ebitda": 379800000
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "net_profit": "Reported consolidated result after tax, all attributable to parent shareholders.",
+      "ebitda": "Calculated EBITDA: consolidated operating result EUR -339.6m plus reported depreciation EUR 719.4m, including exceptional items in operating result."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group"
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "start": "2020-04-01",
+    "end": "2021-03-31",
+    "period": "year",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "scope_key": "wizz-air",
+    "currency": "EUR",
+    "source": {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=132",
+      "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+      "locator": "Printed p. 131 (PDF p. 132), consolidated statement of comprehensive income, 2021 column (EUR millions)"
+    },
+    "values": {
+      "revenue": 739000000,
+      "operating_profit": -528100000,
+      "operating_margin": -71.46143437077131,
+      "net_profit": -576000000,
+      "ebitda": -182800000,
+      "passengers": 10186077,
+      "load_factor": 64,
+      "capacity_ask": 25551625000,
+      "traffic_rpk": 16691569000,
+      "fleet_size": 137,
+      "block_hours": 195601,
+      "flights": 80820
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "net_profit": "Reported consolidated result after tax including non-controlling interests.",
+      "ebitda": "Calculated EBITDA: consolidated operating result EUR -528.1m plus reported depreciation and amortisation EUR 345.3m, including exceptional items in operating result.",
+      "passengers": "Published passenger segments.",
+      "load_factor": "Passenger segments divided by available seats.",
+      "flights": "Revenue departures.",
+      "fleet_size": "Aircraft at the end of the financial year."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group",
+      "passengers": "passenger-bookings",
+      "load_factor": "seat-count-load"
+    },
+    "metric_sources": {
+      "passengers": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "load_factor": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "capacity_ask": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "traffic_rpk": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "fleet_size": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "block_hours": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      },
+      "flights": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F21 column"
+      }
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "start": "2021-04-01",
+    "end": "2022-03-31",
+    "period": "year",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "scope_key": "wizz-air",
+    "currency": "EUR",
+    "source": {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=132",
+      "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+      "locator": "Printed p. 131 (PDF p. 132), consolidated statement of comprehensive income, 2022 column (EUR millions)"
+    },
+    "values": {
+      "revenue": 1663400000,
+      "operating_profit": -465300000,
+      "operating_margin": -27.972826740411207,
+      "net_profit": -642500000,
+      "ebitda": -19000000,
+      "passengers": 27128160,
+      "load_factor": 78.1,
+      "capacity_ask": 55787659000,
+      "traffic_rpk": 43679179000,
+      "fleet_size": 153,
+      "block_hours": 405556,
+      "flights": 167709
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "net_profit": "Reported consolidated result after tax including non-controlling interests.",
+      "ebitda": "Calculated EBITDA: consolidated operating result EUR -465.3m plus reported depreciation and amortisation EUR 446.3m, including exceptional items in operating result.",
+      "passengers": "Published passenger segments.",
+      "load_factor": "Passenger segments divided by available seats.",
+      "flights": "Revenue departures.",
+      "fleet_size": "Aircraft at the end of the financial year."
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group",
+      "passengers": "passenger-bookings",
+      "load_factor": "seat-count-load"
+    },
+    "metric_sources": {
+      "passengers": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "load_factor": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "capacity_ask": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "traffic_rpk": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "fleet_size": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "block_hours": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      },
+      "flights": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/7e7bcdf9-2ecd-43d0-a1e9-6438d8447945?origin=2#page=69",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts 2022",
+        "locator": "Printed p. 68 (PDF p. 69), key statistics, F22 column"
+      }
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "start": "2021-04-01",
+    "end": "2021-06-30",
+    "period": "quarter",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "scope_key": "wizz-air",
+    "currency": "EUR",
+    "source": {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=4",
+      "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+      "locator": "PDF p. 4, Consolidated income statement, 3 months to 30 June 2021"
+    },
+    "values": {
+      "revenue": 199000000,
+      "operating_profit": -108600000,
+      "operating_margin": -54.57286432160804,
+      "net_profit": -114400000,
+      "ebitda": -17800000,
+      "load_factor": 63.6,
+      "fleet_size": 141,
+      "passengers": 2954274,
+      "capacity_ask": 7391209000,
+      "traffic_rpk": 4719299000
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "load_factor": "Published passenger seat load factor.",
+      "fleet_size": "Aircraft at the end of the quarter.",
+      "ebitda": "Issuer-published quarterly EBITDA.",
+      "net_profit": "Reported quarterly loss after income tax."
+    },
+    "metric_sources": {
+      "ebitda": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=1",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 1, Published quarterly EBITDA, headline indicators"
+      },
+      "load_factor": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=7",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 7, Key statistics, load factor"
+      },
+      "fleet_size": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=1",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 1, Period-end fleet"
+      },
+      "passengers": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=7",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 7, Key statistics, passenger segments"
+      },
+      "capacity_ask": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=7",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 7, Key statistics, ASK thousands"
+      },
+      "traffic_rpk": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/32d6f6f2-ae88-4e75-ac8b-ef3586c689a8?origin=2#page=7",
+        "title": "Wizz Air Holdings Plc Q1 FY2022 results",
+        "locator": "PDF p. 7, Key statistics, RPK thousands"
+      }
+    },
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group",
+      "load_factor": "seat-count-load",
+      "passengers": "passenger-bookings"
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "start": "2021-07-01",
+    "end": "2021-09-30",
+    "period": "quarter",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "scope_key": "wizz-air",
+    "currency": "EUR",
+    "source": {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/d623751f-faa2-46b8-aa6a-338355945431?origin=2#page=5",
+      "title": "Wizz Air Holdings Plc Q2 FY2022 results",
+      "locator": "PDF p. 5, Second quarter performance, three months to 30 September 2021"
+    },
+    "values": {
+      "revenue": 681300000,
+      "net_profit": -6500000,
+      "load_factor": 79.9
+    },
+    "definitions": {
+      "load_factor": "Published passenger seat load factor.",
+      "net_profit": "Reported quarterly loss after income tax."
+    },
+    "metric_sources": {},
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "load_factor": "seat-count-load"
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "start": "2021-10-01",
+    "end": "2021-12-31",
+    "period": "quarter",
+    "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+    "scope_key": "wizz-air",
+    "currency": "EUR",
+    "source": {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/1e49a0c2-e90c-4edb-a424-355769a9295d?origin=2#page=1",
+      "title": "Wizz Air Holdings Plc Q3 FY2022 results",
+      "locator": "PDF p. 1, Three months to 31 December 2021, headline indicators"
+    },
+    "values": {
+      "revenue": 408400000,
+      "operating_profit": -213600000,
+      "operating_margin": -52.30166503428012,
+      "net_profit": -267500000,
+      "ebitda": -87500000,
+      "passengers": 7787198,
+      "load_factor": 77.1,
+      "fleet_size": 150
+    },
+    "definitions": {
+      "operating_margin": "Operating result divided by revenue, multiplied by 100.",
+      "load_factor": "Published passenger seat load factor.",
+      "fleet_size": "Aircraft at the end of the quarter.",
+      "ebitda": "Issuer-published quarterly EBITDA.",
+      "net_profit": "Reported quarterly loss after income tax."
+    },
+    "metric_sources": {},
+    "benchmark_groups": {
+      "revenue": "airline-group",
+      "operating_profit": "airline-group",
+      "operating_margin": "airline-group",
+      "load_factor": "seat-count-load",
+      "passengers": "passenger-bookings"
+    }
+  }
+]

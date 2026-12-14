@@ -1,0 +1,157 @@
+{
+  "icao": "VIBR",
+  "valid_from": "2026-10-27",
+  "next_edition": "2027-03-28",
+  "checked_at": "2026-12-02",
+  "partial": true,
+  "publisher": "Airports Authority of India / Ministry of Civil Aviation",
+  "source": "AAI FY 2026–27 and DGCA Winter Schedule 2026–27",
+  "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1944311&lang=2&reg=48",
+  "icao_note": "Kullu (Bhuntar). Действующие зимние рейсы Alliance Air по программе UDAN (RCS).",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "other": "VIDN",
+        "rcs_eligible": true,
+        "mtow_t": [
+          0,
+          24
+        ]
+      },
+      "valid_from": "2026-10-27",
+      "valid_to": "2027-03-24",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=3",
+      "source_note": "§1, примечание 3. Kullu–Dehradun, Alliance Air 9I801/802. Освобождение для подтверждённого рейса RCS. Реестр AAI https://www.aai.aero/sites/default/files/rcs_news_notifications/691%20RCS%20Routes%20Operationalised%20as%20on%2013.11.2026.pdf#page=24. Рейс в зимнем расписании DGCA https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7. Перечень перевозчика https://plone.allianceair.in/allianceair/en/assets/tariff-sheet/alliance-air-domestic-tariff-sheet-01-12-2026.pdf#page=1.",
+      "date_evidence": {
+        "date": "2026-10-27",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7",
+        "where": "зимнее расписание DGCA",
+        "quote": "Alliance Air 9I801/802, effective 2026-10-27"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "turnaround",
+      "when": {
+        "flight": "domestic",
+        "other": "VIDN",
+        "rcs_eligible": true,
+        "mtow_t": [
+          0,
+          24
+        ]
+      },
+      "valid_from": "2026-10-27",
+      "valid_to": "2027-03-24",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5",
+      "source_note": "§2, примечание 7. Kullu–Dehradun, Alliance Air 9I801/802. Освобождение для подтверждённого рейса RCS. Реестр AAI https://www.aai.aero/sites/default/files/rcs_news_notifications/691%20RCS%20Routes%20Operationalised%20as%20on%2013.11.2026.pdf#page=24. Рейс в зимнем расписании DGCA https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7. Перечень перевозчика https://plone.allianceair.in/allianceair/en/assets/tariff-sheet/alliance-air-domestic-tariff-sheet-01-12-2026.pdf#page=1.",
+      "date_evidence": {
+        "date": "2026-10-27",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7",
+        "where": "зимнее расписание DGCA",
+        "quote": "Alliance Air 9I801/802, effective 2026-10-27"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "other": "VIJP",
+        "rcs_eligible": true,
+        "mtow_t": [
+          0,
+          24
+        ]
+      },
+      "valid_from": "2026-10-29",
+      "valid_to": "2027-03-28",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=3",
+      "source_note": "§1, примечание 3. Kullu–Jaipur, Alliance Air 9I805/806. Освобождение для подтверждённого рейса RCS. Реестр AAI https://www.aai.aero/sites/default/files/rcs_news_notifications/691%20RCS%20Routes%20Operationalised%20as%20on%2013.11.2026.pdf#page=24. Рейс в зимнем расписании DGCA https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7. Перечень перевозчика https://plone.allianceair.in/allianceair/en/assets/tariff-sheet/alliance-air-domestic-tariff-sheet-01-12-2026.pdf#page=1.",
+      "date_evidence": {
+        "date": "2026-10-29",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7",
+        "where": "зимнее расписание DGCA",
+        "quote": "Alliance Air 9I805/806, effective 2026-10-29"
+      }
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "turnaround",
+      "when": {
+        "flight": "domestic",
+        "other": "VIJP",
+        "rcs_eligible": true,
+        "mtow_t": [
+          0,
+          24
+        ]
+      },
+      "valid_from": "2026-10-29",
+      "valid_to": "2027-03-28",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5",
+      "source_note": "§2, примечание 7. Kullu–Jaipur, Alliance Air 9I805/806. Освобождение для подтверждённого рейса RCS. Реестр AAI https://www.aai.aero/sites/default/files/rcs_news_notifications/691%20RCS%20Routes%20Operationalised%20as%20on%2013.11.2026.pdf#page=24. Рейс в зимнем расписании DGCA https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7. Перечень перевозчика https://plone.allianceair.in/allianceair/en/assets/tariff-sheet/alliance-air-domestic-tariff-sheet-01-12-2026.pdf#page=1.",
+      "date_evidence": {
+        "date": "2026-10-29",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/AllianceAir_SS_2027.pdf#page=7",
+        "where": "зимнее расписание DGCA",
+        "quote": "Alliance Air 9I805/806, effective 2026-10-29"
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-03-28",
+      "reason": "Применимость нулевой ставки зависит от подтверждённой льготы RCS на указанной паре."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-03-28",
+      "reason": "Применимость нулевой ставки зависит от подтверждённой льготы RCS на указанной паре."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_to": "2027-03-28",
+      "reason": "Пассажирская статья требует отдельной сверки. Используется региональная оценка."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-03-28",
+      "reason": "Числовая ставка операционной безопасности перевозчика не подтверждена."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-03-28",
+      "reason": "Числовая ставка PRM перевозчика не подтверждена."
+    }
+  ],
+  "doubts": [
+    "Применимость ограничена документированными направлениями, опубликованными датами и массой регионального ВС до 24 т.",
+    "rcs_eligible означает подтверждённое участие конкретного рейса перевозчика в действующем соглашении UDAN."
+  ]
+}

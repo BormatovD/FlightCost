@@ -1,0 +1,143 @@
+{
+  "icao": "BIGJ",
+  "valid_from": "2026-04-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "publisher": "Isavia Regional Airports",
+  "map_node": "src_airport_tariff",
+  "source": "Isavia Regional Airports, Airport Charges valid from 1 April 2026",
+  "source_url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.innanlandsflugvellir.is/en/innanlandsflugvellir/our-operations/airport-charges",
+      "where": "Действующая публикация оператора"
+    },
+    {
+      "source_url": "https://www.innanlandsflugvellir.is/en/innanlandsflugvellir/our-operations/operational-areas-and-airports",
+      "where": "Список аэропортов оператора"
+    },
+    {
+      "source_url": "https://www.norlandair.is/en/flight-schedule",
+      "where": "Действующие регулярные перевозки"
+    }
+  ],
+  "rules": [
+    {
+      "currency": "ISK",
+      "certainty": "exact",
+      "events": "landing",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=3",
+        "where": "Introduction, стр. 3",
+        "quote": "from 1st April 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 875,
+      "when": {
+        "mtow_t": [
+          1.9999999999999998,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=3",
+      "source_note": "§2.1, стр. 3. Обычная платная посадка, за каждую начатую тонну максимальной взлётной массы. Льготные и государственные рейсы за пределами модели."
+    },
+    {
+      "currency": "ISK",
+      "certainty": "exact",
+      "events": "landing",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=3",
+        "where": "Introduction, стр. 3",
+        "quote": "from 1st April 2026"
+      },
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "when": {
+        "park_h": [
+          -1,
+          6
+        ],
+        "revenue_landing": true
+      },
+      "source_url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=4",
+      "source_note": "§2.3, стр. 4. Стоянка не более шести часов бесплатна.",
+      "requires_parking_duration": true
+    },
+    {
+      "currency": "ISK",
+      "certainty": "exact",
+      "events": "landing",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=3",
+        "where": "Introduction, стр. 3",
+        "quote": "from 1st April 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "code": "parking",
+      "base": "per_mass",
+      "rate": 2090,
+      "when": {
+        "park_h": [
+          6,
+          24
+        ],
+        "revenue_landing": true
+      },
+      "source_url": "https://www.innanlandsflugvellir.is/media/1/airport-charges-2026.pdf#page=4",
+      "source_note": "§2.3, стр. 4. Стоянка свыше шести и до 24 часов от посадки до взлёта, 2 090 ISK за каждую начатую тонну максимальной взлётной массы.",
+      "requires_parking_duration": true
+    }
+  ],
+  "doubts": [
+    "Бронирование стоянки свыше 24 ч и порядок неполного второго/третьего периода требуют отдельной сверки. Пассажирские ставки и досмотр зависят от возрастных групп, поэтому общая загрузка их не заменяет."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

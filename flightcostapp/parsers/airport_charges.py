@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from datetime import date
 from urllib.parse import urlsplit
 
 from ..store import Fact
@@ -19,6 +21,19 @@ from ..store import Fact
 # Слить их значило бы сделать «мы посчитали сами» неотличимым от
 # «мы списали из негодного документа». Словарь — в store.CERTAINTY.
 from ..store import CERTAINTY
+
+
+def _tariff_date(value, field: str) -> date:
+    message = f"{field}: нужна подтверждённая дата действия в формате ГГГГ-ММ-ДД"
+    if not isinstance(value, str):
+        raise ValueError(message)
+    try:
+        day = date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(message) from None
+    if day.isoformat() != value:
+        raise ValueError(message)
+    return day
 
 
 def parse(blob: bytes, ctx: dict) -> list[Fact]:
@@ -39,10 +54,10 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
             got = _state(d, ctx) if "state" in d else _one(d, ctx)
             facts += got
             ok += 1
-            # Документ разобран ПОЛНОСТЬЮ — только такие дают право снимать
-            # с учёта старые ключи (решение 63). Отвергнутый не даёт.
-            ctx.setdefault("parsed_prefixes", []).extend(
-                sorted({f.key.rsplit("/", 2)[0] for f in got}))
+            # Снимать старые ключи может успешно прочитанная полная редакция.
+            if not d.get("partial"):
+                ctx.setdefault("parsed_prefixes", []).extend(
+                    sorted({f.key.rsplit("/", 2)[0] for f in got}))
         except Exception as e:                                    # noqa: BLE001
             ctx.setdefault("rejected", []).append(f"{name}: {type(e).__name__}: {e}")
     ctx["parsed_docs"] = ok
@@ -103,8 +118,8 @@ def _split(blob: bytes) -> list[dict]:
 
 
 # Поля записи, а не правила: в Rule они не идут.
-RECORD_FIELDS = ("variant", "certainty", "valid_from", "error_cost", "confirm_by",
-                 "source", "source_url")
+RECORD_FIELDS = ("variant", "certainty", "valid_from", "valid_to", "error_cost", "confirm_by",
+                 "source", "source_url", "date_evidence")
 
 
 def _bare(raw: dict) -> dict:
@@ -129,6 +144,7 @@ def _record_source(raw: dict, d: dict) -> tuple[str, str]:
 
 def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
     """Документированные статьи без цены — служебные факты, не нулевые правила."""
+    from ..charge_components import ESTIMATABLE_CODES
     from ..charges import Rule, self_check
 
     entries = d.get("unpriced", [])
@@ -138,12 +154,20 @@ def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
     for raw in entries:
         if not isinstance(raw, dict):
             raise ValueError("статья unpriced должна быть объектом")
-        bad = set(raw) - {"code", "when", "reason", "source", "source_url"}
+        bad = set(raw) - {"code", "when", "reason", "source", "source_url",
+                          "estimate", "valid_from", "valid_to"}
         if bad:
             raise ValueError(f"неизвестные поля статьи unpriced: {sorted(bad)}")
         for field in ("code", "reason"):
             if not isinstance(raw.get(field), str) or not raw[field].strip():
                 raise ValueError(f"unpriced.{field} должен быть непустой строкой")
+        estimate = raw.get("estimate", False)
+        if type(estimate) is not bool or (estimate and raw["code"] not in ESTIMATABLE_CODES):
+            raise ValueError(f"недопустимая оценка статьи {raw['code']}")
+        start, end = raw.get("valid_from", d["valid_from"]), raw.get("valid_to")
+        first_day = _tariff_date(start, "unpriced.valid_from")
+        if end is not None and _tariff_date(end, "unpriced.valid_to") <= first_day:
+            raise ValueError("unpriced.valid_to должен быть после valid_from")
         when = raw.get("when", {})
         if not isinstance(when, dict):
             raise ValueError("unpriced.when должен быть объектом условий")
@@ -162,8 +186,10 @@ def _unpriced_for(icao: str, d: dict, ctx: dict) -> list[Fact]:
         keys.add(key)
         description = {**ident, "reason": raw["reason"], "source": source,
                        "source_url": source_url}
+        if estimate:
+            description["estimate"] = True
         facts.append(Fact(
-            domain="airport_charge", key=key, valid_from=d["valid_from"],
+            domain="airport_charge", key=key, valid_from=start, valid_to=end,
             value=0.0, value_text="", unit="unpriced_charge", currency=None,
             source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
             extracted_by=ctx.get("extracted_by", "parser:airport_charges@3"),
@@ -188,10 +214,9 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
             "threshold": r.threshold, "exponent": r.exponent,
             "pct_of": r.pct_of, "round_mtow": r.round_mtow,
             "variant": variant}
-    # Не менять идентификаторы прежних документов: новые поля входят
-    # в ключ только у нового типа правила `per_mass`.
-    for f in ("mass_basis", "rate_unit", "round_mass", "quantity_key",
-              "quantity_unit", "round_quantity"):
+    # Оценка количества не меняет идентификатор ставки.
+    for f in ("mass_basis", "rate_unit", "round_mass", "mass_bands", "round_amount", "quantity_key",
+              "quantity_unit", "round_quantity", "pct_of_codes", "overnight_policy", "noise_time_rate"):
         if getattr(r, f) is not None:
             keys[f] = getattr(r, f)
     ident = json.dumps(keys, sort_keys=True, ensure_ascii=False)
@@ -201,7 +226,7 @@ def _rule_key(prefix: str, r, variant: str = "") -> str:
 def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]:
     from ..charges import BASES, CONDITION_KEYS, EVENTS, Rule
 
-    facts, keys = [], set()
+    facts, windows = [], {}
     for raw in rules_raw:
         # `variant` не свойство правила, а различитель одинаковых по
         # механике строк: пять законов итальянской надбавки совпадают
@@ -218,11 +243,39 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
         err = raw.pop("error_cost", d.get("error_cost"))
         conf_by = raw.pop("confirm_by", d.get("confirm_by"))
         vfrom = raw.pop("valid_from", d["valid_from"])
+        vto = raw.pop("valid_to", None)
+        date_evidence = raw.pop("date_evidence", None)
+        source_note = d.get("icao_note")
+        first_day = _tariff_date(vfrom, "rules.valid_from")
+        if date_evidence is not None:
+            if (not isinstance(date_evidence, dict) or date_evidence.get("date") != vfrom
+                    or not all(isinstance(date_evidence.get(k), str) and date_evidence[k].strip()
+                               for k in ("url", "where", "quote"))):
+                raise ValueError("date_evidence должен подтверждать rules.valid_from и содержать url, where и quote")
+            _, effective_url = _record_source({"source_url": date_evidence["url"]}, d)
+            resolved = f"Дата действия {vfrom} по {date_evidence['where']} ({effective_url})"
+            source_note = " · ".join(filter(None, (source_note, resolved)))
+        if vto is not None and _tariff_date(vto, "rules.valid_to") <= first_day:
+            raise ValueError("rules.valid_to должен быть датой после valid_from")
         if certainty not in CERTAINTY:
             raise ValueError(
                 f"достоверность вне словаря: {certainty!r}. "
                 f"Допустимые: {sorted(CERTAINTY)}")
         r = Rule(**raw)
+        if r.replaces_rule is not None:
+            if not isinstance(r.replaces_rule, (str, list)):
+                raise ValueError(f"{r.code}: replaces_rule требует ключ или список ключей")
+            targets = r.replacement_keys()
+            pattern = rf"{re.escape(prefix)}/{re.escape(r.code)}/[a-f0-9]{{8}}"
+            if (certainty != "exact" or not targets
+                    or any(not isinstance(key, str) or not re.fullmatch(pattern, key) for key in targets)
+                    or len(set(targets)) != len(targets)):
+                raise ValueError(f"{r.code}: replaces_rule требует проверенные записи той же статьи и аэропорта")
+        if r.resolves_unpriced is not None:
+            if (certainty != "exact" or not r.when or not isinstance(r.resolves_unpriced, str)
+                    or not re.fullmatch(rf"{re.escape(prefix)}/_unpriced/[a-f0-9]{{8}}", r.resolves_unpriced)):
+                raise ValueError(f"{r.code}: resolves_unpriced требует точный тариф, условия "
+                                 "и ключ неподтверждённой строки этого аэропорта")
         if r.base not in BASES:
             raise ValueError(f"неизвестная база начисления: {r.base}")
         if r.events not in EVENTS:
@@ -234,17 +287,24 @@ def _facts_for(prefix: str, d: dict, ctx: dict, rules_raw: list) -> list["Fact"]
                 f"никогда не сработает, потому что в контексте расчёта его нет. "
                 f"Допустимые: {sorted(CONDITION_KEYS)}")
         key = _rule_key(prefix, r, variant)
-        if key in keys:
+        if key in r.replacement_keys():
+            raise ValueError(f"{r.code}: укажите отличающийся ключ нового правила при сохранении прежней записи")
+        # The store versions a tariff by its stable key and effective start.
+        # Adjacent editions can share that key; two simultaneously valid rows cannot.
+        periods = windows.setdefault(key, [])
+        if any((end is None or vfrom < end) and (vto is None or start < vto)
+               for start, end in periods):
             raise ValueError(
                 f"две строки {r.code} с одинаковыми условиями {r.when} и базой "
-                f"{r.base}: одна затрёт другую. Если ставки разные — не хватает "
-                f"условия или различителя `variant`, если одинаковые — строка лишняя")
-        keys.add(key)
-        base = dict(domain="airport_charge", valid_from=vfrom,
+                f"{r.base} действуют одновременно. При смене ставки укажите непересекающиеся "
+                f"периоды. valid_to — первый день после окончания действия. "
+                f"Для отдельных суммируемых сборов нужен подтверждённый различитель variant.")
+        periods.append((vfrom, vto))
+        base = dict(domain="airport_charge", valid_from=vfrom, valid_to=vto,
                     source_id=ctx["source_id"], artifact_sha=ctx.get("sha"),
                     extracted_by=ctx.get("extracted_by", "parser:airport_charges@2"),
                     certainty=certainty, node=d.get("map_node") or ctx.get("node"),
-                    source_note=d.get("icao_note"),
+                    source_note=source_note,
                     error_cost=err, confirm_by=conf_by,
                     # Три сегмента, всегда в этом порядке: пункт документа
                     # для правила | название документа с редакцией | адрес.
@@ -273,6 +333,8 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
     from ..charges import Rule, coverage_check, self_check
 
     icao = d["icao"].upper()
+    if type(d.get("partial", False)) is not bool:
+        raise ValueError(f"{icao}: partial должен быть логическим значением")
     # Ссылка на публикацию — обязательное поле, а не украшение. Тариф
     # переиздаётся ежегодно, и без адреса обновление превращается в
     # поиск заново по каждому аэропорту.
@@ -288,6 +350,7 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
         raise ValueError(
             f"{icao}: узел карты не задан — ни `node` источника в реестре, ни "
             f"`map_node` в документе. Без узла тариф не сверяется с картой")
+    _tariff_date(d.get("valid_from"), "valid_from")
     parsed = [Rule(**_bare(raw)) for raw in d["rules"]]
     dead = self_check(parsed)
     if dead:
@@ -325,10 +388,13 @@ def _one(d: dict, ctx: dict) -> list["Fact"]:
         source, source_url = _record_source(spec, d)
         dom = _DOM.get(cond)
         _cat_validate(icao, cond, spec, dom if isinstance(dom, set) else None)
+        end = spec.get("valid_to")
+        if end is not None and _tariff_date(end, "categories.valid_to") <= date.fromisoformat(d["valid_from"]):
+            raise ValueError(f"{icao}/{cond}: categories.valid_to должен быть после valid_from")
         n = len(spec.get("rules") or []) + len(spec.get("named") or {})
         facts.append(Fact(
             domain="airport_charge", key=f"{icao}/_cat/{cond}",
-            valid_from=d["valid_from"], value=float(n),
+            valid_from=d["valid_from"], valid_to=end, value=float(n),
             value_text=json.dumps(spec, ensure_ascii=False, sort_keys=True),
             unit="categories", currency=None, source_id=ctx["source_id"],
             artifact_sha=ctx.get("sha"),
@@ -367,6 +433,7 @@ def _state(d: dict, ctx: dict) -> list["Fact"]:
     st = d["state"].upper()
     if not d.get("source_url"):
         raise ValueError(f"{st}: не указан source_url")
+    _tariff_date(d.get("valid_from"), "valid_from")
     rules = list(d["rules"])
     for icao, extra in (d.get("airport_extra") or {}).items():
         rules += list(extra)

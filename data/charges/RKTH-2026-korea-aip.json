@@ -1,0 +1,238 @@
+{
+  "icao": "RKTH",
+  "valid_from": "2026-01-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "AIP Republic of Korea, GEN 4.1, Pohang Gyeongju, действующий AIRAC AMDT 11/26",
+  "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+  "publisher": "Republic of Korea Office of Civil Aviation, Ministry of Land, Infrastructure and Transport",
+  "map_node": "src_airport_tariff",
+  "evidence": [
+    {
+      "code": "parking",
+      "where": "Перечень ICAO, AD 1.3",
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-AD-1.3-en-GB.html"
+    },
+    {
+      "code": "parking",
+      "where": "Фактические пассажирские перевозки по аэропортам",
+      "source_url": "https://airportal.go.kr/stats/transport/chartDetail2.do"
+    }
+  ],
+  "doubts": [
+    "Обычный регулярный пассажирский рейс. Льготы на новых маршрутах, дополнительных частотах и при особых обстоятельствах зависят от отдельного согласования.",
+    "Строки стоянки охватывают положительную известную продолжительность до 24 ч на внутреннем рейсе. Пассажирский сбор из § 3 входит в билет."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если сценарий лежит вне проверенных опубликованных правил.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ],
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 0,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "park_h": [
+          0,
+          6
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 404.5,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          50
+        ],
+        "park_h": [
+          6,
+          24
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "round_mtow": "ceil_tonne",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 20225.0,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "park_h": [
+          6,
+          24
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 349.5,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          50,
+          100
+        ],
+        "park_h": [
+          6,
+          24
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "round_mtow": "ceil_tonne",
+      "valid_to": "2027-01-01",
+      "threshold": 50
+    },
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 37700.0,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          999
+        ],
+        "park_h": [
+          6,
+          24
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_above",
+      "currency": "KRW",
+      "events": "turnaround",
+      "rate": 280.0,
+      "when": {
+        "flight": "domestic",
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          999
+        ],
+        "park_h": [
+          6,
+          24
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+        "where": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+        "quote": "Period : 2026. 1. 1 ~ 12. 31(for a year)"
+      },
+      "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+      "certainty": "exact",
+      "source_note": "GEN 4.1 §§ 4.2.4, 4.3.3, 4.5.1.2, стоянка на внутреннем рейсе",
+      "round_mtow": "ceil_tonne",
+      "valid_to": "2027-01-01",
+      "threshold": 100
+    }
+  ]
+}

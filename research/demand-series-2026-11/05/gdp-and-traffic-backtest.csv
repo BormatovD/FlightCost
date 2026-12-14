@@ -1,0 +1,3 @@
+﻿scope,horizon,first_target,last_target,cases,covered_scopes,tolerance_pct,within,local_trend_within
+world,3,2013,2025,13,1,5,0,5
+panels,3,2013,2025,155,15,10,51,42

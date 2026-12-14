@@ -1,0 +1,79 @@
+{
+  "icao": "VGHS",
+  "source": "CAAB AIP Bangladesh GEN 4.1 §1.3(a), dated sheet 23 Jun 2016, AMDT 05/26 remains",
+  "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf",
+  "partial": true,
+  "review_scope": "Подтверждённая стандартная сессия до 6 ч. За платный период нужно сверить выбор посадочной базы для ночного рейса.",
+  "valid_from": "2016-06-23",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "USD",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          6
+        ],
+        "flight": [
+          "EEA",
+          "INTL"
+        ]
+      },
+      "source_note": "AIP CAAB GEN 4.1 §1.3(a): первые 6 ч без стоянки к оплате.",
+      "valid_from": "2016-06-23"
+    },
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "BDT",
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "when": {
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          6
+        ],
+        "flight": "domestic"
+      },
+      "source_note": "AIP CAAB GEN 4.1 §1.3(a): первые 6 ч без стоянки к оплате.",
+      "valid_from": "2016-06-23"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Для непроверенной области или неизвестной применимости сохраняется региональная посадка.",
+      "valid_from": "2016-06-23"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Без подтверждённого времени, позиции или применимости сохраняется региональная стоянка.",
+      "valid_from": "2016-06-23"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "В оценке остаётся обслуживание пассажиров. Платёж с путешественника хранится отдельно.",
+      "valid_from": "2016-06-23"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Без подтверждённых условий и фактической облагаемой группы сохраняется оценка досмотра.",
+      "valid_from": "2016-06-23"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Подтверждённая применимая ставка PRM в этой подвыборке отсутствует.",
+      "valid_from": "2016-06-23"
+    }
+  ]
+}

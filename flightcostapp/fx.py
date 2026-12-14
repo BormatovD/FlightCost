@@ -26,6 +26,8 @@
 
 from __future__ import annotations
 
+DISPLAY_CURRENCIES = ("EUR", "USD", "RUB", "INR", "CNY")
+
 # Валюты с официальной привязкой К ЕВРО. Пересчёт точен по определению.
 #
 # Два франка КФА покрывают четырнадцать государств Западной и Центральной
@@ -68,7 +70,11 @@ def resolve(store, currency: str, as_of) -> tuple[float | None, str]:
     row, prov = _best(store, currency, as_of)
     if row is not None:
         return row["value"], prov
+    return resolve_peg(store, currency, as_of)
 
+
+def resolve_peg(store, currency: str, as_of) -> tuple[float | None, str]:
+    """Рассчитать курс только из официального валютного паритета."""
     peg_eur = PEGS_TO_EUR.get(currency)
     if peg_eur:
         return peg_eur, "официальный паритет к евро"
@@ -78,6 +84,13 @@ def resolve(store, currency: str, as_of) -> tuple[float | None, str]:
         usd = store.value("fx", "USD", as_of)
         if usd:
             return peg * usd, f"выведен через привязку к доллару ({peg} за USD)"
+
+    if currency == "NPR":
+        # Nepal Rastra Bank: https://www.nrb.org.np/forex
+        # Официальный паритет 1,6 NPR за INR. Курс INR/EUR берётся на дату расчёта.
+        inr = store.value("fx", "INR", as_of)
+        if inr:
+            return 1.6 * inr, "выведен через привязку к индийской рупии (1,6 за INR)"
 
     return None, "курса нет"
 

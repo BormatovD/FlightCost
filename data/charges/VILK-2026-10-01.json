@@ -1,0 +1,267 @@
+{
+  "icao": "VILK",
+  "valid_from": "2026-10-01",
+  "source": "AERA Order 10/2023-24, Annexure 1A pp. 377–379, и AERA Order 19/2026-27 §3 Table II",
+  "source_url": "https://ccsia-lucknow-dev.adaniairports.com/-/media/Images/AdaniAirLucknow/Latest/Reports/Latest/01-Aero-Cargo-and-Fuel-Tariff-Card.ashx",
+  "publisher": "Airports Economic Regulatory Authority of India, копия утверждённой таблицы Lucknow International Airport Ltd",
+  "checked_at": "2026-11-29",
+  "supporting_sources": [
+    {
+      "source_url": "https://aera.gov.in/uploads/airports/17900810069466.pdf",
+      "where": "§3 Table II, pp. 2–3",
+      "note": "Ставки на 30.09.2026 продлены с 01.10.2026 до 31.03.2027 либо до более раннего нового ордера."
+    }
+  ],
+  "doubts": [
+    "Дата 01.10.2026 относится к продлению. Применены утверждённые ставки на 30.09.2026. После 31.03.2027 требуется новая публикация.",
+    "Освобождения регулярных внутренних рейсов на ВС до 80 кресел, учебных, вертолётов и военных требуют сведений о статусе рейса. Обычная формула для платной посадки.",
+    "UDF для вылетающих пассажиров. Обычный контекст не знает, кто освобождён. Отдельную формулу стоянки свыше 24 ч и GST расчёт не применяет.",
+    "Закрытие исключительным 2027-04-01. При более раннем новом ордере конец этой редакции должен быть приведён к его фактическому вступлению. В сохранённых материалах ранней замены нет.",
+    "Выделена только операторская часть. UDF отдельно по билету. Точный льготный режим, НДС/GST и недельная стоянка остаются отдельными проверками."
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 882,
+      "currency": "INR",
+      "events": "landing",
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "seats": [
+          80,
+          1000
+        ]
+      },
+      "source_note": "Annexure 1A(a), столбец 01.04.2025–31.03.2026. Ставка по весовой категории на всю MTOW; расчётная масса округляется до ближайшей тонны. Этот вариант применяется к самолёту с более чем 80 креслами; другие режимы, включая возможное освобождение, не входят в него.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 20.09,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "variant": "first_period",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 20.09,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 4,
+      "variant": "extra_period",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1320,
+      "currency": "INR",
+      "events": "landing",
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          0,
+          100
+        ]
+      },
+      "source_note": "Annexure 1A(a), столбец 01.04.2025–31.03.2026. Ставка по весовой категории на всю MTOW; расчётная масса округляется до ближайшей тонны.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 20.45,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "variant": "first_period",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          0,
+          100
+        ],
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 20.45,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 4,
+      "variant": "extra_period",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          0,
+          100
+        ],
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1600,
+      "currency": "INR",
+      "events": "landing",
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_note": "Annexure 1A(a), столбец 01.04.2025–31.03.2026. Ставка по весовой категории на всю MTOW; расчётная масса округляется до ближайшей тонны.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 11.47,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 2,
+      "variant": "first_period",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          100,
+          650
+        ],
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 11.47,
+      "currency": "INR",
+      "events": "turnaround",
+      "round_mtow": "nearest_tonne",
+      "threshold": 4,
+      "variant": "extra_period",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "mtow_t": [
+          100,
+          650
+        ],
+        "park_h": [
+          0,
+          24
+        ]
+      },
+      "source_note": "Annexure 1A(b), первые 2 ч бесплатно; следующие 2 ч по базовой ставке; далее двойная ставка. Округление времени каждого платного часа вверх.",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Официальная посадка применяется при совпадении условий. Для иной или неизвестной ветви сохраняется только региональная оценка компонента.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Имеется официальная почасовая сетка до 24 часов. При неизвестном времени или за её границей оценивается только компонент стоянки; недельная формула отдельно не подтверждена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01",
+      "when": {
+        "park_h": [
+          0,
+          16384
+        ]
+      }
+    },
+    {
+      "code": "passenger",
+      "reason": "Ордер содержит пассажирский UDF. Он оплачивается через билет и в операционную часть не включён. Отдельная ставка за операционное обслуживание пассажиров не установлена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Отдельная операционная ставка аэропорта или договор перевозчика за безопасность не установлены.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Отдельная операционная ставка перевозчику за PRM не установлена.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "partial": true
+}

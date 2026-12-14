@@ -1,0 +1,118 @@
+{
+  "icao": "NZWU",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Whanganui — Aeronautical Charges FY2026/27 (non-ATR 72 mass range)",
+  "publisher": "Whanganui District Council",
+  "source_url": "https://mail.whanganuiairport.co.nz/pilot-information/private-pilots/fees-and-charges",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "events": "landing",
+      "currency": "NZD",
+      "rate": 16.0,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "mtow_t": [
+          8,
+          20
+        ]
+      },
+      "source_url": "https://mail.whanganuiairport.co.nz/pilot-information/private-pilots/fees-and-charges",
+      "source_note": "Fixed-wing Aircraft >5,000 kg MCTOW, Airfield Charge за метрическую тонну паспортной массы по реестру CAA, без GST. Выбран диапазон обычных Saab 340 и других самолётов этой массы, вне льготного ATR 72.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://mail.whanganuiairport.co.nz/pilot-information/private-pilots/fees-and-charges",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://www.aip.net.nz/"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.whanganui.govt.nz/Services/Whanganui-Airport"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    },
+    {
+      "code": "landing",
+      "where": "AIP New Zealand, Whanganui NZWU AD 2",
+      "source_url": "https://www.aip.net.nz/assets/AIP/Aerodrome-Charts/Whanganui-NZWU/NZWU_51.1_51.2.pdf#page=1"
+    },
+    {
+      "code": "landing",
+      "where": "Туристическое ведомство Новой Зеландии: регулярные рейсы Saab 340 и ATR 72",
+      "source_url": "https://www.newzealand.com/nz/plan/business/air-chathams-whanganui-1/"
+    },
+    {
+      "code": "landing",
+      "where": "Совет подтверждает действующую уступку на ATR 72",
+      "source_url": "https://www.whanganui.govt.nz/Your-Council/Latest-on-Local-Issues/Air-Chathams-loan-update"
+    },
+    {
+      "code": "landing",
+      "where": "Выполненный рейс 3C721 на Saab 340A от 04.12.2026",
+      "source_url": "https://www.flightradar24.com/data/aircraft/ZK-CIT"
+    }
+  ],
+  "doubts": [
+    "Внутренний регулярный рейс в узком диапазоне массы до 20 т. Для Air Chathams ATR 72 действует отдельная уступка совета, исключённая выбором весового диапазона. Терминальная часть зависит от допущения по загрузке."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

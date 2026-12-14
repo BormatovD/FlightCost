@@ -1,0 +1,79 @@
+{
+  "icao": "VIAX",
+  "valid_from": "2026-06-01",
+  "next_edition": "2027-04-01",
+  "checked_at": "2026-12-02",
+  "partial": true,
+  "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+  "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf",
+  "publisher": "Airports Authority of India",
+  "icao_note": "ADAMPUR (JALANDHAR), C2, DGCA AIC 07/2026 (https://aim-india.aai.aero.in/eaip/eaip-v2-11-2026/pdf/Official%20AIC/AIC2026/AIC_07_2026.pdf#page=3). Регулярные рейсы: https://www.starair.in/FaresAndRules/flightSchedule.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "INR",
+      "events": "turnaround",
+      "when": {
+        "park_h": [
+          0,
+          1.5
+        ],
+        "terminal_apron": true
+      },
+      "valid_from": "2026-06-01",
+      "valid_to": "2027-04-01",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5",
+      "source_note": "§2, примечание 1. Два часа включая два нормативных интервала руления по 15 минут: до 90 минут на стоянке без начисления. Примечание 8 применяется при подтверждённом назначении на гражданский перрон AAI. Документ об объекте: https://www.aai.aero/sites/default/files/AAI_Annual_Report_English_Final.pdf#page=65.",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://www.aai.aero/en/services/airport-charges",
+        "where": "указатель тарифов AAI, смена кластеров",
+        "quote": "Change of Cluster from Ist June 2026"
+      }
+    }
+  ],
+  "not_applicable": {
+    "passenger": "UDF и ASF взимаются через билет (§§3–4, https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5). Отдельной операционной пассажирской статьи в этом прейскуранте нет."
+  },
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Посадочный сбор на военном аэродроме выставляет оборонное ведомство. Для расчёта используется региональная оценка.",
+      "source": "AAI, Landing Charges at Civil Enclaves",
+      "source_url": "https://www.aai.aero/sites/default/files/Airport-Charges-2016-17_0.pdf#page=24"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Для стоянки требуется подтверждение места на перроне AAI и платной длительности.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=5"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Отдельная числовая ставка PRM перевозчика в опубликованной карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=2"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-04-01",
+      "reason": "Раздел 4 устанавливает билетный ASF. Цена отдельной услуги безопасности перевозчика в этой карте отсутствует.",
+      "source": "AAI AIC 06/2023, Non-Major Airports Rate Card FY 2026–27",
+      "source_url": "https://www.aai.aero/sites/default/files/Tariff%20charges%20Non%20major%20FY%202026-27.pdf#page=6"
+    }
+  ],
+  "doubts": [
+    "Указаны ставки публичной шкалы для операций, на которые она распространяется. Льготы RCS зависят от рейса.",
+    "UDF взимается через билет при подтверждённом количестве облагаемых пассажиров."
+  ]
+}

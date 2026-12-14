@@ -1,0 +1,75 @@
+{
+  "icao": "LFMN",
+  "publisher": "Aéroports de la Côte d’Azur",
+  "source": "ACA, Redevances pour services publics aéroportuaires, 2026/27, II.B.1, p. 16",
+  "source_url": "https://entreprises.nice.aeroport.fr/content/download/52001/file/2026_11_18_Brochure%20Red%20SPA.pdf?inLanguage=fre-FR#page=16",
+  "checked_at": "2026-11-30",
+  "valid_from": "2026-01-01",
+  "partial": true,
+  "icao_note": "Подтверждённая частичная ставка. Оценочные компоненты сохраняются при отсутствии её входов.",
+  "rules": [
+    {
+      "code": "parking",
+      "events": "turnaround",
+      "base": "per_movement",
+      "rate": 0,
+      "currency": "EUR",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_area": [
+          "contact",
+          "remote"
+        ],
+        "parking_chargeable": false,
+        "park_h": [
+          0,
+          1.25
+        ]
+      },
+      "source_note": "Брошюры ACA 2026 и 2027, II.B.1, с. 16. Франшиза 1 ч 15 мин для стоянки на аэродроме. Фактический интервал измеряется от посадки до взлёта. Режим подтверждается отдельным явным вводом.",
+      "valid_to": "2028-01-01"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://entreprises.nice.aeroport.fr/content/download/50265/file/2026_5_19_Brochure%20Redevances%20SPA%20ANCA%202026%20190526.pdf#page=16",
+      "where": "2026 brochure, II.B.1, p. 16",
+      "note": "Издание 2026 также содержит франшизу 1 ч 15 мин."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2026-04-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2026-04-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_to": "2026-04-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2026-04-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2026-04-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    }
+  ],
+  "doubts": [
+    "Подключать вместе с LFMN-2026-04-01-cohor.json, где с 01.04.2026 начинается следующий непересекающийся интервал из пяти оценочных статей."
+  ]
+}

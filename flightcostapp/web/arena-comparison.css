@@ -1,0 +1,232 @@
+.arena-industry-comparison {
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.arena-industry-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: var(--arena-text-size);
+  line-height: 1.35;
+}
+
+.arena-industry-label-column {
+  width: min(12rem, 28%);
+}
+
+.arena-industry-table :is(th, td) {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: inherit;
+  text-align: end;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.arena-industry-table thead th {
+  background-color: var(--raise);
+}
+
+.arena-industry-table tr > :first-child {
+  border-inline-end: 1px solid var(--line);
+  text-align: start;
+}
+
+.arena-industry-table thead tr > :first-child {
+  border-start-start-radius: 5px;
+  color: var(--dim);
+}
+
+.arena-industry-table thead th:last-child {
+  border-start-end-radius: 5px;
+}
+
+.arena-industry-table tbody th {
+  padding: 0;
+  background-color: var(--panel);
+}
+
+.arena-industry-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.arena-industry-table tbody tr {
+  cursor: pointer;
+}
+
+.arena-industry-table tbody tr:not(.is-selected):hover > * {
+  background-color: var(--raise);
+}
+
+.arena-industry-table tr.is-selected > * {
+  background-image: linear-gradient(var(--select), var(--select));
+}
+
+.arena-industry-table tr.is-selected > th {
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.arena .arena-industry-table .arena-industry-metric {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 400;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.arena .arena-industry-metric[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.arena .arena-industry-table .arena-org {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.arena-industry-metric:focus-visible {
+  outline-offset: -3px;
+}
+
+.arena-industry-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-industry-mobile-org {
+  display: none;
+}
+
+.arena-industry-period {
+  display: block;
+  font-weight: 400;
+}
+
+.arena-industry-delta {
+  display: none;
+}
+
+.arena-industry-table tr.is-selected .arena-industry-delta {
+  display: block;
+}
+
+.arena-industry-sources {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--arena-text-size);
+}
+
+.arena-industry-sources > summary {
+  min-height: 34px;
+  padding: 6px 0;
+  color: var(--doc);
+}
+
+.arena-industry-sources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-industry-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.arena #arena-export {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.arena .arena-download {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raise);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.arena .arena-download:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+@container (max-width: 36rem) {
+  .arena-industry-table,
+  .arena-industry-table :is(thead, tbody) {
+    display: block;
+  }
+
+  .arena-industry-table colgroup {
+    display: none;
+  }
+
+  .arena-industry-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .arena-industry-table thead th {
+    flex: 1 1 8rem;
+  }
+
+  .arena-industry-table thead th:first-child {
+    display: none;
+  }
+
+  .arena-industry-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arena-industry-table tbody tr > th {
+    grid-column: 1 / -1;
+    border-inline-end: 0;
+  }
+
+  .arena-industry-table tbody tr > td {
+    border-bottom: 0;
+    text-align: start;
+  }
+
+  .arena-industry-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .arena-industry-table thead th,
+  .arena .arena-industry-table .arena-org {
+    text-align: start;
+  }
+
+  .arena-industry-mobile-org {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--dim);
+  }
+}
+
+@media (pointer: coarse) {
+  .arena .arena-industry-table :is(.arena-org, .arena-industry-metric),
+  .arena-industry-sources > summary,
+  .arena .arena-download {
+    min-height: 44px;
+  }
+}

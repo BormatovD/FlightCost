@@ -1,0 +1,176 @@
+{
+  "icao": "OBBI",
+  "valid_from": "2025-07-10",
+  "publisher": "Bahrain Civil Aviation Affairs",
+  "source": "Bahrain AIP, GEN 4.1, AIRAC 10 July 2025",
+  "source_url": "https://aim.mtt.gov.bh/eAIP/2025-07-10-AIRAC/html/eAIP/OB-GEN-4.1-en-BH.html",
+  "checked_at": "2026-11-29",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 7,
+      "currency": "BHD",
+      "events": "landing",
+      "source_note": "GEN 4.1.1.3.1, Light, паспортная MTOM до 7 т включительно, раз за посадку.",
+      "when": {
+        "mtow_t": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 1.4,
+      "currency": "BHD",
+      "events": "landing",
+      "source_note": "GEN 4.1.1.3.1, BHD за начатую метрическую тонну паспортной MTOM.",
+      "when": {
+        "mtow_t": [
+          7,
+          136
+        ]
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 1.5,
+      "currency": "BHD",
+      "events": "landing",
+      "source_note": "GEN 4.1.1.3.1, BHD за начатую метрическую тонну паспортной MTOM.",
+      "when": {
+        "mtow_t": [
+          136,
+          2000
+        ]
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "rate": 5,
+      "currency": "BHD",
+      "events": "turnaround",
+      "source_note": "GEN 4.1.1.5.2–3, до 25 т включительно, каждые начатые 24 ч после двух бесплатных часов.",
+      "when": {
+        "mtow_t": [
+          0,
+          25
+        ],
+        "park_h": [
+          0,
+          16384
+        ],
+        "parking_chargeable": true
+      },
+      "threshold": 2
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 0.2,
+      "currency": "BHD",
+      "events": "turnaround",
+      "threshold": 2,
+      "when": {
+        "mtow_t": [
+          25,
+          650
+        ],
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "CAA GEN 4.1.1.5.1–3 и BAC Schedule 3. 0,20 BHD за каждую начатую тонну MTOW за каждые начатые 24 ч после первых двух часов. Предварительно оплаченный месяц тарифицируется отдельно.",
+      "round_mtow": "ceil_tonne"
+    }
+  ],
+  "doubts": [
+    "Узкий коммерческий AIP-тариф. CUPPS/LDCS/BRS/спецработы, VAT и месячная схема остаются вне подтверждённых начислений.",
+    "BAC 12/6 BHD за местного/трансферного с 15.09.2026 подтверждены. Кто именно несёт расход, на каком билете и при каких освобождениях, требует первичного подтверждения. Эти строки хранятся отдельно."
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://aim.mtt.gov.bh/eAIP/2026-07-09-AIRAC/html/eAIP/OB-GEN-4.1-en-BH.html",
+      "where": "Bahrain Civil Aviation Affairs, GEN 4.1.1.3 and 4.1.1.5, AIRAC 09.07.2026",
+      "note": "Сертифицированная максимальная взлётная масса. BAC выставляет посадку и стоянку с июля 2010. Глава подтверждает суммы и 24-часовые периоды."
+    },
+    {
+      "source_url": "https://www.bahrainairport.bh/media/jvvpnpyo/bahrain-international-airport-condition-of-use-2026.pdf",
+      "where": "Bahrain Airport Company, Condition of Use, 15.09.2026, Schedule 3, pp.46–47",
+      "note": "Одновременно подтверждает три веса посадки, стоянку до и свыше 25 т и первые два бесплатных часа. Сборы до НДС."
+    },
+    {
+      "source_url": "https://www.lloc.gov.bh/OG/3713A.pdf",
+      "where": "Official Gazette supplement 3713, 30.11.2023, pp.171–172, Decision 24/2023",
+      "note": "Ст. 2 заменяет таблицу 5 номиналами 10 BHD с вылетающего и 4 BHD с трансферного. Ст. 1 описывает доли перечисления CAA из этих сумм."
+    },
+    {
+      "source_url": "https://www.lloc.gov.bh/OG/3852.pdf",
+      "where": "Official Gazette 3852, 25.12.2025, p.50, Decision 18/2025",
+      "note": "Ст. 1 добавляет к таблице 4 сбор регистрации имени пассажира 2 BHD для местных вылетающих и трансферных. Ст. 2 устанавливает срок через 120 дней после публикации."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "cup",
+      "reason": "BAC Schedule 3 указывает 0,30 BHD с вылетающего, CAA GEN 4.1.1.4.1.3 указывает 0,30 USD за check-in. Не установлено тождество компонента и нет точной истории перехода."
+    },
+    {
+      "code": "ldcs",
+      "reason": "BAC Schedule 3. 0,050 BHD с вылетающего при фактическом использовании LDCS, нужна отдельная выборка."
+    },
+    {
+      "code": "brs",
+      "reason": "BAC Schedule 3. 0,100 BHD за вылетающее багажное место. Нужен фактический счётчик."
+    },
+    {
+      "code": "fuel_standby",
+      "reason": "BAC Schedule 3 §2. 50,00 BHD за час предоставления техники и экипажа при запуске или заправке. Нужны факт услуги и тарифицируемые часы."
+    },
+    {
+      "code": "landing",
+      "reason": "Если расчёт не охватил опубликованную весовую группу, в плановом режиме оценивается одна компонента посадки.",
+      "estimate": true
+    },
+    {
+      "code": "parking",
+      "reason": "Для платной стоянки нужны часы и подтверждение обычной платной схемы. При отсутствии входа сохраняется оценка компонента и не смешивается с предоплатой.",
+      "estimate": true,
+      "when": {
+        "park_h": [
+          2,
+          16384
+        ],
+        "parking_chargeable": true
+      }
+    },
+    {
+      "code": "passenger",
+      "reason": "Не подтверждено, что опубликованные 12 / 6 BHD — расход авиакомпании. Они сохранены отдельно как номинал, без начисления в себестоимость; независимо выделенный операционный пассажирский компонент в документах не установлен.",
+      "estimate": true
+    },
+    {
+      "code": "security",
+      "reason": "Отдельно выставляемая операционная статья безопасности не установлена.",
+      "estimate": true
+    },
+    {
+      "code": "prm",
+      "reason": "Отдельно выставляемая операционная статья PRM не установлена.",
+      "estimate": true
+    }
+  ],
+  "partial": true
+}

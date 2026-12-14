@@ -1,0 +1,48 @@
+{
+  "japan_departure_segments": [
+    {
+      "year": 2019,
+      "domestic": 114799752,
+      "international": 50468391
+    },
+    {
+      "year": 2025,
+      "domestic": 114181895,
+      "international": 56072100
+    }
+  ],
+  "mainland_china_airport_throughput": {
+    "scope": "Arrivals and departures at mainland China airports; counts are in millions.",
+    "source_urls_in_year_order": [
+      "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202003/t20200309_201358.html",
+      "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/TJSJ/TJSJAPI/202602/P020260226360830234339.pdf#page=1"
+    ],
+    "figures": [
+      {
+        "year": 2019,
+        "airport_throughput_million": 1351.629,
+        "caac_domestic_million": 1212.273,
+        "hong_kong_macao_taiwan_million": 27.848,
+        "caac_international_million": 139.355,
+        "within_mainland_million": 1184.425,
+        "outside_mainland_million": 167.203
+      },
+      {
+        "year": 2025,
+        "airport_throughput_million": 1529.046,
+        "caac_domestic_million": 1411.249,
+        "hong_kong_macao_taiwan_million": 21.212,
+        "caac_international_million": 117.796,
+        "within_mainland_million": 1390.037,
+        "outside_mainland_million": 139.008
+      }
+    ]
+  },
+  "world_residual_rule": {
+    "world_segments_2025": 4950000000.0,
+    "allocated_segments": 962402957.5,
+    "wdi_carrier_passengers_2023_total": 4268984474.0379624,
+    "sum_of_eligible_positive_gaps_segments": 903266272.9680675,
+    "eligible_country_allocation": "world residual × country positive gap / sum of eligible positive gaps"
+  }
+}

@@ -23,6 +23,8 @@ BASE = Path('/opt/fca-owner-ops')
 RELEASES = BASE / 'releases'
 UNITS = Path('/etc/systemd/system')
 OBSERVER = Path('research/demand-2026-11/fare-observer')
+ARENA_QUEUE = Path('data/industry-arena')
+ARENA_QUEUE_FILES = ('collection-queue.json', 'collection-known.json')
 VERSION = re.compile(r'[0-9a-f]{64}')
 MANIFEST = 'manifest.json'
 ROLES = ('tickets', 'charges', 'discovery', 'ingest')
@@ -92,6 +94,16 @@ def stage(source, seed):
         for relative in ('flightcostapp', 'data/charges'):
             shutil.copytree(source / relative, release / relative, symlinks=True,
                             ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store'))
+        queue = source / ARENA_QUEUE
+        if queue.is_symlink():
+            raise ValueError(f'Invalid Arena queue directory: {queue}')
+        if queue.exists():
+            (release / ARENA_QUEUE).mkdir()
+            for name in ARENA_QUEUE_FILES:
+                path = queue / name
+                if path.is_symlink() or not path.is_file():
+                    raise ValueError(f'Invalid Arena queue file: {path}')
+                shutil.copyfile(path, release / ARENA_QUEUE / name)
         (release / 'research').mkdir()
         shutil.copyfile(source / 'research/index.yaml', release / 'research/index.yaml')
         observer = release / 'observer'

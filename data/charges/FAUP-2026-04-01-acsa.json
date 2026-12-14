@@ -1,0 +1,739 @@
+{
+  "icao": "FAUP",
+  "publisher": "Airports Company South Africa SOC Ltd",
+  "source": "Government Gazette 53922, General Notice 3720, §§4–6 and Annexures A–C",
+  "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf",
+  "checked_at": "2026-12-02",
+  "valid_from": "2026-04-01",
+  "partial": true,
+  "review_scope": "Upington International. Обычная платная посадка на внутреннем рейсе и стоянка на явно указанной удалённой позиции.",
+  "date_evidence": {
+    "date": "2026-04-01",
+    "url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf",
+    "where": "Gazette p. 3, Notice 3720, paragraph before Schedule",
+    "quote": "as from 1 April 2026",
+    "sha256": "2aa7428270cd20905433ee82ce71962aa27d234f04b38c78f9fdc2121e3ed7cb"
+  },
+  "supporting_sources": [
+    {
+      "source_url": "https://www.airports.co.za/airports/",
+      "where": "Airport list",
+      "note": "Upington International в списке сети ACSA."
+    },
+    {
+      "source_url": "https://caasanwebsitestorage.blob.core.windows.net/aip-ammendments/FA_AD_0_6_EN.pdf",
+      "where": "SACAA AIP AD 0.6",
+      "note": "FAUP соответствует Upington International."
+    },
+    {
+      "source_url": "https://www.airports.co.za/business/economic-regulation/airport-tariffs",
+      "where": "Passenger service charge",
+      "note": "ACSA описывает PSC как часть цены билета."
+    }
+  ],
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 81.79,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          0.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 0.5 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 121.26,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0.5,
+          1
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 1 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 155.03,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          1,
+          1.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 1.5 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 187.22,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          1.5,
+          2
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 2 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 220.96,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          2,
+          2.5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 2.5 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 254.7,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          2.5,
+          3
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 3 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 355.48,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          3,
+          4
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 4 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 453.54,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          4,
+          5
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 5 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 552.68,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          5,
+          6
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 6 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 654.99,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          6,
+          7
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 7 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 753.66,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          7,
+          8
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 8 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 847.98,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          8,
+          9
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 9 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 952.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          9,
+          10
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. MTOW до 10 т включительно. Колонка VAT Exclusive.",
+      "events": "landing",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "base": "per_movement",
+      "rate": 952.45,
+      "currency": "ZAR",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. Фиксированная часть за первые 10 т. Без НДС.",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "base": "per_mass",
+      "rate": 139.4,
+      "currency": "ZAR",
+      "mass_basis": "mtow",
+      "rate_unit": "2000kg",
+      "round_mass": "ceil_unit",
+      "threshold": 10,
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "Annexure A §1, Gazette p. 8. За каждые начатые 2 т сверх 10 т. Без НДС.",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 61.85,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          0,
+          2
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (0, 2] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 127.15,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          2,
+          3
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (2, 3] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 181.06,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          3,
+          4
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (3, 4] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 248.6,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          4,
+          5
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (4, 5] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 366.03,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          5,
+          10
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (5, 10] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 481.29,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          10,
+          15
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (10, 15] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 606.7,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          15,
+          20
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (15, 20] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 724.18,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          20,
+          25
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (20, 25] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 958.0,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          25,
+          50
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (25, 50] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1192.4,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          50,
+          75
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (50, 75] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1429.6,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          75,
+          100
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (75, 100] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 1798.45,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          100,
+          150
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (100, 150] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 2170.23,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          150,
+          200
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (150, 200] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 2481.24,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          200,
+          300
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (200, 300] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "base": "per_day_above",
+      "threshold": 4.0,
+      "rate": 3125.13,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "when": {
+        "mtow_t": [
+          300,
+          400
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (300, 400] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          400,
+          500
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (400, 500] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 3606.42,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          500,
+          600
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (500, 600] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 4087.71,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    },
+    {
+      "code": "parking",
+      "when": {
+        "mtow_t": [
+          600,
+          650
+        ],
+        "parking_chargeable": true,
+        "parking_area": "remote",
+        "park_h": [
+          0,
+          240
+        ]
+      },
+      "source_note": "§5 and Annexure B, Gazette pp. 6, 9. MTOW (600, 650] т. Первые 4 ч бесплатно, далее каждые начатые 24 ч. Удалённая позиция. Без НДС.",
+      "base": "per_day_above",
+      "threshold": 4,
+      "rate": 4569.0,
+      "currency": "ZAR",
+      "events": "turnaround",
+      "valid_from": "2026-04-01",
+      "source_url": "https://www.gov.za/sites/default/files/gcis_document/202601/53922gen3720.pdf"
+    }
+  ],
+  "not_applicable": {
+    "passenger": "PSC из Annexure C оплачивает пассажир в билете. ACSA получает его через перевозчика. В перечне сборов ACSA отдельной операционной пассажирской статьи нет."
+  },
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Для международной посадки применимость зоны требует проверки аэропорта отправления и прав перевозки по §4."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Для начисления требуется длительность и статус позиции. Ставка моста зависит от его работы."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "В Notice 3720 нет отдельной числовой ставки безопасности перевозчика."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "В Notice 3720 нет отдельной числовой ставки PRM перевозчика."
+    }
+  ],
+  "doubts": [
+    "Расчёт посадки применяет публичную шкалу обычной платной внутренней операции. Для учебных, вертолётных, военных и освобождённых рейсов действуют §§4, 7.",
+    "Парковка точна на явно указанной удалённой позиции при известном времени в диапазоне модели. Мост удваивает ставку только когда он в работе.",
+    "Annexure C — PSC по аэропорту высадки. Дети до 2 лет включительно и не покидающий борт транзит освобождены. Отдельно от PSC взимается налог SARS."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "icao": "KJFK",
+  "source": "JFK Schedule of Charges for Air Terminals, revised July 1, 2026",
+  "source_url": "https://www.panynj.gov/content/dam/airports/pdfs/2026/Schedule%20of%20Charges-JFK2026.pdf",
+  "publisher": "The Port Authority of New York and New Jersey, Aviation Department",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2015-09-09",
+  "checked_at": "2026-11-30",
+  "partial": true,
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 45,
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "USD",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          0,
+          45.359237
+        ],
+        "park_h": [
+          0,
+          8
+        ],
+        "carrier_type": [
+          "cargo",
+          "passenger"
+        ]
+      },
+      "source_note": "Schedule of Charges, PDF с. 6, §III. Ставка за каждый начатый 8-часовой блок, подтверждённый обычный Public Aircraft Parking до 16 ч. Паспортная MTOW. Не действует для эксклюзивной площадки либо активной deicing operation. parking_chargeable означает подтверждённую применимость именно обычного §III.",
+      "valid_from": "2015-09-09",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "rate": 90,
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "USD",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          0,
+          45.359237
+        ],
+        "park_h": [
+          8,
+          16
+        ],
+        "carrier_type": [
+          "cargo",
+          "passenger"
+        ]
+      },
+      "source_note": "Schedule of Charges, PDF с. 6, §III. Ставка за каждый начатый 8-часовой блок, подтверждённый обычный Public Aircraft Parking до 16 ч. Паспортная MTOW. Не действует для эксклюзивной площадки либо активной deicing operation. parking_chargeable означает подтверждённую применимость именно обычного §III.",
+      "valid_from": "2015-09-09",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "rate": 70,
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "USD",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          45.35969059237001,
+          90.718474
+        ],
+        "park_h": [
+          0,
+          8
+        ],
+        "carrier_type": [
+          "cargo",
+          "passenger"
+        ]
+      },
+      "source_note": "Schedule of Charges, PDF с. 6, §III. Ставка за каждый начатый 8-часовой блок, подтверждённый обычный Public Aircraft Parking до 16 ч. Паспортная MTOW. Не действует для эксклюзивной площадки либо активной deicing operation. parking_chargeable означает подтверждённую применимость именно обычного §III.",
+      "valid_from": "2015-09-09",
+      "certainty": "exact"
+    },
+    {
+      "code": "parking",
+      "rate": 140,
+      "base": "per_movement",
+      "events": "turnaround",
+      "currency": "USD",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          45.35969059237001,
+          90.718474
+        ],
+        "park_h": [
+          8,
+          16
+        ],
+        "carrier_type": [
+          "cargo",
+          "passenger"
+        ]
+      },
+      "source_note": "Schedule of Charges, PDF с. 6, §III. Ставка за каждый начатый 8-часовой блок, подтверждённый обычный Public Aircraft Parking до 16 ч. Паспортная MTOW. Не действует для эксклюзивной площадки либо активной deicing operation. parking_chargeable означает подтверждённую применимость именно обычного §III.",
+      "valid_from": "2015-09-09",
+      "certainty": "exact"
+    }
+  ],
+  "doubts": [
+    "Взимается за подтверждённое обычное пользование публичной стоянкой по §III, без эксклюзивной площади, активной противообледенительной обработки и иных льгот. Покрытие до 16 ч и массы до 200 000 lb с буквальным зазором между классами. canonical parking замещает региональную оценку той же услуги только при совпадении условий."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2015-09-09",
+      "reason": "Сохранена региональная оценка до подтверждения отдельной действующей ставки.",
+      "valid_to": "2026-07-01"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2015-09-09",
+      "reason": "Сохранена региональная оценка до подтверждения отдельной действующей ставки.",
+      "valid_to": "2026-07-01"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2015-09-09",
+      "reason": "Сохранена региональная оценка до подтверждения отдельной действующей ставки.",
+      "valid_to": "2026-07-01"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2015-09-09",
+      "reason": "Сохранена региональная оценка до подтверждения отдельной действующей ставки.",
+      "valid_to": "2026-07-01"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2015-09-09",
+      "reason": "Сохранена региональная оценка до подтверждения отдельной действующей ставки.",
+      "valid_to": "2026-07-01"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "icao": "UHMD",
+  "valid_from": "2026-06-01",
+  "source": "Прейскурант аэропортовых сборов, тарифов и цен на наземное обслуживание ФКП «Аэропорты Чукотки» с 01.06.2026",
+  "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf",
+  "publisher": "ФКП «Аэропорты Чукотки»",
+  "checked_at": "2026-12-05",
+  "icao_note": "Провидения. Базовый прейскурант без НДС для российских эксплуатантов на внутренних рейсах в часы работы. Применён к самолётам. Международный указатель подтверждён ЦАИ. Вне регламента действуют особые условия.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 836.25,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3345 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1672.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3345 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 3345,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за взлёт-посадку. Базовая ставка 3345 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 34.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 859.25,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          5.7
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 3437 руб./т МВМ без НДС; коэффициент 0.25 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 1718.5,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          5.7,
+          12
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 3437 руб./т МВМ без НДС; коэффициент 0.5 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "security",
+      "base": "per_tonne_mtow",
+      "rate": 3437,
+      "currency": "RUB",
+      "events": "landing",
+      "when": {
+        "operator": "national",
+        "flight": "domestic",
+        "mtow_t": [
+          12,
+          650
+        ]
+      },
+      "source_note": "Стр. 1, сбор за обеспечение транспортной безопасности. Базовая ставка 3437 руб./т МВМ без НДС; коэффициент 1 по приказу Минтранса России №149, п. 38.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    },
+    {
+      "code": "passenger",
+      "base": "per_pax_per_movement",
+      "rate": 984,
+      "currency": "RUB",
+      "events": "movement",
+      "when": {
+        "operator": "national",
+        "flight": "domestic"
+      },
+      "source_note": "Стр. 1, предоставление аэровокзала. Ставка без НДС для пассажиров от 12 лет, применяется к полноплатным пассажирам модели; дети тарифицируются отдельно по документу.",
+      "certainty": "exact",
+      "source_url": "https://apchukotki.ru/upload/posts/51/files/%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%20%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BE%D0%B2%20%D0%B8%20%D1%86%D0%B5%D0%BD%20%D0%B7%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B5%D0%BC%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%92%D0%A1%20%D0%B2%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D1%85%20%D0%A4%D0%9A%D0%9F%20%D0%90%D1%8D%D1%81%2001.06.2026.pdf"
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.caica.ru/DocAni/manual_of_4_letter_indexes/Indexes_of_Airports.pdf",
+      "where": "ЦАИ, четырёхбуквенный указатель ИКАО"
+    },
+    {
+      "source_url": "https://apchukotki.ru/66",
+      "where": "Провидения–Анадырь в расписании на 01.01.2026–31.12.2026."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Оценка сохраняется, пока подтверждённая ставка этой статьи не применима к заданному рейсу.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

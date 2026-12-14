@@ -1,0 +1,12 @@
+currency: TWD
+source: CBC Taiwan interbank close NTD/USD × ECB EXR.D.USD.EUR.SP00.A, same-date cross reference
+source_url: https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day
+quotes:
+  - {date: "2026-11-25", per_eur: 36.2232810, kind: spot}
+  - {date: "2026-11-26", per_eur: 36.1593325, kind: spot}
+  - {date: "2026-11-27", per_eur: 36.0868795, kind: spot}
+  - {date: "2026-11-30", per_eur: 35.8913724, kind: spot}
+  - {date: "2026-12-01", per_eur: 35.9309301, kind: spot}
+  - {date: "2026-12-02", per_eur: 35.8150296, kind: spot}
+  - {date: "2026-12-03", per_eur: 35.6706342, kind: spot}
+  - {date: "2026-12-04", per_eur: 35.6227781, kind: spot}

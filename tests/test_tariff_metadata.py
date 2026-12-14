@@ -77,6 +77,89 @@ class TariffMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "evidence"):
             self.parse(doc)
 
+    def test_unknown_document_start_is_reported_without_a_type_error(self):
+        bad = self.document()
+        bad.update(icao="LEMH", valid_from=None, unpriced=[self.unpriced()])
+        for include_unpriced in (True, False):
+            with self.subTest(include_unpriced=include_unpriced):
+                if not include_unpriced:
+                    bad.pop("unpriced")
+                ctx = {"source_id": "airport_charges_tier1"}
+                blob = (json.dumps(bad) + "\n" + json.dumps(self.document())).encode()
+                facts = airport_charges.parse(blob, ctx)
+                self.assertEqual(len(facts), 1)
+                self.assertTrue(facts[0].key.startswith("KLAX/"))
+                self.assertEqual(ctx["parsed_prefixes"], ["KLAX"])
+                (rejection,) = ctx["rejected"]
+                self.assertIn("LEMH: ValueError: valid_from:", rejection)
+                self.assertNotIn("TypeError", rejection)
+
+    def test_tariff_dates_require_iso_strings_and_keep_open_ends(self):
+        doc = self.document()
+        for field, invalid in (("valid_from", None), ("valid_from", "20260701"),
+                               ("valid_to", "2026-01-01"), ("valid_to", 20261201)):
+            with self.subTest(field=field, invalid=invalid):
+                doc["unpriced"] = [self.unpriced(**{field: invalid})]
+                with self.assertRaisesRegex(ValueError, rf"unpriced\.{field}"):
+                    self.parse(doc)
+        doc["unpriced"] = [self.unpriced(valid_from="2026-08-01", valid_to="2026-09-01")]
+        _, meta = self.parse(doc)
+        self.assertEqual((meta.valid_from, meta.valid_to), ("2026-08-01", "2026-09-01"))
+        doc["rules"][0]["valid_from"] = None
+        with self.assertRaisesRegex(ValueError, "rules.valid_from"):
+            self.parse(doc)
+        doc["rules"][0].update(valid_from="2026-08-01", valid_to=None)
+        rule, _ = self.parse(doc)
+        self.assertEqual((rule.valid_from, rule.valid_to), ("2026-08-01", None))
+
+    def test_dated_money_and_minimum_end_on_the_same_day(self):
+        doc = self.document()
+        original_key = self.parse(doc)[0].key
+        doc["rules"][0].update(valid_to="2026-12-01", minimum=30)
+        facts = self.parse(doc)
+        self.assertEqual(facts[0].key, original_key)
+        self.assertEqual([f.valid_to for f in facts], ["2026-12-01", "2026-12-01"])
+        self.assertNotIn("valid_to", json.loads(facts[0].value_text))
+        store = Store(":memory:")
+        self.addCleanup(store.db.close)
+        store.commit_facts(facts)
+        self.assertTrue(charges.load_rules(store, "KLAX", "2026-11-30"))
+        self.assertFalse(charges.load_rules(store, "KLAX", "2026-12-01"))
+        for invalid in ("2026-07-01", "2026-06-30", "20261201", 20261201):
+            with self.subTest(invalid=invalid):
+                doc["rules"][0]["valid_to"] = invalid
+                with self.assertRaisesRegex(ValueError, "valid_to"):
+                    self.parse(doc)
+
+    def test_adjacent_editions_in_one_document_keep_the_same_key(self):
+        doc = self.document()
+        older = dict(doc["rules"][0], valid_to="2027-01-01", minimum=30)
+        newer = dict(doc["rules"][0], rate=33, valid_from="2027-01-01", valid_to="2028-01-01")
+        for editions in ([older, newer], [newer, older]):
+            with self.subTest(first=editions[0]["rate"]):
+                doc["rules"] = editions
+                facts = self.parse(doc)
+                rates = [f for f in facts if f.value_text]
+                self.assertEqual(len({f.key for f in rates}), 1)
+                store = Store(":memory:")
+                self.addCleanup(store.db.close)
+                self.assertEqual(store.commit_facts(facts)["superseded"], 0)
+                before, = charges.load_rules(store, "KLAX", "2026-12-31")
+                after, = charges.load_rules(store, "KLAX", "2027-01-01")
+                self.assertEqual((before.rate, before.minimum), (25, 30))
+                self.assertEqual((after.rate, after.minimum), (33, None))
+                self.assertFalse(charges.load_rules(store, "KLAX", "2028-01-01"))
+
+    def test_same_rule_with_overlapping_or_duplicate_dates_is_rejected(self):
+        doc = self.document()
+        rule = doc["rules"][0]
+        for earlier_end, later_start in ((None, "2027-01-01"), ("2027-02-01", "2027-01-01"),
+                                         ("2027-01-01", "2026-07-01")):
+            with self.subTest(earlier_end=earlier_end, later_start=later_start):
+                doc["rules"] = [dict(rule, valid_to=earlier_end), dict(rule, valid_from=later_start)]
+                with self.assertRaisesRegex(ValueError, "действуют одновременно"):
+                    self.parse(doc)
+
     def test_unpriced_round_trip_provenance_and_date_without_zero_rule(self):
         doc = self.document()
         doc["unpriced"] = [self.unpriced()]

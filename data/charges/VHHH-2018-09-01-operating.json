@@ -1,0 +1,76 @@
+{
+  "icao": "VHHH",
+  "valid_from": "2018-09-01",
+  "source": "Government Notice 3341, Scheme of Airport Charges, §§4, 6, 9, 11",
+  "source_url": "https://www.gld.gov.hk/egazette/tc_chi/gazette/file.php?extra=0&no=24&number=3341&type=0&vol=20&year=2016",
+  "review_scope": "Notice 3341, §4.2(3), действующий AIP GEN 4.1 §2.1. Обычная платная посадка самолёта пассажирского или грузового рейса. Масса округляется к ближайшей тонне, с 0,5 т вверх.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 3150,
+      "currency": "HKD",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.2(3). Начальная сумма для каждой стандартной платной посадки самолёта. К ней прибавляется массовая часть только сверх 20 т.",
+      "valid_from": "2018-09-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_above",
+      "rate": 74,
+      "currency": "HKD",
+      "events": "landing",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      },
+      "source_note": "§4.2(3)(b). За каждую целую тонну MTOW сверх 20 т. До 0,5 т округляется вниз, от 0,5 т — вверх.",
+      "threshold": 20,
+      "round_mtow": "nearest_tonne",
+      "valid_from": "2018-09-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2018-09-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2018-09-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2018-09-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2018-09-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2018-09-01"
+    }
+  ],
+  "partial": true
+}

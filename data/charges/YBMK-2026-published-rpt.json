@@ -1,0 +1,92 @@
+{
+  "icao": "YBMK",
+  "valid_from": "2026-07-01",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "Mackay — North Queensland Airports Conditions of Use, version 7",
+  "publisher": "North Queensland Airports",
+  "source_url": "https://www.cairnsairport.com.au/assets/Uploads/NQA-Conditions-of-Use17.pdf#page=51",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_pax_per_movement",
+      "events": "takeoff",
+      "currency": "AUD",
+      "rate": 12.64,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic"
+      },
+      "source_url": "https://www.cairnsairport.com.au/assets/Uploads/NQA-Conditions-of-Use17.pdf#page=51",
+      "source_note": "Security Charge: за вылетающего пассажира регулярного рейса через терминал. Сумма без GST.",
+      "certainty": "exact",
+      "date_evidence": {
+        "date": "2026-07-01",
+        "url": "https://www.cairnsairport.com.au/assets/Uploads/NQA-Conditions-of-Use17.pdf#page=51",
+        "where": "Тариф и срок опубликованы оператором",
+        "quote": "Effective 1 July 2026"
+      },
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "where": "Официальная публикация аэронавигационных данных и ИКАО",
+      "source_url": "https://data.airservicesaustralia.com/node/22"
+    },
+    {
+      "code": "landing",
+      "where": "Регулярное пассажирское обслуживание",
+      "source_url": "https://www.mackayairport.com.au/travelling/airport-guide/airlines/"
+    },
+    {
+      "code": "landing",
+      "where": "Курсы ЕЦБ за 4 декабря 2026 года",
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf"
+    }
+  ],
+  "doubts": [
+    "Опубликованный RPT-сбор досмотра. Состав Passenger Service Charge включает или может включать аэродромные услуги, для этой подборки отдельно не оценивается."
+  ],
+  "valid_to": "2027-07-01",
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "icao": "RCTP",
+  "valid_from": "2026-01-01",
+  "partial": true,
+  "checked_at": "2026-12-01",
+  "source": "TIAC Airport Facility Charges Basis, international flights, January 2026",
+  "publisher": "Taoyuan International Airport Corporation Ltd.",
+  "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+  "rules": [
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "rate": 180,
+      "minimum": 9000,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "revenue_landing": true,
+        "ferry": false
+      },
+      "source_note": "Paid by Airlines, Landing Charges. 180 TWD за 1 000 кг MTOW, минимальная база 50 т. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "bhs",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 1500,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "seats": [
+          0,
+          200
+        ]
+      },
+      "source_note": "Paid by Airlines, Baggage Handling Facility Charges. За вылет, по числу кресел. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "bhs",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 1875,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "seats": [
+          200,
+          300
+        ]
+      },
+      "source_note": "Paid by Airlines, Baggage Handling Facility Charges. За вылет, по числу кресел. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "bhs",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 2625,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "seats": [
+          300,
+          400
+        ]
+      },
+      "source_note": "Paid by Airlines, Baggage Handling Facility Charges. За вылет, по числу кресел. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "bhs",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 3375,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "seats": [
+          400,
+          500
+        ]
+      },
+      "source_note": "Paid by Airlines, Baggage Handling Facility Charges. За вылет, по числу кресел. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "bhs",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 4125,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory",
+        "seats": [
+          500,
+          1000
+        ]
+      },
+      "source_note": "Paid by Airlines, Baggage Handling Facility Charges. За вылет, по числу кресел. Без VAT."
+    },
+    {
+      "currency": "TWD",
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "valid_from": "2026-01-01",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+        "where": "Airport Facility Charges Basis, p. 1 heading",
+        "quote": "effective on 1ᵗʰ January 2026"
+      },
+      "code": "security",
+      "base": "per_movement",
+      "events": "takeoff",
+      "rate": 0,
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "source_note": "Others, Airport Security Charges. В редакции от 01.01.2026 сбор оператора указан как бесплатный."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Региональная оценка, пока нет применимой подтверждённой ставки в расчёте."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Региональная оценка, пока нет применимой подтверждённой ставки в расчёте."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Региональная оценка, пока нет применимой подтверждённой ставки в расчёте."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Региональная оценка, пока нет применимой подтверждённой ставки в расчёте."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Региональная оценка, пока нет применимой подтверждённой ставки в расчёте."
+    },
+    {
+      "code": "noise",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "carrier_type": "passenger",
+        "fee_status": "non_signatory"
+      },
+      "source_url": "https://www.taoyuanairport.com.tw/api/imagecrop/fileid/ADCED61D-1EA3-F011-BC18-0050569094FE",
+      "reason": "Для начисления по Noise Charges нужен сертифицированный шум EPNdB."
+    }
+  ],
+  "doubts": [
+    "Стоянка и телетрап зависят от позиции, времени и использования услуг. Сбор с трансферного пассажира входит в билет. Статьи поставщиков услуг остаются за пределами этого пакета."
+  ]
+}

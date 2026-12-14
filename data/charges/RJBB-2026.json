@@ -1,0 +1,215 @@
+{
+  "icao": "RJBB",
+  "valid_from": "2026-11-01",
+  "source": "Kansai Airport Charges for International Flights, from 1 November 2026",
+  "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+  "publisher": "Kansai Airports",
+  "checked_at": "2026-12-05",
+  "icao_note": "Расчёт посадки для международного регулярного пассажирского рейса в терминале 1 у телетрапа или терминале 2. Требуется местное время посадки. Для удалённой стоянки и специальных коммерческих программ действуют отдельные ставки.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1800,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "1",
+        "stand": "pier",
+        "arrival_local_minute": [
+          -1,
+          59
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 950,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "1",
+        "stand": "pier",
+        "arrival_local_minute": [
+          59,
+          359
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1800,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "1",
+        "stand": "pier",
+        "arrival_local_minute": [
+          359,
+          1439
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1900,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "2",
+        "arrival_local_minute": [
+          -1,
+          59
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 950,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "2",
+        "arrival_local_minute": [
+          59,
+          359
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "rate": 1900,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "INTL",
+        "carrier_type": "passenger",
+        "terminal": "2",
+        "arrival_local_minute": [
+          359,
+          1439
+        ]
+      },
+      "source_note": "Kansai Airports, KIX Airport Charges, международные рейсы, тариф с 01.11.2026 и AIP GEN 4.1-2 §1.3, ночной коэффициент 1/2 для регулярного рейса между 01:00 и 05:59 JST.",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "source_url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+      "date_evidence": {
+        "date": "2026-11-01",
+        "url": "https://www.kansai-airports.co.jp/en/business/airlinepartners/charges/",
+        "where": "Таблица International Flights, колонка From 1 November 2026",
+        "quote": "From 1 November 2026"
+      }
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.mlit.go.jp/koku/15_bf_000310.html",
+      "where": "Государственный перечень аэропортов с регулярным обслуживанием"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

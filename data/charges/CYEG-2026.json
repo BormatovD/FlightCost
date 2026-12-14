@@ -1,0 +1,134 @@
+{
+  "icao": "CYEG",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+  "source_url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+  "publisher": "Edmonton Airports",
+  "icao_note": "Edmonton International Airport (CYEG)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 6.97,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          21
+        ]
+      },
+      "source": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+      "source_url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+      "source_note": "All engine types and per 1000 kg or portion of TCDS MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+        "where": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+        "quote": "Effective January 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 72.83
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 8.95,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          21,
+          45
+        ]
+      },
+      "source": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+      "source_url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+      "source_note": "All engine types and per 1000 kg or portion of TCDS MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+        "where": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+        "quote": "Effective January 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 72.83
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 10.33,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          45,
+          1000
+        ]
+      },
+      "source": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+      "source_url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+      "source_note": "All engine types and per 1000 kg or portion of TCDS MTOW. GST excluded.",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://flyyeg.com/wp-content/uploads/2026-YEG-Rates-Fees.pdf#page=2",
+        "where": "Schedule of Rates and Fees, §1 Aircraft Landing Fees, p. 2",
+        "quote": "Effective January 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 72.83
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "observations": [
+    {
+      "slug": "ryanair",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+      "scope_key": "ryanair",
+      "values": {
+        "net_profit": 1917100000,
+        "ebitda": 3120200000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "title": "Ryanair Holdings plc FY2026 Form 20-F",
+        "locator": "F-5, Consolidated Income Statement, FY2024; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit for the year after tax, all attributable to equity holders of the parent.",
+        "ebitda": "Calculated EBITDA: consolidated operating profit €2060.7m + reported depreciation €1059.5m. Indefinite-life landing rights are not amortised. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, Profit for the year, FY2024."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, FY2024; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+        }
+      }
+    },
+    {
+      "slug": "ryanair",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+      "scope_key": "ryanair",
+      "values": {
+        "net_profit": 1611600000,
+        "ebitda": 2772400000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "title": "Ryanair Holdings plc FY2026 Form 20-F",
+        "locator": "F-5, Consolidated Income Statement, FY2025; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit for the year after tax, all attributable to equity holders of the parent.",
+        "ebitda": "Calculated EBITDA: consolidated operating profit €1558.0m + reported depreciation €1214.4m. Indefinite-life landing rights are not amortised. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, Profit for the year, FY2025."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, FY2025; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+        }
+      }
+    },
+    {
+      "slug": "ryanair",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "Ryanair Holdings plc and subsidiaries, consolidated IFRS",
+      "scope_key": "ryanair",
+      "values": {
+        "net_profit": 2173700000,
+        "ebitda": 3747600000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+        "title": "Ryanair Holdings plc FY2026 Form 20-F",
+        "locator": "F-5, Consolidated Income Statement, FY2026; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit for the year after tax, all attributable to equity holders of the parent.",
+        "ebitda": "Calculated EBITDA: consolidated operating profit €2374.2m + reported depreciation €1373.4m. Indefinite-life landing rights are not amortised. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, Profit for the year, FY2026."
+        },
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1038683/000110465926076131/tmb-20260331x20f.htm",
+          "title": "Ryanair Holdings plc FY2026 Form 20-F",
+          "locator": "F-5, Consolidated Income Statement, FY2026; depreciation policy and indefinite-life landing rights, F-13 to F-15."
+        }
+      }
+    },
+    {
+      "slug": "wizz-air",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "period": "year",
+      "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+      "scope_key": "wizz-air",
+      "values": {
+        "net_profit": 365900000,
+        "ebitda": 1193200000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://filemanager-cdn.mziq.com/published/f33cff8c-9600-4e77-8b65-b797eb10bc4e/b48ff962-b286-44d9-9b8c-f1c588dacfb7_wizz_air_holdings_plc_annual_report_and_accounts_f25.pdf",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2025",
+        "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2024 column."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit after tax for the year including non-controlling interests.",
+        "ebitda": "Issuer-published EBITDA (APM): operating profit €437.9m + depreciation and amortisation €755.3m."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://filemanager-cdn.mziq.com/published/f33cff8c-9600-4e77-8b65-b797eb10bc4e/b48ff962-b286-44d9-9b8c-f1c588dacfb7_wizz_air_holdings_plc_annual_report_and_accounts_f25.pdf",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2025",
+          "locator": "p. 104, Consolidated Statement of Comprehensive Income, Profit for the year, FY2024 column."
+        },
+        "ebitda": {
+          "url": "https://filemanager-cdn.mziq.com/published/f33cff8c-9600-4e77-8b65-b797eb10bc4e/b48ff962-b286-44d9-9b8c-f1c588dacfb7_wizz_air_holdings_plc_annual_report_and_accounts_f25.pdf",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2025",
+          "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2024 column."
+        }
+      }
+    },
+    {
+      "slug": "wizz-air",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "period": "year",
+      "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+      "scope_key": "wizz-air",
+      "values": {
+        "net_profit": 213900000,
+        "ebitda": 1134300000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+        "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2025 column."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit after tax for the year including non-controlling interests.",
+        "ebitda": "Issuer-published EBITDA (APM): operating profit €167.5m + depreciation and amortisation €966.8m."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+          "locator": "p. 105, Consolidated Statement of Comprehensive Income, Profit for the year, FY2025 column."
+        },
+        "ebitda": {
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+          "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2025 column."
+        }
+      }
+    },
+    {
+      "slug": "wizz-air",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "period": "year",
+      "scope": "Wizz Air Holdings Plc group, consolidated IFRS",
+      "scope_key": "wizz-air",
+      "values": {
+        "net_profit": 1300000,
+        "ebitda": 1318300000
+      },
+      "currency": "EUR",
+      "source": {
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+        "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+        "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2026 column."
+      },
+      "definitions": {
+        "net_profit": "Reported consolidated profit after tax for the year including non-controlling interests.",
+        "ebitda": "Issuer-published EBITDA (APM): operating profit €139.7m + depreciation and amortisation €1178.6m."
+      },
+      "metric_sources": {
+        "net_profit": {
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+          "locator": "p. 105, Consolidated Statement of Comprehensive Income, Profit for the year, FY2026 column."
+        },
+        "ebitda": {
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/f33cff8c-9600-4e77-8b65-b797eb10bc4e/de760a5e-89cb-ef8f-831f-4066b26be6bc?origin=2",
+          "title": "Wizz Air Holdings Plc Annual Report and Accounts FY2026",
+          "locator": "p. 175, Alternative Performance Measures, EBITDA reconciliation, FY2026 column."
+        }
+      }
+    },
+    {
+      "slug": "delta-air-lines",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Delta Air Lines, Inc., consolidated US GAAP including the Monroe refinery",
+      "scope_key": "delta-air-lines",
+      "values": {
+        "ebitda": 7956000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+        "locator": "Note 14, p. 91, Financial information by segment for 2023: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+      },
+      "definitions": {
+        "ebitda": "Calculated EBITDA: consolidated operating income $5521m + airline D&A $2341m + refinery D&A $94m. Segment note shows refinery D&A separately. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+          "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+          "locator": "Note 14, p. 91, Financial information by segment for 2023: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+        }
+      }
+    },
+    {
+      "slug": "delta-air-lines",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Delta Air Lines, Inc., consolidated US GAAP including the Monroe refinery",
+      "scope_key": "delta-air-lines",
+      "values": {
+        "ebitda": 8621000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+        "locator": "Note 14, p. 91, Financial information by segment for 2024: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+      },
+      "definitions": {
+        "ebitda": "Calculated EBITDA: consolidated operating income $5995m + airline D&A $2513m + refinery D&A $113m. Segment note shows refinery D&A separately. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+          "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+          "locator": "Note 14, p. 91, Financial information by segment for 2024: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+        }
+      }
+    },
+    {
+      "slug": "delta-air-lines",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Delta Air Lines, Inc., consolidated US GAAP including the Monroe refinery",
+      "scope_key": "delta-air-lines",
+      "values": {
+        "ebitda": 8378000000
+      },
+      "currency": "USD",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+        "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+        "locator": "Note 14, p. 91, Financial information by segment for 2025: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+      },
+      "definitions": {
+        "ebitda": "Calculated EBITDA: consolidated operating income $5822m + airline D&A $2443m + refinery D&A $113m. Segment note shows refinery D&A separately. No exceptional-item or impairment adjustment."
+      },
+      "metric_sources": {
+        "ebitda": {
+          "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+          "title": "Delta Air Lines, Inc. 2025 Form 10-K",
+          "locator": "Note 14, p. 91, Financial information by segment for 2025: consolidated Operating income and Airline and Refinery Depreciation and amortization separately."
+        }
+      }
+    }
+  ]
+}

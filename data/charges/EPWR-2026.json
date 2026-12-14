@@ -1,0 +1,327 @@
+{
+  "icao": "EPWR",
+  "valid_from": "2026-03-27",
+  "map_node": "src_airport_tariff",
+  "source": "Wrocław Airport aeronautical tariffs",
+  "publisher": "Wrocław Airport",
+  "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf",
+  "checked_at": "2026-12-05",
+  "icao_note": "Wrocław Airport (EPWR), eAIP Poland AD 2 and GEN 4.1.14.",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          0,
+          4
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_turnaround",
+      "source": "§3.2 Standard parking",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Non-home-base; up to 4 h free, first started day rounded tonne.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "rate": 6,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "parking_standard_rate": true,
+        "mtow_t": [
+          0,
+          1000
+        ],
+        "park_h": [
+          4,
+          24
+        ]
+      },
+      "events": "turnaround",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "source": "§3.2 Standard parking",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Non-home-base; up to 4 h free, first started day rounded tonne.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "landing",
+      "rate": 120,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          0,
+          3
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 470,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          3,
+          10
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1020,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          10,
+          30
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1660,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          30,
+          60
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2650,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          60,
+          100
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5100,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          100,
+          150
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 8000,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          150,
+          200
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12000,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          200,
+          250
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 20000,
+      "currency": "PLN",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          250,
+          1000
+        ],
+        "revenue_landing": true
+      },
+      "events": "landing",
+      "base": "per_movement",
+      "source": "§3.1 Standard landing",
+      "source_url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=2",
+      "source_note": "Published standard before volume, long-haul or new-route discounts. Domestic and international scale identical.",
+      "date_evidence": {
+        "date": "2026-03-27",
+        "url": "https://airport.wroclaw.pl/wp-content/uploads/2026/03/Taryfa-oplat-lotniskowych-2026.03.27-EN.pdf#page=1",
+        "where": "Published effective date or conservative direct-observation validity floor",
+        "quote": "AT WROCŁAW -STRACHOWICE AIRPORT EFFECTIVE 27 MARCH 2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

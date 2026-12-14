@@ -1,0 +1,106 @@
+{
+  "icao": "VABB",
+  "valid_from": "2025-05-16",
+  "source": "Order No. 01/2025-26, CSMIA Fourth Control Period, Annexure 1A",
+  "source_url": "https://aera.gov.in/uploads/airports/17466350622028.pdf",
+  "review_scope": "AERA 01/2025-26, Annexure 1A, с. 501–502. Платная посадка, контактная стоянка только с подтверждёнными платностью, позицией и временем on/off-block.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 402,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure 1A, A, стр. 501, за начатую метрическую тонну паспортной MTOW, минимум 8 000 INR. Льготы в примечаниях 3–4.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "minimum": 8000,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 603,
+      "currency": "INR",
+      "events": "landing",
+      "source_note": "Annexure 1A, A, стр. 501, за начатую метрическую тонну паспортной MTOW, минимум 8 000 INR. Льготы в примечаниях 3–4.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "minimum": 8000,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_hour_above",
+      "rate": 27,
+      "currency": "INR",
+      "events": "turnaround",
+      "source_note": "Annexure 1A, B, стр. 501–502. За начатую тонну MTOW и за начатый час сверх первых 2 ч. Время от постановки на колодки до снятия.",
+      "when": {
+        "stand": "pier",
+        "parking_chargeable": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "threshold": 2,
+      "round_mtow": "ceil_tonne",
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2025-05-16",
+      "valid_to": "2029-04-01"
+    }
+  ],
+  "partial": true
+}

@@ -1,0 +1,81 @@
+{
+  "icao": "RKSI",
+  "valid_from": "2016-01-01",
+  "source": "Korea eAIP, GEN 4.1, AIRAC AMDT 11/26 effective 25 November 2026 1600 UTC, unchanged in AIRAC AMDT 12/26",
+  "source_url": "https://aim.koca.go.kr/eaipPub/Package/2026-11-25-AIRAC/html/eAIP/KR-GEN-4.1-en-GB.html",
+  "review_scope": "Korea AIP GEN 4.1 §§2.1–2.6. Датированный тариф Инчхона действует в редакции 25.11.2026 UTC и не изменён в опубликованном листе 23.12.2026 UTC. Обычная платная посадка, целая начатая тонна, минимум предусмотрен отдельно.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 8600,
+      "currency": "KRW",
+      "events": "landing",
+      "source_note": "GEN 4.1 §2.1–2.2.1, международный рейс, паспортная MTOW округляется вверх. Минимум за посадку 150 000 KRW. GEN 4.1 §2.3: оплаченная посадка включает право взлёта. Льготы §2.6 и специальные договоры остаются вне обычного расчёта.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true
+      },
+      "minimum": 150000,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "certainty": "exact",
+      "valid_from": "2016-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 3000,
+      "currency": "KRW",
+      "events": "landing",
+      "source_note": "GEN 4.1 §2.1–2.2.1, внутренний рейс, паспортная MTOW округляется вверх. Минимум за посадку 150 000 KRW. GEN 4.1 §2.3: оплаченная посадка включает право взлёта. Льготы §2.6 и специальные договоры остаются вне обычного расчёта.",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true
+      },
+      "minimum": 150000,
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "certainty": "exact",
+      "valid_from": "2016-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2016-01-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2016-01-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2016-01-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2016-01-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2016-01-01"
+    }
+  ],
+  "partial": true
+}

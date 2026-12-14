@@ -1,0 +1,51 @@
+{
+  "icao": "ENST",
+  "valid_from": "2027-01-01",
+  "source": "Luftfartstilsynet, AIC I 09/2026",
+  "source_url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/en_circ_2026_i_009_en.pdf",
+  "publisher": "Luftfartstilsynet (Civil Aviation Authority Norway)",
+  "checked_at": "2026-12-02",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Sandnessjøen, Stokka (ENST), Avinor AS по перечню Luftfartstilsynet: https://www.luftfartstilsynet.no/en/aviation-market/flyplass/landing-sites/list-of-aerodromes/. Пассажирский сбор и сбор за безопасность при регулярном гражданском вылете. Для каждой статьи требуется подтверждённое число облагаемых начальных пассажиров с учётом освобождений §§19 и 34.",
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 78,
+      "currency": "NOK",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source": "Luftfartstilsynet, AIC I 09/2026",
+      "source_url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/en_circ_2026_i_009_en.pdf",
+      "source_note": "AIC I 09/2026, с. 1. Основание и исключения — §§34–35 FOR-2019-12-20-2137. Начисление за вылет по явно подтверждённому числу облагаемых начальных пассажиров (pfc_pax). Количество определяется по применимым исключениям §19 и, для безопасности, §34. Источник условий: https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+      "valid_from": "2027-01-01",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/en_circ_2026_i_009_en.pdf",
+        "where": "AIC I 09/2026, p. 1, English column",
+        "quote": "The charge will apply from 1. January 2027.",
+        "sha256": "9da39796b94683e5d3bb94ed01c9284a427578b57812fab92f11333a7fd81607"
+      }
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.luftfartstilsynet.no/en/aviation-market/flyplass/landing-sites/list-of-aerodromes/",
+      "where": "Список лицензированных аэродромов, ENMS Mosjøen/Kjærstad, Avinor AS"
+    },
+    {
+      "source_url": "https://aim-prod.avinor.no/no/OperationalHours/View/Index/85/ops_hrs.html",
+      "where": "AIP Norway operational hours, ENMS Mosjøen/Kjærstad"
+    },
+    {
+      "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+      "where": "§16 плательщик; §§19 и 34 применимость; §§41b, 42, 43 декларация и счёт"
+    }
+  ]
+}

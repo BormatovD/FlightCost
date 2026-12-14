@@ -1,0 +1,69 @@
+{
+  "icao": "LROP",
+  "publisher": "Compania Națională Aeroporturi București S.A.",
+  "source": "N-FIN 001, ediția XIII 2026, §8.6, pp. 15–16",
+  "source_url": "https://bucharestairports.ro/storage/2026/10/Nomenclator-de-tarife-si-reguli-de-aplicare-la-AIHCB-editia-XIII-01.06.2026re.pdf",
+  "checked_at": "2026-11-30",
+  "valid_from": "2026-11-30",
+  "partial": true,
+  "icao_note": "Подтверждённая частичная ставка. Оценочные компоненты сохраняются при отсутствии её входов.",
+  "rules": [
+    {
+      "code": "prm",
+      "events": "takeoff",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "rate": 0.32,
+      "currency": "EUR",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local"
+      },
+      "source_note": "§8.6, с. 15–16. €0,32 без НДС за явно облагаемого местного вылетающего. Трансфер, транзит и дети до двух лет исключены. Дата 30.11.2026 — наблюдение текущей редакции XIII, официальный каталог от 09.10 подтверждает выпуск. Юридическая начальная дата не установлена.",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://bucharestairports.ro/b2b/tarife-aeroportuare/henri-coanda/",
+      "where": "Nomenclator tarife, ediția XIII 2026",
+      "note": "Действующая в каталоге редакция XIII. Время изменения страницы и имя ссылки не доказывают юридическое начало."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_to": "2027-01-01",
+      "reason": "Прежняя оценка статьи при отсутствии подтверждённого расчёта."
+    }
+  ],
+  "doubts": [
+    "Дата в калькуляторе означает наблюдение, юридическое вступление ранее среза не подтверждено. Для каталога требуется согласовать допустимость этой границы."
+  ]
+}

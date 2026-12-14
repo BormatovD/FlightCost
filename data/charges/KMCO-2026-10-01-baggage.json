@@ -1,0 +1,84 @@
+{
+  "icao": "KMCO",
+  "valid_from": "2026-10-01",
+  "source": "MCO Air Carrier Guide, Exhibit 2, Schedule of Rates and Charges, October 1, 2026",
+  "source_url": "https://assets.ctfassets.net/qiecpoxp4bka/2KXWB42aBIPQaAAIHxotKR/1e0c80c102ad33113830734fa33d3a17/Air-Carrier-Guide-20261001.pdf",
+  "map_node": "src_airport_tariff",
+  "publisher": "Greater Orlando Aviation Authority",
+  "checked_at": "2026-11-29",
+  "rules": [
+    {
+      "code": "baggage_claim",
+      "base": "per_arriving_pax",
+      "rate": 2.17,
+      "events": "landing",
+      "currency": "USD",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "common_use_baggage_claim": true
+      },
+      "source_note": "GOAA Air Carrier Guide, Exhibit 2, с. 1, Airport Baggage System Fee, и подписанная Resolution §§1.17–1.18, 1.30, 1.32, 1.36, 4.4(d), 7.4, 7.5(c). Платит авиакомпания отдельно от Facility Fee. База — фактически отчётные высадившиеся или севшие пассажиры для события, а не багажные места, экипаж или pfc_pax. Здесь прямой локальный поток без смены номера или транзита. Подтвердить пользование системой GOAA при обработке прибывающего багажа оплачиваемого рейса.",
+      "certainty": "exact",
+      "valid_to": "2027-10-01"
+    },
+    {
+      "code": "baggage_outbound",
+      "base": "per_departing_pax",
+      "rate": 2.17,
+      "events": "takeoff",
+      "currency": "USD",
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "common_use_baggage_outbound": true
+      },
+      "source_note": "GOAA Air Carrier Guide, Exhibit 2, с. 1, Airport Baggage System Fee, и подписанная Resolution §§1.17–1.18, 1.30, 1.32, 1.36, 4.4(d), 7.4, 7.5(c). Платит авиакомпания отдельно от Facility Fee. База — фактически отчётные высадившиеся или севшие пассажиры для события, а не багажные места, экипаж или pfc_pax. Здесь прямой локальный поток без смены номера или транзита. Подтвердить пользование системой GOAA при обработке вылетающего багажа, отдельно от bag make-up.",
+      "certainty": "exact",
+      "valid_to": "2027-10-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "valid_from": "2026-10-01",
+      "estimate": true,
+      "valid_to": "2027-10-01",
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "parking",
+      "valid_from": "2026-10-01",
+      "estimate": true,
+      "valid_to": "2027-10-01",
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "passenger",
+      "valid_from": "2026-10-01",
+      "estimate": true,
+      "valid_to": "2027-10-01",
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "security",
+      "valid_from": "2026-10-01",
+      "estimate": true,
+      "valid_to": "2027-10-01",
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    },
+    {
+      "code": "prm",
+      "valid_from": "2026-10-01",
+      "estimate": true,
+      "valid_to": "2027-10-01",
+      "reason": "Для этого компонента применяется региональная оценка, когда подтверждённое правило отсутствует или не срабатывает."
+    }
+  ],
+  "doubts": [
+    "Подтверждённое использование одной или обеих систем аэропорта, только при согласованном числе local пассажиров на соответствующем движении.",
+    "По §§1.18 и 7.5(c) выставляет GOAA авиакомпании отдельно, crew не учитывается. Ни PFC, ни пассажирские билетные транзитные платежи сюда не входят.",
+    "Предел в модели соответствует рассматриваемому FY2027. У GOAA порядок ежегодного принятия ставок, до применения на следующий год нужен новый лист."
+  ],
+  "partial": true
+}

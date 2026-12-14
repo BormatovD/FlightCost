@@ -76,7 +76,7 @@ class Res:
     fuel_kg: float
     cost: dict
     inputs: dict
-    max_pax: int
+    max_pax: int | None
     feasible: bool
     warnings: list = field(default_factory=list)
     trace: list = field(default_factory=list)
@@ -128,9 +128,9 @@ WORLD = {"UKBV": {"prefix": "UK", "rings": [UA_RING]}}
 
 
 def form(store=None, airports=("FRA", "BCN", "DME", "OVB", "ALA", "DEL"), base="ALA",
-         world_zones=WORLD, **kw):
+         world_zones=WORLD, econ=None, **kw):
     return N.form_network(store or FakeStore(), airports, base=base, aircraft="A21N",
-                          as_of="2026-10-07", econ=fake_core, crossing_fn=crossing_fn,
+                          as_of="2026-10-07", econ=econ or fake_core, crossing_fn=crossing_fn,
                           airport_fn=airport_fn, gc_nm=gc_nm, world_zones=world_zones, **kw)
 
 
@@ -202,17 +202,109 @@ class Formation(unittest.TestCase):
         # обратное плечо идёт теми же точками в обратном порядке
         self.assertAlmostEqual(p.legs[0].block_h, p.legs[1].block_h, places=6)
 
+    def test_detour_survives_base_search_cache_and_optimization(self):
+        from flightcostapp import pickbase, pickcache, picksolve
+
+        cfg = dict(pickbase.config('{"max": 25, "share": 50}'), base="ALA", ac="A21N")
+        inputs = dict(costs={}, fares={"ALA-BCN": 900, "BCN-ALA": 900},
+                      market={"ALA-BCN": 85000}, unverified=set())
+        fleet = dict(lease_eur_month=50000, lease_prov="test", maint_fh=60, maint_fc=16)
+        for base, dest in (("ALA", "BCN"), ("BCN", "ALA")):
+            with self.subTest(base=base):
+                pair, = form(FakeStore(all_fares()), airports=[base, dest], base=base, hub_only=True)
+                self.assertTrue(pair.via)
+                blob = pickcache.pack(pair, fleet)
+                cached, _ = pickcache.unpack(blob)
+                self.assertEqual(cached.via, pair.via)
+                self.assertEqual(cached.detour_km, pair.detour_km)
+                plans, skipped, _ = picksolve.solve("A21N", [blob], dict(cfg, base=base), inputs)
+                self.assertTrue(plans, skipped)
+                line = plans[0]["lines"][0]
+                self.assertEqual(line["via"], pair.via)
+                self.assertEqual(line["detourKm"], pair.detour_km)
+                self.assertAlmostEqual(line["h"], sum(l.block_h for l in pair.legs)
+                                       * picksolve.WEEKS * line["f"])
+
     def test_no_world_file_means_no_detour_and_a_named_reason(self):
         pairs = {p.key: p for p in form(FakeStore(all_fares()), world_zones={})}
         p = pairs["BCN-ALA"]
         self.assertEqual(p.status, "airspace")
         self.assertIn("zones_world.json", p.reasons[-1]["text"])
+        self.assertTrue(p.reasons[-1]["missing_boundaries"])
+        from flightcostapp import pickbase, pickcache, picksolve
+        cfg = dict(pickbase.config("{}"), ac="A21N", base="ALA")
+        plans, skipped, _ = picksolve.solve("A21N", [pickcache.pack(p, None)], cfg, {"costs": {}})
+        self.assertFalse(plans)
+        self.assertEqual(skipped[0]["code"], "boundaries")
 
     def test_range_cuts_long_pairs(self):
         # Перевозчик ЕС из Барселоны: BCN–DEL 6 774 км поднимает меньше половины
         st = {p.key: p for p in form(FakeStore(all_fares()), base="BCN")}
         self.assertEqual(st["BCN-DEL"].status, "range")
         self.assertIn("поднимет", st["BCN-DEL"].reasons[0]["text"])
+
+    def test_zero_one_and_unspecified_capacity(self):
+        from flightcostapp.econ import pax_count
+
+        for cap, expected in ((None, SEATS), (0, 0), (1, 1)):
+            with self.subTest(cap=cap):
+                def limited_core(store, o, d, *, load_factor, **kw):
+                    pax = pax_count(SEATS, load_factor)
+                    result = fake_core(store, o, d, load_factor=pax / SEATS, **kw)
+                    result.max_pax = cap
+                    result.feasible = cap is None or pax <= cap
+                    return result
+
+                pair, = form(airports=("FRA", "BCN"), base="FRA", econ=limited_core)
+                self.assertEqual([leg.max_pax for leg in pair.legs], [expected, expected])
+                self.assertEqual(pair.status, "ok" if cap is None else "range")
+                if cap == 1:
+                    self.assertAlmostEqual(pair.legs[0].per_pax_eur, PER_PAX + 2.0 * FUEL_PRICE)
+
+    def test_capacity_is_checked_against_other_limits_at_the_allowed_load(self):
+        def limited_core(store, o, d, *, load_factor, **kw):
+            result = fake_core(store, o, d, load_factor=load_factor, **kw)
+            if {o, d} == {"FRA", "BCN"}:
+                result.max_pax = SEATS
+                result.feasible = False
+                result.feasibility = {"limits": [{"key": "fuel_capacity", "text": "не хватает баков"}]}
+            else:
+                result.max_pax = SEATS
+                result.feasible = result.inputs["pax"] <= 130
+            return result
+
+        blocked, partial = form(airports=("FRA", "BCN", "DEL"), base="FRA", hub_only=True,
+                                econ=limited_core)
+        self.assertEqual(blocked.status, "range")
+        self.assertIn("не хватает баков", blocked.reasons[0]["text"])
+        self.assertEqual([leg.max_pax for leg in blocked.legs], [0, 0])
+        self.assertEqual(partial.status, "ok")
+        self.assertEqual([leg.max_pax for leg in partial.legs], [130, 130])
+        self.assertEqual(partial.reasons[0]["kind"], "range_partial")
+
+    def test_full_load_payload_estimate_does_not_exclude_a_feasible_partial_load(self):
+        def limited_core(store, o, d, *, load_factor, **kw):
+            result = fake_core(store, o, d, load_factor=load_factor, **kw)
+            pax = round(result.inputs["pax"])
+            result.max_pax = min(SEATS, (130 - pax) * 2 + 130) if pax < SEATS else 0
+            result.feasible = pax <= 130
+            return result
+
+        pair, = form(airports=("FRA", "BCN"), base="FRA", econ=limited_core)
+        self.assertEqual(pair.status, "ok")
+        self.assertEqual([leg.max_pax for leg in pair.legs], [130, 130])
+
+    def test_a_pair_core_error_does_not_stop_the_rest_of_the_network(self):
+        def failing_core(store, o, d, **kw):
+            if (o, d) == ("BCN", "FRA"):
+                raise ZeroDivisionError("сбой расчёта")
+            return fake_core(store, o, d, **kw)
+
+        broken, normal = form(airports=("FRA", "BCN", "DEL"), base="FRA", hub_only=True,
+                              econ=failing_core)
+        self.assertEqual(broken.status, "error")
+        self.assertIn("BCN→FRA: сбой расчёта", broken.reasons[0]["text"])
+        self.assertEqual(normal.status, "ok")
 
     def test_linear_parts_recovered(self):
         p = next(x for x in form(FakeStore(all_fares())) if x.key == "DME-ALA")
@@ -260,6 +352,65 @@ class Formation(unittest.TestCase):
         fares = {"UUDD-UAAA/d15_30/direct": (9000.0, "RUB")}
         q = next(x for x in form(FakeStore(fares)) if x.key == "DME-ALA")
         self.assertEqual(q.legs[0].fare_kind, "none")
+
+
+class AnnualNetwork(unittest.TestCase):
+    def test_calendar_weights_and_cache(self):
+        from flightcostapp.charges import Rule
+        rules = {"EDDF": [Rule("landing", "flat", 100, when={"month": [3, 10]})],
+                 "LEBL": [Rule("landing", "flat", 100, when={"month": 2})]}
+        seen = []
+
+        def seasonal_core(store, o, d, **kw):
+            month = kw["month"]
+            seen.append(month)
+            result = fake_core(store, o, d, **kw)
+            result.cost["other"] += (100 if 4 <= month <= 10 else 0)
+            if month == 2:
+                result.cost["other"] += 2 * result.inputs["pax"]
+            return result
+
+        store = FakeStore(all_fares(145))
+        cache = {}
+        def build(**kw):
+            return N.form_network(store, ["FRA", "BCN"], base="FRA", aircraft="A21N",
+                                  as_of="2026-10-07", econ=seasonal_core, crossing_fn=crossing_fn,
+                                  airport_fn=airport_fn, gc_nm=gc_nm, world_zones=WORLD,
+                                  leg_cache=cache, **kw)
+
+        with patch("flightcostapp.charges.load_rules", side_effect=lambda _, ap, date: rules[ap]), \
+                patch("flightcostapp.traffic.published", return_value=None) as flow:
+            annual = build(annual=True, month=11)
+            self.assertIsNone(flow.call_args.args[-1])
+            self.assertEqual(set(seen), {1, 2, 4})
+            seen.clear()
+            build(annual=True)
+            self.assertEqual(seen, [])
+            november = build(month=11)
+            self.assertEqual(set(seen), {11})
+            fleet = N.Fleet("A21N", 180000, "input", 250, "input")
+            def calc(pairs, **kw):
+                return N.simulate(pairs, fleet=fleet, fleet_n=2, util_h_month=250, freq={"FRA-BCN": 7}, **kw)
+            annual_warn = N.simulate(annual, fleet=fleet, fleet_n=1, util_h_month=10,
+                                     freq={"FRA-BCN": 7}, annual=True)
+            self.assertTrue(any("при лимите 120 ч/год" in w for w in annual_warn.warnings))
+            with self.assertRaisesRegex(ValueError, "12 ч/год на борт"):
+                N.simulate(annual, fleet=fleet, fleet_n=1, util_h_month=1, annual=True)
+            net = calc(annual, annual=True)
+            totals = N.annual_totals(net)
+            self.assertAlmostEqual(totals["seats"], 2 * SEATS * 365.25)
+            self.assertAlmostEqual(totals["fleet_lease"], 180000 * 2 * 12)
+            self.assertAlmostEqual(totals["util_h"], 3000)
+            self.assertAlmostEqual(totals["hours_used"], 365.25 * sum(l.block_h for l in annual[0].legs))
+            self.assertAlmostEqual(totals["profit_at_ref"], net.profit_at_ref * 12)
+            self.assertAlmostEqual(calc(november).profit_at_ref * 12 - totals["profit_at_ref"],
+                                   2 * (214 * 100 + 28.25 * SEATS * 0.8 * 2), places=5)
+            months = [build(month=m) for m in range(1, 13)]
+            def year(lf):
+                return sum(calc(p, lf_ref=lf).profit_at_ref * days / (365.25 / 12)
+                           for p, days in zip(months, N.MONTH_DAYS))
+            self.assertAlmostEqual(year(0.8), totals["profit_at_ref"], places=5)
+            self.assertAlmostEqual(year(net.breakeven_lf), 0, places=5)
 
 
 class Simulation(unittest.TestCase):

@@ -1,0 +1,92 @@
+{
+  "icao": "LLBG",
+  "valid_from": "2026-01-01",
+  "source": "Appendix 5, international flights at Ben Gurion International Airport, 2026",
+  "source_url": "https://www.iaa.gov.il/media/wcedhuif/appendix-5-ntbg-2026.pdf",
+  "review_scope": "IAA, Appendix 5, стр. 1, стандартная платная международная посадка, USD. Источник ограничен редакцией 2026 года.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_movement",
+      "rate": 24.15,
+      "currency": "USD",
+      "events": "landing",
+      "source_note": "Стр. 1, правило 3, до 1 500 кг включительно, международные рейсы.",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true,
+        "mtow_t": [
+          0,
+          650
+        ]
+      },
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 16.13,
+      "currency": "USD",
+      "events": "landing",
+      "when": {
+        "flight": [
+          "EEA",
+          "INTL"
+        ],
+        "revenue_landing": true,
+        "mtow_t": [
+          1.5,
+          650
+        ]
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 1.5,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "partial": true
+}

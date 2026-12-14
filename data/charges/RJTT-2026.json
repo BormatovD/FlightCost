@@ -1,0 +1,340 @@
+{
+  "icao": "RJTT",
+  "valid_from": "2026-04-01",
+  "source": "MLIT. Notification on airport charges at government-managed aerodromes, 2026 amendment",
+  "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+  "publisher": "Civil Aviation Bureau, Ministry of Land, Infrastructure, Transport and Tourism",
+  "checked_at": "2026-12-05",
+  "icao_note": "Обычная стоянка гражданского коммерческого ВС. Ставки без японского налога на потребление. Особые договоры, освобождение при аварийных и административных посадках оцениваются отдельно. Только внутренние рейсы. Для международной стоянки действует отдельная шкала.",
+  "rules": [
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 0,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          -1,
+          2.9999999999999996
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. Стоянка короче 3 ч без платы.",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 810,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          0,
+          3
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (0; 3] т, сумма 810 + 0 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 1620,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          3,
+          6
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (3; 6] т, сумма 1620 + 0 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 1440,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          6,
+          23
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (6; 23] т, сумма 1440 + 30 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 30,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          6,
+          23
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (6; 23] т, сумма 1440 + 30 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 90,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          23,
+          25
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (23; 25] т, сумма 0 + 90 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 250,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          25,
+          100
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (25; 100] т, сумма 250 + 80 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 80,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          25,
+          100
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (25; 100] т, сумма 250 + 80 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_day",
+      "rate": 1250,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (100; 650] т, сумма 1250 + 70 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    },
+    {
+      "code": "parking",
+      "base": "per_tonne_day_above",
+      "rate": 70,
+      "currency": "JPY",
+      "events": "landing",
+      "when": {
+        "flight": "domestic",
+        "park_h": [
+          2.9999999999999996,
+          10000
+        ],
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "source_note": "Уведомление MLIT о сборах, разд. I(2), стр. 4–5; AIP GEN 4.1-14 §2.1. За каждые начатые 24 ч с начала стоянки, МВМ округляется вверх до целой тонны; диапазон (100; 650] т, сумма 1250 + 70 × МВМ (JPY без налога).",
+      "certainty": "exact",
+      "round_mtow": "ceil_tonne",
+      "threshold": 0,
+      "source_url": "https://www.mlit.go.jp/common/001989880.pdf",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://www.mlit.go.jp/common/001989880.pdf",
+        "where": "Заключительные положения к уведомлению №394, стр. 11",
+        "quote": "この告示は、令和八年四月一日から施行する。"
+      },
+      "requires_parking_duration": true
+    }
+  ],
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "supporting_sources": [
+    {
+      "source_url": "https://www.mlit.go.jp/koku/15_bf_000310.html",
+      "where": "Государственный перечень аэропортов с регулярным обслуживанием"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

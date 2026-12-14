@@ -1,0 +1,154 @@
+{
+  "icao": "LIRZ",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "SASE – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://www.airport.umbria.it/wp-content/uploads/2026/03/PERUGIA_Airport_Charges__Fees_2026-28_Commercial_Aviation_agg11-03-2026.pdf#page=2",
+  "publisher": "SASE",
+  "checked_at": "2026-12-05",
+  "icao_note": "Perugia Sant’Egidio (LIRZ)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 1.18,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.8474576271186443
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.airport.umbria.it/wp-content/uploads/2026/03/PERUGIA_Airport_Charges__Fees_2026-28_Commercial_Aviation_agg11-03-2026.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.airport.umbria.it/corporate/tariffe/",
+        "where": "TARIFFE E TASSE AEROPORTUALI 2026-2028 (in vigore dal 01/01/2026)",
+        "quote": "TARIFFE E TASSE AEROPORTUALI 2026-2028 (in vigore dal 01/01/2026)"
+      },
+      "source_note": "Progressive bands: EUR 1.18 per tonne up to 25, EUR 2.18 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.2,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.8416666666666668
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.airport.umbria.it/wp-content/uploads/2026/03/PERUGIA_Airport_Charges__Fees_2026-28_Commercial_Aviation_agg11-03-2026.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.airport.umbria.it/corporate/tariffe/",
+        "where": "Commercial Aviation table, anno 2 (2027)",
+        "quote": "Commercial Aviation table, anno 2 (2027)"
+      },
+      "source_note": "Progressive bands: EUR 1.20 per tonne up to 25, EUR 2.21 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.22,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.8442622950819672
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.airport.umbria.it/wp-content/uploads/2026/03/PERUGIA_Airport_Charges__Fees_2026-28_Commercial_Aviation_agg11-03-2026.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2028-01-01",
+        "url": "https://www.airport.umbria.it/corporate/tariffe/",
+        "where": "Commercial Aviation table, anno 3 (2028)",
+        "quote": "Commercial Aviation table, anno 3 (2028)"
+      },
+      "source_note": "Progressive bands: EUR 1.22 per tonne up to 25, EUR 2.25 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2029-01-01",
+      "valid_from": "2028-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

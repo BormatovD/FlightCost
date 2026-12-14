@@ -1,0 +1,210 @@
+{
+  "icao": "VGJR",
+  "valid_from": "2016-06-23",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "CAAB AIP GEN 4.1, published airport charges, Jashore",
+  "publisher": "Civil Aviation Authority of Bangladesh",
+  "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 53,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          10
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 68,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          10,
+          20
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 83,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          20,
+          50
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 150,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          50,
+          100
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 188,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          100,
+          300
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    },
+    {
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "currency": "BDT",
+      "rate": 315,
+      "round_mtow": "nearest_tonne",
+      "when": {
+        "flight": "domestic",
+        "mtow_t": [
+          300,
+          650
+        ]
+      },
+      "certainty": "exact",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "source_note": "CAAB AIP GEN 4.1.1–1.2.3. Базовая посадка, целые тонны по арифметическому округлению. Ночная надбавка вынесена из базовой посадки.",
+      "date_evidence": {
+        "date": "2016-06-23",
+        "url": "https://new.caab.gov.bd/aip/amd/AIP%20AMDT%2005-26%20%2826%20NOV%2026%29#page=4",
+        "where": "Контрольный список CAAB AMDT 05/26 от 26.11.2026, GEN 0.4-1",
+        "quote": "4.1-1 23 JUN 2016"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "code": "landing",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "where": "GEN 4.1-1, §1.1–1.2.3"
+    },
+    {
+      "code": "applicability",
+      "source_url": "https://new.caab.gov.bd/airports/airportsf.html",
+      "where": "Список действующих аэропортов CAAB, Jashore."
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "lighting",
+      "source_url": "https://new.caab.gov.bd/aip/general/genall.pdf#page=115",
+      "reason": "GEN 4.1-1, 10% за каждую посадку/взлёт после заката до восхода. Нужен расчёт по обоим местным событиям."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

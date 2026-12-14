@@ -1,0 +1,154 @@
+{
+  "icao": "LIMZ",
+  "valid_from": "2026-09-01",
+  "map_node": "src_airport_tariff",
+  "source": "GEAC – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+  "publisher": "GEAC",
+  "checked_at": "2026-12-05",
+  "icao_note": "Cuneo Levaldigi (LIMZ)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 1.19,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.5798319327731092
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-09-01",
+        "url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+        "where": "The following dynamic pricing model comes into effect from 1St September 2026; 2026 column",
+        "quote": "The following dynamic pricing model comes into effect from 1St September 2026; 2026 column"
+      },
+      "source_note": "Progressive bands: EUR 1.19 per tonne up to 25, EUR 1.88 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-09-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.21,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.578512396694215
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+        "where": "Pricing model from 1 September 2026; 2027 column",
+        "quote": "Pricing model from 1 September 2026; 2027 column"
+      },
+      "source_note": "Progressive bands: EUR 1.21 per tonne up to 25, EUR 1.91 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2028-01-01",
+      "valid_from": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 1.4,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.4285714285714286
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2028-01-01",
+        "url": "https://cuneoairport.com/wp-content/uploads/2026/07/Cuneo-Airport-Charges-Model-2026-2028-rev.-July26.pdf#page=2",
+        "where": "Pricing model from 1 September 2026; 2028 column",
+        "quote": "Pricing model from 1 September 2026; 2028 column"
+      },
+      "source_note": "Progressive bands: EUR 1.40 per tonne up to 25, EUR 2.00 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2029-01-01",
+      "valid_from": "2028-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ from __future__ import annotations
 import html
 import json
 from datetime import date
+from pathlib import Path
 
 
 def n(id, layer, label, unit, role, formula="", inputs=(), fields=(),
@@ -629,8 +630,18 @@ def to_html(registry: dict | None = None, web: bool = False) -> str:
         nd["ui"] = UI[nd["role"]]
 
     legend = "".join(
-        f'<span class="lg"><i style="background:{c}"></i>{html.escape(l)}</span>'
-        for l, c in ROLE.values())
+        f'<span class="lg"><i style="background:{color}"></i>'
+        f'<span data-t>{html.escape(label)}</span></span>'
+        for label, color in ROLE.values())
+    messages = {}
+    if web:
+        web_dir = Path(__file__).with_name("web")
+        for lang in ("en", "de"):
+            messages[lang] = json.loads(
+                (web_dir / f"data-map-messages-{lang}.json").read_text(encoding="utf-8"))
+
+    def script_json(value):
+        return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
 
     ui = ('<link rel="stylesheet" href="/ui.css">' if web
           else style_tag(inline_fonts=True))
@@ -638,8 +649,10 @@ def to_html(registry: dict | None = None, web: bool = False) -> str:
                 .replace("__SITEHEAD__", "<!--SITE_HEADER:map-->" if web else "")
                 .replace("__NAV__", _WEB_NAV if web else "")
                 .replace("__WEB__", _WEB_JS if web else "")
-                .replace("__DATA__", json.dumps(nodes, ensure_ascii=False))
-                .replace("__LAYERS__", json.dumps(LAYERS, ensure_ascii=False))
+                .replace("__LANG__", _WEB_LANGUAGE if web else '"ru"')
+                .replace("__MAP_I18N__", script_json(messages))
+                .replace("__DATA__", script_json(nodes))
+                .replace("__LAYERS__", script_json(LAYERS))
                 .replace("__LEGEND__", legend)
                 .replace("__DATE__", date.today().isoformat()))
 
@@ -647,7 +660,7 @@ def to_html(registry: dict | None = None, web: bool = False) -> str:
 _TPL = r"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlightCostApp — карта данных</title>
+<title data-t>FlightCostApp — карта данных</title>
 __UI__<style>
 body{font-size:14px}
 header{padding:26px 30px 18px;border-bottom:1px solid var(--line)}
@@ -741,6 +754,19 @@ __NAV__<h1 data-t>FlightCostApp · карта данных</h1>
 <aside id="panel"></aside>
 </main>
 <script>
+const I18N = /*I18N*/{}/*/I18N*/;
+const MAP_I18N = __MAP_I18N__;
+const LANG = __LANG__;
+function _t(s) {
+  if (LANG === "ru" || s == null) return s;
+  const key = String(s).replace(/\s+/g, " ").trim();
+  return MAP_I18N[LANG]?.[key] ?? I18N[LANG]?.[key] ?? s;
+}
+document.documentElement.lang = LANG;
+document.querySelectorAll("[data-t]").forEach(el => { el.textContent = _t(el.textContent); });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const local = s => esc(_t(s));
+
 const NODES = __DATA__, LAYERS = __LAYERS__;
 // Наложение маршрута (только на сайте): шаги расчёта по узлам.
 let routeNode = () => '', routeIntro = () => '';
@@ -749,12 +775,12 @@ const cols = document.getElementById('cols'), svg = document.getElementById('svg
 
 LAYERS.forEach((name, i) => {
   const c = document.createElement('div'); c.className = 'col';
-  c.innerHTML = '<div class="colh">' + name + '</div>';
+  c.innerHTML = '<div class="colh">' + local(name) + '</div>';
   NODES.filter(n => n.layer === i).forEach(n => {
     const d = document.createElement('div');
     d.className = 'node'; d.id = 'n_' + n.id;
     d.style.setProperty('--c', n.color);
-    d.innerHTML = '<div class="t">' + n.label + '</div><div class="u">' + n.unit + '</div>';
+    d.innerHTML = '<div class="t">' + local(n.label) + '</div><div class="u">' + local(n.unit) + '</div>';
     d.onclick = ev => { ev.stopPropagation(); select(n.id); };
     c.appendChild(d);
   });
@@ -797,35 +823,35 @@ function drawEdges(live) {
 }
 
 function rows(list) {
-  if (!list.length) return '<div class="empty">нет</div>';
+  if (!list.length) return '<div class="empty">' + local("нет") + '</div>';
   return '<table>' + list.map(p =>
     '<tr><td class="k"><span class="link" onclick="select(\'' + p.id + '\')">'
-    + byId[p.id].label + '</span></td>'
-    + '<td><span class="take">' + p.take + '</span></td>'
-    + '<td class="u">' + p.unit + '</td></tr>').join('') + '</table>';
+    + local(byId[p.id].label) + '</span></td>'
+    + '<td><span class="take">' + local(p.take) + '</span></td>'
+    + '<td class="u">' + local(p.unit) + '</td></tr>').join('') + '</table>';
 }
 
 function fields(f) {
   if (!f.length) return '';
-  return '<div class="sec">Собственные поля</div><table>' + f.map(x =>
-    '<tr><td class="k"><span class="fname">' + x.name + '</span>'
-    + (x.note ? '<span class="fnote">' + x.note + '</span>' : '') + '</td>'
-    + '<td></td><td class="u">' + x.unit + '</td></tr>').join('') + '</table>';
+  return '<div class="sec">' + local("Собственные поля") + '</div><table>' + f.map(x =>
+    '<tr><td class="k"><span class="fname">' + local(x.name) + '</span>'
+    + (x.note ? '<span class="fnote">' + local(x.note) + '</span>' : '') + '</td>'
+    + '<td></td><td class="u">' + local(x.unit) + '</td></tr>').join('') + '</table>';
 }
 
 function panel(n, u, d) {
   document.getElementById('panel').innerHTML =
-    '<h2>' + n.label + '</h2>'
+    '<h2>' + local(n.label) + '</h2>'
     + '<span class="role" style="background:' + n.color + '22;color:' + n.color
-      + '">' + n.roleLabel + ' · ' + n.unit + '</span>'
+      + '">' + local(n.roleLabel) + ' · ' + local(n.unit) + '</span>'
     + routeNode(n)
-    + (n.formula ? '<div class="sec">Формула</div><div class="f">' + n.formula + '</div>' : '')
+    + (n.formula ? '<div class="sec">' + local("Формула") + '</div><div class="f">' + local(n.formula) + '</div>' : '')
     + fields(n.fields)
-    + '<div class="sec">Получает</div>' + rows(n.inputs)
-    + '<div class="sec">Отдаёт «' + n.emits + '» в</div>' + rows(n.outputs)
-    + (n.note ? '<div class="sec">Что важно знать</div><div class="note">' + n.note + '</div>' : '')
-    + '<div class="sec">Во фронте</div><div class="note">' + n.ui + '</div>'
-    + '<div class="foot">' + u.size + ' узлов выше по потоку, ' + d.size + ' ниже.</div>';
+    + '<div class="sec">' + local("Получает") + '</div>' + rows(n.inputs)
+    + '<div class="sec">' + local("Отдаёт «{1}» в").replace("{1}", () => local(n.emits)) + '</div>' + rows(n.outputs)
+    + (n.note ? '<div class="sec">' + local("Что важно знать") + '</div><div class="note">' + local(n.note) + '</div>' : '')
+    + '<div class="sec">' + local("Во фронте") + '</div><div class="note">' + local(n.ui) + '</div>'
+    + '<div class="foot">' + local("{1} узлов выше по потоку, {2} ниже.").replace("{1}", u.size).replace("{2}", d.size) + '</div>';
 }
 
 document.getElementById('board').onclick = () => {
@@ -835,20 +861,13 @@ document.getElementById('board').onclick = () => {
 };
 function intro() {
   document.getElementById('panel').innerHTML = routeIntro() +
-    '<h2>Как читать</h2>'
-    + '<div class="note">Поток слева направо: внешний источник → справочник '
-    + '→ промежуточная величина → статья затрат → итог. Ребро несёт '
-    + 'конкретное поле, а не просто зависимость: в панели у каждой связи '
-    + 'указано, что именно берётся и в каких единицах.</div>'
-    + '<div class="sec">Зачем это</div>'
-    + '<div class="note">Оранжевые узлы — числа, взятые из воздуха. Чем их '
-    + 'меньше, тем ближе модель к пригодности. Зелёные приходят из '
-    + 'справочников и обновляются сами.</div>'
-    + '<div class="sec">Для фронта</div>'
-    + '<div class="note">Синие узлы становятся полями ввода, фиолетовые — '
-    + 'выбором типа ВС, зелёные — таблицами только для чтения, серые — '
-    + 'выводом. Список собственных полей узла — это и есть схема формы.</div>'
-    + '<div class="foot">Сгенерировано __DATE__ командой <code>fca map</code>.</div>';
+    '<h2>' + local("Как читать") + '</h2>'
+    + '<div class="note">' + local("Поток слева направо: внешний источник → справочник → промежуточная величина → статья затрат → итог. Ребро несёт конкретное поле, а не просто зависимость: в панели у каждой связи указано, что именно берётся и в каких единицах.") + '</div>'
+    + '<div class="sec">' + local("Зачем это") + '</div>'
+    + '<div class="note">' + local("Оранжевые узлы — числа, взятые из воздуха. Чем их меньше, тем ближе модель к пригодности. Зелёные приходят из справочников и обновляются сами.") + '</div>'
+    + '<div class="sec">' + local("Для фронта") + '</div>'
+    + '<div class="note">' + local("Синие узлы становятся полями ввода, фиолетовые — выбором типа ВС, зелёные — таблицами только для чтения, серые — выводом. Список собственных полей узла — это и есть схема формы.") + '</div>'
+    + '<div class="foot">' + local("Сгенерировано {1} командой {2}.").replace("{1}", "__DATE__").replace("{2}", "<code>fca map</code>") + '</div>';
 }
 __WEB__
 // Верхняя полоса прокрутки ходит вместе с доской.
@@ -866,69 +885,92 @@ setTimeout(() => { drawEdges(null); intro(); }, 60);
 </script></body></html>"""
 
 
-# Форма маршрута для /map (шапку сайта вставляет сервер: seo.site_header). Фразы — в _t("…"), чтобы их видел
-# каталог переводов (tests/test_i18n.py читает и этот файл). Узлы карты
-# пока по-русски: это словарь модели, переводится отдельным шагом.
+# Форма маршрута для /map (шапку сайта вставляет сервер: seo.site_header).
 _WEB_NAV = """<form class="rt" id="rt"><input id="fo" placeholder="FRA"> <span>→</span> <input id="fd" placeholder="BCN">
 <input id="fac" placeholder="A320"> <button type="submit" id="fgo">Показать на маршруте</button>
 <span id="rmsg"></span></form>
 """
 
-_WEB_JS = r"""
-const I18N = /*I18N*/{}/*/I18N*/;
-const LANG = (() => {
+_WEB_LANGUAGE = r"""(() => {
   const L = ["ru", "en", "de"], q = new URLSearchParams(location.search).get("lang");
-  if (L.includes(q)) return q;
+  if (L.includes(q)) {
+    try { localStorage.setItem("fca.lang", q); } catch (e) {}
+    return q;
+  }
   let s = null; try { s = localStorage.getItem("fca.lang"); } catch (e) {}
   if (L.includes(s)) return s;
   for (const l of (navigator.languages || [navigator.language || ""]))
     if (L.includes(String(l).slice(0, 2).toLowerCase())) return String(l).slice(0, 2).toLowerCase();
   return "en";
-})();
-function _t(s) {
-  if (LANG === "ru") return s;
-  const v = (I18N[LANG] || {})[String(s).replace(/\s+/g, " ").trim()];
-  return v == null ? s : v;
-}
+})()"""
+
+_WEB_JS = r"""
+/*ROUTE_RESULT_TEXT*/
 const LOC = {ru: "ru-RU", en: "en-GB", de: "de-DE"}[LANG];
-// Язык страницы — для браузера, чтения с экрана и поисковиков; шапка — перевод.
-document.documentElement.lang = LANG;
-document.querySelectorAll("[data-t]").forEach(el => { el.textContent = _t(el.textContent); });
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const fmt = v => v == null || isNaN(v) ? "—" : Math.abs(v) >= 100
   ? Math.round(v).toLocaleString(LOC) : Number(v).toLocaleString(LOC, {maximumSignificantDigits: 3});
 const PV = {store: "var(--doc)", source: "var(--src)", input: "var(--user)", override: "var(--override)",
             derived: "var(--calc)", default: "var(--guess)", fleet: "var(--guess)", estimated: "var(--guess)"};
-const PROV = {store: _t("справочник"), input: _t("задано"), override: _t("задано вручную"),
-              derived: _t("вычислено"), default: _t("оценка без источника"), fleet: _t("параметр флота")};
+const PROV = {store: _t("справочник"), source: _t("источник"), input: _t("задано"),
+              override: _t("задано вручную"), derived: _t("вычислено"),
+              default: _t("оценка без источника"), fleet: _t("параметр флота"), estimated: _t("оценка")};
 document.getElementById("fgo").textContent = _t("Показать на маршруте");
 const P = new URLSearchParams(location.search);
 const F = {o: document.getElementById("fo"), d: document.getElementById("fd"), ac: document.getElementById("fac")};
 F.o.value = P.get("origin") || ""; F.d.value = P.get("destination") || ""; F.ac.value = P.get("ac") || "";
 document.getElementById("rt").onsubmit = ev => {
   ev.preventDefault();
-  const q = new URLSearchParams({origin: F.o.value.trim() || "FRA", destination: F.d.value.trim() || "BCN"});
+  const q = new URLSearchParams(P);
+  q.set("origin", F.o.value.trim() || "FRA");
+  q.set("destination", F.d.value.trim() || "BCN");
   if (F.ac.value.trim()) q.set("ac", F.ac.value.trim());
-  if (P.get("lang")) q.set("lang", P.get("lang"));
+  else q.delete("ac");
   location.search = q.toString();
 };
 const msg = t => document.getElementById("rmsg").textContent = t;
 // Адрес записи `домен/ключ` → страница данных на этой записи.
 const factLink = ref => {
   if (!ref) return "";
-  const i = ref.indexOf("/"), dom = ref.slice(0, i), key = ref.slice(i + 1);
-  return `<a href="/data?domain=${encodeURIComponent(dom)}&key=${encodeURIComponent(key)}" target="_blank">${esc(ref)}</a>`;
+  const i = ref.indexOf("/");
+  if (i < 1) return esc(ref);
+  const q = new URLSearchParams({lang: LANG, domain: ref.slice(0, i), key: ref.slice(i + 1)});
+  if (P.getAll("probe").includes("dev")) q.set("probe", "dev");
+  return `<a href="/data?${esc(q.toString())}" target="_blank" rel="noopener">${esc(ref)}</a>`;
 };
-const stepHtml = s => `<div class="step"><span class="sv">${fmt(s.value)} <small>${esc(s.unit || "")}</small></span>
-  <i class="pv" style="background:${PV[s.prov] || "var(--guess)"}"></i>${esc(s.label)}
-  ${s.subst ? `<span class="ss">${esc(s.formula ? s.formula + " = " : "")}${esc(s.subst)}</span>` : ""}
-  <span class="ss">${esc(PROV[s.prov] || s.prov || "")}${s.src ? " · " + esc(s.src) : ""}${s.ref ? " · " + factLink(s.ref) : ""}</span></div>`;
+const isOriginal = s => LANG !== "ru" && /[А-Яа-яЁё]/.test(s);
+function stepHtml(s) {
+  const label = resultText(s.label, ROUTE_STEP_LABELS);
+  const shownLabel = isOriginal(label) ? _t(byId[s.node]?.label || s.node || "—") : label;
+  const formula = s.subst ? [_t(s.formula), _t(s.subst)].filter(Boolean).join(" = ") : "";
+  const source = _t(s.src || "");
+  const original = [
+    shownLabel !== label ? s.label : "",
+    isOriginal(formula) ? [s.formula, s.subst].filter(Boolean).join(" = ") : "",
+    isOriginal(source) ? s.src : "",
+  ].filter(Boolean);
+  const ref = s.ref ? " · " + factLink(s.ref) : "";
+  return `<div class="step"><span class="sv">${fmt(s.value)} <small>${local(s.unit)}</small></span>
+    <i class="pv" style="background:${PV[s.prov] || "var(--guess)"}"></i>${esc(shownLabel)}
+    ${formula && !isOriginal(formula) ? `<span class="ss">${esc(formula)}</span>` : ""}
+    <span class="ss">${esc(PROV[s.prov] || s.prov || "")}${source && !isOriginal(source) ? " · " + esc(source) : ""}${ref}</span>
+    ${original.length ? `<details class="ss"><summary>${local("технические подробности расчёта")}</summary>${original.map(s => `<div>${esc(s)}</div>`).join("")}</details>` : ""}
+    </div>`;
+}
+
+function routeError(response) {
+  if (LANG === "ru" && response?.error) {
+    msg(_t("не посчиталось") + ": " + response.error);
+  } else {
+    msg(response?.kind === "bad_request" ? _t("Проверьте коды аэропортов и тип ВС.")
+      : _t("Не удалось загрузить расчёт. Повторите попытку."));
+  }
+}
 
 if (P.get("origin") && P.get("destination")) {
   msg(_t("считаю маршрут…"));
   const q = new URLSearchParams(P); q.delete("lang");
   fetch("/api/route?" + q).then(r => r.json()).then(r => {
-    if (r.error || !r.trace) { msg(_t("не посчиталось") + ": " + (r.error || "")); return; }
+    if (r.error || !Array.isArray(r.trace)) { routeError(r); return; }
     const by = {};
     r.trace.forEach(s => { if (s.node) (by[s.node] = by[s.node] || []).push(s); });
     const title = `${P.get("origin").toUpperCase()} → ${P.get("destination").toUpperCase()}${P.get("ac") ? " · " + P.get("ac") : ""}`;
@@ -942,7 +984,7 @@ if (P.get("origin") && P.get("destination")) {
       if (st) {
         const last = st[st.length - 1];
         el.classList.add("hit");
-        el.insertAdjacentHTML("beforeend", `<div class="v">${fmt(last.value)} <small>${esc(last.unit || "")}${st.length > 1 ? " · " + st.length + " " + _t("шагов") : ""}</small></div>`);
+        el.insertAdjacentHTML("beforeend", `<div class="v">${fmt(last.value)} <small>${local(last.unit)}${st.length > 1 ? " · " + st.length + " " + local("шагов") : ""}</small></div>`);
       } else if (!feed.has(n.id)) el.classList.add("cold");
     });
     routeNode = n => {
@@ -959,6 +1001,6 @@ if (P.get("origin") && P.get("destination")) {
         + `<div class="sec" style="margin-top:28px"></div>`;
     };
     intro();
-  }).catch(e => msg(_t("не посчиталось") + ": " + e));
+  }).catch(() => routeError());
 }
 """

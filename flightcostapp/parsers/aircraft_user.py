@@ -44,7 +44,7 @@ from ..store import CERTAINTY, Fact
 # Поля физики — те же имена и единицы, что пишет парсер openap: один
 # домен, одни ключи, иначе `load_aircraft` читал бы два словаря.
 FIELDS = {
-    "mtow_t": "т", "oew_t": "т", "mlw_t": "т", "fuel_capacity_t": "т",
+    "mtow_t": "т", "oew_t": "т", "mlw_t": "т", "mzfw_t": "т", "fuel_capacity_t": "т",
     "seats_max": "шт", "seats_typical": "шт", "span_m": "м", "length_m": "м",
     "cruise_mach": "M", "cruise_alt_m": "м", "engine_count": "шт",
     # Сертифицированный шум — для типов, которых нет в базе EASA (Ту-214):
@@ -92,7 +92,10 @@ def parse(blob: bytes, ctx: dict) -> list[Fact]:
     if ok == 0:
         raise ValueError("ни один тип не разобран:\n  "
                          + "\n  ".join(ctx.get("rejected", [])))
-    return facts
+    if ctx.get("source_id") != CATALOG:
+        return facts
+    from ..passports import apply_verified
+    return apply_verified(facts)
 
 
 def _split(blob: bytes) -> list[dict]:

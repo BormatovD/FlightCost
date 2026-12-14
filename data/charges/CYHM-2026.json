@@ -1,0 +1,228 @@
+{
+  "icao": "CYHM",
+  "valid_from": "2026-04-01",
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+  "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+  "publisher": "Hamilton International Airport Limited",
+  "icao_note": "John C. Munro Hamilton International Airport (CYHM)",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 15.54,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          2
+        ],
+        "fee_status": "signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 27.04
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 15.54,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          2,
+          3.75
+        ],
+        "fee_status": "signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 52.71
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 15.54,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          3.75,
+          1000
+        ],
+        "fee_status": "signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 18.47,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          0,
+          2
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 27.04
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 18.47,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          2,
+          3.75
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit",
+      "minimum": 52.71
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "rate": 18.47,
+      "currency": "CAD",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger",
+        "flight": "domestic",
+        "mtow_t": [
+          3.75,
+          1000
+        ],
+        "fee_status": "non_signatory",
+        "revenue_landing": true
+      },
+      "source": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+      "source_url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+      "source_note": "Maximum certified takeoff weight per 1000 kg or portion. Rates before taxes.",
+      "date_evidence": {
+        "date": "2026-04-01",
+        "url": "https://business.flyhamilton.ca/wp-content/uploads/sites/2/2026/10/YHM-2026-Tariff-of-Fees-and-Charges.pdf#page=1",
+        "where": "Tariff of Fees and Charges, §1 Landing Fees, p. 1",
+        "quote": "Effective April 1, 2026"
+      },
+      "round_mass": "ceil_unit"
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

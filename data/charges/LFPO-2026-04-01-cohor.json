@@ -1,0 +1,60 @@
+{
+  "icao": "LFPO",
+  "publisher": "COHOR",
+  "source": "COHOR, Coordination Service Fee, official rate from 1 April 2026",
+  "source_url": "https://www.cohor.org/en/coordination-service-fee/",
+  "checked_at": "2026-11-30",
+  "valid_from": "2026-04-01",
+  "partial": true,
+  "icao_note": "Датированное узкое начисление COHOR на фактически подтверждённую посадку коммерческого эксплуатанта. Остальные региональные компоненты остаются оценочными.",
+  "rules": [
+    {
+      "code": "slot_coordination",
+      "base": "per_movement",
+      "rate": 1.9,
+      "currency": "EUR",
+      "events": "landing",
+      "valid_from": "2026-04-01",
+      "source": "COHOR, Coordination Service Fee, rates from 1 April 2026",
+      "source_url": "https://www.cohor.org/en/coordination-service-fee/",
+      "source_note": "COHOR, New service fee rate from April 1st 2026. ORY/LFPO входит в обычный Level 3. Доля эксплуатанта €1,90 за подтверждённую посадку. Отдельная доля управляющего аэропортом остаётся за ним.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "revenue_landing": true
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Сохранение прежней оценки за отсутствие подтверждённой точной операторской статьи."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Сохранение прежней оценки за отсутствие подтверждённой точной операторской статьи."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Сохранение прежней оценки за отсутствие подтверждённой точной операторской статьи."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Сохранение прежней оценки за отсутствие подтверждённой точной операторской статьи."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Сохранение прежней оценки за отсутствие подтверждённой точной операторской статьи."
+    }
+  ],
+  "doubts": [
+    "Здесь только доля эксплуатанта, не ADP-посадка, не TTAP, не доля администрации аэропорта. Агрегат прежней оценки по остальным статьям сохраняется."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "icao": "UDYZ",
+  "partial": true,
+  "publisher": "ARMATS",
+  "checked_at": "2026-12-01",
+  "source": "Armenia AIC A 03/22, Airport Charges of Yerevan Zvartnots",
+  "source_url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2022-04-01",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 5.8,
+      "currency": "EUR",
+      "events": "landing",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf#page=2",
+      "certainty": "exact",
+      "valid_from": "2022-04-01",
+      "source_note": "§1.01.01, пассажирский борт, отдельная базовая ставка за каждую начатую тонну сертифицированной MTOW. Ночная доплата вне базовой ставки.",
+      "date_evidence": {
+        "date": "2022-04-01",
+        "url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf",
+        "where": "PDF p. 1, AIC effective date",
+        "quote": "AIC Effective date 01 APR 2022."
+      }
+    },
+    {
+      "code": "takeoff",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "rate": 5.8,
+      "currency": "EUR",
+      "events": "takeoff",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf#page=3",
+      "certainty": "exact",
+      "valid_from": "2022-04-01",
+      "source_note": "§2.01.01, пассажирский борт, отдельная базовая ставка за каждую начатую тонну сертифицированной MTOW. Ночная доплата вне базовой ставки.",
+      "date_evidence": {
+        "date": "2022-04-01",
+        "url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf",
+        "where": "PDF p. 1, AIC effective date",
+        "quote": "AIC Effective date 01 APR 2022."
+      }
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2022-04-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2022-04-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2022-04-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2022-04-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "valid_from": "2022-04-01",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий."
+    },
+    {
+      "code": "landing_night",
+      "reason": "Ночная надбавка 20% с 21:00 до 07:00 рассчитывается отдельно для посадки и взлёта, когда известно время каждого события.",
+      "source_url": "https://armats.am/storage/attachments/1648729540AIC03-22.pdf"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1717393/000110465926029442/caap-20251231x20f.htm",
+      "where": "CAAP Form 20-F FY2025, с. 113, подтверждение 5,80 EUR за каждое событие и 20% ночной доплаты; изменение тарифной формулы с апреля 2027"
+    }
+  ],
+  "doubts": [
+    "Только базовые ставки стандартной пассажирской операции. Ночью с 21:00 до 07:00 местного времени +20% отдельно для каждого события, не выражено одним флагом night. Пассажирское обслуживание и безопасность требуют подтверждённых облагаемых пассажиров, ставки возрастных категорий различаются; оценка сохраняется."
+  ]
+}

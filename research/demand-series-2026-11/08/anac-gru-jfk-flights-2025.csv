@@ -1,0 +1,4 @@
+origin_icao,destination_icao,origin,destination,origin_country,destination_country,carrier_icao,pax,load_factor,type_observed,legs,seats,pax_paid,pax_free,reported_flight_hours,reported_fuel_litres,legs_with_flight_hours,legs_with_fuel_litres
+SBGR,KJFK,GRU,JFK,BR,US,AAL,92519,0.9096710125263013,False,357.0,101706.0,90486.0,2033.0,3380.417,0.0,357.0,0
+SBGR,KJFK,GRU,JFK,BR,US,DAL,83052,0.8674472285180118,False,351.0,95743.0,80626.0,2426.0,3463.0679999999993,0.0,351.0,0
+SBGR,KJFK,GRU,JFK,BR,US,TAM,97009,0.8909389809338378,False,361.0,108884.0,96198.0,811.0,3495.167,23850777.0,361.0,361.0

@@ -1,0 +1,63 @@
+{
+  "icao": "KPHX",
+  "valid_from": "2026-07-01",
+  "source": "PHX Rates & Charges FY 2026–27, revised, July 1, 2026–June 30, 2027",
+  "source_url": "https://www.skyharbor.com/media/1yxj3tur/phx-rc-july-2026-june-2027-revised.pdf",
+  "publisher": "City of Phoenix Aviation Department",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "unauthorized_gate",
+      "base": "per_quantity",
+      "rate": 300,
+      "currency": "USD",
+      "events": "turnaround",
+      "when": {},
+      "source_note": "City of Phoenix Aviation Department, стр. 1, Operational Fee Surcharges. 300 USD за подтверждённый случай использования гейта без предварительного разрешения Airport Operations. Вводится число таких случаев на оборот. Период 01.07.2026–30.06.2027.",
+      "certainty": "exact",
+      "quantity_key": "unauthorized_gate_uses",
+      "quantity_unit": 1,
+      "valid_to": "2027-07-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2026-07-01",
+      "valid_to": "2027-07-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}

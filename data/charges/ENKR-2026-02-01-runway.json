@@ -1,0 +1,174 @@
+{
+  "icao": "ENKR",
+  "valid_from": "2026-02-01",
+  "source": "Luftfartstilsynet, FOR-2025-11-28-2359 и FOR-2019-12-20-2137",
+  "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+  "publisher": "Luftfartstilsynet (Civil Aviation Authority Norway)",
+  "checked_at": "2026-12-02",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Kirkenes/Høybuktmoen (ENKR). Публичные ставки для регулярных пассажирских рейсов.",
+  "supporting_sources": [
+    {
+      "source_url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-28-2359",
+      "where": "§1, ставка 121 NOK с 01.02.2026"
+    },
+    {
+      "source_url": "https://partner.avinor.no/en/aviation/Charges/",
+      "where": "Parking charges, исключение коммерческих пассажирских рейсов"
+    },
+    {
+      "source_url": "https://partner.avinor.no/siteassets/aviation/tjenestekatalogen/avinor_service-catalogue_2026_v1.1.pdf#page=18",
+      "where": "§8.5, обычная стоянка входит во взлётный сбор"
+    }
+  ],
+  "rules": [
+    {
+      "base": "per_mass",
+      "currency": "NOK",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          6,
+          1
+        ],
+        [
+          75,
+          0.5
+        ],
+        [
+          150,
+          0.2
+        ]
+      ],
+      "round_amount": "nearest_unit",
+      "source": "Luftfartstilsynet, FOR-2025-11-28-2359 и FOR-2019-12-20-2137",
+      "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/ed_circ_2025_i_08_en.pdf",
+        "where": "AIC I 08/2025, таблица ставок",
+        "quote": "Fra 1. februar 2026 er de øvrige avgiftene som vist"
+      },
+      "code": "landing",
+      "events": "takeoff",
+      "rate": 84.7,
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          8,
+          650
+        ],
+        "return_technical": false
+      },
+      "source_note": "§§22–25 и 42. Один сбор за вылет покрывает обычную посадку и взлёт. Первые 6 т освобождены. Начатые тонны по ставкам 100%, 50% и 20% до 75 т, до 150 т и выше. Сумма за движение округляется до ближайшей NOK. ENKR платит 70% полной ставки по §25."
+    },
+    {
+      "base": "per_mass",
+      "currency": "NOK",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          6,
+          1
+        ],
+        [
+          75,
+          0.5
+        ],
+        [
+          150,
+          0.2
+        ]
+      ],
+      "round_amount": "nearest_unit",
+      "source": "Luftfartstilsynet, FOR-2025-11-28-2359 и FOR-2019-12-20-2137",
+      "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/ed_circ_2025_i_08_en.pdf",
+        "where": "AIC I 08/2025, таблица ставок",
+        "quote": "Fra 1. februar 2026 er de øvrige avgiftene som vist"
+      },
+      "code": "night_movement",
+      "events": "landing",
+      "rate": 42.35,
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          8,
+          650
+        ],
+        "return_technical": false,
+        "arrival_local_minute": [
+          -1,
+          359
+        ]
+      },
+      "source_note": "§§23–29 и 42. За посадку с 00:00 по 05:59 по местному времени начисляется 50% базового взлётного сбора. Округление до целой NOK применяется к сумме каждого движения."
+    },
+    {
+      "base": "per_mass",
+      "currency": "NOK",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          6,
+          1
+        ],
+        [
+          75,
+          0.5
+        ],
+        [
+          150,
+          0.2
+        ]
+      ],
+      "round_amount": "nearest_unit",
+      "source": "Luftfartstilsynet, FOR-2025-11-28-2359 и FOR-2019-12-20-2137",
+      "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-12-20-2137",
+      "date_evidence": {
+        "date": "2026-02-01",
+        "url": "https://partner.avinor.no/siteassets/ais-portalen-forside/aic/i/ed_circ_2025_i_08_en.pdf",
+        "where": "AIC I 08/2025, таблица ставок",
+        "quote": "Fra 1. februar 2026 er de øvrige avgiftene som vist"
+      },
+      "code": "night_movement",
+      "events": "takeoff",
+      "rate": 42.35,
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          8,
+          650
+        ],
+        "return_technical": false,
+        "departure_local_minute": [
+          -1,
+          359
+        ]
+      },
+      "source_note": "§§23–29 и 42. За взлёт с 00:00 по 05:59 по местному времени начисляется 50% базового взлётного сбора. Округление до целой NOK применяется к сумме каждого движения."
+    },
+    {
+      "code": "parking",
+      "base": "per_turnaround",
+      "rate": 0,
+      "currency": "NOK",
+      "events": "turnaround",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source": "Avinor AS, Airport operations charges и Service Catalogue 2026 §8.5",
+      "source_url": "https://partner.avinor.no/en/aviation/Charges/",
+      "source_note": "Обычная стоянка регулярного коммерческого рейса входит во взлётный сбор. Договоры о длительной стоянке тарифицируются отдельно."
+    }
+  ]
+}

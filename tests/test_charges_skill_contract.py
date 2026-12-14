@@ -5,9 +5,11 @@ import unittest
 from dataclasses import fields
 from pathlib import Path
 from unittest import mock
-from flightcostapp import agent_run
+from flightcostapp import agent_run, refresh
 from flightcostapp.charges import Rule, self_check, CONDITION_KEYS, DOMAINS
+from flightcostapp.parsers import airport_charges
 from flightcostapp.parsers.airport_charges import RECORD_FIELDS
+from flightcostapp.tariff_sources import SourceDocument
 
 
 class ChargesSkillContract(unittest.TestCase):
@@ -49,6 +51,9 @@ class ChargesSkillContract(unittest.TestCase):
         self.assertIn('"code": "landing", "when": {}', schema)
         self.assertNotIn('rule_index', schema)
         self.assertIn('quote, where, confidence не входят в Rule', schema)
+        required = next(line for line in schema.splitlines() if line.startswith('Обязательный верхний уровень'))
+        self.assertNotIn('map_node', required)
+        self.assertIn('По умолчанию используется узел источника из реестра.', schema)
 
 
 class ChargesPreflight(unittest.TestCase):
@@ -61,13 +66,27 @@ class ChargesPreflight(unittest.TestCase):
         self.addCleanup(mock.patch.stopall)
         mock.patch.object(agent_run, 'pick_charges', return_value=(
             'TEST', {'city': 'Test', 'url': 'https://example.test/tariff.pdf'}, 'test')).start()
-        mock.patch.object(agent_run.urllib.request, 'urlopen', side_effect=OSError('offline test')).start()
+        self.source = 'https://example.test/tariff.pdf'
+        self.quote = 'The rates apply from 1 January 2026.'
+        document = self.home / 'source.html'
+        document.write_text(self.quote)
+        mock.patch('flightcostapp.tariff_sources.SourceCache.get', return_value=SourceDocument(
+            self.source, 'a' * 64, document, self.quote)).start()
         self.budget = mock.patch.object(self.runner, 'budget_ok', return_value=True).start()
         self.valid = {'icao': 'TEST', 'valid_from': '2026-01-01', 'source': 'Test tariff',
-                      'source_url': 'https://example.test/tariff.pdf', 'map_node': 'charges.TEST',
+                      'source_url': self.source, 'map_node': 'charges.TEST',
                       'rules': [{'code': 'landing', 'base': 'per_mass', 'mass_basis': 'mlw',
                                  'rate_unit': '1000lb', 'rate': 8.65, 'events': 'landing',
-                                 'source_note': 'section 1'}]}
+                                 'source_note': 'section 1',
+                                 'date_evidence': {'date': '2026-01-01', 'url': self.source,
+                                                   'where': 'section 1', 'quote': self.quote}}]}
+
+    def normalized(self):
+        expected = json.loads(json.dumps(self.valid))
+        rule = expected['rules'][0]
+        rule.update(source_url=self.source, valid_from='2026-01-01')
+        rule['date_evidence']['sha256'] = 'a' * 64
+        return expected
 
     def execute_drafts(self, drafts):
         calls = []
@@ -105,7 +124,7 @@ class ChargesPreflight(unittest.TestCase):
         self.assertTrue(checks[1]['accepted'])
         self.assertEqual(self.runner.charges_state()['TEST']['status'], 'draft')
         exported = json.loads((self.runner.out / 'charges-TEST-2026.json').read_text())
-        self.assertEqual(exported, self.valid)
+        self.assertEqual(exported, self.normalized())
         self.assertTrue((calls[0][0] / 'rejected-original.json').exists())
         self.assertIn('стоимость 0.10 USD', self.say.call_args.args[0])
 
@@ -127,13 +146,66 @@ class ChargesPreflight(unittest.TestCase):
         self.assertEqual(run.call_count, 1)
         self.assertEqual(self.budget.call_count, 1)
 
+    def test_registry_node_allows_draft_without_map_node(self):
+        self.valid.pop('map_node')
+        result, _, run = self.execute_drafts([self.valid])
+        self.assertEqual(result, 1)
+        self.assertEqual(run.call_count, 1)
+        exported = json.loads((self.runner.out / 'charges-TEST-2026.json').read_text())
+        self.assertEqual(exported, self.normalized())
+
+    def test_validation_uses_configured_node_and_respects_draft_override(self):
+        path = self.home / 'draft.json'
+        registry = {'sources': {'airport_charges_tier1': {'node': 'changed.registry.node'}}}
+        parse = airport_charges.parse
+        parsed = []
+
+        def capture_facts(blob, ctx):
+            facts = parse(blob, ctx)
+            parsed.extend(facts)
+            return facts
+
+        for override in (None, 'charges.TEST'):
+            with self.subTest(override=override):
+                parsed.clear()
+                doc = self.valid.copy()
+                doc.pop('map_node')
+                if override:
+                    doc['map_node'] = override
+                path.write_text(json.dumps(doc), 'utf-8')
+                with mock.patch.object(refresh, 'load_registry', return_value=registry), \
+                        mock.patch.object(airport_charges, 'parse', side_effect=capture_facts):
+                    self.assertEqual(agent_run.validate_charges_draft(path, 'TEST'), 1)
+                self.assertEqual([fact.node for fact in parsed], [override or 'changed.registry.node'])
+
+    def test_missing_date_is_rejected_even_with_registry_node(self):
+        self.valid.pop('map_node')
+        self.valid.pop('valid_from')
+        result, calls, run = self.execute_drafts([self.valid])
+        self.assertEqual(result, 0)
+        self.assertEqual(run.call_count, 2)
+        checks = json.loads((calls[0][0] / 'validation.json').read_text())
+        for check in checks:
+            self.assertIn('valid_from: нужна подтверждённая дата', check['error'])
+        state = self.runner.charges_state()['TEST']
+        self.assertEqual(state['status'], 'not_found')
+        self.assertEqual(state['reason'], 'needs_effective_date')
+
+    def test_explicit_report_without_date_does_not_repeat_the_paid_search(self):
+        self.valid.update(valid_from=None, rules=[], report_reason='date_unconfirmed')
+        result, calls, run = self.execute_drafts([self.valid])
+        self.assertEqual((result, run.call_count), (0, 1))
+        checks = json.loads((calls[0][0] / 'validation.json').read_text())
+        self.assertEqual(checks[0]['reason'], 'needs_effective_date')
+        self.assertEqual(self.runner.charges_state()['TEST']['reason'], 'needs_effective_date')
+
     def test_exhausted_budget_exports_rejection_without_second_call(self):
         self.budget.side_effect = [True, False]
         result, _, run = self.execute_drafts([self.invalid()])
         self.assertEqual(result, 0)
         self.assertEqual(run.call_count, 1)
         self.assertEqual(self.runner.charges_state()['TEST']['status'], 'rejected')
-        self.assertIn('исчерпан бюджет', self.say.call_args.args[0])
+        self.assertIn('в местном лимите агента не хватает суммы', self.say.call_args.args[0])
 
     def test_empty_rules_is_not_a_successful_draft(self):
         self.valid['rules'] = []

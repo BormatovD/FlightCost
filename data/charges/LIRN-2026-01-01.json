@@ -1,0 +1,162 @@
+{
+  "icao": "LIRN",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "GESAC – published regulated airport charges",
+  "source_url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+  "publisher": "GESAC",
+  "checked_at": "2026-12-05",
+  "icao_note": "Napoli Capodichino (LIRN)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 2.01,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3781094527363185
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          0,
+          5
+        ]
+      },
+      "source_url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+        "where": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2",
+        "quote": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2"
+      },
+      "source_note": "Progressive bands: EUR 2.01 per tonne up to 25, EUR 2.77 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.61,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3793103448275863
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          5,
+          9
+        ]
+      },
+      "source_url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+        "where": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2",
+        "quote": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2"
+      },
+      "source_note": "Progressive bands: EUR 2.61 per tonne up to 25, EUR 3.60 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 2.01,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3781094527363185
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger",
+        "month": [
+          9,
+          12
+        ]
+      },
+      "source_url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.aeroportodinapoli.it/documents/44703/0/Tar%20ita%2026%201%20gen%2026%20-%2031%20dic%2026%20-%2019%20gen%2026%20-%2031%20dic%2026.pdf/96edc15e-7e57-fe45-54fe-74c50008f788?download=true",
+        "where": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2",
+        "quote": "TARIFFE dal 1 gennaio 2026 al 31 dicembre 2026; note 1 and 2"
+      },
+      "source_note": "Progressive bands: EUR 2.01 per tonne up to 25, EUR 2.77 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "valid_to": "2027-01-01",
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

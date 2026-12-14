@@ -1,0 +1,25 @@
+{
+  "snapshot": "2026-11-14",
+  "inputs": {
+    "traffic.csv": {
+      "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Dados%20Estat%C3%ADsticos%20do%20Transporte%20A%C3%A9reo/Dados_Estatisticos.csv",
+      "bytes": 361057599,
+      "sha256": "44305e8004a3c1b4d2ec252eff8f1c18c736140a3c4e547c41cc3350e05b487b"
+    },
+    "pop-proj.xlsx": {
+      "url": "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab4_indicadores.xlsx",
+      "bytes": 1917536,
+      "sha256": "0169644992d15a122bc14e42b07d40a3e01fe27303ed2d87cf54fa1f64f00fbc"
+    },
+    "income.json": {
+      "url": "https://apisidra.ibge.gov.br/values/t/7533/n3/all/v/10816/p/2012-2025",
+      "bytes": 138852,
+      "sha256": "54402734025a70affdb056c1857c91c69abee8cbd046ccda5e8a97f2e61cfa2e"
+    },
+    "ipca.json": {
+      "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/1/v/2266/p/201001-202512",
+      "bytes": 58618,
+      "sha256": "e71084af069498d314902bafbdc52694323ab0b3b484fffe3bc540f6dc12d748"
+    }
+  }
+}

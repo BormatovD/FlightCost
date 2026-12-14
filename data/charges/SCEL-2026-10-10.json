@@ -1,0 +1,4117 @@
+{
+  "icao": "SCEL",
+  "partial": true,
+  "publisher": "DGAC Chile",
+  "checked_at": "2026-11-30",
+  "source": "DGAC Chile, Resolución Exenta 2406, DAR 50",
+  "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733",
+  "map_node": "src_airport_tariff",
+  "valid_from": "2026-10-10",
+  "rules": [
+    {
+      "code": "landing",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 905,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ]
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+      "source_note": "Ст. 15, внутренний рейс, I категория SCEL по Exenta 0794. Ст. 16–17 DAR 50: посадка, взлёт и до 2 ч стоянки. Номинал CLP за тонну сертифицированной MTOW.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4438
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 90.26,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          2,
+          6
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 443.73
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 180.52,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          6,
+          10
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 887.46
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 270.78,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          10,
+          14
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 1331.19
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 361.04,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          14,
+          18
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 1774.92
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 451.3,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          18,
+          22
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 2218.65
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 541.56,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          22,
+          26
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 2662.38
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 631.82,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          26,
+          30
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3106.11
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 722.08,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          30,
+          34
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3549.84
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 812.34,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          34,
+          38
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3993.57
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 902.6,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          38,
+          42
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4437.3
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 992.86,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          42,
+          46
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4881.03
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1083.12,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          46,
+          50
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 5324.76
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1173.38,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          50,
+          54
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 5768.49
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1263.64,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          54,
+          58
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 6212.22
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1353.9,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          58,
+          62
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 6655.95
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1444.16,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          62,
+          66
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7099.68
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1534.42,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          66,
+          70
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7543.41
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1624.68,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          70,
+          74
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7987.14
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1714.94,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          74,
+          78
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 8430.87
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1805.2,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          78,
+          82
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 8874.6
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1895.46,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          82,
+          86
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 9318.33
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1985.72,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          86,
+          90
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 9762.06
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2075.98,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          90,
+          94
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 10205.79
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2166.24,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          94,
+          98
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 10649.52
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2256.5,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          98,
+          102
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11093.25
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2346.76,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          102,
+          106
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11536.98
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2437.02,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          106,
+          110
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11980.71
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2527.28,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          110,
+          114
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 12424.44
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2617.54,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          114,
+          118
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 12868.17
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2707.8,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          118,
+          122
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 13311.9
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2798.06,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          122,
+          126
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 13755.63
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2888.32,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          126,
+          130
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 14199.36
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2978.58,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          130,
+          134
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 14643.09
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3068.84,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          134,
+          138
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15086.82
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3159.1,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          138,
+          142
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15530.55
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3249.36,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          142,
+          146
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15974.28
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3339.62,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          146,
+          150
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 16418.01
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3429.88,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          150,
+          154
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 16861.74
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3520.14,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          154,
+          158
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 17305.47
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3610.4,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          158,
+          162
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 17749.2
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3700.66,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          162,
+          166
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 18192.93
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3790.92,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          166,
+          170
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 18636.66
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3881.18,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          170,
+          174
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19080.39
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3971.44,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          174,
+          178
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19524.12
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4061.7,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          178,
+          182
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19967.85
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4151.96,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          182,
+          186
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 20411.58
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4242.22,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          186,
+          190
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 20855.31
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4332.48,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          190,
+          194
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 21299.04
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4422.74,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          194,
+          198
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 21742.77
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4513.0,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          198,
+          202
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 22186.5
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4603.26,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          202,
+          206
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 22630.23
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4693.52,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          206,
+          210
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23073.96
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4783.78,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          210,
+          214
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23517.69
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4874.04,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          214,
+          218
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23961.42
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4964.3,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          218,
+          222
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 24405.15
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5054.56,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          222,
+          226
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 24848.88
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5144.82,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          226,
+          230
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 25292.61
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5235.08,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          230,
+          234
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 25736.34
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5325.34,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          234,
+          238
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 26180.07
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5415.6,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          0,
+          49
+        ],
+        "park_h": [
+          238,
+          240
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 26623.8
+    },
+    {
+      "code": "landing",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2316,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ]
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+      "source_note": "Ст. 15, внутренний рейс, I категория SCEL по Exenta 0794. Ст. 16–17 DAR 50: посадка, взлёт и до 2 ч стоянки. Номинал CLP за тонну сертифицированной MTOW.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4438
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 231.69,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          2,
+          6
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 443.73
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 463.38,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          6,
+          10
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 887.46
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 695.07,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          10,
+          14
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 1331.19
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 926.76,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          14,
+          18
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 1774.92
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1158.45,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          18,
+          22
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 2218.65
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1390.14,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          22,
+          26
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 2662.38
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1621.83,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          26,
+          30
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3106.11
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 1853.52,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          30,
+          34
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3549.84
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2085.21,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          34,
+          38
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 3993.57
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2316.9,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          38,
+          42
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4437.3
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2548.59,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          42,
+          46
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 4881.03
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 2780.28,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          46,
+          50
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 5324.76
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3011.97,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          50,
+          54
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 5768.49
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3243.66,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          54,
+          58
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 6212.22
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3475.35,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          58,
+          62
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 6655.95
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3707.04,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          62,
+          66
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7099.68
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 3938.73,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          66,
+          70
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7543.41
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4170.42,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          70,
+          74
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 7987.14
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4402.11,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          74,
+          78
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 8430.87
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4633.8,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          78,
+          82
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 8874.6
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 4865.49,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          82,
+          86
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 9318.33
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5097.18,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          86,
+          90
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 9762.06
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5328.87,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          90,
+          94
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 10205.79
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5560.56,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          94,
+          98
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 10649.52
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 5792.25,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          98,
+          102
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11093.25
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 6023.94,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          102,
+          106
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11536.98
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 6255.63,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          106,
+          110
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 11980.71
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 6487.32,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          110,
+          114
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 12424.44
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 6719.01,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          114,
+          118
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 12868.17
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 6950.7,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          118,
+          122
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 13311.9
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 7182.39,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          122,
+          126
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 13755.63
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 7414.08,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          126,
+          130
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 14199.36
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 7645.77,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          130,
+          134
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 14643.09
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 7877.46,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          134,
+          138
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15086.82
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 8109.15,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          138,
+          142
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15530.55
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 8340.84,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          142,
+          146
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 15974.28
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 8572.53,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          146,
+          150
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 16418.01
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 8804.22,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          150,
+          154
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 16861.74
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 9035.91,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          154,
+          158
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 17305.47
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 9267.6,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          158,
+          162
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 17749.2
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 9499.29,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          162,
+          166
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 18192.93
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 9730.98,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          166,
+          170
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 18636.66
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 9962.67,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          170,
+          174
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19080.39
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 10194.36,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          174,
+          178
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19524.12
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 10426.05,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          178,
+          182
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 19967.85
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 10657.74,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          182,
+          186
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 20411.58
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 10889.43,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          186,
+          190
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 20855.31
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 11121.12,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          190,
+          194
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 21299.04
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 11352.81,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          194,
+          198
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 21742.77
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 11584.5,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          198,
+          202
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 22186.5
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 11816.19,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          202,
+          206
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 22630.23
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 12047.88,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          206,
+          210
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23073.96
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 12279.57,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          210,
+          214
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23517.69
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 12511.26,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          214,
+          218
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 23961.42
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 12742.95,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          218,
+          222
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 24405.15
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 12974.64,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          222,
+          226
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 24848.88
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 13206.33,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          226,
+          230
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 25292.61
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 13438.02,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          230,
+          234
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 25736.34
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 13669.71,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          234,
+          238
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 26180.07
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 13901.4,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "mtow_t": [
+          49,
+          1000
+        ],
+        "park_h": [
+          238,
+          240
+        ],
+        "parking_chargeable": true
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 19–20, I категория SCEL по Exenta 0794. Номинал и минимум в CLP масштабированы по числу начатых интервалов 4 ч сверх включённых 2 ч.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_tonne_mtow",
+      "minimum": 26623.8
+    },
+    {
+      "code": "parking",
+      "currency": "CLP",
+      "events": "landing",
+      "rate": 0,
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10",
+      "certainty": "exact",
+      "when": {
+        "flight": "domestic",
+        "revenue_landing": true,
+        "ferry": false,
+        "park_h": [
+          0,
+          2
+        ]
+      },
+      "source_url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=2",
+      "source_note": "Ст. 20: стоянка до 2 ч включена в посадочную ставку. Нужна положительная явно заданная длительность.",
+      "date_evidence": {
+        "date": "2026-10-10",
+        "url": "https://servicios.dgac.gob.cl/dgac_backend/api/v1/documento/download/321a7f05-1e6c-46b7-9a7f-051e6c96b733#page=1",
+        "where": "с. 1, RESUELVO, п. 1",
+        "quote": "para el período del 10 de octubre del año 2026 al 09 de enero del año 2027"
+      },
+      "base": "per_turnaround"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml",
+      "source": "FlightCost, региональная оценка аэропортовых сборов",
+      "reason": "Региональная оценка до расчёта подтверждённой статьи для этих условий.",
+      "valid_from": "2026-10-10",
+      "valid_to": "2027-01-10"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.dgac.gob.cl/wp-content/uploads/2024/04/Resolucion_de_categorias_tasas-1.pdf#page=2",
+      "where": "DGAC Res. Ex. 0794, с. 2, Arturo Merino Benítez — 1ª categoría"
+    },
+    {
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=10452",
+      "where": "DAR 50, ст. 15–25, пакет, особые рейсы и освобождения"
+    }
+  ],
+  "doubts": [
+    "Только внутренний коммерческий оборот без льгот в установленном квартале. Ставки в CLP, региональная оценка применяется при отсутствии курса CLP.",
+    "Посадочная ставка включает первые два часа стоянки. Стоянка сверх двух часов представлена до 240 ч, верхней границы входа действующего контекста. Для сверхлимитной стоянки необходима актуальная база тарифа.",
+    "Ставка не включает особые рейсы, освобождения от стоянки и концессионную плату за контактную позицию. Пассажирский сбор уже учитывается в билете по существующим правилам."
+  ]
+}

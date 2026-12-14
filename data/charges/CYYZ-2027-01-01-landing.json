@@ -1,0 +1,64 @@
+{
+  "icao": "CYYZ",
+  "valid_from": "2027-01-01",
+  "source": "Toronto Pearson Aeronautical Fees, January 1, 2027",
+  "source_url": "https://cdn.torontopearson.com/-/media/project/pearson/content/corporate/partnering/pdfs/aeronautical-fees-eff-1jan27.pdf?hash=2CC3654A73802E0934EDAEA44307996F&rev=8aa53364a10544bd8266ef351f668bfa",
+  "publisher": "Greater Toronto Airports Authority",
+  "checked_at": "2026-11-29",
+  "map_node": "src_airport_tariff",
+  "icao_note": "Кандидат на проверку владельцем. Явно подтверждённая статья заменяет свой компонент, прочие покрывает региональная оценка.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 22.05,
+      "events": "landing",
+      "currency": "CAD",
+      "source_note": "Стр. 1, Landing Fees / Commercial Aircraft; стр. 2, правило округления и прим. 1. За прибытие коммерческого ВС по паспортной MTOW. Неполная тонна округляется вверх. Налоги вне ставки. Базовый сбор; режим без разрешения с 00:30 до 06:30 указан отдельной статьёй.",
+      "when": {
+        "carrier_type": [
+          "passenger",
+          "cargo"
+        ],
+        "off_hours_use": false
+      },
+      "certainty": "exact",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "valid_from": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "valid_from": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "valid_from": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "valid_from": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "valid_from": "2027-01-01",
+      "reason": "Для этой статьи сохраняется региональная оценка при отсутствии применимой точной строки."
+    }
+  ],
+  "partial": true
+}

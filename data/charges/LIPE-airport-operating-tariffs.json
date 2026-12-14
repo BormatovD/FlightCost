@@ -1,0 +1,119 @@
+{
+  "icao": "LIPE",
+  "valid_from": "2026-01-01",
+  "map_node": "src_airport_tariff",
+  "source": "Aeroporto Guglielmo Marconi di Bologna – published regulated airport charges · действующая и опубликованные будущие редакции",
+  "source_url": "https://www.bologna-airport.it/System/3121790/Tariffe-da-01012026-con-PRM-Feb-26.pdf",
+  "publisher": "Aeroporto Guglielmo Marconi di Bologna",
+  "checked_at": "2026-12-05",
+  "icao_note": "Bologna Borgo Panigale (LIPE)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 4.64,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3793103448275863
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.bologna-airport.it/System/3121790/Tariffe-da-01012026-con-PRM-Feb-26.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2026-01-01",
+        "url": "https://www.bologna-airport.it/System/3121790/Tariffe-da-01012026-con-PRM-Feb-26.pdf",
+        "where": "in vigore da 1.1.2026",
+        "quote": "in vigore da 1.1.2026"
+      },
+      "source_note": "Progressive bands: EUR 4.64 per tonne up to 25, EUR 6.40 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_to": "2027-01-01",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "rate": 4.64,
+      "currency": "EUR",
+      "base": "per_mass",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "mass_bands": [
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          1.3793103448275863
+        ]
+      ],
+      "events": "movement",
+      "when": {
+        "carrier_type": "passenger"
+      },
+      "source_url": "https://www.bologna-airport.it/System/3479690/Tariffe-da-01-01-2027.pdf",
+      "source": "Approdo e partenza/decollo, commercial aviation",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.bologna-airport.it/System/3479690/Tariffe-da-01-01-2027.pdf",
+        "where": "in vigore da 1.1.2027, transitional pending 2027–2030 approval",
+        "quote": "in vigore da 1.1.2027, transitional pending 2027–2030 approval"
+      },
+      "source_note": "Progressive bands: EUR 4.64 per tonne up to 25, EUR 6.40 per further tonne. Each started tonne, each landing and takeoff separately (Law 324/1976 Art. 2 and AIP Italy GEN 4.1 §1.1).",
+      "valid_from": "2027-01-01"
+    }
+  ],
+  "evidence": [],
+  "doubts": [],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

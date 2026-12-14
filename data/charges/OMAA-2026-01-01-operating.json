@@ -1,0 +1,259 @@
+{
+  "icao": "OMAA",
+  "valid_from": "2026-01-01",
+  "source": "Zayed International Airport, Schedule of Aeronautical Charges v1.2; контроль GCAA GEN 4.1 и CoU v2.0",
+  "source_url": "https://cdn.adairports.ae/-/media/files/corporate/auh-schedule-of-aeronautical-chargesv12tcm841115.pdf",
+  "review_scope": "Abu Dhabi Airports v1.2 с. 4–6 и GCAA GEN 4.1-2–4: обычные платные посадки и перечисленные пассажирские и грузовые режимы стоянки. park_h — фактическое время on/off-block на указанной позиции. Длинная стоянка требует одобрения ADA по условиям пользования.",
+  "rules": [
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 4.85,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          0,
+          5
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 0,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 6,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          5,
+          50
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 0,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "landing",
+      "base": "per_mass",
+      "rate": 7.35,
+      "currency": "AED",
+      "events": "landing",
+      "when": {
+        "mtow_t": [
+          50,
+          650
+        ],
+        "revenue_landing": true
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "500kg",
+      "round_mass": "ceil_unit",
+      "threshold": 0,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 200,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 1.5,
+      "when": {
+        "carrier_type": "passenger",
+        "body_class": "narrow",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 5, passenger operation, narrow body, on/off-block. Начисление по 200 за первую ступень, после 2.5 ч по 330.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 130,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 2.5,
+      "when": {
+        "carrier_type": "passenger",
+        "body_class": "narrow",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 5, passenger operation, narrow body, on/off-block. Начисление по 200 за первую ступень, после 2.5 ч по 330.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 300,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 3,
+      "when": {
+        "carrier_type": "passenger",
+        "body_class": "wide",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 5, passenger operation, wide body, on/off-block. Начисление по 300 за первую ступень, после 6 ч по 560.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 260,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 6,
+      "when": {
+        "carrier_type": "passenger",
+        "body_class": "wide",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 5, passenger operation, wide body, on/off-block. Начисление по 300 за первую ступень, после 6 ч по 560.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 200,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 6,
+      "when": {
+        "carrier_type": "cargo",
+        "body_class": "narrow",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 6, cargo operation, narrow body, on/off-block. Начисление по 200 за первую ступень, после 7 ч по 330.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 130,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 7,
+      "when": {
+        "carrier_type": "cargo",
+        "body_class": "narrow",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 6, cargo operation, narrow body, on/off-block. Начисление по 200 за первую ступень, после 7 ч по 330.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 300,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 6,
+      "when": {
+        "carrier_type": "cargo",
+        "body_class": "wide",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 6, cargo operation, wide body, on/off-block. Начисление по 300 за первую ступень, после 9 ч по 560.",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "base": "per_hour_above",
+      "rate": 260,
+      "currency": "AED",
+      "events": "turnaround",
+      "threshold": 9,
+      "when": {
+        "carrier_type": "cargo",
+        "body_class": "wide",
+        "parking_chargeable": true,
+        "revenue_landing": true,
+        "park_h": [
+          0,
+          16384
+        ]
+      },
+      "source_note": "v1.2 с. 6, cargo operation, wide body, on/off-block. Начисление по 300 за первую ступень, после 9 ч по 560.",
+      "valid_from": "2026-01-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Региональная оценка при отсутствующем подтверждении платности, применимости или публичной тарифной ветви.",
+      "estimate": true,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Региональная оценка при неизвестном фактическом времени, типе позиции, условиях договора или вне проверенного режима.",
+      "estimate": true,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена. Билетная статья учитывается отдельно.",
+      "estimate": true,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "security",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-01-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Соответствующая операторская ставка применительно к этому сценарию не установлена.",
+      "estimate": true,
+      "valid_from": "2026-01-01"
+    }
+  ],
+  "partial": true
+}

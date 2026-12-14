@@ -1,0 +1,1617 @@
+{
+  "organizations": [],
+  "observations": [
+    {
+      "slug": "air-china",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Air China Limited and subsidiaries, consolidated IFRS; Shandong Aviation Group consolidated from 21 March 2023",
+      "scope_key": "air-china-group-ifrs-shandong-part-year",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+        "title": "Air China Limited — Annual Report 2024",
+        "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, Revenue, RMB thousands",
+        "published_at": "2025-04-23"
+      },
+      "values": {
+        "revenue": 141100234000,
+        "operating_expense": 145612467000,
+        "fuel_expense": 46725219000,
+        "operating_profit": 2889523000,
+        "operating_margin": 2.0478513168163848,
+        "net_profit": -1561248000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Jet fuel costs in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, operating expenses total, RMB thousands",
+          "published_at": "2025-04-23"
+        },
+        "fuel_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, Jet fuel costs, RMB thousands",
+          "published_at": "2025-04-23"
+        },
+        "operating_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, (Loss)/profit from operations, RMB thousands",
+          "published_at": "2025-04-23"
+        },
+        "operating_margin": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, (Loss)/profit from operations divided by Revenue (PDF p. 93)",
+          "published_at": "2025-04-23"
+        },
+        "net_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=93",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 93, Consolidated Statement of Profit or Loss, 2023 column, Loss for the year before the attribution breakdown, RMB thousands",
+          "published_at": "2025-04-23"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=28",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 28, Operating expenses commentary, effect of Shandong Aviation Group consolidation from 21 March 2023",
+          "published_at": "2025-04-23"
+        }
+      ]
+    },
+    {
+      "slug": "air-china",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Air China Limited and the airlines covered by its operating statistics (Shenzhen Airlines including Kunming Airlines, Shandong Airlines, Beijing Airlines, Dalian Airlines, Air China Inner Mongolia and Air Macau)",
+      "scope_key": "air-china-reported-traffic",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=9",
+        "title": "Air China Limited — Annual Report 2024",
+        "locator": "PDF p. 9, Summary of Operating Data, previous year column, total ASK and RPK (millions)",
+        "published_at": "2025-04-23"
+      },
+      "values": {
+        "capacity_ask": 292513160000,
+        "traffic_rpk": 214172870000,
+        "passengers": 125454540,
+        "load_factor": 73.22
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=9",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 9, Summary of Operating Data, previous year column, total passengers carried (thousands)",
+          "published_at": "2025-04-23"
+        },
+        "load_factor": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=10",
+          "title": "Air China Limited — Annual Report 2024",
+          "locator": "PDF p. 10, Summary of Operating Data, previous year column, Passenger load factor",
+          "published_at": "2025-04-23"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "air-china",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "Air China Limited group, total reported year-end fleet including its subsidiaries",
+      "scope_key": "air-china-reported-fleet",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042502352.pdf#page=11",
+        "title": "Air China Limited — Annual Report 2023",
+        "locator": "PDF p. 11, Fleet Information, 31 December 2023, Total number of aircraft (units)",
+        "published_at": "2024-04-25"
+      },
+      "values": {
+        "fleet_size": 905
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "air-china",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Air China Limited and subsidiaries, consolidated IFRS",
+      "scope_key": "air-china-group-ifrs",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+        "title": "Air China Limited — Annual Report 2025",
+        "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, Revenue, RMB thousands",
+        "published_at": "2026-04-24"
+      },
+      "values": {
+        "revenue": 166698880000,
+        "operating_expense": 171800589000,
+        "fuel_expense": 53720436000,
+        "operating_profit": 2218203000,
+        "operating_margin": 1.3306646091443446,
+        "net_profit": -2445342000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Jet fuel costs in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, operating expenses total, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "fuel_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, Jet fuel costs, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "operating_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, (Loss)/profit from operations, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "operating_margin": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, (Loss)/profit from operations divided by Revenue (PDF p. 97)",
+          "published_at": "2026-04-24"
+        },
+        "net_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2024 column, Loss for the year before the attribution breakdown, RMB thousands",
+          "published_at": "2026-04-24"
+        }
+      }
+    },
+    {
+      "slug": "air-china",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Air China Limited and the airlines covered by its operating statistics (Shenzhen Airlines including Kunming Airlines, Shandong Airlines, Beijing Airlines, Dalian Airlines, Air China Inner Mongolia and Air Macau)",
+      "scope_key": "air-china-reported-traffic",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=10",
+        "title": "Air China Limited — Annual Report 2025",
+        "locator": "PDF p. 10, Summary of Operating Data, previous year column, total ASK and RPK (millions)",
+        "published_at": "2026-04-24"
+      },
+      "values": {
+        "capacity_ask": 356103620000,
+        "traffic_rpk": 284349950000,
+        "passengers": 155315510,
+        "load_factor": 79.85
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=10",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 10, Summary of Operating Data, previous year column, total passengers carried (thousands)",
+          "published_at": "2026-04-24"
+        },
+        "load_factor": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=11",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 11, Summary of Operating Data, previous year column, Passenger load factor",
+          "published_at": "2026-04-24"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "air-china",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "Air China Limited group, total reported year-end fleet including its subsidiaries",
+      "scope_key": "air-china-reported-fleet",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042302023.pdf#page=11",
+        "title": "Air China Limited — Annual Report 2024",
+        "locator": "PDF p. 11, Fleet Information, 31 December 2024, Total number of aircraft (units)",
+        "published_at": "2025-04-23"
+      },
+      "values": {
+        "fleet_size": 930
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "air-china",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Air China Limited and subsidiaries, consolidated IFRS",
+      "scope_key": "air-china-group-ifrs",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+        "title": "Air China Limited — Annual Report 2025",
+        "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, Revenue, RMB thousands",
+        "published_at": "2026-04-24"
+      },
+      "values": {
+        "revenue": 171484646000,
+        "operating_expense": 177143143000,
+        "fuel_expense": 50041444000,
+        "operating_profit": -389199000,
+        "operating_margin": -0.22695851149262658,
+        "net_profit": -3542376000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Jet fuel costs in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, operating expenses total, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "fuel_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, Jet fuel costs, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "operating_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, (Loss)/profit from operations, RMB thousands",
+          "published_at": "2026-04-24"
+        },
+        "operating_margin": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, (Loss)/profit from operations divided by Revenue (PDF p. 97)",
+          "published_at": "2026-04-24"
+        },
+        "net_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=97",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 97, Consolidated Statement of Profit or Loss, 2025 column, Loss for the year before the attribution breakdown, RMB thousands",
+          "published_at": "2026-04-24"
+        }
+      }
+    },
+    {
+      "slug": "air-china",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Air China Limited and the airlines covered by its operating statistics (Shenzhen Airlines including Kunming Airlines, Shandong Airlines, Beijing Airlines, Dalian Airlines, Air China Inner Mongolia and Air Macau)",
+      "scope_key": "air-china-reported-traffic",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=10",
+        "title": "Air China Limited — Annual Report 2025",
+        "locator": "PDF p. 10, Summary of Operating Data, current year column, total ASK and RPK (millions)",
+        "published_at": "2026-04-24"
+      },
+      "values": {
+        "capacity_ask": 367641220000,
+        "traffic_rpk": 301015560000,
+        "passengers": 160596530,
+        "load_factor": 81.88
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=10",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 10, Summary of Operating Data, current year column, total passengers carried (thousands)",
+          "published_at": "2026-04-24"
+        },
+        "load_factor": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=11",
+          "title": "Air China Limited — Annual Report 2025",
+          "locator": "PDF p. 11, Summary of Operating Data, current year column, Passenger load factor",
+          "published_at": "2026-04-24"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "air-china",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "Air China Limited group, total reported year-end fleet including its subsidiaries",
+      "scope_key": "air-china-reported-fleet",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402937.pdf#page=9",
+        "title": "Air China Limited — Annual Report 2025",
+        "locator": "PDF p. 9, Fleet Information, 31 December 2025, Total number of aircraft (units)",
+        "published_at": "2026-04-24"
+      },
+      "values": {
+        "fleet_size": 964
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited and subsidiaries, consolidated IFRS; restated for the China Eastern Media common-control acquisition",
+      "scope_key": "china-eastern-airlines-group-ifrs",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=2",
+        "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+        "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2023 column (restated), Revenue, RMB millions",
+        "published_at": "2025-03-28"
+      },
+      "values": {
+        "revenue": 113788000000,
+        "operating_expense": 121154000000,
+        "fuel_expense": 41102000000,
+        "operating_profit": -1937000000,
+        "operating_margin": -1.7022884662706086,
+        "net_profit": -8636000000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Aircraft fuel in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2023 column (restated), operating expenses total, RMB millions",
+          "published_at": "2025-03-28"
+        },
+        "fuel_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2023 column (restated), Aircraft fuel, RMB millions",
+          "published_at": "2025-03-28"
+        },
+        "operating_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2023 column (restated), Operating income/(loss), RMB millions",
+          "published_at": "2025-03-28"
+        },
+        "operating_margin": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2023 column (restated), Operating income/(loss) divided by Revenue (PDF p. 2)",
+          "published_at": "2025-03-28"
+        },
+        "net_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2023 column (restated), Loss for the year before the attribution breakdown, RMB millions",
+          "published_at": "2025-03-28"
+        }
+      },
+      "related_sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=8",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 8, Note 2.2 Restatement, China Eastern Media merger accounting and restated 2023 comparisons",
+          "published_at": "2025-03-28"
+        }
+      ]
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total passenger transportation in the issuer’s operating statistics",
+      "scope_key": "china-eastern-airlines-reported-traffic",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=18",
+        "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+        "locator": "PDF p. 18, Summary of Operating Data, 2023 column, total ASK and RPK (millions)",
+        "published_at": "2025-03-28"
+      },
+      "values": {
+        "capacity_ask": 244960450000,
+        "traffic_rpk": 182299380000,
+        "passengers": 115617540,
+        "load_factor": 74.42
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=18",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 18, Summary of Operating Data, 2023 column, total passengers carried (thousands)",
+          "published_at": "2025-03-28"
+        },
+        "load_factor": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=18",
+          "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+          "locator": "PDF p. 18, Summary of Operating Data, 2023 column, Passenger load factor",
+          "published_at": "2025-03-28"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total year-end aircraft in the issuer’s fleet table",
+      "scope_key": "china-eastern-airlines-reported-fleet",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042503311.pdf#page=16",
+        "title": "China Eastern Airlines Corporation Limited — Annual Report 2023",
+        "locator": "PDF p. 16, Fleet Structure, 31 December 2023, Total number of aircraft (units)",
+        "published_at": "2024-04-25"
+      },
+      "values": {
+        "fleet_size": 782
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited and subsidiaries, consolidated IFRS",
+      "scope_key": "china-eastern-airlines-group-ifrs",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+        "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+        "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2024 column, Revenue, RMB millions",
+        "published_at": "2026-03-30"
+      },
+      "values": {
+        "revenue": 132120000000,
+        "operating_expense": 137005000000,
+        "fuel_expense": 45499000000,
+        "operating_profit": 1618000000,
+        "operating_margin": 1.2246442627914018,
+        "net_profit": -4798000000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Aircraft fuel in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2024 column, operating expenses total, RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "fuel_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2024 column, Aircraft fuel, RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "operating_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2024 column, Operating income/(loss), RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "operating_margin": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2024 column, Operating income/(loss) divided by Revenue (PDF p. 2)",
+          "published_at": "2026-03-30"
+        },
+        "net_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2024 column, Loss for the year before the attribution breakdown, RMB millions",
+          "published_at": "2026-03-30"
+        }
+      }
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total passenger transportation in the issuer’s operating statistics",
+      "scope_key": "china-eastern-airlines-reported-traffic",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+        "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+        "locator": "PDF p. 17, Summary of Operating Data, 2024 column, total ASK and RPK (millions)",
+        "published_at": "2026-03-30"
+      },
+      "values": {
+        "capacity_ask": 296890040000,
+        "traffic_rpk": 245892770000,
+        "passengers": 140565950,
+        "load_factor": 82.82
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 17, Summary of Operating Data, 2024 column, total passengers carried (thousands)",
+          "published_at": "2026-03-30"
+        },
+        "load_factor": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 17, Summary of Operating Data, 2024 column, Passenger load factor",
+          "published_at": "2026-03-30"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total year-end aircraft in the issuer’s fleet table",
+      "scope_key": "china-eastern-airlines-reported-fleet",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032804228.pdf#page=21",
+        "title": "China Eastern Airlines Corporation Limited — 2024 Annual Results Announcement",
+        "locator": "PDF p. 21, Fleet Structure, 31 December 2024, Total number of aircraft (units)",
+        "published_at": "2025-03-28"
+      },
+      "values": {
+        "fleet_size": 804
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited and subsidiaries, consolidated IFRS",
+      "scope_key": "china-eastern-airlines-group-ifrs",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+        "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+        "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2025 column, Revenue, RMB millions",
+        "published_at": "2026-03-30"
+      },
+      "values": {
+        "revenue": 139941000000,
+        "operating_expense": 143527000000,
+        "fuel_expense": 43690000000,
+        "operating_profit": 3873000000,
+        "operating_margin": 2.7675949149998926,
+        "net_profit": -1952000000
+      },
+      "definitions": {
+        "revenue": "Consolidated IFRS revenue, excluding other income and gains shown separately.",
+        "operating_expense": "Consolidated IFRS total operating expenses, shown as a positive cost.",
+        "fuel_expense": "Aircraft fuel in consolidated IFRS operating expenses, shown as a positive cost.",
+        "operating_profit": "Reported consolidated IFRS result from operations, including separately reported other operating income and gains.",
+        "operating_margin": "Derived from the reported consolidated IFRS operating result divided by revenue × 100.",
+        "net_profit": "Total consolidated IFRS profit or loss after tax, including the share attributable to non-controlling interests."
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_expense": "airline-group",
+        "fuel_expense": "airline-group",
+        "operating_profit": "airline-group",
+        "operating_margin": "airline-group",
+        "net_profit": "airline-consolidated-total-net-profit"
+      },
+      "metric_sources": {
+        "operating_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2025 column, operating expenses total, RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "fuel_expense": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=2",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 2, Consolidated Statement of Profit or Loss, 2025 column, Aircraft fuel, RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "operating_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2025 column, Operating income/(loss), RMB millions",
+          "published_at": "2026-03-30"
+        },
+        "operating_margin": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2025 column, Operating income/(loss) divided by Revenue (PDF p. 2)",
+          "published_at": "2026-03-30"
+        },
+        "net_profit": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=3",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 3, Consolidated Statement of Profit or Loss, 2025 column, Loss for the year before the attribution breakdown, RMB millions",
+          "published_at": "2026-03-30"
+        }
+      }
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total passenger transportation in the issuer’s operating statistics",
+      "scope_key": "china-eastern-airlines-reported-traffic",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+        "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+        "locator": "PDF p. 17, Summary of Operating Data, 2025 column, total ASK and RPK (millions)",
+        "published_at": "2026-03-30"
+      },
+      "values": {
+        "capacity_ask": 316930520000,
+        "traffic_rpk": 272103810000,
+        "passengers": 149944440,
+        "load_factor": 85.86
+      },
+      "definitions": {
+        "capacity_ask": "Total available seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "passengers": "Total passengers carried, reported in thousands and converted to individual passengers.",
+        "load_factor": "Reported total passenger load factor, revenue passenger kilometres divided by available seat kilometres."
+      },
+      "metric_sources": {
+        "passengers": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 17, Summary of Operating Data, 2025 column, total passengers carried (thousands)",
+          "published_at": "2026-03-30"
+        },
+        "load_factor": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=17",
+          "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+          "locator": "PDF p. 17, Summary of Operating Data, 2025 column, Passenger load factor",
+          "published_at": "2026-03-30"
+        }
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-eastern-airlines",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "period": "year",
+      "scope": "China Eastern Airlines Corporation Limited, total year-end aircraft in the issuer’s fleet table",
+      "scope_key": "china-eastern-airlines-reported-fleet",
+      "source": {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf#page=20",
+        "title": "China Eastern Airlines Corporation Limited — 2025 Annual Results Announcement",
+        "locator": "PDF p. 20, Fleet Structure, 31 December 2025, Total number of aircraft (units)",
+        "published_at": "2026-03-30"
+      },
+      "values": {
+        "fleet_size": 826
+      },
+      "definitions": {
+        "fleet_size": "Total at 31 December, including owned aircraft and aircraft under finance or operating leases as reported by the issuer."
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "China Southern Airlines Company Limited and its consolidated subsidiaries, IFRS Accounting Standards",
+      "scope_key": "china-southern-ifrs-group",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=1",
+        "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+        "locator": "PDF p. 1, IFRS consolidated income statement, 2023 column (RMB million), Total operating revenue",
+        "published_at": "2025-03-26"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2023 column (RMB million), Operating profit after Other net income",
+          "published_at": "2025-03-26"
+        },
+        "operating_margin": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=1",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 1, pp. 1–2 total, IFRS 2023 column, operating profit 5,557 ÷ total operating revenue 159,929 × 100",
+          "published_at": "2025-03-26"
+        },
+        "net_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2023 column (RMB million), Profit/(loss) for the year before shareholder/non-controlling attribution",
+          "published_at": "2025-03-26"
+        },
+        "operating_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2023 column (RMB million), Total operating expenses",
+          "published_at": "2025-03-26"
+        },
+        "fuel_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=21",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 21, IFRS Note 5, Flight operation expenses, 2023 column (RMB million), Jet fuel costs",
+          "published_at": "2025-03-26"
+        }
+      },
+      "definitions": {
+        "revenue": "Consolidated total operating revenue as reported, converted from millions to currency units.",
+        "operating_profit": "Reported IFRS consolidated operating profit including separately presented Other net income.",
+        "operating_margin": "Reported IFRS operating profit including Other net income divided by total operating revenue × 100.",
+        "net_profit": "IFRS consolidated profit or loss for the year before allocation to equity shareholders and non-controlling interests.",
+        "operating_expense": "IFRS consolidated total operating expenses, shown as a positive cost, before separately presented Other net income.",
+        "fuel_expense": "Consolidated jet fuel costs within flight operation expenses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 159929000000,
+        "operating_profit": 5557000000,
+        "operating_margin": 3.4746668834295216,
+        "net_profit": -2957000000,
+        "operating_expense": 159052000000,
+        "fuel_expense": 52050000000
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-operating-profit-incl-other-net-income",
+        "operating_margin": "airline-operating-profit-incl-other-net-income",
+        "net_profit": "airline-consolidated-total-net-profit"
+      }
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "China Southern Group consolidated operating statistics",
+      "scope_key": "china-southern-group-operations",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=39",
+        "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+        "locator": "PDF p. 39, Group Operating Data Summary, 2023 column, Passengers carried (thousand), Total",
+        "published_at": "2025-03-26"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=40",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 40, Group Operating Data Summary, 2023 column, Available seat kilometres (million), Total",
+          "published_at": "2025-03-26"
+        },
+        "traffic_rpk": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=38",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 38, Group Operating Data Summary, 2023 column, Revenue passenger kilometers (million), Total",
+          "published_at": "2025-03-26"
+        },
+        "load_factor": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602068.pdf#page=41",
+          "title": "China Southern Airlines Company Limited — 2024 Annual Results",
+          "locator": "PDF p. 41, Group Operating Data Summary, 2023 column, Passenger load factor (RPK/ASK), Average",
+          "published_at": "2025-03-26"
+        },
+        "fleet_size": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0327/2024032702615.pdf#page=6",
+          "title": "China Southern Airlines Company Limited — 2023 Corporate Social Responsibility Report",
+          "locator": "PDF p. 6, About Us, Fleet size at the end of 2023, Total aircraft in operation",
+          "published_at": "2024-03-27"
+        }
+      },
+      "definitions": {
+        "passengers": "Passengers carried, reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent.",
+        "fleet_size": "Passenger and cargo transport aircraft operated by the Group at 31 December."
+      },
+      "values": {
+        "passengers": 142201090,
+        "capacity_ask": 316217460000,
+        "traffic_rpk": 246947230000,
+        "load_factor": 78.09,
+        "fleet_size": 908
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "China Southern Airlines Company Limited and its consolidated subsidiaries, IFRS Accounting Standards",
+      "scope_key": "china-southern-ifrs-group",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=1",
+        "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+        "locator": "PDF p. 1, IFRS consolidated income statement, 2024 column (RMB million), Total operating revenue",
+        "published_at": "2026-03-30"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2024 column (RMB million), Operating profit after Other net income",
+          "published_at": "2026-03-30"
+        },
+        "operating_margin": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=1",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 1, pp. 1–2 total, IFRS 2024 column, operating profit 8,327 ÷ total operating revenue 174,224 × 100",
+          "published_at": "2026-03-30"
+        },
+        "net_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2024 column (RMB million), Profit/(loss) for the year before shareholder/non-controlling attribution",
+          "published_at": "2026-03-30"
+        },
+        "operating_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2024 column (RMB million), Total operating expenses",
+          "published_at": "2026-03-30"
+        },
+        "fuel_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=11",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 11, IFRS Note 5, Flight operation expenses, 2024 column (RMB million), Jet fuel costs",
+          "published_at": "2026-03-30"
+        }
+      },
+      "definitions": {
+        "revenue": "Consolidated total operating revenue as reported, converted from millions to currency units.",
+        "operating_profit": "Reported IFRS consolidated operating profit including separately presented Other net income.",
+        "operating_margin": "Reported IFRS operating profit including Other net income divided by total operating revenue × 100.",
+        "net_profit": "IFRS consolidated profit or loss for the year before allocation to equity shareholders and non-controlling interests.",
+        "operating_expense": "IFRS consolidated total operating expenses, shown as a positive cost, before separately presented Other net income.",
+        "fuel_expense": "Consolidated jet fuel costs within flight operation expenses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 174224000000,
+        "operating_profit": 8327000000,
+        "operating_margin": 4.779479291027642,
+        "net_profit": 25000000,
+        "operating_expense": 171806000000,
+        "fuel_expense": 54989000000
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-operating-profit-incl-other-net-income",
+        "operating_margin": "airline-operating-profit-incl-other-net-income",
+        "net_profit": "airline-consolidated-total-net-profit"
+      }
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "China Southern Group consolidated operating statistics",
+      "scope_key": "china-southern-group-operations",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=24",
+        "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+        "locator": "PDF p. 24, Group Operating Data Summary, 2024 column, Passengers carried (thousand), Total",
+        "published_at": "2026-03-30"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=25",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 25, Group Operating Data Summary, 2024 column, Available seat kilometres (million), Total",
+          "published_at": "2026-03-30"
+        },
+        "traffic_rpk": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=24",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 24, Group Operating Data Summary, 2024 column, Revenue passenger kilometers (million), Total",
+          "published_at": "2026-03-30"
+        },
+        "load_factor": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=26",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 26, Group Operating Data Summary, 2024 column, Passenger load factor (RPK/ASK), Average",
+          "published_at": "2026-03-30"
+        },
+        "fleet_size": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042503231.pdf#page=6",
+          "title": "China Southern Airlines Company Limited — Annual Report 2024",
+          "locator": "PDF p. 6, Corporate Profile, Group operated passenger and cargo transport aircraft at the end of the reporting period",
+          "published_at": "2025-04-25"
+        }
+      },
+      "definitions": {
+        "passengers": "Passengers carried, reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent.",
+        "fleet_size": "Passenger and cargo transport aircraft operated by the Group at 31 December."
+      },
+      "values": {
+        "passengers": 164732050,
+        "capacity_ask": 362609040000,
+        "traffic_rpk": 305965930000,
+        "load_factor": 84.38,
+        "fleet_size": 917
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "China Southern Airlines Company Limited and its consolidated subsidiaries, IFRS Accounting Standards",
+      "scope_key": "china-southern-ifrs-group",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=1",
+        "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+        "locator": "PDF p. 1, IFRS consolidated income statement, 2025 column (RMB million), Total operating revenue",
+        "published_at": "2026-03-30"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2025 column (RMB million), Operating profit after Other net income",
+          "published_at": "2026-03-30"
+        },
+        "operating_margin": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=1",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 1, pp. 1–2 total, IFRS 2025 column, operating profit 9,583 ÷ total operating revenue 182,256 × 100",
+          "published_at": "2026-03-30"
+        },
+        "net_profit": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2025 column (RMB million), Profit/(loss) for the year before shareholder/non-controlling attribution",
+          "published_at": "2026-03-30"
+        },
+        "operating_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=2",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 2, IFRS consolidated income statement, 2025 column (RMB million), Total operating expenses",
+          "published_at": "2026-03-30"
+        },
+        "fuel_expense": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=11",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 11, IFRS Note 5, Flight operation expenses, 2025 column (RMB million), Jet fuel costs",
+          "published_at": "2026-03-30"
+        }
+      },
+      "definitions": {
+        "revenue": "Consolidated total operating revenue as reported, converted from millions to currency units.",
+        "operating_profit": "Reported IFRS consolidated operating profit including separately presented Other net income.",
+        "operating_margin": "Reported IFRS operating profit including Other net income divided by total operating revenue × 100.",
+        "net_profit": "IFRS consolidated profit or loss for the year before allocation to equity shareholders and non-controlling interests.",
+        "operating_expense": "IFRS consolidated total operating expenses, shown as a positive cost, before separately presented Other net income.",
+        "fuel_expense": "Consolidated jet fuel costs within flight operation expenses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 182256000000,
+        "operating_profit": 9583000000,
+        "operating_margin": 5.257988763058555,
+        "net_profit": 2683000000,
+        "operating_expense": 176965000000,
+        "fuel_expense": 52526000000
+      },
+      "currency": "CNY",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "operating_profit": "airline-operating-profit-incl-other-net-income",
+        "operating_margin": "airline-operating-profit-incl-other-net-income",
+        "net_profit": "airline-consolidated-total-net-profit"
+      }
+    },
+    {
+      "slug": "china-southern-airlines",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "China Southern Group consolidated operating statistics",
+      "scope_key": "china-southern-group-operations",
+      "source": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=24",
+        "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+        "locator": "PDF p. 24, Group Operating Data Summary, 2025 column, Passengers carried (thousand), Total",
+        "published_at": "2026-03-30"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=25",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 25, Group Operating Data Summary, 2025 column, Available seat kilometres (million), Total",
+          "published_at": "2026-03-30"
+        },
+        "traffic_rpk": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=24",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 24, Group Operating Data Summary, 2025 column, Revenue passenger kilometers (million), Total",
+          "published_at": "2026-03-30"
+        },
+        "load_factor": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003754.pdf#page=26",
+          "title": "China Southern Airlines Company Limited — 2025 Annual Results",
+          "locator": "PDF p. 26, Group Operating Data Summary, 2025 column, Passenger load factor (RPK/ASK), Average",
+          "published_at": "2026-03-30"
+        },
+        "fleet_size": {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701655.pdf#page=6",
+          "title": "China Southern Airlines Company Limited — Annual Report 2025",
+          "locator": "PDF p. 6, Corporate Profile, Group operated passenger and cargo transport aircraft at the end of the reporting period",
+          "published_at": "2026-04-27"
+        }
+      },
+      "definitions": {
+        "passengers": "Passengers carried, reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent.",
+        "fleet_size": "Passenger and cargo transport aircraft operated by the Group at 31 December."
+      },
+      "values": {
+        "passengers": 173731170,
+        "capacity_ask": 386429360000,
+        "traffic_rpk": 331305730000,
+        "load_factor": 85.74,
+        "fleet_size": 972
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "scope_key": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+        "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), Total revenue",
+        "published_at": "2025-04-07"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+          "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), Operating profit after non-recurring items",
+          "published_at": "2025-04-07"
+        },
+        "operating_margin": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+          "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), reported operating profit 15,125 ÷ total revenue 94,485 × 100",
+          "published_at": "2025-04-07"
+        },
+        "net_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+          "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), profit attribution, 9,067 ordinary + 722 preference shareholders of the Cathay Group",
+          "published_at": "2025-04-07"
+        },
+        "operating_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+          "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), Operating expenses",
+          "published_at": "2025-04-07"
+        },
+        "fuel_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2024_cx_annual_report_en.pdf#page=77",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2024",
+          "locator": "PDF p. 77, Consolidated Statement of Profit or Loss, 2023 column (HK$M), Fuel, including hedging (losses)/gains",
+          "published_at": "2025-04-07"
+        }
+      },
+      "definitions": {
+        "revenue": "Cathay Group consolidated total revenue across passenger services, cargo services, other services and recoveries, in HKD.",
+        "operating_profit": "Cathay Group consolidated operating profit after reported gains on deemed partial disposals and net reversal of impairment and other gains or charges.",
+        "operating_margin": "Reported Cathay Group operating profit after non-recurring items divided by total revenue × 100.",
+        "net_profit": "Consolidated profit attributable to ordinary and preference shareholders of the Cathay Group. Excludes results attributable to non-controlling interests.",
+        "operating_expense": "Operating expenses in the consolidated income statement, before net finance charges and separately presented non-recurring items. Shown as a positive cost.",
+        "fuel_expense": "Consolidated fuel expense including hedging gains or losses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 94485000000,
+        "operating_profit": 15125000000,
+        "operating_margin": 16.00783193099434,
+        "net_profit": 9789000000,
+        "operating_expense": 81486000000,
+        "fuel_expense": 24989000000
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "net_profit": "airline-parent-shareholders-net-profit",
+        "operating_profit": "airline-operating-profit-after-nonrecurring",
+        "operating_margin": "airline-operating-profit-after-nonrecurring"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Cathay Pacific passenger airline operation, excluding HK Express and other Cathay Group businesses",
+      "scope_key": "cathay-pacific-operator",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2023 column, Revenue passengers carried (thousands)",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2023 column, Available seat kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "traffic_rpk": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2023 column, Revenue passenger kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "load_factor": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2023 column, Passenger load factor (%)",
+          "published_at": "2026-04-09"
+        }
+      },
+      "definitions": {
+        "passengers": "Revenue passengers carried by Cathay Pacific Airways, excluding HK Express, as reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent."
+      },
+      "values": {
+        "passengers": 17985000,
+        "capacity_ask": 85607000000,
+        "traffic_rpk": 73342000000,
+        "load_factor": 85.7
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "scope": "Cathay Pacific Airways year-end fleet, including freighters and excluding HK Express",
+      "scope_key": "cathay-pacific-operating-fleet",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, Fleet profile, The Company, 2023 column, Total",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {},
+      "definitions": {
+        "fleet_size": "Total aircraft in the Cathay Pacific Airways fleet profile at 31 December, including the operator’s freighters and excluding HK Express."
+      },
+      "values": {
+        "fleet_size": 181
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "scope_key": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), Total revenue",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), Operating profit after non-recurring items",
+          "published_at": "2026-04-09"
+        },
+        "operating_margin": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), reported operating profit 13,928 ÷ total revenue 104,371 × 100",
+          "published_at": "2026-04-09"
+        },
+        "net_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), profit attribution, 9,607 ordinary + 281 preference shareholders of the Cathay Group",
+          "published_at": "2026-04-09"
+        },
+        "operating_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), Operating expenses",
+          "published_at": "2026-04-09"
+        },
+        "fuel_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2024 column (HK$M), Fuel, including hedging (losses)/gains",
+          "published_at": "2026-04-09"
+        }
+      },
+      "definitions": {
+        "revenue": "Cathay Group consolidated total revenue across passenger services, cargo services, other services and recoveries, in HKD.",
+        "operating_profit": "Cathay Group consolidated operating profit after reported gains on deemed partial disposals and net reversal of impairment and other gains or charges.",
+        "operating_margin": "Reported Cathay Group operating profit after non-recurring items divided by total revenue × 100.",
+        "net_profit": "Consolidated profit attributable to ordinary and preference shareholders of the Cathay Group. Excludes results attributable to non-controlling interests.",
+        "operating_expense": "Operating expenses in the consolidated income statement, before net finance charges and separately presented non-recurring items. Shown as a positive cost.",
+        "fuel_expense": "Consolidated fuel expense including hedging gains or losses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 104371000000,
+        "operating_profit": 13928000000,
+        "operating_margin": 13.344703030535301,
+        "net_profit": 9888000000,
+        "operating_expense": 91194000000,
+        "fuel_expense": 28260000000
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "net_profit": "airline-parent-shareholders-net-profit",
+        "operating_profit": "airline-operating-profit-after-nonrecurring",
+        "operating_margin": "airline-operating-profit-after-nonrecurring"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Cathay Pacific passenger airline operation, excluding HK Express and other Cathay Group businesses",
+      "scope_key": "cathay-pacific-operator",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2024 column, Revenue passengers carried (thousands)",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2024 column, Available seat kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "traffic_rpk": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2024 column, Revenue passenger kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "load_factor": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2024 column, Passenger load factor (%)",
+          "published_at": "2026-04-09"
+        }
+      },
+      "definitions": {
+        "passengers": "Revenue passengers carried by Cathay Pacific Airways, excluding HK Express, as reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent."
+      },
+      "values": {
+        "passengers": 22827000,
+        "capacity_ask": 111789000000,
+        "traffic_rpk": 93016000000,
+        "load_factor": 83.2
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "scope": "Cathay Pacific Airways year-end fleet, including freighters and excluding HK Express",
+      "scope_key": "cathay-pacific-operating-fleet",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, Fleet profile, The Company, 2024 column, Total",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {},
+      "definitions": {
+        "fleet_size": "Total aircraft in the Cathay Pacific Airways fleet profile at 31 December, including the operator’s freighters and excluding HK Express."
+      },
+      "values": {
+        "fleet_size": 180
+      },
+      "benchmark_groups": {}
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "scope_key": "Consolidated Cathay Group, including airlines, subsidiaries and associates per disclosure",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), Total revenue",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {
+        "operating_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), Operating profit after non-recurring items",
+          "published_at": "2026-04-09"
+        },
+        "operating_margin": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), reported operating profit 14,458 ÷ total revenue 116,766 × 100",
+          "published_at": "2026-04-09"
+        },
+        "net_profit": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), profit attribution, 10,828 ordinary + 0 preference shareholders of the Cathay Group",
+          "published_at": "2026-04-09"
+        },
+        "operating_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), Operating expenses",
+          "published_at": "2026-04-09"
+        },
+        "fuel_expense": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=85",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 85, Consolidated Statement of Profit or Loss, 2025 column (HK$M), Fuel, including hedging (losses)/gains",
+          "published_at": "2026-04-09"
+        }
+      },
+      "definitions": {
+        "revenue": "Cathay Group consolidated total revenue across passenger services, cargo services, other services and recoveries, in HKD.",
+        "operating_profit": "Cathay Group consolidated operating profit after reported gains on deemed partial disposals and net reversal of impairment and other gains or charges.",
+        "operating_margin": "Reported Cathay Group operating profit after non-recurring items divided by total revenue × 100.",
+        "net_profit": "Consolidated profit attributable to ordinary and preference shareholders of the Cathay Group. Excludes results attributable to non-controlling interests.",
+        "operating_expense": "Operating expenses in the consolidated income statement, before net finance charges and separately presented non-recurring items. Shown as a positive cost.",
+        "fuel_expense": "Consolidated fuel expense including hedging gains or losses, shown as a positive cost."
+      },
+      "values": {
+        "revenue": 116766000000,
+        "operating_profit": 14458000000,
+        "operating_margin": 12.382029015295547,
+        "net_profit": 10828000000,
+        "operating_expense": 102693000000,
+        "fuel_expense": 31344000000
+      },
+      "currency": "HKD",
+      "benchmark_groups": {
+        "revenue": "airline-group",
+        "net_profit": "airline-parent-shareholders-net-profit",
+        "operating_profit": "airline-operating-profit-after-nonrecurring",
+        "operating_margin": "airline-operating-profit-after-nonrecurring"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Cathay Pacific passenger airline operation, excluding HK Express and other Cathay Group businesses",
+      "scope_key": "cathay-pacific-operator",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2025 column, Revenue passengers carried (thousands)",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {
+        "capacity_ask": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2025 column, Available seat kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "traffic_rpk": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2025 column, Revenue passenger kilometres (million)",
+          "published_at": "2026-04-09"
+        },
+        "load_factor": {
+          "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+          "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+          "locator": "PDF p. 154, Statistics, The Company’s operating summary, 2025 column, Passenger load factor (%)",
+          "published_at": "2026-04-09"
+        }
+      },
+      "definitions": {
+        "passengers": "Revenue passengers carried by Cathay Pacific Airways, excluding HK Express, as reported in thousands and converted to individual passengers.",
+        "capacity_ask": "Total available passenger seat kilometres, reported in millions and converted to individual seat kilometres.",
+        "traffic_rpk": "Total revenue passenger kilometres, reported in millions and converted to individual passenger kilometres.",
+        "load_factor": "Reported passenger-distance load factor (RPK / ASK), in percent."
+      },
+      "values": {
+        "passengers": 28871000,
+        "capacity_ask": 140681000000,
+        "traffic_rpk": 119875000000,
+        "load_factor": 85.2
+      },
+      "benchmark_groups": {
+        "load_factor": "passenger-distance-load"
+      }
+    },
+    {
+      "slug": "cathay-pacific",
+      "period": "year",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "scope": "Cathay Pacific Airways year-end fleet, including freighters and excluding HK Express",
+      "scope_key": "cathay-pacific-operating-fleet",
+      "source": {
+        "url": "https://www.cathaypacific.com/content/dam/cx/about-us/investor-relations/interim-annual-reports/en/2025_cx_annual_report_en.pdf#page=154",
+        "title": "Cathay Pacific Airways Limited — Annual Report 2025",
+        "locator": "PDF p. 154, Statistics, Fleet profile, The Company, 2025 column, Total",
+        "published_at": "2026-04-09"
+      },
+      "metric_sources": {},
+      "definitions": {
+        "fleet_size": "Total aircraft in the Cathay Pacific Airways fleet profile at 31 December, including the operator’s freighters and excluding HK Express."
+      },
+      "values": {
+        "fleet_size": 179
+      },
+      "benchmark_groups": {}
+    }
+  ]
+}

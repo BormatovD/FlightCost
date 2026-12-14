@@ -1,0 +1,315 @@
+{
+  "icao": "SKAR",
+  "valid_from": "2026-02-02",
+  "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+  "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+  "publisher": "Unidad Administrativa Especial de Aeronáutica Civil",
+  "partial": true,
+  "map_node": "src_airport_tariff",
+  "checked_at": "2026-12-05",
+  "icao_note": "El Eden Airport (AXM, SKAR).",
+  "rules": [
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 15000,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          0,
+          2.5
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 23500,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          2.5,
+          5
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 30900,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 80300,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 129700,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 204800,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          30,
+          50
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 245600,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          50,
+          75
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_movement",
+      "rate": 613300,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          75,
+          100
+        ]
+      }
+    },
+    {
+      "code": "landing",
+      "events": "landing",
+      "currency": "COP",
+      "valid_from": "2026-02-02",
+      "valid_to": "2027-01-01",
+      "source": "Aerocivil, Resolución 00199 de 2026, Diario Oficial 53.386 pp. 33–35",
+      "source_url": "https://www.aerocivil.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idHash=8SEu5-Q-cjKjvexNyn7N8TpJZ3pYN0s4PQ",
+      "date_evidence": {
+        "date": "2026-02-02",
+        "url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+        "where": "Diario Oficial Nº 53.386 2 febrero 2026, p. 35, Artículo 20.",
+        "quote": "La presente resolución entrará en vigencia a partir de la fecha de su publicación."
+      },
+      "source_note": "Aerocivil, категория B. Базовое право на использование аэродрома для внутренних рейсов колумбийских воздушных судов. Применяется опубликованная таблица в COP.",
+      "base": "per_mass",
+      "rate": 4000,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          100,
+          650
+        ]
+      },
+      "mass_basis": "mtow",
+      "rate_unit": "tonne"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml",
+      "where": "Edición 53.386, 02/02/2026, p. 33 arts. 1–2 and p. 35 arts. 19–20."
+    },
+    {
+      "source_url": "https://eaip-colombia.atnaerocivil.gov.co/eaip/A%2073-26_2026_10_01/eAIP/GEN%204.1-es-CO.html",
+      "where": "AIRAC A73/26 GEN 4.1, official cross-reference to Resolución 00199."
+    },
+    {
+      "source_url": "https://eaip-colombia.atnaerocivil.gov.co/eaip/A%2073-26_2026_10_01/eAIP/AD%202%20SKAR%20-%20ARMENIA%20-%20EL%20EDEN-es-CO.html",
+      "where": "Aerocivil airport administration in current eAIP AD 2 or Aerocivil entity directory."
+    },
+    {
+      "source_url": "https://www.avianca.com/es_us/vuelos-desde-bogota-a-armenia",
+      "where": "Colombian airline's regular public passenger route."
+    }
+  ],
+  "doubts": [
+    "Включена базовая плата по статье 2 за внутренний коммерческий рейс колумбийского воздушного судна. Ночная надбавка, стоянка, плата за навигационное обслуживание, инфраструктурные и пассажирские сборы вне покрытия.",
+    "Ставки опубликованы на 2026 год. Числовые строки действуют с публикации решения в Diario Oficial 2 февраля."
+  ],
+  "unpriced": [
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Тариф за пределами этого пакета."
+    },
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

@@ -1,0 +1,3842 @@
+{
+  "icao": "LFBO",
+  "valid_from": "2026-05-01",
+  "map_node": "src_airport_tariff",
+  "source": "Aéroport Toulouse-Blagnac – published airport tariff",
+  "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf",
+  "publisher": "Aéroport Toulouse-Blagnac",
+  "checked_at": "2026-12-05",
+  "icao_note": "Toulouse Blagnac (LFBO)",
+  "rules": [
+    {
+      "code": "landing",
+      "rate": 63.658,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.7,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 67.844,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.78,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 117.236,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.14,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 474.558,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 9.17,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 111.4015,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.225,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 118.727,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.615,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 205.163,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.495,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 830.4765,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 16.0475,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 111.4015,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.225,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 118.727,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.615,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 205.163,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 12.495,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 830.4765,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 16.0475,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 1,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 53.6546,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.59,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 57.1828,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.186,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 98.8132,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.018,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 399.9846,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.729,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 94.1229,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.035,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 100.3122,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.589,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 173.3418,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 10.557,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 701.6679,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 13.5585,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 94.1229,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 1.035,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 100.3122,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.589,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 173.3418,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 10.557,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 701.6679,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 13.5585,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 2,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 46.3794,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.51,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 49.4292,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.754,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 85.4148,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.202,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 345.7494,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.681,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 81.3913,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.895,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 86.7434,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.833,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 149.8946,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 9.129,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 606.7563,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 11.7245,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 81.3913,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.895,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 86.7434,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.833,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 149.8946,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 9.129,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 606.7563,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 11.7245,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 3,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 40.4683,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.445,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 43.1294,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.403,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 74.5286,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.539,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 301.6833,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.8295,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 70.9332,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.78,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 75.5976,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.212,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 130.6344,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.956,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 528.7932,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 10.218,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 70.9332,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.78,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 75.5976,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 4.212,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 130.6344,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 7.956,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 528.7932,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 10.218,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": 4,
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 35.4666,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.39,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 37.7988,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 2.106,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 65.3172,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.978,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 264.3966,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 5.109,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          359,
+          1319
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 62.2939,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.685,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 66.3902,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.699,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 114.7238,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.987,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 464.3889,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 8.9735,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          -1,
+          359
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 62.2939,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 0.685,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          6,
+          12
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 6,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 66.3902,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 3.699,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          12,
+          25
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 12,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 114.7238,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 6.987,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          25,
+          75
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 25,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 464.3889,
+      "base": "per_movement",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    },
+    {
+      "code": "landing",
+      "rate": 8.9735,
+      "base": "per_mass",
+      "when": {
+        "carrier_type": "passenger",
+        "revenue_landing": true,
+        "noise_cat": [
+          4,
+          6
+        ],
+        "arrival_local_minute": [
+          1319,
+          1439
+        ],
+        "mtow_t": [
+          75,
+          1000
+        ]
+      },
+      "currency": "EUR",
+      "events": "landing",
+      "mass_basis": "mtow",
+      "rate_unit": "tonne",
+      "round_mass": "ceil_unit",
+      "threshold": 75,
+      "source": "§2.1 Redevance d’atterrissage",
+      "source_url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=8",
+      "source_note": "Includes lighting. Local landing time and published acoustic group required; groups 5–6 are identical.",
+      "date_evidence": {
+        "date": "2026-05-01",
+        "url": "https://www.toulouse.aeroport.fr/sites/default/files/2026-08/Redevances_Aero_2026_FR.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "Applicables à compter du 1er mai 2026"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

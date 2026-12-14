@@ -1,0 +1,153 @@
+{
+  "icao": "MMVA",
+  "valid_from": "2026-06-01",
+  "source": "Grupo Aeroportuario del Sureste — ASUR, Tabla Tarifas de Servicios Aeroportuarios, Servicio de Revisión a los Pasajeros y su Equipaje de Mano (VSA, MMVA)",
+  "source_url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+  "publisher": "Grupo Aeroportuario del Sureste — ASUR",
+  "checked_at": "2026-12-05",
+  "map_node": "src_airport_tariff",
+  "partial": true,
+  "icao_note": "Carlos Rovirosa Pérez International Airport (VSA, MMVA). Операторский сбор за досмотр.",
+  "doubts": [
+    "Ставки в MXN без IVA. Сбор за досмотр выставляется перевозчику по числу облагаемых вылетающих пассажиров.",
+    "Указывается только подтверждённое число вылетающих начальных пассажиров, к которым применён этот сбор.",
+    "Терминальный сбор TUA относится к билету.",
+    "Оператор подтверждает, что сбор за досмотр взимается с перевозчика; надбавка в нерабочее время составляет 100% и требует явного указания режима."
+  ],
+  "rules": [
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario del Sureste — ASUR, Tabla Tarifas de Servicios Aeroportuarios, Servicio de Revisión a los Pasajeros y su Equipaje de Mano (VSA, MMVA)",
+      "source_url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+      "valid_from": "2026-06-01",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+        "where": "Заголовок таблицы служб аэропорта",
+        "quote": "VIGENTES A PARTIR DEL 01 DE JUNIO DE 2026"
+      },
+      "rate": 7.35,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "off_hours_use": false
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Nacional). В обычные часы работы. MXN за каждого облагаемого пассажира без IVA. Указывается только подтверждённое число вылетающих начальных пассажиров, к которым применён этот сбор. Применяется к числу, указанному в pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario del Sureste — ASUR, Tabla Tarifas de Servicios Aeroportuarios, Servicio de Revisión a los Pasajeros y su Equipaje de Mano (VSA, MMVA)",
+      "source_url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+      "valid_from": "2026-06-01",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+        "where": "Заголовок таблицы служб аэропорта",
+        "quote": "VIGENTES A PARTIR DEL 01 DE JUNIO DE 2026"
+      },
+      "rate": 14.7,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": "domestic",
+        "off_hours_use": true
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Nacional). Вне обычных часов работы. MXN за каждого облагаемого пассажира без IVA. Указывается только подтверждённое число вылетающих начальных пассажиров, к которым применён этот сбор. Применяется к числу, указанному в pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario del Sureste — ASUR, Tabla Tarifas de Servicios Aeroportuarios, Servicio de Revisión a los Pasajeros y su Equipaje de Mano (VSA, MMVA)",
+      "source_url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+      "valid_from": "2026-06-01",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+        "where": "Заголовок таблицы служб аэропорта",
+        "quote": "VIGENTES A PARTIR DEL 01 DE JUNIO DE 2026"
+      },
+      "rate": 8.4,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "off_hours_use": false
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Internacional). В обычные часы работы. MXN за каждого облагаемого пассажира без IVA. Указывается только подтверждённое число вылетающих начальных пассажиров, к которым применён этот сбор. Применяется к числу, указанному в pfc_pax."
+    },
+    {
+      "code": "security",
+      "base": "per_quantity",
+      "quantity_key": "pfc_pax",
+      "quantity_unit": 1,
+      "currency": "MXN",
+      "events": "takeoff",
+      "source": "Grupo Aeroportuario del Sureste — ASUR, Tabla Tarifas de Servicios Aeroportuarios, Servicio de Revisión a los Pasajeros y su Equipaje de Mano (VSA, MMVA)",
+      "source_url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+      "valid_from": "2026-06-01",
+      "date_evidence": {
+        "date": "2026-06-01",
+        "url": "https://sidofqa.segob.gob.mx/notas/docFuente/5789968",
+        "where": "Заголовок таблицы служб аэропорта",
+        "quote": "VIGENTES A PARTIR DEL 01 DE JUNIO DE 2026"
+      },
+      "rate": 16.8,
+      "when": {
+        "carrier_type": "passenger",
+        "pax_type": "local",
+        "flight": [
+          "INTL",
+          "EEA"
+        ],
+        "off_hours_use": true
+      },
+      "source_note": "Досмотр пассажиров и ручной клади (Internacional). Вне обычных часов работы. MXN за каждого облагаемого пассажира без IVA. Указывается только подтверждённое число вылетающих начальных пассажиров, к которым применён этот сбор. Применяется к числу, указанному в pfc_pax."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1123452/000110465926044448/asurb-20251231x20f.htm",
+      "where": "Item 4, Aircraft Landing and Parking Charges; Airport Security Charges"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила посадки для сценария."
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила стоянки для сценария."
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Для расчёта досмотра укажите подтверждённое число облагаемых пассажиров и, где требуется, режим работы аэропорта."
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Нет подтверждённого правила обслуживания маломобильных пассажиров для сценария."
+    }
+  ]
+}

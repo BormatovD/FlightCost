@@ -1,0 +1,113 @@
+{
+  "icao": "VAPO",
+  "valid_from": "2026-10-01",
+  "source": "AERA 45/2021-22, Annexure I, pp. 189–190, first paid block. Extended by 26/2025-26 and 19/2026-27",
+  "source_url": "https://www.aera.gov.in/uploads/airports/16479573287193.pdf",
+  "partial": true,
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0,
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "currency": "INR",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          77.5,
+          78.49999999999999
+        ],
+        "park_h": [
+          2,
+          2.4999999999999996
+        ]
+      },
+      "source_note": "Annexure I, стр. 189–190, первый платный блок: MTOW и время к ближайшим тонне/часу. 78 т, 0 округлённого платного часа × 431,80 INR, итог блока округлён к рупии. park_h задан фактически на позиции без руления. Ровные половины исключены.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 432,
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "currency": "INR",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          77.5,
+          78.49999999999999
+        ],
+        "park_h": [
+          2.5,
+          3.4999999999999996
+        ]
+      },
+      "source_note": "Annexure I, стр. 189–190, первый платный блок: MTOW и время к ближайшим тонне/часу. 78 т, 1 округлённого платного часа × 431,80 INR, итог блока округлён к рупии. park_h задан фактически на позиции без руления. Ровные половины исключены.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "rate": 864,
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "currency": "INR",
+      "when": {
+        "parking_chargeable": true,
+        "mtow_t": [
+          77.5,
+          78.49999999999999
+        ],
+        "park_h": [
+          3.5,
+          4
+        ]
+      },
+      "source_note": "Annexure I, стр. 189–190, первый платный блок: MTOW и время к ближайшим тонне/часу. 78 т, 2 округлённого платного часа × 431,80 INR, итог блока округлён к рупии. park_h задан фактически на позиции без руления. Ровные половины исключены.",
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "reason": "Посадку выставляет Indian Air Force. Для неё сохраняется региональная оценка.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "parking",
+      "reason": "Для другой MTOW, длительности или непроверенной применимости сохраняется региональная оценка стоянки.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "passenger",
+      "reason": "Точная эксплуатационная пассажирская статья в этой подвыборке отсутствует.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "security",
+      "reason": "Точная эксплуатационная статья досмотра в этой подвыборке отсутствует.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    },
+    {
+      "code": "prm",
+      "reason": "Точная эксплуатационная статья PRM в этой подвыборке отсутствует.",
+      "estimate": true,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-04-01"
+    }
+  ],
+  "review_sources": [
+    "https://www.aai.aero/sites/default/files/TARIFF%20CHARGES%20APPLICABLE%20FROM%2001.04.2026.pdf",
+    "https://aera.gov.in/uploads/airports/17900810069466.pdf"
+  ]
+}

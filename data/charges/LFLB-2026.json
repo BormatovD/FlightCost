@@ -1,0 +1,132 @@
+{
+  "icao": "LFLB",
+  "valid_from": "2026-12-01",
+  "map_node": "src_airport_tariff",
+  "source": "SEACA / VINCI Airports – published airport tariff",
+  "source_url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf",
+  "publisher": "SEACA / VINCI Airports",
+  "checked_at": "2026-12-05",
+  "icao_note": "Chambéry Savoie Mont Blanc (LFLB)",
+  "rules": [
+    {
+      "code": "parking",
+      "rate": 0.46,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 1,
+      "round_mtow": "ceil_tonne",
+      "valid_to": "2026-12-12",
+      "source": "§6.2–6.4 Stationnement commercial",
+      "source_url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=11",
+      "source_note": "Per started hour after the first free hour on a normal non-AOT stand, rounded-up MTOW. Operator states +100% 12 Dec 2026 through 4 Apr 2027.",
+      "date_evidence": {
+        "date": "2026-12-01",
+        "url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=1",
+        "where": "Effective date of the currently published airport operator tariff",
+        "quote": "À partir du 1er décembre 2026"
+      }
+    },
+    {
+      "code": "parking",
+      "rate": 0.92,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 1,
+      "round_mtow": "ceil_tonne",
+      "valid_from": "2026-12-12",
+      "valid_to": "2027-04-05",
+      "source": "§6.2–6.4 Stationnement commercial",
+      "source_url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=11",
+      "source_note": "Per started hour after the first free hour on a normal non-AOT stand, rounded-up MTOW. Operator states +100% 12 Dec 2026 through 4 Apr 2027.",
+      "date_evidence": {
+        "date": "2026-12-12",
+        "url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=11",
+        "where": "§6.4 parking winter uplift",
+        "quote": "du 12 décembre 2026 au 4 avril 2027 inclus"
+      }
+    },
+    {
+      "code": "parking",
+      "rate": 0.46,
+      "base": "per_tonne_hour_above",
+      "when": {
+        "carrier_type": "passenger",
+        "mtow_t": [
+          6,
+          1000
+        ],
+        "parking_standard_rate": true
+      },
+      "currency": "EUR",
+      "events": "turnaround",
+      "threshold": 1,
+      "round_mtow": "ceil_tonne",
+      "valid_from": "2027-04-05",
+      "source": "§6.2–6.4 Stationnement commercial",
+      "source_url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=11",
+      "source_note": "Per started hour after the first free hour on a normal non-AOT stand, rounded-up MTOW. Operator states +100% 12 Dec 2026 through 4 Apr 2027.",
+      "date_evidence": {
+        "date": "2027-04-05",
+        "url": "https://www.chambery-airport.com/sites/default/files/CMF_Redevance%20a%C3%A9roportuaire_26-27_V6.pdf#page=11",
+        "where": "§6.4 parking winter uplift",
+        "quote": "du 12 décembre 2026 au 4 avril 2027 inclus"
+      }
+    }
+  ],
+  "partial": true,
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}

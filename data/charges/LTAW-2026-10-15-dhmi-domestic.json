@@ -1,0 +1,251 @@
+{
+  "icao": "LTAW",
+  "valid_from": "2026-10-15",
+  "checked_at": "2026-12-05",
+  "partial": true,
+  "source": "DHMİ Standard Domestic Airfield Charges, Tokat, 2026 Rev.02 and 2027",
+  "publisher": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü",
+  "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf",
+  "map_node": "src_airport_tariff",
+  "rules": [
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2026-10-15",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=8",
+      "date_evidence": {
+        "date": "2026-10-15",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "15/10/2026’dan itibaren yürürlüğe girer"
+      },
+      "valid_to": "2027-01-01",
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "rate": 20.7,
+      "minimum": 414.0,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          2,
+          650
+        ]
+      },
+      "source_note": "DHMİ, §2(a) B и §3(a), группа 2. Внутренняя посадка; неполная тонна округляется вверх, расчётная масса минимум 20 т."
+    },
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2026-10-15",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=9",
+      "date_evidence": {
+        "date": "2026-10-15",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "15/10/2026’dan itibaren yürürlüğe girer"
+      },
+      "valid_to": "2027-01-01",
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 0.0,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          2,
+          650
+        ],
+        "park_h": [
+          -1,
+          2
+        ]
+      },
+      "requires_parking_duration": true,
+      "source_note": "DHMİ §3(b): до 2 ч включительно стоянка не оплачивается."
+    },
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2026-10-15",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=8",
+      "date_evidence": {
+        "date": "2026-10-15",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/130/2026%20DHM%C4%B0%20%C3%9Ccret%20Tarifeleri%20Rev-02.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "15/10/2026’dan itibaren yürürlüğe girer"
+      },
+      "valid_to": "2027-01-01",
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 5.2,
+      "minimum": 104.0,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          2,
+          650
+        ],
+        "park_h": [
+          2,
+          24
+        ]
+      },
+      "requires_parking_duration": true,
+      "source_note": "DHMİ, §2(a) C и §3(a–b), группа 2. Свыше 2 ч применяется ставка за первые сутки, масса округляется вверх."
+    },
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2027-01-01",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=8",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "01/01/2027’den itibaren yürürlüğe girer"
+      },
+      "code": "landing",
+      "base": "per_tonne_mtow",
+      "events": "landing",
+      "rate": 27.16,
+      "minimum": 543.2,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          3,
+          650
+        ]
+      },
+      "source_note": "DHMİ, §2(a) B и §3(a), группа 2. Внутренняя посадка; неполная тонна округляется вверх, расчётная масса минимум 20 т."
+    },
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2027-01-01",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=9",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "01/01/2027’den itibaren yürürlüğe girer"
+      },
+      "code": "parking",
+      "base": "per_turnaround",
+      "events": "turnaround",
+      "rate": 0.0,
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          3,
+          650
+        ],
+        "park_h": [
+          -1,
+          2
+        ]
+      },
+      "requires_parking_duration": true,
+      "source_note": "DHMİ §3(b): до 2 ч включительно стоянка не оплачивается."
+    },
+    {
+      "currency": "TRY",
+      "certainty": "exact",
+      "valid_from": "2027-01-01",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=8",
+      "date_evidence": {
+        "date": "2027-01-01",
+        "url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=2",
+        "where": "Дата на странице введения официального прейскуранта DHMİ.",
+        "quote": "01/01/2027’den itibaren yürürlüğe girer"
+      },
+      "code": "parking",
+      "base": "per_tonne_mtow",
+      "events": "turnaround",
+      "rate": 6.82,
+      "minimum": 136.4,
+      "round_mtow": "ceil_tonne",
+      "when": {
+        "flight": "domestic",
+        "operator": "national",
+        "return_technical": false,
+        "mtow_t": [
+          3,
+          650
+        ],
+        "park_h": [
+          2,
+          24
+        ]
+      },
+      "requires_parking_duration": true,
+      "source_note": "DHMİ, §2(a) C и §3(a–b), группа 2. Свыше 2 ч применяется ставка за первые сутки, масса округляется вверх."
+    }
+  ],
+  "evidence": [
+    {
+      "code": "applicability",
+      "source_url": "https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/444/YOLCU.pdf#page=1",
+      "where": "Tokat, гражданский аэропорт DHMİ с внутренним пассажирским движением."
+    },
+    {
+      "code": "landing",
+      "source_url": "https://www.dhmi.gov.tr/Lists/UcretTarifeleri/Attachments/132/2027%20DHM%C4%B0%20Havaliman%C4%B1%20%C3%9Ccret%20Tarifeleri.pdf#page=8",
+      "where": "Опубликованная редакция с 01.01.2027, включая изменения групп."
+    }
+  ],
+  "doubts": [
+    "Тариф рассчитан для регулярного внутреннего рейса национального перевозчика. Международные тарифы, специальные сценарии и стоянка свыше 24 ч требуют отдельных условий."
+  ],
+  "unpriced": [
+    {
+      "code": "landing",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "parking",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "passenger",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "prm",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    },
+    {
+      "code": "security",
+      "estimate": true,
+      "reason": "Региональная оценка, если подтверждённое правило этой статьи неприменимо к сценарию.",
+      "source": "FlightCost, региональная оценка",
+      "source_url": "https://github.com/BormatovD/FlightCost/blob/main/data/charges/_regional.yaml"
+    }
+  ]
+}
