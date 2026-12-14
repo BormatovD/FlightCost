@@ -320,6 +320,43 @@ class Airframe:
     cruise_tas_kt: float = 450.0
     source: str = "store"
     boeing_738_tables: bool = False
+    mlw_kg: float = 0.0
+    mzfw_kg: float = 0.0
+
+
+def mass_limits(frame, pax, trip, reserve, *, taxi_in_min=TAXI_IN_MIN):
+    """Check independent structural and fuel limits with the same final fuel load.
+
+    Keep the existing conservative ramp-mass test against MTOW. Only the
+    reserve and taxi-in fuel remain at touchdown. Zero means no known limit.
+    """
+    pm, _ = pax_mass(frame.icao, frame.mtow_kg / 1000)
+    dry = frame.oew_kg + pax * pm
+    fuel = trip + reserve
+    remaining = reserve + TAXI_KG_PER_H * taxi_in_min / 60
+    result = Feasibility()
+    payload = frame.mtow_kg - frame.oew_kg - fuel
+    for key, label, actual, bound in (
+        ("mtow", "Взлётная масса с топливом на руление", dry + fuel, frame.mtow_kg),
+        ("mzfw", "Масса без топлива", dry, frame.mzfw_kg),
+        ("mlw", "Посадочная масса", dry + remaining, frame.mlw_kg),
+        ("fuel_capacity", "Топливо с резервом", fuel, frame.mfc_kg),
+    ):
+        if not bound:
+            continue
+        if key != "fuel_capacity":
+            payload = min(payload, bound - (actual - pax * pm))
+        if actual > bound + 1e-6:
+            over = (actual - bound) / 1000
+            if key == "mtow":
+                result.overload_t = over
+            elif key == "fuel_capacity":
+                result.fuel_over_t = over
+            result.limit(key, f"{label} {actual/1000:.3f} т при пределе {bound/1000:.3f} т",
+                         over_t=over, limit_t=bound / 1000)
+    result.max_payload_t = max(payload, 0.) / 1000
+    result.max_pax = int((max(payload, 0.) + 1e-6) / pm)
+    return result
 
 
 @lru_cache(maxsize=16)
@@ -411,14 +448,17 @@ def airframe_from_openap(icao: str) -> Airframe:
     from openap import aero
     ac = openap.prop.aircraft(icao)
     crz_ft = ac["cruise"]["height"] / aero.ft
-    try:
-        mfc = float(ac["limits"]["MFC"])
-    except Exception:                                  # noqa: BLE001
-        mfc = 0.0
+    from .passports import verified
+    # OpenAP 2.x uses flat keys. Older releases used limits.
+    limits = ac.get("limits", {})
+    mtow = float(ac.get("mtow") or limits["MTOW"])
+    spec = verified(icao.upper(), mtow)
     return Airframe(
         icao=icao.upper(),
-        oew_kg=float(ac["limits"]["OEW"]), mtow_kg=float(ac["limits"]["MTOW"]),
-        mfc_kg=mfc, cruise_alt_ft=crz_ft,
+        oew_kg=float(ac.get("oew") or limits["OEW"]), mtow_kg=mtow,
+        mfc_kg=float(spec.get("fuel_kg") or ac.get("mfc") or limits.get("MFC") or 0),
+        mlw_kg=float(spec.get("mlw_kg") or ac.get("mlw") or limits.get("MLW") or 0),
+        mzfw_kg=float(spec.get("mzfw_kg") or 0), cruise_alt_ft=crz_ft,
         cruise_tas_kt=aero.mach2tas(ac["cruise"]["mach"],
                                     crz_ft * aero.ft) / aero.kts,
         source="openap",
@@ -452,7 +492,10 @@ def trip_fuel(icao: str, dist_nm: float, pax: float,
         f_cont = sp.contingency_frac * trip
         return FuelResult(
             trip_kg=trip, block_h=block, airborne_h=block - TAXI_MIN / 60.0,
-            takeoff_mass_kg=0.0, method="empirical", tier=2,
+            takeoff_mass_kg=(frame.oew_kg + pax * pax_mass(icao, frame.mtow_kg / 1000)[0]
+                             + trip + f_cont if frame else 0.0),
+            feasible=mass_limits(frame, pax, trip, f_cont) if frame else Feasibility(),
+            method="empirical", tier=2,
             reserve_kg=f_cont,
             reserve_parts={"Непредвиденный расход": f_cont},
             tier_note=(f"точки эксплуатанта: {burn.per_h:,.0f} кг/ч + "
@@ -539,23 +582,7 @@ def trip_fuel(icao: str, dist_nm: float, pax: float,
         reserve_p = f_cont + f_final + f_alt
         pm_p, _ = pax_mass(icao, frame.mtow_kg / 1000.0)
         m0 = frame.oew_kg + pax * pm_p + trip_p + reserve_p
-        feas.max_payload_t = max(
-            0.0, (frame.mtow_kg - frame.oew_kg - trip_p - reserve_p) / 1000.0)
-        feas.max_pax = int(feas.max_payload_t * 1000 / pm_p)
-        if m0 > frame.mtow_kg:
-            feas.limit("mtow",
-                       f"перегруз {(m0 - frame.mtow_kg)/1000:.1f} т на "
-                       f"параметрике расхода: поднимет {feas.max_pax} "
-                       f"пассажиров вместо {pax:.0f}",
-                       over_t=(m0 - frame.mtow_kg) / 1000.0,
-                       limit_t=frame.mtow_kg / 1000.0)
-        if frame.mfc_kg and trip_p + reserve_p > frame.mfc_kg:
-            feas.limit("fuel_capacity",
-                       f"топливо не влезает: нужно "
-                       f"{(trip_p + reserve_p)/1000:.1f} т, ёмкость "
-                       f"{frame.mfc_kg/1000:.1f} т",
-                       over_t=(trip_p + reserve_p - frame.mfc_kg) / 1000.0,
-                       limit_t=frame.mfc_kg / 1000.0)
+        feas = mass_limits(frame, pax, trip_p, reserve_p)
     if not_ok:
         feas.limit("no_model", not_ok)
     return FuelResult(
@@ -644,7 +671,6 @@ def _openap_profile(icao: str, dist_nm: float, pax: float,
     ft_max = dist_nm * 0.90 / nm_per_ft
     use_table = frame.boeing_738_tables and (flow_of or icao).upper() == "B738"
 
-    mfc = frame.mfc_kg
 
     # Слагаемые запаса, не зависящие от рейсового топлива, считаются один
     # раз до итерации.
@@ -716,21 +742,8 @@ def _openap_profile(icao: str, dist_nm: float, pax: float,
     reserve_parts = {"Непредвиденный расход": f_cont,
                      "Конечный остаток": f_final,
                      "Уход на запасной": f_alt}
-    feas = Feasibility(max_payload_t=max(0.0, (mtow - oew - trip - reserve) / 1000.0))
-    feas.max_pax = int(feas.max_payload_t * 1000 / pm)
-    if m0 > mtow:
-        feas.overload_t = (m0 - mtow) / 1000.0
-        feas.limit("mtow",
-                   f"перегруз {feas.overload_t:.1f} т: взлётная {m0/1000:.1f} т "
-                   f"при пределе {mtow/1000:.1f} т. На это плечо поднимет "
-                   f"{feas.max_pax} пассажиров вместо {pax:.0f}",
-                   over_t=feas.overload_t, limit_t=mtow / 1000.0)
-    if mfc and trip + reserve > mfc:
-        feas.fuel_over_t = (trip + reserve - mfc) / 1000.0
-        feas.limit("fuel_capacity",
-                   f"топливо не влезает: нужно {(trip+reserve)/1000:.1f} т, "
-                   f"ёмкость баков {mfc/1000:.1f} т",
-                   over_t=feas.fuel_over_t, limit_t=mfc / 1000.0)
+    m0 = oew + payload + trip + reserve
+    feas = mass_limits(frame, pax, trip, reserve)
 
     cruise_note = f"FL{crz_used/100:.0f} на {tas_cr_used:.0f} kt"
     if boeing_cruise:

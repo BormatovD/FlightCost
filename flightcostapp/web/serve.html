@@ -3833,6 +3833,10 @@ const NOTICE_DETAILS = [
   noticePattern("{1} и ещё {2}"),
   noticePattern("перегруз {1} т на параметрике расхода: поднимет {2} пассажиров вместо {3}"),
   noticePattern("перегруз {1} т: взлётная {2} т при пределе {3} т. На это плечо поднимет {4} пассажиров вместо {5}"),
+  noticePattern("Взлётная масса с топливом на руление {1} т при пределе {2} т"),
+  noticePattern("Масса без топлива {1} т при пределе {2} т"),
+  noticePattern("Посадочная масса {1} т при пределе {2} т"),
+  noticePattern("Топливо с резервом {1} т при пределе {2} т"),
   noticePattern("топливо не влезает: нужно {1} т, ёмкость баков {2} т"),
   noticePattern("топливо не влезает: нужно {1} т, ёмкость {2} т"),
   noticePattern("полоса {1} {2} м при ориентировочно потребных {3} м (взлётная {4} т)"),
@@ -4553,6 +4557,7 @@ function tabType(r){
   return `<div id="typebox"><p class="lede">${_t("читаю")} ${esc(CHOSEN.ac)}…</p></div>`;
 }
 const FIELD_RU = {mtow_t: _t("взлётная масса, т"), oew_t: _t("масса пустого снаряжённого, т"),
+  mzfw_t: _t("масса без топлива, макс., т"), fuel_capacity_l: _t("ёмкость баков, л"),
   mlw_t: _t("посадочная масса, т"), fuel_capacity_t: _t("ёмкость баков, т"), seats_max: _t("кресел по сертификату"),
   seats_typical: _t("кресел, типовая компоновка"), span_m: _t("размах, м"), length_m: _t("длина, м"),
   cruise_mach: _t("крейсерское число M"), cruise_alt_m: _t("крейсерский эшелон, м"), engine_count: _t("двигателей"),
@@ -4560,7 +4565,7 @@ const FIELD_RU = {mtow_t: _t("взлётная масса, т"), oew_t: _t("ма
   noise_lateral_epndb: _t("шум: боковая точка, EPNdB"), noise_approach_epndb: _t("шум: заход, EPNdB"),
   noise_flyover_epndb: _t("шум: пролёт, EPNdB"), noise_mtom_t: _t("шум: при массе, т"),
   noise_chapter: _t("глава Приложения 16")};
-const FIELD_ORDER = ["mtow_t","oew_t","mlw_t","fuel_capacity_t","seats_max","seats_typical",
+const FIELD_ORDER = ["mtow_t","oew_t","mlw_t","mzfw_t","fuel_capacity_t","seats_max","seats_typical",
   "span_m","length_m","cruise_mach","cruise_alt_m","engine_count","sweep_deg","fuselage_width_m",
   "noise_lateral_epndb","noise_approach_epndb","noise_flyover_epndb","noise_mtom_t","noise_chapter"];
 // Ставки эксплуатации своего типа (решение 190). ТОиР — двумя числами,
@@ -4600,6 +4605,7 @@ async function drawType(r){
   const ro = editing ? "" : "readonly";
   const key = TYPE_NEW ? TYPE_NEW.icao : t.icao;
   const src = (id, dflt = "") => by[id] ? by[id] : {text: dflt, value: null};
+  const limitSource = src("mzfw_t").source_note || src("mlw_t").source_note || "";
   const burnAnalog = src("burn_analog").text || (TYPE_NEW && t.physics ? t.icao : "");
   const sameEngine = !!by.burn_same_engine || (TYPE_NEW && !!t.physics);
   const provLine = t.fields && t.fields.length
@@ -4631,6 +4637,7 @@ async function drawType(r){
   // он приходит сам, у своих — вводится здесь.
   const groups = [FIELD_ORDER.filter(k => !k.startsWith("noise_")),
                   FIELD_ORDER.filter(k => k.startsWith("noise_"))];
+  if (!editing && by.fuel_capacity_l) groups[0].splice(groups[0].indexOf("fuel_capacity_t") + 1, 0, "fuel_capacity_l");
   groups.forEach((ks, gi) => {
     if (gi === 1) h += `</div><div class="grp">${_t("сертифицированный шум — из базы EASA или карты данных сертификата")}</div><div class="field pair">`;
     ks.forEach((k, i) => {
@@ -4660,6 +4667,8 @@ async function drawType(r){
       ((src("fleet_lease_eur_month").note || src("fleet_maint_eur_per_fh").note || "") + "").replace(/^ставка автора типа: /, ""), ro)}</div>
     ${editing ? "" : `<p class="lede">${_t("Ставки библиотечного типа не правятся здесь: создайте свой тип на его основе или задайте лизинг и налёт в блоке «Флот».")}</p>`}
     <div class="grp">${_t("источник паспортных величин")}</div>
+    ${!editing && limitSource.includes(" · https://") ?
+      `<details class="lede" style="overflow-wrap:anywhere"><summary>${_t("Ограничения по массе и топливу")}</summary>${esc(limitSource)}</details>` : ""}
     <div class="field">${fld("s_source", _t("документ"), TYPE_NEW ? `${_t("копия")} ${esc(t.icao)} ${_t("из хранилища с изменениями — описать, что и почему")}` : (src("mtow_t").source_note || "").split(" | ")[0], ro)}</div>
     <div class="field pair">${fld("s_url", _t("адрес"), TYPE_NEW ? "" : ((src("mtow_t").source_note || "").split(" | ")[2] || ""), ro)}
       ${fld("s_pub", _t("издатель"), TYPE_NEW ? "" : ((src("mtow_t").source_note || "").split(" | ")[1] || ""), ro)}</div>
