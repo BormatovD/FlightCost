@@ -5,6 +5,34 @@
 # planned «в очереди на расчёт»; calc_note — одна строка пояснения (research/STYLE.md).
 # category — ключ темы из flightcostapp/research.py. В каждой теме сначала новые статьи.
 items:
+  - slug: network-planning-2026-12
+    category: routes
+    date: '2026-12-26'
+    report: network-planning-2026-12/report.html
+    lang: ru
+    title:
+      ru: Как спланировать маршрутную сеть авиакомпании
+      en: How to plan an airline route network
+      de: Wie plant eine Airline ihr Streckennetz?
+    lede:
+      ru: Как построить маршрутную сеть из одного хаба? На примере трёх A320 во Франкфурте составляем расписание, проверяем пересадки и слоты, считаем доходы и расходы.
+      en: How do airlines plan a route network? Build a daily schedule for three A320s in Frankfurt, check connections and airport slots, then compare route costs and revenue.
+      de: Wie plant man ein Streckennetz? Für drei A320 in Frankfurt erstellen wir einen Flugplan, prüfen Anschlüsse und Slots und vergleichen Erlöse und Kosten.
+    structured_article: true
+    og_image:
+      ru: /research/assets/network-planning-2026-12/network-ru.png
+      en: /research/assets/network-planning-2026-12/network-en.png
+      de: /research/assets/network-planning-2026-12/network-de.png
+    assets: [network-ru.png, network-en.png, network-de.png]
+    calc: in_calc
+    calc_note:
+      ru: В режиме «Под парк» можно подобрать линии и частоты с учётом спроса и доступного налёта.
+      en: Fleet search selects routes and frequencies within demand and block-hour limits.
+      de: Die Flottensuche berücksichtigt die Nachfrage und die verfügbaren Blockstunden.
+    tags:
+      ru: [маршрутная сеть, расписание, слоты, пересадки, A320]
+      en: [route planning, flight schedules, airport slots, connections, A320]
+      de: [Streckennetz, Flugplan, Slots, Anschlüsse, A320]
   - slug: demand-series-10-2026-11
     category: forecast-series
     date: '2026-12-06'

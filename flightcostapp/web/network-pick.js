@@ -121,8 +121,8 @@ const networkPicker = (() => {
       const pool = [...new Set([ac,...(st.types||[]),"A320","A319","B738","A20N"])].filter(aircraft);
       const seats = Number(inputs.get("seats")) || (!NET.dirty && NET.res?.pairs?.find(p=>p.legs?.length)?.legs[0].seats)
         || aircraft(ac)?.seats || 180;
-      const reserve = st.pick_demand?.reserve ?? 10;
-      const hours = st.util ? Math.round(st.util*12/(st.pick_demand ? 1-reserve/100 : 1)) : 2400;
+      const reserve = st.pick_demand?.reserve ?? networkDefaults.reserve;
+      const hours = st.util ? Math.round(st.util*12/(st.pick_demand ? 1-reserve/100 : 1)) : networkDefaults.hours;
       S = {mode,base,ac,n:st.fleet || 2,max:Math.max(3,st.fleet || 1),hours,
         reserve,share:st.pick_demand?.share ?? 15,lf:st.pick_demand ? Math.round(st.lf*100) : 90,
         pax:(!st.pick_demand?.unlimited && st.pick_demand?.pax) || Math.max(1,Math.round(seats*st.lf)),
@@ -133,7 +133,7 @@ const networkPicker = (() => {
       // Keep user-entered fleet and schedule assumptions apart from a new base search.
       S.editorInputs=false;
       S.profiles={
-        clean:{hours:2400,reserve:10,share:15,lf:90,conv:null,mult:1,basePax:null},
+        clean:{...networkDefaults,share:15,lf:90,conv:null,mult:1,basePax:null},
         editor:{hours,reserve,share:S.share,lf:Math.round(st.lf*100),conv:S.conv,mult:S.mult,
           basePax:st.pick_demand&&!st.pick_demand.unlimited?st.pick_demand.pax:null}
       };
@@ -185,9 +185,12 @@ const networkPicker = (() => {
     S.initial=draft?.routes || {};
     S.held=draft?.locks || {};
   }
-  function open(mode) {
+  function open(mode, evidence) {
     drawerClose();
     seed(mode);
+    if (mode==="fleet" && marketModes.some(([key])=>key===evidence)) {
+      S.marketMode.fleet.evidence=evidence;
+    }
     toggle(true);
     refresh();
   }
@@ -533,7 +536,7 @@ const networkPicker = (() => {
       ${S.mode==="base"&&S.editorInputs?`<span>${_t("С допущениями редактора")} · ${esc(source.ac)}</span>`:""}</div>`;
   }
   function settingsSummary() {
-    return `${f0(S.hours)} ${_t("ч/борт в год")} · ${_t("резерв")} ${S.reserve}% · ${_t("доля до")} ${S.share}%`;
+    return `${f0(S.hours)} − ${S.reserve}% (${_t("резерв")}) = ${number(S.hours*(1-S.reserve/100))} ${_t("ч/борт в год")} · ${_t("доля до")} ${S.share}%`;
   }
   const totalFrequency = () => Object.values(S.initial).reduce((a,b)=>a+b,0);
   function settings() {
@@ -563,7 +566,7 @@ const networkPicker = (() => {
       ${fromBase&&all?check("model",_t("Искать линии без данных о рынке (дольше)")):""}
       <details data-section="setup"><summary>${settingsSummary()}</summary>
       <div class="np-fields">
-      ${field("hours",_t("Часов в год"),1,8760)}${field("reserve",_t("Резерв, %"),0,90)}${field("share",_t("Доля рынка, %"),1,100)}
+      ${field("hours",_t("Часы до резерва"),1,8760)}${field("reserve",_t("Резерв, %"),0,90)}${field("share",_t("Доля рынка, %"),1,100)}
       ${m!=="type"?field("basePax",_t("Пасс./рейс, до"),1,1000,1,_t("Без ограничения")):""}${field("lf",_t("Загрузка до, %"),1,100)}
       ${m==="type"?"":field("min",_t("Мин. об./нед."),1,35)+field("maxFreq",_t("Макс. об./нед."),1,35)}
       </div>

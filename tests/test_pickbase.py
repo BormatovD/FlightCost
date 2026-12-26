@@ -26,6 +26,16 @@ INPUTS = dict(costs={}, fares={}, market={}, unverified=set())
 
 
 class BaseSearchTests(unittest.TestCase):
+    def test_hours_before_reserve_and_explicit_overrides(self):
+        for mode, extra in (("base", {}), ("fleet", {"types": ["A320"]}),
+                            ("type", {"initial": {"FRA-BRU": 3}})):
+            cfg = pickbase.config(json.dumps(dict(mode=mode, **extra)))
+            self.assertEqual((cfg["hours"], cfg["reserve"]), (4000, 10))
+            self.assertEqual(cfg["hours"] * (1 - cfg["reserve"] / 100), 3600)
+        custom = pickbase.config('{"hours":2400,"reserve":0}')
+        self.assertEqual((custom["hours"], custom["reserve"]), (2400, 0))
+
+
     def test_pareto_matches_enumeration(self):
         rng = random.Random(570)
         for _ in range(50):

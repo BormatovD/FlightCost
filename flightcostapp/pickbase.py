@@ -20,6 +20,8 @@ from . import pickcache as cache, picksolve, pickmarkets, netfares, netfrequency
 from .netpool import GuestSnapshot
 
 BATCH = 48
+DEFAULT_HOURS = 4000  # Annual block hours per aircraft, before reserve.
+DEFAULT_RESERVE = 10
 
 
 def config(raw):
@@ -28,7 +30,7 @@ def config(raw):
         raise ValueError("Invalid search options")
     out = {}
     for key, default, low, high in [
-        ("hours", 2400, 1, 8760), ("reserve", 10, 0, 90), ("lf", 90, 1, 100),
+        ("hours", DEFAULT_HOURS, 1, 8760), ("reserve", DEFAULT_RESERVE, 0, 90), ("lf", 90, 1, 100),
         ("max", 3, 1, 2**53 - 1), ("share", 15, 1, 100), ("pax", 1000, 1, 1000),
         ("min", 3, 1, 35), ("maxFreq", 14, 1, 35), ("mult", 1, 0, 100),
         ("conv", None, .01, 100)]:

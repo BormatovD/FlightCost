@@ -86,3 +86,18 @@ class TestPassports(unittest.TestCase):
         burn = fuel.fit_burn([(1., 2500.), (2., 4500.)])
         r = fuel.trip_fuel("A320", 900, 0, frame=frame, burn=burn)
         self.assertEqual(r.feasible.limits[0]["key"], "fuel_capacity")
+
+class FrankfurtRange(unittest.TestCase):
+    def test_a320_standard_tanks_exclude_boston_and_montreal(self):
+        # FRA snapshot, 2026-12-26. Even the empty flights require more than
+        # the standard CFM tank capacity. Only tank mass changes in this test.
+        spec = passports.verified("A320", 78000)
+        frame = replace(fuel.airframe_from_openap("A320"), oew_kg=42600,
+                        mtow_kg=78000, mlw_kg=66000, mzfw_kg=62500)
+        self.assertAlmostEqual(frame.mfc_kg, spec["fuel_l"] * .785)
+        for dest, trip, reserve in (("BOS", 17860.91, 1825.26), ("YUL", 17738.41, 1819.84)):
+            with self.subTest(dest=dest):
+                limited = fuel.mass_limits(frame, 0, trip, reserve)
+                self.assertFalse(limited.ok)
+                self.assertEqual([x["key"] for x in limited.limits], ["fuel_capacity"])
+                self.assertTrue(fuel.mass_limits(replace(frame, mfc_kg=24210), 0, trip, reserve).ok)
