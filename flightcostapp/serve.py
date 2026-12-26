@@ -673,6 +673,20 @@ class _Handler(BaseHTTPRequestHandler):
             else:
                 self._send(404, b"Forecast edition is not installed", "text/plain; charset=utf-8")
             return True
+        guide_book = re.fullmatch(rf"/research/{seo.NETWORK_GUIDE}/plan-([12])\.xlsx", tail)
+        if guide_book:
+            from . import network_guide_xlsx, research
+            article = research.find(seo.NETWORK_GUIDE)
+            if not article or article.get("planned_release") or lang not in article["langs"]:
+                self._send(404, b"", "text/plain")
+                return True
+            plan = int(guide_book[1])
+            sheet_lang = "ru" if lang == "ru" else "en"
+            name = f"FlightCost-FRA-A320-plan-{plan}-{sheet_lang}.xlsx"
+            self._send(200, network_guide_xlsx.build(plan, sheet_lang), network_guide_xlsx.CONTENT_TYPE,
+                       headers=(("Content-Disposition", f'attachment; filename="{name}"'),
+                                ("X-Robots-Tag", "noindex")))
+            return True
         if tail == forecast_site.WORKBOOK_PATH:
             from .forecast_xlsx import CONTENT_TYPE, build_xlsx
 

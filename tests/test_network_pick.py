@@ -18,9 +18,9 @@ class NetworkPick(unittest.TestCase):
                                        market_kind="published"))
         self.freqs = {"FRA-BCN": 7, "FRA-MAD": 7, "FRA-CDG": 0}
 
-    def simulate(self, freqs):
+    def simulate(self, freqs, monthly=180):
         return net.simulate(self.pairs, fleet=self.fleet, fleet_n=2, freq=freqs,
-                            util_h_month=180, lf_ref=.9, fare_conv=1.25, annual=True,
+                            util_h_month=monthly, lf_ref=.9, fare_conv=1.25, annual=True,
                             demand=(.15, 144))
 
     def test_demand_caps_and_costs(self):
@@ -41,6 +41,12 @@ class NetworkPick(unittest.TestCase):
         self.assertGreater(low_frequency.pairs[1].revenue_month, n.pairs[1].revenue_month / 7)
 
     def test_annual_picker_matches_editor_and_exhaustive_search(self):
+        for hours in (2400, 4000):
+            with self.subTest(hours=hours):
+                self.check_annual_budget(hours)
+
+    def check_annual_budget(self, hours):
+        available = hours * .9
         self.pairs[0].via = [(47.25, 8.5)]
         self.pairs[0].detour_km = 50.7
         initial = {k: v for k, v in self.freqs.items() if v}
@@ -51,7 +57,7 @@ class NetworkPick(unittest.TestCase):
         blobs = [pickcache.pack(p, vars(self.fleet)) for p in self.pairs]
 
         def run(mode):
-            cfg = dict(pickbase.config("{}"), mode=mode, base="FRA", ac="A320", max=2,
+            cfg = dict(pickbase.config("{}"), hours=hours, mode=mode, base="FRA", ac="A320", max=2,
                        conv=1.25, pax=144, initial=initial, locks=list(initial))
             rows, _, limited = picksolve.solve("A320", blobs, cfg, inputs)
             self.assertFalse(limited)
@@ -70,12 +76,12 @@ class NetworkPick(unittest.TestCase):
             self.assertIsNone(row["why"])
             freqs = {p.key: row["F"].get(p.key, 0) for p in self.pairs}
             result = net.simulate(self.pairs, fleet=self.fleet, fleet_n=row["n"], freq=freqs,
-                                  util_h_month=180, lf_ref=.9, fare_conv=1.25,
+                                  util_h_month=available / 12, lf_ref=.9, fare_conv=1.25,
                                   annual=True, demand=(.15, 144))
             self.assertAlmostEqual(row["v"], net.annual_totals(result)["profit_at_ref"])
             self.assertAlmostEqual(row["h"], 12 * result.hours_used)
-            self.assertLessEqual(row["h"], 2160 * row["n"])
-        candidates = [self.simulate({**self.freqs, "FRA-CDG": f}) for f in (0, *range(3, 15))]
+            self.assertLessEqual(row["h"], available * row["n"])
+        candidates = [self.simulate({**self.freqs, "FRA-CDG": f}, available / 12) for f in (0, *range(3, 15))]
         self.assertAlmostEqual(picked["v"], max(12 * n.profit_at_ref for n in candidates
-                                               if n.hours_used <= 360))
+                                               if n.hours_used <= 2 * available / 12))
         self.assertEqual(fixed["F"], {"FRA-BCN": 7, "FRA-MAD": 7})

@@ -1491,6 +1491,8 @@ for (const b of document.querySelectorAll("#langs button")) {
 
 const $ = s => document.querySelector(s);
 
+// Keep standalone templates usable. The calculator tests compare these with pickbase.config.
+const networkDefaults = {"hours": 4000, "reserve": 10};
 const networkExampleData = $("#network-example");
 const networkPreset = networkExampleData ? JSON.parse(networkExampleData.textContent) : null;
 const networkExample = networkExampleData?.dataset.fragment === location.hash ? networkPreset : null;
@@ -2904,16 +2906,30 @@ async function boot(){
     await importForecastRoute();
     return;
   }
-  if (networkExample) {
-    await loadNetworkAirports(networkExample.airports);
+  const caseData = $("#network-case");
+  const pick = QP.get("pick");
+  const fleetCase = directNetwork && caseData && QP.get("case") === caseData.dataset.case &&
+    ["fleet", "type"].includes(pick) && !forecastNetwork && !networkExample;
+  if (networkExample || fleetCase) {
+    const st = networkExample || JSON.parse(caseData.textContent);
+    if (fleetCase) {
+      // Only type comparison fixes the published schedule. Fleet search starts from the hub alone.
+      if (pick === "fleet") st.freqs = {};
+      st.util = netMonthlyHours(networkDefaults.hours);
+      st.airports = [st.base, ...Object.keys(st.freqs).map(key => key.split("-")[1])];
+    }
+    await loadNetworkAirports(st.airports);
     setMode("net", {seedExample: false});
-    const missing = networkExample.airports.filter(code => !netApt(code));
-    if (!ACS.some(t => t.icao === networkExample.ac && t.usable)) missing.push(networkExample.ac);
+    const missing = st.airports.filter(code => !netApt(code));
+    if (!ACS.some(t => t.icao === st.ac && t.usable)) missing.push(st.ac);
     if (missing.length) {
       NET.msg = _t("В расчётном справочнике отсутствуют") + " · " + missing.join(", ");
       netRender();
+    } else if (fleetCase) {
+      netApply(st, {run:false});
+      networkPicker.open(pick, QP.get("evidence"));
     } else {
-      netApply(networkExample, {plan: "example"});
+      netApply(st, {plan: "example"});
     }
     return;
   }
@@ -5571,7 +5587,10 @@ function netUsePlan(plan, first = false) {
     $("#dfleet").value = FORECAST_NET.active ?? "";
     $("#dforecastnote").textContent = forecast.note;
   }
-  const state = draft?.state || (plan === "example" ? networkPreset : {
+  const state = draft?.state || (plan === "example" ? {
+    // The historical comparison keeps its own inputs only on its explicit link.
+    ...networkPreset, util: netMonthlyHours(networkDefaults.hours)
+  } : {
     airports: [], ac: routeAircraftForm?.ac || CHOSEN.ac, fleet: 2, hub_only: true,
     layout: "*", types: []
   });
@@ -5715,9 +5734,13 @@ function netPlanRender() {
   const pending = '<dd class="pending">—</dd>';
   const lf = n?.lf_ref ?? netLoadFactor();
   const over = n && n.annual.hours_used > n.fleet * n.annual.util_h * 1.0001;
+  const loss = n && n.annual.profit_at_ref < 0;
+  const resultLabel = NET.pickDemand
+    ? (loss ? _t("Убыток за год с учётом спроса") : networkPicker.demandLabel)
+    : (loss ? _t("Убыток за год при загрузке") : _t("Итог за год при загрузке")) + " " + netLoadText(lf);
   $("#nplan-metrics").innerHTML = `<dl class="nplan-values">
-    <div><dt>${NET.pickDemand ? networkPicker.demandLabel : esc(_t("Итог за год при загрузке")) + " " + netLoadText(lf)}</dt>
-      ${!n ? pending : `<dd class="${n.annual.profit_at_ref < 0 ? "neg" : ""}">${kNum(n.annual.profit_at_ref)} <small>${kUnit(n.annual.profit_at_ref)} ${CUR.code}</small></dd>`}</div>
+    <div><dt>${esc(resultLabel)}</dt>
+      ${!n ? pending : `<dd class="${loss ? "neg" : ""}">${kNum(n.annual.profit_at_ref)} <small>${kUnit(n.annual.profit_at_ref)} ${CUR.code}</small></dd>`}</div>
     <div><dt>${esc(_t("Безубыточная загрузка"))}</dt>
       ${!n ? pending : n.breakeven_lf == null ? `<dd class="unreachable neg">${esc(_t("не окупается даже полными бортами"))}</dd>`
         : `<dd>${fUpTo1(n.breakeven_lf * 100)}<small>%</small></dd>`}</div>

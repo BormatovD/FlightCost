@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 from datetime import date
@@ -345,18 +346,45 @@ def index_page(lang: str) -> str:
     return seo.shell(lang, "/research", h + CATALOGUE_HEAD, "\n".join(body), on="research")
 
 
+def _article_metadata(lang, it, title, description, canonical, image):
+    org = {"@type": "Organization", "name": "FlightCost", "url": site() + "/"}
+    article = {"@context": "https://schema.org", "@type": "Article",
+               "headline": title, "description": description, "inLanguage": lang,
+               "url": canonical, "mainEntityOfPage": canonical, "image": image,
+               "datePublished": it["date"], "author": org, "publisher": org}
+    links = [("FlightCost", f"{site()}/{lang}/"),
+             (TXT[lang]["h"], f"{site()}/{lang}/research"), (title, canonical)]
+    crumbs = seo.crumbs_ld(links)
+    payload = json.dumps([article, crumbs], ensure_ascii=False).replace("<", r"\u003c")
+    return (f'<script type="application/ld+json">{payload}</script>'
+            f'<meta property="article:published_time" content="{esc(it["date"])}">'
+            '<meta property="og:site_name" content="FlightCost">'
+            f'<meta name="twitter:image" content="{esc(image)}">'
+            f'<meta name="twitter:title" content="{esc(title)}">'
+            f'<meta name="twitter:description" content="{esc(description)}">')
+
+
 def report_page(lang: str, it: dict, *, lease_markets=()) -> str:
     """Отчёт как есть + шапка сайта, канонический адрес, описание, значок."""
     if it.get("planned_release"):
         return _planned_page(lang, it)
     page = report_file(it, lang).read_text(encoding="utf-8")
+    if it["slug"] == seo.NETWORK_GUIDE:
+        label = {"ru": "Скачать Excel · План", "en": "Download Excel · Plan",
+                 "de": "Excel herunterladen (EN) · Plan"}[lang]
+        links = "".join(
+            f'<a download href="/{lang}/research/{seo.NETWORK_GUIDE}/plan-{i}.xlsx">'
+            f'{label} {i} · HAJ {haj} / BRU {bru}</a>'
+            for i, (haj, bru) in enumerate(((4, 4), (3, 5)), 1)
+        )
+        page = page.replace("<!--WORKBOOKS-->", f'<div class="fc-books">{links}</div>', 1)
     if lease_markets:
         current = "".join(seo.current_lease_block(lang, name, market) for name, market in lease_markets)
         page = page.replace("<!-- current-lease -->", current, 1)
     title = _tr(it, "title", lang)
     desc = _tr(it, "lede", lang) or ""
     canon = f"{site()}/{lang}/research/{it['slug']}"
-    image = urljoin(site() + "/", it.get("og_image") or "/og.png")
+    image = urljoin(site() + "/", _tr(it, "og_image", lang) or "/og.png")
     meta = (f'<link rel="canonical" href="{esc(canon)}">'
             + "".join(f'<link rel="alternate" hreflang="{h}" href="{esc(u)}">'
                       for h, u in seo.alternates(f"/research/{it['slug']}"))
@@ -364,6 +392,8 @@ def report_page(lang: str, it: dict, *, lease_markets=()) -> str:
             f'<meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{esc(canon)}">'
             f'<meta property="og:image" content="{esc(image)}"><meta name="twitter:card" content="summary_large_image">'
             + seo.ICON_LINKS)
+    if it.get("structured_article"):
+        meta += _article_metadata(lang, it, title, desc, canon, image)
     if it.get("site_chrome"):
         title_tag = f"<title>{esc(title)}</title>"
         chrome = '<link rel="stylesheet" href="/ui.css">' + seo.STYLE

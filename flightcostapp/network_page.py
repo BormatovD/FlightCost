@@ -2,11 +2,11 @@
 
 import json
 
-from . import seo
+from . import network_case, research, seo
 from .probe import probe_url
 
 # Recorded from Context.network on the 2026-11-28 data snapshot. The
-# assumptions needed to rerun the comparison are shown on the page.
+# original editor preset stays available for old links and saved scenarios.
 EXAMPLE_FRAGMENT = "network-example=fra-a320"
 EXAMPLE_STATE = {
     "airports": ["FRA", "BCN", "MAD"],
@@ -26,110 +26,44 @@ EXAMPLE_STATE = {
     "freqs": {"FRA-BCN": 7, "FRA-MAD": 7, "BCN-MAD": 0},
     "fares_eur": {"FRA-BCN": 110, "BCN-FRA": 110, "FRA-MAD": 115, "MAD-FRA": 115},
 }
-FLEET_HOURS = EXAMPLE_STATE["fleet"] * EXAMPLE_STATE["util"]
-BLOCK_HOURS = (282.34469847761204, 337.69931486191666)
-BALANCE_EUR = (-385894.68297216855, -345537.6613439722)
-BREAK_EVEN_LF = (98.2077178034177, 93.47429378080232)
-
 COPY = {
     "ru": {
         "title": "Расчёт маршрутной сети авиакомпании | FlightCost",
-        "description": "Спланируйте частоты, налёт парка и экономику маршрутной сети. Пример FlightCost для двух Airbus A320 из Франкфурта.",
+        "description": "Подберите сеть из хаба, линии под свой парк или тип самолёта для заданной сети. Сравните частоты и годовой результат на примере трёх A320 во Франкфурте.",
         "heading": "Расчёт маршрутной сети авиакомпании",
-        "intro": "Калькулятор FlightCost оценивает, сколько часов займут рейсы, сколько останется у парка и при какой загрузке сеть покроет расходы.",
         "open": "Открыть калькулятор сети",
-        "example": "Два Airbus A320 из Франкфурта",
-        "open_example": "Открыть готовый сценарий",
-        "setup": ("База — Франкфурт (FRA / EDDF). Два самолёта по 180 кресел выполняют по одному рейсу туда и обратно в день в Барселону "
-                  "(BCN / LEBL) и Мадрид (MAD / LEMD). В сценарии сравнения добавляем три рейса туда и обратно в неделю в Барселону."),
-        "table": ("Показатель", "Исходная сеть", "Дополнительные рейсы в Барселону"),
-        "rows": ("Франкфурт — Барселона, туда и обратно в неделю", "Франкфурт — Мадрид, туда и обратно в неделю",
-                 "Налёт парка, ч/мес.", "Свободный налёт парка, ч/мес.",
-                 "Финансовый результат при загрузке 80%, EUR/мес.", "Безубыточная загрузка"),
-        "result": ("Дополнительные рейсы занимают {hours} ч налёта и сокращают месячный расчётный убыток на {balance} EUR. "
-                   "При той же загрузке дополнительные рейсы покрывают свои расходы и дают вклад в неизменный лизинг парка."),
-        "repeat": "Как повторить расчёт",
-        "inputs": (
-            "В режиме «Маршрут» выберите ноябрь в параметрах рейса и валюту EUR. Вернитесь в режим «Сеть» и оставьте только FRA, BCN и MAD. "
-            "Выберите FRA базой и A320 с собственной компоновкой на 180 кресел. Укажите два борта, 200 ч налёта в месяц на борт, "
-            "окно базы 17 ч и лизинг {lease} EUR в месяц на борт.",
-            "Посчитайте сеть, затем в «Линиях сети» задайте исходные частоты из таблицы. Для BCN–MAD поставьте 0. "
-            "Задайте цены в обе стороны, по 110 EUR на каждом плече FRA–BCN и по 115 EUR на каждом плече FRA–MAD.",
-            "В «Допущениях рынка» задайте расчётную загрузку 80%, отношение среднего чека к минимальному {conversion} и нашу цену к рынку 100%. "
-            "Пересчитайте сеть, затем увеличьте частоту в Барселону с 7 до 10 и пересчитайте снова.",
-        ),
-        "limits": ("Снимок расчёта на 28 ноября 2026 года. Цены билетов, лизинг и доступный налёт заданы для примера. "
-                   "Модель использует ставки из справочника и оценки FlightCost, включая около {fuel} EUR/кг за топливо. "
-                   "Свободный налёт — разница между бюджетом парка в 400 блок-часов в месяц и временем рейсов от стоянки до стоянки. "
-                   "Строки таблицы могут меняться с обновлением данных. Для расписания по времени суток нужна отдельная проверка слотов, "
-                   "запретов на ночные полёты и смен экипажей."),
+        "example": "Ганновер или Брюссель — куда поставить ещё один оборот?",
+        "setup": "После 65 оборотов в неделю у трёх A320 остаётся около 118 часов на год. На четвёртый еженедельный оборот в Ганновер нужно 108 часов, на пятый в Брюссель — 112. Оба варианта укладываются в лимит.",
+        "reason": "При доле рынка до 15% трёх оборотов в Ганновер хватает для всего расчётного спроса. В Брюссель пятый оборот позволяет перевезти ещё 12 891 пассажира за год. Остальные 18 линий одинаковы.",
+        "gain": "За модельный год выбор Брюсселя добавляет {delta} EUR после лизинга. При сниженных тарифах преимущество составляет {stress} EUR. В этом сценарии Ганновер остаётся убыточным в обоих планах.",
+        "table": ["За модельный год", "Ганновер 4 · Брюссель 4", "Ганновер 3 · Брюссель 5"],
+        "rows": ["Оборотов в неделю", "Налёт парка, ч", "Итог после лизинга, EUR", "При снижении тарифов, EUR"],
         "method": "Методика расчёта налёта и маршрутной сети",
     },
     "en": {
         "title": "Airline Route Network Planner | FlightCost",
-        "description": "Plan route frequencies, fleet utilisation and airline network economics. A worked FlightCost example uses two Airbus A320s based in Frankfurt.",
+        "description": "Find profitable routes from a hub, plan weekly frequencies for your fleet and compare aircraft types. Test three A320s in Frankfurt with lower fares.",
         "heading": "Airline route network planner",
-        "intro": "The FlightCost calculator estimates how many hours your flights use, how much time the fleet has left and what load factor the network needs to break even.",
         "open": "Open the network calculator",
-        "example": "Two Airbus A320s based in Frankfurt",
-        "open_example": "Open the worked scenario",
-        "setup": ("The two 180-seat aircraft are based at Frankfurt (FRA / EDDF). Each route has one daily round trip, to Barcelona "
-                  "(BCN / LEBL) and to Madrid (MAD / LEMD). In the second scenario, we add three weekly round trips to Barcelona."),
-        "table": ("Metric", "Baseline", "Extra Barcelona flights"),
-        "rows": ("Frankfurt–Barcelona, weekly round trips", "Frankfurt–Madrid, weekly round trips",
-                 "Fleet block hours per month", "Unused fleet block hours per month",
-                 "Operating result at 80% load factor, EUR/month", "Break-even load factor"),
-        "result": ("The extra flights use {hours} block hours and reduce the modelled monthly loss by EUR {balance}. "
-                   "At the same load factor, the extra flights cover their own costs and contribute towards the fleet's fixed lease costs."),
-        "repeat": "How to reproduce the calculation",
-        "inputs": (
-            "In Route mode, choose November in the flight settings and select EUR. Return to Network mode and keep only FRA, BCN and MAD. "
-            "Set FRA as the base, select the A320 and use a custom layout of 180 seats. Set two aircraft, 200 hours per aircraft per month, "
-            "a 17-hour base window and a monthly lease of EUR {lease} per aircraft.",
-            "Compute the network, then open Network lines and enter the baseline frequencies from the table. Set BCN–MAD to 0. "
-            "Enter EUR 110 for each FRA–BCN leg and EUR 115 for each FRA–MAD leg, in both directions.",
-            "In Market assumptions, set the load factor to 80%, the average-to-minimum fare ratio to {conversion} and your fare relative to the market to 100%. "
-            "Recalculate, then raise the Barcelona frequency from 7 to 10 and recalculate again.",
-        ),
-        "limits": ("Model snapshot from 28 November 2026. Ticket prices, lease rates and available block hours are scenario inputs. "
-                   "The model uses FlightCost reference rates and estimates, including about EUR {fuel}/kg for fuel. "
-                   "Unused block hours are the fleet's monthly allowance of 400 block hours less the gate-to-gate time of the planned flights. "
-                   "The results can change as data is updated. A timed schedule requires separate checks for slots, curfews and crew rosters."),
+        "example": "One more weekly round trip to Hanover or Brussels?",
+        "setup": "After 65 weekly round trips the three A320s have about 118 hours left for the year. A fourth weekly trip to Hanover takes 108 hours and a fifth to Brussels takes 112. Either fits.",
+        "reason": "At a 15% market share cap, three round trips cover all modelled demand to Hanover. The fifth Brussels trip adds 12,891 boardings a year. The other 18 routes are identical.",
+        "gain": "Choosing Brussels adds EUR {delta} after leases over the model year. With lower fares the advantage is EUR {stress}. Hanover loses money in both plans in that scenario.",
+        "table": ["Model year", "Hanover 4 · Brussels 4", "Hanover 3 · Brussels 5"],
+        "rows": ["Weekly round trips", "Fleet block hours", "Result after leases, EUR", "At lower fares, EUR"],
         "method": "How FlightCost models fleet utilisation and route networks",
     },
     "de": {
         "title": "Streckennetz einer Fluggesellschaft planen | FlightCost",
-        "description": "Planen Sie Frequenzen, Flottennutzung und Wirtschaftlichkeit im Streckennetz. FlightCost zeigt ein Rechenbeispiel mit zwei Airbus A320 ab Frankfurt.",
+        "description": "Strecken ab einer Basis planen, Frequenzen für eine Flotte wählen und Flugzeugtypen vergleichen. Beispiel mit drei A320 ab Frankfurt und niedrigeren Tarifen.",
         "heading": "Streckennetz einer Fluggesellschaft planen",
-        "intro": "Der FlightCost-Rechner zeigt, wie viele Stunden die Flüge beanspruchen, welche Kapazität der Flotte noch frei ist und bei welcher Sitzplatzauslastung das Netz seine Kosten deckt.",
         "open": "Streckennetz-Rechner öffnen",
-        "example": "Zwei Airbus A320 ab Frankfurt",
-        "open_example": "Beispielszenario öffnen",
-        "setup": ("Die beiden Maschinen mit je 180 Sitzen sind in Frankfurt (FRA / EDDF) stationiert. Nach Barcelona (BCN / LEBL) und nach "
-                  "Madrid (MAD / LEMD) gibt es jeweils täglich einen Hin- und Rückflug. Im Vergleichsszenario kommen drei Hin- und Rückflüge pro Woche nach Barcelona hinzu."),
-        "table": ("Kennzahl", "Ausgangsnetz", "Zusätzliche Barcelona-Flüge"),
-        "rows": ("Frankfurt–Barcelona, Hin- und Rückflüge pro Woche", "Frankfurt–Madrid, Hin- und Rückflüge pro Woche",
-                 "Blockstunden der Flotte pro Monat", "Freie Blockstunden der Flotte pro Monat",
-                 "Betriebsergebnis bei 80 % Sitzplatzauslastung, EUR/Monat", "Kostendeckende Sitzplatzauslastung"),
-        "result": ("Die zusätzlichen Flüge benötigen {hours} Blockstunden und senken den errechneten Monatsverlust um {balance} EUR. "
-                   "Bei gleicher Sitzplatzauslastung decken die zusätzlichen Flüge ihre eigenen Kosten und tragen zur Deckung der unveränderten Leasingkosten bei."),
-        "repeat": "So lässt sich die Rechnung nachvollziehen",
-        "inputs": (
-            "Wählen Sie im Streckenmodus November in den Flugparametern und EUR als Währung. Wechseln Sie zurück in den Netzmodus "
-            "und behalten Sie nur FRA, BCN und MAD bei. Wählen Sie FRA als Basis und den A320 mit einer eigenen Bestuhlung von 180 Sitzen. "
-            "Setzen Sie zwei Maschinen, 200 Blockstunden pro Maschine und Monat, ein Basisfenster von 17 Stunden "
-            "und eine Leasingrate von {lease} EUR pro Maschine und Monat an.",
-            "Berechnen Sie das Netz und geben Sie dann unter „Netzstrecken“ die Frequenzen aus der Ausgangsspalte ein. Setzen Sie BCN–MAD auf 0. "
-            "Geben Sie in beiden Richtungen je 110 EUR für FRA–BCN und je 115 EUR für FRA–MAD ein.",
-            "Geben Sie unter „Marktannahmen“ eine Sitzplatzauslastung von 80 %, einen Faktor von {conversion} vom Mindestpreis zum Durchschnittspreis "
-            "und einen eigenen Preis von 100 % des Marktpreises ein. Berechnen Sie das Netz, erhöhen Sie die Barcelona-Frequenz von 7 auf 10 "
-            "und berechnen Sie erneut.",
-        ),
-        "limits": ("Berechnungsstand vom 28. November 2026. Ticketpreise, Leasingraten und verfügbare Blockstunden sind Annahmen für dieses Beispiel. "
-                   "Das Modell verwendet Referenzwerte und Schätzungen von FlightCost, darunter rund {fuel} EUR/kg für Treibstoff. "
-                   "Die freien Blockstunden entsprechen dem Monatsbudget von 400 Stunden abzüglich der Zeit der geplanten Flüge vom Abrollen bis zum Anhalten. "
-                   "Mit neuen Daten können die Ergebnisse abweichen. Für einen Flugplan mit Uhrzeiten sind Slots, Nachtflugbeschränkungen "
-                   "und Crew-Dienstpläne separat zu prüfen."),
+        "example": "Ein weiterer Umlauf nach Hannover oder Brüssel?",
+        "setup": "Nach 65 wöchentlichen Umläufen haben die drei A320 noch rund 118 Stunden im Jahr frei. Ein vierter wöchentlicher Umlauf nach Hannover braucht 108 Stunden, ein fünfter nach Brüssel 112. Beides passt ins Budget.",
+        "reason": "Bei maximal 15 % Marktanteil decken drei Umläufe nach Hannover die modellierte Nachfrage. Der fünfte Umlauf nach Brüssel ermöglicht jährlich 12.891 weitere Beförderungen. Die übrigen 18 Strecken bleiben gleich.",
+        "gain": "Brüssel verbessert das Jahresergebnis nach Leasing um {delta} EUR. Bei niedrigeren Tarifen beträgt der Vorteil {stress} EUR. Hannover bleibt in diesem Szenario in beiden Plänen defizitär.",
+        "table": ["Modelljahr", "Hannover 4 · Brüssel 4", "Hannover 3 · Brüssel 5"],
+        "rows": ["Umläufe pro Woche", "Blockstunden der Flotte", "Ergebnis nach Leasing, EUR", "Bei niedrigeren Tarifen, EUR"],
         "method": "So berechnet FlightCost Flottennutzung und Streckennetze",
     },
 }
@@ -137,7 +71,9 @@ COPY = {
 
 def calc_example_data() -> str:
     state = json.dumps(EXAMPLE_STATE, separators=(",", ":")).replace("</", "<\\/")
-    return (f'<script type="application/json" id="network-example" data-fragment="#{EXAMPLE_FRAGMENT}">'
+    case = json.dumps(network_case.preset(), separators=(",", ":"))
+    return (f'<script type="application/json" id="network-case" data-case="{network_case.CASE}">{case}</script>'
+            f'<script type="application/json" id="network-example" data-fragment="#{EXAMPLE_FRAGMENT}">'
             f'{state}</script>')
 
 
@@ -147,44 +83,42 @@ def page(lang: str, *, probe: bool = False) -> str:
     def n(value: float, digits: int = 0) -> str:
         return seo.num(value, lang, digits)
 
-    pct = "%" if lang == "en" else " %"
-    bcn = EXAMPLE_STATE["freqs"]["FRA-BCN"]
-    mad = EXAMPLE_STATE["freqs"]["FRA-MAD"]
+    # Same 20 routes, 66 weekly round trips. Only HAJ and BRU differ.
+    _, trips, hours, total, stress = network_case.RESULTS["strict"]
+    market_hours, market_total, market_stress = 10789.946601718617, 126187209.34112054, 26273977.898315474
     values = [
-        (n(bcn), n(bcn + 3)),
-        (n(mad), n(mad)),
-        tuple(n(h, 1) for h in BLOCK_HOURS),
-        tuple(n(FLEET_HOURS - h, 1) for h in BLOCK_HOURS),
-        tuple(n(e) for e in BALANCE_EUR),
-        tuple(n(lf, 1) + pct for lf in BREAK_EVEN_LF),
+        (n(trips), n(trips)),
+        (n(market_hours, 1), n(hours, 1)),
+        (n(market_total), n(total)),
+        (n(market_stress), n(stress)),
     ]
     header = "".join(f'<th scope="col">{seo.esc(label)}</th>' for label in t["table"])
     rows = "".join(f'<tr><th scope="row">{seo.esc(label)}</th>'
                    f'<td class="r">{seo.esc(a)}</td><td class="r">{seo.esc(b)}</td></tr>'
                    for label, (a, b) in zip(t["rows"], values, strict=True))
-    input_values = {"lease": n(EXAMPLE_STATE["lease_eur"]), "conversion": n(EXAMPLE_STATE["fare_conv"], 2)}
-    inputs = "".join(f"<li>{seo.esc(step.format(**input_values))}</li>" for step in t["inputs"])
-    result = t["result"].format(hours=n(BLOCK_HOURS[1] - BLOCK_HOURS[0], 1),
-                                balance=n(BALANCE_EUR[1] - BALANCE_EUR[0]))
+    gain = t["gain"].format(delta=n(total-market_total), stress=n(stress-market_stress))
     canonical = f"{seo.site()}/{lang}{seo.NETWORK_PATH}"
     metadata = seo.head(lang, t["title"], t["description"], canonical, seo.alternates(seo.NETWORK_PATH))
     calc_url = f"/{lang}/calc?mode=net"
-    example_url = f"{calc_url}#{EXAMPLE_FRAGMENT}"
     if probe:
         calc_url = probe_url(calc_url)
-        example_url = probe_url(example_url)
+    guide = research.find(seo.NETWORK_GUIDE)
+    guide_link = ""
+    if guide and research.sitemap_ready(guide):
+        url = f"/{lang}/research/{guide['slug']}"
+        guide_link = f'<p><a href="{url}">{seo.esc(guide["title"][lang])}</a></p>'
     body = f"""
+<div class="planner-page">
 <h1>{seo.esc(t["heading"])}</h1>
-<p class="lead">{seo.esc(t["intro"])}</p>
-<a class="cta" href="{seo.esc(calc_url)}">{seo.esc(t["open"])}</a>
+{guide_link}
+{network_case.render(lang, probe=probe)}
 <h2>{seo.esc(t["example"])}</h2>
 <p>{seo.esc(t["setup"])}</p>
-<a class="cta" href="{seo.esc(example_url)}">{seo.esc(t["open_example"])}</a>
+<p>{seo.esc(t["reason"])}</p>
 <div class="tw"><table><thead><tr>{header}</tr></thead><tbody>{rows}</tbody></table></div>
-<p>{seo.esc(result)}</p>
-<h2>{seo.esc(t["repeat"])}</h2>
-<ol>{inputs}</ol>
-<p class="dim">{seo.esc(t["limits"].format(fuel=n(1.2392336453564567, 1)))}</p>
+<p class="note">{seo.esc(gain)}</p>
+<a class="cta" href="{seo.esc(calc_url)}">{seo.esc(t["open"])}</a>
 <p><a href="/{lang}/research/network-2026-10">{seo.esc(t["method"])}</a></p>
+</div>
 """
     return seo.shell(lang, seo.NETWORK_PATH, metadata, body, on="network")

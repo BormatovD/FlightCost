@@ -40,6 +40,7 @@ from . import arena_aircraft_example, forecast_site
 
 LANGS = ("ru", "en", "de")
 NETWORK_PATH = "/network"
+NETWORK_GUIDE = "network-planning-2026-12"
 ROUTES_PATH = "/routes"
 REPO = "https://github.com/BormatovD/FlightCost"
 OPENAP = "https://github.com/TUDelft-CNS-ATM/openap"
@@ -2569,6 +2570,13 @@ def llms(types: list[dict]) -> str:
             arena_links.append(f"- [{title}]({base}/{lang}{path}) — {desc}")
     arena_markdown = "\n".join(arena_links)
 
+    guide = find(NETWORK_GUIDE)
+    guide_links = ""
+    if guide and sitemap_ready(guide):
+        guide_links = "\n".join(
+            f"- [{guide['title'][lang]}]({base}/{lang}/research/{NETWORK_GUIDE}) — {guide['lede'][lang]}"
+            for lang in langs
+        )
     route_links = []
     worked_example = find("fra-bcn-a320")
     if worked_example and sitemap_ready(worked_example):
@@ -2635,9 +2643,15 @@ assumptions and link to the calculator with the inputs selected.
 
 ## Airline route network calculator
 
-Set a base, aircraft type, fleet size, destinations and weekly round trips.
-The network calculator estimates aircraft utilisation, operating costs and the
-break-even load factor for the planned network.
+FlightCost can search for routes, fleet size and weekly frequencies from a hub,
+find routes for an existing fleet, or compare aircraft types on a fixed schedule.
+The Frankfurt case study compares three data filters for three Airbus A320s.
+Annual results include leasing costs and a lower-fare scenario. Export assumptions
+and results to Excel. These are economic estimates. Check slots and crew rosters separately.
+The manual editor also estimates fleet utilisation and break-even load factor.
+
+{guide_links}
+- [Three A320s from Frankfurt — routes and weekly frequencies]({base}/en{NETWORK_PATH}#fra-3-a320)
 
 - [English — worked airline route network example]({base}/en{NETWORK_PATH})
 - [Русский — пример расчёта маршрутной сети]({base}/ru{NETWORK_PATH})

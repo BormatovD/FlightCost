@@ -462,9 +462,9 @@ class SeoHttp(unittest.TestCase):
         urls = {lang: f"{seo.site()}/{lang}/network" for lang in seo.LANGS}
         alternates = [*urls.items(), ("x-default", urls["en"])]
         local_text = {
-            "ru": ("Расчёт маршрутной сети авиакомпании", "282,3", "337,7", "40 357"),
-            "en": ("Airline route network planner", "282.3", "337.7", "40,357"),
-            "de": ("Streckennetz einer Fluggesellschaft planen", "282,3", "337,7", "40.357"),
+            "ru": ("Расчёт маршрутной сети авиакомпании", "Ганновер", "Брюссель", "2 574 962"),
+            "en": ("Airline route network planner", "Hanover", "Brussels", "2,574,962"),
+            "de": ("Streckennetz einer Fluggesellschaft planen", "Hannover", "Brüssel", "2.574.962"),
         }
         llms = self.get("/llms.txt")[1]
         for lang, canonical in urls.items():
@@ -478,7 +478,7 @@ class SeoHttp(unittest.TestCase):
                 self.assertCountEqual(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', head), alternates)
                 self.assertNotIn("noindex", head)
                 self.assertIn(f"<h1>{local_text[lang][0]}</h1>", body)
-                for token in (*local_text[lang][1:], "EDDF", "LEBL", "LEMD", "BCN–MAD"):
+                for token in (*local_text[lang][1:], "FRA", "HAJ", "BRU"):
                     self.assertIn(token, body)
                 self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev"', body)
                 self.assertIn(f'href="/{lang}/research/network-2026-10"', body)
@@ -503,9 +503,32 @@ class SeoHttp(unittest.TestCase):
             self.assertCountEqual([(link.get("hreflang"), link.get("href")) for link in links], alternates)
         self.assertCountEqual([url for url in seo.urls([]) if url.endswith("/network")], urls.values())
 
-    def test_network_example_opens_the_same_baseline_in_all_languages(self):
-        labels = {"ru": "Открыть готовый сценарий", "en": "Open the worked scenario",
-                  "de": "Beispielszenario öffnen"}
+    def test_frankfurt_fleet_case_links_and_schedule(self):
+        from flightcostapp import network_case, pickbase
+        for lang in seo.LANGS:
+            with self.subTest(lang=lang):
+                page = self.get(f"/{lang}/network")[1]
+                for mode in ("base", "fleet", "type"):
+                    self.assertIn(f"/{lang}/calc?mode=net&amp;pick={mode}&amp;cur=EUR", page)
+                for key in network_case.RESULTS:
+                    self.assertIn(f"case=fra-3-a320&amp;evidence={key}&amp;probe=dev", page)
+                self.assertIn(seo.num(128.8, lang, 1), page)
+                self.assertIn(seo.num(27.3, lang, 1), page)
+                calc = self.get(f"/{lang}/calc?mode=net&pick=fleet&case=fra-3-a320")[1]
+                state = json.loads(re.search(
+                    r'id="network-case" data-case="fra-3-a320">(.*?)</script>', calc)[1])
+                self.assertEqual((state["fleet"], state["base"], state["ac"]), (3, "FRA", "A320"))
+                self.assertEqual((len(state["freqs"]), sum(state["freqs"].values())), (20, 66))
+                self.assertEqual(state["util"] * 12, 4000)
+                defaults = json.loads(re.search(r"const networkDefaults = (.*?);", calc)[1])
+                cfg = pickbase.config("{}")
+                self.assertEqual(defaults, {k: cfg[k] for k in ("hours", "reserve")})
+                for amount in (126187209, 128762171, 26273978, 27303383, 1029405):
+                    self.assertIn(seo.num(amount, lang, 0), page)
+                self.assertNotIn("BCN–MAD", page)
+                self.assertFalse({"FRA-BOS", "FRA-YUL"}.intersection(state["freqs"]))
+
+    def test_legacy_network_link_keeps_its_original_inputs(self):
         fragment = "#network-example=fra-a320"
         expected = {
             "airports": ["FRA", "BCN", "MAD"], "base": "FRA", "ac": "A320",
@@ -515,11 +538,11 @@ class SeoHttp(unittest.TestCase):
             "freqs": {"FRA-BCN": 7, "FRA-MAD": 7, "BCN-MAD": 0},
             "fares_eur": {"FRA-BCN": 110, "BCN-FRA": 110, "FRA-MAD": 115, "MAD-FRA": 115},
         }
-        for lang, label in labels.items():
+        for lang in seo.LANGS:
             with self.subTest(lang=lang):
                 status, network, _ = self.get(f"/{lang}/network")
                 self.assertEqual(status, 200)
-                self.assertIn(f'href="/{lang}/calc?mode=net&amp;probe=dev{fragment}">{label}</a>', network)
+                self.assertNotIn(fragment, network)
                 status, calc, _ = self.get(f"/{lang}/calc?mode=net")
                 self.assertEqual(status, 200)
                 self.assertIn(f'<link rel="canonical" href="{seo.site()}/{lang}/calc">', calc)
@@ -718,6 +741,75 @@ class SeoHttp(unittest.TestCase):
         if b is not None:      # без физики и аналога копия честно без расхода
             self.assertTrue(b.get("same_engine") or b.get("anchor_trip_kg") or b.get("anchor_kg_per_h"),
                             "копия без калибровки расхода")
+
+    def check_guide_workbook(self, path, plan):
+        from openpyxl import load_workbook
+        from flightcostapp import network_guide_xlsx
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=15)
+        try:
+            conn.request("GET", probe_url(path))
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.getheader("Content-Type"), network_guide_xlsx.CONTENT_TYPE)
+            self.assertIn("attachment;", response.getheader("Content-Disposition"))
+            self.assertEqual(response.getheader("X-Robots-Tag"), "noindex")
+            raw = response.read()
+        finally:
+            conn.close()
+        snapshot = ROOT / "research" / seo.NETWORK_GUIDE / "out" / "case.json"
+        numbers = json.loads(snapshot.read_text(encoding="utf-8"))["market" if plan == 1 else "economic"]
+        with contextlib.closing(load_workbook(io.BytesIO(raw), read_only=True)) as book:
+            self.assertEqual(len(book.sheetnames), 9)
+            summary, inputs = book.worksheets[:2]
+            self.assertEqual(inputs["C7"].value, 4000)
+            self.assertEqual(inputs["C8"].value, .1)
+            self.assertEqual(summary["C22"].value, "=C20-C21")
+            for address, field in (("D10", "f"), ("D11", "h"), ("D22", "v"), ("D24", "stressV")):
+                self.assertAlmostEqual(summary[address].value, numbers[field], places=4)
+            self.assertEqual({row[1]: row[2] for row in inputs.iter_rows(min_row=25, max_row=44, values_only=True)},
+                             {"FRA-" + k: line["f"] for k, line in numbers["lines"].items()})
+
+    def test_network_guide_publication(self):
+        from flightcostapp import research
+        slug = seo.NETWORK_GUIDE
+        doc = yaml.safe_load(research.INDEX.read_text(encoding="utf-8"))
+        entry = next(item for item in doc["items"] if item["slug"] == slug)
+        with tempfile.TemporaryDirectory() as tmp:
+            index = pathlib.Path(tmp) / "index.yaml"
+            for draft in (True, False):
+                entry["draft"] = draft
+                index.write_text(yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
+                with mock.patch.object(research, "INDEX", index):
+                    for body in (seo.sitemap([]), seo.llms([]), research.feed()):
+                        self.assertEqual(slug in body, not draft)
+                    for lang in seo.LANGS:
+                        path = f"/{lang}/research/{slug}"
+                        status, html, _ = self.get(path)
+                        self.assertEqual(status, 404 if draft else 200)
+                        self.assertEqual(path in self.get(f"/{lang}/network")[1], not draft)
+                        if draft:
+                            self.assertEqual(self.get(path + "/plan-1.xlsx")[0], 404)
+                            continue
+                        self.assertEqual(self.get(path + "/plan-3.xlsx")[0], 404)
+                        for plan in (1, 2):
+                            link = f"{path}/plan-{plan}.xlsx"
+                            self.assertIn(f'href="{link}"', html)
+                            self.check_guide_workbook(link, plan)
+                        canonical = seo.site() + path
+                        self.assertEqual(html.count('rel="canonical"'), 1)
+                        self.assertIn(f'rel="canonical" href="{canonical}"', html)
+                        self.assertEqual(html.count('name="description"'), 1)
+                        payload = re.search(r'<script type="application/ld\+json">(.*?)</script>', html)
+                        article, crumbs = json.loads(payload[1])
+                        self.assertEqual(article["inLanguage"], lang)
+                        self.assertEqual(article["headline"], entry["title"][lang])
+                        self.assertEqual(article["mainEntityOfPage"], canonical)
+                        self.assertEqual(crumbs["itemListElement"][-1]["item"], canonical)
+                        self.assertEqual(article["image"], seo.site() + entry["og_image"][lang])
+                        self.assertEqual(self.get(entry["og_image"][lang])[0], 200)
+                        for section in ("schedule", "connections", "slots", "costs", "frankfurt", "calculator"):
+                            self.assertIn(f'href="#{section}"', html)
+                            self.assertEqual(html.count(f'id="{section}"'), 1)
 
     def test_research_pages(self):
         """Решение 233: лента исследований, отчёт с шапкой сайта, Atom, sitemap."""
